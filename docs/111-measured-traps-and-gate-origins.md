@@ -3590,7 +3590,15 @@ cyclostratigraphic section tests these halves (the precession side is GATED
 at 1.4 and 2.46 Ga — paleo-anchors rows `xiamaling-prec-1400` /
 `lantink-prec-2460`, which the structural clock fails; the deep obliquity
 PERIOD is the pre-registered, not-yet-discriminated prediction), and a
-section violating any half falsifies the corresponding tier.
+section violating any half falsifies the corresponding tier. The cut is
+pre-registered at 3σ of the section's published uncertainty (plan 39
+phase 5): the paleo gate reads every `precArcsecPerYr` row's σ from its
+method string ("±X ″/yr", a stated "2σ" halved, an unstated convention read
+as 1σ — the stricter reading) and fails the row beyond 3σ, whatever its
+expectation class, so a documented band can carry a deviation only inside
+the cut (the Zhou 2024 rows sit at 0.9–2.7σ). Fail-proven:
+`ESSRT_LEG1_PLANT=1` scales the composed rate by 0.95 and the three Zhou
+rows read 3.3–5.1σ.
 
 **(2) Historical-era exactness** — the fail-proven gate suite: eclipses
 (`eclipse-audit`), the LOD/ΔT stack, cardinal points, the 45-anchor paleo

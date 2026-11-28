@@ -34,6 +34,8 @@ const C = require(path.join(ROOT, 'tools', 'lib', 'constants.js'));
 const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'paleo-validation-anchors.json'), 'utf8'));
 
 const RE_KM = C.earthParallaxRadiusKm;
+/** Falsification leg 1's cut: a Precambrian precession-rate section this many σ from the composed rate ends the leg. */
+const LEG1_SIGMA = 3;
 
 /** The recipe table — mirrors _meta.recipes in the JSON. */
 const PREDICT = {
@@ -90,6 +92,24 @@ for (const a of spec.anchors) {
 
   } else {
     failures.push(`${a.id}: unknown expectation type "${e.type}"`);
+  }
+
+  // Falsification leg 1's pre-registered cut (plan 39 phase 5): every Precambrian precession-rate
+  // row — the measured quantity, whatever its expectation class — must lie within LEG1_SIGMA of its
+  // published uncertainty, read as 1σ from the row's method string ("±X ″/yr"; "2σ" there halves it;
+  // a ± whose convention the source does not state is read as 1σ, the stricter reading). A row
+  // carried as a documented deviation band (the Zhou 2024 rows, 0.9–2.7σ) stays inside the leg;
+  // beyond the cut the leg ends and no band can carry it. Fail-proven: ESSRT_LEG1_PLANT=1 scales the
+  // composed rate by 0.95 (Chuanlinggou then reads ≈ 5σ).
+  if (a.quantity === 'precArcsecPerYr' && a.observed !== undefined) {
+    const m = /±\s*([\d.]+)\s*″\/yr/.exec(a.method ?? '');
+    if (!m) { failures.push(`${a.id}: a precession-rate row without a ±σ in its method string — leg 1's cut cannot be read`); continue; }
+    const sigma1 = Number(m[1]) / (/2σ/.test(a.method) ? 2 : 1);
+    const plant = process.env.ESSRT_LEG1_PLANT === '1' ? 0.95 : 1;
+    const nSigma = Math.abs(predicted * plant - a.observed) / sigma1;
+    const ok = nSigma <= LEG1_SIGMA;
+    lines.push(`  ${ok ? '✓' : '✗'} ${a.id}: leg 1 — ${nSigma.toFixed(2)}σ of the published uncertainty (1σ = ${sigma1} ″/yr; the cut is ${LEG1_SIGMA}σ)`);
+    if (!ok) failures.push(`${a.id}: ${nSigma.toFixed(2)}σ from the published rate exceeds leg 1's ${LEG1_SIGMA}σ cut — the deep-time scaling split is falsified at this section`);
   }
 }
 

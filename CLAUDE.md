@@ -806,7 +806,8 @@ lod-climate-correlation / eclipse-audit / lunar-alignment /
 lunar-canon-recall — the latter three REFUSE on divergence; `--write
 --rebaseline` is the conscious re-measurement path), the ΔT stack's
 withheld-era ladder (`dt-stack-withheld-era.js` — the joint fitter's own
-cross-validation hook run over a ladder of configurations and RECORDED, ~15 s;
+cross-validation hook run over a ladder of configurations on three training
+splits — the post-CE record and each half — and RECORDED, ~35 s;
 plain run = reproduction check, exit 1 on divergence; §1.54), the solar
 audit's corpus overlap (`solar-audit-corpus-overlap.js` — the 26 audit events
 tallied by year against Stephenson 2016's solar tables, 7 inside the stack's
@@ -863,7 +864,11 @@ derivation history and the retired fourth leg: doc 111 §3):
    scaled only by the measured solar-mass history. Gated at 1.4 and 2.46 Ga
    (`paleo-anchors` rows `xiamaling-prec-1400` / `lantink-prec-2460`); the
    deep obliquity PERIOD is the pre-registered, not-yet-discriminated
-   prediction. A Precambrian section violating either half falsifies its tier.
+   prediction. A Precambrian section violating either half falsifies its tier;
+   the cut is pre-registered at 3σ of the section's published uncertainty
+   (every `precArcsecPerYr` row, σ read from the row's method string, the Zhou
+   rows at 0.9–2.7σ carried as bands inside it; `ESSRT_LEG1_PLANT=1` the
+   fail-proof).
 2. **Historical-era exactness** — the fail-proven gate suite: eclipses, the
    LOD/ΔT stack, cardinal points, the 45-anchor paleo bands (an unexplained
    *improvement* fails too; the Mesoproterozoic 1.8–2.6σ gap to Zhou 2024's

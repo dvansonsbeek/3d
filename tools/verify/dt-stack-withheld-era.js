@@ -50,6 +50,16 @@ const FITTER = 'packages/fitting/src/dt-corrections-fit.cjs';
 // step 10, so the held-out complement is −720..−10 (72 samples).
 const TRAIN = { year_start: 0, year_end: 2017, step_yr: 10 };
 
+// The other training splits (TODO B option (c), plan 39 phase 5): one split is one reading, and
+// the fitter's hook takes any window — so the same ladder is run trained on each HALF of the
+// record and scored on the other half. The anchor sweep (USNO closure, Espenak 1650–2017) is the
+// fitter's own and runs on every split alike, so the "intercept only" baseline always carries the
+// modern anchor; what the split tests is the harmonics' extrapolation across the record's middle.
+const SPLITS = [
+  { id: 'early_half', train: { year_start: -720, year_end: 900, step_yr: 10 }, note: 'trained on −720..900, scored on 910..2017' },
+  { id: 'late_half', train: { year_start: 900, year_end: 2017, step_yr: 10 }, note: 'trained on 900..2017, scored on −720..890' },
+];
+
 // Inputs: this script, the fitter whose instrument this is, the record it fits, and the
 // pure-tidal chain the residual is taken against — the same physics the governed fit
 // declares (data/deltaT-4flag-fit.json `inputs`), so this artifact goes stale exactly
@@ -151,27 +161,31 @@ for (const fsOpt of FLAG_SETS) {
   console.log(`  full window    ${fsOpt.id.padEnd(22)} Espenak RMS ${r.train.espenak_rms_s.toFixed(2).padStart(6)} s · full-window RMS ${r.train.full_window_rms_s.toFixed(2).padStart(6)} s`);
 }
 
-const rows = [];
-for (const sw of SWINGS) {
-  for (const fsOpt of FLAG_SETS) {
-    const r = runFitter(fsOpt.flags, sw.components);
-    const h = r.held_out;
-    rows.push({
-      id: `${sw.id}:${fsOpt.id}`, swing: sw.id, swing_components: sw.components, flag_set: fsOpt.id, flags: fsOpt.flags, kind: fsOpt.kind,
-      ...r,
-      verdict: {
-        beats_intercept_only: h.rms_fitted_stack_s < h.rms_intercept_only_s,
-        beats_no_correction: h.rms_fitted_stack_s < h.rms_no_correction_s,
-      },
-    });
-    console.log(`  ${sw.id.padEnd(14)} ${fsOpt.id.padEnd(22)} held-out RMS ${h.rms_fitted_stack_s.toFixed(1).padStart(6)} s`
-      + `  (intercept only ${h.rms_intercept_only_s.toFixed(1)}, no correction ${h.rms_no_correction_s.toFixed(1)})`
-      + `  train Espenak ${r.train.espenak_rms_s.toFixed(2)} / full ${r.train.full_window_rms_s.toFixed(2)}`);
+/** The ladder (SWINGS × FLAG_SETS) trained on one window and scored on its complement. */
+function runLadder(train, tag) {
+  const out = [];
+  for (const sw of SWINGS) {
+    for (const fsOpt of FLAG_SETS) {
+      const r = runFitter(fsOpt.flags, sw.components, train);
+      const h = r.held_out;
+      out.push({
+        id: `${sw.id}:${fsOpt.id}`, swing: sw.id, swing_components: sw.components, flag_set: fsOpt.id, flags: fsOpt.flags, kind: fsOpt.kind,
+        ...r,
+        verdict: {
+          beats_intercept_only: h.rms_fitted_stack_s < h.rms_intercept_only_s,
+          beats_no_correction: h.rms_fitted_stack_s < h.rms_no_correction_s,
+        },
+      });
+      console.log(`  ${tag.padEnd(11)} ${sw.id.padEnd(14)} ${fsOpt.id.padEnd(22)} held-out RMS ${h.rms_fitted_stack_s.toFixed(1).padStart(6)} s`
+        + `  (intercept only ${h.rms_intercept_only_s.toFixed(1)}, no correction ${h.rms_no_correction_s.toFixed(1)})`
+        + `  train Espenak ${r.train.espenak_rms_s.toFixed(2)} / full ${r.train.full_window_rms_s.toFixed(2)}`);
+    }
   }
+  return out;
 }
+const rows = runLadder(TRAIN, 'post-CE');
 
-function summary(swingId) {
-  const set = rows.filter((r) => r.swing === swingId);
+function summary(swingId, set = rows.filter((r) => r.swing === swingId)) {
   const full = set.find((r) => r.kind === 'full');
   const reduced = set.filter((r) => r.kind !== 'full');
   const rmsRed = reduced.map((r) => r.held_out.rms_fitted_stack_s);
@@ -197,19 +211,44 @@ for (const s of Object.values(summaries)) {
     + ` beats no correction: ${s.full_set_beats_no_correction}`);
 }
 
+// The half-splits: the same ladder trained on each half and scored on the other.
+const splits = {};
+for (const sp of SPLITS) {
+  console.log(`\n  split ${sp.id}: ${sp.note}`);
+  const spRows = runLadder(sp.train, sp.id);
+  const spSummaries = Object.fromEntries(SWINGS.map((s) => [s.id, summary(s.id, spRows.filter((r) => r.swing === s.id))]));
+  const w = spRows[0].held_out;
+  splits[sp.id] = {
+    note: sp.note,
+    training_window: sp.train,
+    held_out_window: { year_start: w.year_start, year_end: w.year_end, step_yr: sp.train.step_yr, n: w.n },
+    summary: spSummaries,
+    ladder: spRows,
+  };
+  for (const s of Object.values(spSummaries)) {
+    console.log(`  [${sp.id} · ${s.swing}] full set ${s.full_set_rms_s} s · reduced ${s.reduced_sets_rms_min_s}–${s.reduced_sets_rms_max_s} s`
+      + ` · intercept only ${s.intercept_only_rms_s} s · no correction ${s.no_correction_rms_s} s`
+      + ` → beats the intercept-only baseline: ${s.full_set_beats_intercept_only}; reduced sets better: ${s.reduced_sets_better_than_full.join(',') || 'none'}`);
+  }
+}
+
 // Reproduction check against the record (the fitter prints RMS to 0.1 s; equality at that grain).
 let diverged = 0;
-if (fs.existsSync(OUT)) {
-  const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
-  const prevRows = new Map((prev.ladder || []).map((r) => [r.id, r]));
-  for (const r of rows) {
+const compareRows = (now, recorded, tag) => {
+  const prevRows = new Map((recorded || []).map((r) => [r.id, r]));
+  for (const r of now) {
     const p = prevRows.get(r.id);
-    const now = r.held_out.rms_fitted_stack_s, was = p && p.held_out.rms_fitted_stack_s;
-    const same = p && Math.abs(now - was) < 0.05 && Math.abs(r.held_out.rms_intercept_only_s - p.held_out.rms_intercept_only_s) < 0.05
+    const a = r.held_out.rms_fitted_stack_s, was = p && p.held_out.rms_fitted_stack_s;
+    const same = p && Math.abs(a - was) < 0.05 && Math.abs(r.held_out.rms_intercept_only_s - p.held_out.rms_intercept_only_s) < 0.05
       && Math.abs(r.held_out.rms_no_correction_s - p.held_out.rms_no_correction_s) < 0.05;
     if (!same) diverged++;
-    console.log(`  ${same ? 'REPRODUCED' : 'DIVERGED  '} ${r.id}: recorded ${was === undefined ? '—' : was}, computed ${now}`);
+    console.log(`  ${same ? 'REPRODUCED' : 'DIVERGED  '} ${tag}${r.id}: recorded ${was === undefined ? '—' : was}, computed ${a}`);
   }
+};
+if (fs.existsSync(OUT)) {
+  const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  compareRows(rows, prev.ladder, '');
+  for (const sp of SPLITS) compareRows(splits[sp.id].ladder, prev.splits && prev.splits[sp.id] && prev.splits[sp.id].ladder, `${sp.id}:`);
 } else {
   console.log('\n  (no record yet — nothing to compare)');
 }
@@ -223,11 +262,14 @@ const artifact = {
     + 'and the nested cascade, each with the shipped two swing kicks and with no swing columns; the held-out RMS of '
     + 'the fitted stack beside the intercept-only and no-correction baselines, as the fitter prints them (0.1 s). '
     + 'Nothing is fitted or computed outside the fitter; the shipped stack (data/deltaT-4flag-fit.json) is '
-    + 'untouched. The inputs block is verified by the artifact-freshness gate on every npm run check.',
+    + 'untouched. The inputs block is verified by the artifact-freshness gate on every npm run check. '
+    + '`splits` carries the same ladder trained on each HALF of the record (−720..900 and 900..2017) and scored on the '
+    + 'other half (TODO B option (c)): one split is one reading. The anchor sweep is the fitter\'s own on every split.',
   training_window: TRAIN,
   held_out_window: { year_start: win.year_start, year_end: win.year_end, step_yr: TRAIN.step_yr, n: win.n },
   summary: summaries,
   ladder: rows,
+  splits,
   full_window_in_sample: {
     _note: 'the same configurations fitted on the fitter\'s own full window (−720..2017): in-sample closure only, no held-out block; the shipped set is all_four',
     rows: fullWindow,

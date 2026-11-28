@@ -1687,6 +1687,28 @@ export const VALUES = {
               o[`dtStackFullWindowEspenakRmsWithout${n}Seconds`] = { get: () => fw(`without_${n.toLowerCase()}`).train.espenak_rms_s, render: s1, unit: 's', note: `the full-window fit without ${n}: its Espenak 1650–2017 RMS` };
               o[`dtStackFullWindowRmsWithout${n}Seconds`] = { get: () => fw(`without_${n.toLowerCase()}`).train.full_window_rms_s, render: s1, unit: 's', note: `the full-window fit without ${n}: its RMS over the whole −720..2017 record` };
             }
+            // The half-splits (TODO B option (c), plan 39 phase 5): the same ladder trained on each half of the
+            // record and scored on the other half — `splits` in the artifact; one split is one reading.
+            for (const [K, id, label] of [['EarlyHalf', 'early_half', 'trained on −720..900, scored on 910..2017'], ['LateHalf', 'late_half', 'trained on 900..2017, scored on −720..890']]) {
+              const sp = () => wh().splits[id];
+              const SS = () => sp().summary.shipped_kicks;
+              const sRow = (flagSet) => sp().ladder.find((r) => r.swing === 'shipped_kicks' && r.flag_set === flagSet);
+              const sReduced = () => sp().ladder.filter((r) => r.swing === 'shipped_kicks' && r.kind !== 'full');
+              const sBest = () => sReduced().reduce((a, r) => (!a || r.held_out.rms_fitted_stack_s < a.held_out.rms_fitted_stack_s ? r : a), null);
+              o[`dtStackWithheldEra${K}TrainStartYear`] = { get: () => sp().training_window.year_start, render: yr, note: `the ${label.split(',')[0]} split: the training window's first year` };
+              o[`dtStackWithheldEra${K}TrainEndYear`] = { get: () => sp().training_window.year_end, render: yr, note: `the same split: the training window's last year` };
+              o[`dtStackWithheldEra${K}TestStartYear`] = { get: () => sp().held_out_window.year_start, render: yr, note: `the same split: the held-out half's first sample` };
+              o[`dtStackWithheldEra${K}TestEndYear`] = { get: () => sp().held_out_window.year_end, render: yr, note: `the same split: the held-out half's last sample` };
+              o[`dtStackWithheldEra${K}TestN`] = { get: () => sp().held_out_window.n, render: (v) => String(v), note: `the same split: held-out samples the fit never saw` };
+              o[`dtStackWithheldEra${K}RmsFullSetSeconds`] = { get: () => SS().full_set_rms_s, render: s1, unit: 's', note: `held-out RMS of the full four-harmonic set with the shipped swing kicks, ${label}` };
+              o[`dtStackWithheldEra${K}RmsInterceptOnlySeconds`] = { get: () => SS().intercept_only_rms_s, render: s1, unit: 's', note: `the same split: the trend anchor alone on the held-out half` };
+              o[`dtStackWithheldEra${K}RmsNoCorrectionSeconds`] = { get: () => SS().no_correction_rms_s, render: s1, unit: 's', note: `the same split: no correction on the held-out half` };
+              o[`dtStackWithheldEra${K}RmsReducedMinSeconds`] = { get: () => SS().reduced_sets_rms_min_s, render: s1, unit: 's', note: `the same split: the best held-out RMS among the seven reduced sets` };
+              o[`dtStackWithheldEra${K}BestReducedSetLabel`] = { get: () => LABEL[sBest().flag_set], render: (v) => String(v), note: `the same split: the reduced set with the best held-out RMS` };
+              o[`dtStackWithheldEra${K}ReducedSetsBetterThanFull`] = { get: () => SS().reduced_sets_better_than_full.length, render: (v) => String(v), note: `the same split: how many of the seven reduced sets predict the held-out half better than the full set` };
+              o[`dtStackWithheldEra${K}FullSetBeatsBaselines`] = { get: () => (SS().full_set_beats_intercept_only && SS().full_set_beats_no_correction ? 'yes' : 'no'), render: (v) => String(v), note: `the same split: does the full set beat BOTH baselines on the held-out half` };
+              o[`dtStackWithheldEra${K}RmsWithoutHallstattSeconds`] = { get: () => sRow('without_hallstatt').held_out.rms_fitted_stack_s, render: s1, unit: 's', note: `the same split: the three-harmonic set without Hallstatt (with the swing kicks) on the held-out half` };
+            }
             return o;
           })(),
           mercuryDistanceJ2000Km: { get: () => planetAKm('mercury'), render: (v) => thousands(v), unit: 'km', note: 'Mercury\'s semi-major axis from the chain\'s sidereal period by Kepler\'s law on the IAU AU' },
