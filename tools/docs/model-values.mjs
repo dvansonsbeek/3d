@@ -1709,6 +1709,26 @@ export const VALUES = {
               o[`dtStackWithheldEra${K}FullSetBeatsBaselines`] = { get: () => (SS().full_set_beats_intercept_only && SS().full_set_beats_no_correction ? 'yes' : 'no'), render: (v) => String(v), note: `the same split: does the full set beat BOTH baselines on the held-out half` };
               o[`dtStackWithheldEra${K}RmsWithoutHallstattSeconds`] = { get: () => sRow('without_hallstatt').held_out.rms_fitted_stack_s, render: s1, unit: 's', note: `the same split: the three-harmonic set without Hallstatt (with the swing kicks) on the held-out half` };
             }
+            // Plan 40 §2.1 / §2.3: the rolling-origin splits and the caps-lifted run (`rolling`, `caps_lifted`).
+            const SETS = [['AllFour', 'all_four', 'the shipped four'], ['BondHallstatt', 'bond_hallstatt', 'Bond + Hallstatt'], ['WithoutHallstatt', 'without_hallstatt', 'without Hallstatt'], ['WithoutJose4', 'without_jose4', 'without Jose4']];
+            const roll = () => wh().rolling;
+            o.dtStackRollingSplitsCount = { get: () => roll().rows.length / roll().flag_sets.length, render: (v) => String(v), note: 'the rolling-origin splits per configuration: one cut year every 250 yr from −250 to 1500, each scored forward (trained −720..cut) and backward (trained cut..2017)' };
+            o.dtStackRollingCutsCount = { get: () => roll().cut_years.length, render: (v) => String(v), note: 'the cut years of the rolling-origin splits' };
+            for (const [K, id, label] of SETS) {
+              const rs = () => roll().summary[id];
+              o[`dtStackRolling${K}BeatsBaselineCount`] = { get: () => rs().beats_intercept_only, render: (v) => String(v), note: `${label}: the rolling-origin splits (of ${'the count key'}) on which it beats the anchor-alone baseline out of sample` };
+              o[`dtStackRolling${K}ForwardBeatsBaselineCount`] = { get: () => rs().forward_beats_intercept_only, render: (v) => String(v), note: `${label}: the forward splits on which it beats the anchor-alone baseline` };
+              o[`dtStackRolling${K}BackwardBeatsBaselineCount`] = { get: () => rs().backward_beats_intercept_only, render: (v) => String(v), note: `${label}: the backward splits on which it beats the anchor-alone baseline` };
+              o[`dtStackRolling${K}MedianRmsForwardSeconds`] = { get: () => rs().median_rms_forward_s, render: s1, unit: 's', note: `${label}: the median held-out RMS over the forward splits` };
+              o[`dtStackRolling${K}MedianRmsBackwardSeconds`] = { get: () => rs().median_rms_backward_s, render: s1, unit: 's', note: `${label}: the median held-out RMS over the backward splits` };
+            }
+            const cl = () => wh().caps_lifted;
+            for (const [K, id, label] of SETS.slice(0, 2)) {
+              o[`dtStackCapsLifted${K}BeatsBaselineCount`] = { get: () => cl().summary[id].beats_intercept_only, render: (v) => String(v), note: `${label} with the three harmonic caps lifted: the main splits (of three) on which it beats the anchor-alone baseline` };
+              for (const [S, sid] of [['PostCe', 'post_ce'], ['EarlyHalf', 'early_half'], ['LateHalf', 'late_half']]) {
+                o[`dtStackCapsLifted${K}Rms${S}Seconds`] = { get: () => cl().summary[id].rms_by_split_s[sid], render: s1, unit: 's', note: `${label} with the three harmonic caps lifted: held-out RMS on the ${sid.replace('_', ' ')} split` };
+              }
+            }
             return o;
           })(),
           mercuryDistanceJ2000Km: { get: () => planetAKm('mercury'), render: (v) => thousands(v), unit: 'km', note: 'Mercury\'s semi-major axis from the chain\'s sidereal period by Kepler\'s law on the IAU AU' },

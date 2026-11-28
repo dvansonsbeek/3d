@@ -104,9 +104,43 @@ const SWINGS = [
 
 const num = (s) => Number(String(s).replace('−', '-'));
 
+// Plan 40 §2.1 — rolling-origin splits: for a cut year Y, train on −720..Y and score forward
+// (Y+10..2017), and train on Y..2017 and score backward (−720..Y−10), for the four configurations
+// the record's table carries. The curve "does a set predict beyond its fit window" instead of
+// two points.
+const ROLLING_CUTS = [-250, 0, 250, 500, 750, 1000, 1250, 1500];
+const ROLLING_SETS = ['all_four', 'bond_hallstatt', 'without_hallstatt', 'without_jose4'];
+
+// Plan 40 §2.3 — the caps. The three harmonic caps (Hallstatt 80 s, Jose5 50 s, Jose4 50 s) are
+// fixed convention constants in the fitter's ALL_CAPS; this run lifts them (1e9 s) to read whether
+// the held-out skill depends on them. The fitter is a token-hashed input of the governed fit and is
+// NEVER edited: the variant is a temporary COPY written beside the original (so its requires
+// resolve), run, and deleted. The substitution must match exactly once or the run refuses.
+const CAPS_LIFTED = {
+  from: 'const ALL_CAPS = { hallstatt: 80.0, jose5: 50.0, jose4: 50.0,',
+  to: 'const ALL_CAPS = { hallstatt: 1e9, jose5: 1e9, jose4: 1e9,',
+  note: 'the three harmonic caps lifted to 1e9 s (the swing kicks keep their convention caps); the fitter copied, substituted, run and deleted',
+};
+
+/** Run `fn(variantPath)` on a temporary copy of the fitter with `subs` applied (each exactly once). */
+function withFitterVariant(subs, fn) {
+  const src = fs.readFileSync(path.join(ROOT, FITTER), 'utf8');
+  let out = src;
+  for (const s of subs) {
+    const n = out.split(s.from).length - 1;
+    if (n !== 1) throw new Error(`fitter variant: substitution matched ${n} times, expected exactly 1: ${s.from}`);
+    out = out.replace(s.from, s.to);
+  }
+  const variant = path.join(ROOT, path.dirname(FITTER), `.dt-corrections-fit.variant-${process.pid}.cjs`);
+  fs.writeFileSync(variant, out);
+  const cleanup = () => { try { fs.unlinkSync(variant); } catch { /* already gone */ } };
+  process.on('exit', cleanup);
+  try { return fn(variant); } finally { cleanup(); }
+}
+
 /** One fitter run; the printed BEST / amplitudes blocks parsed, and the HELD-OUT block where a training
  *  window is given (`train` null = the fitter's own full window −720..2017, in-sample only). */
-function runFitter(flags, components, train = TRAIN) {
+function runFitter(flags, components, train = TRAIN, fitterPath = path.join(ROOT, FITTER)) {
   const env = {
     ...process.env,
     DT_CORRECTIONS_DISABLED: '1',
@@ -115,7 +149,7 @@ function runFitter(flags, components, train = TRAIN) {
   };
   if (train) env.DT_FIT_WINDOW = `${train.year_start}:${train.year_end}:${train.step_yr}`;
   else delete env.DT_FIT_WINDOW;
-  const r = spawnSync(process.execPath, [path.join(ROOT, FITTER), '--joint'], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(process.execPath, [fitterPath, '--joint'], { cwd: ROOT, env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) throw new Error(`fitter exited ${r.status} for flags=${flags} swing=${components}:\n${r.stderr || r.stdout}`);
   const out = r.stdout;
   const grab = (re, what) => {
@@ -232,6 +266,66 @@ for (const sp of SPLITS) {
   }
 }
 
+// Plan 40 §2.1 — the rolling-origin splits.
+const flagsOf = (id) => FLAG_SETS.find((f) => f.id === id).flags;
+const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+const rollingRows = [];
+console.log('\n  rolling-origin splits (plan 40 §2.1):');
+for (const cut of ROLLING_CUTS) {
+  for (const [direction, train] of [['forward', { year_start: -720, year_end: cut, step_yr: 10 }], ['backward', { year_start: cut, year_end: 2017, step_yr: 10 }]]) {
+    for (const flagSet of ROLLING_SETS) {
+      const r = runFitter(flagsOf(flagSet), SWINGS[0].components, train);
+      const h = r.held_out;
+      rollingRows.push({
+        id: `${cut}:${direction}:${flagSet}`, cut_year: cut, direction, flag_set: flagSet, flags: flagsOf(flagSet), swing: SWINGS[0].id,
+        training_window: train, held_out: h, train: r.train, amplitudes_s: r.amplitudes_s, at_cap: r.at_cap,
+        beats_intercept_only: h.rms_fitted_stack_s < h.rms_intercept_only_s,
+        beats_no_correction: h.rms_fitted_stack_s < h.rms_no_correction_s,
+      });
+      console.log(`    cut ${String(cut).padStart(5)} ${direction.padEnd(8)} ${flagSet.padEnd(18)} held-out RMS ${h.rms_fitted_stack_s.toFixed(1).padStart(7)} s  (intercept only ${h.rms_intercept_only_s.toFixed(1)}, n = ${h.n})`);
+    }
+  }
+}
+const rollingSummary = Object.fromEntries(ROLLING_SETS.map((flagSet) => {
+  const set = rollingRows.filter((r) => r.flag_set === flagSet);
+  const fwd = set.filter((r) => r.direction === 'forward'), bwd = set.filter((r) => r.direction === 'backward');
+  return [flagSet, {
+    splits: set.length,
+    beats_intercept_only: set.filter((r) => r.beats_intercept_only).length,
+    beats_no_correction: set.filter((r) => r.beats_no_correction).length,
+    forward_beats_intercept_only: fwd.filter((r) => r.beats_intercept_only).length,
+    backward_beats_intercept_only: bwd.filter((r) => r.beats_intercept_only).length,
+    median_rms_forward_s: median(fwd.map((r) => r.held_out.rms_fitted_stack_s)),
+    median_rms_backward_s: median(bwd.map((r) => r.held_out.rms_fitted_stack_s)),
+    worst_rms_s: Math.max(...set.map((r) => r.held_out.rms_fitted_stack_s)),
+  }];
+}));
+for (const [k, s] of Object.entries(rollingSummary)) {
+  console.log(`  [rolling · ${k}] beats the intercept-only baseline on ${s.beats_intercept_only}/${s.splits} splits (forward ${s.forward_beats_intercept_only}/${ROLLING_CUTS.length}, backward ${s.backward_beats_intercept_only}/${ROLLING_CUTS.length}); median RMS forward ${s.median_rms_forward_s} s, backward ${s.median_rms_backward_s} s`);
+}
+
+// Plan 40 §2.3 — the three main splits with the harmonic caps lifted, for the same four sets.
+const MAIN_SPLITS = [{ id: 'post_ce', train: TRAIN }, ...SPLITS.map((s) => ({ id: s.id, train: s.train }))];
+const capsLiftedRows = withFitterVariant([CAPS_LIFTED], (variant) => {
+  const out = [];
+  console.log('\n  caps lifted (plan 40 §2.3):');
+  for (const sp of MAIN_SPLITS) {
+    for (const flagSet of ROLLING_SETS) {
+      const r = runFitter(flagsOf(flagSet), SWINGS[0].components, sp.train, variant);
+      const h = r.held_out;
+      out.push({ id: `${sp.id}:${flagSet}`, split: sp.id, flag_set: flagSet, flags: flagsOf(flagSet), training_window: sp.train, held_out: h, train: r.train,
+        amplitudes_s: r.amplitudes_s, at_cap: r.at_cap, beats_intercept_only: h.rms_fitted_stack_s < h.rms_intercept_only_s, beats_no_correction: h.rms_fitted_stack_s < h.rms_no_correction_s });
+      console.log(`    ${sp.id.padEnd(11)} ${flagSet.padEnd(18)} held-out RMS ${h.rms_fitted_stack_s.toFixed(1).padStart(7)} s  (intercept only ${h.rms_intercept_only_s.toFixed(1)})  amplitudes ${JSON.stringify(r.amplitudes_s)}`);
+    }
+  }
+  return out;
+});
+const capsLiftedSummary = Object.fromEntries(ROLLING_SETS.map((flagSet) => {
+  const set = capsLiftedRows.filter((r) => r.flag_set === flagSet);
+  return [flagSet, { splits: set.length, beats_intercept_only: set.filter((r) => r.beats_intercept_only).length,
+    rms_by_split_s: Object.fromEntries(set.map((r) => [r.split, r.held_out.rms_fitted_stack_s])) }];
+}));
+
 // Reproduction check against the record (the fitter prints RMS to 0.1 s; equality at that grain).
 let diverged = 0;
 const compareRows = (now, recorded, tag) => {
@@ -249,6 +343,8 @@ if (fs.existsSync(OUT)) {
   const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
   compareRows(rows, prev.ladder, '');
   for (const sp of SPLITS) compareRows(splits[sp.id].ladder, prev.splits && prev.splits[sp.id] && prev.splits[sp.id].ladder, `${sp.id}:`);
+  compareRows(rollingRows, prev.rolling && prev.rolling.rows, 'rolling:');
+  compareRows(capsLiftedRows, prev.caps_lifted && prev.caps_lifted.rows, 'caps-lifted:');
 } else {
   console.log('\n  (no record yet — nothing to compare)');
 }
@@ -264,12 +360,18 @@ const artifact = {
     + 'Nothing is fitted or computed outside the fitter; the shipped stack (data/deltaT-4flag-fit.json) is '
     + 'untouched. The inputs block is verified by the artifact-freshness gate on every npm run check. '
     + '`splits` carries the same ladder trained on each HALF of the record (−720..900 and 900..2017) and scored on the '
-    + 'other half (TODO B option (c)): one split is one reading. The anchor sweep is the fitter\'s own on every split.',
+    + 'other half (TODO B option (c)): one split is one reading. The anchor sweep is the fitter\'s own on every split. '
+    + '`rolling` (plan 40 §2.1) carries the rolling-origin splits — for each cut year, trained on −720..cut and scored forward, '
+    + 'and trained on cut..2017 and scored backward — for the four configurations of the record\'s table; `caps_lifted` '
+    + '(plan 40 §2.3) the three main splits for the same four sets with the three harmonic caps lifted, run on a temporary '
+    + 'copy of the fitter (the fitter itself untouched).',
   training_window: TRAIN,
   held_out_window: { year_start: win.year_start, year_end: win.year_end, step_yr: TRAIN.step_yr, n: win.n },
   summary: summaries,
   ladder: rows,
   splits,
+  rolling: { cut_years: ROLLING_CUTS, flag_sets: ROLLING_SETS, swing: SWINGS[0].id, summary: rollingSummary, rows: rollingRows },
+  caps_lifted: { substitution: CAPS_LIFTED, splits: MAIN_SPLITS.map((s) => s.id), flag_sets: ROLLING_SETS, summary: capsLiftedSummary, rows: capsLiftedRows },
   full_window_in_sample: {
     _note: 'the same configurations fitted on the fitter\'s own full window (−720..2017): in-sample closure only, no held-out block; the shipped set is all_four',
     rows: fullWindow,
