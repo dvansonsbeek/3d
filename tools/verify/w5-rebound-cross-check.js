@@ -82,7 +82,7 @@ async function main() {
   const t0 = Date.now();
   const r = spawnSync('python3', [path.join(ROOT, PY), seedPath, resultPath,
     '--myr', String(PROTOCOL.myr), '--dt-days', String(PROTOCOL.dtDays), '--delta', String(PROTOCOL.delta), '--sample-yr', String(PROTOCOL.sampleYr),
-    ...(SMOKE ? [] : ['--series', path.join(ROOT, SERIES)])],
+    ...(SMOKE ? [] : ['--series', SERIES])],   // repo-relative (the Python runs with cwd ROOT): the artifact records it as given, and check:data forbids machine-absolute paths
   { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 64 * 1024 * 1024 });
   if (r.status !== 0) { console.error(`python exited ${r.status}`); process.exit(1); }
   const result = JSON.parse(fs.readFileSync(resultPath, 'utf8'));
