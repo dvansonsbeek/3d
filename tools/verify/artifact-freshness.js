@@ -57,6 +57,8 @@ const REQUIRED = [
   'data/lod-climate-correlation-summary.json',
   // plan 38 §7.1 — the ΔT stack's withheld-era ladder (the fitter's cross-validation hook, recorded):
   'data/dt-stack-withheld-era.json',
+  // plan 39 blind spot 3 — the solar audit's 26 events tallied against Stephenson 2016's solar tables:
+  'data/solar-audit-corpus-overlap.json',
   // stamped in Phase 3 (lunar/solar sections; audit26/babylon135 still hand-recorded):
   'data/eclipse-audit-summary.json',
   // stamped at Batch D of the restatement (engine-D secular frequencies):

@@ -807,7 +807,10 @@ lunar-canon-recall — the latter three REFUSE on divergence; `--write
 --rebaseline` is the conscious re-measurement path), the ΔT stack's
 withheld-era ladder (`dt-stack-withheld-era.js` — the joint fitter's own
 cross-validation hook run over a ladder of configurations and RECORDED, ~15 s;
-plain run = reproduction check, exit 1 on divergence; §1.54), the Horizons
+plain run = reproduction check, exit 1 on divergence; §1.54), the solar
+audit's corpus overlap (`solar-audit-corpus-overlap.js` — the 26 audit events
+tallied by year against Stephenson 2016's solar tables, 7 inside the stack's
+calibration corpus; plain run = reproduction check), the Horizons
 comparison (`sun-vs-horizons.js` — the Sun tier's swap gate) and the
 panel's osculating-orbit exhibit table (`earth-osculating-wobble.js` —
 REFUSES if the lab's mean parts from the series') and the spin-axis
@@ -824,7 +827,7 @@ model reproduces a spread of nodes bit-exactly and a model loaded with the
 table reads the same drawn obliquity as one without; its check mode re-reads
 the spread, §1.44). `npm run regen:cascade`
 lists the stale generators in regeneration order; `npm run
-test:verify:list` the full classification (17 generators, 11 gates — the
+test:verify:list` the full classification (18 generators, 11 gates — the
 newest gate, `gmst-of-date.js`, reads the sidereal angle of date against its
 three referees: the non-rotating origin on the model's frames vs IAU 2006, the
 shipped angle vs the retired 1982 polynomial within its stated convention gap,

@@ -1499,6 +1499,12 @@ export const VALUES = {
       solarAudit26Alignment:  { get: alignment, render: (v) => thousands(v), note: 'derived: confirmed + off-peak' },
       solarAudit26ScanReach:  { get: scanReach, render: (v) => thousands(v), note: 'derived: alignment + regional + ΔT-regional' },
       solarAudit26Total:      { get: () => scanReach() + a26.geographic, render: (v) => thousands(v), note: 'derived rollup of the five verdict categories' },
+      // The 26-event audit tallied against Stephenson 2016's solar tables (data/solar-audit-corpus-overlap.json,
+      // tools/verify/solar-audit-corpus-overlap.js; plan 39 §2.3 blind spot 3): which audit events sit inside the
+      // corpus whose ΔT residual calibrated the millennial stack (same calendar year — the tables carry years only).
+      solarAuditEventsInStephensonSolarTables: { get: () => rd('data/solar-audit-corpus-overlap.json').summary.overlappingEvents, render: (v) => thousands(v), note: 'audit events sharing their year with a Stephenson 2016 solar row (S03/S06/S08): inside the stack\'s calibration corpus (the six Cairo records of 977–1004 and Babylon −135)' },
+      solarAuditEventsOutsideStephensonSolarTables: { get: () => rd('data/solar-audit-corpus-overlap.json').summary.outsideEvents, render: (v) => thousands(v), note: 'audit events with no Stephenson 2016 solar row in their year: outside the stack\'s calibration corpus' },
+      solarAuditEventsInStephensonSolarTablesList: { get: () => rd('data/solar-audit-corpus-overlap.json').summary.overlappingLabels.join('; '), render: (v) => String(v), note: 'the overlapping audit events by label' },
       babylon135BestGapKm:   { get: () => b135.bestGapKm, render: (v) => String(v), unit: 'km' },
       babylon135BestDeltaUT: { get: () => b135.bestDeltaUT, render: (v) => String(v) },
       babylon135FrameworkUT: { get: () => b135.frameworkUT, render: (v) => String(v) },
@@ -2592,7 +2598,29 @@ export const VALUES = {
       // Deprecated alias (plan 16: no unit label in a published key name) — one version, for the website's pin; then it goes.
       [`obliqH8Scaled${name}Kyr`]: { get: () => h8Kyr(tMa), render: (v) => Number(v).toFixed(1), unit: 'kyr', note: `deprecated alias of obliqPrecScaled${name}Kyr` },
     });
+    // The band's WIDTH at depth (plan 39 §2.3 blind spot 5): the hybrid spin integration's swing (max − min of ε)
+    // over ONE beat of date, as the obliquity beat table records it at every 1-Myr node (data/obliquity-beat-table.json,
+    // tools/verify/obliquity-beat-table.js; the API's 41-sample band instrument) — the min / median / max of that swing
+    // over the nodes within a window, since the swing is modulated on the Myr scale. The width is what the model
+    // claims at depth beside the period; the phase is not certifiable (doc 111 §1.36).
+    const beatSwing = (() => {
+      const table = () => rd('data/obliquity-beat-table.json');
+      const stats = (centreMyr, halfMyr) => {
+        const t = table(); const w = [];
+        for (let k = centreMyr - halfMyr; k <= centreMyr + halfMyr; k++) { const n = t.nodes[k - t.kMin]; w.push(n[2] - n[1]); }
+        w.sort((a, b) => a - b);
+        return { min: w[0], median: w[(w.length - 1) >> 1], max: w[w.length - 1] };
+      };
+      /** @type {Record<string, any>} */ const o = {};
+      for (const [name, c, h, label] of [['2460Ma', -2460, 25, '2.46 Ga (the nodes within ±25 Myr)'], ['1400Ma', -1400, 25, '1.4 Ga (±25 Myr)'], ['400Ma', -400, 25, '400 Ma (±25 Myr)'], ['Last10Myr', -5, 5, 'the last 10 Myr (the nodes −10 … 0 Myr)']]) {
+        for (const s of ['Min', 'Median', 'Max']) {
+          o[`obliqBeatSwing${name}${s}Deg`] = { get: () => stats(c, h)[s.toLowerCase()], render: (v) => Number(v).toFixed(2), unit: '°', note: `the obliquity band's width at depth: the hybrid spin integration's swing (max − min of ε) over one beat of date, the ${s.toLowerCase()} over the beat table's 1-Myr nodes within ${label} (data/obliquity-beat-table.json)` };
+        }
+      }
+      return o;
+    })();
     return {
+      ...beatSwing,
       ...mk('J2000', 0.000001, 'J2000'),
       ...mk('Devonian', 380, '380 Ma'),
       ...mk('200MyrFuture', -200, '+200 Myr'),

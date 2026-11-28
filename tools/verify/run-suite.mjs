@@ -40,6 +40,8 @@ const MANIFEST = [
     writes: 'data/lod-climate-correlation-summary.json (tracked; --write only)' },
   { n: 'dt-stack-withheld-era.js', class: 'generator', ms: 15000,
     writes: 'data/dt-stack-withheld-era.json (tracked; --write only — the ΔT stack\'s withheld-era ladder: the joint fitter trained on the post-CE residual alone (0..2017) and scored on −720..−10 for the full set, the four leave-one-out triples and the nested cascade, with and without the swing kicks, beside the intercept-only and no-correction baselines, plus the same ladder\'s in-sample closure on the full window; plain run = reproduction check, exit 1 on divergence)' },
+  { n: 'solar-audit-corpus-overlap.js', class: 'generator', ms: 500,
+    writes: 'data/solar-audit-corpus-overlap.json (tracked; --write only — the 26-event solar audit tallied by year against Stephenson 2016\'s solar tables S03/S06/S08: which audit events sit inside the ΔT stack\'s calibration corpus (7: the six Cairo records of 977–1004 and Babylon −135) and which do not (19); plain run = reproduction check, exit 1 on divergence; plan 39 blind spot 3)' },
   { n: 'eclipse-audit.js', class: 'generator', ms: 180000, slow: true,
     writes: 'data/eclipse-audit-summary.json (tracked; --write only, REFUSES on divergence — --rebaseline is the conscious re-measurement path)' },
   { n: 'nbody-secular.js', class: 'generator', ms: 1200000, slow: true,
