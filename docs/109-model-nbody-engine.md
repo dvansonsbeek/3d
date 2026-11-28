@@ -262,6 +262,37 @@ mode table 405.6); beside "the 405-kyr cycle" it would mislead, so it stays
 in the record with its scope stated here, and the gap on the surfaces is
 not an oversight (doc 111 §1.55).
 
+**The scope difference, derived** (`tools/explore/w5-g2-shift-attribution.py`,
+print-only; its RESULT header carries the numbers). At first order a small
+apsidal rate δⱼ added to planet j's own perihelion motion — a diagonal
+term of the Laplace–Lagrange matrix — shifts eigenfrequency g_k by the
+mode's weighted sum Δg_k = Σⱼ wⱼₖ δⱼ, with wⱼₖ = Λⱼ Aⱼₖ² / Σᵢ Λᵢ Aᵢₖ², Λⱼ =
+mⱼ √aⱼ the matrix's symmetrising weight and Aⱼₖ planet j's amplitude of
+mode k in its eccentricity vector (this engine's 20-Myr mode table). The
+rates the Newtonian run lacks are GR's per-planet advance (Mercury 0.430,
+Venus 0.086, Earth 0.038, Mars 0.014 ″/yr) and the lunar quadrupole on
+Earth's heliocentric orbit (0.067 ″/yr with the engine's effective factor
+0.8537). Nothing of REBOUND enters the prediction:
+
+| line | its mode weights (from the mode table) | predicted shift | measured, engine − REBOUND, same window |
+|---|---|---|---|
+| g₂ | Venus 0.51 · Earth 0.44 · Mercury 0.04 | +0.109 ″/yr | +0.107 ″/yr |
+| g₅ | Jupiter 0.78 · Saturn 0.17 · Uranus 0.05 | +0.0006 ″/yr | −0.001 ″/yr |
+
+So 421.6 kyr is 407.3 kyr with GR and the Moon's quadrupole taken out of
+the Venus–Earth mode and nothing else (1,296,000 / (3.182 − 0.109) =
+421.8 kyr), and the step from 407.3 to the published 405.6 is the WINDOW,
+not physics: the same series reads 407.3 over 0–4 Myr and 405.6 over
+±10 Myr, g₂ wandering 0.014 ″/yr between the two — the published period is
+a long-window value, and a measured family is shown only inside its window
+(doc 111 §1.38). The added rates are nearly mass-independent constants on
+g₂, which is why the EXPONENT — a ratio at one window — survives the scope
+difference while the absolute period does not. Rider for the next
+model-values MINOR: the generator computes this prediction from the mode
+table and records it beside the measured gap, two keys, and the paper and
+the website then carry the sentence on those keys (until then they say only
+that the second integrator is Newtonian, as the measurement was).
+
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 
 The two-engine restatement's central claim is causal: the planets the
