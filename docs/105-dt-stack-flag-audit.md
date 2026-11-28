@@ -15,9 +15,14 @@ carries) and the Core-mantle swing, measured through the authoritative
 `--joint` fit with pre-registered pass criteria.
 
 **Outcome: no flag is removed.** The shipped four-flag configuration is the best
-of every configuration tested, in-sample and out-of-sample, and the ±300/400 kyr
-taper stays. What the audit changed is the accuracy of the surrounding claims,
-not the model.
+of every configuration tested in-sample, and the ±300/400 kyr taper stays. Its
+out-of-sample standing is NOT what this audit's first run read: on the current
+model the recorded ladder (`data/dt-stack-withheld-era.json`, §4) has the full
+set failing to beat the anchor-alone baseline on the post-CE split and on most
+backward splits, and shows that what extrapolation skill the stack has belongs
+to the amplitude caps, not to the fit (plan 40's pre-registered verdict: the
+shipped set stays an in-sample description). What the audit changed is the
+accuracy of the surrounding claims, not the model.
 
 ---
 
@@ -71,20 +76,40 @@ Full −720…2017 window, `--joint`, anchors free to move:
 
 ## 4. Configuration sweep — out-of-sample
 
-Split 2 (train 0…2017 → test −720…−10), the one split whose training window
-contains the Espenak anchor era:
+The numbers below are the RECORD — `data/dt-stack-withheld-era.json`, written by
+`tools/verify/dt-stack-withheld-era.js` from the fitter's own `DT_FIT_WINDOW`
+hook on the current model (plan 38 §7.1; plan 39 phase 5; plan 40). The table
+this section first carried (the full set 85.4 s against a 223.3 s baseline,
+94–307 s for the reduced sets) was a hand-recorded run of an earlier model
+state, never re-run; it was quoted on the website for weeks and in the paper for
+a day before the record replaced it (doc 111 §1.54). A number on a page is not a
+source.
 
-| configuration | held-out RMS | intercept-only baseline | R² |
-|---|---:|---:|---:|
-| bond | 112.6 s | 264.0 s | +0.353 |
-| bond + hallstatt | 93.5 s | 262.2 s | +0.554 |
-| bond + hallstatt + jose5 | 227.4 s | 249.2 s | −1.639 |
-| bond + hallstatt + jose4 | 306.8 s | 282.3 s | −3.802 |
-| **all four (shipped)** | **85.4 s** | 223.3 s | **+0.628** |
+Split 2 (train 0…2017 → test −720…−10, <!--v:dtStackWithheldEraTestN-->72<!--/v--> samples), the one split whose
+training window contains the Espenak anchor era, with the shipped swing kicks:
 
-The shipped stack predicts the Babylonian era from post-CE data at 85 s RMS
-against a 223 s baseline. That is the strongest out-of-sample result the stack
-has.
+| configuration | held-out RMS | intercept-only baseline |
+|---|---:|---:|
+| bond | 209.7 s | 114.3 s |
+| bond + hallstatt | <!--v:dtStackWithheldEraRmsBondHallstattSeconds-->94.3<!--/v--> s | 118.0 s |
+| bond + hallstatt + jose5 (without jose4) | <!--v:dtStackWithheldEraRmsWithoutJose4Seconds-->151.5<!--/v--> s | 113.8 s |
+| bond + jose5 + jose4 (without hallstatt) | <!--v:dtStackWithheldEraRmsWithoutHallstattSeconds-->34.5<!--/v--> s | 118.0 s |
+| **all four (shipped)** | **<!--v:dtStackWithheldEraRmsFullSetSeconds-->148.8<!--/v--> s** | <!--v:dtStackWithheldEraRmsInterceptOnlySeconds-->113.7<!--/v--> s |
+
+The shipped stack does NOT beat the trend anchor alone on this split;
+<!--v:dtStackWithheldEraReducedSetsBetterThanFull-->3<!--/v--> of the seven reduced sets predict the withheld era
+better than the full set. On the record's two halves the full set beats both
+baselines forward (<!--v:dtStackWithheldEraEarlyHalfRmsFullSetSeconds-->143.9<!--/v--> against
+<!--v:dtStackWithheldEraEarlyHalfRmsInterceptOnlySeconds-->265.2<!--/v--> s) and fails backward
+(<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->730.3<!--/v--> against
+<!--v:dtStackWithheldEraLateHalfRmsInterceptOnlySeconds-->275.6<!--/v--> s); on the rolling-origin splits (one cut
+every 250 yr from −250 to 1500, forward and backward, <!--v:dtStackRollingSplitsCount-->16<!--/v--> per set) no
+configuration beats the baseline on every split — the shipped four on
+<!--v:dtStackRollingAllFourBeatsBaselineCount-->9<!--/v-->, Bond + Hallstatt on
+<!--v:dtStackRollingBondHallstattBeatsBaselineCount-->13<!--/v-->. With the three harmonic caps lifted the
+extrapolation collapses for every set (the full set
+<!--v:dtStackCapsLiftedAllFourRmsLateHalfSeconds-->16042.3<!--/v--> s on the backward half-split): the caps, not the
+fit, carry the stack's out-of-sample content.
 
 ### The CE-era century arc — the complementary out-of-sample suite
 
@@ -120,16 +145,20 @@ C add" with "what the configuration looks like at that point". The jose5-removed
 run is what exposed this, and a leave-one-out run should be standard in any
 future flag audit.
 
-### Splits that exclude the anchor era fail structurally
+### Splits that exclude the anchor era
 
-Splits 1 (train −720…1500) and 4 (train −720…900) fail for **every**
-configuration, bond-only included (bond split-1 held-out 480.9 s against a
-392.2 s intercept-only baseline). Both exclude the modern era where the Espenak
-anchor lives, so anchor selection pulls against the training data. They are
-stress tests, not verdicts on flag composition.
+This audit's first run read the forward splits (train −720…1500, train −720…900)
+as failing for every configuration. On the current model the recorded ladder
+reads them differently: trained on −720…900 the full set beats both baselines
+forward (§4 above), and across the rolling cuts the forward splits mostly pass
+while the backward ones mostly fail. The anchor sweep (USNO closure, Espenak
+1650–2017) is the fitter's own on every split, so every split carries the modern
+anchor; what a split tests is the harmonics' extrapolation across the record's
+middle.
 
-The honest conclusion from them: **the stack should not be trusted to extrapolate
-into eras that exclude its anchor.**
+The honest conclusion stands in a sharper form: **the stack should not be trusted
+to extrapolate backward beyond its fit window, and what skill it shows is the
+caps'.**
 
 ### Note on anchor scoring
 
@@ -191,10 +220,15 @@ is its record; ✓ = amplitude exceeds the 95th-percentile permutation threshold
 
 Establishes:
 
-- The shipped four-flag configuration is optimal among those tested, in-sample
-  and on the one clean out-of-sample split.
-- The flags close ΔT and extrapolate usefully backward within ~1 kyr of the fit
-  window.
+- The shipped four-flag configuration is optimal among those tested in-sample
+  (the Espenak closure and the full-window RMS).
+- The flags close ΔT in sample; the recorded ladder shows the full set
+  extrapolating forward but not backward, and no configuration beating the
+  anchor-alone baseline on every split (plan 40's rule → the shipped set is an
+  in-sample description).
+- The amplitude caps — convention constants set against the companion cycles'
+  collinearity inflation, never derived — carry what out-of-sample content the
+  stack has: lifted, every configuration's extrapolation collapses.
 - The taper width is inconsequential and the coefficients should not be touched.
 
 Does **not** establish:
@@ -202,7 +236,8 @@ Does **not** establish:
 - That the lattice periods are physically real. No flag is individually
   significant in any single record, and the separate climate correspondence
   fails its null tests — see doc 102 § "Defensible scientific position" item 7.
-- That the stack extrapolates into eras without an anchor. It does not.
+- That the stack predicts beyond its fit window. On the record it does not,
+  except forward from the early record and only with its caps in place.
 
 ## Cross-references
 

@@ -716,8 +716,9 @@ Each line names the rule; doc 111 §1.n carries the measurement.
 - **A number on a page is not a source — a test's numbers are RECORDED by the
   instrument that measures them** — the website quoted the ΔT stack's
   withheld-era test (85 s against 94–307 s, 223 s with no correction) for
-  weeks, the paper for a day, and no artifact, script or doc in either repo
-  produced the numbers; run on the current model the fitter's own
+  weeks, the paper for a day, and the only source was doc 105's hand-recorded
+  table of an earlier model state, never re-run (no artifact or script
+  produced the numbers); run on the current model the fitter's own
   cross-validation hook reads 148.8 s for the full set against 113.7 s for the
   trend anchor alone and 131.1 s with no correction, with three of seven
   reduced sets better than the full one (34.5 s without Hallstatt). The
