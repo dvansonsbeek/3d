@@ -726,6 +726,16 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   keys, and the stack's out-of-sample standing is stated as the open item it
   is. Before quoting a website number anywhere, find the artifact that made
   it; where there is none, make one. (§1.54)
+- **A key that is right for a RATIO and wrong as an ABSOLUTE line is recorded,
+  never quoted — and the record says why** — the REBOUND leg of the 405-kyr
+  exponent keys its own beat period, 421.6 kyr (Newtonian point masses: no
+  GR, no lunar quadrupole, no asteroids — W5's scope, right for the exponent,
+  which agrees at 1.160 vs 1.153), where the banked series reads 407.3 over
+  the same window and the surfaces say 405.6; five of its ten keys appear on
+  no surface, and the reason stands in the artifact's `physics_scope`, doc 109
+  §14 and the commit, so the gap is never read as an oversight. A layout
+  change is accepted by MEASURING it against the previous PDF, not by its
+  rationale (the `adjustbox` conversion moved one table of 27). (§1.55)
 
 ---
 

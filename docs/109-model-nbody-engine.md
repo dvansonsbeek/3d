@@ -252,7 +252,15 @@ extractor was proved on a synthetic signal with La2004's lines before the
 integrator was blamed for anything. The μ(2.48 Ga) = 1.00 ± 0.07 bound is
 still quoted through the first-order slope; adopting the measured one
 (±0.061) is the owner's decision, no longer blocked on a second source. The
-from-scratch second-order derivation stays unwritten.
+from-scratch second-order derivation stays unwritten. One number in that
+artifact is recorded and quoted nowhere BY DESIGN: the REBOUND run's own
+beat period at λ = 1, 421.6 kyr (`p405ReboundPeriodKyr`). It is a Newtonian
+point-mass value — no GR, no lunar quadrupole, no asteroids — right for the
+mass-scaling RATIO the leg measures and wrong as a value of the 405-kyr
+cycle (the banked series reads 407.3 kyr over the same window, the 20-Myr
+mode table 405.6); beside "the 405-kyr cycle" it would mislead, so it stays
+in the record with its scope stated here, and the gap on the surfaces is
+not an oversight (doc 111 §1.55).
 
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 
