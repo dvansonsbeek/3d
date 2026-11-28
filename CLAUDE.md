@@ -812,7 +812,12 @@ splits — the post-CE record and each half — and RECORDED, ~35 s;
 plain run = reproduction check, exit 1 on divergence; §1.54), the solar
 audit's corpus overlap (`solar-audit-corpus-overlap.js` — the 26 audit events
 tallied by year against Stephenson 2016's solar tables, 7 inside the stack's
-calibration corpus; plain run = reproduction check), the Horizons
+calibration corpus; plain run = reproduction check), the 405-kyr period's
+solar-mass exponent in a SECOND integrator (`w5-rebound-cross-check.js` —
+REBOUND WHFast on the campaign's J2000 seed at λ = 1 ∓ 1 %, Earth's g₂ and g₅
+by an independent windowed projection, the beat's exponent against W5's
+single-source 1.153; ~25 min; `--smoke` 0.3 Myr; plain run = reproduction
+check), the Horizons
 comparison (`sun-vs-horizons.js` — the Sun tier's swap gate) and the
 panel's osculating-orbit exhibit table (`earth-osculating-wobble.js` —
 REFUSES if the lab's mean parts from the series') and the spin-axis
@@ -829,7 +834,7 @@ model reproduces a spread of nodes bit-exactly and a model loaded with the
 table reads the same drawn obliquity as one without; its check mode re-reads
 the spread, §1.44). `npm run regen:cascade`
 lists the stale generators in regeneration order; `npm run
-test:verify:list` the full classification (18 generators, 11 gates — the
+test:verify:list` the full classification (19 generators, 11 gates — the
 newest gate, `gmst-of-date.js`, reads the sidereal angle of date against its
 three referees: the non-rotating origin on the model's frames vs IAU 2006, the
 shipped angle vs the retired 1982 polynomial within its stated convention gap,

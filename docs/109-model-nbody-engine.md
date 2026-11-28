@@ -227,12 +227,32 @@ while its measured M⁰ share is 10.1 %. So the analytic route brackets
 (1.000 < exponent ≤ 1.167) and the dynamical measurement places the
 value inside the bracket; it cannot replace the measurement.
 
-**Status**: single-source at full precision (this engine), analytically
-bracketed (above); the μ(2.48 Ga) = 1.00 ± 0.07 bound stays quoted
-through the conservative first-order slope (the measured exponent would
-tighten it to ±0.061). Full adoption awaits a true independent leg — a
-from-scratch second-order derivation, or an external integration at
-better than 1-significant-figure precision.
+**Status**: TWO-source since the REBOUND leg (`tools/verify/w5-rebound-cross-check.js`
+→ `data/w5-rebound-cross-check.json`, the registry's `p405MassExponentRebound`):
+the campaign's J2000 seed at λ = 0.99 / 1 / 1.01 M☉ — the adiabatic image
+of the state, positions ÷ λ and velocities × λ, so a·M, e, i and every
+phase are preserved (W5 verified the adiabat in flight; here it is
+imposed) — integrated by REBOUND WHFast (corrector 11, dt 4 d, 4 Myr each),
+Earth's g₂ and g₅ read by an independent Hann-windowed projection (not the
+campaign's NAFF), the beat's exponent by central difference: **1.160**,
+against this engine's 1.153 ± 0.002 — inside the ±0.01 the generator
+records and inside the analytic bracket; g₅'s mass-independent share
+12.4 % (W5 11.7 %), g₂'s exponent 0.995. The absolute lines differ by
+SCOPE, as they must: over the same 0–4 Myr window the banked series (GR,
+the Earth–Moon quadrupole, the three asteroids) reads g₂ 7.439 ″/yr where
+the Newtonian point-mass run reads 7.332, while g₅ agrees to 2e-4 — GR
+and the lunar quadrupole each add a few hundredths of ″/yr to Earth's own
+apsidal rate, which the Venus–Earth mode inherits and Jupiter's g₅ does
+not; W5 measured the exponent Newton-only too, so the ratio comparison is
+like for like. Two lessons from the build: a bare golden-section maximiser
+on a windowed projection walks to the search window's edge when the window
+is shorter than the line spacing (the 0.3-Myr smoke run put both lines at
+exactly +0.40 ″/yr) — grid first, then refine, and refuse an edge; and the
+extractor was proved on a synthetic signal with La2004's lines before the
+integrator was blamed for anything. The μ(2.48 Ga) = 1.00 ± 0.07 bound is
+still quoted through the first-order slope; adopting the measured one
+(±0.061) is the owner's decision, no longer blocked on a second source. The
+from-scratch second-order derivation stays unwritten.
 
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 

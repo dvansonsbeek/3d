@@ -1505,6 +1505,26 @@ export const VALUES = {
       solarAuditEventsInStephensonSolarTables: { get: () => rd('data/solar-audit-corpus-overlap.json').summary.overlappingEvents, render: (v) => thousands(v), note: 'audit events sharing their year with a Stephenson 2016 solar row (S03/S06/S08): inside the stack\'s calibration corpus (the six Cairo records of 977–1004 and Babylon −135)' },
       solarAuditEventsOutsideStephensonSolarTables: { get: () => rd('data/solar-audit-corpus-overlap.json').summary.outsideEvents, render: (v) => thousands(v), note: 'audit events with no Stephenson 2016 solar row in their year: outside the stack\'s calibration corpus' },
       solarAuditEventsInStephensonSolarTablesList: { get: () => rd('data/solar-audit-corpus-overlap.json').summary.overlappingLabels.join('; '), render: (v) => String(v), note: 'the overlapping audit events by label' },
+      // The 405-kyr period's solar-mass exponent in a SECOND integrator (data/w5-rebound-cross-check.json,
+      // tools/verify/w5-rebound-cross-check.js — REBOUND WHFast on the campaign's J2000 seed at λ = 1 ∓ δ, an
+      // independent frequency extractor; TODO B after plan 40): the independent leg of W5's single-source
+      // P405 ∝ M^−1.153 (doc 109 §14), which falsification leg 3 quotes through the first-order slope until two-source.
+      ...(() => {
+        const w5 = () => rd('data/w5-rebound-cross-check.json');
+        const signed3 = (v) => (v < 0 ? '−' : '+') + Math.abs(Number(v)).toFixed(3);
+        return {
+          p405MassExponentRebound: { get: () => w5().exponents.beat_g2_minus_g5, render: (v) => Number(v).toFixed(3), note: 'd ln(g₂ − g₅)/d ln M☉ in REBOUND WHFast (P405 ∝ M☉^−this), by central difference over λ = 1 ∓ δ on the adiabatic image of the J2000 seed' },
+          p405MassExponentEngine: { get: () => w5().engine_reference.beat_exponent, render: (v) => Number(v).toFixed(3), note: 'the framework\'s own WH engine\'s W5 measurement (doc 109 §14), the reference the REBOUND leg is read against' },
+          p405MassExponentEngineSigma: { get: () => w5().engine_reference.sigma, render: (v) => Number(v).toFixed(3), note: 'W5\'s spread between its two ramp amplitudes' },
+          p405MassExponentReboundMinusEngine: { get: () => w5().agreement.difference, render: signed3, note: 'the REBOUND exponent minus the engine\'s' },
+          p405MassExponentReboundAgrees: { get: () => (w5().agreement.within_tolerance ? 'yes' : 'no'), render: (v) => String(v), note: `is the REBOUND exponent within ±${0.01} of the engine's (the tolerance the generator records)` },
+          p405MassExponentReboundSpanMyr: { get: () => w5().protocol.span_myr, render: (v) => Number(v).toFixed(1), unit: 'Myr', note: 'the REBOUND leg\'s window per solar mass' },
+          p405MassExponentReboundDeltaPct: { get: () => 100 * w5().protocol.delta, render: (v) => Number(v).toFixed(0), unit: '%', note: 'the REBOUND leg\'s solar-mass step on either side of M☉' },
+          p405ReboundPeriodKyr: { get: () => w5().runs.find((r) => r.lambda === 1).beat_period_kyr, render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the g₂ − g₅ beat period REBOUND reads at λ = 1 on the same J2000 seed (the engine\'s is earthDeepBeatPeriodKyr)' },
+          gFiveMassIndependentShareReboundPct: { get: () => 100 * w5().exponents.g5_mass_independent_share, render: (v) => Number(v).toFixed(1), unit: '%', note: 'g₅\'s mass-independent (second-order) share as REBOUND reads it, 1 − d ln g₅/d ln M☉ (W5: 11.7 %)' },
+          gTwoMassExponentRebound: { get: () => w5().exponents.g2, render: (v) => Number(v).toFixed(4), note: 'd ln g₂/d ln M☉ in REBOUND (first order predicts exactly 1)' },
+        };
+      })(),
       babylon135BestGapKm:   { get: () => b135.bestGapKm, render: (v) => String(v), unit: 'km' },
       babylon135BestDeltaUT: { get: () => b135.bestDeltaUT, render: (v) => String(v) },
       babylon135FrameworkUT: { get: () => b135.frameworkUT, render: (v) => String(v) },
