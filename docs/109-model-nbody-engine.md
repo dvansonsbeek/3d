@@ -227,7 +227,30 @@ while its measured M⁰ share is 10.1 %. So the analytic route brackets
 (1.000 < exponent ≤ 1.167) and the dynamical measurement places the
 value inside the bracket; it cannot replace the measurement.
 
-**Status**: TWO-source since the REBOUND leg (`tools/verify/w5-rebound-cross-check.js`
+**The record is a generator's (plan 42).** The exponents above were W5's
+explore run, typed into this section and, as `const ENGINE = { beat_exponent:
+1.153, … }`, into the REBOUND generator (doc 111 §1.54's second case). Since
+plan 42 the engine's measurement is `tools/verify/w5-mass-exponents.js
+--write` → `data/w5-mass-exponents.json`: W5's protocol on the WH engine for
+the NEWTONIAN system and the REAL one (the 1PN term and the Earth–Moon
+quadrupole on, both reading the ramped GM☉), at δ = 1 % and 0.5 % each — eight
+8.5-Myr integrations in parallel (~3.4 h), NAFF per window, the controlled
+ratio; the plain run re-derives every exponent from the recorded frequencies
+(0.06 s). It reads **<!--v:p405MassExponentEngine-->1.153<!--/v--> ±
+<!--v:p405MassExponentEngineSigma-->0.002<!--/v-->** for the Newtonian
+system (W5's 1.153 ± 0.002 reproduced; g₂
+<!--v:gTwoMassExponentEngineNewtonian-->0.9960<!--/v-->, g₅
+<!--v:gFiveMassExponentEngineNewtonian-->0.8827<!--/v-->) and
+**<!--v:p405MassExponentRealSystem-->1.262<!--/v--> ±
+<!--v:p405MassExponentRealSystemSigma-->0.002<!--/v-->** for the real one
+(the δ = 1 % run reproduces the explore run's 1.2630 bit for bit; g₂
+<!--v:gTwoMassExponentRealSystem-->1.0455<!--/v-->, g₅
+<!--v:gFiveMassExponentRealSystem-->0.8830<!--/v-->). The registry reads the
+record (`p405MassExponentEngine`, `p405MassExponentRealSystem`, the g lines,
+the first-order prediction, the μ bounds below); nothing in this section is
+typed any more except the history.
+
+**The Newtonian leg's second integrator** (`tools/verify/w5-rebound-cross-check.js`
 → `data/w5-rebound-cross-check.json`, the registry's `p405MassExponentRebound`):
 the campaign's J2000 seed at λ = 0.99 / 1 / 1.01 M☉ — the adiabatic image
 of the state, positions ÷ λ and velocities × λ, so a·M, e, i and every
@@ -249,9 +272,8 @@ on a windowed projection walks to the search window's edge when the window
 is shorter than the line spacing (the 0.3-Myr smoke run put both lines at
 exactly +0.40 ″/yr) — grid first, then refine, and refuse an edge; and the
 extractor was proved on a synthetic signal with La2004's lines before the
-integrator was blamed for anything. The μ(2.48 Ga) = 1.00 ± 0.07 bound is
-still quoted through the first-order slope; adopting the measured one
-(±0.061) is the owner's decision, no longer blocked on a second source. The
+integrator was blamed for anything. The μ(2.48 Ga) bound is quoted through
+the first-order slope (the three slopes' bounds are keyed below); the
 from-scratch second-order derivation stays unwritten. One number in that
 artifact is recorded and quoted nowhere BY DESIGN: the REBOUND run's own
 beat period at λ = 1, 421.6 kyr (`p405ReboundPeriodKyr`). It is a Newtonian
@@ -300,49 +322,90 @@ prediction, composed at first order from the mode table and W5's Newtonian
 exponents (`w5-g2-shift-attribution.py`, written before the run): the
 g₂ − g₅ beat responds as M^1.258 (the Newtonian composition 1.161), g₂ as
 M^1.044 (plan 04's GR-only 1.035), g₅ unchanged at M^0.883; a result outside
-±0.02 on the beat is a finding about the composition. The measurement is
-`tools/explore/w5-gm-ramp-full-physics.mjs` — W5's exact protocol (the
-ramp, the twin, NAFF) with gr: true and the lunar quadrupole on, both
-reading the ramped GM☉ in flight (the frozen W5 script is superseded, not
-edited, by the explore folder's rule).
+±0.02 on the beat is a finding about the composition. The first measurement
+was `tools/explore/w5-gm-ramp-full-physics.mjs` (2026-11-29, ~4 h: W5's exact
+protocol with gr: true and the lunar quadrupole on, both reading the ramped
+GM☉ in flight — the frozen W5 script superseded, not edited, by the explore
+folder's rule): beat 1.2630, g₂ 1.0458, g₅ 0.8829. The generator reproduces
+it bit for bit at δ = 1 % and records the full set:
 
-**The measurement (the run of 2026-11-29, ~4 h: the 8.5-Myr ramp run, its
-constant-mass twin, NAFF with eight terms on each 4-Myr window; the dumps
-and mode tables `w5-full-*.local.json` beside the script, gitignored).** The
-controlled response R = (f₁/f₀)_ramp ÷ (f₁/f₀)_twin at δ = 1 %, the exponent
-ln R / ln(1 − δ); the adiabatic invariant a·M held to 1e-6 (Jupiter 1e-5) on
-the windowed means:
-
-| mode (planet it leads on) | f(W0) ″/yr | exponent, full physics | Newtonian (W5) | first-order prediction |
+| mode (planet it leads on) | f(W0) ″/yr | exponent, real system (generator, δ = 1 %) | Newtonian (generator) | first-order prediction |
 |---|---|---|---|---|
-| g₂ (Venus) | 7.437873 | 1.0458 | 0.995 (REBOUND; GR-only 1.035, plan 04) | 1.044 |
-| g₅ (Jupiter) | 4.257586 | 0.8829 | 0.883 | 0.883 |
-| g₂ − g₅ beat | 3.180287 (407.51 kyr) | **1.2630** | 1.153 ± 0.002 (REBOUND 1.160) | **1.258 ± 0.02** |
-| g₁ (Mercury) | 5.607650 | 1.1571 | — | — |
-| g₃ (Mars) | 17.558190 | 1.0909 | — | — |
-| g₆ (Saturn) | 28.245121 | 0.8990 | — | — |
-| g₈ (Neptune) | 0.674346 | 0.9459 | — | — |
+| g₂ (Venus) | 7.437873 | 1.0458 (0.5 %: 1.0452) | 0.9962 (REBOUND 0.9953; GR-only 1.035, plan 04) | 1.040 on the measured Newtonian g₂ (1.044 on W5's typed 1.000) |
+| g₅ (Jupiter) | 4.257586 | 0.8829 (0.5 %: 0.8832) | 0.8825 | 0.883 |
+| g₂ − g₅ beat | 3.180287 (407.51 kyr) | **1.2630 (0.5 %: 1.2612; mean 1.262 ± 0.002)** | 1.1538 / 1.1523 (mean 1.153 ± 0.002; REBOUND 1.160) | **1.249** (the frozen instrument's **1.258**) |
+| g₁ (Mercury) | 5.607650 | 1.1571 | 0.988 | — |
+| g₃ (Mars) | 17.558190 | 1.0909 | 0.991 (g₄-led) | — |
+| g₆ (Saturn) | 28.245121 | 0.8990 | 0.899 | — |
+| g₈ (Neptune) | 0.674346 | 0.9459 | 0.946 | — |
 
-The beat's exponent lands 0.005 from the pre-registered value, inside the
-±0.02 that was named as the finding's threshold; g₂ and g₅ land 0.002 and
-0.000 from theirs. So the first-order composition — the mode's Λ-weighted
-eigenvector sum over the per-planet GR advances and the lunar quadrupole,
-each scaling as M⁴ — accounts for the whole difference between the
-Newtonian exponent and the real system's, and the two-source Newtonian
-agreement (1.153 / 1.160) and the real-system 1.263 are one consistent
-record: the 405-kyr period's response to the Sun's mass is M^−1.263 for the
-system that has GR and a Moon, M^−1.153 for point masses. The Newtonian
-exponent stays what the surfaces quote, said to be the Newtonian system's,
-until the rider below keys the real-system value from a generator.
-Consequence for leg 3: in the safe direction — the μ(2.48 Ga) bound is
-quoted through the first-order slope, the most conservative of the three,
-and the steeper real slope tightens it (±0.07 on the first-order slope,
-±0.061 on the Newtonian 1.153, ±0.055 on the measured 1.263); as a
-statement of physics the paper's "responds as M^−1.153" is the Newtonian
-system's response and says so. Rider for the
-next model-values MINOR: the generator computes the g₂-shift prediction from
-the mode table and records it beside the measured gap, and the full-physics
-exponent is keyed from its record, so the surfaces carry both on keys.
+**Two first-order predictions, one composition.** The frozen instrument
+composed on W5's TYPED Newtonian exponents (g₂ 1.000, g₅ 0.883) and read
+1.258; the generator composes the same Λ-weighted sum on the exponents it
+measures in the same run (g₂ 0.996) and reads
+<!--v:p405MassExponentRealSystemPredictedFirstOrder-->1.249<!--/v--> — the
+0.004 of Newtonian g₂ is 0.009 of beat. The measured
+<!--v:p405MassExponentRealSystem-->1.262<!--/v--> sits
+<!--v:p405MassExponentRealSystemMinusPredicted-->+0.013<!--/v--> above the
+generator's prediction and 0.004 above the frozen one, inside the ±0.02
+either way: the composition accounts for the difference between the
+Newtonian exponent and the real system's to second order, where the
+remainder lives (the g₂ shift's own response reads M^4.4 against the
+first-order M⁴; the predicted shift
+<!--v:gTwoShiftPredictedFirstOrderArcsecPerYr-->+0.1087<!--/v--> ″/yr, the
+measured <!--v:gTwoShiftMeasuredArcsecPerYr-->+0.1066<!--/v-->).
+
+**The real system's second integrator — plan 42 rule R1 FAILED, a finding.**
+The REBOUND leg gained a full-physics variant (REBOUNDx 4.4.1 on REBOUND
+4.5.1: `gr_potential`, its own 1PN potential of the central mass, and
+`gravitational_harmonics` with J2 on the Earth–Moon particle such that
+J2·R² = q̃ a_M² f / 2 — the orbit-averaged Earth–Moon quadrupole in J2 form,
+axis the ecliptic normal; each force self-tested on a two-body orbit against
+the analytic rate before the runs, ratios
+<!--v:reboundxGrSelfTestRatio-->0.9991<!--/v--> and
+<!--v:reboundxLunarQuadrupoleSelfTestRatio-->1.0001<!--/v-->, refused beyond
+1 %). The rule, written before the run: the REBOUND real-system beat exponent
+against the engine's, |Δ| ≤ 0.01 as the Newtonian leg; agreement makes the
+real-system exponent two-source and licenses leg 3 on it, a disagreement is
+a finding about one integrator's added terms and leg 3 stays on the
+first-order slope. Measured: at λ = 1 the full-physics lines agree with the
+engine's banked series to 0.0006 ″/yr (g₂ 7.4379 against 7.4386, the beat
+period <!--v:p405ReboundPeriodRealSystemKyr-->407.4<!--/v--> against
+407.3 kyr — the added forces are right at the anchor), but across λ = 1 ∓ 1 %
+REBOUND reads **<!--v:p405MassExponentRealSystemRebound-->1.211<!--/v-->**
+for the beat (g₂ 1.0203, g₅ 0.8774),
+<!--v:p405MassExponentRealSystemReboundMinusEngine-->−0.051<!--/v--> from
+the engine's 1.262: the g₂ shift the added terms carry grows as λ^2.75 in
+REBOUND and as λ^4.4 in the engine, where first order says λ⁴. Two
+diagnoses done, from the outside in: (i) on a two-body orbit under the same
+adiabatic image REBOUNDx's two forces scale as λ^4.003 and λ^4.001 — the
+forces' mass dependence is not it; (ii) the engine's own dumps read with
+REBOUND's Hann extractor instead of NAFF give g₂ 1.044 for the real system
+(NAFF 1.046) — the extractor is not it (though the same swap moves g₅ by
+0.01 and the beat by 0.017, so the beat's reading is extractor-dependent at
+the size of the Newtonian legs' agreement, now recorded). What remains is
+the nine-body integration itself: how WHFast's unsynchronised stepping
+(`safe_mode = 0`, corrector 11) applies an extra force in a Jacobi chain is
+the open candidate, under test with `safe_mode = 1` (an order of magnitude
+slower). Until it is explained the real system's exponent is ONE-source —
+the engine's — and leg 3 keeps the first-order slope.
+
+**The bound, keyed.** The Kuruman count-bracket inversion (Lantink et al.
+2024: the Klein Naute Shale 2484.6 ± 0.34 Ma and the 212-m shale
+2476.9 ± 1.0 Ma, 2σ, bracketing the authors' 19 long-eccentricity cycles —
+<!--v:muAt2480CountBracketDurationMyr-->7.7<!--/v--> ±
+<!--v:muAt2480CountBracketDurationSigmaMyr-->0.53<!--/v--> Myr, P_le
+<!--v:muAt2480CountBracketPeriodKyr-->405.3<!--/v--> kyr) is in the same
+generator, from its cited inputs: μ = (P₄₀₅/P_le)^{1/x}, σ_μ = μ (σ_P/P_le)/x.
+At the first-order slope **μ(2.48 Ga) =
+<!--v:muAt2480FirstOrder-->1.00<!--/v--> ±
+<!--v:muAt2480FirstOrderSigma-->0.069<!--/v-->** — what every surface quotes,
+on keys now (the pages had typed ±0.07); at the Newtonian slope
+± <!--v:muAt2480NewtonianSigma-->0.060<!--/v-->, at the real system's
+± <!--v:muAt2480RealSystemSigma-->0.054<!--/v--> (the pages had typed 0.061
+and 0.055). Leg 3 reads "405.6 kyr / μ^1.153" with the exponent said to be
+the Newtonian system's; the move to the real system's slope waits on a second
+source that agrees.
 
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 

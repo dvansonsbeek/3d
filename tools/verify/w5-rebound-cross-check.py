@@ -17,6 +17,18 @@ extractor, not the campaign's NAFF. The beat g₂ − g₅ is the 405-kyr metron
 exponent d ln(g₂ − g₅)/d ln M by central difference is the quantity under test (the engine read
 1.153 ± 0.002; first order says exactly 1; the analytic bracket is 1.000–1.167).
 
+THE FULL-PHYSICS VARIANT (plan 42 B, --physics full): the same protocol with the two terms the
+Newtonian scope leaves out, in REBOUNDx's OWN implementations — `gr_potential` (its 1PN potential,
+c from the chain) and `gravitational_harmonics` with J2 on the Earth–Moon particle such that
+J2·R² = q̃ a_M² f / 2, the orbit-averaged Earth–Moon quadrupole in J2 form (symmetry axis the
+simulation's z = the ecliptic normal, which the Moon's node averages to; q̃ = m_E m_M/(m_E + m_M)²,
+f the engine's calibrated effective factor, both from the seed). Under adiabatic mass loss both
+terms scale as M⁴, so the real system's exponent is steeper than the Newtonian one (doc 109 §14);
+this is its second integrator, read against the engine's own full-physics measurement
+(data/w5-mass-exponents.json). Before the planetary runs a two-body Sun–Earth self-test measures
+each force's apsidal rate against the analytic value the engine's terms carry — 3GMn/(c²a(1−e²))
+and (3/4) n q̃ (a_M/a)² f — and REFUSES beyond 1 % (plan 42 §1 R3).
+
 Units: REBOUND with G = 1, masses as GM in km³/s², positions km, velocities km/s, time s.
 """
 import argparse
@@ -29,9 +41,68 @@ import rebound
 
 YEAR_S = 365.25 * 86400.0                      # the Julian year in SI seconds (definitional)
 RAD_S_TO_ARCSEC_YR = YEAR_S * (180.0 / math.pi) * 3600.0
+SELF_TEST_TOLERANCE = 0.01
 
 
-def integrate(seed, lam, myr, dt_days, sample_yr):
+def attach_full_physics(sim, seed, i_earth):
+    """REBOUNDx's 1PN potential on the Sun's field and the Earth–Moon quadrupole as J2 on Earth."""
+    import reboundx
+    rebx = reboundx.Extras(sim)
+    gr = rebx.load_force('gr_potential')
+    rebx.add_force(gr)
+    gr.params['c'] = seed['speedOfLightKmS']
+    quad = rebx.load_force('gravitational_harmonics')
+    rebx.add_force(quad)
+    lq = seed['lunarQuadrupole']
+    sim.particles[i_earth].params['J2'] = lq['qTilde'] * lq['effectiveFactor'] / 2.0
+    sim.particles[i_earth].params['R_eq'] = lq['aEmKm']
+    return rebx, reboundx.__version__
+
+
+def force_self_test(seed, dt_days):
+    """Two-body Sun–Earth: each added force's apsidal rate against the analytic rate (″/yr)."""
+    gm = seed['gmSun']
+    earth = next(b for b in seed['bodies'] if b['name'] == 'earth')
+    a = 149597870.7
+    e = 0.0167
+    n = math.sqrt(gm / a ** 3)
+    lq = seed['lunarQuadrupole']
+    analytic = {
+        'gr': 3 * gm / (seed['speedOfLightKmS'] ** 2 * a * (1 - e * e)) * n * RAD_S_TO_ARCSEC_YR,
+        'lunar_quadrupole': 0.75 * n * lq['qTilde'] * (lq['aEmKm'] / a) ** 2 * lq['effectiveFactor'] * RAD_S_TO_ARCSEC_YR,
+    }
+    out = {}
+    for kind in ('gr', 'lunar_quadrupole'):
+        sim = rebound.Simulation()
+        sim.G = 1.0
+        sim.add(m=gm)
+        sim.add(m=earth['gm'], a=a, e=e, pomega=0.3)
+        sim.move_to_com()
+        import reboundx
+        rebx = reboundx.Extras(sim)
+        if kind == 'gr':
+            f = rebx.load_force('gr_potential'); rebx.add_force(f); f.params['c'] = seed['speedOfLightKmS']
+        else:
+            f = rebx.load_force('gravitational_harmonics'); rebx.add_force(f)
+            sim.particles[1].params['J2'] = lq['qTilde'] * lq['effectiveFactor'] / 2.0
+            sim.particles[1].params['R_eq'] = lq['aEmKm']
+        sim.integrator = 'whfast'
+        sim.ri_whfast.safe_mode = 0
+        sim.ri_whfast.corrector = 11
+        sim.dt = dt_days * 86400.0
+        ts = np.linspace(0.0, 20000.0 * YEAR_S, 201)
+        pom = []
+        for t in ts:
+            sim.integrate(t, exact_finish_time=0)
+            pom.append(sim.particles[1].orbit(primary=sim.particles[0]).pomega)
+        rate = np.polyfit(ts / YEAR_S, np.unwrap(pom), 1)[0] * (180.0 / math.pi) * 3600.0
+        out[kind] = {'measured_arcsec_per_yr': float(rate), 'analytic_arcsec_per_yr': analytic[kind], 'ratio': float(rate / analytic[kind])}
+    out['tolerance'] = SELF_TEST_TOLERANCE
+    out['passed'] = all(abs(out[k]['ratio'] - 1) <= SELF_TEST_TOLERANCE for k in ('gr', 'lunar_quadrupole'))
+    return out
+
+
+def integrate(seed, lam, myr, dt_days, sample_yr, physics='newtonian'):
     sim = rebound.Simulation()
     sim.G = 1.0
     sim.add(m=seed['gmSun'] * lam)
@@ -41,11 +112,12 @@ def integrate(seed, lam, myr, dt_days, sample_yr):
         v = [x * lam for x in b['v']]
         sim.add(m=b['gm'], x=r[0], y=r[1], z=r[2], vx=v[0], vy=v[1], vz=v[2])
     sim.move_to_com()
+    i_earth = 1 + names.index('earth')
+    extras = attach_full_physics(sim, seed, i_earth) if physics == 'full' else None   # the Extras object must outlive the integration
     sim.integrator = 'whfast'
     sim.ri_whfast.safe_mode = 0
     sim.ri_whfast.corrector = 11
     sim.dt = dt_days * 86400.0
-    i_earth = 1 + names.index('earth')
     n = int(round(myr * 1e6 / sample_yr))
     t_s = np.empty(n)
     z = np.empty(n, dtype=complex)
@@ -56,6 +128,7 @@ def integrate(seed, lam, myr, dt_days, sample_yr):
         t_s[k] = sim.t
         z[k] = o.e * np.exp(1j * (o.Omega + o.omega))
         a_km[k] = o.a
+    del extras
     return t_s, z, a_km
 
 
@@ -121,8 +194,20 @@ def main():
     ap.add_argument('--sample-yr', type=float, default=400.0)
     ap.add_argument('--half-width', type=float, default=0.4, help='search half-width around each nominal line, ″/yr')
     ap.add_argument('--series', default=None, help="the engine's banked secular series (data/nbody-secular-series.json): Earth's z over the SAME window through the SAME extractor, for a like-for-like reading")
+    ap.add_argument('--physics', default='newtonian', choices=['newtonian', 'full'], help="'newtonian' = point masses (W5's scope); 'full' = REBOUNDx gr_potential + the Earth–Moon quadrupole as J2 on Earth")
     args = ap.parse_args()
     seed = json.load(open(args.seed, encoding='utf-8'))
+
+    self_test = None
+    reboundx_version = None
+    if args.physics == 'full':
+        import reboundx
+        reboundx_version = reboundx.__version__
+        self_test = force_self_test(seed, args.dt_days)
+        print(f"  force self-test (two-body, 20 kyr): GR ratio {self_test['gr']['ratio']:.4f}, lunar quadrupole ratio {self_test['lunar_quadrupole']['ratio']:.4f} (tolerance ±{SELF_TEST_TOLERANCE})", file=sys.stderr)
+        if not self_test['passed']:
+            print('  REFUSED: an added force does not reproduce its analytic apsidal rate within tolerance', file=sys.stderr)
+            sys.exit(2)
 
     engine_same_window = None
     if args.series:
@@ -145,7 +230,7 @@ def main():
     lambdas = [1.0 - args.delta, 1.0, 1.0 + args.delta]
     runs = []
     for lam in lambdas:
-        t_s, z, a_km = integrate(seed, lam, args.myr, args.dt_days, args.sample_yr)
+        t_s, z, a_km = integrate(seed, lam, args.myr, args.dt_days, args.sample_yr, args.physics)
         centres = {k: v * lam for k, v in seed['searchCentresArcsecPerYr'].items()}   # first order: g ∝ M
         lines = extract_lines(t_s, z, centres, args.half_width)
         beat = lines['g2']['arcsecPerYr'] - lines['g5']['arcsecPerYr']
@@ -164,11 +249,17 @@ def main():
         return math.log(f(hi) / f(lo)) / math.log(hi['lambda'] / lo['lambda'])
     result = {
         'protocol': {
-            'integrator': 'REBOUND WHFast, corrector 11, safe_mode 0', 'rebound_version': rebound.__version__,
+            'integrator': 'REBOUND WHFast, corrector 11, safe_mode 0', 'rebound_version': rebound.__version__, 'reboundx_version': reboundx_version,
+            'physics': args.physics,
+            'added_forces': None if args.physics == 'newtonian' else {
+                'gr': "REBOUNDx gr_potential (its own 1PN potential of the central mass), c = %.3f km/s" % seed['speedOfLightKmS'],
+                'lunar_quadrupole': "REBOUNDx gravitational_harmonics: J2 on the Earth–Moon particle with J2·R² = q̃ a_M² f / 2 (q̃ %.6g, a_M %.2f km, f %.4f) — the orbit-averaged Earth–Moon quadrupole in J2 form, axis the ecliptic normal" % (seed['lunarQuadrupole']['qTilde'], seed['lunarQuadrupole']['aEmKm'], seed['lunarQuadrupole']['effectiveFactor']),
+            },
             'dt_days': args.dt_days, 'span_myr': args.myr, 'sample_yr': args.sample_yr, 'delta': args.delta,
-            'bodies': [b['name'] for b in seed['bodies']], 'state': 'the adiabatic image of the J2000 seed at each lambda (r/lambda, v*lambda; a*M invariant)',
+            'bodies': [b['name'] for b in seed['bodies']], 'state': 'the adiabatic image of the J2000 seed at each lambda (r/lambda, v*lambda; a*M invariant; the Earth–Moon quadrupole\'s a_M fixed, as in the engine)',
             'lines': 'Hann-windowed projection maximised within ±%.2f ″/yr of the first-order scaled nominal, strongest first, Gram–Schmidt removal' % args.half_width,
         },
+        'force_self_test': self_test,
         'runs': runs,
         'engine_same_window': engine_same_window,
         'exponents': {

@@ -59,7 +59,9 @@ const REQUIRED = [
   'data/dt-stack-withheld-era.json',
   // plan 39 blind spot 3 — the solar audit's 26 events tallied against Stephenson 2016's solar tables:
   'data/solar-audit-corpus-overlap.json',
-  // TODO B after plan 40 — the 405-kyr period's solar-mass exponent in a second integrator (REBOUND):
+  // plan 42 — the 405-kyr period's solar-mass exponents measured by the engine itself, both systems (the REBOUND leg's reference):
+  'data/w5-mass-exponents.json',
+  // TODO B after plan 40 — the 405-kyr period's solar-mass exponent in a second integrator (REBOUND), both systems since plan 42:
   'data/w5-rebound-cross-check.json',
   // stamped in Phase 3 (lunar/solar sections; audit26/babylon135 still hand-recorded):
   'data/eclipse-audit-summary.json',

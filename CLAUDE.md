@@ -731,7 +731,7 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   exponent keys its own beat period, 421.6 kyr (Newtonian point masses: no
   GR, no lunar quadrupole, no asteroids — W5's own Newtonian scope: the two
   Newtonian exponents agree, 1.160 vs 1.153, while the REAL system's is
-  steeper — 1.263 measured against a pre-registered 1.258, both missing
+  steeper — 1.262 ± 0.002 measured against a pre-registered 1.258, both missing
   terms scaling as M⁴, the 1 + 3f rule, doc 109 §14),
   where the banked series reads 407.3 over the same window and the surfaces
   say 405.6; five of its ten keys appear on
@@ -739,6 +739,20 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   §14 and the commit, so the gap is never read as an oversight. A layout
   change is accepted by MEASURING it against the previous PDF, not by its
   rationale (the `adjustbox` conversion moved one table of 27). (§1.55)
+- **A pre-registered agreement rule that fails is a FINDING, recorded as such,
+  and diagnosed from the outside in** — plan 42 made the 405-kyr exponents a
+  generator's record (`w5-mass-exponents.js`: the engine's 1.153 had reached
+  the registry as a typed constant, §1.54) and gave the real system's
+  exponent a second integrator under a rule written first (|Δ| ≤ 0.01 → leg 3
+  moves to the real slope). REBOUNDx reads 1.211 against the engine's 1.262,
+  with the λ = 1 lines agreeing to 0.0006 ″/yr: the added forces scale as
+  λ^4.00 on a two-body orbit and the engine's dumps read with REBOUND's
+  extractor keep 1.044 for g₂, so neither the forces nor the reading — the
+  nine-body integration's handling of an extra force is the open candidate.
+  The real system's exponent is ONE-source, leg 3 keeps the first-order slope,
+  and the bound is a key (1.00 ± 0.069) where every surface had typed ±0.07;
+  the beat's reading is extractor-dependent at 0.017 (g₅), the size of the
+  Newtonian legs' agreement. (§1.56)
 
 ---
 
@@ -826,11 +840,17 @@ plain run = reproduction check, exit 1 on divergence; §1.54), the solar
 audit's corpus overlap (`solar-audit-corpus-overlap.js` — the 26 audit events
 tallied by year against Stephenson 2016's solar tables, 7 inside the stack's
 calibration corpus; plain run = reproduction check), the 405-kyr period's
-solar-mass exponent in a SECOND integrator (`w5-rebound-cross-check.js` —
-REBOUND WHFast on the campaign's J2000 seed at λ = 1 ∓ 1 %, Earth's g₂ and g₅
-by an independent windowed projection, the beat's exponent against W5's
-single-source 1.153; ~25 min; `--smoke` 0.3 Myr; plain run = reproduction
-check), the Horizons
+solar-mass exponents measured by the engine itself (`w5-mass-exponents.js
+--write`, ~3.4 h: W5's protocol — the in-flight GM☉ ramp between two 4-Myr
+windows, the constant-mass twin, NAFF — for the Newtonian AND the real
+system at δ = 1 % and 0.5 %, eight parallel integrations; the first-order
+prediction from the mode table and the Kuruman count-bracket μ(2.48 Ga) at
+each slope; plain run = consistency check, 0.06 s; §1.54) and the same
+exponents in a SECOND integrator (`w5-rebound-cross-check.js` — REBOUND
+WHFast on the campaign's J2000 seed at λ = 1 ∓ 1 %, Newtonian and with
+REBOUNDx's 1PN and J2-form lunar quadrupole, Earth's g₂ and g₅ by an
+independent windowed projection, each read against the engine's record;
+~1.2 h; `--smoke` 0.3 Myr; plain run = reproduction check), the Horizons
 comparison (`sun-vs-horizons.js` — the Sun tier's swap gate) and the
 panel's osculating-orbit exhibit table (`earth-osculating-wobble.js` —
 REFUSES if the lab's mean parts from the series') and the spin-axis
@@ -847,7 +867,7 @@ model reproduces a spread of nodes bit-exactly and a model loaded with the
 table reads the same drawn obliquity as one without; its check mode re-reads
 the spread, §1.44). `npm run regen:cascade`
 lists the stale generators in regeneration order; `npm run
-test:verify:list` the full classification (19 generators, 11 gates — the
+test:verify:list` the full classification (20 generators, 11 gates — the
 newest gate, `gmst-of-date.js`, reads the sidereal angle of date against its
 three referees: the non-rotating origin on the model's frames vs IAU 2006, the
 shipped angle vs the retired 1982 polynomial within its stated convention gap,
@@ -893,8 +913,10 @@ derivation history and the retired fourth leg: doc 111 §3):
    *improvement* fails too; the Mesoproterozoic 1.8–2.6σ gap to Zhou 2024's
    precession constants is the stated open discrepancy).
 3. **Two-expansions μ-consistency** — the rock-measured long-eccentricity
-   period tracks 405.6 kyr / μ^1.153 under the measured solar-mass history
-   (μ(2.48 Ga) = 1.00 ± 0.07).
+   period tracks 405.6 kyr / μ^1.153 (the NEWTONIAN system's measured
+   exponent, two-source; the real system's 1.262 is one-source, §1.56) under
+   the measured solar-mass history (μ(2.48 Ga) = 1.00 ± 0.069 on the
+   first-order slope, the record's Kuruman count-bracket inversion).
 
 ## Skills
 
