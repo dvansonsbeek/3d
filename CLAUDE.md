@@ -731,7 +731,8 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   exponent keys its own beat period, 421.6 kyr (Newtonian point masses: no
   GR, no lunar quadrupole, no asteroids — W5's own Newtonian scope: the two
   Newtonian exponents agree, 1.160 vs 1.153, while the REAL system's is
-  steeper, both missing terms scaling as M⁴ — the 1 + 3f rule, doc 109 §14),
+  steeper — 1.263 measured against a pre-registered 1.258, both missing
+  terms scaling as M⁴, the 1 + 3f rule, doc 109 §14),
   where the banked series reads 407.3 over the same window and the surfaces
   say 405.6; five of its ten keys appear on
   no surface, and the reason stands in the artifact's `physics_scope`, doc 109

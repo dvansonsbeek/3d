@@ -304,12 +304,42 @@ M^1.044 (plan 04's GR-only 1.035), g₅ unchanged at M^0.883; a result outside
 `tools/explore/w5-gm-ramp-full-physics.mjs` — W5's exact protocol (the
 ramp, the twin, NAFF) with gr: true and the lunar quadrupole on, both
 reading the ramped GM☉ in flight (the frozen W5 script is superseded, not
-edited, by the explore folder's rule); its result is recorded below when
-the run completes. Consequence for leg 3: none in the safe direction — the
-μ(2.48 Ga) bound is quoted through the first-order slope, the most
-conservative of the three, and a steeper real slope tightens it (±0.07 →
-±0.061 → about ±0.056); as a statement of physics the paper's "responds as
-M^−1.153" is the Newtonian system's response and now says so. Rider for the
+edited, by the explore folder's rule).
+
+**The measurement (the run of 2026-11-29, ~4 h: the 8.5-Myr ramp run, its
+constant-mass twin, NAFF with eight terms on each 4-Myr window; the dumps
+and mode tables `w5-full-*.local.json` beside the script, gitignored).** The
+controlled response R = (f₁/f₀)_ramp ÷ (f₁/f₀)_twin at δ = 1 %, the exponent
+ln R / ln(1 − δ); the adiabatic invariant a·M held to 1e-6 (Jupiter 1e-5) on
+the windowed means:
+
+| mode (planet it leads on) | f(W0) ″/yr | exponent, full physics | Newtonian (W5) | first-order prediction |
+|---|---|---|---|---|
+| g₂ (Venus) | 7.437873 | 1.0458 | 0.995 (REBOUND; GR-only 1.035, plan 04) | 1.044 |
+| g₅ (Jupiter) | 4.257586 | 0.8829 | 0.883 | 0.883 |
+| g₂ − g₅ beat | 3.180287 (407.51 kyr) | **1.2630** | 1.153 ± 0.002 (REBOUND 1.160) | **1.258 ± 0.02** |
+| g₁ (Mercury) | 5.607650 | 1.1571 | — | — |
+| g₃ (Mars) | 17.558190 | 1.0909 | — | — |
+| g₆ (Saturn) | 28.245121 | 0.8990 | — | — |
+| g₈ (Neptune) | 0.674346 | 0.9459 | — | — |
+
+The beat's exponent lands 0.005 from the pre-registered value, inside the
+±0.02 that was named as the finding's threshold; g₂ and g₅ land 0.002 and
+0.000 from theirs. So the first-order composition — the mode's Λ-weighted
+eigenvector sum over the per-planet GR advances and the lunar quadrupole,
+each scaling as M⁴ — accounts for the whole difference between the
+Newtonian exponent and the real system's, and the two-source Newtonian
+agreement (1.153 / 1.160) and the real-system 1.263 are one consistent
+record: the 405-kyr period's response to the Sun's mass is M^−1.263 for the
+system that has GR and a Moon, M^−1.153 for point masses. The Newtonian
+exponent stays what the surfaces quote, said to be the Newtonian system's,
+until the rider below keys the real-system value from a generator.
+Consequence for leg 3: in the safe direction — the μ(2.48 Ga) bound is
+quoted through the first-order slope, the most conservative of the three,
+and the steeper real slope tightens it (±0.07 on the first-order slope,
+±0.061 on the Newtonian 1.153, ±0.055 on the measured 1.263); as a
+statement of physics the paper's "responds as M^−1.153" is the Newtonian
+system's response and says so. Rider for the
 next model-values MINOR: the generator computes the g₂-shift prediction from
 the mode table and records it beside the measured gap, and the full-physics
 exponent is keyed from its record, so the surfaces carry both on keys.
