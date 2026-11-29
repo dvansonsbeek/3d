@@ -190,6 +190,36 @@ Beyond ~10 kyr the stack is under 0.1 % of ΔT and never exceeds ~±420 s
 absolute. Narrowing the taper would change nothing measurable while costing a
 refit and a reship. **The taper width is a safety choice, not a derived value.**
 
+### The periods are fixed in years, and that is the right form either way
+
+The four periods are constants in `CONFIG.cycles`, applied at full strength to
+±300 kyr and zero beyond ±400 kyr, with no epoch dependence and no solar-mass
+scaling; the "structural" notes beside them are the record of the retired
+divisor reading, not a live derivation. The question whether they SHOULD move
+in time has one answer for both readings of what they are. If they are
+planetary-configuration periods (the Jose 178.7 yr is nine Jupiter–Saturn
+synodic periods; the shipped four sit within 0.1–0.4 % of 36, 45, 74 and 122
+synodic periods — a coincidence table, not evidence, since any period lands
+within half a 19.9-yr unit of some multiple), they are combinations of mean
+motions, which have no secular drift in the averaged problem; the only slow
+change is the solar-mass stretch of every heliocentric period (Driver 2,
+∝ M⁻²: 4e-8 over the taper's window, 4e-4 over 4.5 Gyr), and the Great
+Inequality modulates the conjunctions' phase, not their mean period. A
+planetary period is constant to 1e-7 on the stack's window. If they are
+something else — solar-activity or climate cycles, or in-sample structure —
+nothing says they should move either. So a fixed period is the correct form,
+and what is not established is the IDENTIFICATION (plan 39: numerically close,
+not established), never the constancy. Deriving them from the engine's own
+mean motions times an integer would reopen the integer-ratio reading plan 09
+retired, and the project's rule stands: physics, not number-matching.
+
+The orbital physics measured to second order in the mass-scaling campaign
+(doc 109 §14: the g₂/g₅ secular modes, their GR and lunar-quadrupole shares)
+does not reach this band at all — the secular modes live at 10⁴–10⁵ yr and
+Earth's rotation feels them only through insolation — so the stack's periods
+stand or fall on Earth-internal evidence (the core–mantle route, the C watch
+item), not on the planets.
+
 ### Per-flag archive support
 
 From the retired cross-archive scan at the four shipped periods (the script
