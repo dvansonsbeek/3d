@@ -285,13 +285,34 @@ the Venus–Earth mode and nothing else (1,296,000 / (3.182 − 0.109) =
 not physics: the same series reads 407.3 over 0–4 Myr and 405.6 over
 ±10 Myr, g₂ wandering 0.014 ″/yr between the two — the published period is
 a long-window value, and a measured family is shown only inside its window
-(doc 111 §1.38). The added rates are nearly mass-independent constants on
-g₂, which is why the EXPONENT — a ratio at one window — survives the scope
-difference while the absolute period does not. Rider for the next
-model-values MINOR: the generator computes this prediction from the mode
-table and records it beside the measured gap, two keys, and the paper and
-the website then carry the sentence on those keys (until then they say only
-that the second integrator is Newtonian, as the measurement was).
+(doc 111 §1.38).
+
+**The added rates are NOT mass-independent — a correction of this
+section's first version, which said they were.** Under adiabatic solar
+mass loss a ∝ 1/M, so n ∝ M², and both terms scale as M⁴: GR's advance as
+(GM)^{3/2} a^{−5/2}, the lunar quadrupole's as n (a_M/a)² with a_M fixed.
+That is this record's own rule — plan 04's table: a mode with a 1PN share f
+scales as M^{1+3f}, g₂ measured 1.035 with GR alone against 1.000 without.
+So the Newtonian exponent W5 and REBOUND agree on (1.153 / 1.160) is the
+exponent of the NEWTONIAN system; the two agree with each other, not with
+nature, and the REAL system's exponent is steeper. Pre-registered
+prediction, composed at first order from the mode table and W5's Newtonian
+exponents (`w5-g2-shift-attribution.py`, written before the run): the
+g₂ − g₅ beat responds as M^1.258 (the Newtonian composition 1.161), g₂ as
+M^1.044 (plan 04's GR-only 1.035), g₅ unchanged at M^0.883; a result outside
+±0.02 on the beat is a finding about the composition. The measurement is
+`tools/explore/w5-gm-ramp-full-physics.mjs` — W5's exact protocol (the
+ramp, the twin, NAFF) with gr: true and the lunar quadrupole on, both
+reading the ramped GM☉ in flight (the frozen W5 script is superseded, not
+edited, by the explore folder's rule); its result is recorded below when
+the run completes. Consequence for leg 3: none in the safe direction — the
+μ(2.48 Ga) bound is quoted through the first-order slope, the most
+conservative of the three, and a steeper real slope tightens it (±0.07 →
+±0.061 → about ±0.056); as a statement of physics the paper's "responds as
+M^−1.153" is the Newtonian system's response and now says so. Rider for the
+next model-values MINOR: the generator computes the g₂-shift prediction from
+the mode table and records it beside the measured gap, and the full-physics
+exponent is keyed from its record, so the surfaces carry both on keys.
 
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 

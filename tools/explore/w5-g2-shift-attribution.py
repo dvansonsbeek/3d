@@ -29,9 +29,18 @@ RESULT (2026-11-29, on the current mode table and constants):
          predicted shift +0.0006 ″/yr  |   measured −0.001 ″/yr
     So 421.6 kyr IS 407.3 kyr with GR and the Moon's quadrupole taken out of the Venus–Earth mode:
     1,296,000 / (3.182 − 0.109) = 422 kyr. The step from 407.3 to the published 405.6 is the window
-    (g2 wanders 0.014 ″/yr between a 4-Myr window and the 20-Myr mean), not physics. The added rates
-    are nearly mass-independent constants on g2, which is why the mass-scaling EXPONENT — a ratio —
-    survives the scope difference while the absolute period does not.
+    (g2 wanders 0.014 ″/yr between a 4-Myr window and the 20-Myr mean), not physics.
+
+    THE ADDED RATES ARE NOT MASS-INDEPENDENT (a first version of this header said so — wrong). Under
+    adiabatic solar mass loss a ∝ 1/M, so n ∝ M², and both terms scale as M⁴: GR's advance as
+    (GM)^{3/2} a^{-5/2}, the lunar quadrupole's as n (a_M/a)² with a_M fixed. That is the record's own
+    rule for a mode with a 1PN share f, exponent 1 + 3f (plan 04 table; g2 measured 1.035 with GR on
+    against 1.000 without). So the Newtonian exponent W5 and REBOUND agree on (1.153 / 1.160) is the
+    exponent of the Newtonian system; the REAL system's is steeper. PRE-REGISTERED PREDICTION for the
+    full-physics W5 run (GR + the lunar quadrupole on, the same ramp protocol), composed at first order
+    from the engine's own numbers (see main()): the g2 − g5 beat exponent ≈ 1.26 (the Newtonian 1.16
+    plus 3 f₂ g₂/(g₂ − g₅) with f₂ ≈ 1.5 %), g2's own exponent ≈ 1.044, g5's unchanged at ≈ 0.88.
+    A measurement outside ±0.02 of that is a finding about the composition, not a confirmation.
 
 Usage:  python3 tools/explore/w5-g2-shift-attribution.py
 """
@@ -110,8 +119,24 @@ def main():
     beat_n = unit['beat_arcsec_per_yr']
     beat_e = same['beat_arcsec_per_yr']
     pred_g2, _ = predicted_shift(7.452, rates)
+    pred_g5, _ = predicted_shift(4.257, rates)
     print(f'beat: REBOUND {beat_n:.4f} ″/yr = {1296000 / beat_n / 1000:.1f} kyr; engine same window {beat_e:.4f} = {1296000 / beat_e / 1000:.1f} kyr; '
           f'engine minus the predicted g2 shift {1296000 / (beat_e - pred_g2) / 1000:.1f} kyr')
+
+    # The pre-registered prediction for the FULL-physics exponent (GR + lunar quadrupole on), composed at
+    # first order: the Newtonian parts scale with W5's measured exponents (g2 1.000, g5 1 − 0.117), the
+    # added rates as M⁴ (the 1 + 3f rule). Long-window values (the 20-Myr mode table) for the lines.
+    g2_full = 7.4524; g5_full = 4.2574
+    e2_newton, e5_newton = 1.000, 1.0 - 0.117
+    g2_newton = g2_full - pred_g2
+    g5_newton = g5_full - pred_g5
+    d_beat_newton = e2_newton * g2_newton - e5_newton * g5_newton
+    d_beat_full = e2_newton * g2_newton + 4 * pred_g2 - (e5_newton * g5_newton + 4 * pred_g5)
+    exp_newton = d_beat_newton / (g2_newton - g5_newton)
+    exp_full = d_beat_full / (g2_full - g5_full)
+    exp_g2_full = (e2_newton * g2_newton + 4 * pred_g2) / g2_full
+    print(f'\nPRE-REGISTERED prediction for the full-physics W5 run: beat exponent {exp_full:.3f} (Newtonian composition {exp_newton:.3f}; W5 measured 1.153, REBOUND 1.160); '
+          f'g2 exponent {exp_g2_full:.3f} (plan 04 measured 1.035 with GR alone); g5 unchanged at {e5_newton:.3f}. Tolerance ±0.02 on the beat.')
 
 
 if __name__ == '__main__':
