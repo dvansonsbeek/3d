@@ -220,6 +220,47 @@ Earth's rotation feels them only through insolation — so the stack's periods
 stand or fall on Earth-internal evidence (the core–mantle route, the C watch
 item), not on the planets.
 
+The identification was then tested rather than argued (plan 41;
+`tools/explore/planetary-beat-dictionary-null.mjs`, its record
+`planetary-beat-dictionary-null.local.json` beside it, gitignored). The rule
+was written before the run: a stack of four periods drawn from the
+Jupiter–Saturn dictionary (P_JS = 19.858 yr from the chain's own input
+periods) survives only if it beats the anchor-alone baseline out of sample on
+EVERY one of the withheld-era ladder's three splits AND sits below the 5th
+percentile of a matched random null on every split; in-sample improvement
+counts for nothing, and the amplitudes are fitted as the shipped stack's are
+(no mechanism supplies an amplitude law, so the test is of the dictionary's
+predictive power, not of a channel). The caps are tied to the fitter's slots,
+so every candidate keeps the shipped structure (the second-longest period in
+the uncapped slot); with that rule the shipped set reproduces the ladder's
+held-out numbers exactly, which validated the instrument. Held-out RMS in
+seconds, post-CE / early-half / late-half (the candidate's own anchor-alone
+baseline in brackets, as the ladder computes it):
+
+| candidate | periods (yr) | held-out RMS (s) | beats anchor on every split | below null p05 on every split |
+|---|---|---|---|---|
+| shipped (reference) | 1,465.9 · 2,429.8 · 897.5 · 715.5 | 148.8 (113.7) / 143.9 (265.2) / 730.3 (275.6) | no | — |
+| snapped onto 36/45/74/122 × P_JS | 714.9 · 893.6 · 1,469.5 · 2,422.7 | 149.5 (113.6) / 146.4 (270.1) / 772.1 (272.3) | no | no |
+| the Jose comb literally, 4–7 × Jose | 714.9 · 893.6 · 1,072.3 · 1,251.1 | 556.8 (297.5) / 273.7 (245.8) / 667.9 (375.8) | no | no |
+| the Jose harmonics nearest the shipped, 4/5/8/13 × Jose | 714.9 · 893.6 · 1,429.8 · 2,323.4 | 170.6 (114.7) / 141.7 (231.2) / 762.3 (275.9) | no | no |
+| greedy over every k × P_JS, k = 25..150 | 1,409.9 · 1,151.8 · 794.3 · 2,283.7 | 129.8 (117.1) / 75.7 (229.6) / 661.8 (295.2) | no | no |
+| null for the fixed sets: 200 random four-period sets, 700–2,500 yr | — | p05 177.2 / 115.5 / 240.7; p50 315.1 / 273.3 / 548.1 | 2 of 200 | — |
+| null for the greedy set: 10 random dictionaries of 126 periods, 500–3,000 yr, greedy-selected the same way | — | best 109.3 / 38.7 / 170.3; p50 282.4 / 188.7 / 709.6 | 1 of 10 | — |
+
+Every candidate failed on both counts; the hypothesis is falsified on this
+record. The nulls say why the coincidence table looked like evidence: one of
+ten RANDOM dictionaries, greedy-selected exactly like the planetary one, read
+109 / 39 / 170 s — better than every planetary candidate on every split — and
+two of 200 random four-period sets beat the anchor on all three splits. A
+dictionary of 126 periods in a 2,500-yr band is dense enough that forward
+selection finds a set that fits the in-sample window from any of them; the
+Jupiter–Saturn multiples carry no advantage over a random set of the same
+density, out of sample or in. No model, surface or formula changes; the
+periods stay fixed constants with the identification unestablished, and any
+future claim for a planetary period in this band starts from a MECHANISM
+that carries a configuration into Earth's rotation at seconds of ΔT, never
+from a period match.
+
 ### Per-flag archive support
 
 From the retired cross-archive scan at the four shipped periods (the script
