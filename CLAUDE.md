@@ -747,8 +747,13 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   moves to the real slope). REBOUNDx reads 1.211 against the engine's 1.262,
   with the λ = 1 lines agreeing to 0.0006 ″/yr: the added forces scale as
   λ^4.00 on a two-body orbit and the engine's dumps read with REBOUND's
-  extractor keep 1.044 for g₂, so neither the forces nor the reading — the
-  nine-body integration's handling of an extra force is the open candidate.
+  extractor keep 1.044 for g₂, so neither the forces nor the reading; the
+  engine's own twin shows the real system's g₂ wandering 0.018 ″/yr between
+  4-Myr windows with no mass change (40× the Newtonian) — 0.24 of exponent,
+  which W5's twin removes and REBOUND's central difference over separate
+  runs cannot: R1 asked a resolution that instrument did not have, and the
+  second integrator needs the ramp-and-twin protocol itself (measure an
+  instrument's resolution on the quantity BEFORE writing its tolerance).
   The real system's exponent is ONE-source, leg 3 keeps the first-order slope,
   and the bound is a key (1.00 ± 0.069) where every surface had typed ±0.07;
   the beat's reading is extractor-dependent at 0.017 (g₅), the size of the

@@ -383,12 +383,21 @@ forces' mass dependence is not it; (ii) the engine's own dumps read with
 REBOUND's Hann extractor instead of NAFF give g₂ 1.044 for the real system
 (NAFF 1.046) — the extractor is not it (though the same swap moves g₅ by
 0.01 and the beat by 0.017, so the beat's reading is extractor-dependent at
-the size of the Newtonian legs' agreement, now recorded). What remains is
-the nine-body integration itself: how WHFast's unsynchronised stepping
-(`safe_mode = 0`, corrector 11) applies an extra force in a Jacobi chain is
-the open candidate, under test with `safe_mode = 1` (an order of magnitude
-slower). Until it is explained the real system's exponent is ONE-source —
-the engine's — and leg 3 keeps the first-order slope.
+the size of the Newtonian legs' agreement, now recorded); (iii) the engine's own
+full-physics TWIN shows what the REBOUND protocol lacks: read on 4-Myr
+windows, the real system's g₂ line wanders 0.018 ″/yr from one window to
+the next with no mass change at all (the Newtonian g₂ 0.0005 — with GR on,
+g₁ sits 1.4 ″/yr from g₂, inside two Hann lobe widths), which is 0.24 of
+exponent at δ = 1 %. W5's protocol removes that wander by the twin;
+REBOUND's central difference over three separate constant-mass runs cannot,
+so its real-system reading carries an uncertainty of order 0.1 and R1, as
+written, asked a resolution the instrument did not have — the Newtonian
+leg's agreement stands because the Newtonian line is forty times quieter.
+The real system's exponent is ONE-source until the second integrator runs
+the ramp-and-twin protocol itself (the next plan; ~1.5 h of runs); leg 3
+keeps the first-order slope. (A `safe_mode = 1` re-run was started on the
+integration hypothesis and stopped: more than ten times slower, and no
+longer the candidate.)
 
 **The bound, keyed.** The Kuruman count-bracket inversion (Lantink et al.
 2024: the Klein Naute Shale 2484.6 ± 0.34 Ma and the 212-m shale
