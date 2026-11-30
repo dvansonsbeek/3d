@@ -467,11 +467,18 @@ leg 3 moves to the real system's slope.
 generator, from its cited inputs: μ = (P₄₀₅/P_le)^{1/x}, σ_μ = μ (σ_P/P_le)/x.
 At the first-order slope **μ(2.48 Ga) =
 <!--v:muAt2480FirstOrder-->1.00<!--/v--> ±
-<!--v:muAt2480FirstOrderSigma-->0.069<!--/v-->** — what every surface quotes,
-on keys now (the pages had typed ±0.07); at the Newtonian slope
+<!--v:muAt2480FirstOrderSigma-->0.069<!--/v-->** — the conservative band,
+quoted beside the bound on every surface (the pages had typed ±0.07 before
+it was keyed); at the Newtonian slope
 ± <!--v:muAt2480NewtonianSigma-->0.060<!--/v-->, at the real system's
 ± <!--v:muAt2480RealSystemSigma-->0.054<!--/v--> (the pages had typed 0.061
-and 0.055). Leg 3 reads "405.6 kyr / μ^<!--v:p405MassExponentRealSystem-->1.262<!--/v-->"
+and 0.055). The window each band closes at 2σ is keyed too: a Sun heavier
+than today by more than
+<!--v:muAt2480RealSystemExcludedAbovePct-->11<!--/v--> % at 2.48 Ga is
+excluded on the real system's slope,
+<!--v:muAt2480FirstOrderExcludedAbovePct-->14<!--/v--> % on the first-order
+one (the surfaces had typed the first-order 14 % beside the real-system
+band until plan 44's follow-up). Leg 3 reads "405.6 kyr / μ^<!--v:p405MassExponentRealSystem-->1.262<!--/v-->"
 on the real system's slope since plan 44 — two-source on the record's own
 instrument — and quotes **μ(2.48 Ga) = <!--v:muAt2480RealSystem-->1.00<!--/v--> ±
 <!--v:muAt2480RealSystemSigma-->0.054<!--/v-->**, the first-order and the

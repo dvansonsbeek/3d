@@ -1595,6 +1595,8 @@ export const VALUES = {
           muAt2480NewtonianSigma: { get: () => me().mu_at_2480_ma.newtonian.sigma, render: (v) => Number(v).toFixed(3), note: 'its 1σ at the Newtonian slope' },
           muAt2480RealSystem: { get: () => me().mu_at_2480_ma.real_system.mu, render: (v) => Number(v).toFixed(2), note: 'μ(2.48 Ga) at the REAL system\'s measured slope — the physical statement leg 3 carries once the real-system exponent is two-source (plan 44 R1″: the REBOUND run read by the engine\'s own NAFF against the engine\'s record; p405MassExponentRealSystemReboundAgrees)' },
           muAt2480RealSystemSigma: { get: () => me().mu_at_2480_ma.real_system.sigma, render: (v) => Number(v).toFixed(3), note: 'its 1σ at the real system\'s slope: the steeper response maps the same rock uncertainty onto a narrower μ band' },
+          muAt2480RealSystemExcludedAbovePct: { get: () => (me().mu_at_2480_ma.real_system.mu + 2 * me().mu_at_2480_ma.real_system.sigma - 1) * 100, render: (v) => String(Math.round(v)), unit: '%', note: 'the massive-young-Sun window the bound closes at 2σ on the real system\'s slope: a Sun heavier than today by more than this at 2.48 Ga is excluded (μ + 2σ − 1; the surfaces had typed the first-order band\'s 14 %)' },
+          muAt2480FirstOrderExcludedAbovePct: { get: () => (me().mu_at_2480_ma.first_order.mu + 2 * me().mu_at_2480_ma.first_order.sigma - 1) * 100, render: (v) => String(Math.round(v)), unit: '%', note: 'the same at the first-order slope — the conservative window' },
         };
       })(),
       babylon135BestGapKm:   { get: () => b135.bestGapKm, render: (v) => String(v), unit: 'km' },
