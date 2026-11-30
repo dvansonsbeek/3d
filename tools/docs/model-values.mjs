@@ -1602,6 +1602,45 @@ export const VALUES = {
           muAt2480RealSystemSigmaWithPercentBeatDrift: { get: () => { const r = me().mu_at_2480_ma.real_system; const d = r.mu * 0.01 / r.exponent; return Math.hypot(r.sigma, d); }, render: (v) => Number(v).toFixed(3), note: 'the same with the literature\'s saturated per-cent-class Gyr drift (Zeebe & Lantink 2024, a 1 % shift of the beat): one unit in the last place wider than the band' },
         };
       })(),
+      // The 405-kyr mass exponent from its ORDER STRUCTURE (data/w6-mass-order-scan.json, tools/verify/w6-mass-order-scan.js,
+      // plan 45): every planetary mass × ε at fixed GM☉ (ε 0.5 … 1.25, one 4 Myr/ε window per cell), both systems, the engine's
+      // NAFF; the quadratic fit f(ε) = a₀ + a₁ε + a₂ε² of every line separates its M⁴ / M¹ / M⁰ parts and PREDICTS the solar-mass
+      // exponent with no ramp, (4a₀ + a₁)/(a₀ + a₁ + a₂). The plan STOPPED on its pre-registered resolution rule R0 (the beat's
+      // quadratic-vs-cubic spread ≤ 0.010 per system; read 0.023 / 0.015 — a difference of two lines inherits their resolution
+      // scaled by the line-to-beat ratio, doc 111 §1.57), so the beat predictions are a RECORD beside the ramp record and license
+      // nothing on the surfaces; the per-line exponents, the order shares and the added-rate intercept (R3, R4) stand at their own
+      // resolution.
+      ...(() => {
+        const os = () => rd('data/w6-mass-order-scan.json');
+        const signed3 = (v) => (v < 0 ? '−' : '+') + Math.abs(Number(v)).toFixed(3);
+        const signed4 = (v) => (v < 0 ? '−' : '+') + Math.abs(Number(v)).toFixed(4);
+        const yesNo = (b) => (b ? 'yes' : 'no');
+        return {
+          p405MassExponentOrderStructureNewtonian: { get: () => os().verdicts.newtonian.beat_vs_ramp.predicted, render: (v) => Number(v).toFixed(3), note: 'd ln(g₂ − g₅)/d ln M☉ for the NEWTONIAN system PREDICTED from the order structure of the two lines (the planetary-mass scan at fixed GM☉, no ramp): (4a₀ + a₁)/(a₀ + a₁ + a₂) on the quadratic fit of the beat in ε — a record beside the ramp measurement, not a second route (R0 failed, doc 111 §1.57)' },
+          p405MassExponentOrderStructureRealSystem: { get: () => os().verdicts.full.beat_vs_ramp.predicted, render: (v) => Number(v).toFixed(3), note: 'the same for the REAL system (the 1PN term and the Earth–Moon quadrupole on, both ε-independent)' },
+          p405MassExponentOrderStructureNewtonianMinusMeasured: { get: () => os().verdicts.newtonian.beat_vs_ramp.difference, render: signed3, note: 'the order-structure prediction minus the ramp record (p405MassExponentEngine), Newtonian — inside the scan\'s own spread, which the rule rejected' },
+          p405MassExponentOrderStructureRealSystemMinusMeasured: { get: () => os().verdicts.full.beat_vs_ramp.difference, render: signed3, note: 'the same for the real system against p405MassExponentRealSystem' },
+          p405MassExponentOrderStructureNewtonianAgrees: { get: () => yesNo(os().verdicts.newtonian.beat_vs_ramp.pass), render: (v) => String(v), note: 'is plan 45\'s R1 met (the Newtonian control: the resolution rule R0 AND the prediction within σ_W5 + 2σ_fit of the ramp record) — no: R0 failed, so R1 is not decided' },
+          p405MassExponentOrderStructureRealSystemAgrees: { get: () => yesNo(os().verdicts.full.beat_vs_ramp.pass), render: (v) => String(v), note: 'is plan 45\'s R2 met (the real system by the same formula) — no: R0 failed, so R2 is not decided' },
+          p405MassExponentOrderStructureResolutionNewtonian: { get: () => os().verdicts.newtonian.r0_resolution.sigma_fit, render: (v) => Number(v).toFixed(3), note: 'σ_fit, the scan\'s own resolution on the Newtonian beat exponent: |x(quadratic) − x(cubic)|, the fourth parameter\'s leverage on four ε points (an interpolation, not a fit)' },
+          p405MassExponentOrderStructureResolutionRealSystem: { get: () => os().verdicts.full.r0_resolution.sigma_fit, render: (v) => Number(v).toFixed(3), note: 'the same for the real system' },
+          p405MassExponentOrderStructureResolutionMax: { get: () => os().verdicts.newtonian.r0_resolution.max, render: (v) => Number(v).toFixed(3), note: 'plan 45\'s pre-registered R0: the beat\'s σ_fit at most this per system, read before any comparison' },
+          p405MassExponentOrderStructureResolutionMet: { get: () => yesNo(os().verdicts.newtonian.r0_resolution.pass && os().verdicts.full.r0_resolution.pass), render: (v) => String(v), note: 'is R0 met for both systems — no: the plan stopped with the scan recorded (more ε points are a new plan)' },
+          gTwoMassExponentOrderStructureNewtonian: { get: () => os().systems.newtonian.g2.quadratic.predicted_exponent, render: (v) => Number(v).toFixed(4), note: 'd ln g₂/d ln M☉ predicted from g₂\'s order structure, Newtonian (the ramp record: gTwoMassExponentEngineNewtonian)' },
+          gTwoMassExponentOrderStructureNewtonianResolution: { get: () => os().systems.newtonian.g2.resolution, render: (v) => Number(v).toFixed(4), note: 'its quadratic-vs-cubic spread' },
+          gFiveMassExponentOrderStructureNewtonian: { get: () => os().systems.newtonian.g5.quadratic.predicted_exponent, render: (v) => Number(v).toFixed(4), note: 'd ln g₅/d ln M☉ predicted from g₅\'s order structure, Newtonian (the ramp record: gFiveMassExponentEngineNewtonian) — the line IS resolved: the second-order (M⁰) share of Jupiter\'s mode' },
+          gFiveMassExponentOrderStructureNewtonianResolution: { get: () => os().systems.newtonian.g5.resolution, render: (v) => Number(v).toFixed(4), note: 'its quadratic-vs-cubic spread' },
+          gTwoMassExponentOrderStructureRealSystem: { get: () => os().systems.full.g2.quadratic.predicted_exponent, render: (v) => Number(v).toFixed(4), note: 'd ln g₂/d ln M☉ predicted from g₂\'s order structure, real system (the ramp record: gTwoMassExponentRealSystem) — the one line whose prediction sits outside its own spread of the record: the cross terms (the added rates\' first-order-in-ε dependence) are plan 45\'s pre-registered candidate' },
+          gTwoMassExponentOrderStructureRealSystemResolution: { get: () => os().systems.full.g2.resolution, render: (v) => Number(v).toFixed(4), note: 'its quadratic-vs-cubic spread' },
+          gFiveMassExponentOrderStructureRealSystem: { get: () => os().systems.full.g5.quadratic.predicted_exponent, render: (v) => Number(v).toFixed(4), note: 'd ln g₅/d ln M☉ predicted from g₅\'s order structure, real system (the ramp record: gFiveMassExponentRealSystem)' },
+          gFiveMassExponentOrderStructureRealSystemResolution: { get: () => os().systems.full.g5.resolution, render: (v) => Number(v).toFixed(4), note: 'its quadratic-vs-cubic spread' },
+          gFiveSecondOrderMassSharePct: { get: () => os().systems.newtonian.g5.quadratic.shares_at_eps1.second_order * 100, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the second-order-in-planetary-mass (M⁰ under solar mass loss) share of g₅ at ε = 1, Newtonian, by the planet-mass axis — W5 read the mass-INDEPENDENT share of the same line at 11.7 % by the solar-mass axis: the same number on two axes, at the line level' },
+          gTwoSecondOrderMassSharePct: { get: () => os().systems.newtonian.g2.quadratic.shares_at_eps1.second_order * 100, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the same for g₂ (Venus\'s mode is first order to the per-cent level)' },
+          gTwoAddedRateInterceptArcsecPerYr: { get: () => os().verdicts.r4_added_rates.g2_intercept_full_minus_newtonian_arcsec_per_yr, render: signed4, unit: '″/yr', note: 'the ε → 0 intercept of the real system\'s g₂ minus the Newtonian one — the planet-mass-INDEPENDENT part of the line, measured on the planet-mass axis' },
+          gTwoAddedRateInterceptRatioToFirstOrderShift: { get: () => os().verdicts.r4_added_rates.ratio, render: (v) => Number(v).toFixed(3), note: 'that intercept over the first-order prediction of the g₂ shift (gTwoShiftPredictedFirstOrderArcsecPerYr): the ε → 0 limit of the real system\'s line IS the added rates — the M⁴ assignment\'s basis, measured on a second axis' },
+          gTwoAddedRateInterceptAgrees: { get: () => yesNo(os().verdicts.r4_added_rates.pass), render: (v) => String(v), note: 'is plan 45\'s R4 met (within 20 % of the first-order shift)' },
+        };
+      })(),
       babylon135BestGapKm:   { get: () => b135.bestGapKm, render: (v) => String(v), unit: 'km' },
       babylon135BestDeltaUT: { get: () => b135.bestDeltaUT, render: (v) => String(v) },
       babylon135FrameworkUT: { get: () => b135.frameworkUT, render: (v) => String(v) },

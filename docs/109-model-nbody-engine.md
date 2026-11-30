@@ -492,6 +492,74 @@ instrument — and quotes **μ(2.48 Ga) = <!--v:muAt2480RealSystem-->1.00<!--/v-
 <!--v:muAt2480RealSystemSigma-->0.054<!--/v-->**, the first-order and the
 Newtonian bands kept beside it as the conservative and the benchmark readings.
 
+**The exponent from its order structure — plan 45, stopped on its
+resolution rule.** The departure from first order rests on an ORDER
+argument the ramp measures as one response coefficient and never tests:
+under the adiabat a ∝ 1/M and n ∝ M², a secular term of first order in the
+planetary masses scales as M¹, one of second order as M⁰, and the two rates
+the Newtonian system lacks (the 1PN advance, the Earth–Moon quadrupole)
+carry no planetary mass and scale as M⁴. A second experiment that never
+ramps the Sun measures that structure (`tools/verify/w6-mass-order-scan.js`
+→ `data/w6-mass-order-scan.json`): every planetary GM × ε at fixed GM☉,
+ε ∈ {0.5, 0.75, 1, 1.25}, one window of 4 Myr/ε per cell (the same number of
+secular cycles in every cell), both systems, the engine's NAFF, the ε = 1
+cell run and bit-identical to the ramp record's twin W0. The quadratic fit
+f(ε) = a₀ + a₁ε + a₂ε² of every line separates its M⁴ / M¹ / M⁰ parts and
+predicts the solar-mass exponent with no ramp, (4a₀ + a₁)/(a₀ + a₁ + a₂) at
+ε = 1. The rules were written before the run (plan 45 §1): R0, the
+instrument's resolution — the spread between the quadratic's prediction and
+the exact cubic's on the beat — at most
+<!--v:p405MassExponentOrderStructureResolutionMax-->0.010<!--/v--> per
+system, read FIRST; R1/R2 the beat predictions against the ramp record
+within its σ + 2σ_fit; R3 the Newtonian intercepts at most 1 % of their
+lines; R4 the real system's g₂ intercept minus the Newtonian one against the
+first-order g₂ shift within 20 %. **R0 fails for both systems** (σ_fit
+<!--v:p405MassExponentOrderStructureResolutionNewtonian-->0.023<!--/v-->
+Newtonian,
+<!--v:p405MassExponentOrderStructureResolutionRealSystem-->0.015<!--/v-->
+real; met: <!--v:p405MassExponentOrderStructureResolutionMet-->no<!--/v-->),
+so by the rule the plan stopped with the scan recorded: the beat predictions
+are a record beside the ramp's, not a second route, R1 and R2 are not
+decided (met: <!--v:p405MassExponentOrderStructureNewtonianAgrees-->no<!--/v--> /
+<!--v:p405MassExponentOrderStructureRealSystemAgrees-->no<!--/v-->), and no
+surface sentence rests on them (doc 111 §1.57). The lines, read at their own
+resolution (± the line's quadratic-vs-cubic spread):
+
+| from the order structure, no ramp | Newtonian | ramp record | real system | ramp record |
+|---|---|---|---|---|
+| g₂ exponent | <!--v:gTwoMassExponentOrderStructureNewtonian-->0.9989<!--/v--> ± <!--v:gTwoMassExponentOrderStructureNewtonianResolution-->0.0075<!--/v--> | <!--v:gTwoMassExponentEngineNewtonian-->0.9960<!--/v--> | <!--v:gTwoMassExponentOrderStructureRealSystem-->1.0381<!--/v--> ± <!--v:gTwoMassExponentOrderStructureRealSystemResolution-->0.0041<!--/v--> | <!--v:gTwoMassExponentRealSystem-->1.0455<!--/v--> |
+| g₅ exponent | <!--v:gFiveMassExponentOrderStructureNewtonian-->0.8837<!--/v--> ± <!--v:gFiveMassExponentOrderStructureNewtonianResolution-->0.0038<!--/v--> | <!--v:gFiveMassExponentEngineNewtonian-->0.8827<!--/v--> | <!--v:gFiveMassExponentOrderStructureRealSystem-->0.8840<!--/v--> ± <!--v:gFiveMassExponentOrderStructureRealSystemResolution-->0.0038<!--/v--> | <!--v:gFiveMassExponentRealSystem-->0.8830<!--/v--> |
+| beat g₂ − g₅ | <!--v:p405MassExponentOrderStructureNewtonian-->1.159<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureResolutionNewtonian-->0.023<!--/v-->) | <!--v:p405MassExponentEngine-->1.153<!--/v--> ± <!--v:p405MassExponentEngineSigma-->0.002<!--/v--> | <!--v:p405MassExponentOrderStructureRealSystem-->1.244<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureResolutionRealSystem-->0.015<!--/v-->) | <!--v:p405MassExponentRealSystem-->1.262<!--/v--> ± <!--v:p405MassExponentRealSystemSigma-->0.002<!--/v--> |
+| beat, prediction − ramp | <!--v:p405MassExponentOrderStructureNewtonianMinusMeasured-->+0.005<!--/v--> (not decided) | | <!--v:p405MassExponentOrderStructureRealSystemMinusMeasured-->−0.018<!--/v--> (not decided) | |
+
+What the scan resolves stands: g₅'s second-order (M⁰) share reads
+<!--v:gFiveSecondOrderMassSharePct-->11.75<!--/v--> % by the planet-mass
+axis where W5 read the same line's mass-independent share at 11.7 % by the
+solar-mass axis — the same number on two axes, at the line level — and g₂'s
+<!--v:gTwoSecondOrderMassSharePct-->0.55<!--/v--> %; the Newtonian
+intercepts vanish (R3); the real system's g₂ intercept minus the Newtonian
+one is <!--v:gTwoAddedRateInterceptArcsecPerYr-->+0.1073<!--/v--> ″/yr
+against the first-order g₂ shift's
+<!--v:gTwoShiftPredictedFirstOrderArcsecPerYr-->+0.1087<!--/v--> (ratio
+<!--v:gTwoAddedRateInterceptRatioToFirstOrderShift-->0.987<!--/v-->, R4
+met: <!--v:gTwoAddedRateInterceptAgrees-->yes<!--/v-->): the ε → 0 limit of
+the real system's line IS the added rates, the M⁴ assignment's basis measured
+on a second axis. Why the beat misses the rule while the lines are resolved:
+the beat's coefficients are g₂'s minus g₅'s over a denominator of 3.07 ″/yr
+against the lines' 7.33 and 4.26, so each line's spread enters the beat's
+scaled by 2.4 and 1.4 (0.0075 × 2.4 + 0.0038 × 1.4 ≈ 0.023, the number
+read), and the cubic through four points is an interpolation with no
+residual — the spread is the fourth parameter's leverage, not a truncation
+measured against noise (the quadratic's own residual is 0.0007 ″/yr RMS on
+the beat, the NAFF floor). The scan that would decide R1/R2 has more ε
+points than parameters plus one and sets its rule on the lines' resolutions
+propagated to the beat — a new plan, never a re-reading of this one. The
+real system's g₂ is the one line whose prediction sits outside its own
+spread of the record (−0.0074 at ± 0.0041): the cross terms the plan
+pre-registered as the candidate — the added rates' first-order-in-ε
+dependence, which the order rule assigns to M¹ while the rates themselves
+scale as M⁴ — recorded, not yet measured.
+
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 
 The two-engine restatement's central claim is causal: the planets the

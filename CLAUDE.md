@@ -769,6 +769,23 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   (1.258 ± 0.001 against 1.262 ± 0.002), leg 3 rides the real slope. A
   cross-integrator rule reads both through ONE extractor; an implementation
   check compares the same quantity on the same instrument. (§1.56)
+- **A resolution rule is set on the axis it is read on, and a polynomial
+  through p + 1 points is an interpolation** — plan 45's order scan (every
+  planetary mass × ε at fixed GM☉; the quadratic fit per line in ε predicts
+  the solar-mass exponent with no ramp, `w6-mass-order-scan.js`) STOPPED on
+  its own R0: the beat's quadratic-vs-cubic spread read 0.023 / 0.015
+  against 0.010 while the lines were resolved (g₅ 0.8837 ± 0.0038 against
+  the ramp's 0.8827) — a difference of two lines inherits each line's
+  resolution times the line-to-beat ratio (2.4 and 1.4), and the cubic
+  through four points has no residual to measure. The beat predictions
+  (1.159 / 1.244 against the ramp's 1.153 / 1.262) are a record beside the
+  ramp's, not a second route, R1/R2 undecided; what stood at its own
+  resolution: the Newtonian intercepts vanish, the real system's g₂
+  intercept IS the first-order added-rate shift (ratio 0.987), g₅'s
+  second-order share 11.75 % by the planet-mass axis for W5's 11.7 % by the
+  solar-mass axis. The next scan sets its rule on the lines with more ε
+  points than parameters plus one — a new plan; "inside the spread" at a
+  spread the rule rejected is not a pass. (§1.57)
 
 ---
 
@@ -873,7 +890,17 @@ recorded) and by the leg's Hann extractor (R2″ REFUSES unless it reproduces
 plan 43's run); with the engine record's own Hann cell (`w5-mass-exponents.js
 --reread` adds it from the cache, no run) the record is the 2 × 2 table
 integrator × extractor; ~2.3 h; `--smoke` short spans; plain run =
-reproduction check; §1.56), the Horizons
+reproduction check; §1.56), the same exponent from its ORDER STRUCTURE
+(`w6-mass-order-scan.js --write`, ~2.8 h: every planetary mass × ε at
+fixed GM☉, ε ∈ {0.5, 0.75, 1, 1.25}, one 4 Myr/ε window per cell, both
+systems, eight parallel integrations, the engine's NAFF; the quadratic fit
+per line separates the M⁴ / M¹ / M⁰ parts and predicts the solar-mass
+exponent with no ramp; STOPPED on its pre-registered resolution rule R0 —
+the beat's quadratic-vs-cubic spread 0.023 / 0.015 against 0.010 — so the
+beat predictions are a record beside the ramp's, not a second route, while
+the per-line exponents, g₅'s second-order share and the real system's
+added-rate intercept stand; `--smoke` short spans; plain run =
+reproduction check; §1.57), the Horizons
 comparison (`sun-vs-horizons.js` — the Sun tier's swap gate) and the
 panel's osculating-orbit exhibit table (`earth-osculating-wobble.js` —
 REFUSES if the lab's mean parts from the series') and the spin-axis
@@ -890,7 +917,7 @@ model reproduces a spread of nodes bit-exactly and a model loaded with the
 table reads the same drawn obliquity as one without; its check mode re-reads
 the spread, §1.44). `npm run regen:cascade`
 lists the stale generators in regeneration order; `npm run
-test:verify:list` the full classification (20 generators, 11 gates — the
+test:verify:list` the full classification (21 generators, 11 gates — the
 newest gate, `gmst-of-date.js`, reads the sidereal angle of date against its
 three referees: the non-rotating origin on the model's frames vs IAU 2006, the
 shipped angle vs the retired 1982 polynomial within its stated convention gap,

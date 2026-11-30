@@ -63,6 +63,8 @@ const REQUIRED = [
   'data/w5-mass-exponents.json',
   // TODO B after plan 40 — the 405-kyr period's solar-mass exponent in a second integrator (REBOUND), both systems since plan 42:
   'data/w5-rebound-cross-check.json',
+  // plan 45 — the 405-kyr mass exponent from its ORDER STRUCTURE (the planetary-mass scan), a second route to the ramp record:
+  'data/w6-mass-order-scan.json',
   // stamped in Phase 3 (lunar/solar sections; audit26/babylon135 still hand-recorded):
   'data/eclipse-audit-summary.json',
   // stamped at Batch D of the restatement (engine-D secular frequencies):
