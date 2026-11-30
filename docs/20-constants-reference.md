@@ -143,7 +143,7 @@ they anchor per-planet geometry but carry no model freedom.
 | Perihelion-solstice alignment | `perihelionalignmentYear` | <!--v:periAlignYear-->1246.03125<!--/v--> AD |
 | Long. perihelion (J2000) | `perihelionLongitudeJ2000_deg` | <!--v:earthPerihelionLongitudeJ2000-->102.947<!--/v-->° — the IAU/Standish MEAN element; the series' secular element at J2000 is <!--v:earthSeriesPeriLongJ2000-->102.937<!--/v-->°, <!--v:earthConventionGapPeriArcsec-->37<!--/v-->″ lower (two conventions, labelled not reconciled) |
 | Obliquity (J2000) | `obliquityJ2000_arcsec` | <!--v:obliquityJ2000Arcsec-->84381.406<!--/v-->" (<!--v:obliquityJ2000Deg-->23.439279<!--/v-->°) |
-| Obliquity rate (J2000) | `obliquityRate_arcsecPerCentury` | <!--v:obliquityRateArcsecPerCy-->-46.836769<!--/v-->"/cy |
+| Obliquity rate (J2000) | `obliquityRate_arcsecPerCentury` | <!--v:obliquityRateArcsecPerCy-->−46.836769<!--/v-->"/cy |
 | Obliquity range | — | <!--v:mainstreamObliqRange-->~22.1° to ~24.5°<!--/v--> |
 | Earth incl. (J2000) | `earthInclinationJ2000_deg` | <!--v:earthInclJ2000-->1.57869<!--/v-->° |
 | Eccentricity (J2000) | `eccentricityJ2000` | <!--v:j2000Eccentricity-->0.01671022<!--/v--> — the IAU/Standish MEAN element; the series' secular element at J2000 is <!--v:earthSeriesEccJ2000-->0.01670835<!--/v-->, <!--v:earthConventionGapEcc-->1.9e-6<!--/v--> lower (two conventions) |
@@ -456,7 +456,7 @@ These come from external astronomical sources and do not change with the model.
 | Constant | Variable | Value | Source |
 |----------|----------|-------|--------|
 | Obliquity | `obliquityJ2000_arcsec` | <!--v:obliquityJ2000Arcsec-->84381.406<!--/v-->" (<!--v:obliquityJ2000Deg-->23.439279<!--/v--> deg) | IAU 2006 (Capitaine et al. 2003) |
-| Obliquity rate | `obliquityRate_arcsecPerCentury` | <!--v:obliquityRateArcsecPerCy-->-46.836769<!--/v-->"/cy | IAU 2006 |
+| Obliquity rate | `obliquityRate_arcsecPerCentury` | <!--v:obliquityRateArcsecPerCy-->−46.836769<!--/v-->"/cy | IAU 2006 |
 | Obliquity range | - | <!--v:mainstreamObliqRange-->~22.1° to ~24.5°<!--/v--> | Laskar 1993 |
 | Earth inclination | `earthInclinationJ2000_deg` | <!--v:earthInclJ2000-->1.57869<!--/v--> deg | Astronomical Almanac |
 | Earth inclination rate | `earthInclinationRate_arcsecPerCentury` | -18"/cy | Astronomical Almanac |
@@ -559,12 +559,12 @@ JPL publishes these trends in the **J2000-fixed** ecliptic frame ("mean ecliptic
 
 | Planet | Rate (deg/century) | Direction |
 |--------|------------------|-----------|
-| Mercury | <!--v:mercuryEclInclTrendDegPerCy-->-0.00595<!--/v--> | Decreasing |
-| Venus | <!--v:venusEclInclTrendDegPerCy-->-0.00079<!--/v--> | Decreasing |
-| Mars | <!--v:marsEclInclTrendDegPerCy-->-0.00813<!--/v--> | Decreasing |
-| Jupiter | <!--v:jupiterEclInclTrendDegPerCy-->-0.00184<!--/v--> | Decreasing |
+| Mercury | <!--v:mercuryEclInclTrendDegPerCy-->−0.00595<!--/v--> | Decreasing |
+| Venus | <!--v:venusEclInclTrendDegPerCy-->−0.00079<!--/v--> | Decreasing |
+| Mars | <!--v:marsEclInclTrendDegPerCy-->−0.00813<!--/v--> | Decreasing |
+| Jupiter | <!--v:jupiterEclInclTrendDegPerCy-->−0.00184<!--/v--> | Decreasing |
 | Saturn | **+<!--v:saturnEclInclTrendDegPerCy-->0.00194<!--/v-->** | **Increasing** |
-| Uranus | <!--v:uranusEclInclTrendDegPerCy-->-0.00243<!--/v--> | Decreasing |
+| Uranus | <!--v:uranusEclInclTrendDegPerCy-->−0.00243<!--/v--> | Decreasing |
 | Neptune | **+<!--v:neptuneEclInclTrendDegPerCy-->0.00035<!--/v-->** | **Increasing** |
 | Pluto | -0.00100 | Decreasing |
 
@@ -739,13 +739,13 @@ Three node sets coexist, all in the Souami & Souchay longitude origin (the plane
 | Planet | S&S 2012 | closure (″) | Closed-form verified | closure (″) | Chain J2000 | closure (″) |
 |--------|---------:|------------:|---------------------:|------------:|------------:|------------:|
 | Earth | <!--v:earthAscNodeJ2000-->284.51<!--/v--> | (reference) | <!--v:earthAscNodeJ2000-->284.51<!--/v--> | (reference) | <!--v:earthChainAscNodeInvSSJ2000Deg-->284.0401<!--/v--> | (reference) |
-| Mercury | <!--v:mercuryOmegaSS-->32.22<!--/v--> | <!--v:mercuryEclInclSSClosureArcsec-->-52.0<!--/v--> | <!--v:mercuryOmegaVerified-->32.83<!--/v--> | <!--v:mercuryEclInclVerifiedClosureArcsec-->+0.2<!--/v--> | <!--v:mercuryOmegaJ2000-->32.49<!--/v--> | <!--v:mercuryEclInclChainClosureArcsec-->+1.6<!--/v--> |
-| Venus | <!--v:venusOmegaSS-->52.31<!--/v--> | <!--v:venusEclInclSSClosureArcsec-->-117.6<!--/v--> | <!--v:venusOmegaVerified-->54.70<!--/v--> | <!--v:venusEclInclVerifiedClosureArcsec-->-0.1<!--/v--> | <!--v:venusOmegaJ2000-->51.49<!--/v--> | <!--v:venusEclInclChainClosureArcsec-->+2.0<!--/v--> |
-| Mars | <!--v:marsOmegaSS-->352.95<!--/v--> | <!--v:marsEclInclSSClosureArcsec-->-159.1<!--/v--> | <!--v:marsOmegaVerified-->354.87<!--/v--> | <!--v:marsEclInclVerifiedClosureArcsec-->< 0.1<!--/v--> | <!--v:marsOmegaJ2000-->353.10<!--/v--> | <!--v:marsEclInclChainClosureArcsec-->-5.4<!--/v--> |
-| Jupiter | <!--v:jupiterOmegaSS-->306.92<!--/v--> | <!--v:jupiterEclInclSSClosureArcsec-->-63.0<!--/v--> | <!--v:jupiterOmegaVerified-->312.89<!--/v--> | <!--v:jupiterEclInclVerifiedClosureArcsec-->+0.1<!--/v--> | <!--v:jupiterOmegaJ2000-->313.59<!--/v--> | <!--v:jupiterEclInclChainClosureArcsec-->-0.5<!--/v--> |
-| Saturn | <!--v:saturnOmegaSS-->122.27<!--/v--> | <!--v:saturnEclInclSSClosureArcsec-->-35.3<!--/v--> | <!--v:saturnOmegaVerified-->118.81<!--/v--> | <!--v:saturnEclInclVerifiedClosureArcsec-->< 0.1<!--/v--> | <!--v:saturnOmegaJ2000-->120.39<!--/v--> | <!--v:saturnEclInclChainClosureArcsec-->-4.8<!--/v--> |
+| Mercury | <!--v:mercuryOmegaSS-->32.22<!--/v--> | <!--v:mercuryEclInclSSClosureArcsec-->−52.0<!--/v--> | <!--v:mercuryOmegaVerified-->32.83<!--/v--> | <!--v:mercuryEclInclVerifiedClosureArcsec-->+0.2<!--/v--> | <!--v:mercuryOmegaJ2000-->32.49<!--/v--> | <!--v:mercuryEclInclChainClosureArcsec-->+1.6<!--/v--> |
+| Venus | <!--v:venusOmegaSS-->52.31<!--/v--> | <!--v:venusEclInclSSClosureArcsec-->−117.6<!--/v--> | <!--v:venusOmegaVerified-->54.70<!--/v--> | <!--v:venusEclInclVerifiedClosureArcsec-->−0.1<!--/v--> | <!--v:venusOmegaJ2000-->51.49<!--/v--> | <!--v:venusEclInclChainClosureArcsec-->+2.0<!--/v--> |
+| Mars | <!--v:marsOmegaSS-->352.95<!--/v--> | <!--v:marsEclInclSSClosureArcsec-->−159.1<!--/v--> | <!--v:marsOmegaVerified-->354.87<!--/v--> | <!--v:marsEclInclVerifiedClosureArcsec-->< 0.1<!--/v--> | <!--v:marsOmegaJ2000-->353.10<!--/v--> | <!--v:marsEclInclChainClosureArcsec-->−5.4<!--/v--> |
+| Jupiter | <!--v:jupiterOmegaSS-->306.92<!--/v--> | <!--v:jupiterEclInclSSClosureArcsec-->−63.0<!--/v--> | <!--v:jupiterOmegaVerified-->312.89<!--/v--> | <!--v:jupiterEclInclVerifiedClosureArcsec-->+0.1<!--/v--> | <!--v:jupiterOmegaJ2000-->313.59<!--/v--> | <!--v:jupiterEclInclChainClosureArcsec-->−0.5<!--/v--> |
+| Saturn | <!--v:saturnOmegaSS-->122.27<!--/v--> | <!--v:saturnEclInclSSClosureArcsec-->−35.3<!--/v--> | <!--v:saturnOmegaVerified-->118.81<!--/v--> | <!--v:saturnEclInclVerifiedClosureArcsec-->< 0.1<!--/v--> | <!--v:saturnOmegaJ2000-->120.39<!--/v--> | <!--v:saturnEclInclChainClosureArcsec-->−4.8<!--/v--> |
 | Uranus | <!--v:uranusOmegaSS-->308.44<!--/v--> | <!--v:uranusEclInclSSClosureArcsec-->+32.5<!--/v--> | <!--v:uranusOmegaVerified-->307.80<!--/v--> | <!--v:uranusEclInclVerifiedClosureArcsec-->< 0.1<!--/v--> | <!--v:uranusOmegaJ2000-->308.62<!--/v--> | <!--v:uranusEclInclChainClosureArcsec-->+0.4<!--/v--> |
-| Neptune | <!--v:neptuneOmegaSS-->189.28<!--/v--> | <!--v:neptuneEclInclSSClosureArcsec-->+112.5<!--/v--> | <!--v:neptuneOmegaVerified-->192.04<!--/v--> | <!--v:neptuneEclInclVerifiedClosureArcsec-->< 0.1<!--/v--> | <!--v:neptuneOmegaJ2000-->191.35<!--/v--> | <!--v:neptuneEclInclChainClosureArcsec-->-7.8<!--/v--> |
+| Neptune | <!--v:neptuneOmegaSS-->189.28<!--/v--> | <!--v:neptuneEclInclSSClosureArcsec-->+112.5<!--/v--> | <!--v:neptuneOmegaVerified-->192.04<!--/v--> | <!--v:neptuneEclInclVerifiedClosureArcsec-->< 0.1<!--/v--> | <!--v:neptuneOmegaJ2000-->191.35<!--/v--> | <!--v:neptuneEclInclChainClosureArcsec-->−7.8<!--/v--> |
 | Pluto | <!--v:plutoOmegaSS-->107.06<!--/v--> | — | <!--v:plutoOmegaJ2000-->101.06<!--/v--> | (script) | — (no-chain body) | — |
 
 The verified and chain nodes are different constructions and differ by up to a few degrees: the closed form solves for Ω from the inclination alone (hence a sign ambiguity, resolved toward S&S) on S&S's Earth, while the chain carries JPL's full J2000 element set, node included, rotated into the model's own banked plane — Earth's chain node differs from the S&S value by the same construction. Pluto's closure is reported by the verification script, not the registry.

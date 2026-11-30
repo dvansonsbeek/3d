@@ -380,8 +380,8 @@ post-MPT ladder:
 
 | Method | R² L1 | Max\|amp\| | Forward range | Forward ptp |
 |---|---:|---:|---|---:|
-| OLS | <!--v:fitDiagOlsR2PostMpt-->0.8242<!--/v--> | <!--v:fitDiagOlsMaxAmpPostMpt-->75067.998<!--/v--> | [<!--v:fitDiagLadderOlsForwardMin-->-1513.34<!--/v-->, <!--v:fitDiagLadderOlsForwardMax-->681.89<!--/v-->] | <!--v:fitDiagLadderOlsForwardPtp-->2195.23<!--/v--> |
-| **Ridge λ=1 (shipped)** | <!--v:fitDiagRidgeR2PostMpt-->0.7805<!--/v--> | <!--v:fitDiagRidgeMaxAmpPostMpt-->2.196<!--/v--> | [<!--v:fitDiagLadderRidgeForwardMin-->-5.79<!--/v-->, <!--v:fitDiagLadderRidgeForwardMax-->4.32<!--/v-->] | <!--v:fitDiagLadderRidgeForwardPtp-->10.11<!--/v--> |
+| OLS | <!--v:fitDiagOlsR2PostMpt-->0.8242<!--/v--> | <!--v:fitDiagOlsMaxAmpPostMpt-->75067.998<!--/v--> | [<!--v:fitDiagLadderOlsForwardMin-->−1513.34<!--/v-->, <!--v:fitDiagLadderOlsForwardMax-->681.89<!--/v-->] | <!--v:fitDiagLadderOlsForwardPtp-->2195.23<!--/v--> |
+| **Ridge λ=1 (shipped)** | <!--v:fitDiagRidgeR2PostMpt-->0.7805<!--/v--> | <!--v:fitDiagRidgeMaxAmpPostMpt-->2.196<!--/v--> | [<!--v:fitDiagLadderRidgeForwardMin-->−5.79<!--/v-->, <!--v:fitDiagLadderRidgeForwardMax-->4.32<!--/v-->] | <!--v:fitDiagLadderRidgeForwardPtp-->10.11<!--/v--> |
 
 The ridge costs <!--v:fitDiagLadderRidgeMinusOlsR2-->−0.0438<!--/v--> on the
 L1 layer's R² post-MPT and shrinks the largest amplitude

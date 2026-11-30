@@ -55,7 +55,7 @@ date, the frame Earth's own row reads from the scene); the rate form:
 |--------|-----------------|
 | Rate at J2000 (Earth-frame RA) | <!--v:mercuryPeriRateEarthFrameMeasuredJ2000-->576.19<!--/v--> ″/cy = <!--v:mercuryPeriRateEclipticArcsecCy-->529.03<!--/v--> × dα/dλ + <!--v:mercuryPeriObliquityRateTermJ2000-->4.65<!--/v--> |
 | Lattice (ecliptic) rate | <!--v:mercuryPeriRateEclipticArcsecCy-->529.03<!--/v--> ″/cy |
-| Earth-frame range over one secular perihelion period of Mercury's chain | <!--v:mercuryFluctuationMin-->-47<!--/v--> to <!--v:mercuryFluctuationMax-->+50<!--/v--> ″/cy about the ecliptic rate |
+| Earth-frame range over one secular perihelion period of Mercury's chain | <!--v:mercuryFluctuationMin-->−47<!--/v--> to <!--v:mercuryFluctuationMax-->+50<!--/v--> ″/cy about the ecliptic rate |
 
 ### The Earth-frame fluctuation pattern
 
@@ -231,7 +231,7 @@ conventions).
 says Saturn's ecliptic retrograde rate is a transient phase of the
 Great-Inequality oscillation (~900-yr period) and will reverse within
 ~450 yr. Saturn's window retrograde is the chain's own reading ([doc 109](109-model-nbody-engine.md)):
-the chain's 1800–2100 window rate is <!--v:saturnPeriRateEclipticArcsecCy-->-1,576.66<!--/v--> ″/cy
+the chain's 1800–2100 window rate is <!--v:saturnPeriRateEclipticArcsecCy-->−1,576.66<!--/v--> ″/cy
 while its secular g₆ is prograde. Long-baseline JPL DE441 integrations
 (13 000 BC → 17 000 AD) can in principle time the reversal.
 
@@ -273,7 +273,7 @@ dα/dλ  =  cos ε / (cos²λ + sin²λ cos²ε)                  (β = 0)
 ∂α/∂ε  =  −sin λ cos λ sin ε / (cos²λ + sin²λ cos²ε)
 ```
 
-with ε̇ = <!--v:obliquityRateJ2000ArcsecCy-->-46.8<!--/v--> ″/cy from the shipped
+with ε̇ = <!--v:obliquityRateJ2000ArcsecCy-->−46.8<!--/v--> ″/cy from the shipped
 obliquity law. The Earth-frame rate IS this projection, so the identity
 holds by construction.
 
@@ -340,11 +340,11 @@ are not a reading of the anomaly.
 |---|---|---|---|---|---|---|
 | Mercury | <!--v:mercuryPeriRateEclipticArcsecCy-->529.03<!--/v--> | <!--v:mercuryPeriRaSlopeJ2000-->1.08036<!--/v--> | <!--v:mercuryPeriRateRaProjectedJ2000-->571.54<!--/v--> | <!--v:mercuryPeriProjectionExcessJ2000-->42.51<!--/v--> | <!--v:mercuryPeriAnomalyGrArcsecCy-->42.98<!--/v--> | <!--v:mercuryPeriRateEarthFrameMeasuredJ2000-->576.19<!--/v--> |
 | Venus | <!--v:venusPeriRateEclipticArcsecCy-->14.09<!--/v--> | <!--v:venusPeriRaSlopeJ2000-->1.00574<!--/v--> | <!--v:venusPeriRateRaProjectedJ2000-->14.17<!--/v--> | <!--v:venusPeriProjectionExcessJ2000-->0.08<!--/v--> | <!--v:venusPeriAnomalyGrArcsecCy-->8.62<!--/v--> | <!--v:venusPeriRateEarthFrameMeasuredJ2000-->4.04<!--/v--> |
-| Mars | <!--v:marsPeriRateEclipticArcsecCy-->1,596.46<!--/v--> | <!--v:marsPeriRaSlopeJ2000-->0.94195<!--/v--> | <!--v:marsPeriRateRaProjectedJ2000-->1,503.78<!--/v--> | <!--v:marsPeriProjectionExcessJ2000-->-92.68<!--/v--> | <!--v:marsPeriAnomalyGrArcsecCy-->1.35<!--/v--> | <!--v:marsPeriRateEarthFrameMeasuredJ2000-->1,496.96<!--/v--> |
-| Jupiter | <!--v:jupiterPeriRateEclipticArcsecCy-->488.47<!--/v--> | <!--v:jupiterPeriRaSlopeJ2000-->0.92805<!--/v--> | <!--v:jupiterPeriRateRaProjectedJ2000-->453.32<!--/v--> | <!--v:jupiterPeriProjectionExcessJ2000-->-35.15<!--/v--> | <!--v:jupiterPeriAnomalyGrArcsecCy-->0.06<!--/v--> | <!--v:jupiterPeriRateEarthFrameMeasuredJ2000-->458.14<!--/v--> |
-| Saturn | <!--v:saturnPeriRateEclipticArcsecCy-->-1,576.66<!--/v--> | <!--v:saturnPeriRaSlopeJ2000-->1.08993<!--/v--> | <!--v:saturnPeriRateRaProjectedJ2000-->-1,718.45<!--/v--> | <!--v:saturnPeriProjectionExcessJ2000-->-141.79<!--/v--> | <!--v:saturnPeriAnomalyGrArcsecCy-->0.01<!--/v--> | <!--v:saturnPeriRateEarthFrameMeasuredJ2000-->-1,718.30<!--/v--> |
-| Uranus | <!--v:uranusPeriRateEclipticArcsecCy-->806.60<!--/v--> | <!--v:uranusPeriRaSlopeJ2000-->0.92143<!--/v--> | <!--v:uranusPeriRateRaProjectedJ2000-->743.22<!--/v--> | <!--v:uranusPeriProjectionExcessJ2000-->-63.38<!--/v--> | <!--v:uranusPeriAnomalyGrArcsecCy-->0.00<!--/v--> | <!--v:uranusPeriRateEarthFrameMeasuredJ2000-->740.18<!--/v--> |
-| Neptune | <!--v:neptunePeriRateEclipticArcsecCy-->9,101.68<!--/v--> | <!--v:neptunePeriRaSlopeJ2000-->0.97447<!--/v--> | <!--v:neptunePeriRateRaProjectedJ2000-->8,869.34<!--/v--> | <!--v:neptunePeriProjectionExcessJ2000-->-232.34<!--/v--> | <!--v:neptunePeriAnomalyGrArcsecCy-->0.00<!--/v--> | <!--v:neptunePeriRateEarthFrameMeasuredJ2000-->8,872.20<!--/v--> |
+| Mars | <!--v:marsPeriRateEclipticArcsecCy-->1,596.46<!--/v--> | <!--v:marsPeriRaSlopeJ2000-->0.94195<!--/v--> | <!--v:marsPeriRateRaProjectedJ2000-->1,503.78<!--/v--> | <!--v:marsPeriProjectionExcessJ2000-->−92.68<!--/v--> | <!--v:marsPeriAnomalyGrArcsecCy-->1.35<!--/v--> | <!--v:marsPeriRateEarthFrameMeasuredJ2000-->1,496.96<!--/v--> |
+| Jupiter | <!--v:jupiterPeriRateEclipticArcsecCy-->488.47<!--/v--> | <!--v:jupiterPeriRaSlopeJ2000-->0.92805<!--/v--> | <!--v:jupiterPeriRateRaProjectedJ2000-->453.32<!--/v--> | <!--v:jupiterPeriProjectionExcessJ2000-->−35.15<!--/v--> | <!--v:jupiterPeriAnomalyGrArcsecCy-->0.06<!--/v--> | <!--v:jupiterPeriRateEarthFrameMeasuredJ2000-->458.14<!--/v--> |
+| Saturn | <!--v:saturnPeriRateEclipticArcsecCy-->−1,576.66<!--/v--> | <!--v:saturnPeriRaSlopeJ2000-->1.08993<!--/v--> | <!--v:saturnPeriRateRaProjectedJ2000-->−1,718.45<!--/v--> | <!--v:saturnPeriProjectionExcessJ2000-->−141.79<!--/v--> | <!--v:saturnPeriAnomalyGrArcsecCy-->0.01<!--/v--> | <!--v:saturnPeriRateEarthFrameMeasuredJ2000-->−1,718.30<!--/v--> |
+| Uranus | <!--v:uranusPeriRateEclipticArcsecCy-->806.60<!--/v--> | <!--v:uranusPeriRaSlopeJ2000-->0.92143<!--/v--> | <!--v:uranusPeriRateRaProjectedJ2000-->743.22<!--/v--> | <!--v:uranusPeriProjectionExcessJ2000-->−63.38<!--/v--> | <!--v:uranusPeriAnomalyGrArcsecCy-->0.00<!--/v--> | <!--v:uranusPeriRateEarthFrameMeasuredJ2000-->740.18<!--/v--> |
+| Neptune | <!--v:neptunePeriRateEclipticArcsecCy-->9,101.68<!--/v--> | <!--v:neptunePeriRaSlopeJ2000-->0.97447<!--/v--> | <!--v:neptunePeriRateRaProjectedJ2000-->8,869.34<!--/v--> | <!--v:neptunePeriProjectionExcessJ2000-->−232.34<!--/v--> | <!--v:neptunePeriAnomalyGrArcsecCy-->0.00<!--/v--> | <!--v:neptunePeriRateEarthFrameMeasuredJ2000-->8,872.20<!--/v--> |
 
 The projection excess reproduces the GR advance for Mercury and for no other
 planet (Venus −1.92 vs 8.62; Mars −100.85 vs 1.35; the outer planets' excesses

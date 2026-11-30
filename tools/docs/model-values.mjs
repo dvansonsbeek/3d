@@ -3973,7 +3973,17 @@ export function resolveAll() {
     if (!okString && (raw === undefined || raw === null || Number.isNaN(Number(raw)))) {
       throw new Error(`model-values: key "${key}" resolved to ${raw} — the engine or artifact it reads has moved`);
     }
-    out.set(key, spec.render(raw));
+    out.set(key, typographicSign(spec.render(raw)));
   }
   return out;
 }
+
+/**
+ * A rendered value never BEGINS with an ASCII hyphen as a sign: a renderer that formats a negative number
+ * plainly (toFixed, toLocaleString, "0h50", "13%") emits U+002D, which is a hyphen in every text font —
+ * 102 keys did on 2026-11-30, six of them visible as 3.3-pt hyphens beside 6.3-pt minus signs in the paper's
+ * spin table. The sign is the typographic minus U+2212 (what the signed renderers already write and what the
+ * paper's emitter maps to \ensuremath{-}). ONE home, applied to every key here, so no renderer can regress it;
+ * a hyphen anywhere else in a string (a range, an exponent, a date) is left alone.
+ */
+export const typographicSign = (s) => (typeof s === 'string' ? s.replace(/^(~?)-(?=\d)/, '$1−') : s);

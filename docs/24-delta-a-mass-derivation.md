@@ -174,7 +174,7 @@ is live.
 |---|---|---|---|
 | GM_Earth | **<!--v:gmEarthModelKm3S2-->398,601.93<!--/v--> km³/s²** | <!--v:gmEarthDE440Km3S2-->398,600.44<!--/v--> km³/s² | **<!--v:gmEarthResidualPpm-->3.7<!--/v--> ppm** |
 | GM_Moon | **<!--v:gmMoonModelKm3S2-->4,902.82<!--/v--> km³/s²** | <!--v:gmMoonDE440Km3S2-->4,902.80<!--/v--> km³/s² | **<!--v:gmMoonResidualPpm-->3.7<!--/v--> ppm** |
-| GM_Sun (downstream, after subtracting GM_Earth) | **<!--v:gmSunModelKm3S2-->132,712,430,446<!--/v--> km³/s²** | <!--v:gmSunDE440Km3S2-->132,712,440,041<!--/v--> km³/s² | **<!--v:gmSunResidualPpm-->-0.07<!--/v--> ppm** |
+| GM_Sun (downstream, after subtracting GM_Earth) | **<!--v:gmSunModelKm3S2-->132,712,430,446<!--/v--> km³/s²** | <!--v:gmSunDE440Km3S2-->132,712,440,041<!--/v--> km³/s² | **<!--v:gmSunResidualPpm-->−0.07<!--/v--> ppm** |
 | M_Earth (= GM_Earth / G with G = 6.6743×10⁻²⁰ km³/(kg·s²)) | **<!--v:earthMassModelKg-->5.972191 × 10²⁴<!--/v--> kg** | spread of published values: 5.972168–5.972370 × 10²⁴ | within published spread |
 
 The G uncertainty (~22 ppm) sets a hard floor on how precisely M_Earth can be expressed in kg — different reference sources disagree by up to 30 ppm because they use slightly different G values to convert their fitted GM_Earth.

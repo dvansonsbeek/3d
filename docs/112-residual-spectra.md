@@ -37,7 +37,7 @@ arguments drift; the Horizons swap gate's cardinal statistic is partly its own i
 the lunar finder timed opposition where the canon times greatest eclipse (the follow-up's step A);
 and under that definition term the model's lunar mean anomaly ran
 <!--v:lunarArgumentMpAheadAtMinus1500DegBeforeCompletion-->0.54<!--/v-->° ahead of the ephemeris's
-at −1500 (<!--v:lunarArgumentMpAheadAtMinus1500Deg-->-0.04<!--/v-->° since the completion, step B).
+at −1500 (<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.04<!--/v-->° since the completion, step B).
 
 ---
 
@@ -276,8 +276,8 @@ identical in both halves. No combination of the lunar arguments matches it; its 
 cycles per 358 lunations, the twelfth harmonic of the argument of latitude under full-moon sampling
 — which is not a perturbation but the sawtooth an eclipse's distance from the node traces from
 season to season, the signature of a residual LINEAR in that distance. Regressed on the node
-distance the residual gives r = <!--v:lunarCanonNodeTermCorrelation-->-0.93<!--/v-->,
-<!--v:lunarCanonNodeTermSlopeMinPerDeg-->-0.86<!--/v--> min per degree (gamma alone gives zero:
+distance the residual gives r = <!--v:lunarCanonNodeTermCorrelation-->−0.93<!--/v-->,
+<!--v:lunarCanonNodeTermSlopeMinPerDeg-->−0.86<!--/v--> min per degree (gamma alone gives zero:
 its sign flips between the nodes, the node distance's does not), and the sd falls from
 <!--v:lunarCanonTimingSdTDMin-->9.9<!--/v--> to
 <!--v:lunarCanonTimingSdAfterNodeTermMin-->3.6<!--/v--> min. The cause was in the finder's source:
@@ -292,8 +292,8 @@ biased: under eclipse sampling sin 2F correlates with sin M′ (r −0.32), so t
 part of an anomaly term into the node term and leaves the rest. The five-term fit — the node term,
 its two anomaly sidebands (the Moon's speed of date is in the offset's denominator), and a direct
 cos M′, sin M′ pair — reads the node coefficient as
-<!--v:lunarCanonNodeTermFittedMin-->-29.4<!--/v--> min against the shadow geometry's
-<!--v:lunarCanonNodeTermPredictedMin-->-29.6<!--/v--> (−i²Ḟ/2λ̇²), its cos M′ modulation −0.144
+<!--v:lunarCanonNodeTermFittedMin-->−29.4<!--/v--> min against the shadow geometry's
+<!--v:lunarCanonNodeTermPredictedMin-->−29.6<!--/v--> (−i²Ḟ/2λ̇²), its cos M′ modulation −0.144
 against the speed-of-date −0.128, a direct pair of
 <!--v:lunarCanonDirectAnomalyTermMin-->4.7<!--/v--> min where the geometry predicts zero, and an sd
 of <!--v:lunarCanonTimingSdAfterFiveTermMin-->1.4<!--/v--> min after it (what the remainder still
@@ -329,8 +329,8 @@ construction — and carried 0.13 and 0.20 of their T³ + T⁴ tails at −1500;
 the model's cubic had the opposite sign). Since the completion (below) the same reads carry
 <!--v:lunarPerigeeTailShareAtMinus1500-->1.07<!--/v--> and
 <!--v:lunarNodeTailShareAtMinus1500-->1.02<!--/v--> of the tails, the model's M′ sits
-<!--v:lunarArgumentMpAheadAtMinus1500Deg-->-0.04<!--/v-->° from the polynomial at −1500 and
-<!--v:lunarArgumentMpAheadAtMinus3000Deg-->-0.04<!--/v-->° at −3000, and the model − Meeus cos M′
+<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.04<!--/v-->° from the polynomial at −1500 and
+<!--v:lunarArgumentMpAheadAtMinus3000Deg-->−0.04<!--/v-->° at −3000, and the model − Meeus cos M′
 term by era is <!--v:lunarCanonModelAnomalyTermMinus1000To0Min-->0.2<!--/v--> and
 <!--v:lunarCanonModelAnomalyTermMinus1999ToMinus1000Min-->0.3<!--/v--> min (the era table below).
 
@@ -352,7 +352,7 @@ s · (3/2) · Δ(e²)/(1 − e₀²), so the completion ϖ and Ω need is L′'s
 and K_N/K_PL (`apsidalNodalSecularCompletion` in `moon/arguments.cjs`: one carrier, three
 scalings, no new constant, zero through T², bounded at the taper edge and frozen beyond it at
 <!--v:lunarCompletionFrozenPerigeePastDeg-->86<!--/v-->° on ϖ and
-<!--v:lunarCompletionFrozenNodePastDeg-->-14.4<!--/v-->° on Ω on the past side — doc 66); the
+<!--v:lunarCompletionFrozenNodePastDeg-->−14.4<!--/v-->° on Ω on the past side — doc 66); the
 bundle's secular Taylor check had already reproduced Meeus's ϖ T³ at 96.6 %. Since it the shipped
 lunar-canon residual holds no full-moon-cycle line (the series table below), the tight canon
 recall is <!--v:lunarCanonRecallTightPercent-->99.48<!--/v--> %, and doc 102's dense-target

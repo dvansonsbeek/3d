@@ -125,7 +125,7 @@ The climate formula's orbital lines against the Cenozoic isotope record (the com
 
 - **Babylonian eclipse case study (−135)** — the model places the
   totality path <!--v:babylon135BestGapKm-->111<!--/v--> km from Babylon at
-  ΔUT <!--v:babylon135BestDeltaUT-->-0h50<!--/v--> (model
+  ΔUT <!--v:babylon135BestDeltaUT-->−0h50<!--/v--> (model
   <!--v:babylon135FrameworkUT-->06:07<!--/v--> vs documented
   <!--v:babylon135DocumentedUT-->06:14<!--/v-->):
   [doc 103](103-babylon-eclipse-bce135.md), eclipse-audit artifacts under

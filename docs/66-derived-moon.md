@@ -196,11 +196,11 @@ classical constant:
   at 96.6 % (`bundle.T3_W`, the documented check), and with the completion
   live the arguments sit within 0.05° of the polynomials over ±3,000 yr.
   The frozen offsets beyond the taper edge are
-  <!--v:lunarCompletionFrozenLpPastDeg-->-13.4<!--/v-->° /
+  <!--v:lunarCompletionFrozenLpPastDeg-->−13.4<!--/v-->° /
   <!--v:lunarCompletionFrozenLpFutureDeg-->2.9<!--/v-->° on L′,
   <!--v:lunarCompletionFrozenPerigeePastDeg-->86<!--/v-->° /
-  <!--v:lunarCompletionFrozenPerigeeFutureDeg-->-18<!--/v-->° on ϖ and
-  <!--v:lunarCompletionFrozenNodePastDeg-->-14.4<!--/v-->° /
+  <!--v:lunarCompletionFrozenPerigeeFutureDeg-->−18<!--/v-->° on ϖ and
+  <!--v:lunarCompletionFrozenNodePastDeg-->−14.4<!--/v-->° /
   <!--v:lunarCompletionFrozenNodeFutureDeg-->3.1<!--/v-->° on Ω (past /
   future) — the integrated window mismatch, bounded by construction: the
   deep perigee phase is stated to that width, as the deep Moon's display
@@ -263,7 +263,7 @@ classical constant:
   T²/T³/T⁴ tails at |T| ≤ 100 cy — unclamped, the fitted T⁴ tail cancels
   the lunar mean motion at year ≈ 1,989,000 and reverses it beyond. The
   secular-ë completion carrier saturates at its taper edge (±28 kyr) to a
-  frozen Lp offset of <!--v:lunarCompletionFrozenLpPastDeg-->-13.4<!--/v-->° (past) /
+  frozen Lp offset of <!--v:lunarCompletionFrozenLpPastDeg-->−13.4<!--/v-->° (past) /
   <!--v:lunarCompletionFrozenLpFutureDeg-->2.9<!--/v-->° (future), and the
   perigee's and node's completions to theirs (above) — bounded by
   construction, so no polynomial reaches deep time and the bounded-harmonic
@@ -274,9 +274,9 @@ classical constant:
   The scene Moon is prograde at every epoch out to ±1 Gyr by construction.
 
 Certified references of the framework-native default: argument drift vs
-the Meeus polynomial M′ <!--v:lunarArgumentMpAheadAtMinus135Deg-->-0.02<!--/v-->° at −135 /
-<!--v:lunarArgumentMpAheadAtMinus584Deg-->-0.02<!--/v-->° at −584 /
-<!--v:lunarArgumentMpAheadAtMinus1500Deg-->-0.04<!--/v-->° at −1500, F
+the Meeus polynomial M′ <!--v:lunarArgumentMpAheadAtMinus135Deg-->−0.02<!--/v-->° at −135 /
+<!--v:lunarArgumentMpAheadAtMinus584Deg-->−0.02<!--/v-->° at −584 /
+<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.04<!--/v-->° at −1500, F
 <!--v:lunarArgumentFAheadAtMinus584Deg-->0.01<!--/v-->° at −584 — the
 predicted-ë-vs-secular-ë difference: ϖ and Ω ride the e channel's own
 curvature (about a seventh of the secular-theory ë, see the

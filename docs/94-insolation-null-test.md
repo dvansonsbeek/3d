@@ -367,7 +367,7 @@ insolation parameterization **alone** against the same target:
 
 | Dataset | L_insol-only (model) | L_insol-only (**Laskar**) | Laskar / model − 1 |
 |---------|---------------------:|--------------------------:|------------------:|
-| LR04 0–500 kyr | R² = <!--v:insolLaskarModelOnlyR2Lr04-->0.233<!--/v--> | R² = **<!--v:insolLaskarLaskarOnlyR2Lr04-->0.202<!--/v-->** | <!--v:insolLaskarOnlyGainPctLr04-->-13%<!--/v--> |
+| LR04 0–500 kyr | R² = <!--v:insolLaskarModelOnlyR2Lr04-->0.233<!--/v--> | R² = **<!--v:insolLaskarLaskarOnlyR2Lr04-->0.202<!--/v-->** | <!--v:insolLaskarOnlyGainPctLr04-->−13%<!--/v--> |
 | EPICA CO₂ 0–500 kyr | R² = <!--v:insolLaskarModelOnlyR2Epica-->0.099<!--/v--> | R² = **<!--v:insolLaskarLaskarOnlyR2Epica-->0.129<!--/v-->** | <!--v:insolLaskarOnlyGainPctEpica-->31%<!--/v--> |
 
 Alone, the two parameterizations carry comparable raw signal — the model's
