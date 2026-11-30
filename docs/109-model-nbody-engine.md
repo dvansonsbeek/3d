@@ -492,73 +492,100 @@ instrument — and quotes **μ(2.48 Ga) = <!--v:muAt2480RealSystem-->1.00<!--/v-
 <!--v:muAt2480RealSystemSigma-->0.054<!--/v-->**, the first-order and the
 Newtonian bands kept beside it as the conservative and the benchmark readings.
 
-**The exponent from its order structure — plan 45, stopped on its
-resolution rule.** The departure from first order rests on an ORDER
+**The exponent from its order structure — plans 45 and 46, both stopped on
+the resolution rule.** The departure from first order rests on an ORDER
 argument the ramp measures as one response coefficient and never tests:
 under the adiabat a ∝ 1/M and n ∝ M², a secular term of first order in the
-planetary masses scales as M¹, one of second order as M⁰, and the two rates
-the Newtonian system lacks (the 1PN advance, the Earth–Moon quadrupole)
-carry no planetary mass and scale as M⁴. A second experiment that never
-ramps the Sun measures that structure (`tools/verify/w6-mass-order-scan.js`
-→ `data/w6-mass-order-scan.json`): every planetary GM × ε at fixed GM☉,
-ε ∈ {0.5, 0.75, 1, 1.25}, one window of 4 Myr/ε per cell (the same number of
-secular cycles in every cell), both systems, the engine's NAFF, the ε = 1
-cell run and bit-identical to the ramp record's twin W0. The quadratic fit
-f(ε) = a₀ + a₁ε + a₂ε² of every line separates its M⁴ / M¹ / M⁰ parts and
-predicts the solar-mass exponent with no ramp, (4a₀ + a₁)/(a₀ + a₁ + a₂) at
-ε = 1. The rules were written before the run (plan 45 §1): R0, the
-instrument's resolution — the spread between the quadratic's prediction and
-the exact cubic's on the beat — at most
-<!--v:p405MassExponentOrderStructureResolutionMax-->0.010<!--/v--> per
-system, read FIRST; R1/R2 the beat predictions against the ramp record
-within its σ + 2σ_fit; R3 the Newtonian intercepts at most 1 % of their
-lines; R4 the real system's g₂ intercept minus the Newtonian one against the
-first-order g₂ shift within 20 %. **R0 fails for both systems** (σ_fit
-<!--v:p405MassExponentOrderStructureResolutionNewtonian-->0.023<!--/v-->
+planetary masses scales as M¹, one of second order as M⁰, one of third as
+M⁻¹, and the two rates the Newtonian system lacks (the 1PN advance, the
+Earth–Moon quadrupole) carry no planetary mass and scale as M⁴. A second
+experiment that never ramps the Sun measures that structure
+(`tools/verify/w6-mass-order-scan.js` → `data/w6-mass-order-scan.json`):
+every planetary GM × ε at fixed GM☉, one window of 4 Myr/ε per cell (the
+same number of secular cycles in every cell), both systems, the engine's
+NAFF, the ε = 1 cell run and bit-identical to the ramp record's twin W0, each
+planet's line the largest-amplitude term of every cell. Plan 45 ran four ε
+points with the quadratic fit as the prediction and the exact cubic as its
+resolution and stopped on R0 (the beat's spread 0.023 / 0.015 against
+<!--v:p405MassExponentOrderStructureResolutionMax-->0.010<!--/v-->): a
+difference of two lines inherits each line's spread scaled by the
+line-to-beat ratio (2.4 and 1.4 — a rule of 0.010 on the beat was a rule of
+0.004 on g₂, never set there), and a cubic through four points is an
+interpolation with no residual. Plan 46 ran the instrument at the
+resolution the rule needs — seven ε points from 0.5 to 1.25, the four
+plan-45 cells reused under a sidecar-validated cache, the CUBIC f(ε) = Σ a_k
+ε^k the prediction (four parameters on seven points) and the quartic its
+resolution, the predicted exponent Σ s_k a_k / Σ a_k with s = (4, 1, 0, −1),
+R0 set on the LINES and propagated to the beat: σ_fit the larger of the
+beat's own cubic-vs-quartic spread and (f₂/f_b)σ₂ + (f₅/f_b)σ₅, at most
+0.010 per system, read FIRST; R1/R2 the beat predictions against the ramp
+record within its σ + 2σ_fit; R3 the Newtonian intercepts at most 1 % of
+their lines; R4 the real system's g₂ intercept minus the Newtonian one
+against the first-order g₂ shift within 20 %; R6 the cross terms recorded
+under two assignments with the reading written first. **R0 fails again for
+both systems** (σ_fit
+<!--v:p405MassExponentOrderStructureResolutionNewtonian-->0.013<!--/v-->
 Newtonian,
-<!--v:p405MassExponentOrderStructureResolutionRealSystem-->0.015<!--/v-->
+<!--v:p405MassExponentOrderStructureResolutionRealSystem-->0.579<!--/v-->
 real; met: <!--v:p405MassExponentOrderStructureResolutionMet-->no<!--/v-->),
 so by the rule the plan stopped with the scan recorded: the beat predictions
 are a record beside the ramp's, not a second route, R1 and R2 are not
 decided (met: <!--v:p405MassExponentOrderStructureNewtonianAgrees-->no<!--/v--> /
 <!--v:p405MassExponentOrderStructureRealSystemAgrees-->no<!--/v-->), and no
-surface sentence rests on them (doc 111 §1.57). The lines, read at their own
-resolution (± the line's quadratic-vs-cubic spread):
+surface sentence rests on them (doc 111 §1.57). The lines on the cubic, ± the
+line's cubic-vs-quartic spread (a lower bound on its resolution):
 
 | from the order structure, no ramp | Newtonian | ramp record | real system | ramp record |
 |---|---|---|---|---|
-| g₂ exponent | <!--v:gTwoMassExponentOrderStructureNewtonian-->0.9989<!--/v--> ± <!--v:gTwoMassExponentOrderStructureNewtonianResolution-->0.0075<!--/v--> | <!--v:gTwoMassExponentEngineNewtonian-->0.9960<!--/v--> | <!--v:gTwoMassExponentOrderStructureRealSystem-->1.0381<!--/v--> ± <!--v:gTwoMassExponentOrderStructureRealSystemResolution-->0.0041<!--/v--> | <!--v:gTwoMassExponentRealSystem-->1.0455<!--/v--> |
-| g₅ exponent | <!--v:gFiveMassExponentOrderStructureNewtonian-->0.8837<!--/v--> ± <!--v:gFiveMassExponentOrderStructureNewtonianResolution-->0.0038<!--/v--> | <!--v:gFiveMassExponentEngineNewtonian-->0.8827<!--/v--> | <!--v:gFiveMassExponentOrderStructureRealSystem-->0.8840<!--/v--> ± <!--v:gFiveMassExponentOrderStructureRealSystemResolution-->0.0038<!--/v--> | <!--v:gFiveMassExponentRealSystem-->0.8830<!--/v--> |
-| beat g₂ − g₅ | <!--v:p405MassExponentOrderStructureNewtonian-->1.159<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureResolutionNewtonian-->0.023<!--/v-->) | <!--v:p405MassExponentEngine-->1.153<!--/v--> ± <!--v:p405MassExponentEngineSigma-->0.002<!--/v--> | <!--v:p405MassExponentOrderStructureRealSystem-->1.244<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureResolutionRealSystem-->0.015<!--/v-->) | <!--v:p405MassExponentRealSystem-->1.262<!--/v--> ± <!--v:p405MassExponentRealSystemSigma-->0.002<!--/v--> |
-| beat, prediction − ramp | <!--v:p405MassExponentOrderStructureNewtonianMinusMeasured-->+0.005<!--/v--> (not decided) | | <!--v:p405MassExponentOrderStructureRealSystemMinusMeasured-->−0.018<!--/v--> (not decided) | |
+| g₂ exponent | <!--v:gTwoMassExponentOrderStructureNewtonian-->1.0046<!--/v--> ± <!--v:gTwoMassExponentOrderStructureNewtonianResolution-->0.0050<!--/v--> | <!--v:gTwoMassExponentEngineNewtonian-->0.9960<!--/v--> | <!--v:gTwoMassExponentOrderStructureRealSystem-->1.0472<!--/v--> ± <!--v:gTwoMassExponentOrderStructureRealSystemResolution-->0.2470<!--/v--> | <!--v:gTwoMassExponentRealSystem-->1.0455<!--/v--> |
+| g₅ exponent | <!--v:gFiveMassExponentOrderStructureNewtonian-->0.8796<!--/v--> ± <!--v:gFiveMassExponentOrderStructureNewtonianResolution-->0.0008<!--/v--> | <!--v:gFiveMassExponentEngineNewtonian-->0.8827<!--/v--> | <!--v:gFiveMassExponentOrderStructureRealSystem-->0.8800<!--/v--> ± <!--v:gFiveMassExponentOrderStructureRealSystemResolution-->0.0010<!--/v--> | <!--v:gFiveMassExponentRealSystem-->0.8830<!--/v--> |
+| g₆ exponent | <!--v:gSixMassExponentOrderStructureNewtonian-->0.9031<!--/v--> ± <!--v:gSixMassExponentOrderStructureNewtonianResolution-->0.0285<!--/v--> | — | <!--v:gSixMassExponentOrderStructureRealSystem-->0.9031<!--/v--> ± <!--v:gSixMassExponentOrderStructureRealSystemResolution-->0.0283<!--/v--> | — |
+| beat g₂ − g₅ | <!--v:p405MassExponentOrderStructureNewtonian-->1.178<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureResolutionNewtonian-->0.013<!--/v-->) | <!--v:p405MassExponentEngine-->1.153<!--/v--> ± <!--v:p405MassExponentEngineSigma-->0.002<!--/v--> | <!--v:p405MassExponentOrderStructureRealSystem-->1.271<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureResolutionRealSystem-->0.579<!--/v-->) | <!--v:p405MassExponentRealSystem-->1.262<!--/v--> ± <!--v:p405MassExponentRealSystemSigma-->0.002<!--/v--> |
+| beat, prediction − ramp | <!--v:p405MassExponentOrderStructureNewtonianMinusMeasured-->+0.025<!--/v--> (not decided) | | <!--v:p405MassExponentOrderStructureRealSystemMinusMeasured-->+0.009<!--/v--> (not decided) | |
 
-What the scan resolves stands: g₅'s second-order (M⁰) share reads
-<!--v:gFiveSecondOrderMassSharePct-->11.75<!--/v--> % by the planet-mass
-axis where W5 read the same line's mass-independent share at 11.7 % by the
-solar-mass axis — the same number on two axes, at the line level — and g₂'s
-<!--v:gTwoSecondOrderMassSharePct-->0.55<!--/v--> %; the Newtonian
-intercepts vanish (R3); the real system's g₂ intercept minus the Newtonian
-one is <!--v:gTwoAddedRateInterceptArcsecPerYr-->+0.1073<!--/v--> ″/yr
-against the first-order g₂ shift's
+Where the floor is: the real system's g₂ scatters 0.0038 ″/yr RMS about its
+cubic across the seven cells where the Newtonian scatters 0.00017 — the
+between-window wander of the real system's g₂ (0.018 ″/yr between 4-Myr
+windows, measured in the plan-42 follow-up, 40× the Newtonian) read on the
+planet-mass axis, which the ramp's constant-mass twin removes and the scan
+has no twin for; the quartic amplifies that scatter to 0.25 of exponent on
+the line and 0.58 on the beat. The Newtonian misses R0 by the same mechanism
+at its own scale (g₂'s spread 0.0050 × 2.38 + g₅'s 0.0008 × 1.38 = 0.013),
+and its beat intercept fails R3 at 1.3 % of the line (a₀ 0.040 ″/yr of
+3.07, g₂'s and g₅'s inside their 1 %). What the scan records at its own
+resolution: g₅'s second-order (M⁰) share reads
+<!--v:gFiveSecondOrderMassSharePct-->10.74<!--/v--> % on the cubic (11.75 on
+the quadratic) by the planet-mass axis where W5 read the same line's
+mass-independent share at 11.7 % by the solar-mass axis — the same number on
+two axes to about a point, at the line level — and g₂'s
+<!--v:gTwoSecondOrderMassSharePct-->1.94<!--/v--> %; g₆'s share is not
+resolved (<!--v:gSixSecondOrderMassSharePct-->-2.55<!--/v--> % on the
+cubic, +3.17 on the quadratic, the line's spread 2.8 points of share); the
+cubic and the quartic agree on g₅ to 0.0008 and both sit 0.003 below the
+ramp's g₅ exponent, so the polynomial spread is not the whole resolution of
+a line or the order mapping carries a 0.3 % term — recorded, not quoted. The
+real system's g₂ intercept minus the Newtonian one is
+<!--v:gTwoAddedRateInterceptArcsecPerYr-->+0.1232<!--/v--> ″/yr against the
+first-order g₂ shift's
 <!--v:gTwoShiftPredictedFirstOrderArcsecPerYr-->+0.1087<!--/v--> (ratio
-<!--v:gTwoAddedRateInterceptRatioToFirstOrderShift-->0.987<!--/v-->, R4
+<!--v:gTwoAddedRateInterceptRatioToFirstOrderShift-->1.134<!--/v-->, R4
 met: <!--v:gTwoAddedRateInterceptAgrees-->yes<!--/v-->): the ε → 0 limit of
 the real system's line IS the added rates, the M⁴ assignment's basis measured
-on a second axis. Why the beat misses the rule while the lines are resolved:
-the beat's coefficients are g₂'s minus g₅'s over a denominator of 3.07 ″/yr
-against the lines' 7.33 and 4.26, so each line's spread enters the beat's
-scaled by 2.4 and 1.4 (0.0075 × 2.4 + 0.0038 × 1.4 ≈ 0.023, the number
-read), and the cubic through four points is an interpolation with no
-residual — the spread is the fourth parameter's leverage, not a truncation
-measured against noise (the quadratic's own residual is 0.0007 ″/yr RMS on
-the beat, the NAFF floor). The scan that would decide R1/R2 has more ε
-points than parameters plus one and sets its rule on the lines' resolutions
-propagated to the beat — a new plan, never a re-reading of this one. The
-real system's g₂ is the one line whose prediction sits outside its own
-spread of the record (−0.0074 at ± 0.0041): the cross terms the plan
-pre-registered as the candidate — the added rates' first-order-in-ε
-dependence, which the order rule assigns to M¹ while the rates themselves
-scale as M⁴ — recorded, not yet measured.
+on a second axis. R6, the cross terms: the real system's g₂ exponent
+predicted with every added-rate order at M⁴ (assignment B) reads
+<!--v:gTwoMassExponentOrderStructureRealSystemAssignmentB-->1.0472<!--/v-->
+against assignment A's
+<!--v:gTwoMassExponentOrderStructureRealSystem-->1.0472<!--/v--> — the two
+agree to 1e-6 because the cross terms (a₁
+<!--v:gTwoCrossTermFirstOrderArcsecPerYr-->−0.0709<!--/v--> ″/yr, a₂
++0.054, a₃ −0.001) cancel in the weighted sum — and both sit inside a
+resolution of 0.25: the pre-registered reading for this case is
+"undecidable at this resolution". The plan-45 gap on the real g₂ (−0.0074 at
+± 0.0041) was the four-point resolution, not the cross terms. The remedy
+named by the rule is a LONGER window per cell against the wander floor, not
+more points — a new plan; the instrument's cache (a sidecar per cell: the
+worker's source, the engine inputs' fingerprints, the cell's protocol)
+re-fits in 0.2 s once the cells exist.
 
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 

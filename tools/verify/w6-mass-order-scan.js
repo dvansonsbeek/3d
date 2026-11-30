@@ -1,43 +1,53 @@
 #!/usr/bin/env node
 /**
- * THE 405-kyr MASS EXPONENT FROM ITS ORDER STRUCTURE — a second route to the measured number (plan 45)
- * =====================================================================================================
+ * THE 405-kyr MASS EXPONENT FROM ITS ORDER STRUCTURE — a second route to the measured number (plans 45 and 46)
+ * =============================================================================================================
  *
  * Owns `data/w6-mass-order-scan.json`. The exponent is a MEASURED response coefficient (W5's ramp-and-twin
  * protocol: data/w5-mass-exponents.json, Newtonian 1.153 ± 0.002, real system 1.262 ± 0.002; the same in
  * REBOUND within 0.012, plans 42–44). The reason it departs from the first-order 1.000 is an ORDER argument:
- * under adiabatic solar mass loss a ∝ 1/M and n ∝ M², so a secular term of first order in the planetary
- * masses (∝ n·m/M) scales as M¹, a term of second order (∝ n·(m/M)²) as M⁰, a term of third order as M⁻¹,
- * and the two rates the Newtonian system lacks (GR ∝ (GM)^{3/2} a^{−5/2}, the Earth–Moon quadrupole
- * ∝ n (a_M/a)²) carry no planetary mass and scale as M⁴. This generator measures that order structure by a
- * second, independent experiment that never ramps the Sun:
+ * under adiabatic solar mass loss a ∝ 1/M and n ∝ M², so a secular term of order k ≥ 1 in the planetary
+ * masses (∝ n·(m/M)^k) scales as M^{2−k} — first order M¹, second M⁰, third M⁻¹, fourth M⁻² — and the two
+ * rates the Newtonian system lacks (GR ∝ (GM)^{3/2} a^{−5/2}, the Earth–Moon quadrupole ∝ n (a_M/a)²) carry
+ * no planetary mass and scale as M⁴. This generator measures that order structure by a second, independent
+ * experiment that never ramps the Sun:
  *
- *   every planetary GM × ε, GM☉ fixed, the Horizons J2000 seed, ε ∈ {0.50, 0.75, 1.00, 1.25},
+ *   every planetary GM × ε, GM☉ fixed, the Horizons J2000 seed, ε ∈ {0.500, 0.625, 0.750, 0.875, 1.000, 1.125, 1.250},
  *   ONE window of 4 Myr / ε per cell (the same number of secular cycles in every cell, so NAFF's resolution
  *   in exponent units is constant across ε), WH order 2, dt 2 d, cadence 200 yr, NAFF with eight terms
  *   (tools/explore/naff-frequencies.mjs — the record's instrument, never a re-implementation),
  *   two systems: Newtonian (W5's scope) and the real one exactly as W5's full variant (1PN + the quadrupole).
  *
- * Per line (each planet's leading z mode at ε = 1, followed to the other cells at ε × f(1); the beat is
- * Venus's line minus Jupiter's) the fit f(ε) = a₀ + a₁ε + a₂ε² (three parameters on four points — THE
- * prediction) and the exact cubic (four parameters — the resolution): the predicted solar-mass exponent is
+ * Per line (each planet's leading z mode — the largest-amplitude term of every cell; the beat is Venus's line
+ * minus Jupiter's) the fits f(ε) = Σ a_k ε^k — the quadratic (recorded), the CUBIC (four
+ * parameters on seven points: THE prediction) and the QUARTIC (the resolution): the predicted solar-mass
+ * exponent is
  *
- *   x_pred = Σ_k s_k a_k / Σ_k a_k   at ε = 1,   s = [4, 1, 0, −1] for the orders 0..3,
+ *   x_pred = Σ_k s_k a_k / Σ_k a_k   at ε = 1,   s = [4, 1, 0, −1, −2] for the orders 0..4,
  *
- * and σ_fit = |x_pred(quadratic) − x_pred(cubic)| on the beat is the instrument's own resolution, read
- * BEFORE any comparison (plan 45 R0: ≤ 0.010 or the plan stops). The rules, written before the run (plan 45
- * §1): R1 the Newtonian control within σ_W5 + 2σ_fit of the ramp record; R2 the real system by the same
- * formula (a miss pre-registered as the cross terms' finding — the added rates' first-order-in-ε
- * dependence scales as M⁴ and the order rule assigns it to M¹); R3 the Newtonian intercept |a₀| ≤ 1 % of
- * the line; R4 the real system's g₂ intercept minus the Newtonian one against the record's first-order
- * prediction of the g₂ shift within 20 %. The ε = 1 cell is run, not borrowed; where W5's twin W0 dumps
- * exist in data/.cache/w5/ the generator records the agreement of the ε = 1 lines with them (the same seed,
- * dt, cadence and physics: bit-identical is the expectation, informational).
+ * and the resolution is read on the LINES and propagated to the beat (plan 46 R0, the plan-45 lesson in
+ * doc 111 §1.57: a difference of two lines inherits each line's spread scaled by the line-to-beat ratio, and a
+ * cubic through four points was an interpolation with no residual): σ_line = |x(cubic) − x(quartic)| per line,
+ * σ_prop = (f₂/f_b) σ₂ + (f₅/f_b) σ₅, σ_fit = max(σ_prop, the beat's own direct spread) ≤ 0.010 per system, read
+ * BEFORE any comparison. The rules, written before the run (plan 46 §1): R1 the Newtonian control within
+ * σ_W5 + 2σ_fit of the ramp record; R2 the real system by the same formula on plan 45's assignment of the
+ * orders; R3 the Newtonian intercept |a₀| ≤ 1 % of the line; R4 the real system's g₂ intercept minus the
+ * Newtonian one against the record's first-order g₂ shift within 20 %; R6 the CROSS TERMS recorded under
+ * two assignments with the reading stated first (A: the order rule on the full fit; B: every added-rate order
+ * at M⁴), no rule. The ε = 1 cell is run, not borrowed; where W5's twin W0 dumps exist in data/.cache/w5/ the
+ * generator records the agreement of the ε = 1 lines with them (bit-identical is the expectation).
  *
- *   node tools/verify/w6-mass-order-scan.js --smoke    # 2 % of the spans, all eight cells, no write (~3 min; lines unresolved)
- *   node tools/verify/w6-mass-order-scan.js --write    # the eight runs in parallel + NAFF + the record (~2 h wall; the 8-Myr ε = 0.5 real-system run is the critical path)
+ * THE CACHE (plan 46 C0). A cell's dump and NAFF table are reused only beside a SIDECAR that matches: the
+ * token fingerprints of the engine inputs, the source of the worker and the helpers it closes over (so a print
+ * edit elsewhere in this file does not invalidate a cell, a change to what the worker computes does), and the
+ * cell's protocol. The eight plan-45 cells (no sidecar) are adopted ONCE through the record's own stamp —
+ * accepted only while the record exists, its inputs verify against the same engine files and its protocol
+ * carries the cell — and given a sidecar then. The record says per cell whether it was run, reused or adopted.
+ *
+ *   node tools/verify/w6-mass-order-scan.js --smoke    # 2 % of the spans, every cell, no write (~5 min; lines unresolved); prints the real cache's plan
+ *   node tools/verify/w6-mass-order-scan.js --write    # the cells the cache lacks, in parallel + NAFF + the record (~2.3 h wall for the three new cells per system)
  *   node tools/verify/w6-mass-order-scan.js            # consistency check: every fit re-derived from the recorded lines (exit 1 on divergence)
- * Dumps and mode tables: data/.cache/w6/ (gitignored).
+ * Dumps, mode tables and sidecars: data/.cache/w6/ (gitignored).
  */
 
 'use strict';
@@ -45,8 +55,9 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const crypto = require('crypto');
 const { spawn } = require('child_process');
-const { ROOT, buildInputsBlock } = require('../lib/artifact-inputs');
+const { ROOT, buildInputsBlock, fingerprint, matchesRecorded } = require('../lib/artifact-inputs');
 const { LASKAR2004_SECULAR_FREQUENCIES_ARCSEC_PER_YR: LASKAR } = require('../lib/laskar-2004-secular-frequencies');
 const TL = require('../lib/constants');
 const W5 = require('./w5-mass-exponents');   // PLANETS, NAFF, NAFF_TERMS — the ramp record's instrument and body list, ONE home
@@ -61,15 +72,14 @@ const SELF = 'tools/verify/w6-mass-order-scan.js';
 const W5_REL = 'data/w5-mass-exponents.json';
 const CACHE = path.join(ROOT, 'data/.cache/w6');
 const W5_CACHE = path.join(ROOT, 'data/.cache/w5');
+// the inputs a dump depends on (the engine, the seed, the constants) — the sidecar's and the record's
+const ENGINE_INPUTS = ['tools/explore/nbody-wh.mjs', 'tools/explore/j2000-state.mjs', 'tools/lib/constants.js', 'public/input/astro-reference.json'];
 const INPUT_FILES = [
   SELF,
   'tools/verify/w5-mass-exponents.js',
-  'tools/explore/nbody-wh.mjs',
-  'tools/explore/j2000-state.mjs',
+  ...ENGINE_INPUTS,
   W5.NAFF,
-  'tools/lib/constants.js',
   'tools/lib/laskar-2004-secular-frequencies.js',
-  'public/input/astro-reference.json',
   W5_REL,
 ];
 
@@ -79,20 +89,27 @@ const DT_S = 2 * 86400;
 const CADENCE_YR = 200;
 const SCALE = SMOKE ? 0.02 : 1;
 const WINDOW_MYR_AT_EPS1 = 4.0;
-const EPS = [0.5, 0.75, 1.0, 1.25];
+const EPS = [0.5, 0.625, 0.75, 0.875, 1.0, 1.125, 1.25];
 const SYSTEMS = ['newtonian', 'full'];
-const ORDER_SCALING = [4, 1, 0, -1];          // M-exponent of a term of order k in the planetary masses under a ∝ 1/M
+const ORDER_SCALING = [4, 1, 0, -1, -2];      // M-exponent of a term of order k in the planetary masses under a ∝ 1/M (k = 0: the added rates)
+const PREDICTION_DEGREE = 3;                  // the cubic is the prediction, the quartic its resolution (plan 46 R0)
 const { PLANETS, NAFF, NAFF_TERMS } = W5;
 const D2R = Math.PI / 180;
 const ARCSEC = 3600 / D2R;
 const MAX_WORKERS = Math.max(1, Math.min(8, os.cpus().length - 1));
-// plan 45 §1, written before the run
-const RULES = { r0_resolution_max: 0.010, r1_r2_base: null /* the W5 record's σ per system */, r3_intercept_fraction: 0.01, r4_shift_fraction: 0.20 };
+// plan 46 §1, written before the run
+const RULES = { r0_resolution_max: 0.010, r3_intercept_fraction: 0.01, r4_shift_fraction: 0.20 };
 
 const windowYears = (eps) => WINDOW_MYR_AT_EPS1 * 1e6 / eps * SCALE;
+const realWindowYears = (eps) => WINDOW_MYR_AT_EPS1 * 1e6 / eps;
 const tag = (physics, eps) => `${physics}-e${Math.round(eps * 100)}${SMOKE ? '-smoke' : ''}`;
+const realTag = (physics, eps) => `${physics}-e${Math.round(eps * 100)}`;
 const dumpPath = (physics, eps) => path.join(CACHE, `w6-${tag(physics, eps)}.json`);
 const modesPath = (physics, eps) => path.join(CACHE, `w6-${tag(physics, eps)}-modes.json`);
+// the sidecars and the cache plan always speak of the REAL cells (a smoke run has its own tags and writes no sidecar)
+const realDumpPath = (physics, eps) => path.join(CACHE, `w6-${realTag(physics, eps)}.json`);
+const realModesPath = (physics, eps) => path.join(CACHE, `w6-${realTag(physics, eps)}-modes.json`);
+const sidecarPath = (physics, eps) => path.join(CACHE, `w6-${realTag(physics, eps)}.inputs.json`);
 
 // ============================================================================================================
 // WORKER: one integration of one cell (physics, ε) → the window dump
@@ -158,7 +175,38 @@ function oscul(r, v, mu) {
 }
 
 // ============================================================================================================
-// ORCHESTRATION: the eight workers in parallel, then the eight NAFF runs in parallel
+// THE CACHE'S VALIDITY (plan 46 C0): a sidecar per cell; the plan-45 cells adopted once through the record's stamp
+// ============================================================================================================
+const rdJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
+const sha = (s) => 'sha256:' + crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
+/** What a cached dump depends on: the worker's own source (and the helper it closes over), the engine inputs, the cell. */
+function expectedSidecar(physics, eps) {
+  return {
+    cell: { physics, eps, dt_days: DT_S / 86400, cadence_yr: CADENCE_YR, window_years: realWindowYears(eps), naff_terms: NAFF_TERMS },
+    worker_source: sha(worker.toString() + '\n' + oscul.toString()),
+    engine_inputs: Object.fromEntries(ENGINE_INPUTS.map((rel) => [rel, fingerprint(rel)])),
+    naff: fingerprint(NAFF),
+  };
+}
+const sameSidecar = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+/** The REAL cache's plan for one cell: 'reuse' (sidecar matches), 'adopt' (a plan-45 cell the record vouches for), or 'run'. */
+function cellPlan(physics, eps, record) {
+  const have = fs.existsSync(realDumpPath(physics, eps)) && fs.existsSync(realModesPath(physics, eps));
+  if (!have) return 'run';
+  const expected = expectedSidecar(physics, eps);
+  if (fs.existsSync(sidecarPath(physics, eps))) return sameSidecar(rdJson(sidecarPath(physics, eps)), expected) ? 'reuse' : 'run';
+  // no sidecar: a cell from before C0 — adopted only through the record's own stamp, once
+  if (!record || !record.protocol || !record.inputs || !record.inputs.files) return 'run';
+  const P = record.protocol;
+  const cellRecorded = (P.planet_mass_scales || []).includes(eps) && P.dt_days === DT_S / 86400 && P.cadence_yr === CADENCE_YR && Math.abs((P.window_myr_by_eps || {})[eps] * 1e6 - realWindowYears(eps)) < 1 && P.naff_terms === NAFF_TERMS;
+  if (!cellRecorded) return 'run';
+  for (const rel of [...ENGINE_INPUTS, NAFF]) if (!matchesRecorded(rel, record.inputs.files[rel])) return 'run';
+  return 'adopt';
+}
+
+// ============================================================================================================
+// ORCHESTRATION: the cells the cache lacks as parallel workers, then NAFF on them
 // ============================================================================================================
 function runPool(jobs, limit, label) {
   return new Promise((resolve, reject) => {
@@ -180,28 +228,35 @@ function runPool(jobs, limit, label) {
         });
       }
     };
-    launch();
+    if (jobs.length === 0) resolve(results); else launch();
   });
 }
 
-async function integrateAll() {
-  fs.mkdirSync(CACHE, { recursive: true });
+/** The real cache's plan per cell (printed by --smoke too, so the adoption path is seen before the write; a smoke run runs every cell on its own tags). */
+function planCells(record) {
   const cells = [];
-  for (const physics of SYSTEMS) for (const eps of EPS) cells.push({ physics, eps });
+  for (const physics of SYSTEMS) for (const eps of EPS) cells.push({ physics, eps, real_plan: cellPlan(physics, eps, record), plan: SMOKE ? 'run' : cellPlan(physics, eps, record) });
+  return cells;
+}
+
+async function integrateAll(cells) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  const toRun = cells.filter((c) => c.plan === 'run');
   // the longest windows first, so the critical path starts at once
-  cells.sort((a, b) => a.eps - b.eps);
-  const jobs = cells.map((c) => ({ name: tag(c.physics, c.eps), log: path.join(CACHE, `w6-${tag(c.physics, c.eps)}.log`), args: [path.join(ROOT, SELF), '--worker', c.physics, String(c.eps), ...(SMOKE ? ['--smoke'] : [])] }));
-  console.log(`[1/3] ${jobs.length} integrations (windows ${EPS.map((e) => `${(windowYears(e) / 1e6).toFixed(2)} Myr at ε ${e}`).join(', ')}), ${Math.min(MAX_WORKERS, jobs.length)} at a time (dt ${DT_S / 86400} d, cadence ${CADENCE_YR} yr)`);
+  toRun.sort((a, b) => a.eps - b.eps);
+  const jobs = toRun.map((c) => ({ name: tag(c.physics, c.eps), log: path.join(CACHE, `w6-${tag(c.physics, c.eps)}.log`), args: [path.join(ROOT, SELF), '--worker', c.physics, String(c.eps), ...(SMOKE ? ['--smoke'] : [])] }));
+  console.log(`[1/3] ${jobs.length} integration(s) of ${cells.length} cells (${cells.filter((c) => c.plan === 'reuse').length} reused, ${cells.filter((c) => c.plan === 'adopt').length} adopted from the plan-45 record), ${Math.min(MAX_WORKERS, Math.max(1, jobs.length))} at a time (dt ${DT_S / 86400} d, cadence ${CADENCE_YR} yr; windows ${toRun.map((c) => `${(windowYears(c.eps) / 1e6).toFixed(2)} Myr at ε ${c.eps}`).join(', ') || 'none'})`);
   await runPool(jobs, MAX_WORKERS, 'integration');
-  const naffJobs = cells.map((c) => ({ name: tag(c.physics, c.eps), log: path.join(CACHE, `w6-${tag(c.physics, c.eps)}-naff.log`), args: [path.join(ROOT, NAFF), `file=${dumpPath(c.physics, c.eps)}`, `terms=${NAFF_TERMS}`, `out=${modesPath(c.physics, c.eps)}`] }));
-  console.log(`[2/3] NAFF (${NAFF_TERMS} terms) on ${naffJobs.length} windows, ${Math.min(os.cpus().length - 1, naffJobs.length)} at a time`);
+  const naffJobs = toRun.map((c) => ({ name: tag(c.physics, c.eps), log: path.join(CACHE, `w6-${tag(c.physics, c.eps)}-naff.log`), args: [path.join(ROOT, NAFF), `file=${dumpPath(c.physics, c.eps)}`, `terms=${NAFF_TERMS}`, `out=${modesPath(c.physics, c.eps)}`] }));
+  console.log(`[2/3] NAFF (${NAFF_TERMS} terms) on ${naffJobs.length} window(s), ${Math.min(os.cpus().length - 1, Math.max(1, naffJobs.length))} at a time`);
   await runPool(naffJobs, Math.max(1, os.cpus().length - 1), 'naff');
+  // every cell the record will read now carries its sidecar (the run ones fresh, the adopted ones through the record's stamp)
+  if (!SMOKE) for (const c of cells) fs.writeFileSync(sidecarPath(c.physics, c.eps), JSON.stringify(expectedSidecar(c.physics, c.eps), null, 2) + '\n');
 }
 
 // ============================================================================================================
 // ANALYSIS: the lines per cell, the order fits, the predicted exponents, the rules
 // ============================================================================================================
-const rdJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const asy = (m) => m.omegaRadPerYr * ARCSEC;
 const nearestG = (f) => Object.entries(LASKAR.g).reduce((b, [k, v]) => (Math.abs(f - v) < Math.abs(f - b[1]) ? [k, v] : b), ['?', 1e9])[0];
 const match = (table, f) => table.reduce((b, m) => (Math.abs(asy(m) - f) < Math.abs(asy(b) - f) ? m : b), table[0]);
@@ -223,19 +278,37 @@ function polyfit(xs, ys, deg) {
 const polyval = (a, x) => a.reduce((s, c, k) => s + c * x ** k, 0);
 /** The order-structure prediction of the solar-mass exponent at ε = 1: Σ s_k a_k / Σ a_k. ONE home (plan 45 §0). */
 const predictedExponent = (a) => a.reduce((s, c, k) => s + ORDER_SCALING[k] * c, 0) / a.reduce((s, c) => s + c, 0);
+/** Assignment B of the cross terms (plan 46 R6): the Newtonian orders on the Newtonian coefficients, EVERY added-rate order (full − Newtonian) at M⁴. */
+const predictedExponentAssignmentB = (aFull, aNewt) => {
+  const num = aNewt.reduce((s, c, k) => s + ORDER_SCALING[k] * c, 0) + 4 * aFull.reduce((s, c, k) => s + (c - aNewt[k]), 0);
+  return num / aFull.reduce((s, c) => s + c, 0);
+};
 
-/** The order fit of one line from its (ε, f) points: the quadratic (the prediction), the cubic (the resolution). */
+/** One polynomial's record: coefficients, the value and the order shares at ε = 1, the residual RMS, the predicted exponent. */
+function polyRecord(xs, ys, deg) {
+  const a = polyfit(xs, ys, deg);
+  const f1 = polyval(a, 1);
+  const names = ['mass_independent', 'first_order', 'second_order', 'third_order', 'fourth_order'];
+  return {
+    ...Object.fromEntries(a.map((c, k) => [`a${k}`, c])),
+    f_at_eps1: f1,
+    residual_rms_arcsec_per_yr: Math.sqrt(xs.reduce((s, x, i) => s + (polyval(a, x) - ys[i]) ** 2, 0) / xs.length),
+    shares_at_eps1: Object.fromEntries(a.map((c, k) => [names[k], c / f1])),
+    predicted_exponent: predictedExponent(a),
+    coefficients: a,
+  };
+}
+
+/** The order fit of one line from its (ε, f) points: the quadratic (recorded), the cubic (the prediction), the quartic (the resolution). */
 function orderFit(points) {
   const xs = points.map((p) => p.eps), ys = points.map((p) => p.f_arcsec_per_yr);
-  const q = polyfit(xs, ys, 2), c = polyfit(xs, ys, 3);
-  const f1 = polyval(q, 1);
-  const residualRms = Math.sqrt(xs.reduce((s, x, i) => s + (polyval(q, x) - ys[i]) ** 2, 0) / xs.length);
-  const xq = predictedExponent(q), xc = predictedExponent(c);
+  const quadratic = polyRecord(xs, ys, 2), cubic = polyRecord(xs, ys, 3), quartic = polyRecord(xs, ys, 4);
   return {
     points,
-    quadratic: { a0: q[0], a1: q[1], a2: q[2], f_at_eps1: f1, residual_rms_arcsec_per_yr: residualRms, shares_at_eps1: { mass_independent: q[0] / f1, first_order: q[1] / f1, second_order: q[2] / f1 }, predicted_exponent: xq },
-    cubic: { a0: c[0], a1: c[1], a2: c[2], a3: c[3], predicted_exponent: xc },
-    resolution: Math.abs(xq - xc),
+    quadratic, cubic, quartic,
+    prediction: 'cubic',
+    resolution: Math.abs(cubic.predicted_exponent - quartic.predicted_exponent),
+    resolution_quadratic_vs_cubic: Math.abs(quadratic.predicted_exponent - cubic.predicted_exponent),
   };
 }
 
@@ -245,12 +318,20 @@ function analyzeSystem(physics) {
   for (const p of PLANETS) {
     const m1 = tables[1][p].z[0];
     const f1 = asy(m1);
-    const points = EPS.map((e) => { const m = e === 1 ? m1 : match(tables[e][p].z, e * f1); return { eps: e, f_arcsec_per_yr: asy(m), amplitude: Math.hypot(m.re, m.im) }; });
+    // the line in every cell is the planet's LARGEST-amplitude z term — the definition the ε = 1 cell uses; the ε-linear guess
+    // (the term nearest ε × f(1)) is recorded as a flag, never followed: g₆'s second order is 3.6 % at ε 0.5 and the guess picked a harmonic
+    const points = EPS.map((e) => { const m = tables[e][p].z[0]; return { eps: e, f_arcsec_per_yr: asy(m), amplitude: Math.hypot(m.re, m.im), nearest_to_linear_guess: match(tables[e][p].z, e * f1) === m }; });
     lines[p] = { leading_mode: nearestG(f1), ...orderFit(points) };
   }
   const beatPoints = EPS.map((e, i) => ({ eps: e, f_arcsec_per_yr: lines.venus.points[i].f_arcsec_per_yr - lines.jupiter.points[i].f_arcsec_per_yr }));
   const beat = orderFit(beatPoints);
-  return { physics, lines, g2: lines.venus, g5: lines.jupiter, beat: { ...beat, period_at_eps1_kyr: 1296000 / beat.quadratic.f_at_eps1 / 1000 } };
+  // the beat's resolution PROPAGATED from the lines (plan 46 R0): each line's spread times the line-to-beat ratio at ε = 1
+  const fb = beat.cubic.f_at_eps1, f2 = lines.venus.cubic.f_at_eps1, f5 = lines.jupiter.cubic.f_at_eps1;
+  beat.resolution_direct = beat.resolution;
+  beat.resolution_propagated = (Math.abs(f2) / Math.abs(fb)) * lines.venus.resolution + (Math.abs(f5) / Math.abs(fb)) * lines.jupiter.resolution;
+  beat.line_to_beat_ratios = { g2: Math.abs(f2 / fb), g5: Math.abs(f5 / fb) };
+  beat.resolution = Math.max(beat.resolution_direct, beat.resolution_propagated);
+  return { physics, lines, g2: lines.venus, g5: lines.jupiter, g6: lines.saturn, beat: { ...beat, period_at_eps1_kyr: 1296000 / beat.cubic.f_at_eps1 / 1000 } };
 }
 
 /** The ε = 1 cell against W5's twin W0 (the same seed, dt, cadence and physics; constant mass) — a reproduction, informational. */
@@ -261,27 +342,50 @@ function w5TwinAgreement(physics) {
   return { file: path.relative(ROOT, p), g2_diff_arcsec_per_yr: asy(w6.venus.z[0]) - asy(w5.venus.z[0]), g5_diff_arcsec_per_yr: asy(w6.jupiter.z[0]) - asy(w5.jupiter.z[0]), expectation: 'bit-identical (the same code path with ε = 1 and no ramp)' };
 }
 
-/** The pre-registered rules (plan 45 §1) on one system's fits against the W5 record. */
+/** The pre-registered rules (plan 46 §1) on one system's fits against the W5 record. */
 function verdicts(sys, w5) {
   const ref = sys.physics === 'full' ? w5.real_system : w5.newtonian;
   const sigmaFit = sys.beat.resolution;
   const tol = ref.sigma + 2 * sigmaFit;
-  const dx = sys.beat.quadratic.predicted_exponent - ref.beat_exponent;
+  const dx = sys.beat.cubic.predicted_exponent - ref.beat_exponent;
   const r0 = sigmaFit <= RULES.r0_resolution_max;
   const out = {
-    r0_resolution: { sigma_fit: sigmaFit, max: RULES.r0_resolution_max, pass: r0 },
+    r0_resolution: { sigma_fit: sigmaFit, sigma_direct: sys.beat.resolution_direct, sigma_propagated: sys.beat.resolution_propagated, lines: { g2: sys.g2.resolution, g5: sys.g5.resolution }, line_to_beat_ratios: sys.beat.line_to_beat_ratios, correlated_lines: sys.beat.resolution_direct > sys.beat.resolution_propagated, max: RULES.r0_resolution_max, pass: r0 },
     ramp_record: { beat_exponent: ref.beat_exponent, sigma: ref.sigma, g2_exponent: ref.g2_exponent, g5_exponent: ref.g5_exponent },
-    beat_vs_ramp: { predicted: sys.beat.quadratic.predicted_exponent, predicted_cubic: sys.beat.cubic.predicted_exponent, measured: ref.beat_exponent, difference: dx, tolerance: tol, rule: sys.physics === 'full' ? 'R2' : 'R1', pass: r0 && Math.abs(dx) <= tol },
-    g2_vs_ramp: { predicted: sys.g2.quadratic.predicted_exponent, measured: ref.g2_exponent, difference: sys.g2.quadratic.predicted_exponent - ref.g2_exponent },
-    g5_vs_ramp: { predicted: sys.g5.quadratic.predicted_exponent, measured: ref.g5_exponent, difference: sys.g5.quadratic.predicted_exponent - ref.g5_exponent },
+    beat_vs_ramp: { predicted: sys.beat.cubic.predicted_exponent, predicted_quadratic: sys.beat.quadratic.predicted_exponent, predicted_quartic: sys.beat.quartic.predicted_exponent, measured: ref.beat_exponent, difference: dx, tolerance: tol, rule: sys.physics === 'full' ? 'R2' : 'R1', decided: r0, pass: r0 && Math.abs(dx) <= tol },
+    g2_vs_ramp: { predicted: sys.g2.cubic.predicted_exponent, resolution: sys.g2.resolution, measured: ref.g2_exponent, difference: sys.g2.cubic.predicted_exponent - ref.g2_exponent },
+    g5_vs_ramp: { predicted: sys.g5.cubic.predicted_exponent, resolution: sys.g5.resolution, measured: ref.g5_exponent, difference: sys.g5.cubic.predicted_exponent - ref.g5_exponent },
   };
   if (sys.physics === 'newtonian') {
-    const lim = (L) => RULES.r3_intercept_fraction * Math.abs(L.quadratic.f_at_eps1);
-    out.r3_intercept = Object.fromEntries([['g2', sys.g2], ['g5', sys.g5], ['beat', sys.beat]].map(([k, L]) => [k, { a0_arcsec_per_yr: L.quadratic.a0, max_arcsec_per_yr: lim(L), pass: Math.abs(L.quadratic.a0) <= lim(L) }]));
+    const lim = (L) => RULES.r3_intercept_fraction * Math.abs(L.cubic.f_at_eps1);
+    out.r3_intercept = Object.fromEntries([['g2', sys.g2], ['g5', sys.g5], ['beat', sys.beat]].map(([k, L]) => [k, { a0_arcsec_per_yr: L.cubic.a0, max_arcsec_per_yr: lim(L), pass: Math.abs(L.cubic.a0) <= lim(L) }]));
     out.r3_intercept.pass = ['g2', 'g5', 'beat'].every((k) => out.r3_intercept[k].pass);
   }
   return out;
 }
+
+/** R6 — the cross terms, a RECORD under two assignments (plan 46 §1): the reading was written before the run. */
+function crossTerms(systems, w5) {
+  const rec = (key, measured, resolution) => {
+    const F = systems.full[key].cubic.coefficients, N = systems.newtonian[key].cubic.coefficients;
+    const xA = systems.full[key].cubic.predicted_exponent, xB = predictedExponentAssignmentB(F, N);
+    return {
+      delta_coefficients_full_minus_newtonian_arcsec_per_yr: Object.fromEntries(F.map((c, k) => [`a${k}`, c - N[k]])),
+      assignment_a: { predicted: xA, measured, difference: xA - measured, within_resolution: Math.abs(xA - measured) <= resolution },
+      assignment_b: { predicted: xB, measured, difference: xB - measured, within_resolution: Math.abs(xB - measured) <= resolution },
+      resolution,
+    };
+  };
+  return {
+    reading: 'written before the run (plan 46 R6): B inside the resolution where A is not → the cross terms scale with the added rates and the formula moves to B in a plan 47; A inside, B not → plan 45\'s assignment stands; neither → the added rates\' weights are not analytic in ε at ε → 0 (the GR rates compete with the Laplace–Lagrange couplings, which vanish with ε). R2 is read on A.',
+    assignment_a: 'the order rule on the full fit as it stands: every order k at M^{s_k}',
+    assignment_b: 'the Newtonian orders on the Newtonian coefficients; every added-rate order (full − Newtonian, k = 0..3) at M⁴',
+    g2: rec('g2', w5.real_system.g2_exponent, systems.full.g2.resolution),
+    beat: rec('beat', w5.real_system.beat_exponent, systems.full.beat.resolution),
+  };
+}
+
+const verdictWord = (v) => (v.pass ? 'PASS' : (v.decided ? 'FAIL' : 'not decided (R0 failed)'));
 
 // ============================================================================================================
 async function main() {
@@ -290,30 +394,36 @@ async function main() {
 
   if (WRITE || SMOKE) {
     const t0 = Date.now();
-    await integrateAll();
-    console.log('[3/3] the order fits — NAFF (the record\'s instrument), the quadratic the prediction, the cubic the resolution');
+    const record = fs.existsSync(OUT) ? rdJson(OUT) : null;
+    const cells = planCells(record);
+    // the real cache's plan — printed by the smoke too, so the adoption path is seen before the 2-hour write
+    console.log(`  the real cache's plan: ${cells.map((c) => `${c.physics} ε${c.eps} ${c.real_plan}`).join(' · ')}`);
+    await integrateAll(cells);
+    console.log('[3/3] the order fits — NAFF (the record\'s instrument), the cubic the prediction, the quartic the resolution, R0 on the lines');
     const systems = Object.fromEntries(SYSTEMS.map((s) => [s, analyzeSystem(s)]));
     for (const s of SYSTEMS) {
       const S = systems[s];
-      console.log(`  ${s}: beat ${EPS.map((e, i) => `ε${e} ${S.beat.points[i].f_arcsec_per_yr.toFixed(4)}`).join(' · ')} → a₀ ${S.beat.quadratic.a0.toFixed(4)} a₁ ${S.beat.quadratic.a1.toFixed(4)} a₂ ${S.beat.quadratic.a2.toFixed(4)} ″/yr; predicted exponent ${S.beat.quadratic.predicted_exponent.toFixed(4)} (cubic ${S.beat.cubic.predicted_exponent.toFixed(4)}, σ_fit ${S.beat.resolution.toFixed(4)})`);
-      console.log(`     g₂ ${S.g2.quadratic.predicted_exponent.toFixed(4)} (shares M⁴ ${(S.g2.quadratic.shares_at_eps1.mass_independent * 100).toFixed(2)} % · M¹ ${(S.g2.quadratic.shares_at_eps1.first_order * 100).toFixed(2)} % · M⁰ ${(S.g2.quadratic.shares_at_eps1.second_order * 100).toFixed(2)} %) · g₅ ${S.g5.quadratic.predicted_exponent.toFixed(4)} (M⁰ share ${(S.g5.quadratic.shares_at_eps1.second_order * 100).toFixed(2)} %)` + PLANETS.map((p) => ` · ${p} ${S.lines[p].leading_mode} ${S.lines[p].quadratic.predicted_exponent.toFixed(3)}`).join(''));
+      console.log(`  ${s}: beat ${EPS.map((e, i) => `ε${e} ${S.beat.points[i].f_arcsec_per_yr.toFixed(4)}`).join(' · ')} → cubic a₀ ${S.beat.cubic.a0.toFixed(4)} a₁ ${S.beat.cubic.a1.toFixed(4)} a₂ ${S.beat.cubic.a2.toFixed(4)} a₃ ${S.beat.cubic.a3.toFixed(4)} ″/yr; predicted exponent ${S.beat.cubic.predicted_exponent.toFixed(4)} (quadratic ${S.beat.quadratic.predicted_exponent.toFixed(4)}, quartic ${S.beat.quartic.predicted_exponent.toFixed(4)}; σ direct ${S.beat.resolution_direct.toFixed(4)}, propagated ${S.beat.resolution_propagated.toFixed(4)})`);
+      console.log(`     g₂ ${S.g2.cubic.predicted_exponent.toFixed(4)} ± ${S.g2.resolution.toFixed(4)} (shares M⁴ ${(S.g2.cubic.shares_at_eps1.mass_independent * 100).toFixed(2)} % · M¹ ${(S.g2.cubic.shares_at_eps1.first_order * 100).toFixed(2)} % · M⁰ ${(S.g2.cubic.shares_at_eps1.second_order * 100).toFixed(2)} % · M⁻¹ ${(S.g2.cubic.shares_at_eps1.third_order * 100).toFixed(2)} %) · g₅ ${S.g5.cubic.predicted_exponent.toFixed(4)} ± ${S.g5.resolution.toFixed(4)} (M⁰ share ${(S.g5.cubic.shares_at_eps1.second_order * 100).toFixed(2)} %) · g₆ ${S.g6.cubic.predicted_exponent.toFixed(4)} ± ${S.g6.resolution.toFixed(4)} (M⁰ share ${(S.g6.cubic.shares_at_eps1.second_order * 100).toFixed(2)} %)` + PLANETS.map((p) => ` · ${p} ${S.lines[p].leading_mode} ${S.lines[p].cubic.predicted_exponent.toFixed(3)}`).join(''));
     }
     if (SMOKE) { console.log(`  smoke run on ${SCALE} of the spans (${((Date.now() - t0) / 60000).toFixed(1)} min) — lines unresolved, nothing written`); return; }
 
     const V = Object.fromEntries(SYSTEMS.map((s) => [s, verdicts(systems[s], w5)]));
     const shiftPred = w5.first_order_prediction.g2.shift_arcsec_per_yr;
-    const interceptDiff = systems.full.g2.quadratic.a0 - systems.newtonian.g2.quadratic.a0;
-    const r4 = { g2_intercept_full_minus_newtonian_arcsec_per_yr: interceptDiff, first_order_predicted_shift_arcsec_per_yr: shiftPred, measured_scope_shift_arcsec_per_yr: w5.first_order_prediction.g2.line_full_arcsec_per_yr - w5.first_order_prediction.g2.line_newtonian_arcsec_per_yr, ratio: interceptDiff / shiftPred, fraction_max: RULES.r4_shift_fraction, pass: Math.abs(interceptDiff / shiftPred - 1) <= RULES.r4_shift_fraction, g5_intercept_full_minus_newtonian_arcsec_per_yr: systems.full.g5.quadratic.a0 - systems.newtonian.g5.quadratic.a0 };
+    const interceptDiff = systems.full.g2.cubic.a0 - systems.newtonian.g2.cubic.a0;
+    const r4 = { g2_intercept_full_minus_newtonian_arcsec_per_yr: interceptDiff, first_order_predicted_shift_arcsec_per_yr: shiftPred, measured_scope_shift_arcsec_per_yr: w5.first_order_prediction.g2.line_full_arcsec_per_yr - w5.first_order_prediction.g2.line_newtonian_arcsec_per_yr, ratio: interceptDiff / shiftPred, fraction_max: RULES.r4_shift_fraction, pass: Math.abs(interceptDiff / shiftPred - 1) <= RULES.r4_shift_fraction, g5_intercept_full_minus_newtonian_arcsec_per_yr: systems.full.g5.cubic.a0 - systems.newtonian.g5.cubic.a0 };
+    const r6 = crossTerms(systems, w5);
     const walkSeconds = Math.round((Date.now() - t0) / 10) / 100;
-    for (const s of SYSTEMS) { const v = V[s]; console.log(`  ${s.toUpperCase()}: R0 σ_fit ${v.r0_resolution.sigma_fit.toFixed(4)} ${v.r0_resolution.pass ? 'PASS' : 'FAIL'} · ${v.beat_vs_ramp.rule} predicted ${v.beat_vs_ramp.predicted.toFixed(4)} vs ramp ${v.beat_vs_ramp.measured.toFixed(4)} (Δ ${v.beat_vs_ramp.difference >= 0 ? '+' : ''}${v.beat_vs_ramp.difference.toFixed(4)} at ${v.beat_vs_ramp.tolerance.toFixed(4)}) ${v.beat_vs_ramp.pass ? 'PASS' : (v.r0_resolution.pass ? 'FAIL' : 'not decided (R0 failed)')}` + (v.r3_intercept ? ` · R3 intercepts ${v.r3_intercept.pass ? 'PASS' : 'FAIL'} (beat a₀ ${v.r3_intercept.beat.a0_arcsec_per_yr.toFixed(4)} ″/yr)` : '')); }
-    console.log(`  R4 g₂ intercept, full − Newtonian ${interceptDiff >= 0 ? '+' : ''}${interceptDiff.toFixed(4)} ″/yr vs the first-order shift ${shiftPred.toFixed(4)} (ratio ${r4.ratio.toFixed(3)}) ${r4.pass ? 'PASS' : 'FAIL'} · ${walkSeconds} s`);
+    for (const s of SYSTEMS) { const v = V[s]; console.log(`  ${s.toUpperCase()}: R0 σ_fit ${v.r0_resolution.sigma_fit.toFixed(4)} (direct ${v.r0_resolution.sigma_direct.toFixed(4)}, propagated ${v.r0_resolution.sigma_propagated.toFixed(4)}) ${v.r0_resolution.pass ? 'PASS' : 'FAIL'} · ${v.beat_vs_ramp.rule} predicted ${v.beat_vs_ramp.predicted.toFixed(4)} vs ramp ${v.beat_vs_ramp.measured.toFixed(4)} (Δ ${v.beat_vs_ramp.difference >= 0 ? '+' : ''}${v.beat_vs_ramp.difference.toFixed(4)} at ${v.beat_vs_ramp.tolerance.toFixed(4)}) ${verdictWord(v.beat_vs_ramp)}` + (v.r3_intercept ? ` · R3 intercepts ${v.r3_intercept.pass ? 'PASS' : 'FAIL'} (beat a₀ ${v.r3_intercept.beat.a0_arcsec_per_yr.toFixed(4)} ″/yr)` : '')); }
+    console.log(`  R4 g₂ intercept, full − Newtonian ${interceptDiff >= 0 ? '+' : ''}${interceptDiff.toFixed(4)} ″/yr vs the first-order shift ${shiftPred.toFixed(4)} (ratio ${r4.ratio.toFixed(3)}) ${r4.pass ? 'PASS' : 'FAIL'}`);
+    console.log(`  R6 cross terms (record): g₂ A ${r6.g2.assignment_a.predicted.toFixed(4)} / B ${r6.g2.assignment_b.predicted.toFixed(4)} vs ramp ${r6.g2.assignment_a.measured.toFixed(4)} at ± ${r6.g2.resolution.toFixed(4)} · beat A ${r6.beat.assignment_a.predicted.toFixed(4)} / B ${r6.beat.assignment_b.predicted.toFixed(4)} vs ${r6.beat.assignment_a.measured.toFixed(4)} at ± ${r6.beat.resolution.toFixed(4)} · ${walkSeconds} s`);
 
     const artifact = {
-      _description: 'The 405-kyr mass exponent from its ORDER STRUCTURE — GENERATED by tools/verify/w6-mass-order-scan.js --write (plan 45): every planetary GM scaled by ε at fixed GM☉ (ε = 0.5, 0.75, 1, 1.25; one 4 Myr/ε window each; both systems; the engine\'s NAFF), the fit f(ε) = a₀ + a₁ε + a₂ε² of every leading line and of the g₂ − g₅ beat, the predicted solar-mass exponent Σ s_k a_k / Σ a_k with s = [4, 1, 0, −1] (M⁴ for the planet-mass-independent rates, M¹ first order, M⁰ second, M⁻¹ third) against the ramp record (data/w5-mass-exponents.json). The plain run re-derives every fit from the recorded lines (exit 1 on divergence).',
-      protocol: { integrator: 'WH order 2 (tools/explore/nbody-wh.mjs), democratic heliocentric, exact Kepler drifts', dt_days: DT_S / 86400, cadence_yr: CADENCE_YR, planet_mass_scales: EPS, window_myr_by_eps: Object.fromEntries(EPS.map((e) => [e, windowYears(e) / 1e6])), window_rule: '4 Myr / ε — the same number of secular cycles in every cell', naff_terms: NAFF_TERMS, order_scaling: ORDER_SCALING, prediction: 'x = Σ s_k a_k / Σ a_k at ε = 1 on the quadratic fit; the cubic fit\'s prediction is the resolution', line_following: 'each planet\'s leading z mode at ε = 1, matched in the other cells at ε × f(1); the beat is Venus\'s line minus Jupiter\'s', bodies: PLANETS, seed: 'tools/explore/j2000-state.mjs (Horizons J2000, DE440 GMs × ε), shifted to the barycentre of the scaled masses', physics: { newtonian: 'point masses, nine bodies — W5\'s own scope', full: '1PN Sun–planet term + the Earth–Moon quadrupole on Earth, as W5\'s full variant (both independent of ε)' } },
-      rules: { r0: `σ_fit = |x(quadratic) − x(cubic)| on the beat ≤ ${RULES.r0_resolution_max} per system, read first`, r1_r2: 'the predicted beat exponent within σ_W5 + 2 σ_fit of the ramp record (R1 Newtonian, the control; R2 the real system)', r3: `the Newtonian intercept |a₀| ≤ ${RULES.r3_intercept_fraction * 100} % of the line at ε = 1 (g₂, g₅, the beat)`, r4: `the real system\'s g₂ intercept minus the Newtonian one within ${RULES.r4_shift_fraction * 100} % of the record\'s first-order g₂ shift`, source: 'plan 45 §1, written before the run' },
+      _description: 'The 405-kyr mass exponent from its ORDER STRUCTURE — GENERATED by tools/verify/w6-mass-order-scan.js --write (plans 45 and 46): every planetary GM scaled by ε at fixed GM☉ (seven ε from 0.5 to 1.25; one 4 Myr/ε window each; both systems; the engine\'s NAFF), the fits f(ε) = Σ a_k ε^k of every leading line and of the g₂ − g₅ beat (the cubic the prediction, the quartic its resolution), the predicted solar-mass exponent Σ s_k a_k / Σ a_k with s = [4, 1, 0, −1, −2] (M⁴ for the planet-mass-independent rates, M¹ first order, M⁰ second, M⁻¹ third, M⁻² fourth) against the ramp record (data/w5-mass-exponents.json), the resolution read on the LINES and propagated to the beat. The plain run re-derives every fit from the recorded lines (exit 1 on divergence).',
+      protocol: { integrator: 'WH order 2 (tools/explore/nbody-wh.mjs), democratic heliocentric, exact Kepler drifts', dt_days: DT_S / 86400, cadence_yr: CADENCE_YR, planet_mass_scales: EPS, window_myr_by_eps: Object.fromEntries(EPS.map((e) => [e, windowYears(e) / 1e6])), window_rule: '4 Myr / ε — the same number of secular cycles in every cell', naff_terms: NAFF_TERMS, order_scaling: ORDER_SCALING, prediction_degree: PREDICTION_DEGREE, prediction: 'x = Σ s_k a_k / Σ a_k at ε = 1 on the cubic fit; the quartic fit\'s prediction is the resolution, per line, propagated to the beat by the line-to-beat ratios', line_following: 'each planet\'s leading z mode — the LARGEST-amplitude term of every cell (the ε = 1 definition); the beat is Venus\'s line minus Jupiter\'s. Each point records whether the ε-linear guess (the term nearest ε × f(1), plan 45\'s follower) is the same term — it is for g₂ and g₅ in every cell, and is not for Saturn at ε ≤ 0.75, Uranus at 1.25 and the real system\'s Mercury at ε ≤ 0.625, where the guess picked a harmonic (g₆\'s second order is 3.6 % at ε 0.5)', bodies: PLANETS, seed: 'tools/explore/j2000-state.mjs (Horizons J2000, DE440 GMs × ε), shifted to the barycentre of the scaled masses', physics: { newtonian: 'point masses, nine bodies — W5\'s own scope', full: '1PN Sun–planet term + the Earth–Moon quadrupole on Earth, as W5\'s full variant (both independent of ε)' }, cells: cells.map((c) => ({ physics: c.physics, eps: c.eps, source: c.plan === 'run' ? 'run' : (c.plan === 'adopt' ? 'adopted from the plan-45 record through its stamp (C0)' : 'reused (sidecar matched)') })), cache_rule: 'plan 46 C0: a cell is reused only beside a sidecar matching the worker\'s source, the engine inputs\' fingerprints and the cell\'s protocol; the plan-45 cells were adopted once through the record\'s stamp' },
+      rules: { r0: `σ_fit = max(the beat\'s direct |x(cubic) − x(quartic)|, the lines\' spreads propagated by the line-to-beat ratios) ≤ ${RULES.r0_resolution_max} per system, read first`, r1_r2: 'the predicted beat exponent (the cubic) within σ_W5 + 2 σ_fit of the ramp record (R1 Newtonian, the control; R2 the real system, on assignment A)', r3: `the Newtonian intercept |a₀| ≤ ${RULES.r3_intercept_fraction * 100} % of the line at ε = 1 (g₂, g₅, the beat)`, r4: `the real system\'s g₂ intercept minus the Newtonian one within ${RULES.r4_shift_fraction * 100} % of the record\'s first-order g₂ shift`, r6: 'the cross terms recorded under assignments A and B, the reading written first; no rule', source: 'plan 46 §1, written before the run (plan 45 §1 for R1–R5)' },
       systems,
-      verdicts: { ...V, r4_added_rates: r4 },
+      verdicts: { ...V, r4_added_rates: r4, r6_cross_terms: r6 },
       w5_twin_w0_agreement: Object.fromEntries(SYSTEMS.map((s) => [s, w5TwinAgreement(s)])),
       generatedAtWalkSeconds: walkSeconds,
       inputs: buildInputsBlock('node tools/verify/w6-mass-order-scan.js --write', INPUT_FILES),
@@ -324,7 +434,7 @@ async function main() {
   }
 
   // plain run: every fit re-derived from the recorded lines
-  if (!fs.existsSync(OUT)) { console.error(`${REL} is absent — run with --write (~2 h)`); process.exit(1); }
+  if (!fs.existsSync(OUT)) { console.error(`${REL} is absent — run with --write (~2.3 h)`); process.exit(1); }
   const prev = rdJson(OUT);
   let diverged = 0;
   const check = (label, a, b, tol) => { if (!(Math.abs(a - b) <= tol)) { diverged++; console.log(`  DIVERGED ${label}: recorded ${a}, recomputed ${b}`); } };
@@ -332,22 +442,28 @@ async function main() {
     const S = prev.systems[s];
     for (const [k, L] of [...PLANETS.map((p) => [p, S.lines[p]]), ['beat', S.beat]]) {
       const f = orderFit(L.points);
-      check(`${s} ${k} a0`, L.quadratic.a0, f.quadratic.a0, 1e-9); check(`${s} ${k} a2`, L.quadratic.a2, f.quadratic.a2, 1e-9);
-      check(`${s} ${k} predicted exponent`, L.quadratic.predicted_exponent, f.quadratic.predicted_exponent, 1e-9);
-      check(`${s} ${k} cubic predicted exponent`, L.cubic.predicted_exponent, f.cubic.predicted_exponent, 1e-9);
-      check(`${s} ${k} resolution`, L.resolution, f.resolution, 1e-9);
+      for (const d of ['quadratic', 'cubic', 'quartic']) {
+        check(`${s} ${k} ${d} a0`, L[d].a0, f[d].a0, 1e-9); check(`${s} ${k} ${d} a2`, L[d].a2, f[d].a2, 1e-9);
+        check(`${s} ${k} ${d} predicted exponent`, L[d].predicted_exponent, f[d].predicted_exponent, 1e-9);
+      }
+      check(`${s} ${k} resolution (direct)`, k === 'beat' ? L.resolution_direct : L.resolution, f.resolution, 1e-9);
     }
+    const fb = S.beat.cubic.f_at_eps1;
+    check(`${s} beat propagated resolution`, S.beat.resolution_propagated, (Math.abs(S.g2.cubic.f_at_eps1 / fb)) * S.g2.resolution + (Math.abs(S.g5.cubic.f_at_eps1 / fb)) * S.g5.resolution, 1e-9);
+    check(`${s} beat resolution`, S.beat.resolution, Math.max(S.beat.resolution_direct, S.beat.resolution_propagated), 1e-12);
     const ref = s === 'full' ? w5.real_system : w5.newtonian;
     check(`${s} ramp record beat`, prev.verdicts[s].ramp_record.beat_exponent, ref.beat_exponent, 1e-12);
-    check(`${s} beat difference`, prev.verdicts[s].beat_vs_ramp.difference, S.beat.quadratic.predicted_exponent - ref.beat_exponent, 1e-9);
+    check(`${s} beat difference`, prev.verdicts[s].beat_vs_ramp.difference, S.beat.cubic.predicted_exponent - ref.beat_exponent, 1e-9);
     check(`${s} tolerance`, prev.verdicts[s].beat_vs_ramp.tolerance, ref.sigma + 2 * S.beat.resolution, 1e-9);
   }
   check('R4 first-order shift', prev.verdicts.r4_added_rates.first_order_predicted_shift_arcsec_per_yr, w5.first_order_prediction.g2.shift_arcsec_per_yr, 1e-12);
+  for (const k of ['g2', 'beat']) check(`R6 ${k} assignment B`, prev.verdicts.r6_cross_terms[k].assignment_b.predicted, predictedExponentAssignmentB(prev.systems.full[k].cubic.coefficients, prev.systems.newtonian[k].cubic.coefficients), 1e-9);
   if (diverged) { console.log(`  ✗ ${diverged} value(s) diverge — the record does not follow from its own inputs; re-run with --write`); process.exit(1); }
   const n = prev.verdicts.newtonian.beat_vs_ramp, f = prev.verdicts.full.beat_vs_ramp;
-  console.log(`record ≡ its inputs (${REL}): order-structure exponent Newtonian ${n.predicted.toFixed(4)} vs ramp ${n.measured.toFixed(4)} (${n.pass ? 'R1 pass' : (prev.verdicts.newtonian.r0_resolution.pass ? 'R1 FAIL' : 'R1 not decided — R0 failed')}), real system ${f.predicted.toFixed(4)} vs ${f.measured.toFixed(4)} (${f.pass ? 'R2 pass' : (prev.verdicts.full.r0_resolution.pass ? 'R2 FAIL' : 'R2 not decided — R0 failed')}), σ_fit ${prev.verdicts.newtonian.r0_resolution.sigma_fit.toFixed(4)} / ${prev.verdicts.full.r0_resolution.sigma_fit.toFixed(4)}`);
+  const word = (v, r) => (v.pass ? `${r} pass` : (v.decided ? `${r} FAIL` : `${r} not decided — R0 failed`));
+  console.log(`record ≡ its inputs (${REL}): order-structure exponent Newtonian ${n.predicted.toFixed(4)} vs ramp ${n.measured.toFixed(4)} (${word(n, 'R1')}), real system ${f.predicted.toFixed(4)} vs ${f.measured.toFixed(4)} (${word(f, 'R2')}), σ_fit ${prev.verdicts.newtonian.r0_resolution.sigma_fit.toFixed(4)} / ${prev.verdicts.full.r0_resolution.sigma_fit.toFixed(4)}`);
 }
 
-module.exports = { polyfit, predictedExponent, orderFit, ORDER_SCALING, EPS };
+module.exports = { polyfit, predictedExponent, predictedExponentAssignmentB, orderFit, ORDER_SCALING, EPS };
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

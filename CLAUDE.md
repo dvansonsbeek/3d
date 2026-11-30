@@ -785,9 +785,29 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   resolution: the Newtonian intercepts vanish, the real system's g₂
   intercept IS the first-order added-rate shift (ratio 0.987), g₅'s
   second-order share 11.75 % by the planet-mass axis for W5's 11.7 % by the
-  solar-mass axis. The next scan sets its rule on the lines with more ε
-  points than parameters plus one — a new plan; "inside the spread" at a
-  spread the rule rejected is not a pass. (§1.57)
+  solar-mass axis. Plan 46 ran the scan at the resolution the rule asked
+  for — seven ε points (the plan-45 cells reused under a SIDECAR-validated
+  cache: the worker's source, the engine inputs' fingerprints, the cell's
+  protocol; the pre-cache cells adopted once through the record's stamp),
+  the cubic the prediction, the quartic its resolution, R0 on the LINES
+  propagated to the beat — and R0 failed again, differently per system:
+  the Newtonian at 0.013 (g₂'s spread × 2.38 + g₅'s × 1.38; its beat
+  intercept failed R3 at 1.3 %), the real system at 0.58 because its g₂
+  scatters 0.0038 ″/yr about the cubic across the cells (the Newtonian
+  0.00017) — the real g₂'s WANDER between 4-Myr windows (0.018 ″/yr, 40×
+  the Newtonian, the plan-42 follow-up), which only the ramp's twin
+  removes — so the instrument's floor is the lines' wander, not the NAFF
+  noise, and the remedy is a longer window per cell, not more points. A
+  polynomial spread is a LOWER bound on a line's resolution (g₅'s cubic
+  and quartic agree to 0.0008 and sit 0.003 below the ramp); a line is
+  followed by its AMPLITUDE, never by a linear guess of its frequency
+  (plan 45's follower picked a harmonic for g₆ at ε ≤ 0.75, whose second
+  order is 3.6 % there — unseen because nothing read that line; the
+  repaired follower moves no rule quantity, bit for bit); R6's two
+  cross-term assignments agree to 1e-6 and sit inside the 0.25, so plan
+  45's real-g₂ gap was the four-point resolution. The exponent stays
+  two-source, one route; "inside the spread" at a spread the rule
+  rejected is not a pass — twice. (§1.57)
 
 ---
 
@@ -893,16 +913,20 @@ plan 43's run); with the engine record's own Hann cell (`w5-mass-exponents.js
 --reread` adds it from the cache, no run) the record is the 2 × 2 table
 integrator × extractor; ~2.3 h; `--smoke` short spans; plain run =
 reproduction check; §1.56), the same exponent from its ORDER STRUCTURE
-(`w6-mass-order-scan.js --write`, ~2.8 h: every planetary mass × ε at
-fixed GM☉, ε ∈ {0.5, 0.75, 1, 1.25}, one 4 Myr/ε window per cell, both
-systems, eight parallel integrations, the engine's NAFF; the quadratic fit
-per line separates the M⁴ / M¹ / M⁰ parts and predicts the solar-mass
-exponent with no ramp; STOPPED on its pre-registered resolution rule R0 —
-the beat's quadratic-vs-cubic spread 0.023 / 0.015 against 0.010 — so the
-beat predictions are a record beside the ramp's, not a second route, while
-the per-line exponents, g₅'s second-order share and the real system's
-added-rate intercept stand; `--smoke` short spans; plain run =
-reproduction check; §1.57), the Horizons
+(`w6-mass-order-scan.js --write`: every planetary mass × ε at fixed GM☉,
+seven ε from 0.5 to 1.25, one 4 Myr/ε window per cell, both systems, the
+cells the sidecar-validated cache lacks as parallel workers — 2.2 h for
+three new cells per system, 0.2 s for a re-fit on cached cells —, the
+engine's NAFF, each line the largest-amplitude term of every cell; the
+cubic fit per line separates the M⁴ / M¹ / M⁰ / M⁻¹ parts and predicts the
+solar-mass exponent with no ramp, the quartic its resolution, R0 on the
+lines propagated to the beat; STOPPED on R0 twice (plan 45 at four points,
+0.023 / 0.015; plan 46 at seven, 0.013 / 0.58 — the real g₂'s wander
+between windows, which only a twin removes) — so the beat predictions are a
+record beside the ramp's, not a second route, while the per-line exponents
+with their spreads, the order shares, the real system's added-rate
+intercept (R4) and the cross-term record (R6) stand; `--smoke` short spans
+and the real cache's plan; plain run = reproduction check; §1.57), the Horizons
 comparison (`sun-vs-horizons.js` — the Sun tier's swap gate) and the
 panel's osculating-orbit exhibit table (`earth-osculating-wobble.js` —
 REFUSES if the lab's mean parts from the series') and the spin-axis
