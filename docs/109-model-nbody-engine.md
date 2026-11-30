@@ -559,7 +559,7 @@ the quadratic) by the planet-mass axis where W5 read the same line's
 mass-independent share at 11.7 % by the solar-mass axis — the same number on
 two axes to about a point, at the line level — and g₂'s
 <!--v:gTwoSecondOrderMassSharePct-->1.94<!--/v--> %; g₆'s share is not
-resolved (<!--v:gSixSecondOrderMassSharePct-->-2.55<!--/v--> % on the
+resolved (<!--v:gSixSecondOrderMassSharePct-->−2.55<!--/v--> % on the
 cubic, +3.17 on the quadratic, the line's spread 2.8 points of share); the
 cubic and the quartic agree on g₅ to 0.0008 and both sit 0.003 below the
 ramp's g₅ exponent, so the polynomial spread is not the whole resolution of

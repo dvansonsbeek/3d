@@ -864,7 +864,7 @@
     "gSixMassExponentOrderStructureNewtonianResolution": "0.0285",
     "gSixMassExponentOrderStructureRealSystem": "0.9031",
     "gSixMassExponentOrderStructureRealSystemResolution": "0.0283",
-    "gSixSecondOrderMassSharePct": "-2.55",
+    "gSixSecondOrderMassSharePct": "−2.55",
     "gTwoAddedRateInterceptAgrees": "yes",
     "gTwoAddedRateInterceptArcsecPerYr": "+0.1232",
     "gTwoAddedRateInterceptRatioToFirstOrderShift": "1.134",
