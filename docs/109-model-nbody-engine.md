@@ -478,7 +478,15 @@ than today by more than
 excluded on the real system's slope,
 <!--v:muAt2480FirstOrderExcludedAbovePct-->14<!--/v--> % on the first-order
 one (the surfaces had typed the first-order 14 % beside the real-system
-band until plan 44's follow-up). Leg 3 reads "405.6 kyr / μ^<!--v:p405MassExponentRealSystem-->1.262<!--/v-->"
+band until plan 44's follow-up). The chaos margin is keyed with it: the
+beat's measured 0.4 % Gyr drift (Lantink et al. 2022's internal ratios)
+folded into the real-system band in quadrature reads
+± <!--v:muAt2480RealSystemSigmaWithMeasuredBeatDrift-->0.054<!--/v-->, the
+literature's per-cent-class drift
+± <!--v:muAt2480RealSystemSigmaWithPercentBeatDrift-->0.055<!--/v--> — the
+tightening from the first-order band put the paper's "without moving it at
+quoted precision" one unit in the last place from the per-cent case, so the
+clause names the measured drift and the wider band beside it. Leg 3 reads "405.6 kyr / μ^<!--v:p405MassExponentRealSystem-->1.262<!--/v-->"
 on the real system's slope since plan 44 — two-source on the record's own
 instrument — and quotes **μ(2.48 Ga) = <!--v:muAt2480RealSystem-->1.00<!--/v--> ±
 <!--v:muAt2480RealSystemSigma-->0.054<!--/v-->**, the first-order and the
