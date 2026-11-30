@@ -246,7 +246,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.006530518942876706,
-          "resolution_quadratic_vs_cubic": 0.018354857789373846
+          "resolution_quadratic_vs_cubic": 0.018354857789373846,
+          "constrained": null
         },
         "venus": {
           "leading_mode": "g2",
@@ -359,7 +360,75 @@
           },
           "prediction": "cubic",
           "resolution": 0.0050130835880410896,
-          "resolution_quadratic_vs_cubic": 0.005807684728544871
+          "resolution_quadratic_vs_cubic": 0.005807684728544871,
+          "constrained": {
+            "a0_fixed_arcsec_per_yr": 0,
+            "quadratic": {
+              "a0": 0,
+              "a1": 7.305578040982031,
+              "a2": 0.026532362313784964,
+              "f_at_eps1": 7.3321104032958155,
+              "residual_rms_arcsec_per_yr": 0.00090311892346057,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.9963813471354908,
+                "second_order": 0.0036186528645093165
+              },
+              "predicted_exponent": 0.9963813471354908,
+              "coefficients": [
+                0,
+                7.305578040982031,
+                0.026532362313784964
+              ]
+            },
+            "cubic": {
+              "a0": 0,
+              "a1": 7.31771782449818,
+              "a2": -0.0011800483863318582,
+              "a3": 0.014837017826579129,
+              "f_at_eps1": 7.331374793938427,
+              "residual_rms_arcsec_per_yr": 0.0006252132600890211,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.9981371884777274,
+                "second_order": -0.00016095867685110313,
+                "third_order": 0.002023770199123684
+              },
+              "predicted_exponent": 0.9961134182786037,
+              "coefficients": [
+                0,
+                7.31771782449818,
+                -0.0011800483863318582,
+                0.014837017826579129
+              ]
+            },
+            "quartic": {
+              "a0": 0,
+              "a1": 7.361859997998857,
+              "a2": -0.16148960629182155,
+              "a3": 0.19908655397626118,
+              "a4": -0.06762494189322987,
+              "f_at_eps1": 7.331832003790066,
+              "residual_rms_arcsec_per_yr": 0.00016901900827207453,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 1.0040955649547436,
+                "second_order": -0.022025819223400404,
+                "third_order": 0.027153725545449862,
+                "fourth_order": -0.009223471276793072
+              },
+              "predicted_exponent": 0.99538878196288,
+              "coefficients": [
+                0,
+                7.361859997998857,
+                -0.16148960629182155,
+                0.19908655397626118,
+                -0.06762494189322987
+              ]
+            },
+            "prediction": "cubic",
+            "resolution": 0.0007246363157236146
+          }
         },
         "earth": {
           "leading_mode": "g5",
@@ -472,7 +541,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.040726616617076106,
-          "resolution_quadratic_vs_cubic": 0.0019794780104059884
+          "resolution_quadratic_vs_cubic": 0.0019794780104059884,
+          "constrained": null
         },
         "mars": {
           "leading_mode": "g4",
@@ -585,7 +655,8 @@
           },
           "prediction": "cubic",
           "resolution": 1.3354803017610832,
-          "resolution_quadratic_vs_cubic": 0.05437085705195566
+          "resolution_quadratic_vs_cubic": 0.05437085705195566,
+          "constrained": null
         },
         "jupiter": {
           "leading_mode": "g5",
@@ -698,7 +769,75 @@
           },
           "prediction": "cubic",
           "resolution": 0.0007563711070064372,
-          "resolution_quadratic_vs_cubic": 0.004221344831653706
+          "resolution_quadratic_vs_cubic": 0.004221344831653706,
+          "constrained": {
+            "a0_fixed_arcsec_per_yr": 0,
+            "quadratic": {
+              "a0": 0,
+              "a1": 3.759757495459741,
+              "a2": 0.4975820573435528,
+              "f_at_eps1": 4.257339552803294,
+              "residual_rms_arcsec_per_yr": 0.00022444589244936087,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.8831237087922869,
+                "second_order": 0.1168762912077131
+              },
+              "predicted_exponent": 0.8831237087922869,
+              "coefficients": [
+                0,
+                3.759757495459741,
+                0.4975820573435528
+              ]
+            },
+            "cubic": {
+              "a0": 0,
+              "a1": 3.7630403650682034,
+              "a2": 0.4900880002424888,
+              "a3": 0.004012262231714203,
+              "f_at_eps1": 4.257140627542406,
+              "residual_rms_arcsec_per_yr": 0.0001389820993812281,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.8839361191693964,
+                "second_order": 0.11512140263156175,
+                "third_order": 0.0009424781990418841
+              },
+              "predicted_exponent": 0.8829936409703546,
+              "coefficients": [
+                0,
+                3.7630403650682034,
+                0.4900880002424888,
+                0.004012262231714203
+              ]
+            },
+            "quartic": {
+              "a0": 0,
+              "a1": 3.753263036135308,
+              "a2": 0.5255959771821314,
+              "a3": -0.03679833176041143,
+              "a4": 0.014978675686336125,
+              "f_at_eps1": 4.2570393572433645,
+              "residual_rms_arcsec_per_yr": 0.00003924505719293543,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.8816604031976167,
+                "second_order": 0.12346514398271378,
+                "third_order": -0.008644113589835379,
+                "fourth_order": 0.003518566409504734
+              },
+              "predicted_exponent": 0.8832673839684426,
+              "coefficients": [
+                0,
+                3.753263036135308,
+                0.5255959771821314,
+                -0.03679833176041143,
+                0.014978675686336125
+              ]
+            },
+            "prediction": "cubic",
+            "resolution": 0.0002737429980880224
+          }
         },
         "saturn": {
           "leading_mode": "g6",
@@ -811,7 +950,75 @@
           },
           "prediction": "cubic",
           "resolution": 0.028452576595815682,
-          "resolution_quadratic_vs_cubic": 0.0239351552001561
+          "resolution_quadratic_vs_cubic": 0.0239351552001561,
+          "constrained": {
+            "a0_fixed_arcsec_per_yr": 0,
+            "quadratic": {
+              "a0": 0,
+              "a1": 26.81853608852704,
+              "a2": 1.4077243968920106,
+              "f_at_eps1": 28.22626048541905,
+              "residual_rms_arcsec_per_yr": 0.029586606686407824,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.9501271378963145,
+                "second_order": 0.049872862103685474
+              },
+              "predicted_exponent": 0.9501271378963145,
+              "coefficients": [
+                0,
+                26.81853608852704,
+                1.4077243968920106
+              ]
+            },
+            "cubic": {
+              "a0": 0,
+              "a1": 26.33013510198595,
+              "a2": 2.5226346180962484,
+              "a3": -0.596914610065548,
+              "f_at_eps1": 28.25585511001665,
+              "residual_rms_arcsec_per_yr": 0.013707991542064351,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.9318470454872896,
+                "second_order": 0.0892782967733289,
+                "third_order": -0.021125342260618504
+              },
+              "predicted_exponent": 0.952972387747908,
+              "coefficients": [
+                0,
+                26.33013510198595,
+                2.5226346180962484,
+                -0.596914610065548
+              ]
+            },
+            "quartic": {
+              "a0": 0,
+              "a1": 25.385310160409364,
+              "a2": 5.9539216769457335,
+              "a3": -4.540616141340904,
+              "a4": 1.4474532336422024,
+              "f_at_eps1": 28.246068929656396,
+              "residual_rms_arcsec_per_yr": 0.004681340482286156,
+              "shares_at_eps1": {
+                "mass_independent": 0,
+                "first_order": 0.8987201094647392,
+                "second_order": 0.2107876211650299,
+                "third_order": -0.1607521440469748,
+                "fourth_order": 0.05124441341720574
+              },
+              "predicted_exponent": 0.9569834266773026,
+              "coefficients": [
+                0,
+                25.385310160409364,
+                5.9539216769457335,
+                -4.540616141340904,
+                1.4474532336422024
+              ]
+            },
+            "prediction": "cubic",
+            "resolution": 0.004011038929394584
+          }
         },
         "uranus": {
           "leading_mode": "g5",
@@ -924,7 +1131,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.0020741042227961914,
-          "resolution_quadratic_vs_cubic": 0.006032481956278701
+          "resolution_quadratic_vs_cubic": 0.006032481956278701,
+          "constrained": null
         },
         "neptune": {
           "leading_mode": "g8",
@@ -1037,7 +1245,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.019556638284911054,
-          "resolution_quadratic_vs_cubic": 0.0036391792620141805
+          "resolution_quadratic_vs_cubic": 0.0036391792620141805,
+          "constrained": null
         }
       },
       "g2": {
@@ -1151,7 +1360,75 @@
         },
         "prediction": "cubic",
         "resolution": 0.0050130835880410896,
-        "resolution_quadratic_vs_cubic": 0.005807684728544871
+        "resolution_quadratic_vs_cubic": 0.005807684728544871,
+        "constrained": {
+          "a0_fixed_arcsec_per_yr": 0,
+          "quadratic": {
+            "a0": 0,
+            "a1": 7.305578040982031,
+            "a2": 0.026532362313784964,
+            "f_at_eps1": 7.3321104032958155,
+            "residual_rms_arcsec_per_yr": 0.00090311892346057,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.9963813471354908,
+              "second_order": 0.0036186528645093165
+            },
+            "predicted_exponent": 0.9963813471354908,
+            "coefficients": [
+              0,
+              7.305578040982031,
+              0.026532362313784964
+            ]
+          },
+          "cubic": {
+            "a0": 0,
+            "a1": 7.31771782449818,
+            "a2": -0.0011800483863318582,
+            "a3": 0.014837017826579129,
+            "f_at_eps1": 7.331374793938427,
+            "residual_rms_arcsec_per_yr": 0.0006252132600890211,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.9981371884777274,
+              "second_order": -0.00016095867685110313,
+              "third_order": 0.002023770199123684
+            },
+            "predicted_exponent": 0.9961134182786037,
+            "coefficients": [
+              0,
+              7.31771782449818,
+              -0.0011800483863318582,
+              0.014837017826579129
+            ]
+          },
+          "quartic": {
+            "a0": 0,
+            "a1": 7.361859997998857,
+            "a2": -0.16148960629182155,
+            "a3": 0.19908655397626118,
+            "a4": -0.06762494189322987,
+            "f_at_eps1": 7.331832003790066,
+            "residual_rms_arcsec_per_yr": 0.00016901900827207453,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 1.0040955649547436,
+              "second_order": -0.022025819223400404,
+              "third_order": 0.027153725545449862,
+              "fourth_order": -0.009223471276793072
+            },
+            "predicted_exponent": 0.99538878196288,
+            "coefficients": [
+              0,
+              7.361859997998857,
+              -0.16148960629182155,
+              0.19908655397626118,
+              -0.06762494189322987
+            ]
+          },
+          "prediction": "cubic",
+          "resolution": 0.0007246363157236146
+        }
       },
       "g5": {
         "leading_mode": "g5",
@@ -1264,7 +1541,75 @@
         },
         "prediction": "cubic",
         "resolution": 0.0007563711070064372,
-        "resolution_quadratic_vs_cubic": 0.004221344831653706
+        "resolution_quadratic_vs_cubic": 0.004221344831653706,
+        "constrained": {
+          "a0_fixed_arcsec_per_yr": 0,
+          "quadratic": {
+            "a0": 0,
+            "a1": 3.759757495459741,
+            "a2": 0.4975820573435528,
+            "f_at_eps1": 4.257339552803294,
+            "residual_rms_arcsec_per_yr": 0.00022444589244936087,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.8831237087922869,
+              "second_order": 0.1168762912077131
+            },
+            "predicted_exponent": 0.8831237087922869,
+            "coefficients": [
+              0,
+              3.759757495459741,
+              0.4975820573435528
+            ]
+          },
+          "cubic": {
+            "a0": 0,
+            "a1": 3.7630403650682034,
+            "a2": 0.4900880002424888,
+            "a3": 0.004012262231714203,
+            "f_at_eps1": 4.257140627542406,
+            "residual_rms_arcsec_per_yr": 0.0001389820993812281,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.8839361191693964,
+              "second_order": 0.11512140263156175,
+              "third_order": 0.0009424781990418841
+            },
+            "predicted_exponent": 0.8829936409703546,
+            "coefficients": [
+              0,
+              3.7630403650682034,
+              0.4900880002424888,
+              0.004012262231714203
+            ]
+          },
+          "quartic": {
+            "a0": 0,
+            "a1": 3.753263036135308,
+            "a2": 0.5255959771821314,
+            "a3": -0.03679833176041143,
+            "a4": 0.014978675686336125,
+            "f_at_eps1": 4.2570393572433645,
+            "residual_rms_arcsec_per_yr": 0.00003924505719293543,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.8816604031976167,
+              "second_order": 0.12346514398271378,
+              "third_order": -0.008644113589835379,
+              "fourth_order": 0.003518566409504734
+            },
+            "predicted_exponent": 0.8832673839684426,
+            "coefficients": [
+              0,
+              3.753263036135308,
+              0.5255959771821314,
+              -0.03679833176041143,
+              0.014978675686336125
+            ]
+          },
+          "prediction": "cubic",
+          "resolution": 0.0002737429980880224
+        }
       },
       "g6": {
         "leading_mode": "g6",
@@ -1377,7 +1722,75 @@
         },
         "prediction": "cubic",
         "resolution": 0.028452576595815682,
-        "resolution_quadratic_vs_cubic": 0.0239351552001561
+        "resolution_quadratic_vs_cubic": 0.0239351552001561,
+        "constrained": {
+          "a0_fixed_arcsec_per_yr": 0,
+          "quadratic": {
+            "a0": 0,
+            "a1": 26.81853608852704,
+            "a2": 1.4077243968920106,
+            "f_at_eps1": 28.22626048541905,
+            "residual_rms_arcsec_per_yr": 0.029586606686407824,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.9501271378963145,
+              "second_order": 0.049872862103685474
+            },
+            "predicted_exponent": 0.9501271378963145,
+            "coefficients": [
+              0,
+              26.81853608852704,
+              1.4077243968920106
+            ]
+          },
+          "cubic": {
+            "a0": 0,
+            "a1": 26.33013510198595,
+            "a2": 2.5226346180962484,
+            "a3": -0.596914610065548,
+            "f_at_eps1": 28.25585511001665,
+            "residual_rms_arcsec_per_yr": 0.013707991542064351,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.9318470454872896,
+              "second_order": 0.0892782967733289,
+              "third_order": -0.021125342260618504
+            },
+            "predicted_exponent": 0.952972387747908,
+            "coefficients": [
+              0,
+              26.33013510198595,
+              2.5226346180962484,
+              -0.596914610065548
+            ]
+          },
+          "quartic": {
+            "a0": 0,
+            "a1": 25.385310160409364,
+            "a2": 5.9539216769457335,
+            "a3": -4.540616141340904,
+            "a4": 1.4474532336422024,
+            "f_at_eps1": 28.246068929656396,
+            "residual_rms_arcsec_per_yr": 0.004681340482286156,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 0.8987201094647392,
+              "second_order": 0.2107876211650299,
+              "third_order": -0.1607521440469748,
+              "fourth_order": 0.05124441341720574
+            },
+            "predicted_exponent": 0.9569834266773026,
+            "coefficients": [
+              0,
+              25.385310160409364,
+              5.9539216769457335,
+              -4.540616141340904,
+              1.4474532336422024
+            ]
+          },
+          "prediction": "cubic",
+          "resolution": 0.004011038929394584
+        }
       },
       "beat": {
         "points": [
@@ -1476,6 +1889,74 @@
         "prediction": "cubic",
         "resolution": 0.013000712620010544,
         "resolution_quadratic_vs_cubic": 0.019651945161919482,
+        "constrained": {
+          "a0_fixed_arcsec_per_yr": 0,
+          "quadratic": {
+            "a0": 0,
+            "a1": 3.5458205455222775,
+            "a2": -0.47104969502975513,
+            "f_at_eps1": 3.0747708504925226,
+            "residual_rms_arcsec_per_yr": 0.0008931017666751415,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 1.1531983090558768,
+              "second_order": -0.15319830905587695
+            },
+            "predicted_exponent": 1.1531983090558768,
+            "coefficients": [
+              0,
+              3.5458205455222775,
+              -0.47104969502975513
+            ]
+          },
+          "cubic": {
+            "a0": 0,
+            "a1": 3.5546774594297506,
+            "a2": -0.49126804862830337,
+            "a3": 0.010824755594587957,
+            "f_at_eps1": 3.0742341663960353,
+            "residual_rms_arcsec_per_yr": 0.0007560111518974067,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 1.1562806432526722,
+              "second_order": -0.159801765915647,
+              "third_order": 0.003521122662974616
+            },
+            "predicted_exponent": 1.1527595205896977,
+            "coefficients": [
+              0,
+              3.5546774594297506,
+              -0.49126804862830337,
+              0.010824755594587957
+            ]
+          },
+          "quartic": {
+            "a0": 0,
+            "a1": 3.6085969618403375,
+            "a2": -0.6870855833902321,
+            "a3": 0.23588488564105253,
+            "a4": -0.08260361754466372,
+            "f_at_eps1": 3.0747926465464945,
+            "residual_rms_arcsec_per_yr": 0.00017591437048428024,
+            "shares_at_eps1": {
+              "mass_independent": 0,
+              "first_order": 1.1736066059262222,
+              "second_order": -0.2234575343355084,
+              "third_order": 0.07671570501054457,
+              "fourth_order": -0.02686477660125842
+            },
+            "predicted_exponent": 1.1506204541181944,
+            "coefficients": [
+              0,
+              3.6085969618403375,
+              -0.6870855833902321,
+              0.23588488564105253,
+              -0.08260361754466372
+            ]
+          },
+          "prediction": "cubic",
+          "resolution": 0.0021390664715033036
+        },
         "resolution_direct": 0.010905642783542557,
         "resolution_propagated": 0.013000712620010544,
         "line_to_beat_ratios": {
@@ -1599,7 +2080,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.4917435107108761,
-          "resolution_quadratic_vs_cubic": 0.0808334007680458
+          "resolution_quadratic_vs_cubic": 0.0808334007680458,
+          "constrained": null
         },
         "venus": {
           "leading_mode": "g2",
@@ -1712,7 +2194,75 @@
           },
           "prediction": "cubic",
           "resolution": 0.24697204837770315,
-          "resolution_quadratic_vs_cubic": 0.005830215196482413
+          "resolution_quadratic_vs_cubic": 0.005830215196482413,
+          "constrained": {
+            "a0_fixed_arcsec_per_yr": 0.10866497637703615,
+            "quadratic": {
+              "a0": 0.10866497637703615,
+              "a1": 7.2699244831768,
+              "a2": 0.06010759721555884,
+              "f_at_eps1": 7.438697056769396,
+              "residual_rms_arcsec_per_yr": 0.004254196474542033,
+              "shares_at_eps1": {
+                "mass_independent": 0.014608065841066664,
+                "first_order": 0.9773115409453316,
+                "second_order": 0.008080393213601765
+              },
+              "predicted_exponent": 1.0357438043095981,
+              "coefficients": [
+                0.10866497637703615,
+                7.2699244831768,
+                0.06010759721555884
+              ]
+            },
+            "cubic": {
+              "a0": 0.10866497637703615,
+              "a1": 7.3009351020780135,
+              "a2": -0.010682710199071535,
+              "a3": 0.03790060216794972,
+              "f_at_eps1": 7.436817970423928,
+              "residual_rms_arcsec_per_yr": 0.003914931977767331,
+              "shares_at_eps1": {
+                "mass_independent": 0.014611756911248133,
+                "first_order": 0.9817283589720337,
+                "second_order": -0.0014364625087714199,
+                "third_order": 0.005096346625489508
+              },
+              "predicted_exponent": 1.0350790399915368,
+              "coefficients": [
+                0.10866497637703615,
+                7.3009351020780135,
+                -0.010682710199071535,
+                0.03790060216794972
+              ]
+            },
+            "quartic": {
+              "a0": 0.10866497637703615,
+              "a1": 7.422542272498915,
+              "a2": -0.45231913591792283,
+              "a3": 0.5454892178974948,
+              "a4": -0.1862997940818513,
+              "f_at_eps1": 7.438077536773672,
+              "residual_rms_arcsec_per_yr": 0.0035463850604184814,
+              "shares_at_eps1": {
+                "mass_independent": 0.014609282551815195,
+                "first_order": 0.9979113871564325,
+                "second_order": -0.06081129615571607,
+                "third_order": 0.07333739332517167,
+                "fourth_order": -0.025046766877703238
+              },
+              "predicted_exponent": 1.0331046577939282,
+              "coefficients": [
+                0.10866497637703615,
+                7.422542272498915,
+                -0.45231913591792283,
+                0.5454892178974948,
+                -0.1862997940818513
+              ]
+            },
+            "prediction": "cubic",
+            "resolution": 0.001974382197608593
+          }
         },
         "earth": {
           "leading_mode": "g5",
@@ -1825,7 +2375,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.0015266613867602752,
-          "resolution_quadratic_vs_cubic": 0.008681373283855987
+          "resolution_quadratic_vs_cubic": 0.008681373283855987,
+          "constrained": null
         },
         "mars": {
           "leading_mode": "g3",
@@ -1938,7 +2489,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.09361437413730211,
-          "resolution_quadratic_vs_cubic": 0.0027296215532409684
+          "resolution_quadratic_vs_cubic": 0.0027296215532409684,
+          "constrained": null
         },
         "jupiter": {
           "leading_mode": "g5",
@@ -2051,7 +2603,75 @@
           },
           "prediction": "cubic",
           "resolution": 0.000988229852981748,
-          "resolution_quadratic_vs_cubic": 0.0042387166261173
+          "resolution_quadratic_vs_cubic": 0.0042387166261173,
+          "constrained": {
+            "a0_fixed_arcsec_per_yr": 0.0005542264582111039,
+            "quadratic": {
+              "a0": 0.0005542264582111039,
+              "a1": 3.7597056583518307,
+              "a2": 0.4976348062314567,
+              "f_at_eps1": 4.257894691041498,
+              "residual_rms_arcsec_per_yr": 0.00022525512758270124,
+              "shares_at_eps1": {
+                "mass_independent": 0.00013016443534340629,
+                "first_order": 0.8829963940306358,
+                "second_order": 0.11687344153402093
+              },
+              "predicted_exponent": 0.8835170517720093,
+              "coefficients": [
+                0.0005542264582111039,
+                3.7597056583518307,
+                0.4976348062314567
+              ]
+            },
+            "cubic": {
+              "a0": 0.0005542264582111039,
+              "a1": 3.762997346065268,
+              "a2": 0.4901206193688953,
+              "a3": 0.004023039555764408,
+              "f_at_eps1": 4.257695231448138,
+              "residual_rms_arcsec_per_yr": 0.0001396884165814096,
+              "shares_at_eps1": {
+                "mass_independent": 0.0001301705331366799,
+                "first_order": 0.8838108745480563,
+                "second_order": 0.1151140682284566,
+                "third_order": 0.0009448866903505637
+              },
+              "predicted_exponent": 0.8833866699902525,
+              "coefficients": [
+                0.0005542264582111039,
+                3.762997346065268,
+                0.4901206193688953,
+                0.004023039555764408
+              ]
+            },
+            "quartic": {
+              "a0": 0.0005542264582111039,
+              "a1": 3.753205038416904,
+              "a2": 0.5256829939756968,
+              "a3": -0.03685007563034631,
+              "a4": 0.015001622784104092,
+              "f_at_eps1": 4.257593806004569,
+              "residual_rms_arcsec_per_yr": 0.000041018264032323965,
+              "shares_at_eps1": {
+                "mass_independent": 0.00013017363409103692,
+                "first_order": 0.8815319660423416,
+                "second_order": 0.12346950365117398,
+                "third_order": -0.008655141215767442,
+                "fourth_order": 0.003523497888160915
+              },
+              "predicted_exponent": 0.8836608060181514,
+              "coefficients": [
+                0.0005542264582111039,
+                3.753205038416904,
+                0.5256829939756968,
+                -0.03685007563034631,
+                0.015001622784104092
+              ]
+            },
+            "prediction": "cubic",
+            "resolution": 0.0002741360278989413
+          }
         },
         "saturn": {
           "leading_mode": "g6",
@@ -2164,7 +2784,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.028257592324334224,
-          "resolution_quadratic_vs_cubic": 0.024011624522847996
+          "resolution_quadratic_vs_cubic": 0.024011624522847996,
+          "constrained": null
         },
         "uranus": {
           "leading_mode": "g5",
@@ -2277,7 +2898,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.00224190997851903,
-          "resolution_quadratic_vs_cubic": 0.006028371973991531
+          "resolution_quadratic_vs_cubic": 0.006028371973991531,
+          "constrained": null
         },
         "neptune": {
           "leading_mode": "g8",
@@ -2390,7 +3012,8 @@
           },
           "prediction": "cubic",
           "resolution": 0.01949635542917516,
-          "resolution_quadratic_vs_cubic": 0.0036446676387476007
+          "resolution_quadratic_vs_cubic": 0.0036446676387476007,
+          "constrained": null
         }
       },
       "g2": {
@@ -2504,7 +3127,75 @@
         },
         "prediction": "cubic",
         "resolution": 0.24697204837770315,
-        "resolution_quadratic_vs_cubic": 0.005830215196482413
+        "resolution_quadratic_vs_cubic": 0.005830215196482413,
+        "constrained": {
+          "a0_fixed_arcsec_per_yr": 0.10866497637703615,
+          "quadratic": {
+            "a0": 0.10866497637703615,
+            "a1": 7.2699244831768,
+            "a2": 0.06010759721555884,
+            "f_at_eps1": 7.438697056769396,
+            "residual_rms_arcsec_per_yr": 0.004254196474542033,
+            "shares_at_eps1": {
+              "mass_independent": 0.014608065841066664,
+              "first_order": 0.9773115409453316,
+              "second_order": 0.008080393213601765
+            },
+            "predicted_exponent": 1.0357438043095981,
+            "coefficients": [
+              0.10866497637703615,
+              7.2699244831768,
+              0.06010759721555884
+            ]
+          },
+          "cubic": {
+            "a0": 0.10866497637703615,
+            "a1": 7.3009351020780135,
+            "a2": -0.010682710199071535,
+            "a3": 0.03790060216794972,
+            "f_at_eps1": 7.436817970423928,
+            "residual_rms_arcsec_per_yr": 0.003914931977767331,
+            "shares_at_eps1": {
+              "mass_independent": 0.014611756911248133,
+              "first_order": 0.9817283589720337,
+              "second_order": -0.0014364625087714199,
+              "third_order": 0.005096346625489508
+            },
+            "predicted_exponent": 1.0350790399915368,
+            "coefficients": [
+              0.10866497637703615,
+              7.3009351020780135,
+              -0.010682710199071535,
+              0.03790060216794972
+            ]
+          },
+          "quartic": {
+            "a0": 0.10866497637703615,
+            "a1": 7.422542272498915,
+            "a2": -0.45231913591792283,
+            "a3": 0.5454892178974948,
+            "a4": -0.1862997940818513,
+            "f_at_eps1": 7.438077536773672,
+            "residual_rms_arcsec_per_yr": 0.0035463850604184814,
+            "shares_at_eps1": {
+              "mass_independent": 0.014609282551815195,
+              "first_order": 0.9979113871564325,
+              "second_order": -0.06081129615571607,
+              "third_order": 0.07333739332517167,
+              "fourth_order": -0.025046766877703238
+            },
+            "predicted_exponent": 1.0331046577939282,
+            "coefficients": [
+              0.10866497637703615,
+              7.422542272498915,
+              -0.45231913591792283,
+              0.5454892178974948,
+              -0.1862997940818513
+            ]
+          },
+          "prediction": "cubic",
+          "resolution": 0.001974382197608593
+        }
       },
       "g5": {
         "leading_mode": "g5",
@@ -2617,7 +3308,75 @@
         },
         "prediction": "cubic",
         "resolution": 0.000988229852981748,
-        "resolution_quadratic_vs_cubic": 0.0042387166261173
+        "resolution_quadratic_vs_cubic": 0.0042387166261173,
+        "constrained": {
+          "a0_fixed_arcsec_per_yr": 0.0005542264582111039,
+          "quadratic": {
+            "a0": 0.0005542264582111039,
+            "a1": 3.7597056583518307,
+            "a2": 0.4976348062314567,
+            "f_at_eps1": 4.257894691041498,
+            "residual_rms_arcsec_per_yr": 0.00022525512758270124,
+            "shares_at_eps1": {
+              "mass_independent": 0.00013016443534340629,
+              "first_order": 0.8829963940306358,
+              "second_order": 0.11687344153402093
+            },
+            "predicted_exponent": 0.8835170517720093,
+            "coefficients": [
+              0.0005542264582111039,
+              3.7597056583518307,
+              0.4976348062314567
+            ]
+          },
+          "cubic": {
+            "a0": 0.0005542264582111039,
+            "a1": 3.762997346065268,
+            "a2": 0.4901206193688953,
+            "a3": 0.004023039555764408,
+            "f_at_eps1": 4.257695231448138,
+            "residual_rms_arcsec_per_yr": 0.0001396884165814096,
+            "shares_at_eps1": {
+              "mass_independent": 0.0001301705331366799,
+              "first_order": 0.8838108745480563,
+              "second_order": 0.1151140682284566,
+              "third_order": 0.0009448866903505637
+            },
+            "predicted_exponent": 0.8833866699902525,
+            "coefficients": [
+              0.0005542264582111039,
+              3.762997346065268,
+              0.4901206193688953,
+              0.004023039555764408
+            ]
+          },
+          "quartic": {
+            "a0": 0.0005542264582111039,
+            "a1": 3.753205038416904,
+            "a2": 0.5256829939756968,
+            "a3": -0.03685007563034631,
+            "a4": 0.015001622784104092,
+            "f_at_eps1": 4.257593806004569,
+            "residual_rms_arcsec_per_yr": 0.000041018264032323965,
+            "shares_at_eps1": {
+              "mass_independent": 0.00013017363409103692,
+              "first_order": 0.8815319660423416,
+              "second_order": 0.12346950365117398,
+              "third_order": -0.008655141215767442,
+              "fourth_order": 0.003523497888160915
+            },
+            "predicted_exponent": 0.8836608060181514,
+            "coefficients": [
+              0.0005542264582111039,
+              3.753205038416904,
+              0.5256829939756968,
+              -0.03685007563034631,
+              0.015001622784104092
+            ]
+          },
+          "prediction": "cubic",
+          "resolution": 0.0002741360278989413
+        }
       },
       "g6": {
         "leading_mode": "g6",
@@ -2730,7 +3489,8 @@
         },
         "prediction": "cubic",
         "resolution": 0.028257592324334224,
-        "resolution_quadratic_vs_cubic": 0.024011624522847996
+        "resolution_quadratic_vs_cubic": 0.024011624522847996,
+        "constrained": null
       },
       "beat": {
         "points": [
@@ -2829,6 +3589,74 @@
         "prediction": "cubic",
         "resolution": 0.5789613500775633,
         "resolution_quadratic_vs_cubic": 0.01925844183922809,
+        "constrained": {
+          "a0_fixed_arcsec_per_yr": 0.10811074991882505,
+          "quadratic": {
+            "a0": 0.10811074991882505,
+            "a1": 3.5102188248249546,
+            "a2": -0.43752720901588515,
+            "f_at_eps1": 3.1808023657278945,
+            "residual_rms_arcsec_per_yr": 0.004213667957059178,
+            "shares_at_eps1": {
+              "mass_independent": 0.033988515314149356,
+              "first_order": 1.1035639506076877,
+              "second_order": -0.13755246592183715
+            },
+            "predicted_exponent": 1.2395180118642852,
+            "coefficients": [
+              0.10811074991882505,
+              3.5102188248249546,
+              -0.43752720901588515
+            ]
+          },
+          "cubic": {
+            "a0": 0.10811074991882505,
+            "a1": 3.537937756013197,
+            "a2": -0.5008033295689999,
+            "a3": 0.033877562612738533,
+            "f_at_eps1": 3.1791227389757606,
+            "residual_rms_arcsec_per_yr": 0.003942162836293631,
+            "shares_at_eps1": {
+              "mass_independent": 0.03400647247537722,
+              "first_order": 1.1128660471765988,
+              "second_order": -0.15752878095242936,
+              "third_order": 0.010656261300453312
+            },
+            "predicted_exponent": 1.2382356757776545,
+            "coefficients": [
+              0.10811074991882505,
+              3.537937756013197,
+              -0.5008033295689999,
+              0.033877562612738533
+            ]
+          },
+          "quartic": {
+            "a0": 0.10811074991882505,
+            "a1": 3.6693372341039465,
+            "a2": -0.978002129972419,
+            "a3": 0.5823392936175288,
+            "a4": -0.2013014168985966,
+            "f_at_eps1": 3.180483730769285,
+            "residual_rms_arcsec_per_yr": 0.0035114262688495184,
+            "shares_at_eps1": {
+              "mass_independent": 0.033991920434277956,
+              "first_order": 1.1537041358222635,
+              "second_order": -0.3075010635994868,
+              "third_order": 0.1830977118303556,
+              "fourth_order": -0.06329270448741031
+            },
+            "predicted_exponent": 1.2331595147038403,
+            "coefficients": [
+              0.10811074991882505,
+              3.6693372341039465,
+              -0.978002129972419,
+              0.5823392936175288,
+              -0.2013014168985966
+            ]
+          },
+          "prediction": "cubic",
+          "resolution": 0.005076161073814145
+        },
         "resolution_direct": 0.5763410864603902,
         "resolution_propagated": 0.5789613500775633,
         "line_to_beat_ratios": {
@@ -3009,6 +3837,75 @@
       }
     }
   },
+  "post_hoc_exploration": {
+    "note": "POST-HOC (plan 46 §4, found after the data; decides nothing under the pre-registered rules — a pre-registered test of this estimator needs fresh cells): the same order fits with the INTERCEPT FIXED at its physical value — a₀ ≡ 0 for the Newtonian lines (no planet-mass-independent rate exists there) and a₀ ≡ the ramp record's first-order added-rate shift for the real system's g₂, g₅ and beat. A free intercept carries weight 4 against the line's ~0.9 in the exponent; the free fit's a₀ on the Newtonian g₅ was −0.0075 ″/yr (0.2 % of the line, inside R3) and moved the exponent by −0.007.",
+    "systems": {
+      "newtonian": {
+        "g2": {
+          "a0_fixed_arcsec_per_yr": 0,
+          "predicted": 0.9961134182786037,
+          "predicted_quadratic": 0.9963813471354908,
+          "predicted_quartic": 0.99538878196288,
+          "resolution": 0.0007246363157236146,
+          "residual_rms_arcsec_per_yr": 0.0006252132600890211,
+          "measured": 0.9959993816965111,
+          "difference": 0.00011403658209252487
+        },
+        "g5": {
+          "a0_fixed_arcsec_per_yr": 0,
+          "predicted": 0.8829936409703546,
+          "predicted_quadratic": 0.8831237087922869,
+          "predicted_quartic": 0.8832673839684426,
+          "resolution": 0.0002737429980880224,
+          "residual_rms_arcsec_per_yr": 0.0001389820993812281,
+          "measured": 0.8826549732986457,
+          "difference": 0.0003386676717088699
+        },
+        "beat": {
+          "a0_fixed_arcsec_per_yr": 0,
+          "predicted": 1.1527595205896977,
+          "predicted_quadratic": 1.1531983090558768,
+          "predicted_quartic": 1.1506204541181944,
+          "resolution": 0.0021390664715033036,
+          "residual_rms_arcsec_per_yr": 0.0007560111518974067,
+          "measured": 1.1530529583624736,
+          "difference": -0.0002934377727759063
+        }
+      },
+      "full": {
+        "g2": {
+          "a0_fixed_arcsec_per_yr": 0.10866497637703615,
+          "predicted": 1.0350790399915368,
+          "predicted_quadratic": 1.0357438043095981,
+          "predicted_quartic": 1.0331046577939282,
+          "resolution": 0.001974382197608593,
+          "residual_rms_arcsec_per_yr": 0.003914931977767331,
+          "measured": 1.0455274655503768,
+          "difference": -0.010448425558839958
+        },
+        "g5": {
+          "a0_fixed_arcsec_per_yr": 0.0005542264582111039,
+          "predicted": 0.8833866699902525,
+          "predicted_quadratic": 0.8835170517720093,
+          "predicted_quartic": 0.8836608060181514,
+          "resolution": 0.0002741360278989413,
+          "residual_rms_arcsec_per_yr": 0.0001396884165814096,
+          "measured": 0.8830488003456095,
+          "difference": 0.0003378696446429963
+        },
+        "beat": {
+          "a0_fixed_arcsec_per_yr": 0.10811074991882505,
+          "predicted": 1.2382356757776545,
+          "predicted_quadratic": 1.2395180118642852,
+          "predicted_quartic": 1.2331595147038403,
+          "resolution": 0.005076161073814145,
+          "residual_rms_arcsec_per_yr": 0.003942162836293631,
+          "measured": 1.2621197953985641,
+          "difference": -0.02388411962090964
+        }
+      }
+    }
+  },
   "w5_twin_w0_agreement": {
     "newtonian": {
       "file": "data/.cache/w5/w5-newtonian-d10-ref-w0-modes.json",
@@ -3023,7 +3920,7 @@
       "expectation": "bit-identical (the same code path with ε = 1 and no ramp)"
     }
   },
-  "generatedAtWalkSeconds": 0.17,
+  "generatedAtWalkSeconds": 0.18,
   "inputs": {
     "generator": "node tools/verify/w6-mass-order-scan.js --write",
     "files": {
@@ -3035,7 +3932,7 @@
       "tools/lib/constants.js": "sha256-tokens:1edb5f803dacfb18214302ff6d25f6c55e88ced9a029cc57a655e17487ca2a4f",
       "tools/lib/laskar-2004-secular-frequencies.js": "sha256-tokens:de1fbcfc08de1c5787ca0bc53af414f005938013822ee265e06c15613986a26e",
       "tools/verify/w5-mass-exponents.js": "sha256-tokens:93dee0553de9c1be95566917b59b7a066a4bf57bae2e4b71834dadd12026a6c8",
-      "tools/verify/w6-mass-order-scan.js": "sha256-tokens:c49021a0031d506586eb999aac9c2b46826399c151ccdaa7a459283da4495d13"
+      "tools/verify/w6-mass-order-scan.js": "sha256-tokens:6b26b1ffae7d297bace8afe14bcbb75ae1aa2926580401101fe6ca30ec903e6a"
     }
   }
 }

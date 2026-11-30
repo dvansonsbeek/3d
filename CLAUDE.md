@@ -805,9 +805,16 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   order is 3.6 % there — unseen because nothing read that line; the
   repaired follower moves no rule quantity, bit for bit); R6's two
   cross-term assignments agree to 1e-6 and sit inside the 0.25, so plan
-  45's real-g₂ gap was the four-point resolution. The exponent stays
-  two-source, one route; "inside the spread" at a spread the rule
-  rejected is not a pass — twice. (§1.57)
+  45's real-g₂ gap was the four-point resolution. And **a parameter the
+  physics fixes is not a parameter**: the free intercept carries weight 4
+  against the line's 0.9 in the exponent, so −0.0075 ″/yr of noise in
+  the Newtonian g₅'s a₀ (0.2 % of the line) WAS the 0.003 gap; with a₀
+  fixed at zero the Newtonian order argument reads the ramp on g₂, g₅ and
+  the beat to 0.0003, the real system 0.024 below it — a POST-HOC reading
+  on the same cells, recorded in the artifact, deciding nothing until
+  pre-registered on fresh cells. The exponent stays two-source, one
+  route; "inside the spread" at a spread the rule rejected is not a
+  pass — twice. (§1.57)
 
 ---
 

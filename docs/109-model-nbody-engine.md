@@ -585,7 +585,17 @@ resolution of 0.25: the pre-registered reading for this case is
 named by the rule is a LONGER window per cell against the wander floor, not
 more points — a new plan; the instrument's cache (a sidecar per cell: the
 worker's source, the engine inputs' fingerprints, the cell's protocol)
-re-fits in 0.2 s once the cells exist.
+re-fits in 0.2 s once the cells exist. A reading made AFTER the close, on the
+same cells, is recorded beside the rules in the artifact's
+`post_hoc_exploration` block and decides nothing: with the intercept fixed at
+its physical value (zero for a Newtonian line, which has no planet-mass-
+independent rate; the first-order added-rate shift for the real system's
+lines) instead of fitted — the free a₀ carries weight 4 against the line's
+0.9 in the exponent, so NAFF-level noise on it was the g₅ gap — the Newtonian
+order argument reads the ramp on g₂, g₅ and the beat to 0.0003 at spreads
+under 0.003, and the real system reads 0.024 below the ramp on the beat at a
+spread of 0.005 (doc 111 §1.57 carries the numbers). A pre-registered test of
+that estimator needs fresh cells.
 
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 

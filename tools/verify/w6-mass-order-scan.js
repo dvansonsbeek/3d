@@ -284,9 +284,24 @@ const predictedExponentAssignmentB = (aFull, aNewt) => {
   return num / aFull.reduce((s, c) => s + c, 0);
 };
 
+/** Least-squares polynomial of degree `deg` with the INTERCEPT FIXED at a0 — fits y − a0 to Σ_{k≥1} a_k x^k; returns [a0, a₁, …]. */
+function polyfitFixedIntercept(xs, ys, deg, a0) {
+  const n = deg;
+  const A = Array.from({ length: n }, () => new Array(n).fill(0)), b = new Array(n).fill(0);
+  for (let k = 0; k < xs.length; k++) { const y = ys[k] - a0; for (let p = 1; p <= n; p++) { b[p - 1] += y * xs[k] ** p; for (let q = 1; q <= n; q++) A[p - 1][q - 1] += xs[k] ** (p + q); } }
+  for (let c = 0; c < n; c++) {
+    let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+    for (let r = c + 1; r < n; r++) { const f = A[r][c] / A[c][c]; for (let j = c; j < n; j++) A[r][j] -= f * A[c][j]; b[r] -= f * b[c]; }
+  }
+  const x = new Array(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) { let s = b[i]; for (let j = i + 1; j < n; j++) s -= A[i][j] * x[j]; x[i] = s / A[i][i]; }
+  return [a0, ...x];
+}
+
 /** One polynomial's record: coefficients, the value and the order shares at ε = 1, the residual RMS, the predicted exponent. */
-function polyRecord(xs, ys, deg) {
-  const a = polyfit(xs, ys, deg);
+function polyRecord(xs, ys, deg) { return polyRecordFrom(polyfit(xs, ys, deg), xs, ys); }
+function polyRecordFrom(a, xs, ys) {
   const f1 = polyval(a, 1);
   const names = ['mass_independent', 'first_order', 'second_order', 'third_order', 'fourth_order'];
   return {
@@ -312,8 +327,29 @@ function orderFit(points) {
   };
 }
 
-function analyzeSystem(physics) {
+/**
+ * The order fit with the intercept FIXED at its physical value (POST-HOC, plan 46 §4 — found after the data, decides nothing
+ * under the plan's rules): a₀ ≡ 0 for a Newtonian line (no planet-mass-independent rate exists there), a₀ ≡ the record's
+ * first-order added-rate shift for the real system's g₂, g₅ and beat. A free intercept carries weight 4 against the line's ~0.9
+ * in the exponent, so NAFF-level noise on a₀ (g₅: −0.0075 ″/yr, 0.2 % of the line) moved the free estimate by −0.007.
+ */
+function constrainedOrderFit(points, a0) {
+  if (a0 === null || a0 === undefined) return null;
+  const xs = points.map((p) => p.eps), ys = points.map((p) => p.f_arcsec_per_yr);
+  const quadratic = polyRecordFrom(polyfitFixedIntercept(xs, ys, 2, a0), xs, ys), cubic = polyRecordFrom(polyfitFixedIntercept(xs, ys, 3, a0), xs, ys), quartic = polyRecordFrom(polyfitFixedIntercept(xs, ys, 4, a0), xs, ys);
+  return { a0_fixed_arcsec_per_yr: a0, quadratic, cubic, quartic, prediction: 'cubic', resolution: Math.abs(cubic.predicted_exponent - quartic.predicted_exponent) };
+}
+
+/** The intercepts the physics fixes, per line: 0 for the Newtonian system; the W5 record's first-order added-rate shift for the real system (g₂, g₅, the beat only). */
+function fixedIntercepts(physics, w5) {
+  if (physics === 'newtonian') return { venus: 0, jupiter: 0, saturn: 0, beat: 0 };
+  const g2 = w5.first_order_prediction.g2.shift_arcsec_per_yr, g5 = w5.first_order_prediction.g5.shift_arcsec_per_yr;
+  return { venus: g2, jupiter: g5, saturn: null, beat: g2 - g5 };
+}
+
+function analyzeSystem(physics, w5) {
   const tables = Object.fromEntries(EPS.map((e) => [e, rdJson(modesPath(physics, e)).modes]));
+  const fixed = fixedIntercepts(physics, w5);
   const lines = {};
   for (const p of PLANETS) {
     const m1 = tables[1][p].z[0];
@@ -321,10 +357,11 @@ function analyzeSystem(physics) {
     // the line in every cell is the planet's LARGEST-amplitude z term — the definition the ε = 1 cell uses; the ε-linear guess
     // (the term nearest ε × f(1)) is recorded as a flag, never followed: g₆'s second order is 3.6 % at ε 0.5 and the guess picked a harmonic
     const points = EPS.map((e) => { const m = tables[e][p].z[0]; return { eps: e, f_arcsec_per_yr: asy(m), amplitude: Math.hypot(m.re, m.im), nearest_to_linear_guess: match(tables[e][p].z, e * f1) === m }; });
-    lines[p] = { leading_mode: nearestG(f1), ...orderFit(points) };
+    lines[p] = { leading_mode: nearestG(f1), ...orderFit(points), constrained: constrainedOrderFit(points, p in fixed ? fixed[p] : null) };
   }
   const beatPoints = EPS.map((e, i) => ({ eps: e, f_arcsec_per_yr: lines.venus.points[i].f_arcsec_per_yr - lines.jupiter.points[i].f_arcsec_per_yr }));
   const beat = orderFit(beatPoints);
+  beat.constrained = constrainedOrderFit(beatPoints, fixed.beat);
   // the beat's resolution PROPAGATED from the lines (plan 46 R0): each line's spread times the line-to-beat ratio at ε = 1
   const fb = beat.cubic.f_at_eps1, f2 = lines.venus.cubic.f_at_eps1, f5 = lines.jupiter.cubic.f_at_eps1;
   beat.resolution_direct = beat.resolution;
@@ -400,7 +437,7 @@ async function main() {
     console.log(`  the real cache's plan: ${cells.map((c) => `${c.physics} ε${c.eps} ${c.real_plan}`).join(' · ')}`);
     await integrateAll(cells);
     console.log('[3/3] the order fits — NAFF (the record\'s instrument), the cubic the prediction, the quartic the resolution, R0 on the lines');
-    const systems = Object.fromEntries(SYSTEMS.map((s) => [s, analyzeSystem(s)]));
+    const systems = Object.fromEntries(SYSTEMS.map((s) => [s, analyzeSystem(s, w5)]));
     for (const s of SYSTEMS) {
       const S = systems[s];
       console.log(`  ${s}: beat ${EPS.map((e, i) => `ε${e} ${S.beat.points[i].f_arcsec_per_yr.toFixed(4)}`).join(' · ')} → cubic a₀ ${S.beat.cubic.a0.toFixed(4)} a₁ ${S.beat.cubic.a1.toFixed(4)} a₂ ${S.beat.cubic.a2.toFixed(4)} a₃ ${S.beat.cubic.a3.toFixed(4)} ″/yr; predicted exponent ${S.beat.cubic.predicted_exponent.toFixed(4)} (quadratic ${S.beat.quadratic.predicted_exponent.toFixed(4)}, quartic ${S.beat.quartic.predicted_exponent.toFixed(4)}; σ direct ${S.beat.resolution_direct.toFixed(4)}, propagated ${S.beat.resolution_propagated.toFixed(4)})`);
@@ -417,6 +454,15 @@ async function main() {
     for (const s of SYSTEMS) { const v = V[s]; console.log(`  ${s.toUpperCase()}: R0 σ_fit ${v.r0_resolution.sigma_fit.toFixed(4)} (direct ${v.r0_resolution.sigma_direct.toFixed(4)}, propagated ${v.r0_resolution.sigma_propagated.toFixed(4)}) ${v.r0_resolution.pass ? 'PASS' : 'FAIL'} · ${v.beat_vs_ramp.rule} predicted ${v.beat_vs_ramp.predicted.toFixed(4)} vs ramp ${v.beat_vs_ramp.measured.toFixed(4)} (Δ ${v.beat_vs_ramp.difference >= 0 ? '+' : ''}${v.beat_vs_ramp.difference.toFixed(4)} at ${v.beat_vs_ramp.tolerance.toFixed(4)}) ${verdictWord(v.beat_vs_ramp)}` + (v.r3_intercept ? ` · R3 intercepts ${v.r3_intercept.pass ? 'PASS' : 'FAIL'} (beat a₀ ${v.r3_intercept.beat.a0_arcsec_per_yr.toFixed(4)} ″/yr)` : '')); }
     console.log(`  R4 g₂ intercept, full − Newtonian ${interceptDiff >= 0 ? '+' : ''}${interceptDiff.toFixed(4)} ″/yr vs the first-order shift ${shiftPred.toFixed(4)} (ratio ${r4.ratio.toFixed(3)}) ${r4.pass ? 'PASS' : 'FAIL'}`);
     console.log(`  R6 cross terms (record): g₂ A ${r6.g2.assignment_a.predicted.toFixed(4)} / B ${r6.g2.assignment_b.predicted.toFixed(4)} vs ramp ${r6.g2.assignment_a.measured.toFixed(4)} at ± ${r6.g2.resolution.toFixed(4)} · beat A ${r6.beat.assignment_a.predicted.toFixed(4)} / B ${r6.beat.assignment_b.predicted.toFixed(4)} vs ${r6.beat.assignment_a.measured.toFixed(4)} at ± ${r6.beat.resolution.toFixed(4)} · ${walkSeconds} s`);
+    // the post-hoc reading (plan 46 §4): the intercept fixed at its physical value — recorded beside the rules, never a verdict
+    const postHoc = { note: 'POST-HOC (plan 46 §4, found after the data; decides nothing under the pre-registered rules — a pre-registered test of this estimator needs fresh cells): the same order fits with the INTERCEPT FIXED at its physical value — a₀ ≡ 0 for the Newtonian lines (no planet-mass-independent rate exists there) and a₀ ≡ the ramp record\'s first-order added-rate shift for the real system\'s g₂, g₅ and beat. A free intercept carries weight 4 against the line\'s ~0.9 in the exponent; the free fit\'s a₀ on the Newtonian g₅ was −0.0075 ″/yr (0.2 % of the line, inside R3) and moved the exponent by −0.007.', systems: {} };
+    for (const s of SYSTEMS) {
+      const S = systems[s], ref = s === 'full' ? w5.real_system : w5.newtonian;
+      const row = (L, measured) => L.constrained && { a0_fixed_arcsec_per_yr: L.constrained.a0_fixed_arcsec_per_yr, predicted: L.constrained.cubic.predicted_exponent, predicted_quadratic: L.constrained.quadratic.predicted_exponent, predicted_quartic: L.constrained.quartic.predicted_exponent, resolution: L.constrained.resolution, residual_rms_arcsec_per_yr: L.constrained.cubic.residual_rms_arcsec_per_yr, measured, difference: L.constrained.cubic.predicted_exponent - measured };
+      postHoc.systems[s] = { g2: row(S.g2, ref.g2_exponent), g5: row(S.g5, ref.g5_exponent), beat: row(S.beat, ref.beat_exponent) };
+      const B = postHoc.systems[s].beat;
+      console.log(`  post-hoc, a₀ fixed (${s}): g₂ ${postHoc.systems[s].g2.predicted.toFixed(4)} ± ${postHoc.systems[s].g2.resolution.toFixed(4)} vs ${ref.g2_exponent.toFixed(4)} · g₅ ${postHoc.systems[s].g5.predicted.toFixed(4)} ± ${postHoc.systems[s].g5.resolution.toFixed(4)} vs ${ref.g5_exponent.toFixed(4)} · beat ${B.predicted.toFixed(4)} ± ${B.resolution.toFixed(4)} vs ${ref.beat_exponent.toFixed(4)} (Δ ${B.difference >= 0 ? '+' : ''}${B.difference.toFixed(4)}) — a record, not a verdict`);
+    }
 
     const artifact = {
       _description: 'The 405-kyr mass exponent from its ORDER STRUCTURE — GENERATED by tools/verify/w6-mass-order-scan.js --write (plans 45 and 46): every planetary GM scaled by ε at fixed GM☉ (seven ε from 0.5 to 1.25; one 4 Myr/ε window each; both systems; the engine\'s NAFF), the fits f(ε) = Σ a_k ε^k of every leading line and of the g₂ − g₅ beat (the cubic the prediction, the quartic its resolution), the predicted solar-mass exponent Σ s_k a_k / Σ a_k with s = [4, 1, 0, −1, −2] (M⁴ for the planet-mass-independent rates, M¹ first order, M⁰ second, M⁻¹ third, M⁻² fourth) against the ramp record (data/w5-mass-exponents.json), the resolution read on the LINES and propagated to the beat. The plain run re-derives every fit from the recorded lines (exit 1 on divergence).',
@@ -424,6 +470,7 @@ async function main() {
       rules: { r0: `σ_fit = max(the beat\'s direct |x(cubic) − x(quartic)|, the lines\' spreads propagated by the line-to-beat ratios) ≤ ${RULES.r0_resolution_max} per system, read first`, r1_r2: 'the predicted beat exponent (the cubic) within σ_W5 + 2 σ_fit of the ramp record (R1 Newtonian, the control; R2 the real system, on assignment A)', r3: `the Newtonian intercept |a₀| ≤ ${RULES.r3_intercept_fraction * 100} % of the line at ε = 1 (g₂, g₅, the beat)`, r4: `the real system\'s g₂ intercept minus the Newtonian one within ${RULES.r4_shift_fraction * 100} % of the record\'s first-order g₂ shift`, r6: 'the cross terms recorded under assignments A and B, the reading written first; no rule', source: 'plan 46 §1, written before the run (plan 45 §1 for R1–R5)' },
       systems,
       verdicts: { ...V, r4_added_rates: r4, r6_cross_terms: r6 },
+      post_hoc_exploration: postHoc,
       w5_twin_w0_agreement: Object.fromEntries(SYSTEMS.map((s) => [s, w5TwinAgreement(s)])),
       generatedAtWalkSeconds: walkSeconds,
       inputs: buildInputsBlock('node tools/verify/w6-mass-order-scan.js --write', INPUT_FILES),
@@ -457,6 +504,16 @@ async function main() {
     check(`${s} tolerance`, prev.verdicts[s].beat_vs_ramp.tolerance, ref.sigma + 2 * S.beat.resolution, 1e-9);
   }
   check('R4 first-order shift', prev.verdicts.r4_added_rates.first_order_predicted_shift_arcsec_per_yr, w5.first_order_prediction.g2.shift_arcsec_per_yr, 1e-12);
+  for (const s of SYSTEMS) {
+    const fixed = fixedIntercepts(s, w5), S = prev.systems[s];
+    for (const [k, L, a0] of [['g2', S.g2, fixed.venus], ['g5', S.g5, fixed.jupiter], ['beat', S.beat, fixed.beat]]) {
+      const c = constrainedOrderFit(L.points, a0);
+      check(`post-hoc ${s} ${k} a0`, L.constrained.a0_fixed_arcsec_per_yr, a0, 0);
+      check(`post-hoc ${s} ${k} cubic predicted`, L.constrained.cubic.predicted_exponent, c.cubic.predicted_exponent, 1e-9);
+      check(`post-hoc ${s} ${k} resolution`, L.constrained.resolution, c.resolution, 1e-9);
+      check(`post-hoc ${s} ${k} recorded row`, prev.post_hoc_exploration.systems[s][k].predicted, c.cubic.predicted_exponent, 1e-12);
+    }
+  }
   for (const k of ['g2', 'beat']) check(`R6 ${k} assignment B`, prev.verdicts.r6_cross_terms[k].assignment_b.predicted, predictedExponentAssignmentB(prev.systems.full[k].cubic.coefficients, prev.systems.newtonian[k].cubic.coefficients), 1e-9);
   if (diverged) { console.log(`  ✗ ${diverged} value(s) diverge — the record does not follow from its own inputs; re-run with --write`); process.exit(1); }
   const n = prev.verdicts.newtonian.beat_vs_ramp, f = prev.verdicts.full.beat_vs_ramp;
