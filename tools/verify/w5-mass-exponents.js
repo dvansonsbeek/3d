@@ -38,8 +38,20 @@
  *     the Newtonian exponent, the real system's}; P₄₀₅ the engine's mode-table beat period
  *     (the registry's earthDeepBeatPeriodKyr source).
  *
+ * ONE EXTRACTOR, TWO INTEGRATORS (plan 44). The analysis — g₂ as Venus's leading NAFF mode, g₅ as
+ * Jupiter's, the W1 line matched at (1 − δ) × the W0 line, R = (f₁/f₀)_ramp ÷ (f₁/f₀)_twin — is
+ * EXPORTED (`analyzeFromModes`, `headlineOf`, `controlledExponent`, `hannCellFromLines`) so the REBOUND
+ * generator reads ITS dumps with this same function, and the record carries a second reading of its
+ * own dumps by the REBOUND leg's extractor (tools/verify/w5-rebound-cross-check.py --hann-lines — the
+ * ONE Hann home: a Hann-windowed projection of Earth's z near the nominal centres): `newtonian.hann`,
+ * `real_system.hann`, `extractor_spread`. Plan 43 measured that the two integrators agree to 0.007 on
+ * one reading method while the two methods differ by 0.017 on the real system's beat; the 2 × 2
+ * record (integrator × extractor) is what separates them, and the REBOUND leg's rule compares like
+ * with like (REBOUND·NAFF against this record's NAFF).
+ *
  *   node tools/verify/w5-mass-exponents.js --smoke    # 2 % of the span, one variant, no write (~5 min; lines unresolved)
  *   node tools/verify/w5-mass-exponents.js --write    # the eight runs in parallel + NAFF + the record (~2.5 h wall on 16 cores)
+ *   node tools/verify/w5-mass-exponents.js --reread   # the record rebuilt from the cached dumps and mode tables, no run (~1 min) — the same values bit for bit, plus the Hann cell
  *   node tools/verify/w5-mass-exponents.js            # consistency check of the record against its inputs (exit 1 on divergence)
  * Dumps and mode tables: data/.cache/w5/ (gitignored). Plan 42 §1 R2: the Newtonian variant is
  * expected to reproduce W5's 1.153 ± 0.002, the full-physics one the explore run's 1.263.
@@ -58,18 +70,21 @@ const TL = require('../lib/constants');
 const ARGS = process.argv.slice(2);
 const WRITE = ARGS.includes('--write');
 const SMOKE = ARGS.includes('--smoke');
+const REREAD = ARGS.includes('--reread');
 const WORKER = ARGS.indexOf('--worker');
 const REL = 'data/w5-mass-exponents.json';
 const OUT = path.join(ROOT, REL);
 const SELF = 'tools/verify/w5-mass-exponents.js';
 const CACHE = path.join(ROOT, 'data/.cache/w5');
 const NAFF = 'tools/explore/naff-frequencies.mjs';
+const HANN = 'tools/verify/w5-rebound-cross-check.py';   // the ONE Hann extractor (--hann-lines), the REBOUND leg's reading method
 const MODES_REL = 'data/nbody-deep-secular-modes.json';
 const INPUT_FILES = [
   SELF,
   'tools/explore/nbody-wh.mjs',
   'tools/explore/j2000-state.mjs',
   NAFF,
+  HANN,
   'tools/lib/constants.js',
   'tools/lib/laskar-2004-secular-frequencies.js',
   'public/input/astro-reference.json',
@@ -232,15 +247,23 @@ const amp = (m) => Math.hypot(m.re, m.im);
 const nearestG = (f) => Object.entries(LASKAR.g).reduce((b, [k, v]) => (Math.abs(f - v) < Math.abs(f - b[1]) ? [k, v] : b), ['?', 1e9])[0];
 const match = (table, f) => table.reduce((b, m) => (Math.abs(asy(m) - f) < Math.abs(asy(b) - f) ? m : b), table[0]);
 
-function analyzeVariant(v) {
-  const M0 = rdJson(modesPath(v, 'w0', false)).modes, M1 = rdJson(modesPath(v, 'w1', false)).modes;
-  const R0 = rdJson(modesPath(v, 'w0', true)).modes, R1 = rdJson(modesPath(v, 'w1', true)).modes;
-  const A0 = rdJson(amPath(v, 'w0', false)), A1 = rdJson(amPath(v, 'w1', false));
-  const lnR = Math.log(1 - v.delta);
+/** W5's controlled exponent: R = (f₁/f₀)_ramp ÷ (f₁/f₀)_twin, exponent = ln R / ln(1 − δ). ONE home (plan 44). */
+function controlledExponent(f0, f1, r0, r1, delta) { return Math.log((f1 / f0) / (r1 / r0)) / Math.log(1 - delta); }
+
+/**
+ * The NAFF reading of one variant from its four mode tables — the record's instrument, ONE home (plan 44): g₂ is
+ * Venus's leading z mode, g₅ Jupiter's, every planet's leading mode followed into W1 at (1 − δ) × its W0 line and
+ * into the twin's windows at the W0 line; the beat is Venus's line minus Jupiter's.
+ * @param {{M0:object,M1:object,R0:object,R1:object,delta:number,physics:string,A0?:object,A1?:object,samples?:number}} x
+ *   M0/M1 the ramp run's W0/W1 mode tables (`modes` of the NAFF output), R0/R1 the twin's; A0/A1 the windowed-mean a·M
+ *   tables where the integrator records them (the engine does; REBOUND passes none)
+ */
+function analyzeFromModes({ M0, M1, R0, R1, delta, physics, A0 = null, A1 = null, samples = null }) {
+  const lnR = Math.log(1 - delta);
   const modes = {};
   for (const p of PLANETS) {
     const m0 = M0[p].z[0];
-    const m1 = match(M1[p].z, asy(m0) * (1 - v.delta));
+    const m1 = match(M1[p].z, asy(m0) * (1 - delta));
     const r0 = match(R0[p].z, asy(m0)), r1 = match(R1[p].z, asy(m0));
     const R = (asy(m1) / asy(m0)) / (asy(r1) / asy(r0));
     modes[p] = { leading_mode: nearestG(asy(m0)), f0_arcsec_per_yr: asy(m0), f1_arcsec_per_yr: asy(m1), twin_f0_arcsec_per_yr: asy(r0), twin_f1_arcsec_per_yr: asy(r1), controlled_ratio: R, exponent: Math.log(R) / lnR, amplitude_ratio: amp(m1) / amp(m0) };
@@ -249,13 +272,57 @@ function analyzeVariant(v) {
   const c0 = modes.venus.twin_f0_arcsec_per_yr - modes.jupiter.twin_f0_arcsec_per_yr, c1 = modes.venus.twin_f1_arcsec_per_yr - modes.jupiter.twin_f1_arcsec_per_yr;
   const Rb = (b1 / b0) / (c1 / c0);
   return {
-    physics: v.physics, delta: v.delta,
+    physics, delta,
     modes,
-    beat: { f0_arcsec_per_yr: b0, f1_arcsec_per_yr: b1, period_w0_kyr: 1296000 / b0 / 1000, controlled_ratio: Rb, exponent: Math.log(Rb) / lnR },
+    beat: { f0_arcsec_per_yr: b0, f1_arcsec_per_yr: b1, period_w0_kyr: 1296000 / b0 / 1000, controlled_ratio: Rb, exponent: Math.log(Rb) / lnR, twin_wander_arcsec_per_yr: c1 - c0, twin_wander_exponent_units: Math.log(c1 / c0) / lnR },
     g2_exponent: modes.venus.exponent, g5_exponent: modes.jupiter.exponent,
-    adiabatic_invariant_w1_over_w0: Object.fromEntries(PLANETS.map((p) => [p, A1.meanAMkm[p] / A0.meanAMkm[p]])),
-    samples_per_window: A0.samples,
+    ...(A0 && A1 ? { adiabatic_invariant_w1_over_w0: Object.fromEntries(PLANETS.map((p) => [p, A1.meanAMkm[p] / A0.meanAMkm[p]])) } : {}),
+    samples_per_window: A0 ? A0.samples : samples,
   };
+}
+
+function analyzeVariant(v) {
+  return analyzeFromModes({
+    M0: rdJson(modesPath(v, 'w0', false)).modes, M1: rdJson(modesPath(v, 'w1', false)).modes,
+    R0: rdJson(modesPath(v, 'w0', true)).modes, R1: rdJson(modesPath(v, 'w1', true)).modes,
+    A0: rdJson(amPath(v, 'w0', false)), A1: rdJson(amPath(v, 'w1', false)),
+    delta: v.delta, physics: v.physics,
+  });
+}
+
+/** The headline over the ramp amplitudes — the mean, σ the spread (W5's convention: 1.154 and 1.152 → 1.153 ± 0.002). ONE home. */
+function headlineOf(rows) {   // rows: [{ delta, beat, g2, g5 }], one per δ
+  const mean = (k) => rows.reduce((s, r) => s + r[k], 0) / rows.length;
+  const spread = (k) => (rows.length > 1 ? Math.abs(rows[0][k] - rows[1][k]) : null);
+  return { beat_exponent: mean('beat'), sigma: spread('beat'), g2_exponent: mean('g2'), g5_exponent: mean('g5'), g2_sigma: spread('g2'), g5_sigma: spread('g5'), by_delta: Object.fromEntries(rows.map((r) => [String(r.delta), r.beat])), note: 'the mean over the two ramp amplitudes; sigma their spread (W5\'s convention: 1.154 and 1.152 → 1.153 ± 0.002)' };
+}
+
+// ---- the Hann cell: the REBOUND leg's extractor on a window dump (either integrator's) --------------------------
+/** The Hann lines of Earth's z in an engine-format dump, by the ONE Hann extractor (the Python's --hann-lines). */
+function hannLinesOfDump(dumpPath) {
+  const r = spawnSync('python3', [path.join(ROOT, HANN), '--hann-lines', dumpPath], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 16 * 1024 * 1024 });
+  if (r.status !== 0) throw new Error(`${HANN} --hann-lines ${dumpPath} exited ${r.status}`);
+  return JSON.parse(r.stdout);
+}
+const lineOfHann = (win, key) => (key === 'beat' ? win.beat_arcsec_per_yr : win.lines[key].arcsecPerYr);
+/**
+ * The Hann reading of one variant: the controlled exponents of g₂, g₅ and the beat from four window readings
+ * ({ lines: { g2, g5: { arcsecPerYr } }, beat_arcsec_per_yr } each, as the Python writes them). ONE home (plan 44).
+ */
+function hannCellFromLines({ ramp, twin, delta }) {
+  const by_line = {};
+  for (const key of ['g2', 'g5', 'beat']) {
+    const f0 = lineOfHann(ramp.w0, key), f1 = lineOfHann(ramp.w1, key), r0 = lineOfHann(twin.w0, key), r1 = lineOfHann(twin.w1, key);
+    by_line[key] = { f0_arcsec_per_yr: f0, f1_arcsec_per_yr: f1, twin_f0_arcsec_per_yr: r0, twin_f1_arcsec_per_yr: r1, controlled_ratio: (f1 / f0) / (r1 / r0), exponent: controlledExponent(f0, f1, r0, r1, delta), twin_wander_arcsec_per_yr: r1 - r0, twin_wander_exponent_units: Math.log(r1 / r0) / Math.log(1 - delta) };
+  }
+  return { delta, by_line, beat_exponent: by_line.beat.exponent, g2_exponent: by_line.g2.exponent, g5_exponent: by_line.g5.exponent, period_w0_kyr: 1296000 / lineOfHann(ramp.w0, 'beat') / 1000, reading: 'Hann-windowed projection of Earth\'s z near the nominal centres (W1 centres × (1 − δ)), strongest first, Gram–Schmidt removal — the REBOUND leg\'s extractor (tools/verify/w5-rebound-cross-check.py), on this integrator\'s dumps' };
+}
+function hannVariant(v) {
+  return hannCellFromLines({
+    ramp: { w0: hannLinesOfDump(dumpPath(v, 'w0', false)), w1: hannLinesOfDump(dumpPath(v, 'w1', false)) },
+    twin: { w0: hannLinesOfDump(dumpPath(v, 'w0', true)), w1: hannLinesOfDump(dumpPath(v, 'w1', true)) },
+    delta: v.delta,
+  });
 }
 
 // ---- the first-order prediction of the full-physics exponents, from the mode table and the seed -------------
@@ -321,18 +388,32 @@ function muBounds(p405Kyr, exponents) {
 async function main() {
   if (WORKER >= 0) { await worker(ARGS[WORKER + 1], parseFloat(ARGS[WORKER + 2]), ARGS[WORKER + 3] === 'ref'); return; }
 
-  if (WRITE || SMOKE) {
+  if (WRITE || SMOKE || REREAD) {
     const t0 = Date.now();
-    await integrateAll();
-    console.log('[3/3] controlled exponents');
+    if (REREAD) {
+      // plan 44: the record rebuilt from the cache — the same mode tables give the same values bit for bit; what is new is the Hann cell
+      const missing = [];
+      for (const v of VARIANTS) for (const ref of [false, true]) for (const w of ['w0', 'w1']) for (const p of [dumpPath(v, w, ref), amPath(v, w, ref), modesPath(v, w, ref)]) if (!fs.existsSync(p)) missing.push(path.relative(ROOT, p));
+      if (missing.length) { console.error(`--reread: ${missing.length} cached file(s) absent — run with --write:\n  ${missing.join('\n  ')}`); process.exit(1); }
+      console.log(`[1/3] [2/3] skipped — the record is rebuilt from the cached dumps and mode tables (${path.relative(ROOT, CACHE)})`);
+    } else await integrateAll();
+    console.log('[3/3] controlled exponents — NAFF (the record\'s instrument)');
     const variants = VARIANTS.map(analyzeVariant);
     for (const r of variants) console.log(`  ${r.physics} δ ${r.delta}: beat ${r.beat.exponent.toFixed(4)} (P ${r.beat.period_w0_kyr.toFixed(2)} kyr) · g2 ${r.g2_exponent.toFixed(4)} · g5 ${r.g5_exponent.toFixed(4)}` + PLANETS.map((p) => ` · ${p} ${r.modes[p].leading_mode} ${r.modes[p].exponent.toFixed(3)}`).join(''));
+    console.log('[3/3] the Hann cell — the REBOUND leg\'s extractor on the same dumps (plan 44)');
+    for (const r of variants) {
+      r.hann = hannVariant(r);
+      console.log(`  ${r.physics} δ ${r.delta}: Hann beat ${r.hann.beat_exponent.toFixed(4)} · g2 ${r.hann.g2_exponent.toFixed(4)} · g5 ${r.hann.g5_exponent.toFixed(4)} · twin wander g2 ${r.hann.by_line.g2.twin_wander_arcsec_per_yr >= 0 ? '+' : ''}${r.hann.by_line.g2.twin_wander_arcsec_per_yr.toFixed(5)} ″/yr (NAFF − Hann on the beat ${(r.beat.exponent - r.hann.beat_exponent) >= 0 ? '+' : ''}${(r.beat.exponent - r.hann.beat_exponent).toFixed(4)})`);
+    }
     if (SMOKE) { console.log(`  smoke run on ${SCALE} of the span (${((Date.now() - t0) / 60000).toFixed(1)} min) — lines unresolved, nothing written`); return; }
 
     const byTag = Object.fromEntries(variants.map((r) => [`${r.physics}-d${Math.round(r.delta * 1000)}`, r]));
     const headline = (physics) => {
       const a = byTag[`${physics}-d10`], b = byTag[`${physics}-d5`];
-      return { beat_exponent: (a.beat.exponent + b.beat.exponent) / 2, sigma: Math.abs(a.beat.exponent - b.beat.exponent), g2_exponent: (a.g2_exponent + b.g2_exponent) / 2, g5_exponent: (a.g5_exponent + b.g5_exponent) / 2, by_delta: { '0.01': a.beat.exponent, '0.005': b.beat.exponent }, note: 'the mean over the two ramp amplitudes; sigma their spread (W5\'s convention: 1.154 and 1.152 → 1.153 ± 0.002)' };
+      const naffRow = (r) => ({ delta: r.delta, beat: r.beat.exponent, g2: r.g2_exponent, g5: r.g5_exponent });
+      const hannRow = (r) => ({ delta: r.delta, beat: r.hann.beat_exponent, g2: r.hann.g2_exponent, g5: r.hann.g5_exponent });
+      const naff = headlineOf([naffRow(a), naffRow(b)]), hann = headlineOf([hannRow(a), hannRow(b)]);
+      return { ...naff, hann: { ...hann, twin_wander_g2_arcsec_per_yr: a.hann.by_line.g2.twin_wander_arcsec_per_yr, reading: a.hann.reading }, extractor_spread_beat: naff.beat_exponent - hann.beat_exponent };
     };
     const newtonian = headline('newtonian'), real = headline('full');
     const prediction = await firstOrderPrediction(newtonian);
@@ -340,6 +421,7 @@ async function main() {
     const mu = muBounds(p405, { newtonian: newtonian.beat_exponent, real_system: real.beat_exponent });
     const walkSeconds = Math.round((Date.now() - t0) / 10) / 100;
     console.log(`  NEWTONIAN  beat ${newtonian.beat_exponent.toFixed(4)} ± ${newtonian.sigma.toFixed(4)} · REAL SYSTEM beat ${real.beat_exponent.toFixed(4)} ± ${real.sigma.toFixed(4)} (first-order prediction ${prediction.predicted_full_physics.beat.toFixed(4)}; g2 ${real.g2_exponent.toFixed(4)} for ${prediction.predicted_full_physics.g2.toFixed(4)}, g5 ${real.g5_exponent.toFixed(4)} for ${prediction.predicted_full_physics.g5.toFixed(4)})`);
+    console.log(`  Hann cell: NEWTONIAN ${newtonian.hann.beat_exponent.toFixed(4)} ± ${newtonian.hann.sigma.toFixed(4)} · REAL SYSTEM ${real.hann.beat_exponent.toFixed(4)} ± ${real.hann.sigma.toFixed(4)} — NAFF − Hann ${newtonian.extractor_spread_beat >= 0 ? '+' : ''}${newtonian.extractor_spread_beat.toFixed(4)} / ${real.extractor_spread_beat >= 0 ? '+' : ''}${real.extractor_spread_beat.toFixed(4)}`);
     console.log(`  μ(2.48 Ga): first order ${mu.first_order.mu.toFixed(3)} ± ${mu.first_order.sigma.toFixed(3)} · Newtonian ± ${mu.newtonian.sigma.toFixed(3)} · real system ± ${mu.real_system.sigma.toFixed(3)} · ${walkSeconds} s`);
 
     const artifact = {
@@ -348,6 +430,7 @@ async function main() {
       variants,
       newtonian, real_system: real,
       real_minus_newtonian_beat_exponent: real.beat_exponent - newtonian.beat_exponent,
+      extractor_spread: { newtonian_beat: newtonian.extractor_spread_beat, real_system_beat: real.extractor_spread_beat, note: 'NAFF − Hann on the beat exponent, the same dumps read two ways (plan 44 R3″): the record\'s instrument reads Venus\'s and Jupiter\'s leading NAFF modes after an unwindowed refit, the REBOUND leg\'s reads Hann-projection maxima of Earth\'s z — the two integrators agree to ~0.007 on either reading, the two readings differ by this much' },
       first_order_prediction: prediction,
       prediction_check: { beat_measured_minus_predicted: real.beat_exponent - prediction.predicted_full_physics.beat, g2_measured_minus_predicted: real.g2_exponent - prediction.predicted_full_physics.g2, g5_measured_minus_predicted: real.g5_exponent - prediction.predicted_full_physics.g5, tolerance: 0.02, within_tolerance: Math.abs(real.beat_exponent - prediction.predicted_full_physics.beat) <= 0.02 },
       mu_at_2480_ma: mu,
@@ -366,8 +449,14 @@ async function main() {
   const check = (label, a, b, tol) => { if (!(Math.abs(a - b) <= tol)) { diverged++; console.log(`  DIVERGED ${label}: recorded ${a}, recomputed ${b}`); } };
   for (const r of prev.variants) {
     const lnR = Math.log(1 - r.delta);
-    for (const p of PLANETS) { const m = r.modes[p]; check(`${r.physics} δ${r.delta} ${p} exponent`, m.exponent, Math.log((m.f1_arcsec_per_yr / m.f0_arcsec_per_yr) / (m.twin_f1_arcsec_per_yr / m.twin_f0_arcsec_per_yr)) / lnR, 1e-9); }
+    for (const p of PLANETS) { const m = r.modes[p]; check(`${r.physics} δ${r.delta} ${p} exponent`, m.exponent, controlledExponent(m.f0_arcsec_per_yr, m.f1_arcsec_per_yr, m.twin_f0_arcsec_per_yr, m.twin_f1_arcsec_per_yr, r.delta), 1e-9); }
     check(`${r.physics} δ${r.delta} beat exponent`, r.beat.exponent, Math.log(r.beat.controlled_ratio) / lnR, 1e-9);
+    if (!r.hann) { diverged++; console.log(`  DIVERGED ${r.physics} δ${r.delta}: the record has no Hann cell — re-run with --reread (plan 44)`); continue; }
+    for (const key of ['g2', 'g5', 'beat']) { const h = r.hann.by_line[key]; check(`${r.physics} δ${r.delta} Hann ${key} exponent`, h.exponent, controlledExponent(h.f0_arcsec_per_yr, h.f1_arcsec_per_yr, h.twin_f0_arcsec_per_yr, h.twin_f1_arcsec_per_yr, r.delta), 1e-9); }
+  }
+  if (prev.extractor_spread) {
+    check('extractor spread, Newtonian', prev.extractor_spread.newtonian_beat, prev.newtonian.beat_exponent - prev.newtonian.hann.beat_exponent, 1e-12);
+    check('extractor spread, real system', prev.extractor_spread.real_system_beat, prev.real_system.beat_exponent - prev.real_system.hann.beat_exponent, 1e-12);
   }
   const pred = await firstOrderPrediction(prev.newtonian);
   check('first-order predicted beat', prev.first_order_prediction.predicted_full_physics.beat, pred.predicted_full_physics.beat, 1e-9);
@@ -379,4 +468,7 @@ async function main() {
   console.log(`record ≡ its inputs (${REL}): Newtonian ${prev.newtonian.beat_exponent.toFixed(4)} ± ${prev.newtonian.sigma.toFixed(4)}, real system ${prev.real_system.beat_exponent.toFixed(4)} ± ${prev.real_system.sigma.toFixed(4)}, μ(2.48 Ga) ± ${prev.mu_at_2480_ma.first_order.sigma.toFixed(3)} / ${prev.mu_at_2480_ma.newtonian.sigma.toFixed(3)} / ${prev.mu_at_2480_ma.real_system.sigma.toFixed(3)}`);
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+// The analysis is ONE home (plan 44): the REBOUND generator reads its own dumps with these functions.
+module.exports = { analyzeFromModes, headlineOf, controlledExponent, hannCellFromLines, hannLinesOfDump, PLANETS, NAFF, NAFF_TERMS };
+
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });

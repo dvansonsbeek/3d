@@ -35,9 +35,11 @@ ESSRT's clock is the structure of the FIRST:
 - **The mass-loss tier (the whole planetary system).** Solar mass loss
   expands every orbit adiabatically (a ∝ 1/M_Sun); the first rock-based
   measurement of the ancient Sun's mass reads μ(2.48 Ga) = M/M₀ =
-  <!--v:muAt2480FirstOrder-->1.00<!--/v--> ± <!--v:muAt2480FirstOrderSigma-->0.069<!--/v-->
-  (the Kuruman count-bracket inversion, quoted through the first-order
-  slope — the two-expansions programme).
+  <!--v:muAt2480RealSystem-->1.00<!--/v--> ± <!--v:muAt2480RealSystemSigma-->0.054<!--/v-->
+  (the Kuruman count-bracket inversion on the real system's measured
+  405-kyr response, μ^<!--v:p405MassExponentRealSystem-->1.262<!--/v-->,
+  two-source since plan 44; ± <!--v:muAt2480FirstOrderSigma-->0.069<!--/v-->
+  on the conservative first-order slope — the two-expansions programme).
 - **Planetary orbital SHAPES (perihelia, nodes, eccentricity vectors) are
   standard secular dynamics**, which the model's own N-body engine
   reproduces (doc 109: the g/s eigenfrequencies to 0.1–1 % of Laskar, the

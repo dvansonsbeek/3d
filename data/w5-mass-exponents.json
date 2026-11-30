@@ -128,7 +128,9 @@
         "f1_arcsec_per_yr": 3.0399392910146297,
         "period_w0_kyr": 421.456687621852,
         "controlled_ratio": 0.9884706235487963,
-        "exponent": 1.153827612601226
+        "exponent": 1.153827612601226,
+        "twin_wander_arcsec_per_yr": 0.00034761616249134875,
+        "twin_wander_exponent_units": -0.01124715778764354
       },
       "g2_exponent": 0.9962335513881331,
       "g5_exponent": 0.8825380569620288,
@@ -142,7 +144,47 @@
         "uranus": 1.0000003802951398,
         "neptune": 1.0000011657351053
       },
-      "samples_per_window": 20001
+      "samples_per_window": 20001,
+      "hann": {
+        "delta": 0.01,
+        "by_line": {
+          "g2": {
+            "f0_arcsec_per_yr": 7.331987260925568,
+            "f1_arcsec_per_yr": 7.259412433372565,
+            "twin_f0_arcsec_per_yr": 7.331987260925568,
+            "twin_f1_arcsec_per_yr": 7.332449737118193,
+            "controlled_ratio": 0.9900391674864268,
+            "exponent": 0.9960635808016705,
+            "twin_wander_arcsec_per_yr": 0.0004624761926246279,
+            "twin_wander_exponent_units": -0.006275862326172703
+          },
+          "g5": {
+            "f0_arcsec_per_yr": 4.257637234304457,
+            "f1_arcsec_per_yr": 4.21788727072403,
+            "twin_f0_arcsec_per_yr": 4.257637234304457,
+            "twin_f1_arcsec_per_yr": 4.255555012442218,
+            "controlled_ratio": 0.9911485713125416,
+            "exponent": 0.8846306651631328,
+            "twin_wander_arcsec_per_yr": -0.002082221862238498,
+            "twin_wander_exponent_units": 0.048672537751536335
+          },
+          "beat": {
+            "f0_arcsec_per_yr": 3.0743500266211115,
+            "f1_arcsec_per_yr": 3.0415251626485347,
+            "twin_f0_arcsec_per_yr": 3.0743500266211115,
+            "twin_f1_arcsec_per_yr": 3.0768947246759746,
+            "controlled_ratio": 0.9885047864186628,
+            "exponent": 1.1503888475841177,
+            "twin_wander_arcsec_per_yr": 0.002544698054863126,
+            "twin_wander_exponent_units": -0.08232328573726479
+          }
+        },
+        "beat_exponent": 1.1503888475841177,
+        "g2_exponent": 0.9960635808016705,
+        "g5_exponent": 0.8846306651631328,
+        "period_w0_kyr": 421.55251964734117,
+        "reading": "Hann-windowed projection of Earth's z near the nominal centres (W1 centres × (1 − δ)), strongest first, Gram–Schmidt removal — the REBOUND leg's extractor (tools/verify/w5-rebound-cross-check.py), on this integrator's dumps"
+      }
     },
     {
       "physics": "newtonian",
@@ -234,7 +276,9 @@
         "f1_arcsec_per_yr": 3.0576848877548652,
         "period_w0_kyr": 421.456687621852,
         "controlled_ratio": 0.994240804922784,
-        "exponent": 1.152278304123721
+        "exponent": 1.152278304123721,
+        "twin_wander_arcsec_per_yr": 0.00034761616249134875,
+        "twin_wander_exponent_units": -0.02255097655887783
       },
       "g2_exponent": 0.9957652120048892,
       "g5_exponent": 0.8827718896352628,
@@ -248,7 +292,47 @@
         "uranus": 0.9999999251061998,
         "neptune": 1.0000004802830949
       },
-      "samples_per_window": 20001
+      "samples_per_window": 20001,
+      "hann": {
+        "delta": 0.005,
+        "by_line": {
+          "g2": {
+            "f0_arcsec_per_yr": 7.331987260925568,
+            "f1_arcsec_per_yr": 7.295939908852271,
+            "twin_f0_arcsec_per_yr": 7.331987260925568,
+            "twin_f1_arcsec_per_yr": 7.332449737118193,
+            "controlled_ratio": 0.995020787107329,
+            "exponent": 0.9958321850142101,
+            "twin_wander_arcsec_per_yr": 0.0004624761926246279,
+            "twin_wander_exponent_units": -0.01258334122063715
+          },
+          "g5": {
+            "f0_arcsec_per_yr": 4.257637234304457,
+            "f1_arcsec_per_yr": 4.23670695312327,
+            "twin_f0_arcsec_per_yr": 4.257637234304457,
+            "twin_f1_arcsec_per_yr": 4.255555012442218,
+            "controlled_ratio": 0.9955709515530075,
+            "exponent": 0.8855558508309728,
+            "twin_wander_arcsec_per_yr": -0.002082221862238498,
+            "twin_wander_exponent_units": 0.097590278239171
+          },
+          "beat": {
+            "f0_arcsec_per_yr": 3.0743500266211115,
+            "f1_arcsec_per_yr": 3.0592329557290014,
+            "twin_f0_arcsec_per_yr": 3.0743500266211115,
+            "twin_f1_arcsec_per_yr": 3.0768947246759746,
+            "controlled_ratio": 0.994259872199939,
+            "exponent": 1.1484523925998371,
+            "twin_wander_arcsec_per_yr": 0.002544698054863126,
+            "twin_wander_exponent_units": -0.16506130010467474
+          }
+        },
+        "beat_exponent": 1.1484523925998371,
+        "g2_exponent": 0.9958321850142101,
+        "g5_exponent": 0.8855558508309728,
+        "period_w0_kyr": 421.55251964734117,
+        "reading": "Hann-windowed projection of Earth's z near the nominal centres (W1 centres × (1 − δ)), strongest first, Gram–Schmidt removal — the REBOUND leg's extractor (tools/verify/w5-rebound-cross-check.py), on this integrator's dumps"
+      }
     },
     {
       "physics": "full",
@@ -340,7 +424,9 @@
         "f1_arcsec_per_yr": 3.158074799596678,
         "period_w0_kyr": 407.51045147427027,
         "controlled_ratio": 0.9873862756980418,
-        "exponent": 1.2630376610138094
+        "exponent": 1.2630376610138094,
+        "twin_wander_arcsec_per_yr": 0.018132241351672462,
+        "twin_wander_exponent_units": -0.5656783318955586
       },
       "g2_exponent": 1.045808590084604,
       "g5_exponent": 0.8829304666111919,
@@ -354,7 +440,47 @@
         "uranus": 1.0000003714804313,
         "neptune": 1.0000011838977871
       },
-      "samples_per_window": 20001
+      "samples_per_window": 20001,
+      "hann": {
+        "delta": 0.01,
+        "by_line": {
+          "g2": {
+            "f0_arcsec_per_yr": 7.438529693266823,
+            "f1_arcsec_per_yr": 7.378751516709221,
+            "twin_f0_arcsec_per_yr": 7.438529693266823,
+            "twin_f1_arcsec_per_yr": 7.4565942852411204,
+            "controlled_ratio": 0.9895605466042354,
+            "exponent": 1.044176719543104,
+            "twin_wander_arcsec_per_yr": 0.018064591974297883,
+            "twin_wander_exponent_units": -0.24134242262116512
+          },
+          "g5": {
+            "f0_arcsec_per_yr": 4.256664149270776,
+            "f1_arcsec_per_yr": 4.219724503717011,
+            "twin_f0_arcsec_per_yr": 4.256664149270776,
+            "twin_f1_arcsec_per_yr": 4.257748622072552,
+            "controlled_ratio": 0.9910694308822223,
+            "exponent": 0.89257571109655,
+            "twin_wander_arcsec_per_yr": 0.0010844728017760374,
+            "twin_wander_exponent_units": -0.025346230910625503
+          },
+          "beat": {
+            "f0_arcsec_per_yr": 3.1818655439960466,
+            "f1_arcsec_per_yr": 3.15902701299221,
+            "twin_f0_arcsec_per_yr": 3.1818655439960466,
+            "twin_f1_arcsec_per_yr": 3.1988456631685684,
+            "controlled_ratio": 0.9875521815150918,
+            "exponent": 1.246320694645076,
+            "twin_wander_arcsec_per_yr": 0.016980119172521846,
+            "twin_wander_exponent_units": -0.5295684351716256
+          }
+        },
+        "beat_exponent": 1.246320694645076,
+        "g2_exponent": 1.044176719543104,
+        "g5_exponent": 0.89257571109655,
+        "period_w0_kyr": 407.30822282715866,
+        "reading": "Hann-windowed projection of Earth's z near the nominal centres (W1 centres × (1 − δ)), strongest first, Gram–Schmidt removal — the REBOUND leg's extractor (tools/verify/w5-rebound-cross-check.py), on this integrator's dumps"
+      }
     },
     {
       "physics": "full",
@@ -446,7 +572,9 @@
         "f1_arcsec_per_yr": 3.1782626994291734,
         "period_w0_kyr": 407.51045147427027,
         "controlled_ratio": 0.9936981132872966,
-        "exponent": 1.261201929783319
+        "exponent": 1.261201929783319,
+        "twin_wander_arcsec_per_yr": 0.018132241351672462,
+        "twin_wander_exponent_units": -1.1342064407113261
       },
       "g2_exponent": 1.0452463410161497,
       "g5_exponent": 0.8831671340800271,
@@ -460,7 +588,47 @@
         "uranus": 0.9999999258760617,
         "neptune": 1.0000004691991433
       },
-      "samples_per_window": 20001
+      "samples_per_window": 20001,
+      "hann": {
+        "delta": 0.005,
+        "by_line": {
+          "g2": {
+            "f0_arcsec_per_yr": 7.438529693266823,
+            "f1_arcsec_per_yr": 7.417681594738963,
+            "twin_f0_arcsec_per_yr": 7.438529693266823,
+            "twin_f1_arcsec_per_yr": 7.4565942852411204,
+            "controlled_ratio": 0.99478143921828,
+            "exponent": 1.0438267077717291,
+            "twin_wander_arcsec_per_yr": 0.018064591974297883,
+            "twin_wander_exponent_units": -0.483900681216723
+          },
+          "g5": {
+            "f0_arcsec_per_yr": 4.256664149270776,
+            "f1_arcsec_per_yr": 4.238726652622916,
+            "twin_f0_arcsec_per_yr": 4.256664149270776,
+            "twin_f1_arcsec_per_yr": 4.257748622072552,
+            "controlled_ratio": 0.9955323878561022,
+            "exponent": 0.8932836681398792,
+            "twin_wander_arcsec_per_yr": 0.0010844728017760374,
+            "twin_wander_exponent_units": -0.05082015118071674
+          },
+          "beat": {
+            "f0_arcsec_per_yr": 3.1818655439960466,
+            "f1_arcsec_per_yr": 3.1789549421160466,
+            "twin_f0_arcsec_per_yr": 3.1818655439960466,
+            "twin_f1_arcsec_per_yr": 3.1988456631685684,
+            "controlled_ratio": 0.9937819066166451,
+            "exponent": 1.2443798897667482,
+            "twin_wander_arcsec_per_yr": 0.016980119172521846,
+            "twin_wander_exponent_units": -1.0618047326585112
+          }
+        },
+        "beat_exponent": 1.2443798897667482,
+        "g2_exponent": 1.0438267077717291,
+        "g5_exponent": 0.8932836681398792,
+        "period_w0_kyr": 407.30822282715866,
+        "reading": "Hann-windowed projection of Earth's z near the nominal centres (W1 centres × (1 − δ)), strongest first, Gram–Schmidt removal — the REBOUND leg's extractor (tools/verify/w5-rebound-cross-check.py), on this integrator's dumps"
+      }
     }
   ],
   "newtonian": {
@@ -468,24 +636,65 @@
     "sigma": 0.001549308477504896,
     "g2_exponent": 0.9959993816965111,
     "g5_exponent": 0.8826549732986457,
+    "g2_sigma": 0.00046833938324386537,
+    "g5_sigma": 0.00023383267323395796,
     "by_delta": {
       "0.01": 1.153827612601226,
       "0.005": 1.152278304123721
     },
-    "note": "the mean over the two ramp amplitudes; sigma their spread (W5's convention: 1.154 and 1.152 → 1.153 ± 0.002)"
+    "note": "the mean over the two ramp amplitudes; sigma their spread (W5's convention: 1.154 and 1.152 → 1.153 ± 0.002)",
+    "hann": {
+      "beat_exponent": 1.1494206200919774,
+      "sigma": 0.0019364549842806333,
+      "g2_exponent": 0.9959478829079402,
+      "g5_exponent": 0.8850932579970527,
+      "g2_sigma": 0.00023139578746034228,
+      "g5_sigma": 0.000925185667839945,
+      "by_delta": {
+        "0.01": 1.1503888475841177,
+        "0.005": 1.1484523925998371
+      },
+      "note": "the mean over the two ramp amplitudes; sigma their spread (W5's convention: 1.154 and 1.152 → 1.153 ± 0.002)",
+      "twin_wander_g2_arcsec_per_yr": 0.0004624761926246279,
+      "reading": "Hann-windowed projection of Earth's z near the nominal centres (W1 centres × (1 − δ)), strongest first, Gram–Schmidt removal — the REBOUND leg's extractor (tools/verify/w5-rebound-cross-check.py), on this integrator's dumps"
+    },
+    "extractor_spread_beat": 0.0036323382704961382
   },
   "real_system": {
     "beat_exponent": 1.2621197953985641,
     "sigma": 0.0018357312304904116,
     "g2_exponent": 1.0455274655503768,
     "g5_exponent": 0.8830488003456095,
+    "g2_sigma": 0.0005622490684542569,
+    "g5_sigma": 0.0002366674688352166,
     "by_delta": {
       "0.01": 1.2630376610138094,
       "0.005": 1.261201929783319
     },
-    "note": "the mean over the two ramp amplitudes; sigma their spread (W5's convention: 1.154 and 1.152 → 1.153 ± 0.002)"
+    "note": "the mean over the two ramp amplitudes; sigma their spread (W5's convention: 1.154 and 1.152 → 1.153 ± 0.002)",
+    "hann": {
+      "beat_exponent": 1.245350292205912,
+      "sigma": 0.0019408048783278176,
+      "g2_exponent": 1.0440017136574165,
+      "g5_exponent": 0.8929296896182146,
+      "g2_sigma": 0.0003500117713748363,
+      "g5_sigma": 0.0007079570433292659,
+      "by_delta": {
+        "0.01": 1.246320694645076,
+        "0.005": 1.2443798897667482
+      },
+      "note": "the mean over the two ramp amplitudes; sigma their spread (W5's convention: 1.154 and 1.152 → 1.153 ± 0.002)",
+      "twin_wander_g2_arcsec_per_yr": 0.018064591974297883,
+      "reading": "Hann-windowed projection of Earth's z near the nominal centres (W1 centres × (1 − δ)), strongest first, Gram–Schmidt removal — the REBOUND leg's extractor (tools/verify/w5-rebound-cross-check.py), on this integrator's dumps"
+    },
+    "extractor_spread_beat": 0.016769503192652024
   },
   "real_minus_newtonian_beat_exponent": 0.10906683703609055,
+  "extractor_spread": {
+    "newtonian_beat": 0.0036323382704961382,
+    "real_system_beat": 0.016769503192652024,
+    "note": "NAFF − Hann on the beat exponent, the same dumps read two ways (plan 44 R3″): the record's instrument reads Venus's and Jupiter's leading NAFF modes after an unwindowed refit, the REBOUND leg's reads Hann-projection maxima of Earth's z — the two integrators agree to ~0.007 on either reading, the two readings differ by this much"
+  },
   "first_order_prediction": {
     "method": "first-order secular theory: a diagonal apsidal rate δⱼ shifts eigenfrequency g_k by Σⱼ wⱼₖ δⱼ with wⱼₖ = Λⱼ Aⱼₖ² / Σ (Λⱼ = mⱼ √aⱼ, A the mode table's amplitudes); under adiabatic mass loss the Newtonian parts scale with the measured Newtonian exponents and the added rates as M⁴ (n ∝ M², a ∝ 1/M: GR ∝ (GM)^{3/2} a^{−5/2}, the quadrupole ∝ n (a_M/a)²) — the 1 + 3f rule (plan 04); tools/explore/w5-g2-shift-attribution.py is the frozen first instrument",
     "rates_arcsec_per_yr": {
@@ -583,7 +792,7 @@
       "sigma": 0.05438017124193518
     }
   },
-  "generatedAtWalkSeconds": 12170.22,
+  "generatedAtWalkSeconds": 14.43,
   "inputs": {
     "generator": "node tools/verify/w5-mass-exponents.js --write",
     "files": {
@@ -594,7 +803,8 @@
       "tools/explore/nbody-wh.mjs": "sha256-tokens:ac555e857e2553870716ebf687b17371de86a5ca5400ea8a670b7f89158dd618",
       "tools/lib/constants.js": "sha256-tokens:1edb5f803dacfb18214302ff6d25f6c55e88ced9a029cc57a655e17487ca2a4f",
       "tools/lib/laskar-2004-secular-frequencies.js": "sha256-tokens:de1fbcfc08de1c5787ca0bc53af414f005938013822ee265e06c15613986a26e",
-      "tools/verify/w5-mass-exponents.js": "sha256-tokens:744372d4debf836bb65d025780f0c43386cb6d3441fe26e73241ce84d102df1c"
+      "tools/verify/w5-mass-exponents.js": "sha256-tokens:93dee0553de9c1be95566917b59b7a066a4bf57bae2e4b71834dadd12026a6c8",
+      "tools/verify/w5-rebound-cross-check.py": "sha256:319d261a759401c107812321c1271215057999a5a62d49fd37606f1646ec572d"
     }
   }
 }

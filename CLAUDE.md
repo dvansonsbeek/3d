@@ -754,10 +754,21 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   runs cannot: R1 asked a resolution that instrument did not have, and the
   second integrator needs the ramp-and-twin protocol itself (measure an
   instrument's resolution on the quantity BEFORE writing its tolerance).
-  The real system's exponent is ONE-source, leg 3 keeps the first-order slope,
-  and the bound is a key (1.00 ± 0.069) where every surface had typed ±0.07;
-  the beat's reading is extractor-dependent at 0.017 (g₅), the size of the
-  Newtonian legs' agreement. (§1.56)
+  The bound became a key (1.00 ± 0.069) where every surface had typed ±0.07.
+  Plan 43 ran the ramp and the twin inside REBOUND and STOPPED on its own
+  control rule (the Hann-read Newtonian ramp 0.018 from the central
+  difference at 0.01): on ONE extractor the integrators agree to 0.007 on
+  every exponent of both systems — the READING METHOD separated the records
+  (NAFF − Hann 0.017 on the real beat), exposed differently by the two
+  protocols. Plan 44 held the extractor fixed — REBOUND's runs dumped in the
+  engine's format and read by the engine's own NAFF, the engine's dumps read
+  by the Hann extractor, the 2 × 2 table integrator × extractor the record,
+  the rule NAFF vs NAFF at 0.012 (0.007 + the two δ-spreads), the Hann cell
+  reproducing the refused run within 0.002 or no write — and both systems
+  AGREE (−0.006 / −0.004): the real system's exponent is TWO-source
+  (1.258 ± 0.001 against 1.262 ± 0.002), leg 3 rides the real slope. A
+  cross-integrator rule reads both through ONE extractor; an implementation
+  check compares the same quantity on the same instrument. (§1.56)
 
 ---
 
@@ -852,10 +863,17 @@ system at δ = 1 % and 0.5 %, eight parallel integrations; the first-order
 prediction from the mode table and the Kuruman count-bracket μ(2.48 Ga) at
 each slope; plain run = consistency check, 0.06 s; §1.54) and the same
 exponents in a SECOND integrator (`w5-rebound-cross-check.js` — REBOUND
-WHFast on the campaign's J2000 seed at λ = 1 ∓ 1 %, Newtonian and with
-REBOUNDx's 1PN and J2-form lunar quadrupole, Earth's g₂ and g₅ by an
-independent windowed projection, each read against the engine's record;
-~1.2 h; `--smoke` 0.3 Myr; plain run = reproduction check), the Horizons
+WHFast on the campaign's J2000 seed: the Newtonian central difference at
+λ = 1 ∓ 1 % and, for both systems, W5's own ramp-and-twin protocol run
+inside REBOUND (plan 43; REBOUNDx's 1PN and J2-form lunar quadrupole for
+the real system), every run dumped in the engine's format and read TWO
+ways — by the engine's own NAFF through the engine generator's exported
+analysis (the rule: R1″, within 0.012 of the engine's record on the beat,
+recorded) and by the leg's Hann extractor (R2″ REFUSES unless it reproduces
+plan 43's run); with the engine record's own Hann cell (`w5-mass-exponents.js
+--reread` adds it from the cache, no run) the record is the 2 × 2 table
+integrator × extractor; ~2.3 h; `--smoke` short spans; plain run =
+reproduction check; §1.56), the Horizons
 comparison (`sun-vs-horizons.js` — the Sun tier's swap gate) and the
 panel's osculating-orbit exhibit table (`earth-osculating-wobble.js` —
 REFUSES if the lab's mean parts from the series') and the spin-axis
@@ -918,10 +936,13 @@ derivation history and the retired fourth leg: doc 111 §3):
    *improvement* fails too; the Mesoproterozoic 1.8–2.6σ gap to Zhou 2024's
    precession constants is the stated open discrepancy).
 3. **Two-expansions μ-consistency** — the rock-measured long-eccentricity
-   period tracks 405.6 kyr / μ^1.153 (the NEWTONIAN system's measured
-   exponent, two-source; the real system's 1.262 is one-source, §1.56) under
-   the measured solar-mass history (μ(2.48 Ga) = 1.00 ± 0.069 on the
-   first-order slope, the record's Kuruman count-bracket inversion).
+   period tracks 405.6 kyr / μ^1.262 (the REAL system's measured exponent —
+   the 1PN term and the Earth–Moon quadrupole on — two-source since plan 44,
+   the second integrator agreeing at −0.004 on the record's own extractor;
+   the Newtonian system's 1.153 is the benchmark, §1.56) under the measured
+   solar-mass history (μ(2.48 Ga) = 1.00 ± 0.054 on the real system's slope,
+   ± 0.069 on the first-order slope, the record's Kuruman count-bracket
+   inversion).
 
 ## Skills
 

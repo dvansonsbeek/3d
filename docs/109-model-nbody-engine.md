@@ -272,9 +272,9 @@ on a windowed projection walks to the search window's edge when the window
 is shorter than the line spacing (the 0.3-Myr smoke run put both lines at
 exactly +0.40 ″/yr) — grid first, then refine, and refuse an edge; and the
 extractor was proved on a synthetic signal with La2004's lines before the
-integrator was blamed for anything. The μ(2.48 Ga) bound is quoted through
-the first-order slope (the three slopes' bounds are keyed below); the
-from-scratch second-order derivation stays unwritten. One number in that
+integrator was blamed for anything. The μ(2.48 Ga) bound was quoted through
+the first-order slope until plan 44 (the three slopes' bounds are keyed
+below); the from-scratch second-order derivation stays unwritten. One number in that
 artifact is recorded and quoted nowhere BY DESIGN: the REBOUND run's own
 beat period at λ = 1, 421.6 kyr (`p405ReboundPeriodKyr`). It is a Newtonian
 point-mass value — no GR, no lunar quadrupole, no asteroids — right for the
@@ -370,12 +370,11 @@ real-system exponent two-source and licenses leg 3 on it, a disagreement is
 a finding about one integrator's added terms and leg 3 stays on the
 first-order slope. Measured: at λ = 1 the full-physics lines agree with the
 engine's banked series to 0.0006 ″/yr (g₂ 7.4379 against 7.4386, the beat
-period <!--v:p405ReboundPeriodRealSystemKyr-->407.4<!--/v--> against
-407.3 kyr — the added forces are right at the anchor), but across λ = 1 ∓ 1 %
-REBOUND reads **<!--v:p405MassExponentRealSystemRebound-->1.211<!--/v-->**
-for the beat (g₂ 1.0203, g₅ 0.8774),
-<!--v:p405MassExponentRealSystemReboundMinusEngine-->−0.051<!--/v--> from
-the engine's 1.262: the g₂ shift the added terms carry grows as λ^2.75 in
+period 407.4 against 407.3 kyr — the added forces are right at the anchor),
+but across λ = 1 ∓ 1 % REBOUND read **1.211** for the beat (g₂ 1.0203,
+g₅ 0.8774), −0.051 from the engine's 1.262 (the central-difference
+full-physics leg, retired by plan 43; the registry keys of that name read the
+ramp-and-twin NAFF cell below): the g₂ shift the added terms carry grows as λ^2.75 in
 REBOUND and as λ^4.4 in the engine, where first order says λ⁴. Two
 diagnoses done, from the outside in: (i) on a two-body orbit under the same
 adiabatic image REBOUNDx's two forces scale as λ^4.003 and λ^4.001 — the
@@ -393,11 +392,71 @@ REBOUND's central difference over three separate constant-mass runs cannot,
 so its real-system reading carries an uncertainty of order 0.1 and R1, as
 written, asked a resolution the instrument did not have — the Newtonian
 leg's agreement stands because the Newtonian line is forty times quieter.
-The real system's exponent is ONE-source until the second integrator runs
-the ramp-and-twin protocol itself (the next plan; ~1.5 h of runs); leg 3
-keeps the first-order slope. (A `safe_mode = 1` re-run was started on the
-integration hypothesis and stopped: more than ten times slower, and no
-longer the candidate.)
+The real system's exponent stayed ONE-source until the second integrator
+ran the ramp-and-twin protocol itself (plans 43 and 44, next). (A
+`safe_mode = 1` re-run was started on the integration hypothesis and
+stopped: more than ten times slower, and no longer the candidate.)
+
+**The second integrator on the record's own instrument — plans 43 and 44,
+R1″ AGREES for both systems.** Plan 43 ran W5's ramp-and-twin protocol inside
+REBOUND (the Sun's mass ramped in flight between two 4-Myr windows, a
+constant-mass twin through the identical per-step loop, δ = 1 % and 0.5 %,
+six 8.5-Myr runs in parallel) and stopped on its own control rule: the
+Newtonian ramp leg, read by the Hann extractor, sat 0.018 from the
+central-difference leg at a tolerance of 0.01, and the generator refused
+to write. The reading taken afterwards named the gap: on ONE extractor the
+two integrators agree to 0.007 on every exponent of both systems, and the
+four readings on record were separated by the READING METHOD — the engine's
+NAFF (Venus's and Jupiter's leading modes after Gram–Schmidt and an
+unwindowed refit) against the REBOUND leg's Hann projection of Earth's z —
+which the two protocols expose differently (the central difference over one
+window cancels the window bias, the ramp over two windows removes its first
+order by the twin). So plan 44 held the extractor fixed: REBOUND's six runs
+are dumped in the engine's format for all eight planets and read by the
+engine's own NAFF (`tools/explore/naff-frequencies.mjs`, the record's
+instrument) beside the Hann extractor, the engine's cached dumps are read by
+the Hann extractor beside their NAFF record (`w5-mass-exponents.js --reread`,
+the existing leaves bit-identical), and the rule compares like with like —
+REBOUND·NAFF against engine·NAFF within
+<!--v:p405MassExponentReboundNaffAgreementTolerance-->0.012<!--/v--> on the
+beat (the measured 0.007 cross-integrator offset plus the two NAFF
+δ-spreads), both systems, with the Hann cell required to reproduce plan 43's
+refused run within 0.002 (the generator refuses otherwise; reproduced:
+<!--v:p405MassExponentReboundHannReproducesPlan43-->yes<!--/v-->, 1.1426 and
+1.2382 to four places). The record is the 2 × 2 table integrator × extractor,
+each cell a twin-controlled beat exponent:
+
+| ramp-and-twin beat exponent | engine | REBOUND | REBOUND − engine |
+|---|---|---|---|
+| Newtonian · NAFF (the rule's cell) | <!--v:p405MassExponentEngine-->1.153<!--/v--> ± <!--v:p405MassExponentEngineSigma-->0.002<!--/v--> | <!--v:p405MassExponentReboundRampNewtonian-->1.147<!--/v--> | <!--v:p405MassExponentReboundRampNewtonianMinusEngine-->−0.006<!--/v--> — agrees (<!--v:p405MassExponentReboundRampNewtonianAgrees-->yes<!--/v-->) |
+| Newtonian · Hann | <!--v:p405MassExponentEngineHann-->1.149<!--/v--> | <!--v:p405MassExponentReboundRampNewtonianHann-->1.143<!--/v--> | <!--v:p405MassExponentReboundRampNewtonianHannMinusEngineHann-->−0.007<!--/v--> |
+| real system · NAFF (the rule's cell) | <!--v:p405MassExponentRealSystem-->1.262<!--/v--> ± <!--v:p405MassExponentRealSystemSigma-->0.002<!--/v--> | **<!--v:p405MassExponentRealSystemRebound-->1.258<!--/v--> ± <!--v:p405MassExponentRealSystemReboundSigma-->0.001<!--/v-->** | <!--v:p405MassExponentRealSystemReboundMinusEngine-->−0.004<!--/v--> — agrees (<!--v:p405MassExponentRealSystemReboundAgrees-->yes<!--/v-->) |
+| real system · Hann | <!--v:p405MassExponentRealSystemEngineHann-->1.245<!--/v--> | <!--v:p405MassExponentRealSystemReboundHann-->1.238<!--/v--> | <!--v:p405MassExponentRealSystemReboundHannMinusEngineHann-->−0.007<!--/v--> |
+| NAFF − Hann, Newtonian | <!--v:p405MassExponentExtractorSpreadEngineNewtonian-->+0.004<!--/v--> | <!--v:p405MassExponentExtractorSpreadReboundNewtonian-->+0.005<!--/v--> | |
+| NAFF − Hann, real system | <!--v:p405MassExponentExtractorSpreadEngineRealSystem-->+0.017<!--/v--> | <!--v:p405MassExponentExtractorSpreadReboundRealSystem-->+0.020<!--/v--> | |
+
+The cross-integrator offset is one number, −0.004 to −0.007, in every cell
+of both systems; the extractor spread is the real system's larger one
+(0.017–0.020 against the Newtonian 0.004–0.005), and it is what the
+central-difference leg's 0.051 gap and plan 43's refusal were made of. The
+real system's g₂ exponent reads
+<!--v:gTwoMassExponentRealSystemRebound-->1.0399<!--/v--> in REBOUND
+(<!--v:gTwoMassExponentRealSystemReboundMinusEngine-->−0.0056<!--/v--> from
+the engine's), the twin's own g₂ wander
+<!--v:p405MassExponentRealSystemReboundTwinWanderGTwoArcsecPerYr-->+0.0177<!--/v--> ″/yr
+(the engine's +0.018), the real-minus-Newtonian step
+<!--v:p405MassExponentRealMinusNewtonianRebound-->+0.110<!--/v--> against the
+engine's <!--v:p405MassExponentRealMinusNewtonian-->+0.109<!--/v-->, and the
+beat period at M₀ by NAFF
+<!--v:p405ReboundPeriodRealSystemKyr-->407.6<!--/v--> kyr (the banked series
+407.3 over the same window). The Newtonian ramp leg sits −0.013 (NAFF) /
+−0.018 (Hann) from the central-difference leg's 1.160 — the artifact's
+`newtonian_ramp.central_difference` block, recorded, no rule: the two
+protocols expose the window bias differently, and the central-difference leg
+stays on the surfaces as the first independent reading in W5's own scope.
+The real system's exponent is TWO-source (`p405MassExponentRealSystemRebound`
+reads the NAFF cell; the Hann cells and the spreads have their own keys), and
+leg 3 moves to the real system's slope.
 
 **The bound, keyed.** The Kuruman count-bracket inversion (Lantink et al.
 2024: the Klein Naute Shale 2484.6 ± 0.34 Ma and the 212-m shale
@@ -412,9 +471,11 @@ At the first-order slope **μ(2.48 Ga) =
 on keys now (the pages had typed ±0.07); at the Newtonian slope
 ± <!--v:muAt2480NewtonianSigma-->0.060<!--/v-->, at the real system's
 ± <!--v:muAt2480RealSystemSigma-->0.054<!--/v--> (the pages had typed 0.061
-and 0.055). Leg 3 reads "405.6 kyr / μ^1.153" with the exponent said to be
-the Newtonian system's; the move to the real system's slope waits on a second
-source that agrees.
+and 0.055). Leg 3 reads "405.6 kyr / μ^<!--v:p405MassExponentRealSystem-->1.262<!--/v-->"
+on the real system's slope since plan 44 — two-source on the record's own
+instrument — and quotes **μ(2.48 Ga) = <!--v:muAt2480RealSystem-->1.00<!--/v--> ±
+<!--v:muAt2480RealSystemSigma-->0.054<!--/v-->**, the first-order and the
+Newtonian bands kept beside it as the conservative and the benchmark readings.
 
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 
