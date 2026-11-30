@@ -774,8 +774,10 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   planetary mass × ε at fixed GM☉; the quadratic fit per line in ε predicts
   the solar-mass exponent with no ramp, `w6-mass-order-scan.js`) STOPPED on
   its own R0: the beat's quadratic-vs-cubic spread read 0.023 / 0.015
-  against 0.010 while the lines were resolved (g₅ 0.8837 ± 0.0038 against
-  the ramp's 0.8827) — a difference of two lines inherits each line's
+  against 0.010 while three of the four lines were resolved (g₅ 0.8837 ±
+  0.0038 against the ramp's 0.8827; the real system's g₂ outside its own
+  spread, 1.0381 ± 0.0041 against 1.0455 — the pre-registered cross-term
+  candidate) — a difference of two lines inherits each line's
   resolution times the line-to-beat ratio (2.4 and 1.4), and the cubic
   through four points has no residual to measure. The beat predictions
   (1.159 / 1.244 against the ramp's 1.153 / 1.262) are a record beside the
