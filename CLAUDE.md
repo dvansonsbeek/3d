@@ -835,6 +835,21 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   `registryNumber` beside `typographicSign` in `tools/docs/model-values.mjs`;
   a render-rule change runs `npm run test:browser` before the push; "deployed"
   is read off `gh run list`. (§1.58)
+- **A channel's SIGN is read against a published computation of the same
+  observable, never off the prose that names its mechanism — and an anchor at
+  one instant does not fix a cycle's amplitude** — the paper's GIA paragraphs,
+  its LOD figure caption and the website said the day is LONGER at the glacial
+  maxima (α rising with ice, the solid-Earth compensation) while the printed
+  equation and the shipped channel make it SHORTER (the net load response;
+  11.8–14.6 ms at the LGM, +23.3 ms at the Eemian on `createModel()`); the
+  referee, Farhat, Laskar & Boué 2022's full-GIA δJ₂/J₂ (glacial peaks
+  −0.11 %, the last interglacial +0.1 %), carries the shipped SIGN and 13× the
+  shipped AMPLITUDE (0.032 % of J₂ peak-to-peak, the keyed 49-ms swing, against
+  ~0.2 %) — both tied to the same observed J̇₂, which is a relaxation transient
+  in the referee and a lagged proxy's slope in the channel. The three text
+  sites move to the shipped sign (plan 48 phases 1–2); the amplitude is an
+  open item (TODO B), the channel's form the question, never its gain
+  (`tools/explore/gia-sign-referee.cjs`, hu plan 49). (§1.59)
 
 ---
 
