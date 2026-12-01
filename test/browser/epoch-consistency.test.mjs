@@ -39,6 +39,7 @@
  */
 import { createRequire } from 'node:module';
 import { openSimulator } from './harness.mjs';
+import { registryNumber } from '../../tools/docs/model-values.mjs';   // the ONE parser of a rendered registry value (U+2212 sign, thousands separators; doc 111 §1.58)
 import { meanYearInDaysAtAge, meanMoonDistanceAtAge, meanAuAtAge, posFromJD, jdFromPos, navigablePosRange, meanLunarFreeInclinationDegAtAge, meanLaplaceTiltFromEclipticDegAtAge } from '../../tools/lib/deep-time.js';
 import { createModel, ONE_FAMILY_WINDOW_YEARS, createLunarPlaneScales, LUNAR_PLANE_TILT_ANCHOR_DEG, createCassiniState, createEarlyRecession } from '@essrt/physics';
 const require = createRequire(import.meta.url);
@@ -530,8 +531,8 @@ for (const jd of DOMAIN_EDGE_JDS) {
     // to 1e-4, the umbra radius to 1 km — one finder, two runtimes, the carriers' last bit.
     const reg = require(`${root}packages/model-values/src/model-values.generated.json`).values;
     const g = domainRows.genesis;
-    const regJD = Number(reg.genesisFirstSolarEclipseJD), regGamma = Number(reg.genesisFirstSolarEclipseGamma);
-    const regUmbraKm = Number(String(reg.genesisFirstSolarEclipseUmbraRadiusKm).replace(/,/g, ''));
+    const regJD = registryNumber(reg.genesisFirstSolarEclipseJD), regGamma = registryNumber(reg.genesisFirstSolarEclipseGamma);
+    const regUmbraKm = registryNumber(reg.genesisFirstSolarEclipseUmbraRadiusKm);
     const dJD = g ? g.jd - regJD : NaN, dGamma = g ? g.gamma - regGamma : NaN, dUmbra = g ? Math.abs(g.umbraKm) - regUmbraKm : NaN;
     const okG = Number.isFinite(dJD) && Math.abs(dJD) <= TOL_GENESIS_JD_DAYS && Number.isFinite(dGamma) && Math.abs(dGamma) <= TOL_GENESIS_GAMMA && Number.isFinite(dUmbra) && Math.abs(dUmbra) <= TOL_GENESIS_UMBRA_KM;
     if (!okG) fail++;
@@ -565,7 +566,7 @@ for (const jd of DOMAIN_EDGE_JDS) {
     {
       // the Devonian station against the registry's own keys (the published numbers)
       const dev = domainRows.tour.find((st) => st.ageMa === 380);
-      const regLod = Number(reg.lodAtDevonianHr), regDays = Number(String(reg.daysPerYearAtDevonian).replace(/,/g, ''));
+      const regLod = registryNumber(reg.lodAtDevonianHr), regDays = registryNumber(reg.daysPerYearAtDevonian);
       const dL = dev ? Math.abs(dev.dayHours - regLod) / regLod : NaN, dD = dev ? Math.abs(dev.yearSolarDays - regDays) / regDays : NaN;
       const okD = Number.isFinite(dL) && dL <= TOL_TOUR_REGISTRY_REL && Number.isFinite(dD) && dD <= TOL_TOUR_REGISTRY_REL;
       if (!okD) fail++;
@@ -628,7 +629,7 @@ for (const jd of DOMAIN_EDGE_JDS) {
       console.log(`${okS ? '  ok ' : 'FAIL '} Step buttons across the ${st.start < 0 ? 'past' : 'future'} seam (1-yr steps, 10 out, 10 back)  pos ${p[0].toFixed(3)} → ${p[10].toFixed(3)} (${st.labels[1]}) → ${p[20].toFixed(3)}  max |Δstep − 1| ${Math.max(...p.slice(1).map((v, i) => Math.abs(Math.abs(v - p[i]) - 1))).toExponential(1)} yr`);
     }
     {
-      const regGyr = Number(reg.genesisEdgeAgeTTGyr);
+      const regGyr = registryNumber(reg.genesisEdgeAgeTTGyr);
       const mMyr = /([\d,.]+) Myr before J2000/.exec(L.edgeAge);
       const shownGyr = mMyr ? Number(mMyr[1].replace(/,/g, '')) / 1000 : NaN;
       const okA = Number.isFinite(shownGyr) && Math.abs(shownGyr - regGyr) <= 5e-4;   // the row's 3 decimals of Myr against the registry's 3 of Gyr

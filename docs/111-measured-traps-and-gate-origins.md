@@ -3219,6 +3219,12 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 ---
 
+### 1.58 A rendered value is a string, and a render rule's inverse has ONE home — a gate that parses the registry's strings reads the rule's output, not the number
+
+**The case (2026-11-30/12-01).** The 25.42.0 registry rule (`resolveAll → typographicSign`, §1.57's neighbour: a rendered value never begins with an ASCII hyphen as a sign) moved 239 strings to the U+2212 minus — and the browser epoch gate (`test/browser/epoch-consistency.test.mjs`) read `genesisFirstSolarEclipseJD` back with `Number()`, which is NaN on "−2470620549611.11572". CI's `browser` job failed on 36cf15a9 and again on 1c72e073 while the `check` job, which does not run the browser tier, was green both times; the deploy was skipped twice and the live simulator stayed at 41c3d826 for twelve hours, during which the TODO and the session ledger said "pushed and deployed" — written from the push, not from the run. Five numeric reads of rendered strings existed, all in that gate; one key among the six it reads is negative; a frozen research one-off in `tools/explore` carried its own two parsers (one of them already mapping the minus).
+
+**The rule.** A rendered registry value is a STRING for display; any reader that wants the number uses the render rule's inverse, which lives beside the rule in the one home (`registryNumber` next to `typographicSign` in `tools/docs/model-values.mjs`), never a local `Number()` — grep every consumer of the generated JSON when a render rule moves. A render-rule change is tested by the tier that reads the rendered strings, the browser tier, before the push; CI's `check` job is not that tier. And "deployed" is read off the CI run (`gh run list`), never off the push.
+
 ## 2. The browser tier's gates and their origins
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless

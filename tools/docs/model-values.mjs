@@ -4044,3 +4044,6 @@ export function resolveAll() {
  * a hyphen anywhere else in a string (a range, an exponent, a date) is left alone.
  */
 export const typographicSign = (s) => (typeof s === 'string' ? s.replace(/^(~?)-(?=\d)/, '$1−') : s);
+// Its inverse — the ONE parser for a rendered registry value read back as a number (doc 111 §1.58): a rendered
+// string is a string (U+2212 as the sign since 25.42.0, en-US thousands separators), and Number() on it is NaN.
+export const registryNumber = (s) => Number(String(s).replace(/,/g, '').replace(/^(~?)−/, '$1-'));

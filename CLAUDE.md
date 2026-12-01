@@ -826,6 +826,15 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   the physics or lengthen the window. "Inside the spread" at a spread the
   rule rejected is not a pass — three times now (the real system's R2).
   (§1.57)
+- **A rendered registry value is a STRING, and a render rule's inverse has ONE
+  home** — the 25.42.0 sign rule moved 239 strings to the U+2212 minus and the
+  browser epoch gate's `Number()` on the genesis eclipse JD read NaN: two red
+  `browser` CI jobs beside a green `check` job (which does not run that tier),
+  the deploy skipped twice, the site stale for twelve hours while the ledger
+  said "deployed" — written from the push, not the run. Readers use
+  `registryNumber` beside `typographicSign` in `tools/docs/model-values.mjs`;
+  a render-rule change runs `npm run test:browser` before the push; "deployed"
+  is read off `gh run list`. (§1.58)
 
 ---
 
