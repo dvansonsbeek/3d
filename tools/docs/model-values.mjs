@@ -1438,10 +1438,10 @@ export const VALUES = {
       validatedWindowStartBC:        { get: () => -clim.validatedWindowStartYear, render: (v) => thousands(v), note: 'rendered as the BC year number' },
       validatedWindowEndAD:          { get: () => clim.validatedWindowEndYear, render: (v) => thousands(v) },
       // The ΔT stack's fitted periods, STATED IN YEARS from the fit file.
-      bondYr:      { get: () => Math.round(dtFit.shipped_coefficients.bond.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the fitted Bond period — Bond 2001 ~1470 yr N-Atlantic IRD' },
-      hallstattYr: { get: () => Math.round(dtFit.shipped_coefficients.hallstatt.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the fitted Hallstatt period — the solar-activity Hallstatt cycle' },
-      joseFiveYr:  { get: () => Math.round(dtFit.shipped_coefficients.jose5.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the fitted period — 5 × Charvátová Jose 179' },
-      joseFourYr:  { get: () => Math.round(dtFit.shipped_coefficients.jose4.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the fitted period — 4 × Charvátová Jose 179' },
+      bondYr:      { get: () => Math.round(dtFit.shipped_coefficients.bond.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the Bond harmonic\'s FIXED period — stated in years and held fixed in the amplitude solve (the amplitudes and phases are the fitted quantities); numerically close to Bond 2001\'s ~1470-yr North Atlantic IRD cycle, an identification the paper carries as a hypothesis' },
+      hallstattYr: { get: () => Math.round(dtFit.shipped_coefficients.hallstatt.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the Hallstatt harmonic\'s FIXED period (held fixed in the solve; amplitude and phase fitted) — numerically close to the solar-activity Hallstatt cycle' },
+      joseFiveYr:  { get: () => Math.round(dtFit.shipped_coefficients.jose5.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the Jose5 harmonic\'s FIXED period (held fixed in the solve; amplitude and phase fitted) — numerically close to 5 × Charvátová\'s 179-yr Jose cycle; no integer ratio enters the model' },
+      joseFourYr:  { get: () => Math.round(dtFit.shipped_coefficients.jose4.period_yr), render: (v) => thousands(v), unit: 'yr', note: 'the Jose4 harmonic\'s FIXED period (held fixed in the solve; amplitude and phase fitted) — numerically close to 4 × Charvátová\'s 179-yr Jose cycle; no integer ratio enters the model' },
       // The stack's fitted amplitudes and phases (the joint solve's shipped coefficients; each cycle is
       // A·cos(2πy/P − φ) on the Julian year y, anchored to 0 at y = 2000), the amplitude priors three of
       // them sit at, and the taper that takes the stack to zero beyond ±400 kyr (plan 36 phase 4).
@@ -1691,7 +1691,7 @@ export const VALUES = {
           gTwoMassExponentOrderStructureConstrainedRealSystemResolution: { get: () => w2().systems.full.g2.constrained.resolution, render: (v) => Number(v).toFixed(4), note: 'its cubic-vs-quartic spread with the intercept fixed — the real system\'s R0 failure propagates from here' },
           gFiveMassExponentOrderStructureConstrainedRealSystem: { get: () => w2().systems.full.g5.constrained.cubic.predicted_exponent, render: (v) => Number(v).toFixed(4), note: 'd ln g₅/d ln M☉ from g₅\'s order structure on fresh cells, the intercept fixed at the first-order shift, real system (the ramp record: gFiveMassExponentRealSystem)' },
           gFiveMassExponentOrderStructureConstrainedRealSystemResolution: { get: () => w2().systems.full.g5.constrained.resolution, render: (v) => Number(v).toFixed(4), note: 'its cubic-vs-quartic spread with the intercept fixed' },
-          gFiveSecondOrderMassShareConstrainedPct: { get: () => w2().systems.newtonian.g5.constrained.cubic.shares_at_eps1.second_order * 100, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the second-order-in-planetary-mass (M⁰ under solar mass loss) share of g₅ at ε = 1, Newtonian, on the constrained cubic of the fresh cells — the pre-registered estimator\'s value of the paper\'s "~12 %" (W5 read the same line\'s mass-independent share at 11.7 % by the solar-mass axis)' },
+          gFiveSecondOrderMassShareConstrainedPct: { get: () => w2().systems.newtonian.g5.constrained.cubic.shares_at_eps1.second_order * 100, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the second-order-in-planetary-mass (M⁰ under solar mass loss) share of g₅ at ε = 1, Newtonian, on the constrained cubic of the fresh cells — the pre-registered estimator\'s value, the one the paper quotes for g₅\'s share (W5 read the same line\'s mass-independent share at 11.7 % by the solar-mass axis)' },
           gSixSecondOrderMassShareConstrainedPct: { get: () => w2().systems.newtonian.g6.constrained.cubic.shares_at_eps1.second_order * 100, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the same for g₆ on the constrained cubic — its line\'s spread is 0.3 points of share here (the free fit\'s was 2.8), still a single-window reading: the paper\'s typed "~10 %" stays typed (plan 47 R5)' },
           gTwoAddedRateInterceptWindowTwoArcsecPerYr: { get: () => w2().verdicts.r4_added_rates.g2_intercept_full_minus_newtonian_arcsec_per_yr, render: signed4, unit: '″/yr', note: 'the FREE fits\' ε → 0 intercept of the real system\'s g₂ minus the Newtonian one on window 2 (R4\'s quantity) — 0.12 on window 1, 0.42 here: the free intercept of the real system is not a measurement at this window length' },
           gTwoAddedRateInterceptWindowTwoRatioToFirstOrderShift: { get: () => w2().verdicts.r4_added_rates.ratio, render: (v) => Number(v).toFixed(3), note: 'that intercept over the first-order g₂ shift (gTwoShiftPredictedFirstOrderArcsecPerYr) on window 2' },
@@ -2207,7 +2207,7 @@ export const VALUES = {
       siderealYearInputDays: { get: () => C.meanSiderealYearSeconds / 86400, render: (v) => Number(v).toFixed(9), unit: 'd', note: 'IAU J2000 sidereal year input' },
       massRatioEarthMoon:    { get: () => C.MASS_RATIO_EARTH_MOON, render: (v) => String(v), note: 'DE440 SPICE kernel' },
       llrTidalGamma:         { get: () => astro.knownValues.llrTidalGammaArcsecPerCy2, render: (v) => uMinus(Number(v).toFixed(2)), unit: '″/cy²', note: 'LLR tidal acceleration (α₁ chain anchor)' },
-      earthEccDotJ2000:      { get: () => astro.earthOrbital.earthEccentricityDotJ2000, render: (v) => uMinus(Number(v).toExponential()), unit: '/cy' },
+      earthEccDotJ2000:      { get: () => astro.earthOrbital.earthEccentricityDotJ2000, render: (v) => fmtSci(v, 4), unit: '/cy' },
       earthEccDotDotJ2000:   { get: () => astro.earthOrbital.earthEccentricityDotDotJ2000, render: (v) => uMinus(Number(v).toExponential()), unit: '/cy²' },
       earthPerihelionLongitudeJ2000: { get: () => astro.earthOrbital.earthPerihelionLongitudeJ2000, render: (v) => Number(v).toFixed(3), unit: '°' },
       sunMeanLongitudeJ2000: { get: () => astro.earthOrbital.sunMeanLongitudeJ2000_deg, render: (v) => String(v), unit: '°', note: 'D5 aberration anchor' },
@@ -2599,7 +2599,7 @@ export const VALUES = {
       };
       out[`${p}ChainVsJplRmsEarliestWindow`] = {
         get: () => earliest().label,
-        render: (v) => String(v),
+        render: (v) => String(v).replace('-', '–'),
         note: 'the century window the …EarliestArcsec key measures (cache coverage varies per planet)',
       };
     }
@@ -2608,6 +2608,22 @@ export const VALUES = {
       render: (v) => Number(v).toFixed(1), unit: '″',
       note: 'the rendered Moon (engine-K lunar series) vs the JPL Horizons cache, joint RA+Dec RMS over 2000–2099',
     };
+    // The paper's "every target inside 0.012° across 1800–2100" (abstract, §1.4, §8.6; the website's index and
+    // Moon-and-planets twins) as a RECORDED number: the worst joint RA+Dec RMS over the eight rendered targets and
+    // the three century buckets 1800–1899, 1900–1999, 2000–2099 of the same artifact (plan 48 phase 4 — the sentence
+    // had been typed with no key; the artifact carries no joint window, so the bound is the worst century bucket).
+    const worst = () => {
+      let w = { rmsDeg: 0, rmsArcsec: 0, target: '', window: '' };
+      for (const [t, o] of Object.entries(cj().perTarget)) for (const b of ['1800-1899', '1900-1999', '2000-2099']) {
+        const r = o.buckets[b];
+        if (r && r.rmsDeg > w.rmsDeg) w = { rmsDeg: r.rmsDeg, rmsArcsec: r.rmsArcsec, target: t, window: b.replace('-', '–') };
+      }
+      return w;
+    };
+    out.chainVsJplWorstCenturyRmsDeg1800to2099 = { get: () => worst().rmsDeg, render: (v) => Number(v).toFixed(3), unit: '°', note: 'the worst joint RA+Dec RMS of any rendered target (the seven chain planets and the Moon) in any century bucket of 1800–2099 against the JPL Horizons cache — the recorded form of "every target inside 0.012° across 1800–2100"; which target and century: chainVsJplWorstCenturyRms1800to2099Target / …Window' };
+    out.chainVsJplWorstCenturyRmsArcsec1800to2099 = { get: () => worst().rmsArcsec, render: (v) => Number(v).toFixed(1), unit: '″', note: 'the same in arcseconds' };
+    out.chainVsJplWorstCenturyRms1800to2099Target = { get: () => worst().target, render: (v) => String(v), note: 'the target that sets chainVsJplWorstCenturyRmsDeg1800to2099' };
+    out.chainVsJplWorstCenturyRms1800to2099Window = { get: () => worst().window, render: (v) => String(v), note: 'the century bucket that sets chainVsJplWorstCenturyRmsDeg1800to2099' };
     return out;
   })(),
 
@@ -3671,7 +3687,7 @@ export const VALUES = {
       // is what a 365.25-day calendar would print for that day count — a day count in disguise, 53 %
       // over the TT age, written here once so no surface derives it as an age.
       genesisEdgeAgeTTGyr: { get: () => { const m = physModel(); return (C.startmodelJD - m.time.positionYearToJDTT(m.time.navigableYearRange().yearMin)) / 365.25 / 1e9; }, render: (v) => Number(v).toFixed(3), unit: 'Gyr (TT, Julian years)', note: 'the past edge of the navigable domain before the scene epoch, in uniform time' },
-      genesisEdgeOrbitsG: { get: () => (C.startmodelYear - physModel().time.navigableYearRange().yearMin) / 1e9, render: (v) => Number(v).toFixed(3), unit: 'billion orbits (tropical years of date)', note: 'the position count: one per circuit of the Sun — 0.06 % more than the Julian years, the last years before the genesis being 328 SI days long' },
+      genesisEdgeOrbitsG: { get: () => (C.startmodelYear - physModel().time.navigableYearRange().yearMin) / 1e9, render: (v) => Number(v).toFixed(3), unit: 'billion orbits (tropical years of date)', note: 'the position count: one per circuit of the Sun — 0.06 % more than the Julian years, the years near the genesis being shorter in SI days than today\'s (tropicalYearAtHadeanSiDays)' },
       genesisEdgeSolarDaysT: { get: () => { const m = physModel(); return (C.startmodelJD - m.time.positionYearToJDUT(m.time.navigableYearRange().yearMin)) / 1e12; }, render: (v) => Number(v).toFixed(3), unit: 'trillion solar days', note: 'the UT clock: turns of the Earth since the edge (the day was 5.5 h there)' },
       genesisEdgeUtCalendarYearsG: { get: () => { const m = physModel(); return (C.startmodelJD - m.time.positionYearToJDUT(m.time.navigableYearRange().yearMin)) / 365.25 / 1e9; }, render: (v) => Number(v).toFixed(2), unit: 'billion "years" of 365.25 days', note: 'the day count divided by today\'s days per year — NOT an age: a civil calendar on the UT count prints this, 53 % over the TT age' },
       solarMassLossFracPerYr: { get: () => P().solarMassLossFracPerYear, render: (v) => fmtSci(v, 1), unit: '/yr' },
