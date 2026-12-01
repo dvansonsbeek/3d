@@ -597,6 +597,95 @@ under 0.003, and the real system reads 0.024 below the ramp on the beat at a
 spread of 0.005 (doc 111 §1.57 carries the numbers). A pre-registered test of
 that estimator needs fresh cells.
 
+**The constrained estimator on fresh cells — plan 47: the Newtonian exponent
+is two-ROUTE, the real system's is not.** Plan 47 wrote the estimator into the
+rules before any run — the cubic in ε with the intercept FIXED at its physical
+value, zero for a Newtonian line and the ramp record's first-order added-rate
+shift for the real system's g₂, g₅ and beat, the quartic with the same
+intercept its resolution, R0 and R1/R2 as in plan 46 on that estimator — and
+ran it on FRESH cells: the SECOND 4 Myr/ε window of the same fourteen
+trajectories (`--window 2`, the windows before it integrated without
+sampling; 6.3 h; its own sidecars and record,
+`data/w6-mass-order-scan-window2.json`), which samples exactly the
+between-window wander plans 42 and 46 named as the floor; the window-1 cells
+are the exploration set and are read by no rule. Read in order: **R0 passes
+for the Newtonian system** (σ_fit
+<!--v:p405MassExponentOrderStructureConstrainedNewtonianResolution-->0.002<!--/v-->;
+met: <!--v:p405MassExponentOrderStructureConstrainedResolutionMetNewtonian-->yes<!--/v-->)
+and **R1 passes**: the order structure predicts
+<!--v:p405MassExponentOrderStructureConstrainedNewtonian-->1.155<!--/v-->
+against the ramp's <!--v:p405MassExponentEngine-->1.153<!--/v--> ±
+<!--v:p405MassExponentEngineSigma-->0.002<!--/v-->
+(<!--v:p405MassExponentOrderStructureConstrainedNewtonianMinusMeasured-->+0.002<!--/v-->
+at a tolerance of
+<!--v:p405MassExponentOrderStructureConstrainedNewtonianTolerance-->0.005<!--/v-->;
+met: <!--v:p405MassExponentOrderStructureConstrainedNewtonianAgrees-->yes<!--/v-->),
+so the Newtonian system's 405-kyr mass exponent is derived on two routes that
+share no instrument — the GM☉ ramp and the planet-mass scan at fixed GM☉. **R0
+fails for the real system** (σ_fit
+<!--v:p405MassExponentOrderStructureConstrainedRealSystemResolution-->0.017<!--/v-->;
+met: <!--v:p405MassExponentOrderStructureConstrainedResolutionMetRealSystem-->no<!--/v-->),
+so R2 is not decided
+(<!--v:p405MassExponentOrderStructureConstrainedRealSystem-->1.249<!--/v-->
+against 1.262,
+<!--v:p405MassExponentOrderStructureConstrainedRealSystemMinusMeasured-->−0.013<!--/v-->
+— inside a tolerance the failed R0 widened, which is not a pass) and leg 3
+stays the ramp's two-source measurement. The lines with the intercept fixed,
+± the spread to the quartic:
+
+| constrained, fresh cells | Newtonian | ramp record | real system | ramp record |
+|---|---|---|---|---|
+| g₂ exponent | <!--v:gTwoMassExponentOrderStructureConstrainedNewtonian-->0.9973<!--/v--> ± <!--v:gTwoMassExponentOrderStructureConstrainedNewtonianResolution-->0.0006<!--/v--> | <!--v:gTwoMassExponentEngineNewtonian-->0.9960<!--/v--> | <!--v:gTwoMassExponentOrderStructureConstrainedRealSystem-->1.0402<!--/v--> ± <!--v:gTwoMassExponentOrderStructureConstrainedRealSystemResolution-->0.0070<!--/v--> | <!--v:gTwoMassExponentRealSystem-->1.0455<!--/v--> |
+| g₅ exponent | <!--v:gFiveMassExponentOrderStructureConstrainedNewtonian-->0.8830<!--/v--> ± <!--v:gFiveMassExponentOrderStructureConstrainedNewtonianResolution-->0.0002<!--/v--> | <!--v:gFiveMassExponentEngineNewtonian-->0.8827<!--/v--> | <!--v:gFiveMassExponentOrderStructureConstrainedRealSystem-->0.8834<!--/v--> ± <!--v:gFiveMassExponentOrderStructureConstrainedRealSystemResolution-->0.0002<!--/v--> | <!--v:gFiveMassExponentRealSystem-->0.8830<!--/v--> |
+| g₆ exponent | <!--v:gSixMassExponentOrderStructureConstrainedNewtonian-->0.9531<!--/v--> ± <!--v:gSixMassExponentOrderStructureConstrainedNewtonianResolution-->0.0026<!--/v--> | — | (no recorded first-order shift to fix the intercept at) | — |
+| beat g₂ − g₅ | <!--v:p405MassExponentOrderStructureConstrainedNewtonian-->1.155<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureConstrainedNewtonianResolution-->0.002<!--/v-->) | <!--v:p405MassExponentEngine-->1.153<!--/v--> ± <!--v:p405MassExponentEngineSigma-->0.002<!--/v--> | <!--v:p405MassExponentOrderStructureConstrainedRealSystem-->1.249<!--/v--> (σ_fit <!--v:p405MassExponentOrderStructureConstrainedRealSystemResolution-->0.017<!--/v-->) | <!--v:p405MassExponentRealSystem-->1.262<!--/v--> ± <!--v:p405MassExponentRealSystemSigma-->0.002<!--/v--> |
+| beat, prediction − ramp | <!--v:p405MassExponentOrderStructureConstrainedNewtonianMinusMeasured-->+0.002<!--/v--> (R1 met) | | <!--v:p405MassExponentOrderStructureConstrainedRealSystemMinusMeasured-->−0.013<!--/v--> (not decided) | |
+| the same estimator on the window-1 cells (exploration) | <!--v:p405MassExponentOrderStructureConstrainedNewtonianExploration-->1.153<!--/v--> | | <!--v:p405MassExponentOrderStructureConstrainedRealSystemExploration-->1.238<!--/v--> | |
+
+The floor, measured on the instrument itself (R7, a record): the constrained
+beat moved
+<!--v:p405MassExponentOrderStructureWanderNewtonian-->+0.003<!--/v--> between
+the two windows for the Newtonian system and
+<!--v:p405MassExponentOrderStructureWanderRealSystem-->+0.011<!--/v--> for the
+real one, carried by g₂
+(<!--v:gTwoMassExponentOrderStructureWanderNewtonian-->+0.0011<!--/v--> /
+<!--v:gTwoMassExponentOrderStructureWanderRealSystem-->+0.0051<!--/v-->) while
+g₅ does not wander
+(<!--v:gFiveMassExponentOrderStructureWanderMax-->< 0.0001<!--/v-->) — the
+real g₂'s between-window wander of plan 42 read as exponent, four times the
+Newtonian, which only a twin on the planet-mass axis would remove (a plan of
+its own). g₅'s second-order share on the constrained cubic reads
+<!--v:gFiveSecondOrderMassShareConstrainedPct-->11.41<!--/v--> % (W5's
+mass-independent share by the solar-mass axis 11.7; the free fit's 10.74 was
+the intercept's noise) and g₆'s
+<!--v:gSixSecondOrderMassShareConstrainedPct-->8.17<!--/v--> % at a spread of
+0.3 points — a single window, so the paper's typed "~10 %" stays typed. Two
+rules on the free fit went the other way on fresh cells and are the finding
+about THAT estimator: R4 failed — the free intercept of the real system's g₂
+minus the Newtonian one read
+<!--v:gTwoAddedRateInterceptWindowTwoArcsecPerYr-->+0.4244<!--/v--> ″/yr
+against the first-order shift's +0.1087 (ratio
+<!--v:gTwoAddedRateInterceptWindowTwoRatioToFirstOrderShift-->3.906<!--/v-->;
+window 1 had read 1.134), so a quantity that moves 0.12 → 0.42 ″/yr between
+two windows of the same trajectories is not a measurement at this window
+length, which is the reason the constrained estimator fixes it at the
+first-order shift. R6, the real system's miss under three estimators with
+the reading written first: A (the first-order shift) and C (every
+full − Newtonian order of the constrained fits weighted M⁴,
+<!--v:p405MassExponentOrderStructureRealSystemEstimatorC-->1.262<!--/v-->)
+sit inside the tolerance
+<!--v:p405MassExponentOrderStructureRealSystemMissTolerance-->0.036<!--/v-->,
+B (the measured free intercept,
+<!--v:p405MassExponentOrderStructureRealSystemEstimatorB-->1.436<!--/v-->)
+far outside; the tolerance is the failed R0's and the pre-stated readings
+foresaw one estimator inside, not two, so the block is recorded and reads
+nothing — C's agreement with the ramp to the third decimal at a resolution of
+0.017 is a number, not a result. What plan 47 settles: the Newtonian
+benchmark's exponent is two-route; the real system's departure from it rests
+on the ramp alone, at its two-source precision; the order scan's floor for the
+real system is its g₂'s wander between windows, now measured on the scan
+itself.
+
 ## 15. The mass counterfactual — the causal chain closed, measured (K6)
 
 The two-engine restatement's central claim is causal: the planets the

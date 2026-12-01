@@ -812,9 +812,20 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   fixed at zero the Newtonian order argument reads the ramp on g₂, g₅ and
   the beat to 0.0003, the real system 0.024 below it — a POST-HOC reading
   on the same cells, recorded in the artifact, deciding nothing until
-  pre-registered on fresh cells. The exponent stays two-source, one
-  route; "inside the spread" at a spread the rule rejected is not a
-  pass — twice. (§1.57)
+  pre-registered on fresh cells. Plan 47 pre-registered it and ran it on
+  FRESH cells — the SECOND 4 Myr/ε window of the same trajectories
+  (`--window 2`, its own record): R0 and R1 PASS for the Newtonian system
+  (1.155 ± 0.002 against the ramp's 1.153; the wander between windows
+  0.003), so the Newtonian benchmark's exponent is two-ROUTE; R0 fails for
+  the real system (0.017: the real g₂'s wander, 0.005 of exponent between
+  two windows, measured on the scan itself), so R2 is undecided and leg 3
+  stays the ramp's two-source measurement. The free intercept of the real
+  system moved 0.12 → 0.42 ″/yr between the two windows (R4 failed on the
+  fresh cells): a quantity that is not stable between two windows of the
+  same trajectories is not a measurement at that window length — fix it at
+  the physics or lengthen the window. "Inside the spread" at a spread the
+  rule rejected is not a pass — three times now (the real system's R2).
+  (§1.57)
 
 ---
 
@@ -932,7 +943,13 @@ lines propagated to the beat; STOPPED on R0 twice (plan 45 at four points,
 between windows, which only a twin removes) — so the beat predictions are a
 record beside the ramp's, not a second route, while the per-line exponents
 with their spreads, the order shares, the real system's added-rate
-intercept (R4) and the cross-term record (R6) stand; `--smoke` short spans
+intercept (R4) and the cross-term record (R6) stand; `--window 2 --write`
+the plan-47 fresh cells — the SECOND 4 Myr/ε window of the same trajectories,
+the windows before it integrated without sampling, its own sidecars and
+record `data/w6-mass-order-scan-window2.json`, the rules on the CONSTRAINED
+estimator (the intercept fixed at its physical value), R6's three estimators
+and R7's between-window wander recorded; 6.3 h, and a worker edit
+re-integrates window 1 too by C0's own rule (3 h) —; `--smoke` short spans
 and the real cache's plan; plain run = reproduction check; §1.57), the Horizons
 comparison (`sun-vs-horizons.js` — the Sun tier's swap gate) and the
 panel's osculating-orbit exhibit table (`earth-osculating-wobble.js` —

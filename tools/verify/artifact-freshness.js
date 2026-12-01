@@ -65,6 +65,8 @@ const REQUIRED = [
   'data/w5-rebound-cross-check.json',
   // plan 45 — the 405-kyr mass exponent from its ORDER STRUCTURE (the planetary-mass scan), a second route to the ramp record:
   'data/w6-mass-order-scan.json',
+  // plan 47 — the same instrument on FRESH cells (the second 4 Myr/ε window of the same trajectories), the rules on the constrained estimator:
+  'data/w6-mass-order-scan-window2.json',
   // stamped in Phase 3 (lunar/solar sections; audit26/babylon135 still hand-recorded):
   'data/eclipse-audit-summary.json',
   // stamped at Batch D of the restatement (engine-D secular frequencies):
