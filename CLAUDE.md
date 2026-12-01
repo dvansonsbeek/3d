@@ -1,7 +1,9 @@
 # Expanding Solar System Resonance Theory (ESSRT) — simulator
 
-Geocentric solar-system model and 3D simulator implementing the Expanding Solar
-System Resonance Theory (ESSRT). The model is analytic and parametric,
+Model and 3D simulator implementing the Expanding Solar System Resonance
+Theory (ESSRT) — one seed and one clock connecting the planets' motion,
+Earth's precession and timekeeping, eclipses and the climate record through
+geological time. The model is analytic and parametric,
 certified across ±500 Myr (every gate, the API); the simulator navigates from
 the Earth–Moon genesis (the cited history's end, 4.43 Ga) to +1 Gyr, where
 beyond ±500 Myr the deep quantities are reproducible, not converged, and the

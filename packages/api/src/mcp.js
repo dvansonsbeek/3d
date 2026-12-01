@@ -169,7 +169,7 @@ export function createMcp() {
         protocolVersion: MCP_PROTOCOL_VERSION,
         capabilities: { tools: {} },
         serverInfo: SERVER_INFO,
-        instructions: 'Deterministic queries over the ESSRT geocentric solar-system model. Every result is a provenance envelope: meta (model version, constants/coefficients hashes, timescale, input echo, citation DOI) + data. Out-of-domain epochs are refused, never extrapolated.',
+        instructions: 'Deterministic queries over the ESSRT model. Every result is a provenance envelope: meta (model version, constants/coefficients hashes, timescale, input echo, citation DOI) + data. Out-of-domain epochs are refused, never extrapolated.',
       });
     }
     if (method === 'notifications/initialized') return null;

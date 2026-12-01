@@ -27,7 +27,7 @@
     "deep-time",
     "eclipse",
     "precession",
-    "geocentric-model"
+    "celestial-mechanics"
   ],
   "exports": {
     ".": { "types": "./types/index.d.ts", "default": "./src/index.js" },

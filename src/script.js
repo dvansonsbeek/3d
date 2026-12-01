@@ -27391,7 +27391,7 @@ function workbookToBlob (wb) {
  */
 function buildProvenance (what, detail) {
   return [
-    'ESSRT · holisticuniverse.com — geocentric solar-system model',
+    'ESSRT · holisticuniverse.com — model and 3D simulator',
     `Report:    ${what}`,
     `Detail:    ${detail}`,
     `Generated: ${new Date().toISOString()}`,

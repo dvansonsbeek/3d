@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or the model's results, please cite it as below."
-title: "The Expanding Solar System Resonance Theory — geocentric solar-system model and 3D simulator"
+title: "The Expanding Solar System Resonance Theory: One Seed and One Clock Connecting the Planets' Motion, Earth's Precession and Timekeeping, Eclipses and the Climate Record through Geological Time"
 authors:
   - family-names: "van Sonsbeek"
     given-names: "Dennis"
@@ -12,10 +12,10 @@ url: "https://3d.holisticuniverse.com"
 identifiers:
   - type: doi
     value: "10.21203/rs.3.rs-8758810/v4"
-    description: "Preprint: Fibonacci Laws of Planetary Motion"
+    description: "Preprint (Research Square)"
 preferred-citation:
   type: article
-  title: "Fibonacci Laws of Planetary Motion"
+  title: "The Expanding Solar System Resonance Theory: One Seed and One Clock Connecting the Planets' Motion, Earth's Precession and Timekeeping, Eclipses and the Climate Record through Geological Time"
   authors:
     - family-names: "van Sonsbeek"
       given-names: "Dennis"
