@@ -149,4 +149,4 @@ Preprint: <https://doi.org/10.21203/rs.3.rs-8758810/v4>.
 
 ## Licence
 
-AGPL-3.0-or-later. Commercial licensing: dennis@holisticuniverse.com.
+AGPL-3.0-or-later. Commercial licensing: dennis@sonsbeek.com.

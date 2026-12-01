@@ -334,7 +334,7 @@ AGPL-3.0 applies from `v10` onward.
 **Commercial licensing.** If AGPL-3.0 does not suit your use — for example you
 wish to build on this model without the reciprocal source obligations —
 enquiries are welcome. Contact
-[dennis@holisticuniverse.com](mailto:dennis@holisticuniverse.com).
+[dennis@sonsbeek.com](mailto:dennis@sonsbeek.com).
 
 **Why AGPL.** The model is intended to be openly studied and independently
 reproducible — the accompanying [preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4)
@@ -346,6 +346,6 @@ for hosted services.
 
 For questions about the model or if you want to help develop this further:
 
-- **Email:** [dennis@holisticuniverse.com](mailto:dennis@holisticuniverse.com)
+- **Email:** [dennis@sonsbeek.com](mailto:dennis@sonsbeek.com)
 - **Website:** [holisticuniverse.com](https://holisticuniverse.com)
 - **GitHub Issues:** [Report a bug or request a feature](https://github.com/dvansonsbeek/3d/issues)

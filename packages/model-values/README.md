@@ -30,4 +30,4 @@ Cite results as *model vX.Y (package A.B.C)*.
 
 ## Licence
 
-AGPL-3.0-or-later. Commercial licensing: dennis@holisticuniverse.com.
+AGPL-3.0-or-later. Commercial licensing: dennis@sonsbeek.com.

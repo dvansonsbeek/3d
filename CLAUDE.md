@@ -1095,4 +1095,4 @@ Current state, active plans and work-in-progress live in the private
 
 AGPL-3.0 (see `LICENSE`). Derivative works must stay open and attributed; if you
 run a modified version as a network service you must publish your source. A
-commercial licence is available — dennis@holisticuniverse.com
+commercial licence is available — dennis@sonsbeek.com
