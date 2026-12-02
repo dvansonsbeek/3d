@@ -21895,7 +21895,7 @@ function setupGUI() {
     line('Stars: ' + a('https://www.cosmos.esa.int/web/hipparcos', 'Hipparcos') + ' (ESA; van Leeuwen 2007, the new reduction, via ESA’s Gaia archive) · radial velocities '
        + a('https://www.cosmos.esa.int/gaia', 'Gaia DR3') + ' (ESA/Gaia/DPAC, CC BY-SA 3.0 IGO; also the stars that arrive from up to 1.5 kpc, moved on their Galactic orbits) and Pulkovo (Gontcharov 2006) · names '
        + a('https://www.iau.org/public/themes/naming_stars/', 'IAU WGSN') + ' (CC BY 4.0) · designations Yale BSC', true);
-    line('Full attribution: ' + a('https://github.com/dvansonsbeek/3d/blob/master/NOTICE', 'NOTICE'), true);
+    line('Full attribution: ' + a('https://github.com/dvansonsbeek/3d/blob/main/NOTICE', 'NOTICE'), true);
   }
 
   // --- Parameter Accounting (two engines, three ledgers \u2014 canonical:
@@ -21926,24 +21926,24 @@ function setupGUI() {
     };
     head('Ledger 1 \u00B7 The orbital dynamics engine \u2014 the planets and Earth\u2019s orbit');
     row('Free parameters: none',
-      'Inputs, cited not fitted: one J2000 heliocentric state (JPL Horizons vectors, one epoch) \u00B7 DE440 mass ratios \u00B7 1PN. Everything planetary \u2014 element chains, secular modes, the 405.6-kyr metronome \u2014 derives from that seed. Integrator order/step are reproducibility conventions.');
+      'Inputs, cited not fitted: one J2000 heliocentric state (JPL Horizons vectors, one epoch) \u00B7 DE440 mass ratios \u00B7 1PN \u00B7 the Moon\u2019s quadrupole on the Sun\u2013Earth interaction \u00B7 the three largest asteroids\u2019 masses \u00B7 the planets\u2019 spin inputs (J\u2082, C/MR\u00B2, the IAU poles and rotation rates, the regular satellites\u2019 GM). Everything planetary \u2014 element chains, secular modes, the 405.6-kyr metronome \u2014 derives from that seed. Integrator order/step are reproducibility conventions.');
     row('Earth\u2019s published orbit rides this ledger',
       'e(t), the inclination and node, \u03D6 of date and the obliquity hybrid derive from the same N-body seed, the IAU 2006 J2000 obliquity and the certified precession anchor \u2014 and so does the eclipse Sun\u2019s equation of centre (the series plus the derived mean-element offset of the era, from the same seed integrated as a nine-body system). No scene literal enters them.');
     head('Ledger 2 \u00B7 The lunisolar precession channel \u2014 Earth\u2019s spin & time');
     row('Precession anchor p\u2080 \u00B7 cited input \u00B7 ' + _certifiedAxialPrecessionJ2000Years().toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' yr',
-      'Not a fit: 1,296,000 / p_A with p_A the IAU 2006 general precession in longitude, 50.28796195 \u2033/yr; the J2000 tropical year is derived from it and the sidereal year. The deep-time rate composes \u03C9(t)/\u03C9\u2080 \u00B7 p\u2080 \u00B7 [f_S + (1 \u2212 f_S)(a\u2080/a_M)\u00B3]; f_S, the solar share of the J2000 torque, is derived from GM\u2609, the lunar constants and the J2000 obliquity.');
-    row('Lunar recession history \u00B7 LLR-anchored, paleo-gated',
-      'The linear term is the LLR rate 3.82 cm/yr (cited); the deep-time terms are the Farhat 2022 fit and the regime knots fitted to 11 published anchors (Lantink/Joffre, Weeli Wolli, Zhou \u00D73, Xiamaling, Nanfen, Moodies), all within 1.3\u03C3 \u2014 a banked record: the live fitter no longer reproduces the knots on the current engine, and a refit is a campaign under the 43-anchor paleo gate, which fails on an unexplained improvement too.');
+      'Not a fit: 1,296,000 / p_A with p_A the IAU 2006 general precession in longitude, 50.28796195 \u2033/yr; the J2000 tropical year is derived from it and the sidereal year. The deep-time rate composes \u03C9(t)/\u03C9\u2080 \u00B7 p\u2080 \u00B7 [f_S + (1 \u2212 f_S)(a\u2080/a_M)\u00B3 \u00B7 R(t)] \u00B7 cos \u03B5\u0304(t)/cos \u03B5\u0304(0), with R(t) the Laplace-plane regime factor (1 at J2000; inside the Laplace radius the lunar term shuts off) and \u03B5\u0304(t) the cited mean obliquity of date; f_S, the solar share of the J2000 torque, is derived from GM\u2609, the lunar constants and the J2000 obliquity.');
+    row('Lunar recession history \u00B7 cited input, paleo-tested',
+      'The Earth\u2013Moon distance history is a cited input (Farhat et al. 2022, AstroGeo22) with the LLR rate 3.82 cm/yr as its J2000 slope; nothing in it is fitted here. It is tested, not fitted, against the 45-anchor paleo gate (day counts, Moon distances, precession rates; an unexplained improvement fails too); the three Zhou 2024 Mesoproterozoic rows sit 0.9\u20132.7\u03C3 off and are the stated open discrepancy.');
     row('GIA channel \u00B7 k derived, \u03C4 = ' + ALPHA_GIA_RELAXATION_KYR + ' kyr measured',
       'The polar moment\u2019s lagged response to the climate formula\u2019s ice proxy: the coupling k is derived at runtime from the Cox & Chao 2002 dJ\u2082/dt; the relaxation time is measured against the historical \u0394T record.');
     row('Solar mass loss \u00B7 cited',
       'Luminosity/c\u00B2 plus wind, from published constants \u2014 the Driver-2 stretch of every heliocentric period, and the \u03BC(t) the two-expansions consistency leg tests.');
     head('The scene\u2019s world frame \u2014 the J2000 ecliptic, one view literal');
     row('World frame \u00B7 the J2000 ecliptic \u00B7 equinox at view azimuth ' + SCENE_EQUINOX_VIEW_AZIMUTH_DEG.toFixed(4) + '\u00B0',
-      'World Y is the J2000 ecliptic pole; the J2000 equinox lies in the horizontal plane at this azimuth \u2014 the browser\u2019s own measured pose (90.0066\u00b0 before plan 11), the one view literal the retired scaffold leaves. Every frame of date \u2014 Earth\u2019s axis, the sun plane, the Moon stack, the planets\u2019 poles and paths \u2014 is placed from the engine through this frame; no observable rides it.');
+      'World Y is the J2000 ecliptic pole; the J2000 equinox lies in the horizontal plane at this azimuth \u2014 the browser\u2019s own measured pose (90.0066\u00b0 before plan 11), the one view literal the retired scaffold leaves (two display literals beside it: the Wobble marker’s radius and the inclination loop’s zero). Every frame of date \u2014 Earth\u2019s axis, the sun plane, the Moon stack, the planets\u2019 poles and paths \u2014 is placed from the engine through this frame; no observable rides it.');
     head('Ledger 3 \u00B7 The fitted correction stack (gated, hashed)');
     row('\u0394T/LOD 4-flag stack \u00B7 core-mantle resonator \u00B7 climate formula',
-      'Fitter-owned coefficient arrays under the coefficients hash (Model Identity above); the recession knots, \u03B1\u2083/\u03B1\u2084 and the GIA \u03C4 are the banked deep-time record under the constants hash. Every gate is fail-proven. The published year lengths and precession periods ride the one-family route, not a fit. None of these touch the planetary dynamics.');
+      'Fitter-owned coefficient arrays under the coefficients hash (Model Identity above); the GIA \u03C4 is the one deep-time fitted quantity, under the constants hash. Every gate is fail-proven. The published year lengths and precession periods ride the one-family route, not a fit. None of these touch the planetary dynamics.');
   }
 
   // --- Calibration Inputs (from astro-reference.json — external observations) ---
