@@ -140,7 +140,8 @@ export function createSkyOfDate(deps) {
   const domeBase = new THREE.Quaternion();
   let domeBaseSet = false;
   if (deps.domeBase) { domeBase.copy(deps.domeBase); domeBaseSet = true; }
-  /** The statistical sky (plan 28 §E): a child of the dome (it turns with the band), rebuilt per seed cell. */
+  /** The statistical sky (plan 28 §E): a child of the Sun-centred catalogue container (starsGroup), turned
+   *  with the band by its own rotation about the Galactic pole (computeForYear), rebuilt per seed cell. */
   const stat = { points: null, geo: null, mat: null, seedCell: null, opacity: 0 };
 
   /** @type {any} The Hipparcos catalogue's state. */
@@ -747,7 +748,7 @@ export function createSkyOfDate(deps) {
       const Z = TRIAD.z;
       stat.points.quaternion.setFromAxisAngle(new THREE.Vector3(Z[1], Z[2], Z[0]).normalize(), S.galacticTurnRad);
     }
-    for (const mat of allMaterials()) { mat.uniforms.uFade.value = S.regimeFade; mat.uniforms.uTimeYears.value = Math.abs(dt); }
+    for (const mat of allMaterials()) { mat.uniforms.uFade.value = S.regimeFade; mat.uniforms.uTimeYears.value = Math.abs(dt); if (mat !== S.snMat) mat.uniforms.uOpacity.value = S.distanceDim ?? 1; }   // a tier built at depth starts at the dim of date (plan 50)
     requestPositions(orbitYearOf(year), false);
   }
 
@@ -790,6 +791,13 @@ export function createSkyOfDate(deps) {
     setNamesVisible(visible) { for (const L of S.labels) L.obj.visible = visible; },
     /** The dome's base pose (the Galactic alignment at J2000, set by the scene once); the turn of date rides on it. @param {any} q */
     setDomeBase(q) { domeBase.copy(q); domeBaseSet = true; if (S.loaded && Number.isFinite(S.year)) computeForYear(S.year); },
+    /** PLAN 50: the catalogue's light from outside — a factor on every star sprite's opacity (the Sun's, the
+     *  arriving and the statistical tiers' too; NOT the supernova flashes: a flash at 60 kpc is a 2nd-magnitude
+     *  star). The sprites are pixel-sized with a size floor, so their summed light does not fall with the camera's
+     *  distance as real light does (41,000 stars within 2 kpc stacked into a 40-px ball at the cap — the owner's
+     *  "unrealistically lightened"); the scene drives this by the inverse square beyond the Galaxy fade's inner
+     *  edge, on a floor that keeps the cloud as the Sun's marker. @param {number} k */
+    setDistanceDim(k) { if (k === S.distanceDim) return; S.distanceDim = k; for (const mat of allMaterials()) if (mat !== S.snMat) mat.uniforms.uOpacity.value = k; },
     /** True once the catalogue is built, the worker ready and the first positions in. */
     get loaded() { return S.ready === true; },
     /** The arriving stars: loaded, or failed (the sky runs on the catalogue alone), or still loading. */
@@ -809,6 +817,7 @@ export function createSkyOfDate(deps) {
         // orbits: the catalogue on its Galactic orbits; handover: star by star into the statistical sky; statistical: the illustration (plan 28 §D/E)
         regime: S.regimeFade >= 1 ? 'orbits' : S.regimeFade > 0 ? 'handover' : 'statistical', regimeFade: S.regimeFade,
         statisticalOpacity: stat.opacity, seedCell: S.seedCell, statisticalBuilt: stat.seedCell, galacticTurnRad: S.galacticTurnRad || 0,
+        distanceDim: S.distanceDim ?? 1,   // plan 50: the sprites' light factor from outside (setDistanceDim)
         sunHeightPc: S.sunHeightPc, bandShiftDeg: S.bandShiftDeg, domeTextureOffsetY: dome && dome.material && dome.material.map ? dome.material.map.offset.y : null,
         labelOpacity: S.labels.length ? Number(S.labels[0].div.style.opacity) : null,
         namesShowing: S.namesShowing ?? null,   // the named stars drawn with their name (alpha ≥ 0.5) at this year

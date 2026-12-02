@@ -104,9 +104,19 @@ pole, the equinox along world +X at view azimuth 90°), every frame of date is
 placed from the engine through it in both twins, and three display literals
 remain in `src/script.js`: the view azimuth, the Wobble marker's radius
 (`WOBBLE_MARKER_RADIUS_SCENE_UNITS`) and the inclination loop's zero
-(`INCLINATION_PATH_ZERO_DEG`). What the three pre-registered falsification
-legs test is the physics: the composed precession clock, the obliquity beat,
-the two-expansions μ-consistency. Earth's eccentricity is not a parameter:
+(`INCLINATION_PATH_ZERO_DEG`). The sky's rendering constants are choices set
+by screenshots, not poses — no observable rides them: the dome's brightness
+(`SKY_DOME_BRIGHTNESS`) and, since plan 50, the Galaxy from outside's
+cross-fade band (`GALAXY_FADE_IN_PC` 1 kpc → `GALAXY_FADE_FULL_PC` 4 kpc
+from the Sun), its map, body and bulge opacities and the 60-kpc zoom-out cap
+(`CAMERA_MAX_DISTANCE_UNITS`, ONE home for the three sites that set it); the
+Galaxy's geometry (R₀, the arms, the bulge, the bar, the disk's scale
+length and height) is cited, in the map's static manifest, and the arms'
+continuation past their measured azimuth ranges (one common pitch, the
+short segments not continued, no dust lane on the Local arm) is a rendering
+choice recorded beside it in the manifest's `rendering`. What the three
+pre-registered falsification legs test is the physics: the composed
+precession clock, the obliquity beat, the two-expansions μ-consistency. Earth's eccentricity is not a parameter:
 e(J2000) is an observed calibration input, and e of date is the N-body series.
 
 ### Ledger 3 — the fitted correction stack (named, gated, hashed)

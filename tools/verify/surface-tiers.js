@@ -69,8 +69,16 @@ for (const body of bodies) {
       if (!r.source || !manifest.sources || !manifest.sources[r.source]) fail(tag(`${f}: source "${r.source}" is not described in manifest.sources`));
     }
     for (const [k, s] of Object.entries(manifest.sources || {})) {
-      const src = /** @type {{licence?: string, credit?: string, url?: string, sha256?: string}} */ (s);
+      const src = /** @type {{licence?: string, credit?: string, url?: string, sha256?: string, kind?: string}} */ (s);
       if (!src.licence || !src.credit || !src.url || !src.sha256) fail(tag(`source ${k} lacks a licence, a credit, a url or a sha256`));
+      // plan 50: a CITATION source (a map drawn from published parameters, no image fetched) pins the
+      // parameters themselves — its sha256 is the canonical JSON (keys sorted) of the manifest's
+      // `parameters` block, recomputed here, so a hand edit of the numbers or of the hash alone fails.
+      if (src.kind === 'citation') {
+        const canonical = (/** @type {any} */ v) => JSON.stringify(v, (_k, x) => (x && typeof x === 'object' && !Array.isArray(x)) ? Object.fromEntries(Object.keys(x).sort().map((kk) => [kk, x[kk]])) : x);
+        const want = crypto.createHash('sha256').update(canonical(manifest.parameters ?? null)).digest('hex');
+        if (want !== src.sha256) fail(tag(`source ${k}: the parameters' sha256 ${want.slice(0, 12)}… ≠ the recorded ${String(src.sha256).slice(0, 12)}… — the manifest's parameters and its source hash were edited apart; regenerate with ${manifest.generated_by}`));
+      }
     }
     const dir = rel(path.join(TEXTURES, body)) + '/';
     const tracked = execFileSync('git', ['ls-files', dir], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').filter(Boolean);

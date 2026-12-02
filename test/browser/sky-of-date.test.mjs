@@ -222,7 +222,7 @@ const lab = await sim.page.evaluate(() => window.__test__.skyDomeProbe().labelLa
 await sim.page.evaluate(() => { window.__test__.setStarNamesVisible(false); });
 check('the label layer carries both scenes after one frame: star names and the main scene\'s labels, the wobble centre and the perihelion of Earth among them', lab.starNames > 0 && lab.mainScene > 0 && lab.wobbleCentre === true && lab.perihelion === true, JSON.stringify(lab));
 const far = await sim.page.evaluate(() => { const T = window.__test__; const P = T.skyDomeProbe(); const S = T.skyState(); const a = T.starPositionUnits(71681); return { capPc: P.cameraMaxDistancePc, sunM: S.sunPointAbsMag, nearestPc: a ? a.distPc : NaN }; });
-check('the Sun as a star (M_V 4.81) at the catalogue\'s origin; the zoom-out capped at the catalogue\'s reach (2,000 pc); α Cen B the nearest star (1.255 pc — the distance prior, no photometric clump)', Math.abs(far.sunM - 4.81) < 1e-5 && Math.abs(far.capPc - 2000) < 1e-9 && Math.abs(far.nearestPc - 1.255) < 0.01, `M ${far.sunM}, cap ${far.capPc} pc, α Cen B ${far.nearestPc} pc`);
+check('the Sun as a star (M_V 4.81) at the catalogue\'s origin; the zoom-out capped at 60 kpc (plan 50: the Galaxy from outside, its rows below); α Cen B the nearest star (1.255 pc — the distance prior, no photometric clump)', Math.abs(far.sunM - 4.81) < 1e-5 && Math.abs(far.capPc - 60000) < 1e-9 && Math.abs(far.nearestPc - 1.255) < 0.01, `M ${far.sunM}, cap ${far.capPc} pc, α Cen B ${far.nearestPc} pc`);
 // a landing re-read at the same year reproduces the state bit-for-bit
 const again = await land('-48000 d172');
 check('purity: a landing re-read at the same year reproduces every fade bit-for-bit', JSON.stringify(again.g) === JSON.stringify(s48.g) && again.year === s48.year, `${again.year} vs ${s48.year}`);
@@ -278,6 +278,42 @@ const st = await sim.page.evaluate(() => window.__test__.skyState());
 const C = CAT._meta.counts;
 check(`counts: the scene loaded the catalogue — ${C.stars} stars, ${C.nakedEye} naked-eye, ${C.named} names, 204 strokes`, st.stars === C.stars && st.nakedEye === C.nakedEye && st.labels === C.named && st.strokes === 204 && st.constellations > 80, `${st.stars} / ${st.nakedEye} / ${st.labels} / ${st.strokes} / ${st.constellations} constellations`);
 check('the sky is at J2000 again in the orbits regime (every shape at opacity 1)', st.regime === 'orbits' && Object.values(st.groups).every((g) => g.opacity === 1), '');
+
+// 5. PLAN 50 — THE GALAXY FROM OUTSIDE (doc 111 §1.60): beyond the neighbourhood the dome (the sky as seen from the
+// Sun) hands over to a face-on disk illustration drawn in its own parsec-unit scene, in the SAME Galactic frame as the
+// dome — its centre direction ≡ the dome's bulge direction and its normal ≡ the dome's pole at every age, the two
+// twins turning together with the Sun's orbit — cross-faded by the camera's distance from the Sun (1 → 4 kpc), the
+// catalogue still drawn at the 60-kpc cap, the Galaxy scene's origin ON the Sun (a first build copied the Sun's scene
+// position onto it: 101 pc), the sky camera's two layers restored after the three-pass frame.
+const UNITS_PER_PC = 206264.806 * 100;
+const galaxyAt = async (/** @type {number} */ pc, /** @type {'pole'|'plane'} */ side = 'pole') => {
+  const r = await sim.page.evaluate(async ({ d, side }) => {
+    const T = window.__test__; T.zoomToBody('Sun', d, 'top');
+    const p = T.galaxyProbe(); const n = p.diskNormalWorld, c = p.centreDirWorld;
+    const inPlane = [n[1] * c[2] - n[2] * c[1], n[2] * c[0] - n[0] * c[2], n[0] * c[1] - n[1] * c[0]];
+    T.placeCamera(side === 'pole' ? n : inPlane, d);   // the camera d from the Sun along the Galactic pole (face-on) or in the plane (edge-on), looking at the Sun
+    await new Promise((r) => setTimeout(r, 700));
+    const g = T.galaxyProbe(), s = T.skyDomeProbe();
+    const dot = (/** @type {number[]} */ a, /** @type {number[]} */ b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    return { ...g, centreDot: dot(g.centreDirWorld, g.domeBulgeDirWorld), poleDot: dot(g.diskNormalWorld, g.domePoleWorld), sunOffset: s.starsOriginOffsetFromSun, galacticTurnRad: s.galacticTurnRad };
+  }, { d: pc * UNITS_PER_PC, side });
+  if (PLANT) r.centreDot -= 1e-6;   // fail-proof: the disk's centre 1.4 mrad from the dome's bulge
+  return r;
+};
+const gNear = await galaxyAt(500), gMid = await galaxyAt(2500), gFull = await galaxyAt(4000), gCap = await galaxyAt(120000);
+check('the Galaxy from outside: hidden inside 1 kpc of the Sun (fade 0, the dome at its brightness), half-way at 2.5 kpc, alone from 4 kpc (the dome dark, the map at 0.9), the camera clamped at the 60-kpc cap', gNear.fadeT === 0 && gNear.visible === false && Math.abs(gNear.domeBrightness - 0.05) < 1e-12 && Math.abs(gMid.fadeT - 0.5) < 1e-9 && gFull.fadeT === 1 && gFull.domeBrightness === 0 && Math.abs(gFull.diskOpacity - 0.9) < 1e-12 && Math.abs(gCap.cameraDistancePc - 60000) < 1 && Math.abs(gCap.cameraMaxDistancePc - 60000) < 1e-9, `fade ${gNear.fadeT}/${gMid.fadeT}/${gFull.fadeT}, dome ${gNear.domeBrightness}/${gFull.domeBrightness}, cap ${gCap.cameraMaxDistancePc} pc, camera ${gCap.cameraDistancePc.toFixed(0)} pc`);
+// the catalogue's light from outside: the sprites' light factor is 1 inside 1 kpc, the inverse square of the camera's
+// distance from there (0.16 at 2.5 kpc, 1/16 at 4 kpc), on the floor at the cap — born from the owner's "the place
+// where earth is, is unrealistically lightened" (41,000 pixel-sized additive dots in a 40-px ball)
+check('the catalogue dims by the inverse square beyond 1 kpc (1 at 500 pc, 0.16 at 2.5 kpc, 1/16 at 4 kpc) down to the floor at the cap, the supernova flashes exempt', gNear.starDim === 1 && Math.abs(gMid.starDim - 0.16) < 1e-9 && Math.abs(gFull.starDim - 1 / 16) < 1e-9 && gCap.starDim === gCap.starDimFloor && gCap.starDimFloor > 0 && gCap.starDimFloor <= 0.01, `dim ${gNear.starDim}/${gMid.starDim}/${gFull.starDim}/${gCap.starDim}, floor ${gCap.starDimFloor}`);
+check('the Galaxy and the dome are ONE frame: the disk\'s centre direction ≡ the dome\'s bulge, its normal ≡ the dome\'s pole (chords < 1e-9), the centre R₀ from the Sun, the Galaxy scene\'s origin on the Sun, the catalogue still centred on the Sun at the cap', gCap.centreDot > 1 - 1e-9 && gCap.poleDot > 1 - 1e-9 && Math.abs(gCap.centreDistancePc - gCap.r0Kpc * 1000) < 1e-6 && gCap.rootOffsetPc === 0 && gCap.sunOffset < 1e-6, `centre·bulge ${gCap.centreDot.toFixed(10)}, normal·pole ${gCap.poleDot.toFixed(10)}, R₀ ${gCap.centreDistancePc.toFixed(3)} pc, root offset ${gCap.rootOffsetPc} pc, catalogue offset ${gCap.sunOffset}`);
+const foldTurn = (/** @type {number} */ t) => { const e = Math.abs(t) % (2 * Math.PI); return e > Math.PI ? 2 * Math.PI - e : e; };   // the probe reads the pivot's angle in [0, π]
+const deep = [];
+for (const y of ['-100000000 d172', '-1000000000 d172']) { await land(y); deep.push({ y, g: await galaxyAt(60000, 'plane') }); }
+check('the Galaxy turns with the Sun\'s orbit exactly as the dome does: at −100 Myr and −1 Gyr the two twins still coincide (chords < 1e-9), the pivot\'s turn ≡ the dome\'s (galacticTurnRadAtYear at the engine year), the catalogue on the Sun', deep.every((d) => d.g.centreDot > 1 - 1e-9 && d.g.poleDot > 1 - 1e-9 && Math.abs(d.g.pivotTurnRad - foldTurn(d.g.galacticTurnRad)) < 1e-9 && d.g.fadeT === 1 && d.g.sunOffset < 1e-6), deep.map((d) => `${d.y}: turn ${d.g.pivotTurnRad.toFixed(6)} vs ${foldTurn(d.g.galacticTurnRad).toFixed(6)} rad, centre·bulge ${d.g.centreDot.toFixed(10)}`).join('; '));
+await land('2000 d172');
+const back = await galaxyAt(500);
+check('back inside 1 kpc the Galaxy is hidden again and the sky camera sees both its layers (the dome\'s and the catalogue\'s) for the one-pass frame and the label pass', back.visible === false && back.fadeT === 0 && back.skyCameraLayers === 3 && back.domeLayer === 2 && Math.abs(back.domeBrightness - 0.05) < 1e-12, `visible ${back.visible}, camera layers ${back.skyCameraLayers}, dome layer ${back.domeLayer}, dome ${back.domeBrightness}`);
 
 console.log(fail ? `FAIL — ${fail} sky-of-date row(s)` : 'PASS — the sky of date: the referee, purity, the fades and the regime, the counts.');
 console.log(`page errors: ${sim.errors.length}`);

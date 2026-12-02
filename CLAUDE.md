@@ -852,6 +852,30 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   sites move to the shipped sign (plan 48 phases 1–2); the amplitude is an
   open item (TODO B), the channel's form the question, never its gain
   (`tools/explore/gia-sign-referee.cjs`, hu plan 49). (§1.59)
+- **A drawn object has the unit of its OWN scene, a scene centred on a body
+  has that body at its origin, and a cap is computed on the field the camera
+  has** — the Galaxy from outside (plan 50: a face-on map GENERATED from
+  Reid 2019's arm fits and Bland-Hawthorn & Gerhard 2016's bulge, bar and
+  disk, `build-galaxy-disk.js`, an illustration drawn at R₀ along the dome's
+  triad and turned by the dome's own angle) broke the renderer's texture
+  interpolation at 10¹² sky-scene units (one quad: the centre at a corner;
+  32 × 32: a per-cell checkerboard — measured with a labelled checkerboard
+  map) and lives in its OWN parsec-unit scene with its own camera, three
+  passes while visible, one as before while not; the frame loop's copy of
+  the Sun's scene position onto its root read 101 units as 101 pc (the
+  centre 4.7′ off the dome's bulge: the twins' dot product 0.999999043,
+  decomposed link by link); the cap's 15° field was the 60° fixed
+  HORIZONTAL one's vertical on a square window — 60 kpc, measured on the
+  probe's corners; and a pixel-sized sprite with a size floor carries
+  CONSTANT light, so from outside the 41,000 catalogue stars stacked into
+  a ball brighter than the Galactic centre — their light follows the
+  inverse square beyond 1 kpc (`setDistanceDim`, the flashes exempt) on a
+  marker floor; and a family of fits each extrapolated on its OWN pitch
+  crossed where no data constrain it (Sgr–Car swept across three arms, the
+  3-kpc and Norma arms drew as rings; the Local arm's dust lane darkened
+  the Sun's own place) — a fit is drawn as fitted inside its range and
+  continued by ONE common rule beyond it, the choice in `rendering`, the
+  cited block unmoved. The look is constants set by screenshots. (§1.60)
 
 ---
 
@@ -918,7 +942,7 @@ orbit-plane grid at the Sun, the Planet Info eye, the chip-click wake, the
 wobble-centre trace, and `surface-rows` — every Planet Info row of every body
 and the Predictions panel's live fields at seven epochs to the genesis edge,
 value, unit and class, plan 30's dump kept as a gate — and `sky-of-date`,
-the catalogue sky's referee, purity, fades, regime and counts, §1.48). What each row guards and the owner report it was born
+the catalogue sky's referee, purity, fades, regime and counts, §1.48, and since plan 50 the Galaxy from outside's rows — the two frame twins, the fade, the cap, the turn at −100 Myr and −1 Gyr, §1.60). What each row guards and the owner report it was born
 from: doc 111 §2. `npm run test:transparency` is the Phase 6 acceptance gate
 (green 84/84 since Phase B, required in CI).
 
@@ -1080,6 +1104,7 @@ what actually made corrections stick here.
 | `data/astrogeo22-earth-moon.json` | the CITED Earth–Moon distance history (Farhat et al. 2022, AstroGeo22; `npm run import:astrogeo22`) — embedded as `deltat/moon-distance-artifact.cjs`, read by `deltat/moon-distance-history.cjs` (plan 12 option A) |
 | `public/textures/earth/` | the Earth's day maps by age (plan 27 steps E, G, H): Scotese's PaleoAtlas v3 (CC BY 4.0; 21 ka–750 Ma at its own steps; `npm run import:paleoatlas` fetches, prepares and hashes), generated illustration beyond, the Pleistocene ice blended by the model's OWN ice history (the climate formula's L1 layer, a labelled forecast to +150 kyr), and the derived future tiers (the continents moved by their measured plate motions, NNR-MORVEL56, then Scotese's Pangaea Proxima scenario to +250 Myr; the biosphere's end and the moist greenhouse on that supercontinent) — ONE table `manifest.json` (each tier's `fadeMyr`, `skyTint`, the one `present: true`) read by the scene's `updateEra` and the About folder's "Earth map" row, gated by `check:surface-tiers` (`tools/pipeline/build-earth-tiers.js`). The Moon's, Mercury's, Mars's and Saturn's tables (step F: the lunar magma ocean, the maria-free crust derived from the present-day map and two mare-flooding steps, the young ray systems suppressed before their impacts; Mercury's early crust; Mars's Noachian and Hesperian seas below the MOLA shoreline contours, a contested reading; Saturn's rings hidden before 400 Ma and gone after ~+200 Myr — cited bands) live beside it under `public/textures/<body>/`, written by `npm run build:body-tiers` (`tools/pipeline/build-body-tiers.js`), read by the scene's `makeSurfaceTiers` and the About folder's "Moon & planet maps" row, the same gate |
 | `public/textures/sky/` | the Milky Way dome (plan 28 §A): ESO/S. Brunier's 360° panorama (CC BY 4.0, Galactic coordinates) with the stars removed by `npm run build:sky-dome` (`tools/pipeline/build-sky-dome.js`; the source fetched to the gitignored `data/.cache/sky/`, sha256-pinned) so the only stars in the scene are the catalogue's; a STATIC `manifest.json` (the recipe, the source, the licence), the same gate; drawn in the Galactic frame through the catalogues' J2000 frame (ONE home `@essrt/physics` `sky/galactic-frame`), the texture mirrored for the inside view |
+| `public/textures/galaxy/` | the Galaxy from outside (plan 50): a face-on map of the disk, bulge, bar and spiral arms GENERATED by `npm run build:galaxy-disk` (`tools/pipeline/build-galaxy-disk.js`) from cited fits — Reid et al. 2019's log-spiral arms, Bland-Hawthorn & Gerhard 2016's box/peanut bulge, long bar and thin-disk scale length — an ILLUSTRATION (said so in the sky notice and the credits); a STATIC `manifest.json` (the parameters with their sources, hashed canonically; `sources['galaxy-model'].kind = 'citation'`), the same gate. Drawn in the scene's own parsec-unit Galaxy scene at R₀ along the dome's triad, turned by the dome's angle, cross-faded with the dome between 1 and 4 kpc from the Sun, the zoom-out capped at 60 kpc (ONE home `CAMERA_MAX_DISTANCE_UNITS`); gated by the browser `sky-of-date` Galaxy rows (§1.60) |
 | `public/input/stars.json`, `public/input/constellations.json`, `public/input/stars-gaia.bin` + `.json`, `src/sky-of-date.js`, `src/sky-orbits-worker.js`, `src/sky-orbit-positions.js`, `packages/physics/src/sky/galactic-orbits.cjs` | the sky of date (plan 28 §B/C/D): the stars' Galactic orbits (ONE home `sky/galactic-orbits`: the cited local potential, its exact RK4 integrator — the scene's evaluator, in the worker on cached 5-Myr nodes — and the closed-form epicycle as its gated check), the stars that arrive (Gaia DR3 within 1.5 kpc that ever reach V 8 within ±50 Myr, `npm run import:gaia`, the superset cached and count-verified), the bright-star catalogue v2 (Hipparcos-2 to V 8 at epoch J1991.25 with Gaia DR3 / Pulkovo radial velocities, the BSC designations and the IAU names — `npm run import:stars`, `tools/pipeline/import-star-catalogue.js`, the sources fetched to the gitignored `data/.cache/stars/` and pinned by canonical hash) and the HIP-keyed constellation strokes; the module moves every star as r₀ + v·Δt in the engine year, fades the lines by the shapes' RMS change (a star keeps its name while it is drawn), draws the band's end of a ≳ 8 M☉ star as a supernova flash (ONE home `sky/supernova`; the Supernova Illustration folder jumps to them), and hands the catalogue over to the statistical sky beyond ±50 Myr. Gates: `star-catalogue.js` (the inputs, the referee record `data/star-motion-reference.json` on this catalogue) and the browser `sky-of-date` rows |
 | `docs/` | the numbered docs (`00-readme` is the index); `40-architecture`, `99-essrt`, `110-calculation-map`, `111-measured-traps-and-gate-origins` are cross-referenced |
 

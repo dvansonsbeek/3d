@@ -157,6 +157,13 @@ Data sources
                                tools/pipeline/build-sky-dome.js (a derivative, stated
                                in public/textures/sky/manifest.json and PROVENANCE.md)
                                https://www.eso.org/public/images/eso0932a/
+    Galaxy face-on map         GENERATED here (tools/pipeline/build-galaxy-disk.js, plan 50)
+                               from published fits, no image copied: the spiral arms of
+                               Reid et al. 2019 (ApJ 885, 131, Table 2), the bulge, bar
+                               and disk scale length of Bland-Hawthorn & Gerhard 2016
+                               (ARA&A 54, 529), the Sun's place of McMillan 2017 — the
+                               parameters quoted in public/textures/galaxy/manifest.json
+                               and PROVENANCE.md; an illustration, said so in the scene.
     ELP-2000/82B series        IMCCE public archive, ELP1..ELP36.
                                Chapront-Touzé, M. & Chapront, J. (1983) A&A 124,
                                50; revised (1988) A&A 190, 342.
