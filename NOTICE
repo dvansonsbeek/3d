@@ -164,6 +164,13 @@ Data sources
                                (ARA&A 54, 529), the Sun's place of McMillan 2017 — the
                                parameters quoted in public/textures/galaxy/manifest.json
                                and PROVENANCE.md; an illustration, said so in the scene.
+    ESO/S. Brunier             the Magellanic Clouds and Andromeda cut from the same
+                               panorama (eso0932a), CC BY 4.0, by tools/pipeline/
+                               build-local-galaxies.js — the stars removed, the sky
+                               subtracted, feathered (derivatives, stated in
+                               public/textures/galaxies/manifest.json and PROVENANCE.md);
+                               placed at their cited distances (Pietrzyński et al. 2019,
+                               Graczyk et al. 2020, Li et al. 2021), plan 51.
     ELP-2000/82B series        IMCCE public archive, ELP1..ELP36.
                                Chapront-Touzé, M. & Chapront, J. (1983) A&A 124,
                                50; revised (1988) A&A 190, 342.

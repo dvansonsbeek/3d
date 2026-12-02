@@ -107,8 +107,12 @@ remain in `src/script.js`: the view azimuth, the Wobble marker's radius
 (`INCLINATION_PATH_ZERO_DEG`). The sky's rendering constants are choices set
 by screenshots, not poses — no observable rides them: the dome's brightness
 (`SKY_DOME_BRIGHTNESS`) and, since plan 50, the Galaxy from outside's
-cross-fade band (`GALAXY_FADE_IN_PC` 1 kpc → `GALAXY_FADE_FULL_PC` 4 kpc
-from the Sun), its map, body and bulge opacities and the 60-kpc zoom-out cap
+fade-in band (`GALAXY_FADE_IN_PC` 1 kpc → `GALAXY_FADE_FULL_PC` 4 kpc
+from the Sun), the dome's own longer fade-out in log distance
+(`DOME_FADE_START_PC` 300 pc → `DOME_FADE_END_PC` 10 kpc), its map, body and
+bulge opacities, the nearest galaxies' colour scale once the map is in
+(`LOCAL_GALAXY_BRIGHTNESS`, plan 51; their positions, distances and extents
+are cited, in their own static manifest) and the 60-kpc zoom-out cap
 (`CAMERA_MAX_DISTANCE_UNITS`, ONE home for the three sites that set it); the
 Galaxy's geometry (R₀, the arms, the bulge, the bar, the disk's scale
 length and height) is cited, in the map's static manifest, and the arms'

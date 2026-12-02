@@ -3019,7 +3019,7 @@ function domainStatusAt(pos) {
  *  star of today's sky is in a known place — further out). */
 /** PLAN 50: the one clause for the Galaxy drawn from outside — appended to every regime's sky text. */
 function galaxyStatusClause() {
-  return ` Zoomed out past the neighbourhood (${(GALAXY_FADE_IN_PC / 1000).toFixed(0)}–${(GALAXY_FADE_FULL_PC / 1000).toFixed(0)} kpc from the Sun) the band gives way to the Galaxy seen from OUTSIDE, an ILLUSTRATION: a face-on map drawn from the fitted spiral arms of Reid et al. 2019 and the bulge, bar and disk scale of Bland-Hawthorn & Gerhard 2016, the Sun at its ${SUN_GALACTIC_ORBIT.r0Kpc} kpc, the arms' pattern frozen to the Sun's orbit; the catalogue cloud at the Sun's place stays the measured part.`;
+  return ` Zoomed out past the neighbourhood (the band fading from ${(DOME_FADE_START_PC / 1000).toFixed(1)} to ${(DOME_FADE_END_PC / 1000).toFixed(0)} kpc from the Sun, the map in from ${(GALAXY_FADE_IN_PC / 1000).toFixed(0)} to ${(GALAXY_FADE_FULL_PC / 1000).toFixed(0)} kpc) the band gives way to the Galaxy seen from OUTSIDE, an ILLUSTRATION: a face-on map drawn from the fitted spiral arms of Reid et al. 2019 and the bulge, bar and disk scale of Bland-Hawthorn & Gerhard 2016, the Sun at its ${SUN_GALACTIC_ORBIT.r0Kpc} kpc, the arms' pattern frozen to the Sun's orbit; the catalogue cloud at the Sun's place stays the measured part, and the Magellanic Clouds and Andromeda stay in view at their measured distances (cut from the same panorama) while the band fades.`;
 }
 function skyStatusClause(pos) { return _skyStatusClauseCore(pos) + galaxyStatusClause(); }
 function _skyStatusClauseCore(pos) {
@@ -4932,7 +4932,7 @@ if (typeof window !== 'undefined') {
       labelLayer: (() => { const els = Array.from(labelRenderer.domElement.children); const star = els.filter((e) => e.classList.contains('star-label')).length; const html = els.map((e) => e.innerHTML).join('\n'); return { total: els.length, starNames: star, mainScene: els.length - star, wobbleCentre: html.includes('Precession Center'), perihelion: html.includes('Earth Perihelion') }; })(),
     }),
     /** The dome's brightness (the material's colour scale) — a tuning knob for screenshots; returns the value set. @param {number} k */
-    skyDomeBrightness: (k) => { _skyDomeBrightness = k; skyMaterial.color.setScalar(k * (1 - _galaxyFadeT)); return _skyDomeBrightness; },
+    skyDomeBrightness: (k) => { _skyDomeBrightness = k; skyMaterial.color.setScalar(k * (1 - _domeFadeT)); return _skyDomeBrightness; },
     /** The catalogue cloud's light floor at the cap (plan 50) — a tuning knob for screenshots; the next frame applies it. @param {number} k */
     starCloudDimFloor: (k) => { _starCloudDimFloor = k; return _starCloudDimFloor; },
     // PLAN 50 — the Galaxy from outside: the disk's centre direction (the Galactic centre seen from the Sun,
@@ -4966,13 +4966,28 @@ if (typeof window !== 'undefined') {
       return {
         centreDistancePc: dir.length(), centreDirWorld: dir.clone().normalize().toArray(), domeBulgeDirWorld: domeBulge.toArray(),
         diskNormalWorld: normalW.toArray(), domePoleWorld: domePole.toArray(),
-        fadeT: _galaxyFadeT, diskOpacity: galaxyDiskMaterial.opacity, bodyOpacity: galaxyBodyMaterial.opacity, bulgeOpacity: galaxyBulgeMaterial.opacity, domeBrightness: skyMaterial.color.r,
+        fadeT: _galaxyFadeT, domeFadeT: _domeFadeT, diskOpacity: galaxyDiskMaterial.opacity, bodyOpacity: galaxyBodyMaterial.opacity, bulgeOpacity: galaxyBulgeMaterial.opacity, domeBrightness: skyMaterial.color.r,
         visible: galaxyPivot.visible, domeLayer: sky.layers.mask, skyCameraLayers: skyCamera.layers.mask,
         rootOffsetPc: galaxyRoot.position.length(),   // the Galaxy scene's origin is the Sun: 0 by construction
         starDim: _skyOfDate.state().distanceDim, starDimFloor: _starCloudDimFloor,   // the catalogue sprites' light factor from outside
         cameraDistancePc: camera.position.distanceTo(sunW) / UNITS_PER_PC, cameraMaxDistancePc: controls.maxDistance / UNITS_PER_PC,
-        fadeInPc: GALAXY_FADE_IN_PC, fadeFullPc: GALAXY_FADE_FULL_PC, mapKpcPerSide: GALAXY_MAP_KPC_PER_SIDE, r0Kpc: SUN_GALACTIC_ORBIT.r0Kpc,
+        fadeInPc: GALAXY_FADE_IN_PC, fadeFullPc: GALAXY_FADE_FULL_PC, domeFadeStartPc: DOME_FADE_START_PC, domeFadeEndPc: DOME_FADE_END_PC, mapKpcPerSide: GALAXY_MAP_KPC_PER_SIDE, r0Kpc: SUN_GALACTIC_ORBIT.r0Kpc,
         pivotTurnRad: 2 * Math.acos(Math.min(1, Math.abs(galaxyPivot.quaternion.w))),
+        // plan 51: the three nearest galaxies — each plane's direction from the Sun, its distance, its normal and its up in
+        // the world frame, beside the SAME (l, b) and its Galactic north carried through the DOME's frame (the dome's local
+        // X = the centre, Y = the pole, Z = X × Y = −(l = 90°)): the two twins the gate reads against each other
+        localGalaxiesReady: localGalaxies.length > 0, localGalaxyBrightness: LOCAL_GALAXY_BRIGHTNESS,
+        localGalaxies: localGalaxies.map((g) => {
+          const qd = sky.getWorldQuaternion(new THREE.Quaternion()), qm = g.mesh.getWorldQuaternion(new THREE.Quaternion());
+          const d = Math.PI / 180, cl = Math.cos(g.lDeg * d), sl = Math.sin(g.lDeg * d), cb = Math.cos(g.bDeg * d), sb = Math.sin(g.bDeg * d);
+          const pos = g.mesh.getWorldPosition(new THREE.Vector3());
+          return {
+            key: g.key, distancePc: pos.length(), opacity: g.material.opacity, colour: g.material.color.r,
+            dirWorld: pos.clone().normalize().toArray(), normalWorld: new THREE.Vector3(0, 0, 1).applyQuaternion(qm).toArray(), upWorld: new THREE.Vector3(0, 1, 0).applyQuaternion(qm).toArray(),
+            domeDirWorld: new THREE.Vector3(cb * cl, sb, -cb * sl).applyQuaternion(qd).toArray(), domeNorthWorld: new THREE.Vector3(-sb * cl, cb, sb * sl).applyQuaternion(qd).toArray(),
+            sidePc: /** @type {THREE.PlaneGeometry} */ (g.mesh.geometry).parameters.width,
+          };
+        }),
         // the screen geometry (normalised device coordinates, −1..1) for the screenshot checks: the Sun, the centre and the map's corners
         screen: (() => {
           const ndc = (/** @type {THREE.Vector3} */ p) => p.clone().project(galaxyCamera).toArray().slice(0, 2).map((x) => +x.toFixed(4));
@@ -7023,7 +7038,8 @@ camera.position.set(0, 500, 0);
 // 16:9 window; on a portrait window the width still bounds it) — the whole Galaxy with room, measured
 // headless on the probe's corner coordinates (the plan's 50 kpc and a first 120 kpc had read the 15°
 // vertical field of a square window as the field) — the face-on disk illustration takes over from the
-// dome between GALAXY_FADE_IN_PC and GALAXY_FADE_FULL_PC below.
+// dome between GALAXY_FADE_IN_PC and GALAXY_FADE_FULL_PC below, the dome on its own longer log-distance fade
+// (DOME_FADE_START_PC → DOME_FADE_END_PC).
 // Plan 28 had capped it at the catalogue's reach (2 kpc: the Hipparcos stars to V 8 sit within ~2 kpc),
 // because beyond it the view was an empty ball inside a dome that is the Milky Way as seen from the SUN.
 // ONE home for the three sites that set controls.maxDistance (the former Infinity let a visitor zoom out
@@ -9212,7 +9228,8 @@ skyTexture.colorSpace = THREE.SRGBColorSpace; // This is the correct setting for
 // material's colour scales it; tuned by screenshots through __test__.skyDomeBrightness.
 const SKY_DOME_BRIGHTNESS = 0.05;   // the owner's choice by screenshots (0.05 / 0.1 / 0.18 / 0.28 / 0.45): the faintest backdrop, never competing with the orbits
 let _skyDomeBrightness = SKY_DOME_BRIGHTNESS;   // the live value (the screenshot hook may move it); the frame scales it by the plan-50 fade
-let _galaxyFadeT = 0;                            // plan 50: 0 inside GALAXY_FADE_IN_PC of the Sun (the dome alone), 1 beyond GALAXY_FADE_FULL_PC (the Galaxy alone)
+let _galaxyFadeT = 0;                            // plan 50: 0 inside GALAXY_FADE_IN_PC of the Sun (the map hidden), 1 beyond GALAXY_FADE_FULL_PC (the map at its opacity)
+let _domeFadeT = 0;                              // plan 50: 0 inside DOME_FADE_START_PC (the band at its brightness), 1 beyond DOME_FADE_END_PC (the band gone)
 const skyMaterial = new THREE.MeshBasicMaterial({
   map: skyTexture,
   color: new THREE.Color(SKY_DOME_BRIGHTNESS, SKY_DOME_BRIGHTNESS, SKY_DOME_BRIGHTNESS),
@@ -9260,6 +9277,10 @@ function renderFrame() {
     const dPc = camera.position.distanceTo(_sunWorldForSky) / UNITS_PER_PC;
     const u = Math.min(1, Math.max(0, (dPc - GALAXY_FADE_IN_PC) / (GALAXY_FADE_FULL_PC - GALAXY_FADE_IN_PC)));
     _galaxyFadeT = u * u * (3 - 2 * u);
+    // the dome's own fade, longer and in LOG distance (the zoom is multiplicative, so a fade linear in the distance
+    // was over in two dolly steps — the owner: "too fast")
+    const v = Math.min(1, Math.max(0, Math.log(Math.max(dPc, 1) / DOME_FADE_START_PC) / Math.log(DOME_FADE_END_PC / DOME_FADE_START_PC)));
+    _domeFadeT = v * v * (3 - 2 * v);
     // The catalogue's light from outside (the owner: the Sun's place "unrealistically lightened"): the sprites are
     // pixel-sized with a size floor, so their summed light does not fall with distance as real light does — from
     // the cap the 41,000 stars within 2 kpc stacked into a 40-px ball of additive dots. Beyond the fade's inner
@@ -9267,11 +9288,14 @@ function renderFrame() {
     // most 1e-4 of the disk's light), on STAR_CLOUD_DIM_FLOOR so the cloud stays the Sun's marker; the supernova
     // flashes keep their light (sky-of-date's setDistanceDim).
     _skyOfDate.setDistanceDim(Math.max(_starCloudDimFloor, Math.min(1, (GALAXY_FADE_IN_PC / dPc) ** 2)));
-    skyMaterial.color.setScalar(_skyDomeBrightness * (1 - _galaxyFadeT));
+    skyMaterial.color.setScalar(_skyDomeBrightness * (1 - _domeFadeT));
     galaxyDiskMaterial.opacity = GALAXY_DISK_OPACITY * _galaxyFadeT;
     galaxyBodyMaterial.opacity = GALAXY_BODY_OPACITY * _galaxyFadeT;
     galaxyBulgeMaterial.opacity = GALAXY_BULGE_OPACITY * _galaxyFadeT;
-    galaxyPivot.visible = _galaxyFadeT > 0;
+    // plan 51: the three nearest galaxies ride the DOME's fade — their light is constant through it (the dome's copy ×
+    // (1 − t) + the plane × t), at the dome's own brightness
+    for (const g of localGalaxies) { g.material.opacity = _domeFadeT; g.material.color.setScalar(_skyDomeBrightness + (LOCAL_GALAXY_BRIGHTNESS - _skyDomeBrightness) * _galaxyFadeT); }
+    galaxyPivot.visible = _domeFadeT > 0;   // the Galaxy pass runs from the dome's fade start (the map's own opacities stay 0 inside GALAXY_FADE_IN_PC)
     if (galaxyPivot.visible) galaxyPivot.quaternion.setFromAxisAngle(GALAXY_POLE_LOCAL, galacticTurnRadAtYear(_engineYearTT(o.julianDay)));
   }
   skyScene.updateMatrixWorld(true);
@@ -9395,6 +9419,7 @@ sceneObjects.constellations.visible = false;
 // Cross-faded with the dome by the camera's distance from the Sun. Gate: sky-of-date's galaxy rows.
 const GALAXY_MAP_KPC_PER_SIDE = 30;                            // build-galaxy-disk.js: HALF_KPC × 2
 const GALAXY_FADE_IN_PC = 1000, GALAXY_FADE_FULL_PC = 4000;    // plan 50 §8: rendering constants set by screenshots (1 kpc: the band still reads on the dome; 4 kpc = R₀/2: clearly outside the neighbourhood)
+const DOME_FADE_START_PC = 300, DOME_FADE_END_PC = 10000;      // the dome's own, longer fade, in LOG distance (zooming is multiplicative): 73 % at 1 kpc, 44 % at 2, 17 % at 4, 0 at 10 — the owner on the first build: "the fade is too fast"
 const GALAXY_DISK_OPACITY = 0.9;                               // rendering choice: the map's, face-on
 const STAR_CLOUD_DIM_FLOOR = 0.01;                             // rendering choice by screenshots (the owner's first pick; 0 is the other candidate): the catalogue cloud's light at the cap, as the Sun's marker — the inverse square alone reads 2.8e-4 at 60 kpc
 let _starCloudDimFloor = STAR_CLOUD_DIM_FLOOR;                 // the live value (the screenshot hook may move it, like the dome's brightness)
@@ -9464,6 +9489,49 @@ const GALAXY_POLE_LOCAL = new THREE.Vector3();   // the north Galactic pole in t
   galaxyPivot.add(galaxyDisk); galaxyPivot.add(galaxyBulge);
   galaxyPivot.visible = false;
 }
+// PLAN 51 — the nearest galaxies from outside: the two Magellanic Clouds and Andromeda, cut from the dome's own
+// panorama (tools/pipeline/build-local-galaxies.js; its manifest carries the cited positions and distances, the
+// licence record and the recipe — the ONE home of the numbers, read here at start-up), each a flat plane in this
+// parsec-unit scene at d·(l, b) through the frame's own triad, FACING THE SUN with Galactic north up and
+// increasing longitude to the left (the panorama is authored as seen from inside), of the side cutDeg × d — so
+// from the Sun it subtends exactly its copy on the dome — drawn additively at the dome's brightness with the
+// dome's own fade as its opacity: each galaxy's light is constant through the fade (the dome's copy × (1 − t) +
+// the plane × t) and the only thing that fades is the Milky Way (the owner on plan 50: "only the Milky Way itself
+// should fade"). Under the pivot: the three turn with the Sun's orbit exactly as their copies on the dome do. An
+// illustration: a photograph placed at a distance (from elsewhere than the Sun, an oblique one). Gate:
+// sky-of-date's local-galaxy rows.
+const LOCAL_GALAXIES_MANIFEST = 'public/textures/galaxies/manifest.json';
+const LOCAL_GALAXY_BRIGHTNESS = 1.0;   // rendering choice by screenshots: the planes' colour scale once the Galaxy map is in (the map is drawn far brighter than the 0.05 dome, so a plane left at the dome's scale is a smudge beside a bright disk); the scale is the dome's while the dome still shows, lerped by the map's fade-in
+/** @type {{key: string, name: string, mesh: THREE.Mesh, material: THREE.MeshBasicMaterial, distancePc: number, lDeg: number, bDeg: number}[]} */
+const localGalaxies = [];
+const localGalaxiesGroup = new THREE.Object3D();
+localGalaxiesGroup.name = 'local-galaxies';
+galaxyPivot.add(localGalaxiesGroup);
+fetchRepoJson(LOCAL_GALAXIES_MANIFEST).then((m) => {
+  if (!m || !Array.isArray(m.objects)) { console.error(`local galaxies: ${LOCAL_GALAXIES_MANIFEST} missing or without objects`); return; }
+  const G = galacticTriadEquatorialJ2000();
+  const toLocal = (/** @type {[number, number, number]} */ v) => new THREE.Vector3(v[1], v[2], v[0]);
+  const gx = toLocal(G.x).normalize(), gy = toLocal(G.y).normalize(), gz = toLocal(G.z).normalize();   // l = 0, l = 90°, the pole, in the container's frame
+  const deg = Math.PI / 180;
+  for (const o of m.objects) {
+    const cl = Math.cos(o.lDeg * deg), sl = Math.sin(o.lDeg * deg), cb = Math.cos(o.bDeg * deg), sb = Math.sin(o.bDeg * deg);
+    const dir = new THREE.Vector3().addScaledVector(gx, cb * cl).addScaledVector(gy, cb * sl).addScaledVector(gz, sb);
+    const north = new THREE.Vector3().addScaledVector(gx, -sb * cl).addScaledVector(gy, -sb * sl).addScaledVector(gz, cb);
+    const east = new THREE.Vector3().addScaledVector(gx, -sl).addScaledVector(gy, cl);   // increasing longitude
+    const distancePc = o.distanceKpc * 1000, side = o.cutDeg * deg * distancePc;
+    const tex = loadTexture(o.file);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const material = new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color().setScalar(_skyDomeBrightness), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(side, side), material);
+    mesh.name = `local-galaxy-${o.key}`;
+    // the plane's +x = to the right as seen from the Sun (decreasing longitude), +y = Galactic north, +z = toward the Sun
+    mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(east.clone().negate(), north, dir.clone().negate()));
+    mesh.position.copy(dir).multiplyScalar(distancePc);
+    mesh.renderOrder = 3;
+    localGalaxiesGroup.add(mesh);
+    localGalaxies.push({ key: o.key, name: o.name, mesh, material, distancePc, lDeg: o.lDeg, bDeg: o.bDeg });
+  }
+}).catch((e) => console.error('local galaxies:', e));
 const galaxyRoot = new THREE.Object3D();
 galaxyRoot.name = 'galaxy-root';
 galaxyRoot.quaternion.copy(sceneObjects.stars.getWorldQuaternion(new THREE.Quaternion()));   // the catalogue container's J2000 alignment (fixed after init)
@@ -22113,6 +22181,8 @@ function setupGUI() {
     line('Galaxy from outside: a face-on map GENERATED from the fitted spiral arms of ' + a('https://doi.org/10.3847/1538-4357/ab4a11', 'Reid et al. 2019')
        + ' and the bulge, bar and disk scale of ' + a('https://doi.org/10.1146/annurev-astro-081915-023441', 'Bland-Hawthorn & Gerhard 2016')
        + ' (tools/pipeline/build-galaxy-disk.js; the parameters quoted in its manifest) — an illustration, the arms’ pattern frozen to the Sun’s orbit', true);
+    line('The nearest galaxies from outside: the Magellanic Clouds and Andromeda cut from the same ' + a('https://www.eso.org/public/images/eso0932a/', 'ESO/S. Brunier')
+       + ' panorama (CC BY 4.0; the stars removed, the sky subtracted) and placed at their measured distances (Pietrzyński et al. 2019, Graczyk et al. 2020, Li et al. 2021; tools/pipeline/build-local-galaxies.js) — an illustration: a photograph at a distance', true);
     line('Stars: ' + a('https://www.cosmos.esa.int/web/hipparcos', 'Hipparcos') + ' (ESA; van Leeuwen 2007, the new reduction, via ESA’s Gaia archive) · radial velocities '
        + a('https://www.cosmos.esa.int/gaia', 'Gaia DR3') + ' (ESA/Gaia/DPAC, CC BY-SA 3.0 IGO; also the stars that arrive from up to 1.5 kpc, moved on their Galactic orbits) and Pulkovo (Gontcharov 2006) · names '
        + a('https://www.iau.org/public/themes/naming_stars/', 'IAU WGSN') + ' (CC BY 4.0) · designations Yale BSC', true);

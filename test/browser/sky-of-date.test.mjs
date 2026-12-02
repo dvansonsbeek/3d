@@ -282,7 +282,8 @@ check('the sky is at J2000 again in the orbits regime (every shape at opacity 1)
 // 5. PLAN 50 — THE GALAXY FROM OUTSIDE (doc 111 §1.60): beyond the neighbourhood the dome (the sky as seen from the
 // Sun) hands over to a face-on disk illustration drawn in its own parsec-unit scene, in the SAME Galactic frame as the
 // dome — its centre direction ≡ the dome's bulge direction and its normal ≡ the dome's pole at every age, the two
-// twins turning together with the Sun's orbit — cross-faded by the camera's distance from the Sun (1 → 4 kpc), the
+// twins turning together with the Sun's orbit — the map faded in by the camera's distance from the Sun (1 → 4 kpc),
+// the dome out on its own longer log-distance fade (300 pc → 10 kpc), the
 // catalogue still drawn at the 60-kpc cap, the Galaxy scene's origin ON the Sun (a first build copied the Sun's scene
 // position onto it: 101 pc), the sky camera's two layers restored after the three-pass frame.
 const UNITS_PER_PC = 206264.806 * 100;
@@ -300,8 +301,11 @@ const galaxyAt = async (/** @type {number} */ pc, /** @type {'pole'|'plane'} */ 
   if (PLANT) r.centreDot -= 1e-6;   // fail-proof: the disk's centre 1.4 mrad from the dome's bulge
   return r;
 };
-const gNear = await galaxyAt(500), gMid = await galaxyAt(2500), gFull = await galaxyAt(4000), gCap = await galaxyAt(120000);
-check('the Galaxy from outside: hidden inside 1 kpc of the Sun (fade 0, the dome at its brightness), half-way at 2.5 kpc, alone from 4 kpc (the dome dark, the map at 0.9), the camera clamped at the 60-kpc cap', gNear.fadeT === 0 && gNear.visible === false && Math.abs(gNear.domeBrightness - 0.05) < 1e-12 && Math.abs(gMid.fadeT - 0.5) < 1e-9 && gFull.fadeT === 1 && gFull.domeBrightness === 0 && Math.abs(gFull.diskOpacity - 0.9) < 1e-12 && Math.abs(gCap.cameraDistancePc - 60000) < 1 && Math.abs(gCap.cameraMaxDistancePc - 60000) < 1e-9, `fade ${gNear.fadeT}/${gMid.fadeT}/${gFull.fadeT}, dome ${gNear.domeBrightness}/${gFull.domeBrightness}, cap ${gCap.cameraMaxDistancePc} pc, camera ${gCap.cameraDistancePc.toFixed(0)} pc`);
+const gIn = await galaxyAt(200), gNear = await galaxyAt(500), gMid = await galaxyAt(2500), gFull = await galaxyAt(4000), gFar = await galaxyAt(10000), gCap = await galaxyAt(120000);
+// the dome's own fade: a smoothstep in LOG distance from domeFadeStartPc to domeFadeEndPc (the owner on the one shared
+// 1 → 4 kpc curve: "too fast"), read against the probe's constants — the expected brightness at a distance
+const domeAt = (/** @type {number} */ pc, /** @type {{domeFadeStartPc: number, domeFadeEndPc: number}} */ g) => { const v = Math.min(1, Math.max(0, Math.log(pc / g.domeFadeStartPc) / Math.log(g.domeFadeEndPc / g.domeFadeStartPc))); return 0.05 * (1 - v * v * (3 - 2 * v)); };
+check('the Galaxy from outside: the map hidden inside 1 kpc of the Sun (fade 0), half-way at 2.5 kpc, full from 4 kpc (0.9); the dome on its OWN longer fade in log distance — at its brightness at 200 pc, 17 % at 4 kpc by the formula, gone at 10 kpc, monotone between; the camera clamped at the 60-kpc cap', gIn.fadeT === 0 && gIn.visible === false && Math.abs(gIn.domeBrightness - 0.05) < 1e-12 && gNear.fadeT === 0 && Math.abs(gMid.fadeT - 0.5) < 1e-9 && gFull.fadeT === 1 && Math.abs(gFull.diskOpacity - 0.9) < 1e-12 && Math.abs(gFull.domeBrightness - domeAt(4000, gFull)) < 1e-9 && gFull.domeBrightness > 0.005 && gFull.domeBrightness < 0.01 && gFar.domeBrightness < 1e-12 && gIn.domeBrightness > gNear.domeBrightness && gNear.domeBrightness > gMid.domeBrightness && gMid.domeBrightness > gFull.domeBrightness && gFull.domeBrightness > gFar.domeBrightness && Math.abs(gCap.cameraDistancePc - 60000) < 1 && Math.abs(gCap.cameraMaxDistancePc - 60000) < 1e-9, `map fade ${gIn.fadeT}/${gMid.fadeT}/${gFull.fadeT}, dome ${gIn.domeBrightness}/${gNear.domeBrightness.toFixed(4)}/${gMid.domeBrightness.toFixed(4)}/${gFull.domeBrightness.toFixed(4)}/${gFar.domeBrightness}, cap ${gCap.cameraMaxDistancePc} pc, camera ${gCap.cameraDistancePc.toFixed(0)} pc`);
 // the catalogue's light from outside: the sprites' light factor is 1 inside 1 kpc, the inverse square of the camera's
 // distance from there (0.16 at 2.5 kpc, 1/16 at 4 kpc), on the floor at the cap — born from the owner's "the place
 // where earth is, is unrealistically lightened" (41,000 pixel-sized additive dots in a 40-px ball)
@@ -313,7 +317,25 @@ for (const y of ['-100000000 d172', '-1000000000 d172']) { await land(y); deep.p
 check('the Galaxy turns with the Sun\'s orbit exactly as the dome does: at −100 Myr and −1 Gyr the two twins still coincide (chords < 1e-9), the pivot\'s turn ≡ the dome\'s (galacticTurnRadAtYear at the engine year), the catalogue on the Sun', deep.every((d) => d.g.centreDot > 1 - 1e-9 && d.g.poleDot > 1 - 1e-9 && Math.abs(d.g.pivotTurnRad - foldTurn(d.g.galacticTurnRad)) < 1e-9 && d.g.fadeT === 1 && d.g.sunOffset < 1e-6), deep.map((d) => `${d.y}: turn ${d.g.pivotTurnRad.toFixed(6)} vs ${foldTurn(d.g.galacticTurnRad).toFixed(6)} rad, centre·bulge ${d.g.centreDot.toFixed(10)}`).join('; '));
 await land('2000 d172');
 const back = await galaxyAt(500);
-check('back inside 1 kpc the Galaxy is hidden again and the sky camera sees both its layers (the dome\'s and the catalogue\'s) for the one-pass frame and the label pass', back.visible === false && back.fadeT === 0 && back.skyCameraLayers === 3 && back.domeLayer === 2 && Math.abs(back.domeBrightness - 0.05) < 1e-12, `visible ${back.visible}, camera layers ${back.skyCameraLayers}, dome layer ${back.domeLayer}, dome ${back.domeBrightness}`);
+check('back inside 1 kpc the Galaxy\'s map is hidden again (opacity 0), the dome at its own fade\'s value for 500 pc, and the sky camera sees both its layers (the dome\'s and the catalogue\'s) for the one-pass frame and the label pass', back.diskOpacity === 0 && back.fadeT === 0 && back.skyCameraLayers === 3 && back.domeLayer === 2 && Math.abs(back.domeBrightness - domeAt(500, back)) < 1e-9, `map opacity ${back.diskOpacity}, camera layers ${back.skyCameraLayers}, dome layer ${back.domeLayer}, dome ${back.domeBrightness.toFixed(4)}`);
+
+// 6. plan 51 — the nearest galaxies from outside: the Magellanic Clouds and Andromeda, cut from the dome's own panorama
+// and placed at their cited distances in the parsec-unit Galaxy scene, FACING the Sun — the dome's twins (each plane's
+// direction from the Sun ≡ its (l, b) carried through the dome's own frame, its up ≡ Galactic north there), riding the
+// DOME's fade so each galaxy's light is constant while the band fades (the owner on plan 50: "only the Milky Way itself
+// should fade"); the numbers read from the manifest (ONE home, the scene reads it at start-up).
+const LG = JSON.parse(readFileSync(new URL('../../public/textures/galaxies/manifest.json', import.meta.url), 'utf8'));
+const dot3 = (/** @type {number[]} */ a, /** @type {number[]} */ b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const lgRows = (/** @type {any} */ g) => g.localGalaxies.map((/** @type {any} */ o) => {
+  const cited = LG.objects.find((/** @type {any} */ x) => x.key === o.key);
+  return { key: o.key, dir: dot3(o.dirWorld, o.domeDirWorld), up: dot3(o.upWorld, o.domeNorthWorld), facing: -dot3(o.normalWorld, o.dirWorld), distErr: Math.abs(o.distancePc - cited.distanceKpc * 1000), sideErr: Math.abs(o.sidePc - cited.cutDeg * D2R * cited.distanceKpc * 1000), opacity: o.opacity, colour: o.colour };
+});
+const lgMid = lgRows(gMid);
+if (PLANT) lgMid[0].dir -= 2e-6;   // fail-proof: the LMC's plane 2 mrad from its direction through the dome
+check('the three nearest galaxies are the dome\'s twins: each plane\'s direction from the Sun ≡ its (l, b) through the dome\'s frame and its up ≡ Galactic north there (chords < 1e-9), facing the Sun, at the manifest\'s cited distance with the cutout\'s side', gMid.localGalaxiesReady === true && lgMid.length === 3 && LG.objects.length === 3 && lgMid.every((r) => r.dir > 1 - 1e-9 && r.up > 1 - 1e-9 && r.facing > 1 - 1e-9 && r.distErr < 1e-6 && r.sideErr < 1e-6), lgMid.map((r) => `${r.key}: dir ${r.dir.toFixed(10)}, up ${r.up.toFixed(10)}, facing ${r.facing.toFixed(10)}, Δd ${r.distErr.toExponential(1)} pc`).join('; '));
+const lgColourAt = (/** @type {any} */ g) => 0.05 + (g.localGalaxyBrightness - 0.05) * g.fadeT;   // the dome's scale while the dome shows, the map's once the map is in
+check('the three ride the dome\'s fade: opacity 0 at 200 pc, ≡ the dome\'s fade at 2.5 kpc, 1 at 10 kpc; their colour scale the dome\'s 0.05 lerped to the map-in brightness by the map\'s fade (half-way at 2.5 kpc, full at 10 kpc)', lgRows(gIn).every((r) => r.opacity === 0) && lgMid.every((r) => Math.abs(r.opacity - gMid.domeFadeT) < 1e-12 && Math.abs(r.colour - lgColourAt(gMid)) < 1e-9) && gMid.domeFadeT > 0 && gMid.domeFadeT < 1 && lgRows(gFar).every((r) => r.opacity === 1 && Math.abs(r.colour - gFar.localGalaxyBrightness) < 1e-12), `opacity ${lgRows(gIn)[0].opacity} / ${lgMid[0].opacity.toFixed(4)} (dome fade ${gMid.domeFadeT.toFixed(4)}) / ${lgRows(gFar)[0].opacity}, colour ${lgMid[0].colour.toFixed(4)} / ${lgRows(gFar)[0].colour}`);
+check('at −100 Myr and −1 Gyr the three still coincide with their copies on the turned dome (chords < 1e-9): the planes turn under the pivot as the dome does', deep.every((d) => lgRows(d.g).length === 3 && lgRows(d.g).every((r) => r.dir > 1 - 1e-9 && r.up > 1 - 1e-9)), deep.map((d) => `${d.y}: ${lgRows(d.g).map((r) => `${r.key} ${r.dir.toFixed(10)}`).join(', ')}`).join('; '));
 
 console.log(fail ? `FAIL — ${fail} sky-of-date row(s)` : 'PASS — the sky of date: the referee, purity, the fades and the regime, the counts.');
 console.log(`page errors: ${sim.errors.length}`);
