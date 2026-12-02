@@ -16913,8 +16913,9 @@ function _vfpStellarDaySecondsOfDate(year) {
 // stack) — the paper annotations of the day-length panels' Quaternary
 // window. Ages are labeled at PEAK positions (glacial max / interglacial
 // max), not stage midpoints, so they align with the model's L1
-// orbital-cycle extrema. Chart LOD peaks = glacial (α max), troughs =
-// interglacial (α min). MIS 8 (peak ~260 ka BP) omitted: outside the
+// orbital-cycle extrema. Chart LOD troughs = glacial (α min, the net load
+// response — doc 111 §1.59), peaks = interglacial (α max). MIS 8 (peak
+// ~260 ka BP) omitted: outside the
 // chart window. Next-glacial projection per Berger & Loutre 2002
 // (Science 297:1287).
 const VFP_QUATERNARY_MIS_EVENTS = [
