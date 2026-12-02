@@ -61,6 +61,7 @@
     "build:sky-dome": "node tools/pipeline/build-sky-dome.js --write",
     "build:galaxy-disk": "node tools/pipeline/build-galaxy-disk.js --write",
     "build:local-galaxies": "node tools/pipeline/build-local-galaxies.js --write",
+    "import:galactic-companions": "node tools/pipeline/import-galactic-companions.js --write",
     "import:stars": "node tools/pipeline/import-star-catalogue.js --write",
     "fetch:gaia": "node tools/pipeline/fetch-gaia-neighbours.js --set bright && node tools/pipeline/fetch-gaia-neighbours.js --set faint",
     "import:gaia": "node tools/pipeline/import-gaia-neighbours.js --write",

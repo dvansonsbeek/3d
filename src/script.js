@@ -3019,7 +3019,7 @@ function domainStatusAt(pos) {
  *  star of today's sky is in a known place — further out). */
 /** PLAN 50: the one clause for the Galaxy drawn from outside — appended to every regime's sky text. */
 function galaxyStatusClause() {
-  return ` Zoomed out past the neighbourhood (the band fading from ${(DOME_FADE_START_PC / 1000).toFixed(1)} to ${(DOME_FADE_END_PC / 1000).toFixed(0)} kpc from the Sun, the map in from ${(GALAXY_FADE_IN_PC / 1000).toFixed(0)} to ${(GALAXY_FADE_FULL_PC / 1000).toFixed(0)} kpc) the band gives way to the Galaxy seen from OUTSIDE, an ILLUSTRATION: a face-on map drawn from the fitted spiral arms of Reid et al. 2019 and the bulge, bar and disk scale of Bland-Hawthorn & Gerhard 2016, the Sun at its ${SUN_GALACTIC_ORBIT.r0Kpc} kpc, the arms' pattern frozen to the Sun's orbit; the catalogue cloud at the Sun's place stays the measured part, and the Magellanic Clouds and Andromeda stay in view at their measured distances (cut from the same panorama) while the band fades.`;
+  return ` Zoomed out past the neighbourhood (the band fading from ${(DOME_FADE_START_PC / 1000).toFixed(1)} to ${(DOME_FADE_END_PC / 1000).toFixed(0)} kpc from the Sun, the map in from ${(GALAXY_FADE_IN_PC / 1000).toFixed(0)} to ${(GALAXY_FADE_FULL_PC / 1000).toFixed(0)} kpc) the band gives way to the Galaxy seen from OUTSIDE, an ILLUSTRATION: a face-on map drawn from the fitted spiral arms of Reid et al. 2019 and the bulge, bar and disk scale of Bland-Hawthorn & Gerhard 2016, the Sun at its ${SUN_GALACTIC_ORBIT.r0Kpc} kpc, the arms' pattern frozen to the Sun's orbit; the catalogue cloud at the Sun's place stays the measured part, and the Magellanic Clouds and Andromeda stay in view at their measured distances (cut from the same panorama) while the band fades. The soft markers around the disk are the Galaxy's companions — every Milky Way dwarf galaxy (blue) and globular cluster (yellow) of the Local Volume Database at its measured direction and distance, sized by its half-light radius: a map of measured positions, not a photograph (their surface brightness is far below what the eye sees).`;
 }
 function skyStatusClause(pos) { return _skyStatusClauseCore(pos) + galaxyStatusClause(); }
 function _skyStatusClauseCore(pos) {
@@ -4982,12 +4982,27 @@ if (typeof window !== 'undefined') {
           const d = Math.PI / 180, cl = Math.cos(g.lDeg * d), sl = Math.sin(g.lDeg * d), cb = Math.cos(g.bDeg * d), sb = Math.sin(g.bDeg * d);
           const pos = g.mesh.getWorldPosition(new THREE.Vector3());
           return {
-            key: g.key, distancePc: pos.length(), opacity: g.material.opacity, colour: g.material.color.r,
+            key: g.key, distancePc: pos.length(), opacity: g.material.opacity, colour: g.material.color.r, gain: g.gain,
             dirWorld: pos.clone().normalize().toArray(), normalWorld: new THREE.Vector3(0, 0, 1).applyQuaternion(qm).toArray(), upWorld: new THREE.Vector3(0, 1, 0).applyQuaternion(qm).toArray(),
             domeDirWorld: new THREE.Vector3(cb * cl, sb, -cb * sl).applyQuaternion(qd).toArray(), domeNorthWorld: new THREE.Vector3(-sb * cl, cb, sb * sl).applyQuaternion(qd).toArray(),
             sidePc: /** @type {THREE.PlaneGeometry} */ (g.mesh.geometry).parameters.width,
           };
         }),
+        // plan 52: the companions — the count drawn and the keys skipped (drawn as planes), the markers' opacity against the
+        // map's fade, and for four named objects the marker's direction from the Sun beside its (l, b) through the dome's frame
+        companions: {
+          ready: companionsPoints !== null, drawn: companionRows.length, skippedKeys: [...COMPANIONS_DRAWN_AS_PLANES],
+          opacity: companionsMaterial.uniforms.uOpacity.value, opacityFull: COMPANION_OPACITY, scalePx: companionsMaterial.uniforms.uScalePx.value, sizePx: COMPANION_SIZE_PX,
+          rows: ['sagittarius_1', 'fornax_1', 'ngc_5139', 'draco_1'].map((key) => {
+            const r = companionRows.find((x) => x.key === key);
+            if (!r || !companionsPoints) return { key, missing: true };
+            companionsPoints.updateWorldMatrix(true, false);
+            const qd = sky.getWorldQuaternion(new THREE.Quaternion());
+            const d = Math.PI / 180, cl = Math.cos(r.lDeg * d), sl = Math.sin(r.lDeg * d), cb = Math.cos(r.bDeg * d), sb = Math.sin(r.bDeg * d);
+            const p = companionsPoints.localToWorld(new THREE.Vector3().fromBufferAttribute(companionsPoints.geometry.getAttribute('position'), r.index));
+            return { key, kind: r.kind, distancePc: p.length(), citedDistancePc: r.distancePc, rhalfPc: r.rhalfPc, dirWorld: p.clone().normalize().toArray(), domeDirWorld: new THREE.Vector3(cb * cl, sb, -cb * sl).applyQuaternion(qd).toArray() };
+          }),
+        },
         // the screen geometry (normalised device coordinates, −1..1) for the screenshot checks: the Sun, the centre and the map's corners
         screen: (() => {
           const ndc = (/** @type {THREE.Vector3} */ p) => p.clone().project(galaxyCamera).toArray().slice(0, 2).map((x) => +x.toFixed(4));
@@ -9294,7 +9309,12 @@ function renderFrame() {
     galaxyBulgeMaterial.opacity = GALAXY_BULGE_OPACITY * _galaxyFadeT;
     // plan 51: the three nearest galaxies ride the DOME's fade — their light is constant through it (the dome's copy ×
     // (1 − t) + the plane × t), at the dome's own brightness
-    for (const g of localGalaxies) { g.material.opacity = _domeFadeT; g.material.color.setScalar(_skyDomeBrightness + (LOCAL_GALAXY_BRIGHTNESS - _skyDomeBrightness) * _galaxyFadeT); }
+    // (plan 52 Part A: each plane's manifest gain — a rendering choice for the faint Andromeda — comes in with the map, 1 while the dome shows)
+    for (const g of localGalaxies) { g.material.opacity = _domeFadeT; g.material.color.setScalar((_skyDomeBrightness + (LOCAL_GALAXY_BRIGHTNESS - _skyDomeBrightness) * _galaxyFadeT) * (1 + (g.gain - 1) * _galaxyFadeT)); }
+    // plan 52: the companions ride the MAP's fade (inside the neighbourhood the dome shows the real sky, where they are
+    // invisible); their marker size is in device pixels of the Galaxy pass — half the drawing buffer's height per unit of P[1][1]
+    companionsMaterial.uniforms.uOpacity.value = COMPANION_OPACITY * _galaxyFadeT;
+    companionsMaterial.uniforms.uScalePx.value = renderer.getSize(_rendererSizeTmp).y * renderer.getPixelRatio() / 2;
     galaxyPivot.visible = _domeFadeT > 0;   // the Galaxy pass runs from the dome's fade start (the map's own opacities stay 0 inside GALAXY_FADE_IN_PC)
     if (galaxyPivot.visible) galaxyPivot.quaternion.setFromAxisAngle(GALAXY_POLE_LOCAL, galacticTurnRadAtYear(_engineYearTT(o.julianDay)));
   }
@@ -9502,7 +9522,7 @@ const GALAXY_POLE_LOCAL = new THREE.Vector3();   // the north Galactic pole in t
 // sky-of-date's local-galaxy rows.
 const LOCAL_GALAXIES_MANIFEST = 'public/textures/galaxies/manifest.json';
 const LOCAL_GALAXY_BRIGHTNESS = 1.0;   // rendering choice by screenshots: the planes' colour scale once the Galaxy map is in (the map is drawn far brighter than the 0.05 dome, so a plane left at the dome's scale is a smudge beside a bright disk); the scale is the dome's while the dome still shows, lerped by the map's fade-in
-/** @type {{key: string, name: string, mesh: THREE.Mesh, material: THREE.MeshBasicMaterial, distancePc: number, lDeg: number, bDeg: number}[]} */
+/** @type {{key: string, name: string, mesh: THREE.Mesh, material: THREE.MeshBasicMaterial, distancePc: number, lDeg: number, bDeg: number, gain: number}[]} */
 const localGalaxies = [];
 const localGalaxiesGroup = new THREE.Object3D();
 localGalaxiesGroup.name = 'local-galaxies';
@@ -9529,9 +9549,93 @@ fetchRepoJson(LOCAL_GALAXIES_MANIFEST).then((m) => {
     mesh.position.copy(dir).multiplyScalar(distancePc);
     mesh.renderOrder = 3;
     localGalaxiesGroup.add(mesh);
-    localGalaxies.push({ key: o.key, name: o.name, mesh, material, distancePc, lDeg: o.lDeg, bDeg: o.bDeg });
+    localGalaxies.push({ key: o.key, name: o.name, mesh, material, distancePc, lDeg: o.lDeg, bDeg: o.bDeg, gain: Number.isFinite(o.gain) ? o.gain : 1 });
   }
 }).catch((e) => console.error('local galaxies:', e));
+// PLAN 52 — the Galaxy's companions: every Milky Way dwarf galaxy and globular cluster of the Local Volume Database
+// (Pace 2025; tools/pipeline/import-galactic-companions.js → public/input/galactic-companions.json, the ONE home of
+// the numbers, read at start-up) at d·(l, b) through the frame's own triad in this parsec-unit scene, as soft markers
+// sized by the half-light radius (2 r_h in parsecs; on a pixel floor so the ultra-faints are seen at all, under a cap
+// so the disrupted Sagittarius dwarf's 2.6-kpc r_h does not wash the disk), the dwarfs pale blue, the clusters pale
+// yellow, additive, their opacity the MAP's fade: inside the neighbourhood the dome shows the real sky, where their
+// surface brightness is thousands of times below what the eye sees (the owner on plan 51: "why are there not more
+// objects shown?" — a photograph taken from the Sun holds three galaxies, the halo is populated all the same). A map
+// of measured positions, not a photograph — said so in the sky notice. The Clouds are in the catalogue too and are
+// drawn ONCE, as plan 51's planes (COMPANIONS_DRAWN_AS_PLANES); the LMC's own satellites ride the same cloud (their
+// positions are measured from the Sun). No labels and no picking (the label renderer is called once per frame over
+// the two scenes it serves, doc 111 §1.48). Gates: sky-of-date's companion rows; tools/verify/galactic-companions.js
+// the input's hashes, counts, ranges and three hand-converted directions.
+const COMPANIONS_INPUT = 'public/input/galactic-companions.json';
+const COMPANION_OPACITY = 0.85;                   // rendering choice by screenshots: the markers' light once the map is in (0.7 left the outer dwarfs barely found at the cap)
+const COMPANION_SIZE_PX = { min: 4, max: 96 };    // rendering choice: a marker's projected diameter floor and cap, in device pixels
+const COMPANION_DEFAULT_RHALF_PC = 5;             // the clusters without a published half-light radius (11 of 205) draw at a typical one
+const COMPANION_COLOURS = { dwarf: [0.62, 0.76, 1.0], globular: [1.0, 0.9, 0.68] };   // rendering choice: pale blue dwarfs, pale yellow clusters
+const COMPANIONS_DRAWN_AS_PLANES = new Set(['lmc', 'smc']);   // plan 51 draws these as cutouts of the panorama at the same cited distances
+/** @type {{key: string, kind: string, lDeg: number, bDeg: number, distancePc: number, rhalfPc: number|null, index: number}[]} */
+const companionRows = [];
+const companionsGroup = new THREE.Object3D();
+companionsGroup.name = 'galactic-companions';
+galaxyPivot.add(companionsGroup);
+const companionTexture = (() => {   // a soft Gaussian-like disc
+  const c = document.createElement('canvas'); c.width = c.height = 64; const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.35, 'rgba(255,255,255,0.45)'); g.addColorStop(0.7, 'rgba(255,255,255,0.1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+const _rendererSizeTmp = new THREE.Vector2();
+const companionsMaterial = new THREE.ShaderMaterial({
+  uniforms: { uTexture: { value: companionTexture }, uOpacity: { value: 0 }, uScalePx: { value: 450 }, uMinPx: { value: COMPANION_SIZE_PX.min }, uMaxPx: { value: COMPANION_SIZE_PX.max } },
+  vertexShader: `
+    uniform float uScalePx, uMinPx, uMaxPx;
+    attribute float sizePc;
+    attribute vec3 markerColor;
+    varying vec3 vColor;
+    void main() {
+      vColor = markerColor;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      // the projected diameter of sizePc at this depth: size × (half the drawing buffer's height) × P[1][1] / depth
+      float px = sizePc * uScalePx * projectionMatrix[1][1] / max(-mv.z, 1.0);
+      gl_PointSize = clamp(px, uMinPx, uMaxPx);
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    uniform sampler2D uTexture;
+    uniform float uOpacity;
+    varying vec3 vColor;
+    void main() { gl_FragColor = vec4(vColor, texture2D(uTexture, gl_PointCoord).a * uOpacity); }`,   // the opacity enters ONCE (additive: rgb × alpha)
+  blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true,
+});
+/** @type {THREE.Points|null} */
+let companionsPoints = null;
+fetchRepoJson(COMPANIONS_INPUT).then((c) => {
+  if (!c || !Array.isArray(c.objects)) { console.error(`galactic companions: ${COMPANIONS_INPUT} missing or without objects`); return; }
+  const G = galacticTriadEquatorialJ2000();
+  const toLocal = (/** @type {[number, number, number]} */ v) => new THREE.Vector3(v[1], v[2], v[0]);
+  const gx = toLocal(G.x).normalize(), gy = toLocal(G.y).normalize(), gz = toLocal(G.z).normalize();
+  const deg = Math.PI / 180;
+  const rows = c.objects.filter((/** @type {any} */ o) => !COMPANIONS_DRAWN_AS_PLANES.has(o.key));
+  const pos = new Float32Array(3 * rows.length), size = new Float32Array(rows.length), col = new Float32Array(3 * rows.length);
+  rows.forEach((/** @type {any} */ o, /** @type {number} */ i) => {
+    const cl = Math.cos(o.lDeg * deg), sl = Math.sin(o.lDeg * deg), cb = Math.cos(o.bDeg * deg), sb = Math.sin(o.bDeg * deg);
+    const distancePc = o.distanceKpc * 1000;
+    const p = new THREE.Vector3().addScaledVector(gx, cb * cl).addScaledVector(gy, cb * sl).addScaledVector(gz, sb).multiplyScalar(distancePc);
+    pos.set(p.toArray(), 3 * i);
+    const rhalfPc = Number.isFinite(o.rhalfPc) ? o.rhalfPc : null;
+    size[i] = 2 * (rhalfPc ?? COMPANION_DEFAULT_RHALF_PC);
+    col.set(COMPANION_COLOURS[o.kind] || COMPANION_COLOURS.globular, 3 * i);
+    companionRows.push({ key: o.key, kind: o.kind, lDeg: o.lDeg, bDeg: o.bDeg, distancePc, rhalfPc, index: i });
+  });
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geom.setAttribute('sizePc', new THREE.BufferAttribute(size, 1));
+  geom.setAttribute('markerColor', new THREE.BufferAttribute(col, 3));
+  companionsPoints = new THREE.Points(geom, companionsMaterial);
+  companionsPoints.name = 'galactic-companions-points';
+  companionsPoints.frustumCulled = false;
+  companionsPoints.renderOrder = 4;
+  companionsGroup.add(companionsPoints);
+}).catch((e) => console.error('galactic companions:', e));
 const galaxyRoot = new THREE.Object3D();
 galaxyRoot.name = 'galaxy-root';
 galaxyRoot.quaternion.copy(sceneObjects.stars.getWorldQuaternion(new THREE.Quaternion()));   // the catalogue container's J2000 alignment (fixed after init)
@@ -22182,7 +22286,9 @@ function setupGUI() {
        + ' and the bulge, bar and disk scale of ' + a('https://doi.org/10.1146/annurev-astro-081915-023441', 'Bland-Hawthorn & Gerhard 2016')
        + ' (tools/pipeline/build-galaxy-disk.js; the parameters quoted in its manifest) — an illustration, the arms’ pattern frozen to the Sun’s orbit', true);
     line('The nearest galaxies from outside: the Magellanic Clouds and Andromeda cut from the same ' + a('https://www.eso.org/public/images/eso0932a/', 'ESO/S. Brunier')
-       + ' panorama (CC BY 4.0; the stars removed, the sky subtracted) and placed at their measured distances (Pietrzyński et al. 2019, Graczyk et al. 2020, Li et al. 2021; tools/pipeline/build-local-galaxies.js) — an illustration: a photograph at a distance', true);
+       + ' panorama (CC BY 4.0; the stars removed, the sky subtracted; each cut at its measured place in the panorama, which sits 2–4° from the ideal mapping) and placed at their measured distances (Pietrzyński et al. 2019, Graczyk et al. 2020, Li et al. 2021; tools/pipeline/build-local-galaxies.js) — an illustration: a photograph at a distance', true);
+    line('The Galaxy’s companions: every Milky Way dwarf galaxy and globular cluster of the ' + a('https://doi.org/10.33232/001c.144146', 'Local Volume Database')
+       + ' (Pace 2025, OJAp 8, 142; CC0 1.0; release v1.1.3) at its measured direction and distance, the markers sized by the half-light radius (tools/pipeline/import-galactic-companions.js) — a map of measured positions, not a photograph', true);
     line('Stars: ' + a('https://www.cosmos.esa.int/web/hipparcos', 'Hipparcos') + ' (ESA; van Leeuwen 2007, the new reduction, via ESA’s Gaia archive) · radial velocities '
        + a('https://www.cosmos.esa.int/gaia', 'Gaia DR3') + ' (ESA/Gaia/DPAC, CC BY-SA 3.0 IGO; also the stars that arrive from up to 1.5 kpc, moved on their Galactic orbits) and Pulkovo (Gontcharov 2006) · names '
        + a('https://www.iau.org/public/themes/naming_stars/', 'IAU WGSN') + ' (CC BY 4.0) · designations Yale BSC', true);

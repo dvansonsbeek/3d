@@ -112,7 +112,11 @@ from the Sun), the dome's own longer fade-out in log distance
 (`DOME_FADE_START_PC` 300 pc → `DOME_FADE_END_PC` 10 kpc), its map, body and
 bulge opacities, the nearest galaxies' colour scale once the map is in
 (`LOCAL_GALAXY_BRIGHTNESS`, plan 51; their positions, distances and extents
-are cited, in their own static manifest) and the 60-kpc zoom-out cap
+are cited, in their own static manifest, with each plane's `gain` — plan 52
+Part A), the Galaxy's companions' marker opacity, pixel floor and cap and
+colours (`COMPANION_OPACITY`, `COMPANION_SIZE_PX`, `COMPANION_COLOURS`,
+plan 52 Part B; their positions, distances and half-light radii are cited,
+in `public/input/galactic-companions.json`) and the 60-kpc zoom-out cap
 (`CAMERA_MAX_DISTANCE_UNITS`, ONE home for the three sites that set it); the
 Galaxy's geometry (R₀, the arms, the bulge, the bar, the disk's scale
 length and height) is cited, in the map's static manifest, and the arms'
