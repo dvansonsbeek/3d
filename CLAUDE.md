@@ -1,8 +1,8 @@
 # Expanding Solar System Resonance Theory (ESSRT) — simulator
 
 Model and 3D simulator implementing the Expanding Solar System Resonance
-Theory (ESSRT) — one seed and one clock connecting the planets' motion,
-Earth's precession and timekeeping, eclipses and the climate record through
+Theory (ESSRT) — the planets' motion, Earth's precession and timekeeping,
+eclipses and the climate record in one chain, from the historical record to
 geological time. The model is analytic and parametric,
 certified across ±500 Myr (every gate, the API); the simulator navigates from
 the Earth–Moon genesis (the cited history's end, 4.43 Ga) to +1 Gyr, where

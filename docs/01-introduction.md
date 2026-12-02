@@ -9,13 +9,13 @@ status: current
 
 ## What is ESSRT?
 
-The Expanding Solar System Resonance Theory (ESSRT) is one integrated account of the solar system: one cited J2000 state, one derived clock and one codebase produce the planets' orbits, Earth's precession, obliquity, eccentricity and timekeeping, the eclipse geometry and the orbital climate lines together — and the chain's evolution through geological time is gated by the rock record.
+The Expanding Solar System Resonance Theory (ESSRT) is one integrated account of the solar system: the planets' orbits, Earth's precession, obliquity, eccentricity and timekeeping, the eclipse geometry and the orbital climate lines come out of one chain, from the historical record to geological time, with nothing tuned per phenomenon — and the chain's deep-time evolution is gated by the rock record.
 
 The physics composed here is standard: Newtonian N-body integration with the first-order relativistic correction, the averaged precession equation, tidal dissipation, secular perturbation theory. What is new is the integration. Because the chain is closed end to end, one input constant can be perturbed and the whole system re-run, which is what turns an integration into a source of testable consequences — and those consequences, at geological time, are the part that can be wrong.
 
 ---
 
-## One Seed, One Clock
+## Two Engines, One Clock
 
 The model has two engines and one clock.
 

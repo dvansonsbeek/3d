@@ -12,7 +12,7 @@
 >
 > **[Preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4)** — the accompanying research paper
 
-One seed, one derived clock and one codebase produce Earth's precession, timekeeping, eclipses and the orbital climate lines together — and the chain's evolution through geological time is gated by the rock record.
+The planets' motion, Earth's precession and timekeeping, the eclipses and the orbital climate lines come out of one chain, from the historical record to geological time, with nothing tuned per phenomenon; the chain's deep-time evolution is gated by the rock record.
 
 **How far in time.** The simulator navigates from the Earth–Moon genesis — the end of the cited Earth–Moon distance history, 4.43 Gyr ago, the Moon at six Earth radii and the day 5.5 hours — to one billion years ahead. That age is one number in uniform time (TT, the clock radiometric ages are in); beside it stand two physical counts — about <!--v:genesisEdgeOrbitsG-->4.431<!--/v--> billion orbits and about <!--v:genesisEdgeSolarDaysT-->2.471<!--/v--> trillion turns of the Earth — and a 365.25-day calendar laid on that day count would print <!--v:genesisEdgeUtCalendarYearsG-->6.76<!--/v--> billion "years", a day count in disguise, not an age. The model is **certified over ±500 Myr** by every gate; beyond that span its values are reproducible, not converged — the obliquity is a band, the first hundred million years run on the composed clock's floor, and the planets' motions are the secular series' extrapolation, not the N-body's ([Deep-Time Implementation](#deep-time-implementation--from-the-moons-genesis-to-the-tidal-lock-asymptote) below).
 
@@ -20,7 +20,7 @@ This repository is the simulator and the model behind the **Expanding Solar Syst
 
 ---
 
-## One Seed, One Clock
+## Two Engines, One Clock
 
 The model has two engines and one clock.
 
