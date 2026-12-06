@@ -912,6 +912,17 @@ Each line names the rule; doc 111 §1.n carries the measurement.
   every (l, b) by the CLASSICAL IAU rotation (0.04″ from the triad's) and
   reads three literature anchors — a disrupted dwarf's tolerance is its own
   size (Sagittarius 0.19° between two centres). (§1.62)
+- **A scale on a frame scales everything mapped THROUGH that frame — a size
+  is not a distance, and a skip rule names what it skips** — the "Planets
+  Size Boost" lives on each body's `rotationAxis.scale` (the camera framing
+  reads it there); the Moon override mapped its geocentric vector to world
+  through `earth.rotationAxis.matrixWorld`, so the Earth–Moon DISTANCE took
+  the Earth's factor (×250 at the slider's end, the Planet Info distance row
+  with it; direction preserved, so no epoch gate saw it), and the Sun, with
+  no `isNotPhysicalObject` flag, grew past 1 AU. The Moon's vector is
+  divided by the frame's world scale before the matrix, the Sun skipped by
+  identity; gate `size-boost` drives the slider through its own pane input
+  (`ESSRT_BOOST_PLANT=1` expects the pre-fix values). (§1.63)
 
 ---
 
@@ -975,7 +986,9 @@ monitor-polling rows) and the `test:snapshot` chain (`chart-export`,
 category —, `reports-export` — the three Reports exporters headless on a
 stubbed SheetJS —, `perihelion-at-sun`, the star-field init alignment, the
 orbit-plane grid at the Sun, the Planet Info eye, the chip-click wake, the
-wobble-centre trace, and `surface-rows` — every Planet Info row of every body
+wobble-centre trace, `size-boost` — the Planets Size Boost driven through its
+own pane input: the Sun never boosted, the placed Moon's distance ≡ the
+model's at every slider value, §1.63 —, and `surface-rows` — every Planet Info row of every body
 and the Predictions panel's live fields at seven epochs to the genesis edge,
 value, unit and class, plan 30's dump kept as a gate — and `sky-of-date`,
 the catalogue sky's referee, purity, fades, regime and counts, §1.48, and since plan 50 the Galaxy from outside's rows — the two frame twins, the fade, the cap, the turn at −100 Myr and −1 Gyr, §1.60). What each row guards and the owner report it was born

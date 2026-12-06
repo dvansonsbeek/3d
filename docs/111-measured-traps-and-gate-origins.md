@@ -3251,6 +3251,12 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 **The rule.** Where a photograph cannot show what is measured, a catalogue layer draws it at its measured place — keyed, pinned, gated, and labelled as a map; an object in both the photograph and the catalogue is drawn once; a literature anchor's tolerance is the object's own size.
 
+### 1.63 A scale on a frame scales everything mapped THROUGH that frame — a size is not a distance, and a skip rule names what it skips
+
+**The case (2026-12-06).** The owner, on the Visualization pane's "Planets Size Boost": "The sun gets boost as well. The Moon gets — besides a size boost — a distance boost as well." Measured on the built bundle by driving the slider through its own Tweakpane text input (no hook set the boost): the Earth–Moon distance of the PLACED meshes went 0.0026987 → 0.6746724 AU at the slider's end — ×250 exactly, the slider's full factor — and back on release; the Moon's Planet Info distance row read the boosted value too (it is derived from the placed meshes). Two causes. (1) `updatePlanetSizes` skips `isNotPhysicalObject` and invisible bodies and scales every other `rotationAxis`; the Sun's literal carries no flag, so the Sun — labelled out by the slider's own name — grew with the planets, its 0.465-unit radius × 250 past 1 AU, over Mercury's and Venus's orbits. (2) The boost lives on each body's `rotationAxis.scale` (the camera-framing reader at two sites depends on that), harmless for a planet whose mesh sits at its rotationAxis origin — only the sphere grows. The Moon is placed differently: the override builds its geocentric vector in `earth.rotationAxis` local coordinates and maps it to world through `earth.rotationAxis.matrixWorld`, which carries the Earth's boost scale — so the Earth–Moon DISTANCE was multiplied by the Earth's size factor, while the Moon's own sphere took its own. Direction was preserved (a uniform scale about the Earth's centre), so the RA/Dec read through the same frame stayed exact and no epoch gate saw it. Fix: the Sun skipped by identity in the loop (not by the helper flag, which other readers interpret); the Moon's vector divided by the Earth frame's OWN scale value before the matrix, so the frame's rotation and translation carry and its scale does not. A first form divided by the matrix's decomposed world scale (`getWorldScale`), which reads 1 ± one ulp from a rotation's column lengths: the placed Moon moved at the double's grain and twelve umbra goldens drifted by 1e-15 to 2e-14 relative (§1.45's class — an exact 1 is the frame's set value, never a decomposition). Gate: `test/browser/size-boost.test.mjs` (§2; the plant expects the pre-fix values).
+
+**The rule.** A scale set on a frame for ONE purpose (a drawn size) is applied to every vector mapped through that frame — translate a distance through a frame's rotation and translation only, or divide its SET scale out (a decomposed scale is 1 ± ulp and moves every ulp-exact golden); a skip rule in a loop over mixed bodies names every body the surface's label excludes, by identity, never by a flag another reader owns; and a readout derived from placed meshes inherits every visual-only transform on them.
+
 ## 2. The browser tier's gates and their origins
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless
@@ -3545,6 +3551,15 @@ The `test:snapshot` chain also carries:
 - **The wobble-centre gate** also pins the Tracing "Wobble" fill (a trace
   needs its parameters set in `updateAllTracesForEpoch`, the ONE place; a
   missing object traces nothing).
+- **`size-boost`** (§1.63) — the Visualization pane's "Planets Size Boost",
+  driven through its own pane input at 0, 1 and back: every planet's
+  rotationAxis scale 1 + t·249 (Mercury, the Earth, the Moon's own sphere),
+  the Sun's 1 at every t, the PLACED Moon's distance from the Earth ≡ the
+  model's distance of date to 1e-9 and the Planet Info distance the same
+  (born from the owner's report "the Sun gets boost as well; the Moon gets a
+  distance boost": the Sun ×250 and the Earth–Moon distance ×250 on the
+  pre-fix build, measured; fail-proven via `ESSRT_BOOST_PLANT=1`, which
+  expects the pre-fix values).
 
 `npm run test:transparency` is the Phase 6 acceptance gate — **green
 (84/84, round-trip bit-exact) since Phase B** and required in CI; red there
@@ -3593,6 +3608,7 @@ points to; each gate's header states its own plant in full):
 |---|---|---|
 | `ESSRT_CAL_PLANT=1` | `test/browser/calendar-conversion.test.mjs` | one expected calendar golden perturbed |
 | `ESSRT_CHART_EXPORT_PLANT=1/2/3` | `test/browser/chart-export.test.mjs` | the PNG width by one pixel / a caption line / one printed figure number |
+| `ESSRT_BOOST_PLANT=1` | `test/browser/size-boost.test.mjs` | the pre-fix behaviour expected — the Sun's scale 250 and the Earth–Moon distance ×250 at the slider's end (§1.63) |
 | `ESSRT_CLIMATE_FORWARD_PLANT=1` | `test/climate-forward-extrema.test.mjs` | the glacial threshold 4.5 → 4.0 ‰ — the registry's published lists part from the module's (§1.52) |
 | `ESSRT_CSV_SMOKE_PLANT=1` | `test/csv-window-smoke.test.mjs` | one expected window-CSV row (the full run and the chain's `check:csv-smoke:short` window alike) |
 | `ESSRT_DT_SLOPE_PLANT=1` | `tools/verify/deltat-slope-basis.js` | +0.43 ms/day on the implied ΔT slope (the historical two-bases split) |

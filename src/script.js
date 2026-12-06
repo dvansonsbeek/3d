@@ -5139,6 +5139,21 @@ if (typeof window !== 'undefined') {
       moon.planetObj.getWorldPosition(P); earth.rotationAxis.getWorldPosition(E);
       return { distAU: moon.distAU, worldDistAU: P.distanceTo(E) / 100, sunDistAU: moon.sunDistAU };
     },
+    // The Planets Size Boost (the Visualization pane): each body's rotationAxis
+    // scale beside the Earth–Moon distance of the PLACED meshes and the model's
+    // own — the gate drives the slider through its pane input and reads this
+    // (doc 111 §1.63: the Sun boosted, the Moon's distance ×250).
+    sizeBoostProbe: () => {
+      const P = new THREE.Vector3(), E = new THREE.Vector3();
+      moon.planetObj.getWorldPosition(P); earth.rotationAxis.getWorldPosition(E);
+      const sc = (/** @type {any} */ b) => (b.rotationAxis ? b.rotationAxis.scale.x : null);
+      return {
+        sliderValue: params.sizeBoost,
+        sunScale: sc(sun), earthScale: sc(earth), moonScale: sc(moon), mercuryScale: sc(mercury),
+        moonWorldDistAU: P.distanceTo(E) / 100, moonDistAU: moon.distAU,
+        moonModelDistAU: moon._meeusDistKm !== undefined ? moon._meeusDistKm / currentAUDistance : null,
+      };
+    },
     // The Sun's readout of the CURRENT frame, no jump (sceneSunRaDecAt jumps
     // itself) — for the traced-and-jumped row (plan 20 §1b.7).
     sunSceneNow: () => ({ raDeg: sun.ra * 180 / Math.PI, decDeg: 90 - sun.dec * 180 / Math.PI, distAU: sun.distAU }),
@@ -29110,7 +29125,10 @@ function jumpToLunarEclipsePreset(idx) {
 }
 
 /**
- * Blow-up slider for the physical planets only.
+ * Blow-up slider for the physical planets only — the Sun excluded (its
+ * 0.465-unit radius × 250 would pass 1 AU and swallow Mercury's and Venus's
+ * orbits; the slider is labelled "Planets", and the Sun carries no
+ * `isNotPhysicalObject` flag, so it is skipped by identity, doc 111 §1.63).
  * Pass a slider value `t` ∈ [0, 1].
  */
 function updatePlanetSizes(t) {
@@ -29120,8 +29138,9 @@ function updatePlanetSizes(t) {
 
   planetObjects.forEach(pd => {
 
-    /* ignore helpers / ghost objects */
+    /* ignore helpers / ghost objects — and the Sun */
     if (pd.isNotPhysicalObject === true || pd.visible === false) return;
+    if (pd === sun) return;
     if (!pd.rotationAxis) return;
 
     /* linear scale from 1 → BOOST */
@@ -35253,6 +35272,14 @@ function updatePositions() {
         SPHERICAL.radius = obj._meeusDistKm * 100 / currentAUDistance;
       }
       _moonVisualCorrection.setFromSpherical(SPHERICAL);
+      // The Earth frame's matrix carries the Planets Size Boost on its scale;
+      // the geocentric vector is a DISTANCE, not a size — divide the scale out
+      // so the boost grows the spheres and never the Earth–Moon distance
+      // (×250 at the slider's end before this line, doc 111 §1.63). The
+      // frame's OWN scale value (set by setScalar; its ancestors are unscaled),
+      // never the matrix's decomposed world scale: that reads 1 ± one ulp and
+      // moved every umbra golden at the double's grain.
+      _moonVisualCorrection.divideScalar(earth.rotationAxis.scale.x);
       _moonVisualCorrection.applyMatrix4(earth.rotationAxis.matrixWorld);          // local → world
       _moonVisualMatrix.copy(obj.pivotObj.parent.matrixWorld).invert();
       _moonVisualCorrection.applyMatrix4(_moonVisualMatrix);                      // world → orbitObj local
