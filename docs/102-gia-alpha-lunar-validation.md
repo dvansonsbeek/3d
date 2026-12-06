@@ -822,358 +822,28 @@ Tested as a ΔT correction and rejected — an asymmetric over-correction; the r
 
 ## The medieval residual — the hypothesis record
 
-Eight hypotheses, Path A (the solar-activity → LOD coupling) and Test 5 (the Jupiter–Saturn–Earth perihelion configuration) were tested on the medieval residual; each verdict is archived with its diagnostics. What survived is the identification of [doc 104](104-millennial-rotation-swing.md) — one aperiodic core–mantle swing — and the stack's boundary stated below.
+Eight hypotheses, Path A (the solar-activity → LOD coupling) and Test 5 (the Jupiter–Saturn–Earth perihelion configuration) were tested on the medieval residual; each verdict is archived with its diagnostics. What survived is the identification of [doc 104](104-millennial-rotation-swing.md) — one aperiodic core–mantle swing — and the stack's boundary (the candidates measured not to fit the Stephenson window; record, [doc 109 §22](109-model-nbody-engine.md)).
 
 ---
 
-## Millennial-scale Bond harmonic at ~1466 years — shipped default-ON as part of the 4-flag stack
-
-After the eight hypothesis tests left the medieval residual characterized
-but not causally explained by any per-observation mechanism, a follow-up
-investigation tested whether the residual could be absorbed by **a single
-millennial-scale harmonic** drawn from the retired unit's integer comb,
-on the scale of hundreds to thousands of
-years. Unlike the Lomb-Scargle test (hypothesis 6) which scanned literature
-periods at arbitrary frequencies, this test restricted candidates to that
-comb — a restriction T5 later measured as empty (any period in the band
-is within 0.03 % of a comb member).
-
-### Finding — a broad Bond-band peak
-
-A full scan of the retired comb across the sub-Milankovitch band (n ∈
-[500, 5000], periods ~500 to ~5000 yr) — run as §14 of the L-5b
-console diagnostic, which now scans 894–5365 yr directly in years (the
-Python twin was deleted at plan 09 step 7e; its
-headline is in [doc 109 §22](109-model-nbody-engine.md)) —
-identifies a **broad peak in the ~1400–1500 yr range** with fit quality
-essentially indistinguishable across n=1817..1863 (all R² 0.974–0.975,
-well within the ~370-yr Fourier resolution of the training window).
-Among the candidates in this band, the divisor label 1830 — passing the retired prime-factor rule, the
-selection filter of the time — is closest to the
-canonical Bond period from paleoclimate (~1470 yr, only 4 yr off):
-
-| Interpretation | Value | Error |
-|---|---:|---:|
-| **74 × Jupiter-Saturn synodic** (74 × 19.853 yr) | 1469.11 yr | 0.22% |
-| 124 × Jupiter orbit (124 × 11.860 yr) | 1470.64 yr | 0.32% |
-| 50 × Saturn orbit (50 × 29.457 yr) | 1472.85 yr | 0.47% |
-| Bond 1997 canonical (paleoclimate) | 1470 yr | 0.28% |
-
-All three planetary interpretations converge on the Bond-scale period; the
-J-S synodic count of 74 anchors it in Charvátová's Solar Inertial Motion
-theory. The divisor label passed the retired prime-factor rule, as Jose5's did.
-**That is a label, not a prediction** (T5): 6 % of the integers in the
-band passed the rule, and the flat Bond band held four of them — the one
-nearest the canonical Bond value was selected. The period is the record's
-and the canonical value's; the comb arithmetic did not predict it.
-
-### Structural significance — three convergent physical mechanisms
-
-The Bond period admits multiple concurrent physical readings, none
-mutually exclusive:
-
-**Reading 1 — Solar Inertial Motion (Charvátová, Wilson, Scafetta)**:
-74 × Jupiter-Saturn synodic aligns with SIM patterns in the Sun's
-barycentric motion. J-S conjunctions modulate the Sun's motion around
-the barycenter, driving solar-activity envelope modulation on
-multi-centennial timescales. The 74× count is a period coincidence at
-the record's resolution (0.22 %), not an arithmetic derivation (T5).
-
-**Reading 2 — Bond cycle / Braun et al. 2005 thermohaline mechanism**:
-the shipped period 1466 yr sits within Bond's published 1470±100 yr
-uncertainty (only 4 yr off the canonical value), consistent with the
-Braun 2005 mechanism where 1500-yr climate variability arises from
-non-linear thermohaline amplification of solar forcing.
-
-**Reading 3 — Jupiter and Saturn orbital multiples**: 124 × Jupiter
-orbit (0.32% error) and 50 × Saturn orbit (0.47% error) both fall
-within the same Fourier-resolved band. These readings tie the observed
-feature to Earth-external planetary orbital mechanics rather than
-Earth-perihelion sub-harmonics.
-
-**Selection-rule note (T5)**: the four divisor labels were selected under
-the prime-factor rule the Sun-longitude harmonic runtime filter enforced
-(the filter and its comb are deleted).
-The T5 null shows a compliant integer sits inside every fitted plateau by
-density alone: the rule selected divisors, it did not predict periods.
-
-### Live integration: shipped default-ON as part of the 4-flag stack
+## The 4-flag millennial stack — the shipped form
 
 The **Option B** ΔT-only correction architecture is the shipped
-implementation: it adds the anchored Bond harmonic to model ΔT
+implementation: it adds the four anchored harmonics to model ΔT
 after the LOD Simpson integration, leaves `meanLodSecondsAtAge`
 pure-physics, and preserves the J2000 LOD anchor at <!--v:usnoLodJ2000-->86,400.0012<!--/v--> s
-exactly.
-
-Bond alone halves the medieval bump peak (−1067 s → −543 s at year 990)
-while leaving the aggregate mean |residual| roughly neutral — its
-ancient trough near year −480 adds to the already-positive ancient BCE
-residuals, cancelling the medieval win at the aggregate level. This
-motivated the companion harmonics (Hallstatt 2430 yr and Jose5 897 yr)
-that absorb signal bands where Bond is off-cycle. With the
-full stack shipped default-ON (4 flags + Core-mantle swing, joint
-world), the L-5b headline reaches <!--v:lunarResidualMinutes-->20.2<!--/v--> min mean |residual| with
+exactly. With the full stack shipped default-ON (4 flags + Core-mantle
+swing, joint world), the L-5b headline reaches <!--v:lunarResidualMinutes-->20.2<!--/v--> min mean |residual| with
 <!--v:lunarEventsBeatingNasa-->116<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> events (<!--v:lunarBeatingNasaPct-->43.4<!--/v-->%) beating NASA's
 Espenak/Meeus polynomial — the numbers reported in the L-5b Result
 section above.
 
-**Philosophical status — the zero-fit claim**: Bond's amplitude
-and phase (shipped: the artifact's cos/sin pair in
-`data/deltaT-4flag-fit.json` — read the values there, never here) come from fitting
-`Stephenson_residual = polynomial_detrend + cos_A · cos(ωy) +
-sin_A · sin(ωy)` at n=1830. The shipped coefficients now come from
-`tools/fit/dt-corrections-fit.js` (Node, cascaded LSQ with the three
-companion cycles — the ΔT re-close in `tools/fit/README.md`) and are
-persisted to `data/deltaT-4flag-fit.json`, the sole source of truth
-for the runtime constants. Enabling this in the live
-model **VIOLATES the paper's original "no coefficients fitted to
-eclipse data at any stage" claim**. This is a deliberate design
-decision reflected in the code. The
-PERIOD 1466 yr is the canonical Bond value as the record resolves it
-(T5); the amplitude/phase remain fit-derived.
-
-Two paths to amplitude and phase from independent physics:
-
-1. **Independent paleoclimate calibration**: fit amplitude and phase
-   to Bond 1997 IRD record, Braun 2005 thermohaline reconstruction,
-   or equivalent — coefficients then come from independent physics.
-2. **Predictive test of a specific mechanism** — e.g., derive
-   amplitude from a SIM-driven solar activity model calibrated on
-   satellite-era data — then test the predicted amplitude against
-   the eclipse residual.
-
-Until either path yields amplitude/phase from independent physics,
-the shipped default-ON toggle is the research-ready configuration
-that's been empirically A/B tested; the OFF state remains one flag-flip
-away for baseline measurement without the stack.
-
-### Scientific status
-
-**The 1466-yr period is the canonical Bond period** (the former divisor 1830,
-a selection record; 74 × J-S synodic to 0.22 % is a coincidence at this resolution —
-T5). Empirical confirmation of the oscillation against the historical
-eclipse record is decisive: the Stephenson − model residual is well-fit
-by a single harmonic at this period (R² = 0.975 in-sample, R²_test =
-0.97 cross-validated on CE→BCE prediction; random single lines score
-lower — T5: mean 0.68, 95th percentile 0.957 for log-uniform periods in
-the band; the older uniform-integer control gave 0.48). The signal is
-real and period-specific.
-
-**The Bond-scale 1450-yr period is well-documented in paleoclimate**
-(Bond et al. 2001 in North Atlantic ice-rafted debris; Schulz 2002 /
-Bond compilations in Greenland and tropical Andes ice cores; Tarim Basin
-loess). **Its statistical significance is contested** (Schulz 2002
-noted the spectral peak comes from only 3 D-O events; Roe 2022 J.
-Climate challenged the multiple-comparison correction). **Its mechanism
-is unresolved** in mainstream literature (solar amplification, thermohaline
-oscillation, stochastic resonance, and astronomical/orbital forcing all
-have proponents).
-
-Our finding: the Bond-scale cycle is present in the historical
-Earth-rotation record — a single ~1.5-kyr line beats random single lines
-in the ΔT residual at p = 0.009 (T5). This is the first identification
-(to our knowledge) of the Bond-scale cycle in the Earth-rotation
-observational record. The 74 × Jupiter-Saturn synodic reading (0.22 %)
-is a period coincidence at this resolution, not a derivation.
-
-The **live integration** ships alongside three companion millennial
-harmonics (Hallstatt, Jose5, Jose4) — see next section for the
-empirical validation that motivated the full 4-flag stack.
-
----
-
-## Companion millennial harmonics: Hallstatt (2430 yr), Jose5 (897 yr), and Jose4 (716 yr)
-
-After Bond, three further millennial periods were investigated as
-companion ΔT corrections. All four shipped periods were selected under
-the retired prime-factor rule — a selection filter, not a prediction
-(T5). Each corresponds to established sub-Milankovitch cycles in
-independent paleoclimate proxies.
-
-The four-cycle stack (Bond + Hallstatt + Jose5 + Jose4) is shipped
-default-ON in `src/script.js`, with each individually toggleable. The
-prime-factor rule, enforced at the time in the Sun-longitude
-runtime filter (deleted with the comb at plan 09), was the
-selection filter; T5 measured it as
-carrying no information about the periods.
-
-### Hallstatt harmonic (~2430 yr) — solar-activity coupling
-
-**Period 2429.83 yr** (a fitted period stated in years; its former divisor
-label is a selection record — T5).
-
-**Physical interpretation**: matches the well-established **Hallstatt
-cycle** (~2200–2500 yr) in cosmogenic isotope records
-([Damon & Sonett 1991](https://www.google.com/search?q=Damon+Sonett+1991+14C+solar+cycle);
-[Vasiliev & Dergachev 2002](https://www.google.com/search?q=Vasiliev+Dergachev+2002+Hallstatt);
-[Steinhilber et al. 2012 PNAS](https://www.pnas.org/doi/10.1073/pnas.1118965109)).
-Mechanism: long-term solar-activity modulation coupling into Earth
-rotation via atmospheric mass distribution response to solar UV/EUV
-variability.
-
-**Empirical validation across three independent paleoclimate proxies**:
-
-| Proxy | Duration | Empirical peak | Peak R² | Shipped 2430-yr R² |
-|---|---:|---:|---:|---:|
-| Steinhilber 2012 ¹⁰Be solar Φ | 9.4 kyr | 2293 yr | 0.077 | 0.058 (75% of peak) |
-| Bereiter 2015 EPICA CO₂ | 800 kyr | 2404 yr | 0.043 | 0.037 (86% of peak) |
-| Cheng 2016 speleothem δ¹⁸O | 640 kyr | (no peak) | <0.001 | <0.001 (null) |
-
-**Two of three proxies show consistent Hallstatt-band signal near the
-shipped 2430-yr period.** The Cheng speleothem null
-result is attributed to monsoon δ¹⁸O being dominated by orbital-scale
-forcing at 640 kyr, obscuring the weaker solar-activity signal.
-
-**Amplitude — 80 s constrained**: the shipped joint fit's anchored
-quad-fit free amplitude for Hallstatt is 100.73 s
-(`shipped_coefficients.hallstatt.target_amp_source` in
-`data/deltaT-4flag-fit.json`). Physical prior for solar-activity → ΔT
-coupling is ~30–100 s. Shipped amplitude is 80 s (moderate constraint
-balancing observation against physical prior); phase preserved from the
-joint fit and scaled proportionally.
-
-**Research infrastructure**:
-- the three Hallstatt proxy tests (Steinhilber solar Φ, the Cheng 640-kyr null, the EPICA 800-kyr CO₂ record) and the Bond + Hallstatt pair joint fit — scripts and artifacts deleted at plan 09 step 7e; headline numbers in [doc 109 §22](109-model-nbody-engine.md)
-- `HALLSTATT_DT_CORRECTION_ENABLED` flag in `src/script.js` (default `true`)
-- the Hallstatt ΔT-correction toggle console-test button
-
-### Jose5 harmonic (~897 yr, 5×Jose) — planetary resonance
-
-**Period 897.47 yr** (a fitted period stated in years; its former divisor
-label is a selection record — T5).
-
-**Physical interpretation**: closest match to **5 × Jose period**
-(5 × 179 yr = 895 yr, offset 0.28%). The Jose cycle (Charvátová 2000)
-is a well-established solar inertial motion period linked to
-Jupiter-Uranus dynamics. Alternative: 45 × Jupiter-Saturn synodic
-(45 × 19.85 yr = 893 yr, offset 0.45%).
-
-**Empirical validation via L-5b Section 14** (with Bond only ON,
-before Hallstatt or Jose5 were shipped):
-
-| Divisor range | Period range | Amp | ΔR² |
-|---:|---:|---:|---:|
-| **divisors 2991..3000** | **894–897 yr** | **~70 s** | **0.0026** (top of scan) |
-
-This was the strongest remaining signal in the divisor scan of the lunar
-eclipse residual after Bond correction. All top-10 divisors in
-Section 14 fell in the 894–897 yr band; the choice n=2989 is
-essentially at the empirical peak.
-
-**Verification — Jose5 absorbs its designed signal**: after Jose5
-was activated in the 3-flag stack, the L-5b Section 14 top peak
-migrated from 897 yr (Jose5's target) to 1090 yr — confirming Jose5
-successfully absorbed the 897 yr band. This is the empirical
-signature we would expect from a correctly-tuned harmonic.
-
-**Amplitude — 50 s constrained**: the shipped joint fit's anchored
-quad-fit free amplitude for Jose5 is 86.44 s
-(`shipped_coefficients.jose5.target_amp_source` in
-`data/deltaT-4flag-fit.json`). Shipped amplitude is 50 s (conservative
-constraint to minimize inter-cycle collinearity when all flags
-are simultaneously enabled); phase preserved from the joint fit.
-
-**Research infrastructure**:
-- the Bond + Hallstatt + Jose5 triple joint fit — script and artifact deleted at plan 09 step 7e; record in [doc 109 §22](109-model-nbody-engine.md)
-- `JOSE5_DT_CORRECTION_ENABLED` flag in `src/script.js` (default `true`)
-- the Jose5 ΔT-correction toggle console-test button
-
-### Jose4 harmonic (~716 yr, 4×Jose) — cross-archive coherent
-
-**Period 715.53 yr** (a fitted period stated in years; its former divisor
-label is a selection record — T5, the same family as Hallstatt).
-
-**Physical interpretation**: closest match to **4 × Jose period**
-(4 × 178.735 yr = 714.94 yr, offset **0.083%** — the tightest period
-match of any candidate in the 600–800 yr band, tighter than Bond's
-0.22% match to 74×J-S synodic). Same SIM/Jose family as Jose5 (5×Jose,
-897 yr).
-Structurally degenerate with Bond/2 ≈ 733 yr at ~2.5% level, but the
-4×Jose anchor is 30× tighter so the shipped interpretation attributes
-the signal to the SIM family.
-
-**Empirical identification — cross-archive coherence test**:
-The universal cross-archive scan (deleted at plan 09 step 7e; record in
-[doc 109 §22](109-model-nbody-engine.md)) enumerated all
-rule-compliant divisors of the retired comb in a period band and fitted each against multiple
-paleoclimate archives simultaneously (Steinhilber ¹⁰Be solar Φ,
-Stephenson ΔT, Cheng speleothem δ¹⁸O, EPICA CO2, LR04 δ¹⁸O). Jose4
-was the top-ranked candidate in the 600–800 yr band by cross-dataset
-significance:
-
-| Proxy | Duration | Amp | Perm-95 threshold | Significant? |
-|---|---:|---:|---:|:---:|
-| Steinhilber ¹⁰Be solar Φ | 9.4 kyr | 41.7 MV | 24.1 MV | ✓ |
-| EPICA CO2 | 800 kyr | 11.4 ppm | 2.5 ppm | ✓ |
-| Stephenson ΔT | 2.7 kyr | 72.6 s | 393 s | (resolution-limited, not null) |
-| Cheng speleothem | 640 kyr | 0.043 ‰ | 0.049 ‰ | · |
-
-**Two independent archives** (solar activity + climate CO2) both light
-up at exactly the 4×Jose divisor. The ~54° phase offset between them
-(~107 yr at 716-yr period) is consistent with the expected CO2 lag
-behind solar forcing. Within the Jose-family preset scan (2×–8× Jose),
-4×Jose is UNIQUELY strong — the only Jose multiple with cross-archive
-significance in both solar AND climate archives.
-
-**Amplitude — 50 s shipped**: the current 4-cycle joint fit (Bond +
-Hallstatt + Jose5 + Jose4) gives Jose4 free-fit amplitude 47.1 s;
-the shipped artifact carries 50 s at the fitted phase
-(`data/deltaT-4flag-fit.json` — read the phase there, never here). Note the stage_* RMS metrics do NOT
-rank the stages (Stage C rms_post 19.7 s vs Stage D 21.2 s — the
-doc-105 trap: they are fit-internal residuals, not comparable model
-quality); Jose4 earns its place via the L-5b MWP improvement below,
-not via stage RMS.
-In L-5b: global RMS essentially unchanged (1625 → 1629 s, +4 s neutral),
-but MWP peak improved from **−638 s @ year 990** (3-flag) to
-**−580 s @ year 1000** (4-flag) — a ~58 s reduction of the medieval
-bump at the target year.
-
-**Cap shipping logic**: amplitudes above the physical prior are scaled
-DOWN preserving phase (Hallstatt 100.73 s → 80 s cap; Jose5 86.44 s → 50 s
-cap; Jose4 ships unconstrained at its free-fit 47.06 s, below the 50-s prior —
-each cycle's `target_amp_source` in `data/deltaT-4flag-fit.json`). This prevents inflating a modest empirically-found
-signal above what the joint fit actually finds.
-
-**Research infrastructure**:
-- the universal cross-archive scan and its outputs — deleted at plan 09 step 7e; record in [doc 109 §22](109-model-nbody-engine.md)
-- `data/deltaT-4flag-fit.json` — 4-cycle joint fit output
-- `JOSE4_DT_CORRECTION_ENABLED` flag in `src/script.js` (default `true`)
-- the Jose4 ΔT-correction toggle console-test button
-
-### The stack's boundary — why four flags and not more
-
-Three further candidates (same selection filter) with genuine cross-archive
-evidence are measured NOT to fit the 2.7-kyr Stephenson window and do
-not ship — the record that the 4-flag stack sits at the empirical limit:
-
-- **Eddy (999 yr; 0.05% match to the Eddy solar-minimum
-  cycle)** — cross-archive coherent (Steinhilber Φ + EPICA CO₂), but the
-  5-cycle joint fit shows significant collinearity (Bond amplitude
-  375 → 646 s) and the L-5b outcome regresses the ancient BCE window
-  (~70–86 s per century) for a late-medieval gain. Empirically real,
-  unfittable against this window.
-- **Emp862 (862 yr; no named-cycle mapping)** — the
-  strongest cross-archive evidence of any candidate (three archives),
-  but the 6-cycle joint fit is **rank-deficient** (amplitudes inflate
-  20–700×; the Eddy–Emp862 beat period ~6,255 yr is unresolvable by the
-  window). A different fitting target (multi-archive joint fit) could
-  revisit it.
-- **Jupiter92 (1090 yr)** — identified by residual
-  peak-hunting, not cross-archive scan; measured to **cannibalize Bond
-  signal** rather than add independent variance (Bond's own ΔR² halves
-  under it), and neither tested phase improves any L-5b metric.
-
-The artifacts for all three (the scan outputs, the quad fit, the Jupiter-92
-isolated refit) were deleted at plan 09 step 7e — their headline numbers are
-in [doc 109 §22](109-model-nbody-engine.md), git history
-carries the files, and the CONFIG rollback notes stay in the fit tool. The shared rule they establish: empirical
-coherence in paleoclimate records is necessary but not sufficient — a
-shipped cycle must also be numerically well-conditioned against the
-Stephenson window and add independent variance.
-
-## The residual drift — superseded by the joint world
-
-The four diagnostics (§14–17) that decomposed the pre-joint-world residual drift — the period scan, the J2000 LOD anchor, the secular-rate mismatch, the polynomial + dual-harmonic split — are archived. In the joint world the anchor drift is 6.7 μs/day and the rate-equivalent 0.010 ms/cy ([doc 104](104-millennial-rotation-swing.md) §8).
+The periods' identification is [doc 105](105-dt-stack-flag-audit.md)'s
+— the Jupiter–Saturn / Jose dictionary hypothesis was tested there and
+falsified on this record (plan 41), and the stack's in-sample and
+withheld-era standing is its §§3–4 — while the comb-era companion-cycle
+selection, its paleoclimate-proxy tests, the amplitude caps and the three
+candidates that did not ship are the record, [doc 109 §22](109-model-nbody-engine.md).
 
 ---
 
@@ -1411,7 +1081,7 @@ What we are NOT claiming:
 3. **Medieval residual** (years 800-1300, model overshoots by
    ~20 min under α(t) alone) is a residual signal that the model's
    α(t) does not fully capture. This has been decomposed in detail
-   (see "Companion millennial harmonics") into four millennial harmonics (Bond 1466 yr, Hallstatt
+   (the stack's audit is [doc 105](105-dt-stack-flag-audit.md), its selection record doc 109 §22) into four millennial harmonics (Bond 1466 yr, Hallstatt
    2430 yr, Jose5 897 yr, Jose4 716 yr), plus the Core-mantle swing (the millennial
    episode, rate-equivalent <!--v:dLodDtResonatorJ2000-->+0.01<!--/v--> ms/cy at J2000 — doc 104), plus
    observation noise. The stack + swing are shipped default-ON,
@@ -1461,9 +1131,9 @@ The natural extensions, in order from most to least defensible:
    against Steinhilber ¹⁰Be, Jose5/Jose4 against SIM-driven solar
    activity) is still open. Once every amplitude/phase is anchored to
    an independent proxy, the paper's original zero-eclipse-fitting
-   claim is fully restored. See § "Millennial-scale Bond harmonic" and
-   § "Companion millennial harmonics" for the fit +
-   cross-validation details.
+   claim is fully restored. The stack's cross-validation is
+   [doc 105](105-dt-stack-flag-audit.md); its selection record is
+   [doc 109 §22](109-model-nbody-engine.md).
 
 2. **Time-variable mantle-core coupling**. The MC null result above
    shows the modern Holme rate is era-specific. A multi-period or
