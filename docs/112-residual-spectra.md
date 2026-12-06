@@ -12,8 +12,8 @@ axis and gated end to end. Its gates read each residual against a tolerance; non
 the residuals' SPECTRA. This document is the record of that sweep (holisticuniverse plan 32): every
 residual series the model produces against an external record, through one spectral harness, with
 a pre-registered decision rule — *a line with no external physics standing in two independent
-series reopens the theory; none, and the framework stands as what it is, the next model input
-being a cited ocean-dissipation history.* Every number in the tables is written by
+series reopens the theory; none, and the framework stands as what it is* (the cited
+ocean-dissipation history the plan named as the next input: §10). Every number in the tables is written by
 `tools/docs/render-doc112-tables.mjs` from the governed artifact `data/residual-spectrum-sweep.json`
 (`tools/explore/residual-spectra/write-sweep.mjs --write`); the numbers in the prose are the
 registry's (`tools/docs/model-values.mjs`, the `residualSweep*`, `lunarCanon*`, `cardinalGate*`,
@@ -461,12 +461,12 @@ external physics — the cited dissipation history the decision names as the nex
 
 Series 3 is the 45 anchors of `data/paleo-validation-anchors.json` against the chain through the
 gate's own predictors, the eleven rows published as ranges entering at their midpoints. Nothing
-periodic stands (a 45-point floor sits near the whole variance). The Moon-distance rows read 7–9 %
-inside the smoothed history at 300, 400 and 500 Ma and one percent outside it at 650 Ma: an
-interval with edges — the Pangaea dissipation episode — not a period. Hypothesis 3 is confirmed.
-(Plan 34 re-read those three rows at their source: they carried a ~5 R⊕ transcription error, and
-against Wu's published curve the model sits inside every band — the "interval" was the error's
-edges; what remains is a ~0.3 R⊕ timing difference at 250–325 Ma. Doc 111 §1.50.)
+periodic stands (a 45-point floor sits near the whole variance), and the Moon-distance rows sit
+inside Wu's published bands at 300, 400 and 500 Ma: the 7–9 % "Pangaea interval" the sweep first
+read there was a ~5 R⊕ transcription error in those three rows, corrected at its source
+(doc 111 §1.50); what remains is a ~0.3 R⊕ timing difference at 250–325 Ma. Hypothesis 3 — an
+interval with edges, not a period — rested on the error's edges: no period stands, and no interval
+either.
 
 ## 10. The decision
 
@@ -495,10 +495,11 @@ add. It was the completion L′ already had, extended to ϖ and Ω: a bounded, t
 secular − channel curvature difference through s_ϖ and s_Ω, zero through T² by construction
 (`lpSecularCompletion`'s class), built in the follow-up's step B and gated as L′'s was — the
 dense DE441 comparison — and by the canon's dynamical-time residual by era with the definition
-term removed (the third instrument above): the line is gone from the shipped series. The next
-model input is a cited ocean-dissipation history that depends on the continental configuration —
-it addresses the paleo interval (§9), the La2004 precession-rate difference (§8) and the
-Mesoproterozoic step in one input. The four instrument findings are the sweep's practical yield,
+term removed (the third instrument above): the line is gone from the shipped series. Of the three
+things the sweep named for a cited ocean-dissipation history as the next input, the paleo rows
+carry no interval (§9; doc 111 §1.50) and the La2004 precession-rate difference is attributed to
+the solar tide's braking in La2004's spin history (§8); the Mesoproterozoic gap stands as the open
+discrepancy ([doc 106](106-deep-time-validation-dossier.md) §D). The four instrument findings are the sweep's practical yield,
 each a bounded change the owner decides: the Jose pair (§3) is a labelled hypothesis the record
 does not support as a line; the Sun tier's whitelist (§5) can carry the two lunar sidebands and
 arguments of date; the swap gate's cardinal crossing (§6) should remove the wobble before

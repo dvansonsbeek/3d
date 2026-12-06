@@ -117,7 +117,7 @@ T_S       = yearLengthRef.siderealYear = 365.256363004 days // the IAU sidereal 
 LOD       = yearLengthRef.solarDay    = 86,400 s          // the SI day ω₀
 ```
 
-Since plan 09 the chain runs on the inputs themselves. *Record:* the retired era device fed it values derived through its fitted unit — a month quantized to an integer count per eight units (27.32166241 d), a sidereal year from its rounded tropical-year input and precession identity (365.25636437 d) and a day of 86,399.99968 s — each sub-ppm off the IAU value; the GM results below moved in their last printed digit.
+The chain runs on the inputs themselves.
 
 ### Computation
 
@@ -160,14 +160,13 @@ The exact factor (using the cube `(1 + Δa/a_M)³` rather than the linear approx
 ## Precision vs Reference Values
 
 The chain above is the model's own: `createModel().massChain` publishes every
-step (physics 22.1.0), and the registry carries them as keys — Δa
+step, and the registry carries them as keys — Δa
 <!--v:moonKeplerSolarTidalShiftKm-->349.37<!--/v--> km, the corrected
 distance <!--v:moonKeplerCorrectedDistanceKm-->384,748.44<!--/v--> km,
 G(M_E + M_M) <!--v:gmEarthMoonSystemModelKm3S2-->403,504.75<!--/v--> km³/s²,
 m = <!--v:moonKeplerLunarSmallParameter-->0.07480133<!--/v-->,
 μ = <!--v:moonKeplerMassFraction-->0.01215058<!--/v-->. The code block above
-states the formulas; every number sits in a value tag (the worked numbers it
-used to carry were hand-recomputed at v24.0 and are gone), and the table below
+states the formulas; every number sits in a value tag, and the table below
 is live.
 
 | Quantity | Model | JPL DE440 reference (Park et al. 2021) | Residual |
@@ -328,7 +327,7 @@ Both correction terms exist for every system; the only question is which dominat
 
 The universal formula assumes published `(a, T)` are **observational averages** (mean elements). For sources that publish **osculating** (Kepler-effective) elements at a specific epoch, the J2 correction is already absorbed into `a`, and bare Kepler returns GM_true directly — JPL Horizons publishes osculating elements for major moons, which is why some Galilean residuals are unusually small with bare Kepler alone. When in doubt, applying the J2 correction to mean elements over-corrects; not applying it to osculating elements under-corrects. The 50-475 ppm spreads in the tables above reflect this ambiguity plus genuine observational precision floors.
 
-**Mercury and Venus** have no moons → no `(a_M, T_M)` to plug into Kepler. Their mass ratios (`MASS_RATIO_SUN_MERCURY = 6,023,657.94`, `MASS_RATIO_SUN_VENUS = 408,523.72`) come exclusively from **spacecraft trajectory perturbations** (Mariner 10, MESSENGER, Venera, Magellan). This is a fundamental observational limit — no closed-form orbital derivation exists for planets without natural satellites.
+**Mercury and Venus** have no moons → no `(a_M, T_M)` to plug into Kepler. Their mass ratios (`MASS_RATIO_SUN_MERCURY_SYSTEM = 6,023,657.94`, `MASS_RATIO_SUN_VENUS_SYSTEM = 408,523.72`) come exclusively from **spacecraft trajectory perturbations** (Mariner 10, MESSENGER, Venera, Magellan). This is a fundamental observational limit — no closed-form orbital derivation exists for planets without natural satellites.
 
 ## Origins and Prior Work
 

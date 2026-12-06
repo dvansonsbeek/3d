@@ -7,13 +7,13 @@ status: current
 
 # Constants Reference
 
-This document is the **single source of truth** for all constants used in the ESSRT simulation. Other documents should reference this document rather than duplicating values.
+This document is the reference tabulation of the constants used in the ESSRT simulation; their ONE home is the generated constants module of `@essrt/physics` (§ Code organization). Other documents should reference this document rather than duplicating values.
 
-> **Synchronized with `tools/lib/constants.js`** — the frontmatter `coefficients` hash records the exact coefficient state this doc tracks.
+> **Synchronized with the generated constants module** — the frontmatter `coefficients` hash records the exact coefficient state this doc tracks.
 
 ### Code organization
 
-The constants have ONE home: the generated module of `@essrt/physics` (`DEFAULT_CONSTANTS`, `REFERENCE_DATA`, `FITTED_COEFFICIENTS` — `npm run constants:generate` from the JSON inputs under `public/input/` and the fit artifacts under `data/`; `npm run test:constants` fails if stale). `src/script.js` binds them in four banners — A (the scene epoch and the research toggles), C (astro references), F (display-only literals), B (fitted coefficients) — and `tools/lib/constants.js` keeps its export names while re-sourcing every value from the package's one-home helpers (plan 13).
+The constants have ONE home: the generated module of `@essrt/physics` (`DEFAULT_CONSTANTS` and `REFERENCE_DATA` in `constants/generated.js`, `FITTED_COEFFICIENTS` in `constants/coefficients.js` — `npm run constants:generate` from the JSON inputs under `public/input/` and the fit artifacts under `data/`; `npm run test:constants` fails if stale). `src/script.js` imports them (`DEFAULT_CONSTANTS as K`, `REFERENCE_DATA as R`, `FITTED_COEFFICIENTS as FIT`), and `tools/lib/constants.js` keeps its export names while re-sourcing every value from the package's one-home helpers.
 
 ### How other documents should reference constants
 
@@ -26,10 +26,7 @@ The constants have ONE home: the generated module of `@essrt/physics` (`DEFAULT_
 
 ### ESSRT epoch dependence — most tabulated values are J2000-anchored
 
-Per the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-system-resonance-theory.md), the model has two distinct categories of "constants":
-
-- **Physical periods** — dynamical values of the model's own motions (the composed precession clock, the N-body series' modes and beats); the climate formula rides the engine's own orbital lines. There are no device integers.
-- **Epoch-dependent periods, lengths, and seconds-values** — these evolve at deep time: the spin-tier periods with the composed lunisolar precession clock, the orbital periods with the solar-mass history. **Most numeric values tabulated below** (sidereal year = 365.25636 days; LOD = 86,400 s; Moon distance = 384,399 km; planet orbital periods in years; etc.) are **J2000-epoch values** — the model's primary calibration anchor. They apply to the modern era; for deep-time / future-projection work, use the epoch-dependent helpers in `src/script.js`:
+**Most numeric values tabulated below** (sidereal year = 365.25636 days; LOD = 86,400 s; Moon distance = 384,399 km; planet orbital periods in years; etc.) are **J2000-epoch values** — the model's primary calibration anchor. At deep time they evolve: the spin-tier periods with the composed lunisolar precession clock, the orbital periods with the solar-mass history. The two drivers and the derivation chain from `t_Ma` are stated in [Doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md); the chain's ONE home is `@essrt/physics/deltat/deep-time-chain` (`createDeepTimeChain`; `tools/lib/deep-time.js` and the package model are its consumers). For deep-time / future-projection work, use the epoch-dependent helpers:
 
 | J2000-anchored constant in this doc | Epoch-dependent helper (accepts `t_Ma` argument) |
 |---|---|
@@ -40,9 +37,7 @@ Per the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-sy
 | Planet orbital periods (Part 4 `orbitalPeriodInputDays`) | `meanPlanetOrbitalPeriodAtAge(t_Ma, T_p_J2000_s)` |
 | α(t) GIA correction → ΔT | `meanDeltaTSecondsAtAge(t_Ma)` |
 
-The clocks evolve under two physically independent drivers: **Driver 1** = Earth-Moon tidal evolution (LOD grows, Moon recedes; the composed lunisolar precession period T_p(t) follows it); **Driver 2** = solar mass loss (every planet's orbit slowly expands via Kepler's 3rd law). At Devonian (380 Ma) T_p ≈ <!--v:axialPrecAtDevonian-->21,244<!--/v--> yr; at +200 Myr T_p ≈ <!--v:axialPrecAt200MyrFuture-->28,310<!--/v--> yr. (The fitted unit that once scaled with it left the model at plan 09; the device wheels that carried its periods as a J2000 pose were deleted at plan 11.)
-
-For the canonical derivation chain from `t_Ma` through LOD, the composed precession period, AU, M_Sun, Kepler year, Moon distance, Moon period, anomalistic year, stellar/sidereal days, and planet orbital + synodic periods, see [Doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) and the `mean*AtAge` family — ONE home since plan 13 B2, `@essrt/physics/deltat/deep-time-chain` (`createDeepTimeChain`; `tools/lib/deep-time.js` and the package model are its consumers). (The per-planet integer-label tabulation on the anchor's eight-unit interval is archived.)
+At Devonian (380 Ma) T_p ≈ <!--v:axialPrecAtDevonian-->21,244<!--/v--> yr; at +200 Myr T_p ≈ <!--v:axialPrecAt200MyrFuture-->28,310<!--/v--> yr.
 
 ---
 
@@ -52,9 +47,7 @@ For the canonical derivation chain from `t_Ma` through LOD, the composed precess
 engines, and its numbers fall into three ledgers. No single "N free
 parameters" headline is published — the ledgers are the accounting. Other
 documents (and the simulator's About panel) should reference this section
-rather than carrying their own counts. (The former "6 DOF / Config #7"
-accounting is retired; [doc 109](109-model-nbody-engine.md)
-is the evidence record, and git history carries the old section.)
+rather than carrying their own counts.
 
 ### Ledger 1 — the orbital dynamics engine's inputs (the planets — cited, not fitted)
 
@@ -75,9 +68,8 @@ not parameters.
 
 **Earth's published orbit rides this ledger.** e(t), the inclination and
 node, ϖ of date and the obliquity hybrid derive from the same N-body seed,
-the IAU 2006 J2000 obliquity (the hybrid's initial condition, plan 06 S3b)
-and the precession anchor p_A (Ledger 2). None of the K-device scaffold's
-pose constants enter them.
+the IAU 2006 J2000 obliquity (the hybrid's initial condition)
+and the precession anchor p_A (Ledger 2).
 
 ### Ledger 2 — the lunisolar precession channel (Earth's spin & time)
 
@@ -88,7 +80,7 @@ behind fail-proven gates. None is a free parameter:
 |---|---|---|---|
 | Precession anchor p₀ | cited input | <!--v:axialPrecExact-->25,771.58<!--/v--> yr | 1,296,000 / p_A with p_A the IAU 2006 general precession in longitude, 50.28796195 ″/yr (`generalPrecessionJ2000_arcsecPerYr`; plan 09). The deep-time rate composes ψ̇(t) = [ω(t)/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M(t))³] |
 | Solar torque share f_S | derived at runtime | <!--v:earthPrecSolarShareJ2000Pct-->31.6<!--/v--> % | GM☉, the lunar constants and the J2000 obliquity (`precession-composed` `computeSolarTorqueShare`) |
-| Lunar recession history | CITED INPUT + the LLR slope, paleo-TESTED | `data/astrogeo22-earth-moon.json` (the shape), `alpha1PerMa` (the J2000 slope) | plan 12 option A: the Earth–Moon distance history is Farhat, Auclair-Desrotour, Boué & Laskar 2022's published solution (the AstroGeo22 ephemeris, 0–4,429 Ma), read as the ratio a(t)/a(0) on the model's observed J2000 distance; the J2000 slope is the LLR rate <!--v:modernLLRRecessionCmYr-->3.82<!--/v--> cm/yr (Dickey 1994 / Chapront 2002, cited). Nothing is fitted to the rock record: the 45-anchor paleo gate tests the derived day length, distance and precession on it, every band naming its cause (the former quartic's α₃/α₄ and the rock-fitted regime knots are deleted) |
+| Lunar recession history | CITED INPUT + the LLR slope, paleo-TESTED | `data/astrogeo22-earth-moon.json` (the shape), `alpha1PerMa` (the J2000 slope) | plan 12 option A: the Earth–Moon distance history is Farhat, Auclair-Desrotour, Boué & Laskar 2022's published solution (the AstroGeo22 ephemeris, 0–4,429 Ma), read as the ratio a(t)/a(0) on the model's observed J2000 distance; the J2000 slope is the LLR rate <!--v:modernLLRRecessionCmYr-->3.82<!--/v--> cm/yr (Dickey 1994 / Chapront 2002, cited). Nothing is fitted to the rock record: the 45-anchor paleo gate tests the derived day length, distance and precession on it, every band naming its cause |
 | GIA channel | k derived, τ measured | τ = <!--v:alphaGiaRelaxationKyr-->6<!--/v--> kyr | the polar moment's lagged response to the climate formula's L1 ice proxy: k derived at runtime from the Cox & Chao 2002 dJ₂/dt; τ measured against the historical ΔT record through the joint fitter (plan 06 D7) |
 | Oblateness of date | cited + derived | dJ₂/dt = <!--v:j2RateJ2000Per1e11Yr-->−2.7<!--/v--> ×10⁻¹¹ /yr (`j2RateJ2000PerYr`), J₂ = `earthJ2` | the OBSERVED satellite rate (Cox & Chao 2002) scales the GIA channel's second observable, J₂(t)/J₂₀ (`climate/l1-orbital` `j2RatioAt`) — the precession rate is proportional to the dynamical ellipticity, so the spin integration multiplies it into the rate of date. Stored as its own input: the precession side is anchored on the observation, independent of the J₂→α conversion of the length-of-day side |
 | Solar torque of date | derived at runtime | 1 + f_S·([(1 − e²)/(1 − e₀²)]^(−3/2) − 1) | the solar share's own (1 − e²)^(−3/2) evaluated at the one-source eccentricity of date (`earth/deep-orbital-history`); +<!--v:precOfDateSolarTorqueMeanLastMyrPct-->0.032<!--/v--> % on the million-year mean |
@@ -134,7 +126,7 @@ About → Model Identity) are the shipped `data/` fits that
 `tools/constants/generate.mjs` embeds: the ΔT stack (`DT_STACK`), the
 core-mantle resonator (`DT_RESONATOR`) and the climate formula
 (`CLIMATE_FORMULA_COEFFS`); beside them sit the literature Meeus lunar term
-tables and the frozen balance-search record. The GIA τ is
+tables. The GIA τ is
 the banked fitted record `data/deep-time-fitted.json` (the distance history
 is the cited input above; the deep-time block of the constants is ASSEMBLED
 from it, from astro-reference's LLR α₁ and Cox & Chao block, and from the ΔT
@@ -153,7 +145,7 @@ The 28 Earth/Sun/Moon reference values from astronomical observations (IAU,
 JPL, Meeus) used to anchor the model, tabulated below. The **per-planet**
 calibration inputs (J2000 orbital elements, orbital periods, mass ratios,
 axial tilts) are tabulated in [Part 3 — External Reference Values](#part-3--external-reference-values)
-and [Part 4 — Tuned/Optimized Parameters](#part-4--tunedoptimized-parameters);
+and [Part 4 — Period inputs and the node sets](#part-4--period-inputs-and-the-node-sets);
 they anchor per-planet geometry but carry no model freedom.
 
 | Parameter | Variable | Value |
@@ -166,7 +158,7 @@ they anchor per-planet geometry but carry no model freedom.
 | Earth incl. (J2000) | `earthInclinationJ2000_deg` | <!--v:earthInclJ2000-->1.57869<!--/v-->° |
 | Eccentricity (J2000) | `eccentricityJ2000` | <!--v:j2000Eccentricity-->0.01671022<!--/v--> — the IAU/Standish MEAN element; the series' secular element at J2000 is <!--v:earthSeriesEccJ2000-->0.01670835<!--/v-->, <!--v:earthConventionGapEcc-->1.9e-6<!--/v--> lower (two conventions) |
 | Sidereal year (J2000) | `siderealYearJ2000` | <!--v:siderealYearInputDays-->365.256363004<!--/v--> days |
-| Tropical year mean (J2000) | `tropicalYearMeanJ2000` — DERIVED | <!--v:tropicalYearMeanJ2000Days-->365.242190469<!--/v--> days — the beat of the sidereal year and p_A, 1/T = 1/T_sid + p_A/(1,296,000″·365.25 d), one home (`computeMeanTropicalYearJ2000Days`; plan 09 — the Meeus & Savoie 1992 input 365.2421897, 66 ms shorter, left the registry) |
+| Tropical year mean (J2000) | `tropicalYearMeanJ2000` — DERIVED | <!--v:tropicalYearMeanJ2000Days-->365.242190469<!--/v--> days — the beat of the sidereal year and p_A, 1/T = 1/T_sid + p_A/(1,296,000″·365.25 d), one home (`computeMeanTropicalYearJ2000Days`) |
 | Tropical year VE (J2000) | `tropicalYearVEJ2000` | <!--v:tropicalYearVEJ2000Days-->365.242374<!--/v--> days |
 | Tropical year SS (J2000) | `tropicalYearSSJ2000` | <!--v:tropicalYearSSJ2000Days-->365.241626<!--/v--> days |
 | Tropical year AE (J2000) | `tropicalYearAEJ2000` | <!--v:tropicalYearAEJ2000Days-->365.242018<!--/v--> days |
@@ -176,8 +168,8 @@ they anchor per-planet geometry but carry no model freedom.
 | June Solstice 2000 JD | `juneSolstice2000_JD` | <!--v:juneSolstice2000JD-->2451716.575<!--/v--> |
 | Cardinal instants 2000 (VE / SS / AE / WS, UTC) | `cardinalPointAnchors` | <!--v:cardinalAnchorVE2000JD-->2451623.816<!--/v--> / <!--v:cardinalAnchorSS2000JD-->2451716.575<!--/v--> / <!--v:cardinalAnchorAE2000JD-->2451810.2271<!--/v--> / <!--v:cardinalAnchorWS2000JD-->2451900.0674<!--/v--> |
 | Solar day (J2000) | `solarDayJ2000` | 86400.0 s |
-| Sidereal day (IAU, on the SI day of 86,400 s) | `siderealDayJ2000` | <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> s |
-| Stellar day (IAU 2000A, on the SI day of 86,400 s) | `stellarDayJ2000` | <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s |
+| Sidereal day (IAU, on the SI day of 86,400 s) | `yearLengthRef.siderealDay` | <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> s |
+| Stellar day (IAU 2000A, on the SI day of 86,400 s) | `yearLengthRef.stellarDay` | <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s |
 | Perihelion passage JD | `perihelionPassageJ2000_JD` | <!--v:perihelionPassageJD-->2451547.042<!--/v--> |
 | Moon mean anomaly (J2000) | `moonMeanAnomalyJ2000_deg` | <!--v:moonMeanAnomalyJ2000Deg-->134.9634<!--/v-->° |
 | Moon mean anomaly rate | `moonMeanAnomalyRate_degPerDay` | <!--v:moonMeanAnomalyRateDegPerDay-->13.06499295<!--/v-->°/day |
@@ -273,12 +265,10 @@ These are computed from foundational constants. The formula is the definition; t
 | Mean Length of Day | `meanLengthOfDay` | the SI day ω₀, `yearLengthRef.solarDay` | ~86,400.0 s |
 | Mean Sidereal Day | `meanSiderealDay` | (meanSolarYearDays/(meanSolarYearDays+1)) × meanLengthOfDay | <!--v:meanSiderealDaySeconds-->86,164.0905329<!--/v--> s |
 | Mean Stellar Day | `meanStellarDay` | (meanSiderealDay/T_p) / (meanSolarYearDays+1) · cos ε + meanSiderealDay — T_p the J2000 precession period 1,296,000/p_A | <!--v:meanStellarDaySeconds-->86,164.0989084<!--/v--> s |
-| Phase origin | `balancedYear` | 2000 (J2000, by construction) | the scene's phase-origin variable — J2000, nothing fitted |
 | Perihelion Alignment JD | `perihelionalignmentJD` | round(startmodelJD - meanSolarYearDays × (startmodelYear - perihelionalignmentYear)) — on the scene epoch itself | ~<!--v:periAlignJD-->2,176,153<!--/v--> |
 | J2000.0 epoch JD | `j2000JD` | startmodelJD - (startmodelYear - 2000) × meanSolarYearDays | ~2451545.0 |
 | Julian century | `julianCenturyDays` | 36525 (100 × 365.25) | 36,525 days (IAU Julian century) |
 | Earth rotations/year | `meanEarthRotationsPerYear` | meanSolarYearDays + 1 | 366.2422 |
-| Years from the phase origin to J2000 | `yearsFromBalancedToJ2000` | (startmodelJD - balancedJD) / meanSolarYearDays | ≈ 0 (the origin is J2000; a code variable) |
 
 Input constants used in the formulas above:
 
@@ -290,7 +280,6 @@ Input constants used in the formulas above:
 
 | Constant | Variable | Formula | Value |
 |----------|----------|---------|-------|
-| Derived Mean Eccentricity | `eccentricityDerivedMean` | e(J2000) / (1 + cos θ₀/2) | a Node-twin constant (`tools/lib/constants.js`) with no published reader; the published e is the N-body series |
 | EoC Eccentricity | `eocEccentricity` | e(J2000) / 2 | ~<!--v:eocEccentricityValue-->0.00836<!--/v--> — the Sun node's rest-pose EoC half; the scene's per-frame value is the series' e(t)/2 |
 
 The planets carry no frame corrections: the engine-D chain places every
@@ -402,7 +391,7 @@ Newtonian plus the derived relativistic supplement:
 
 ## Moon Derived Cycles
 
-All Moon cycles derive from the IAU inputs — the sidereal month and the two equinox-of-date precession periods (apsidal, nodal) — and the certified J2000 precession period T_p (plan 09); the counts the Step-0 Sun-harmonics fitter needs (its lunar divisors) are real-valued.
+All Moon cycles derive from the IAU inputs — the sidereal month and the two equinox-of-date precession periods (apsidal, nodal) — and the J2000 precession period T_p.
 
 | Cycle | Variable | Formula | Value (days) |
 |-------|----------|---------|-------------|
@@ -420,14 +409,14 @@ All Moon cycles derive from the IAU inputs — the sidereal month and the two eq
 | Apsidal Precession (equinox-of-date) | `moonApsidalPrecessionDaysICRF` | ~3,231.49 | ~8.8475 |
 | Nodal Precession (star-referenced) | `moonNodalPrecessionDaysEarth` | ~6,793.43 | ~18.5994 |
 | Nodal Precession (equinox-of-date) | `moonNodalPrecessionDaysICRF` | ~6,798.33 | ~18.6132 |
-
-> **Frame note (legacy naming):** the `…ICRF`-named variables hold the EQUINOX-OF-DATE periods (the Meeus/IERS observables) and the `…Earth`-named variables hold the STAR-REFERENCED (inertial) periods — the labels predate the frame audit. The star-referenced periods are reproduced from first principles by the planetary laboratory at ±1×10⁻⁴.
 | Apsidal-Nodal Beat | `moonApsidalMeetsNodalDays` | ~206 | — |
 | Lunar Leveling Cycle | `moonLunarLevelingCycleDays` | ~61,250 | ~167.7 |
 | Draconic Year (ICRF) | `moonDraconicYearICRF` | ~346.620 | — |
 | Draconic Year (Earth frame) | `moonDraconicYearEarth` | ~346.597 | — |
 | Full Moon Cycle (Earth frame) | `moonFullMoonCycleEarth` | ~<!--v:fullMoonCycleEarth-->411.78<!--/v--> | — |
 | Full Moon Cycle (ICRF) | `moonFullMoonCycleICRF` | ~411.86 | — |
+
+> **Frame note (legacy naming):** the `…ICRF`-named variables hold the EQUINOX-OF-DATE periods (the Meeus/IERS observables) and the `…Earth`-named variables hold the STAR-REFERENCED (inertial) periods — the labels predate the frame audit. The star-referenced periods are reproduced from first principles by the planetary laboratory at ±1×10⁻⁴.
 
 Eclipse cycles (from derived months): Saros = 223 synodic ≈ 6585.32 days, Exeligmos = 3 × Saros, Callippic = 940 synodic ≈ 76 solar years.
 
@@ -443,14 +432,14 @@ them.
 ## Sun Longitude — the certified chain
 
 The certified apparent solar longitude is **assembled, not fitted** (E4/E5
-framework-native Sun, `packages/physics/src/model/sun-and-eclipses.js`, exported as
-`eclipse.frameworkSunDeps`): the mean longitude as the INTEGRAL of the
+framework-native Sun, `packages/physics/src/model/sun-and-eclipses.js`, its inputs exported as
+`frameworkSunDeps` by `packages/physics/src/model/surface.js`): the mean longitude as the INTEGRAL of the
 one-source tropical year of date (route B, SI seconds) + equation of centre
 on the banked series' e(t) and ϖ(t) — the mean element of date, the same
 function the published Earth surface serves. It carries **zero fitted solar
 constants**; accuracy <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ RMS vs JPL (modern window 1970–2049; the Meeus Ch. 25 basis on the same completion: <!--v:meeusCh25SunVsJplRms-->1.02<!--/v-->″).
 The scene's Sun is placed at the same longitude by the engine every frame
-(`_applyEngineEarthFrame`, R4 — the former δ overlay is retired, [doc 41](41-scene-graph-hierarchy.md)). See
+(`_applyEngineEarthFrame`, [doc 41](41-scene-graph-hierarchy.md)). See
 [doc 99 § The framework-native Sun](99-expanding-solar-system-resonance-theory.md#the-framework-native-sun-e4e5--the-certified-apparent-solar-longitude).
 
 ## Earth's perihelion of date
@@ -482,37 +471,33 @@ These come from external astronomical sources and do not change with the model.
 | Long. of perihelion | `earthPerihelionLongitudeJ2000` | <!--v:earthPerihelionLongitudeJ2000-->102.947<!--/v--> deg | JPL Keplerian-elements table (Standish & Williams) — the IAU MEAN element, a 1800–2050 fit; the series' secular element is <!--v:earthSeriesPeriLongJ2000-->102.937<!--/v--> deg; the eclipse Sun's derived mean element 102.937 deg (Sun-side table above) |
 | Perihelion passage J2000 | `perihelionRefJD` | <!--v:perihelionPassageJD-->2451547.042<!--/v--> | USNO (2000 Jan 3 13:00 UTC) |
 | June Solstice 2000 JD | `juneSolstice2000_JD` | <!--v:juneSolstice2000JD-->2451716.575<!--/v--> | USNO (June 21, 2000 01:48 UTC) |
-| Cardinal instants 2000 (VE / SS / AE / WS) | `cardinalPointAnchors` | <!--v:cardinalAnchorVE2000JD-->2451623.816<!--/v--> / <!--v:cardinalAnchorSS2000JD-->2451716.575<!--/v--> / <!--v:cardinalAnchorAE2000JD-->2451810.2271<!--/v--> / <!--v:cardinalAnchorWS2000JD-->2451900.0674<!--/v--> | USNO "Earth's Seasons" 2000 (Mar 20 07:35 · Jun 21 01:48 · Sep 22 17:27 · Dec 21 13:37 UTC, minute precision); reference data, no runtime reader — the cardinal instants are `createModel().cardinal` (plan 06 R4d: the VE/AE entries had been retired-device anchors 112 min off) |
+| Cardinal instants 2000 (VE / SS / AE / WS) | `cardinalPointAnchors` | <!--v:cardinalAnchorVE2000JD-->2451623.816<!--/v--> / <!--v:cardinalAnchorSS2000JD-->2451716.575<!--/v--> / <!--v:cardinalAnchorAE2000JD-->2451810.2271<!--/v--> / <!--v:cardinalAnchorWS2000JD-->2451900.0674<!--/v--> | USNO "Earth's Seasons" 2000 (Mar 20 07:35 · Jun 21 01:48 · Sep 22 17:27 · Dec 21 13:37 UTC, minute precision); reference data, no runtime reader — the cardinal instants are `createModel().cardinal` |
 
 ## Year & Day Lengths (J2000)
 
 | Constant | Variable | Value | Source |
 |----------|----------|-------|--------|
-| Tropical year (mean) | `tropicalYearMeanJ2000` | <!--v:tropicalYearMeanJ2000Days-->365.242190469<!--/v--> days | derived: the IAU sidereal year and p_A (plan 09; the Meeus & Savoie 1992 input is retired) |
+| Tropical year (mean) | `tropicalYearMeanJ2000` | <!--v:tropicalYearMeanJ2000Days-->365.242190469<!--/v--> days | derived: the IAU sidereal year and p_A |
 | Tropical year (VE) | `tropicalYearVEJ2000` | <!--v:tropicalYearVEJ2000Days-->365.242374<!--/v--> days | Meeus & Savoie 1992 |
 | Tropical year (SS) | `tropicalYearSSJ2000` | <!--v:tropicalYearSSJ2000Days-->365.241626<!--/v--> days | Meeus & Savoie 1992 |
 | Tropical year (AE) | `tropicalYearAEJ2000` | <!--v:tropicalYearAEJ2000Days-->365.242018<!--/v--> days | Meeus & Savoie 1992 |
 | Tropical year (WS) | `tropicalYearWSJ2000` | 365.242740 days | Meeus & Savoie 1992 |
 | Tropical year rate | `tropicalYearRateSecPerCentury` | -0.53 s/cy | Meeus & Savoie 1992 |
-| Anomalistic year (mean element) | `simon1994AnomalisticYearDays` | <!--v:anomalisticYearSimon1994Days-->365.259636<!--/v--> days | Simon et al. 1994 — a citation since plan 09 step 4d; the model's J2000 value is the law of date (<!--v:anomalisticYearJ2000Days-->365.2596365<!--/v--> d) |
+| Anomalistic year (mean element) | `simon1994AnomalisticYearDays` | <!--v:anomalisticYearSimon1994Days-->365.259636<!--/v--> days | Simon et al. 1994 — a citation; the model's J2000 value is the law of date (<!--v:anomalisticYearJ2000Days-->365.2596365<!--/v--> d) |
 | Sidereal year | `siderealYearJ2000` | <!--v:siderealYearInputDays-->365.256363004<!--/v--> days | JPL Horizons (adjusted for LOD=86400) |
 | Solar day | `solarDayJ2000` | 86400.0 s | SI definition |
-| Scene day basis at J2000 | `measuredMeanSolarDayJ2000Seconds` | <!--v:measuredMeanSolarDayJ2000Seconds-->86,400.000000<!--/v--> s | The SI day ω₀ — ONE J2000 day basis since plan 09 (the comb-era "measured mean solar day", IAU sidereal seconds over the retired Step-6c sidereal anchor, 86,400.00032 s, is retired with the comb) measured year lengths are counted in. ONE J2000 basis: LOD_mean, the scene basis and `o.lodKinematic` at J2000 (<!--v:lodKinematicFourierJ2000Seconds-->86,400.000000<!--/v--> s) are all ω₀; LOD_real is the Layer-4 observable; see [doc 11 §Day bases](11-length-day-year-formulas.md#day-types) |
-| Sidereal day | `siderealDayJ2000` | 86164.09053083288 s (~23h 56m 4.0905s) | IERS |
-| Stellar day | `stellarDayJ2000` | 86164.0989036905 s (~23h 56m 4.0989s) | IERS |
+| Scene day basis at J2000 | registry key `measuredMeanSolarDayJ2000Seconds` | <!--v:measuredMeanSolarDayJ2000Seconds-->86,400.000000<!--/v--> s | The SI day ω₀ — the ONE J2000 day basis the measured year lengths are counted in. ONE J2000 basis: LOD_mean, the scene basis and `o.lodKinematic` at J2000 (<!--v:lodKinematicFourierJ2000Seconds-->86,400.000000<!--/v--> s) are all ω₀; LOD_real is the Layer-4 observable; see [doc 11 §Day bases](11-length-day-year-formulas.md#day-types) |
+| Sidereal day | `yearLengthRef.siderealDay` | 86164.09053083288 s (~23h 56m 4.0905s) | IERS |
+| Stellar day | `yearLengthRef.stellarDay` | 86164.0989036905 s (~23h 56m 4.0989s) | IERS |
 
 ## Coin Rotation Offsets (Derived)
-
-These offsets arise from the coin rotation paradox — precessing reference frames cause systematic measurement biases that cancel with multi-angle averaging.
 
 | Constant | Variable | Formula | Value |
 |----------|----------|---------|-------|
 | Axial Coin Rotation | `axialCoinRotationMs` | meanSiderealday / T_p / (meansolaryearlengthinDays + 1) × 1000 — T_p the certified J2000 precession period | ~<!--v:axialCoinRotationMs-->9.13<!--/v--> ms/sidereal day |
 | Yearly accumulation | `axialCoinRotationYearlySeconds` | offset × (meansolaryearlengthinDays + 1) | ~3.34 s/year |
 
-**Perihelion Coin Rotation**: no constant — the simulator's solar-day scan derives it from the displayed perihelion-of-date period.
-
-**Axial Coin Rotation**: Axial precession (one turn per T_p) accumulates exactly 1 extra sidereal day over one axial precession cycle — 9.12 ms per sidereal day. This is a count on the **ecliptic** lattice and is deliberately *not* projected. It is **not** the physical stellar−sidereal day offset, which is the same rate projected onto the **equator** (precession in right ascension, m = p·cos ε) and is therefore ~8.37 ms. See [Year and Day Length Formulas](11-length-day-year-formulas.md) for details.
+The coin-rotation offsets, and why the axial coin rotation is not the stellar−sidereal day offset, are stated in [doc 11 § Stellar−Sidereal Offset, and the Axial Coin Rotation](11-length-day-year-formulas.md#stellarsidereal-offset-and-the-axial-coin-rotation).
 
 ## Moon Constants (External)
 
@@ -623,7 +608,7 @@ JPL publishes these trends in the **J2000-fixed** ecliptic frame ("mean ecliptic
 |--------|------------------|--------|
 | Mercury | <!--v:mercuryInclJ2000-->6.3472858<!--/v--> | S&S 2012 |
 | Venus | <!--v:venusInclJ2000-->2.1545441<!--/v--> | S&S 2012 |
-| Earth | 1.57866663 | S&S 2012 |
+| Earth | 1.57869 | S&S 2012 |
 | Mars | <!--v:marsInclJ2000-->1.6311858<!--/v--> | S&S 2012 |
 | Jupiter | <!--v:jupiterInclJ2000-->0.3219652<!--/v--> | S&S 2012 |
 | Saturn | <!--v:saturnInclJ2000-->0.9254704<!--/v--> | S&S 2012 |
@@ -646,39 +631,6 @@ JPL publishes these trends in the **J2000-fixed** ecliptic frame ("mean ecliptic
 | Pluto | <!--v:plutoOmegaSS-->107.06<!--/v--> | S&S 2012 |
 | Ceres | 80.89 | S&S 2012 |
 
-## Perihelion Precession Rates (1900–2100)
-
-Observed linear trend rates from JPL SPICE/WebGeoCalc. These fluctuate over time and are not valid for long-term predictions.
-
-| Planet | Rate (arcsec/cy) | Range | Source |
-|--------|-----------------|-------|--------|
-| Mercury | ~570 | single value | JPL SPICE |
-| Venus | ~0 | single value | JPL SPICE |
-| Earth | 1,164 (heliocentric; 6,186 wrt equinox) | single value | JPL SPICE |
-| Mars | ~1550–1650 | min–max | JPL SPICE |
-| Jupiter | ~800–1800 | min–max | JPL SPICE |
-| Saturn | ~-3400 to -2000 | retrograde | JPL SPICE |
-| Uranus | ~1100–1300 | min–max | JPL SPICE |
-| Neptune | ~-200 to 200 | min–max | JPL SPICE |
-
-## Laplace-Lagrange Inclination Bounds
-
-Theoretical orbital inclination ranges from secular perturbation theory.
-
-| Planet | Min (deg) | Max (deg) | Source |
-|--------|----------|----------|--------|
-| Mercury | 4.57 | 9.86 | Farside Table 10.4 |
-| Venus | 0.00 | 3.38 | Farside Table 10.4 |
-| Earth | 0.00 | 2.95 | Farside Table 10.4 |
-| Mars | 0.00 | 5.84 | Farside Table 10.4 |
-| Jupiter | 0.241 | 0.489 | Farside Table 10.4 |
-| Saturn | 0.797 | 1.02 | Farside Table 10.4 |
-| Uranus | 0.902 | 1.11 | Farside Table 10.4 |
-| Neptune | 0.554 | 0.800 | Farside Table 10.4 |
-
-**Source**: [Farside physics textbook (Brouwer & van Woerkom)](https://farside.ph.utexas.edu/teaching/celestial/Celestial/node91.html)
-
-
 ## Minor Bodies
 
 ### Pluto
@@ -686,10 +638,10 @@ Theoretical orbital inclination ranges from secular perturbation theory.
 | Parameter | Variable | Value | Source |
 |-----------|----------|-------|--------|
 | Orbital Period | `orbitalPeriodInputDays` | <!--v:plutoOrbitalPeriodInputDays-->90,465<!--/v--> days | JPL Horizons |
-| Eccentricity | `orbitalEccentricityBase` | <!--v:plutoEccJ2000Full-->0.2488273<!--/v--> | JPL Horizons |
+| Eccentricity | `orbitalEccentricityJ2000` | <!--v:plutoEccJ2000Full-->0.2488273<!--/v--> | JPL Horizons |
 | Long. Perihelion | `longitudePerihelion` | <!--v:plutoPeriLongJ2000Full-->224.06891<!--/v--> deg | JPL Horizons |
-| Sun/Pluto Mass Ratio | `MASS_RATIO_SUN_PLUTO` | <!--v:plutoMassRatioDE440-->136,045,556<!--/v--> | DE440 |
-| GM | `GM_PLUTO_ALONE` | ~870 km³/s² | Pluto alone (matches Wikipedia / DE440 BODY999). System value ~975.5 km³/s² also stored as `GM_PLUTO_SYSTEM`. |
+| Sun/Pluto Mass Ratio | `MASS_RATIO_SUN_PLUTO_SYSTEM` | <!--v:plutoMassRatioDE440-->136,045,556<!--/v--> | DE440 |
+| GM | `GM_PLUTO_SYSTEM` | ~975.5 km³/s² | Pluto system (Charon included; DE440). Pluto alone ~870 km³/s² (DE440 BODY999). |
 
 ### Halley's Comet
 
@@ -698,9 +650,9 @@ Theoretical orbital inclination ranges from secular perturbation theory.
 | Ecliptic Inclination | `eclipticInclinationJ2000` | <!--v:halleysEclInclJ2000Full-->162.26269<!--/v--> deg | JPL (retrograde orbit) |
 | Ascending Node (Ecliptic) | `ascendingNode` | <!--v:halleysAscNodeEclJ2000-->58.42008<!--/v--> deg | JPL Horizons |
 | Orbital Period | `orbitalPeriodInputDays` | <!--v:halleysOrbitalPeriodInputDays-->27,503<!--/v--> days | JPL |
-| Eccentricity | `orbitalEccentricityBase` | <!--v:halleysEccJ2000Full-->0.96714291<!--/v--> | JPL |
+| Eccentricity | `orbitalEccentricityJ2000` | <!--v:halleysEccJ2000Full-->0.96714291<!--/v--> | JPL |
 | Long. Perihelion | `longitudePerihelion` | <!--v:halleysPeriLongJ2000Full-->111.33249<!--/v--> deg | JPL Horizons |
-| Mass | `M_HALLEYS` | ~2.2 × 10¹⁴ kg | Estimated (~11×8×8 km, ~0.6 g/cm³) |
+| Mass | `smallBodyMasses.halleysMassKg` | ~2.2 × 10¹⁴ kg | Estimated (~11×8×8 km, ~0.6 g/cm³) |
 
 ### Eros
 
@@ -709,9 +661,9 @@ Theoretical orbital inclination ranges from secular perturbation theory.
 | Ecliptic Inclination | `eclipticInclinationJ2000` | 10.82760 deg | JPL Horizons |
 | Ascending Node (Ecliptic) | `ascendingNode` | <!--v:erosAscNodeEclJ2000-->304.30993<!--/v--> deg | JPL Horizons |
 | Orbital Period | `orbitalPeriodInputDays` | <!--v:erosOrbitalPeriodInputDays-->642.93<!--/v--> days | JPL |
-| Eccentricity | `orbitalEccentricityBase` | <!--v:erosEccJ2000Full-->0.2229512<!--/v--> | JPL |
+| Eccentricity | `orbitalEccentricityJ2000` | <!--v:erosEccJ2000Full-->0.2229512<!--/v--> | JPL |
 | Long. Perihelion | `longitudePerihelion` | <!--v:erosPeriLongJ2000Full-->178.81322<!--/v--> deg | JPL Horizons |
-| Mass | `M_EROS` | 6.687 × 10¹⁵ kg | NEAR Shoemaker (2000–2001) |
+| Mass | `smallBodyMasses.erosMassKg` | 6.687 × 10¹⁵ kg | NEAR Shoemaker (2000–2001) |
 
 ### Ceres
 
@@ -721,7 +673,7 @@ Theoretical orbital inclination ranges from secular perturbation theory.
 | Inv. Plane Inclination | `invPlaneInclinationJ2000` | <!--v:ceresInvPlaneInclJ2000-->0.4331698<!--/v--> deg | S&S 2012 |
 | Ascending Node (Ecliptic) | `ascendingNode` | <!--v:ceresAscNodeEclJ2000-->80.30533<!--/v--> deg | JPL Horizons |
 | Orbital Period | `orbitalPeriodInputDays` | <!--v:ceresOrbitalPeriodInputDays-->1,680.5<!--/v--> days | JPL |
-| Eccentricity | `orbitalEccentricityBase` | <!--v:ceresEccJ2000Full-->0.0755347<!--/v--> | JPL |
+| Eccentricity | `orbitalEccentricityJ2000` | <!--v:ceresEccJ2000Full-->0.0755347<!--/v--> | JPL |
 | Long. Perihelion | `longitudePerihelion` | <!--v:ceresPeriLongJ2000Full-->73.59769<!--/v--> deg | JPL Horizons |
 | Orbit Distance | `orbitDistanceOverride` | 2.76596 AU | JPL Horizons |
 | GM | `GM_CERES` | 62.6274 km³/s² | Dawn spacecraft (2015–2018) |
@@ -730,7 +682,7 @@ Theoretical orbital inclination ranges from secular perturbation theory.
 
 # Part 4 — Period inputs and the node sets
 
-These values are cited inputs (`astro-reference.json`); the optimization campaign that once refined some of them is retired and its write-ups are archived.
+These values are cited inputs (`astro-reference.json`).
 
 ## Planet Orbital Period Inputs
 
@@ -744,14 +696,14 @@ These values are cited inputs (`astro-reference.json`); the optimization campaig
 | Uranus | `orbitalPeriodInputDays` | <!--v:uranusOrbitalPeriodInputDays-->30586<!--/v--> |
 | Neptune | `orbitalPeriodInputDays` | <!--v:neptuneOrbitalPeriodInputDays-->59800<!--/v--> |
 
-Stored in `astro-reference.json` as inputs; they descend from the JPL periods with the small refinements of a retired calibration campaign (its record is archived).
+Stored in `astro-reference.json` as inputs.
 
 ## Ascending Nodes on the Invariable Plane at J2000
 
 Three node sets coexist, all in the Souami & Souchay longitude origin (the plane's ascending node on the ICRF equator), and all closed against the same observation — JPL's J2000 ecliptic inclination — through the spherical-triangle identity `cos i_ecl = cos i_P · cos i_E + sin i_P · sin i_E · cos(Ω_P − Ω_E)`:
 
 - **S&S 2012** — the published nodes (`ascendingNodesSouamiSouchay` in `astro-reference.json`), mean-element values that miss the J2000 ecliptic inclinations by tens of arcseconds to a few arcminutes.
-- **Closed-form verified** — Ω solved from the identity with JPL's `i_ecl`, the S&S `i_P` and Earth's S&S `(i_E, Ω_E)`; `ascendingNodeInvPlaneClosedForm` in `astro-reference.json` (a reference derivation; plan 11 step 2 moved it there from `model-parameters.json`, where the no-chain scaffolding once read it). Derived by [ascending-node-optimization.js](../tools/explore/ascending-node-optimization.js) (numerical) and [analytical-ascending-nodes.js](../tools/explore/analytical-ascending-nodes.js) (closed form); checked by [ascending-node-verification.js](../tools/explore/ascending-node-verification.js) and [ascending-node-souami-souchay.js](../tools/explore/ascending-node-souami-souchay.js).
+- **Closed-form verified** — Ω solved from the identity with JPL's `i_ecl`, the S&S `i_P` and Earth's S&S `(i_E, Ω_E)`; `ascendingNodeInvPlaneClosedForm` in `astro-reference.json` (a reference derivation). Derived by [ascending-node-optimization.js](../tools/explore/ascending-node-optimization.js) (numerical) and [analytical-ascending-nodes.js](../tools/explore/analytical-ascending-nodes.js) (closed form); checked by [ascending-node-verification.js](../tools/explore/ascending-node-verification.js) and [ascending-node-souami-souchay.js](../tools/explore/ascending-node-souami-souchay.js).
 - **Chain J2000** — the N-body chain's node of date at 2000 on the model's own banked plane, converted to the S&S origin by the derived conversion ([doc 05](05-invariable-plane-overview.md)); the value every rendered planet, the API and the registry's `<planet>OmegaJ2000` read. Its closure runs the identity on the chain's own `(i, Ω)` pairs, Earth's chain node included, so it is the chain's J2000 ecliptic inclination against the catalog.
 
 | Planet | S&S 2012 | closure (″) | Closed-form verified | closure (″) | Chain J2000 | closure (″) |

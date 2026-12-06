@@ -15,19 +15,19 @@ This document describes all data export, report generation, and validation syste
 - [21 - Orbital Formulas Reference](21-orbital-formulas-reference.md) - Calculations used in exports
 - [99 - Expanding Solar System Resonance Theory (ESSRT)](99-expanding-solar-system-resonance-theory.md) - Deep-time scaling of the precession clock T_p(t) and epoch helpers
 
-> **Scope note (ESSRT).** The export tooling and detection methods (declination-based cardinal-point detection, parabolic/linear interpolation, RA/Dec column generation) are scale-invariant — they operate against whatever simulation state is active at each date sample. When users scrub the report date range into deep time (millions of years), the simulation auto-applies ESSRT scaling per `DEEP_TIME_MODE_ENABLED` (LOD, H, year length, Moon distance, orbit periods), so exports remain consistent at any epoch. The IAU reference values catalogued in §"IAU Reference Values" are J2000-anchored.
+> **Scope note (ESSRT).** The export tooling and detection methods (declination-based cardinal-point detection, parabolic/linear interpolation, RA/Dec column generation) are scale-invariant — they operate against whatever simulation state is active at each date sample. When users scrub the report date range into deep time (millions of years), the simulation auto-applies ESSRT scaling per `DEEP_TIME_MODE_ENABLED` (LOD, year length, Moon distance, orbit periods), so exports remain consistent at any epoch. The IAU reference values catalogued in §"IAU Reference Values" are J2000-anchored.
 
 ---
 
 ## Overview
 
-The simulation provides five export / validation systems (the fifth, the **Solar Day** report under Reports → Solar Day, exports the Layer-taxonomy solar-day values — see doc 11 and doc 99 § the ecliptic-turn LOD correction on the nodal period 1,296,000/|s₃|):
+The simulation provides four export / validation systems:
 
 | System | Purpose | Output Format | Location |
 |--------|---------|---------------|----------|
 | **Planet Positions, Perihelion & Inclination** | All planets over a date range | Excel (.xlsx) or TSV | Reports menu |
-| **Solstices & Equinoxes** | Annual solstice/equinox data | Excel (.xlsx) | Reports menu |
 | **Days, Years & Precession** (year-length analysis) | Tropical, anomalistic, sidereal year lengths | Excel (.xlsx) | Reports menu |
+| **Solar Day** | The Layer-taxonomy solar-day values — see doc 11 and doc 99 § "The ecliptic-precession LOD correction — REAL_LOD" | Excel (.xlsx) | Reports menu |
 | **Planet Position Reports** | Detailed validation for individual planets | Excel (.xlsx) or Clipboard | Planet Orbit Analysis |
 
 The validation checks run in `npm run check`; Part 5 maps the former console tests to their gates.
@@ -41,7 +41,6 @@ All Excel exports use the [SheetJS library](https://sheetjs.com/) loaded on-dema
 ```
 Reports (observed category)
 ├── Planet Positions, Perihelion & Inclination
-├── Solstices & Equinoxes
 ├── Days, Years & Precession
 └── Solar Day
 
@@ -103,10 +102,6 @@ Earth-specific position data from different reference frames.
 | Earth Longitude Dist Earth | Distance (AU) |
 | Earth Longitude Dist Sun | Sun distance (AU) |
 
-(The four `Mid-eccentricity Orbit …` columns were removed with the
-EARTH-MID-ECCENTRICITY-ORBIT object at the P5 flip — header and rows
-left the export together.)
-
 #### Sheet 2: Perihelion Planets
 
 Orbital elements for the seven chain planets plus Earth — every value from
@@ -119,20 +114,18 @@ export states the frame conventions.
 | Date | Formatted date |
 | Time | Formatted time |
 | Model Year | Calendar year |
-| {Planet} Perihelion RA | RA projection of the chain's ϖ of date (the historic RA channel; named `… Perihelion ICRF` in pre-K5-excision exports) |
+| {Planet} Perihelion RA | RA projection of the chain's ϖ of date |
 | {Planet} Asc Node | Chain ascending node on the ecliptic, of date (deg) |
 | {Planet} Arg Peri | Chain ecliptic argument of periapsis, ω = ϖ − Ω (deg) |
 | {Planet} Ecliptic Inclination | Chain inclination to the ecliptic, of date (deg) |
 | {Planet} InvPlane Inclination | Chain inclination to the engine's own invariable plane (deg) |
-| {Planet} Asc Node InvPlane (s-frame) | Chain node in the s-frame (node origin = ecliptic-X projected into the plane) |
+| {Planet} Asc Node InvPlane (S&S origin) | Chain node on the invariable plane in the Souami & Souchay longitude origin |
 | \* {Planet} Perihelion (Ecliptic) | Chain ecliptic ϖ of date — the published coordinate (Earth: the perihelion law) |
 | {Planet} Perihelion rate (arcsec / century) | Finite difference on the ecliptic perihelion column |
 
-Earth's block leads with the `EARTH Eccentricity` / `EARTH OBLIQUITY`
-device columns and omits the Asc Node / Arg Peri columns (Earth's ecliptic
-node is 0° by definition). The former lattice-family columns (ICRF/MaxIncl
-node conventions, Inclination Phase Angle, Precession Fluctuation vs the
-lattice base rates) left the export with K5c.
+Earth's block leads with `Earth Perihelion-marker distance (scene, ≈ a·e)`
+and `EARTH OBLIQUITY (deg)` and omits the Asc Node / Arg Peri columns
+(Earth's ecliptic node is 0° by definition).
 
 #### Sheet 3: Sun & Planets
 
@@ -168,82 +161,9 @@ Position data for Sun and all planets.
 
 ---
 
-## Part 2: Solstices & Equinoxes (Hidden — merged into Days & Years)
+## Part 2: Solstices & Equinoxes (hidden)
 
-> **Note:** This report is now hidden in the UI. Its functionality (declination-based cardinal point detection) has been merged into the Days & Years report (Part 3). The code and function `runSolsticeExport()` remain for reference.
-
-### Purpose
-
-Exports solstice and equinox timing data with RA and obliquity for a range of years to an Excel file. All four cardinal points are detected by their **physical definition** — not by RA coordinate crossings.
-
-### Location
-
-`Reports > Solstices & Equinoxes` *(hidden — superseded by Year Length Analysis declination detection)*
-
-### Controls
-
-| Control | Description |
-|---------|-------------|
-| **Type** | Cardinal point selection (see below) |
-| **Mode** | `Range` or `List` — determines how years are specified |
-| **Year list (CSV)** | Comma-separated list of specific years (List mode only) |
-| **Start year** | First year in range (Range mode only) |
-| **End year** | Last year in range (Range mode only) |
-| **Create file (be patient)** | Button to trigger export |
-
-#### Type options
-
-| Option | Description |
-|--------|-------------|
-| **Summer Solstice** | June solstice only (maximum declination) — default |
-| **Winter Solstice** | December solstice only (minimum declination) |
-| **Both Solstices** | Summer and winter solstice per year |
-| **All 4 Cardinal Points** | VE, SS, AE, WS per year |
-
-### Detection methods
-
-Each cardinal point is found by its physical observable:
-
-| Point | Method | Interpolation |
-|-------|--------|---------------|
-| **Summer Solstice (SS)** | Maximum sun declination | Parabolic (sub-sample precision) |
-| **Winter Solstice (WS)** | Minimum sun declination | Parabolic (sub-sample precision) |
-| **Vernal Equinox (VE)** | Declination crosses zero ascending (neg → pos) | Linear at zero crossing |
-| **Autumnal Equinox (AE)** | Declination crosses zero descending (pos → neg) | Linear at zero crossing |
-
-The Year Length Analysis report (Part 3) now also uses declination-based detection, making this standalone Solstices & Equinoxes report redundant.
-
-### Output
-
-Excel file (`Holistic_solstice_results.xlsx`) with pivoted layout — one row per year, columns grouped by cardinal point:
-
-| Column | Description |
-|--------|-------------|
-| Model Year | Calendar year |
-| {Type} Date | Date of the cardinal point event |
-| {Type} Time | Time (UTC) |
-| {Type} JD | Julian Day number |
-| {Type} RA (°) | Sun's Right Ascension at the event |
-| {Type} Obliquity (°) | Declination-derived obliquity: ~23.4° at solstices, ~0° at equinoxes |
-
-Where `{Type}` = SS, WS, VE, AE depending on the selected type. When "All 4 Cardinal Points" is selected, the sheet is named "Cardinal Point Dates".
-
-### Technical Implementation
-
-**Source**: `script.js`
-
-| Function | Description |
-|----------|-------------|
-| `runSolsticeExport(years)` | Main export — reads `o.solType`, dispatches to detection functions |
-| `solsticeForYear(year, prevJD)` | Summer solstice: finds max declination with parabolic interpolation |
-| `winterSolsticeForYear(year, prevJD)` | Winter solstice: finds min declination with parabolic interpolation |
-| `equinoxForYearByDec(year, which, prevJD)` | Equinoxes: finds declination zero crossing (VE ascending, AE descending) |
-
-All functions support JD chaining (`prevJD`) for efficient sequential-year searches. Initial search uses ±20 days window (960 half-hour samples); chained search uses ±6 days.
-
-### Related
-
-The cardinal instants the tools export are the apparent crossings of the certified Sun (`createModel().cardinal`).
+The standalone Solstices & Equinoxes report is hidden in the UI; its declination-based cardinal-point detection (`solsticeForYear()`, `winterSolsticeForYear()`, `equinoxForYearByDec()`) is the Days, Years & Precession report's (Part 3), and the cardinal instants the tools export are the apparent crossings of the certified Sun (`createModel().cardinal`).
 
 ---
 
@@ -337,7 +257,7 @@ Combined view of all measurements per year:
 
 ## Part 4: Planet Position Reports
 
-Planet position reports provide detailed validation data comparing calculated positions against NASA, JPL, and other reference sources. Reports are generated from the **Hierarchy Inspector** panel.
+Planet position reports provide detailed validation data comparing calculated positions against NASA, JPL, and other reference sources. Reports are generated from the **Planet Orbit Analysis** panel.
 
 ### Accessing Reports
 
@@ -482,11 +402,9 @@ means the pixel-ratio hysteresis is oscillating.
 
 ## Part 5: The former Console Tests (F12) — where each check lives now
 
-The Tools menu's Console Tests folder (49 buttons printing to the browser's
-developer console) was retired in the third maintenance round. It existed to
-check the browser against the Node tools before the model could be read
-directly; every check it carried that is worth keeping is a gate or a
-recorded generator in `npm run check`, which fails when the number moves:
+Every check the former Console Tests folder carried that is worth keeping is
+a gate or a recorded generator in `npm run check`, which fails when the number
+moves:
 
 | former console check | the gate or generator that owns it |
 |---|---|
@@ -512,30 +430,11 @@ and [doc 107](107-ancient-record-review.md).
 
 ## Key Functions Reference
 
-### solsticeForYear(year, prevSolsticeJD)
-
-Finds the summer solstice (maximum sun declination) for a given year using parabolic interpolation.
-
-**Returns**: `{ jd, raDeg, obliqDeg }` — RA ≈ 90° at summer solstice
-
-### winterSolsticeForYear(year, prevWinterSolsticeJD)
-
-Finds the winter solstice (minimum sun declination) for a given year using parabolic interpolation.
-
-**Returns**: `{ jd, raDeg, obliqDeg }` — RA ≈ 270° at winter solstice, obliquity is negative
-
-### equinoxForYearByDec(year, which, prevEquinoxJD)
-
-Finds an equinox by detecting when sun declination crosses zero.
-
-**Parameters**:
-- `which` - `'VE'` (ascending, March) or `'AE'` (descending, September)
-
-**Returns**: `{ jd, raDeg, obliqDeg }` — obliquity ≈ 0° at equinox
+`solsticeForYear(year, prevJD)`, `winterSolsticeForYear(year, prevJD)` and `equinoxForYearByDec(year, which, prevJD)` find the cardinal points by declination (the solstices as extrema by parabolic interpolation, the equinoxes as zero crossings linearly), each returning `{ jd, raDeg, obliqDeg }`; they are the Days, Years & Precession report's detectors (Part 3).
 
 ### sunRACrossingForYear(year, targetRA, prevJD)
 
-Finds the Julian Day when the Sun crosses a specific Right Ascension value. Used by the Year Length Analysis report (Part 3) for RA-based cardinal point detection.
+Finds the Julian Day when the Sun crosses a specific Right Ascension value. Used by the Solar Day report for its RA-defined start points; the Year Length Analysis report (Part 3) detects its cardinal points by declination.
 
 **Parameters**:
 - `year` - Calendar year
@@ -598,7 +497,6 @@ Where l = ecliptic longitude, e = obliquity
 | ---------- | ------------- |
 | `compareRAToSun(planetRARad, sunRARad)` | NASA transit validation |
 | `compareRAToReference(planetRARad, refRA)` | Reference data comparison |
-| `compareDecValues(calculatedDecRad, refDecStr)` | Declination within 1 deg |
 
 ---
 
@@ -613,7 +511,7 @@ The analysis tools compare against these IAU J2000 reference values:
 | Tropical Year (AE) | <!--v:tropicalYearAEJ2000Days-->365.242018<!--/v--> days |
 | Tropical Year (WS) | 365.242740 days |
 | Tropical Year (Mean) | 365.242189 days |
-| Anomalistic Year | <!--v:anomalisticYearJ2000Days-->365.2596365<!--/v--> days (the law of date at 2000; plan 09 step 4d — the Simon 1994 mean element 365.259636 is a citation) |
+| Anomalistic Year | <!--v:anomalisticYearJ2000Days-->365.2596365<!--/v--> days (the law of date at 2000; the Simon 1994 mean element 365.259636 is a citation) |
 | Sidereal Year | 365.256363 days |
 | IAU Precession Period | 25,771.57 years |
 

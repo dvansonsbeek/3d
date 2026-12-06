@@ -33,7 +33,7 @@ Two of Earth's precession motions rotate in **opposite directions**, so their fr
 
 The ratios are J2000 readings, not laws: the apsidal ratio wanders between <!--v:lunisolarApsidalPerPrecessionWanderMin-->1.08<!--/v--> and <!--v:lunisolarApsidalPerPrecessionWanderMax-->9.81<!--/v--> across ±26 kyr, as the simulator's Lunisolar Clock panel shows live. The perihelion-of-date beat is the carrier of the climatic-precession band; the obliquity band is the beat of the clock against the orbit's own nodal mode, <!--v:obliqCycleYears-->~41,099<!--/v--> years today.
 
-**No fitted timing unit.** The time-domain machinery — the cardinal points, the day lengths and the eclipses — rides the same two movements: the composed precession clock and the N-body series' elements of date (the fitted era device that preceded them is retired — the record is [doc 109 §23](109-model-nbody-engine.md)). The parameter accounting is three ledgers: zero fitted constants on the planetary side, the derived clock, and the scene scaffold's recorded J2000 pose ([Constants Reference](20-constants-reference.md)). Nothing is tuned per phenomenon.
+**No fitted timing unit.** The time-domain machinery — the cardinal points, the day lengths and the eclipses — rides the same two movements: the composed precession clock and the N-body series' elements of date (the record is [doc 109 §23](109-model-nbody-engine.md)). The parameter accounting is three ledgers: zero fitted constants on the planetary side, the derived clock, and the scene scaffold's recorded J2000 pose ([Constants Reference](20-constants-reference.md)). Nothing is tuned per phenomenon.
 
 ---
 

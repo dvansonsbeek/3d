@@ -19,9 +19,9 @@ The simulation includes several interactive panels for inspecting planetary data
 |-------|---------|
 | **Planet Orbit Analysis** | The orbit of date of a chain planet from the N-body chain: elements, orbit plane with nodes and extremes, perihelion, anomalies, position report — see [doc 51](51-planet-inspector-reference.md) |
 | **PlanetStats Panel** | Per-planet data display with collapsible groups, charts, and dynamic rows |
-| **Invariable Plane Analysis** | View planet heights above/below the invariable plane |
+| **Positions (Invariable Plane)** | View planet heights above/below the invariable plane |
 | **Balance Trend Analysis** | Track mass-weighted balance over time |
-| **Standard Model (VSOP87 · MPP02)** | K8 reference overlay: pale-blue ghost bodies (Sun, Moon + seven planets) at the standard theory's positions + live per-body Δ readout (″, astrometric both sides). Planets/Sun: truncated VSOP87A, measured 0.3–3.6″ RMS vs JPL 1600–2400; Moon: ELP/MPP02, measured 0.22″ RMS over the observed-ΔT era. One-way reference — nothing in the model consumes it |
+| **Standard Model overlay (VSOP87 · MPP02)** | K8 reference overlay: pale-blue ghost bodies (Sun, Moon + seven planets) at the standard theory's positions + live per-body Δ readout (″, astrometric both sides). Planets/Sun: truncated VSOP87A, measured 0.3–3.6″ RMS vs JPL 1600–2400; Moon: ELP/MPP02, measured 0.22″ RMS over the observed-ΔT era. One-way reference — nothing in the model consumes it |
 | **Perihelion of Planets Verification** | Observed perihelion-precession history from JPL WebGeoCalc (1900–2026) per planet — its section below |
 | **Earth Climate Analysis** | L1+L2+L3 climate formula visualized across LR04 / CENOGRID / EPICA / CenCO2PIP, multiple time windows — its section below; the formula is [doc 92](92-climate-formula.md) |
 | **Earth–Moon Genesis Analysis** | Deep-time evolution of the precession clock, LOD, year length, the AU and the Moon's distance under Expanding Solar System Resonance Theory — its section below; the theory is [doc 99](99-expanding-solar-system-resonance-theory.md) |
@@ -29,7 +29,7 @@ The simulation includes several interactive panels for inspecting planetary data
 | **Framework Verification** | Model vs published celestial-mechanics formulas — 28 categories in six groups on four standard windows (1000–2500 AD to ±1 Myr) — its section below |
 | **Framework Images** | The website's twelve explanatory figures drawn from the model — every printed number a model surface, every date a computed crossing; exported one at a time through the standard export modal |
 
-> **Scope note (ESSRT).** Each panel is intrinsically a present-epoch UI that reads from the live simulation state — what users see at any time reflects whatever date is currently active. When users scrub the simulation date by millions of years, the panels reflect ESSRT-evolved values automatically (per `DEEP_TIME_MODE_ENABLED` in `src/script.js`). The Earth–Moon Genesis Analysis is the dedicated visualization for how the lattice divisors' literal year-counts evolve at deep time. See [doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) for the formalism.
+> **Scope note (ESSRT).** Each panel is intrinsically a present-epoch UI that reads from the live simulation state — what users see at any time reflects whatever date is currently active. When users scrub the simulation date by millions of years, the panels reflect ESSRT-evolved values automatically (per `DEEP_TIME_MODE_ENABLED` in `src/script.js`). The Earth–Moon Genesis Analysis is the dedicated visualization for how the clock, the day, the year and the Moon's distance evolve at deep time. See [doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) for the formalism.
 
 ---
 
@@ -44,13 +44,6 @@ position report against the NASA/JPL test dates. Everything it shows comes
 from the evaluators that place the planet (`_chainElementsOfDate`,
 `_chainHelioAU`, the frame bridge, the engine ecliptic of date) — nothing is
 computed on a path of its own. Full description: [doc 51](51-planet-inspector-reference.md).
-
-> The former inspector walked the K device's five nested wheels per planet
-> (settings, runtime state, validation, hierarchy path). Since the K5
-> excision those wheels are scene scaffolding — the meshes, rings and
-> perihelion markers are placed from the chain — and the wheel pivots the
-> old anomaly visual measured from sat 90° off the rendered planet. The walk
-> is retired (plan 06 R10); the orbit visual is rebuilt on the chain.
 
 ### Accessing the Inspector
 
@@ -76,13 +69,7 @@ computed on a path of its own. Full description: [doc 51](51-planet-inspector-re
 
 ### Code Locations
 
-| Component | Location |
-|-----------|----------|
-| `PLANET_HIERARCHIES` (targets) and `hierarchyInspector` state | `src/script.js` |
-| `computeInspectorOrbitFrame()` | `src/script.js` |
-| `createVisualHelpers()` / `updateInspectorVisuals()` / `clearVisualHelpers()` | `src/script.js` |
-| `focusInspectorCamera()`, `createInspectorPanel()` | `src/script.js` |
-| `updateHierarchyLiveData()` (per frame) | `src/script.js` |
+The panel's code locations are listed in [doc 51 §9](51-planet-inspector-reference.md#9-code-locations).
 
 ---
 
@@ -116,7 +103,7 @@ The panel uses CSS **container queries** to automatically switch between 2-colum
 | > 380px | 3 | Label, Value, Unit |
 | ≤ 380px | 2 | Label, Value (unit column hidden) |
 
-The value column (`auto`) always gets priority over the label column (`minmax(0,1fr)`), which truncates with ellipsis when space is tight.
+The grid is `minmax(0,1fr) max-content`: the value column gets priority over the label column, which truncates with ellipsis when space is tight; a prose-length value is a `pl-wide` row, its value on its own line ([doc 111 §1.46](111-measured-traps-and-gate-origins.md)).
 
 Panel width varies by device:
 - **Desktop**: 33.333vw ≈ 640px → 3 columns
@@ -144,7 +131,7 @@ Rows are distributed across tabs to reduce scrolling. The tab bar appears betwee
 |-------------|------|-------|
 | **Standard planets** (Mercury–Neptune) | GENERAL, ORBIT, POSITION, CYCLES | 4 tabs |
 | **Earth** | GENERAL, ORBIT, POSITION, CYCLES | Same 4 tabs; extra Date Specific + Precession Cycles sections go into CYCLES |
-| **Moon** | GENERAL, ORBIT, CYCLES | 3 tabs; eclipse cycles in CYCLES |
+| **Moon** | GENERAL, ORBIT, POSITION, CYCLES | 4 tabs; eclipse cycles in CYCLES |
 | **Sun** | GENERAL, POSITION, CYCLES | The Sun's header map (TAB_CONFIG.sunHeaderMap) — POSITION carries the **Solar Mass Loss (Driver 2)** block: the radiative (L☉/c²) and solar-wind mass-loss rates, their total as Ṁ/M per year against the Pitjeva & Pitjev (2012) ephemeris bound, the implied AU growth against Pitjeva & Standish (2009), and the implied sidereal-year drift (T ∝ M⁻²) that the Framework Verification Sidereal Year panel carries and the μ-consistency falsification leg rides — the model's second driver on a surface, registry-driven, no typed numbers |
 
 #### Tab-to-Section Mapping (Standard Planets)
@@ -158,9 +145,7 @@ Rows are distributed across tabs to reduce scrolling. The tab bar appears betwee
 
 (The Perihelion Precession section carries the secular-shape block — base
 mode / largest companion / remainder with amplitude shares, plus the
-perihelion rate of date — all computed live from the governed artifact.
-The former "Theorized Precession Breakdown" section and its Laplace-style
-first-order machinery were removed with the P5/K5b panel pass. The
+perihelion rate of date — all computed live from the governed artifact. The
 "Orbital Period & Motion" rows for the seven chain planets read the
 banked per-planet λ̇ channel OF DATE (the C1 mirror of Earth's shipped
 sidereal-year channel): n_p(y) = λ̇₀ (the ±10-Myr run's secular J2000
@@ -168,12 +153,9 @@ rate, 2-kyr window — it matches JPL-class periods; the era evaluator's
 fitted `windowElementRates` keeps its own decomposition, split banked in
 `verdict.planetLamDot`) × the planet's own constant-GM N-body drift
 (±10 Myr, clamped beyond) ÷ the Driver-2 mass-loss stretch (the model's
-falsifiable μ-leg; every factor ≡ 1 at J2000). The retired device orbit
-counts survive only on the no-chain bodies Pluto/Halley/Eros, where the
-geometric device is the model path. The ORBIT tab's remaining
-device rows followed with the §11 batch: the semi-major-axis, Shape &
-Geometry, Velocities and Energy & Momentum rows for the seven chain
-planets read the chain's OSCULATING ELEMENTS OF DATE (`_chainOrbEl`, a
+falsifiable μ-leg; every factor ≡ 1 at J2000). The ORBIT tab's
+semi-major-axis, Shape & Geometry, Velocities and Energy & Momentum rows
+for the seven chain planets read the chain's OSCULATING ELEMENTS OF DATE (`_chainOrbEl`, a
 per-refresh memo over `_chainElementsOfDate`), and the Length-of-Day rows
 compose with the chain period; the one deliberate exception is "Period
 (Kepler verification)", which stays on the device inputs because its
@@ -198,15 +180,14 @@ as an *observed* row (Mercury ~895 kyr Bills 2005; Mars ~125 kyr) —
 Mercury's axial period reads the chain's node rate (Cassini state).
 The "Orbital Plane Precession Cycle" chart draws the chain's own
 inclination history — elements of date, series-governed at deep time —
-over one period of each planet's dominant nodal secular mode, replacing
-the retired ψ-law cosine at the ICRF-perihelion period.)
+over one period of each planet's dominant nodal secular mode.)
 
 #### Tab Behavior
 
 - Active tab has bright background; inactive tabs are dimmed
 - Switching tabs resets scroll position
 - Column widths are cached independently per planet + tab combination
-- Switching planets preserves the active tab (tab memory), with fallback to GENERAL if the remembered tab isn't populated for the new planet (e.g., Sun only has tab 0)
+- Switching planets preserves the active tab (tab memory), with fallback to GENERAL if the remembered tab isn't populated for the new planet (the Sun has three tabs)
 - Configuration is in the `TAB_CONFIG` object with `headerMap` and per-planet overrides
 
 ### Row Types and Color Coding
@@ -226,9 +207,7 @@ Within each tab, rows are organized under section headers (e.g., "Perihelion Pre
 
 ### Inline SVG Charts
 
-One chart type is embedded as inline SVG within planetStats rows. (A
-second — the obliquity-cycle chart on the retired device period — was retired from display with
-the Earth-CYCLES dynamical pass, and its builder is deleted.)
+One chart type is embedded as inline SVG within planetStats rows.
 
 #### Orbital Plane Precession Cycle Chart
 
@@ -249,18 +228,13 @@ Drawn under CYCLES for Earth and each chain planet
 
 For Mercury through Neptune the perihelion rate is shown in two coordinates
 (doc 13 §1.8), every term computed live by `perihelionFrameBreakdown()`:
-the chain's Newtonian era-window rate (the `lattice` property, a name kept for
-its callers — the integer-ratio lattice it once held left at plan 07 R1),
-the equatorial projection excess and obliquity-rate term at the IAU J2000
-perihelion longitude, and — plan 06 R8 — the Earth-frame right-ascension rate
-as their sum (a kinematic identity; the chain's secular rate of date lives
+the chain's Newtonian era-window rate (`newton`), the equatorial projection
+excess (`projection`) and obliquity-rate term (`obliquityTerm`) at the IAU
+J2000 perihelion longitude, and the Earth-frame right-ascension rate
+(`earthFrame`) as their sum (a kinematic identity; the chain's secular rate of date lives
 on the planet panel's chain rows — the series tier over ±1,000 yr). Mercury adds the
 general-relativistic advance derived from the model constants
-(`relativisticPerihelionAdvanceArcsecCy`). The former "Missing advance of
-perihelion" / "Perihelion precession (Geocentric)" rows and the "Missing
-advance around 1900 AD" pair read the retired predictive formula
-(`predictGeocentricPrecession`, ~2,400 fitted coefficients per planet
-reproducing the retired geometric scene's exported rate).
+(`relativisticPerihelionAdvanceArcsecCy`).
 
 ### Code Locations
 
@@ -269,7 +243,6 @@ reproducing the retired geometric scene's exported rate).
 | `TAB_CONFIG` | `src/script.js` (search the identifier) |
 | `planetStats` row definitions | `src/script.js` |
 | `updateDomLabel()` | `src/script.js` (renders rows, tab filtering, color classes) |
-| `buildObliquityChart()` | `src/script.js` |
 | `buildPerihelionChart()` | `src/script.js` |
 | `perihelionFrameBreakdown()` | `src/script.js` |
 | Collapsible sidebar CSS | style.css (`.pl-handle`, `.pl-collapsed`, `@keyframes pl-pulse`) |
@@ -277,32 +250,11 @@ reproducing the retired geometric scene's exported rate).
 
 ---
 
-## Invariable Plane Analysis Panel
+## Positions (Invariable Plane)
 
 ### Purpose
 
-Displays all planets' heights relative to the invariable plane, along with a mass-weighted balance indicator.
-
-### Panel Layout
-
-```
-┌─────────────────────────────────────────────┐
-│ INVARIABLE PLANE ANALYSIS             [−]   │
-├─────────────────────────────────────────────┤
-│ Mercury    +0.0234 AU   ▲ ABOVE             │
-│ Venus      −0.0081 AU   ▼ BELOW             │
-│ Earth      −0.0123 AU   ▼ BELOW             │
-│ Mars       +0.0312 AU   ▲ ABOVE             │
-│ Jupiter    +0.0024 AU   ▲ ABOVE             │
-│ Saturn     −0.0051 AU   ▼ BELOW             │
-│ Uranus     +0.0083 AU   ▲ ABOVE             │
-│ Neptune    −0.0041 AU   ▼ BELOW             │
-├─────────────────────────────────────────────┤
-│ BALANCE                                     │
-│ Above: 4 planets    Below: 4 planets        │
-│ Mass-weighted: +0.000012 (balanced)         │
-└─────────────────────────────────────────────┘
-```
+The **Positions (Invariable Plane)** folder of the control panel displays all planets' heights relative to the invariable plane (above / below), along with a mass-weighted balance indicator; it also holds the Balance Trend Analysis and the Plane Verification rows described below.
 
 ### Mass-Weighted Balance Calculation
 
@@ -343,7 +295,7 @@ Where:
 
 ### Coordinate System Notes
 
-For the chain bodies (Mercury–Neptune, Earth) the height is the **exact projection** `h = r⃗ · ẑ_inv` of the chain's heliocentric vector, and the displayed nodes come from the element set of date (K5c s-frame — see [doc 05](05-invariable-plane-overview.md)). The linear-precession node construction with **ecliptic-rate ascending nodes** (rather than ICRF-rate) survives only for the no-chain bodies Pluto, Halley and Eros — necessary there because Earth's position (`sun.ra`) is measured in precessing ecliptic coordinates.
+For the chain bodies (Mercury–Neptune, Earth) the height is the **exact projection** `h = r⃗ · ẑ_inv` of the chain's heliocentric vector, and the displayed nodes come from the element set of date (K5c s-frame — see [doc 05](05-invariable-plane-overview.md)).
 
 ---
 
@@ -416,26 +368,11 @@ o.balanceMaxSeen = 0;                // Maximum observed
 
 ---
 
-## Removed panels (integer-law retirement → K5 excision)
-
-Three interactive panels were REMOVED from the Tools menu with the
-integer-law retirement (the model restatement — doc 109 carries
-the measured verdicts) and their code was excised wholesale in the K5
-legacy-chain excision:
-
-| Removed panel | What it did | Record |
-|---|---|---|
-| **Invariable Plane Balance Explorer** | Interactive testing of planetary group assignments and integer divisors against the balance relations | doc 53 (archived) |
-| **Eccentricity Balance Scale** | Waterfall chart + buildup table of the Law-5 balance per target planet | doc 38 (archived) |
-| **The planetary integer-label period table** | 8 planets × 6 cycle types as integer divisors of the anchor's eight-unit interval, with Years / divisor toggle and paper-SVG export | doc 55 (archived) |
-
----
-
 ## Perihelion of Planets Verification
 
 ### Purpose
 
-Shows the actual observed perihelion-precession history of each planet from JPL NAIF WebGeoCalc over 1900–2026, plotted alongside the model's own N-body prediction for direct comparison. For each planet the panel displays three charts (longitude of perihelion ϖ, ascending node Ω, argument of periapsis ω) in the ecliptic-of-date frame. The model line is the chain's ϖ(t) — the 1800–2100 window rate splits as Newtonian + the derived relativistic (1PN) share, nothing calibrated to the observations; the retired lattice's divisor labels are kept in doc 109 §9 as window-epoch descriptors of the record.
+Shows the actual observed perihelion-precession history of each planet from JPL NAIF WebGeoCalc over 1900–2026, plotted alongside the model's own N-body prediction for direct comparison. For each planet the panel displays three charts (longitude of perihelion ϖ, ascending node Ω, argument of periapsis ω) in the ecliptic-of-date frame. The model line is the chain's ϖ(t) — the 1800–2100 window rate splits as Newtonian + the derived relativistic (1PN) share, nothing calibrated to the observations.
 
 ### Accessing the Explorer
 
@@ -462,7 +399,7 @@ All three angles are measured in **ECLIPJ2000** — Earth's mean ecliptic and eq
 ```
 tools/lib/webgeocalc-client.js            ← HTTP client for WebGeoCalc REST API
         ▼
-tools/explore/wgc-perihelion-rates.js     ← queries Ω, ω, ϖ monthly 1800–2100; raw OLS + sin+lin fits
+tools/explore/wgc-perihelion-rates.js     ← queries Ω, ω, ϖ monthly 1800–2100 (the panel plots the 1900–2026 baseline); raw OLS + sin+lin fits
         ▼
 public/input/wgc-perihelion-data.json     ← committed JSON of per-planet time series
         ▼
@@ -487,7 +424,7 @@ The JSON carries per-planet `yrArr`, `omArr` (Ω), `wArr` (ω), `piArr` (ϖ) mon
 
 ### Purpose
 
-Modal that visualizes the canonical **L1+L2+L3 climate formula** (see [doc 92](92-climate-formula.md)) overlaid on each of the four climate proxy records — CenCO2PIP (66 Myr), CENOGRID (67 Myr), LR04 (5.3 Myr), EPICA CO₂ (800 kyr) — with multiple sub-windows on LR04 (1.2 Myr post-MPT extended, 800 kyr EPICA, 700 kyr post-MPT, 200 kyr past, forward projection). Lets the user toggle each layer (Total / L1 / L2 / L3) and switch the CENOGRID proxy between δ¹⁸O and δ¹³C.
+Modal that visualizes the canonical **L1+L2+L3 climate formula** (see [doc 92](92-climate-formula.md)) overlaid on each of the four climate proxy records — CenCO2PIP (66 Myr), CENOGRID (67 Myr), LR04 (5.3 Myr), EPICA CO₂ (800 kyr) — with multiple sub-windows on LR04 (1.2 Myr post-MPT extended, 800 kyr EPICA, 700 kyr post-MPT, 200 kyr past, forward projection). Lets the user toggle the record and the formula's layers (Proxy data / Total / L1 alone) and switch the CENOGRID proxy between δ¹⁸O and δ¹³C.
 
 ### Accessing the Explorer
 
@@ -516,7 +453,7 @@ Modal that visualizes the canonical **L1+L2+L3 climate formula** (see [doc 92](9
 | Chart renderer · evaluators | `cfmRenderChart()` · `cfmEvalStitched()` / `cfmEvalRaw()` in `src/script.js` |
 | Coefficient block | `CLIMATE_FORMULA_COEFFS` (embedded from `public/input/climate-formula-coefficients.json`, the governed fit artifact) |
 | Lazy proxy-data loaders | `loadCfmLR04Data()`, `loadCenogridData()`, `loadEpicaData()`, `loadCenco2pipData()` |
-| Extrema detection (forward tab) | `cfmFindExtrema()` in `src/script.js` |
+| Extrema detection (forward tab) | `@essrt/physics` `climate/forward-extrema` (ONE home; [doc 111 §1.52](111-measured-traps-and-gate-origins.md)) |
 | CSS | `.cfm-*` classes in `src/style.css` |
 
 ### Full Reference
@@ -546,7 +483,7 @@ Modal that visualizes the **Expanding Solar System Resonance Theory (ESSRT)** �
 | **Range tabs (teal, 2)** | Full deep-time (genesis −4.429 Gyr, the history's end → +1 Gyr) and Phanerozoic 650 Ma |
 | **Hover tooltip** | Year and value at any point on the chart, with snap-to-nearest-sample |
 | **Export button** | One "Export" — renders the quantity and range tab on screen as the standard export page (title, legend row, the plot with its axes, the credit) in the chart-export modal: Download PNG / Download SVG / Share / Copy |
-| **Validation references** | Curves pass through anchored data points from cyclostratigraphy (Wu 2024, Boulila 2018), tidal-rhythmite measurements (Williams 2000), Devonian coral growth bands (Wells 1963), and the Patterson 1956 Pb-Pb age constraint |
+| **Validation references** | The anchored data points drawn on the curves: the Wu et al. 2024 cyclostratigraphy anchors (`WU_ANCHORS`) and Wells 1963's Devonian coral growth bands |
 
 ### Era markers
 
@@ -565,7 +502,7 @@ Era labels render rotated below the chart, with overlap avoidance that keeps the
 | Component | Location |
 |-----------|----------|
 | Panel modal | `createEssrtPanel()` / `openEssrtPanel()` / `closeEssrtPanel()` in `src/script.js` |
-| Tab configs | `ESSRT_QTY_TABS` (6 quantities: axial, obliqCycle, lod, year, au, moon) · `ESSRT_RANGE_TABS` (full, phanero) · `ESSRT_QTY_SPECS` (title, subtitle, compute, yFmt, Wu overlay, footnote) |
+| Tab configs | `ESSRT_QTY_TABS` (9 quantities: axial, obliqCycle, obliquity, moonObliquity, moonInclination, lod, year, au, moon) · `ESSRT_RANGE_TABS` (full, phanero) · `ESSRT_QTY_SPECS` (title, subtitle, compute, yFmt, Wu overlay, footnote) |
 | Era markers · Wu 2024 anchors | `ESSRT_ERA_MARKERS` · `WU_ANCHORS` (7 entries with LOD / Moon / axial values + per-quantity ±2σ) |
 | Chart · paper export · ticks · sampler | `essrtRenderChart()` · `essrtRenderPaperChart()` · `essrtNiceTicks()` · `essrtComputeSeries()` |
 | Underlying physics | the browser's `mean*AtAge` delegates to `createDeepTimeChain` (`meanLodSecondsAtAge`, `lunisolarPrecessionPeriodYearsAtAge`, `meanSiderealYearSecondsAtAge`, `meanTropicalYearSecondsAtAge`, `meanMoonDistanceMetresAtAge`, `meanAuAtAge`, `meanPlanetOrbitalPeriodAtAge`) |
@@ -598,8 +535,8 @@ It is the interactive home of the **Σ_stack ↔ Bond 2001 IRD comparison** — 
 |---------|-------------|
 | **Layer toggles (9)** | **Tidal (L1)** (flat rust dashed, +2.12 ms/cy — pure Moon-recession reference) · **+ GIA (L2)** (teal secular baseline, +1.77 ms/cy at J2000, matches IERS +1.75) · **+ Cycles (L3)** (gold dashed, flags only, −0.13 ms/cy at J2000; gates the ▲/▼ transition markers) · **+ Core-mantle (L4)** (orange bold, −0.08 ms/cy — the shipped observable incl. the Resonator episode) · **Periods** (climate-band shading) · **Bond** (the 1,466-yr Bond harmonic isolated, lavender dashed, default OFF) · **Core** (the Core-mantle swing isolated on the L2 baseline, green, default OFF) · **GISP2** (opt-in proxy overlay, secondary °C axis) · **LR04** (opt-in inverted-δ¹⁸O overlay, green, covers the 200-kyr tab) |
 | **Epoch tabs (7)** | 200,000 BC–2050 AD (glacial; fine 3,000-sample grid, crossing triangles suppressed above 120 crossings) · 27,500 BC–2050 AD · 13,000 BC–2050 AD · 4,000 BC–2050 AD · 750–2050 AD (default) · 1,200–2,500 AD (near future) · 13,000 BC–15,000 AD (full). Y-range auto-computed per tab from the currently-visible curves |
-| **Climate-period bands** | 19 named periods from mainstream literature (MIS 7 interglacial, Penultimate Glaciation MIS 6, Eemian MIS 5e, Last Glacial Period, LGM, Older/Younger Dryas, Holocene Optimum, 8.2 ka, Bond 4, 4.2 ka, Late Bronze Age Collapse, Iron Age cold, Roman Warm, Late Antique LIA, MWP, LIA incl. Maunder + Dalton, Modern warm) — cold = blue band, warm = red band; wide bands get inline labels, narrow bands get 45° leader labels in the top margin |
-| **Transition markers ▲/▼** | Zero-crossings of the stack rate on the + Cycles (L3) curve: ▲ PEAK (stack at max, rate turns negative → Earth spins up vs baseline → warm episode starts), ▼ TROUGH (stack at min → cooling starts). The former console test *All cycles (4-flag stack) ↔ climate transitions* (retired with its folder in plan 18; [doc 52](52-analysis-export-tools.md) Part 5 names its gate) scanned −5000 to +5000 CE and matches each crossing to the nearest named transition of the correct sign |
+| **Climate-period bands** | 18 named periods from mainstream literature (MIS 7 interglacial, Penultimate Glaciation MIS 6, Eemian MIS 5e, Last Glacial Period, LGM, Older/Younger Dryas, Holocene Optimum, 8.2 ka, Bond 4, 4.2 ka, Late Bronze Age Collapse, Iron Age cold, Roman Warm, Late Antique LIA, MWP, LIA incl. Maunder + Dalton, Modern warm) — cold = blue band, warm = red band; wide bands get inline labels, narrow bands get 45° leader labels in the top margin |
+| **Transition markers ▲/▼** | Zero-crossings of the stack rate on the + Cycles (L3) curve: ▲ PEAK (stack at max, rate turns negative → Earth spins up vs baseline → warm episode starts), ▼ TROUGH (stack at min → cooling starts) |
 | **Temperature overlay** | GISP2 (Alley 2000) Greenland ice-core reconstruction on a secondary right-hand °C-anomaly axis, 27,950 BC–1850 AD at 100-yr resolution — independent reconstruction, not part of any model fit. A 5-kyr rolling-mean detrend (`lcrDetrendSeries`) removes the Milankovitch-scale trend so Bond-scale oscillations are visible |
 | **Evidence panels (3, collapsible)** | *Model ↔ Bond 2001 IRD correlation (detrended)* — Pearson r for Σ_stack and for the isolated Bond harmonic, plus best-lag cross-correlation (±500 yr scan) · *Sign convention check* — Σ_stack sign vs warm/cold at 10 named events (dynamic match count; joint world 4/5 within the validated window) · *Bond event ↔ nearest model ▼ TROUGH crossing* — offsets from Bond 0–8 (1450 CE back to 9150 BC) |
 | **Export button** | One "Export" — the standard export page (title, one legend entry per toggled layer, the chart, the credit; the Bond-correlation sentence and the fit provenance stay on screen) of the current tab, shown in the chart-export modal with Download PNG / Download SVG / Share / Copy |
@@ -626,7 +563,7 @@ GISP2 + Bond live in `public/input/climate-proxy.json`; all are loaded/derived b
 
 ### Full Reference
 
-The physics and validation methodology live in [doc 102 — GIA α(t) lunar validation](102-gia-alpha-lunar-validation.md) (4-flag stack derivation, Bond IRD comparison, sign-convention analysis), [doc 104 — the millennial rotation swing](104-millennial-rotation-swing.md) (the Core-mantle swing / Resonator episode), and [doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) § "dLOD/dt decomposition at J2000" (the layer taxonomy — Tidal / GIA / All cycles / Core-mantle swing / L2 / L3 / L4 — shared by the tweakpane sub-folder, the dashboard export, and this modal).
+The physics and validation methodology live in [doc 102 — GIA α(t) lunar validation](102-gia-alpha-lunar-validation.md) (4-flag stack derivation, Bond IRD comparison, sign-convention analysis), [doc 104 — the millennial rotation swing](104-millennial-rotation-swing.md) (the Core-mantle swing / Resonator episode), and [doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) § "dLOD/dt decomposition at J2000" (the layer taxonomy — Tidal / GIA / All cycles / Core-mantle swing / L2 / L3 / L4 — shared by the tweakpane sub-folder and this modal).
 
 ---
 
@@ -634,7 +571,7 @@ The physics and validation methodology live in [doc 102 — GIA α(t) lunar vali
 
 ### Purpose
 
-Compares the model's predictions against published closed-form formulas from celestial-mechanics literature (Meeus, Chapront, Capitaine, Vondrák, Laskar, Berger, Bills & Ray) across 26 categories in six groups on four standard windows (1000–2500 AD up to ±1 Myr), plus two all-planet chart panels ("Inclination of all planets", "Eccentricity of all planets") witnessed by JPL Horizons and La2010. This is the **analytical twin** of the Perihelion of Planets Verification — where WebGeoCalc compares the model against *observed JPL data*, Framework Verification compares it against *published analytical formulas*. Together they validate the model from two independent directions.
+Compares the model's predictions against published closed-form formulas from celestial-mechanics literature (Meeus, Chapront, Capitaine, Vondrák, Laskar, Berger, Bills & Ray) across 28 categories in six groups on four standard windows (1000–2500 AD up to ±1 Myr), plus two all-planet chart panels ("Inclination of all planets", "Eccentricity of all planets") witnessed by JPL Horizons and La2010. This is the **analytical twin** of the Perihelion of Planets Verification — where WebGeoCalc compares the model against *observed JPL data*, Framework Verification compares it against *published analytical formulas*. Together they validate the model from two independent directions.
 
 ### Accessing the Panel
 
@@ -653,20 +590,20 @@ Compares the model's predictions against published closed-form formulas from cel
 | **Hover readout** | A cursor on both charts, moving together, with the year and every shown curve's value evaluated live by the category's own formulas |
 | **Reference toggles** | A generic panel with more than one external reference shows ONE by default — the best fit on the ±23 kyr window that stays valid on the deep windows: La2004 on Eccentricity, Perihelion Longitude and Obliquity; Vondrák (2011) on Axial Precession Period and (derived) Tropical Year; Bills & Ray on Solar Day Length; Stephenson et al. (2016) on ΔT — and offers the others as legend pills (dimmed when off), kept per panel for the session. The chart, residual pane, hover, J2000 table, Reading and export follow the shown set; the References block still names every reference, marking a hidden one "(off)". The model line and the default reference are plain entries; the two cardinal panels' lines are the model's own and stay fixed |
 | **J2000 comparison table** | Every shown reference formula's value at J2000 + Δ vs Model, with source links |
-| **Caption** | The same three blocks on every panel, custom ones included, each its own paragraph under a rule — **Frame**: what is plotted (unit) · the frame or convention · the window, one sentence; **References**: each reference with its validity window and source link (or "none — the lines are the model's own"); **Reading**: the measures first (rms per reference over the visible window, the J2000 anchor with the observed values; on the custom panels their equivalents), then two or three sentences of physics. An empty block is omitted; the former Model and Note blocks and the two-point endpoint-difference block are gone. The paper export carries the same three blocks under the chart through one renderer (label in bold, wrapped lines, a gap between blocks) on every form, generic and custom |
+| **Caption** | The same three blocks on every panel, custom ones included, each its own paragraph under a rule — **Frame**: what is plotted (unit) · the frame or convention · the window, one sentence; **References**: each reference with its validity window and source link (or "none — the lines are the model's own"); **Reading**: the measures first (rms per reference over the visible window, the J2000 anchor with the observed values; on the custom panels their equivalents), then two or three sentences of physics. An empty block is omitted. The paper export carries the same three blocks under the chart through one renderer (label in bold, wrapped lines, a gap between blocks) on every form, generic and custom |
 | **Export** | One "Export" button prints the current window as the standard export page (white; title, legend rows, the plot with the screen's y range and ticks, the credit — the Frame / References / Reading caption stays on screen); the references take six print-safe colours in a fixed order (dark red, green, purple, amber, teal, magenta), so no two references on a panel share a colour |
 | **All planets · Inclination / Eccentricity** | The two all-planet panels — Inclination (two views: J2000 ecliptic / the model's invariable plane) and Eccentricity (one frame-free view): static charts of the chain's elements of date for all eight planets on the four standard windows (the 1000 → 2500 window is where the Horizons comparison lives), per-planet toggles with all/none, hover readout of every enabled planet at the pointed year, and the one Export button printing the current window |
 | **Independent witnesses** | The all-planet panels overlay JPL Horizons DE441 osculating elements (−9998…+9999, the shaded band) with live per-planet Δrms, and La2010 (Laskar et al. 2011) for Earth from the repo's elements table — inclination rms 0.0007°, eccentricity rms 2.5e-5 over the overlap |
 | **Earth clock · Cardinal Year Lengths** | The four cardinal-point year lengths (VE→VE, SS→SS, AE→AE, WS→WS) and the mean tropical year of date, in SI days like the Tropical and Sidereal Year panels; the residual chart shows each cardinal year minus the mean in seconds (the ±40-s swings that are the panel's content, rms per line in the Reading). Its equinox years cross the mean some 230 years before the 1246 perihelion–solstice alignment, not at it: a cardinal year is the year-to-year change of the true Sun's timing offset, which carries an eccentricity-decay term 2·sin M·de/dt (about ±4 s today) |
 | **Earth clock · Season Durations** | The four northern seasons of the true Sun in days (spring VE→SS, summer SS→AE, autumn AE→WS, winter WS→VE) against the mean quarter year, from the same one-source cardinal structure (a quarter of the tropical year plus the difference of the two ends' timing offsets); with perihelion on the December solstice (1246 AD) spring = summer and autumn = winter exactly; the Meeus year-2000 lengths (92.76 / 93.65 / 89.84 / 88.99 d) as the J2000 anchors |
 | **Earth cycles · Precession Periods (all five)** | Earth's five precession periods of date in one static chart on the four standard windows (Export prints the current one): perihelion precession (anomalistic/(anomalistic − tropical)), axial precession (the Axial chart's line) and apsidal precession (the one family's anomalistic/(anomalistic − sidereal) — the movement's own apsidal rate of date, the scene's perihelion) on by default, the obliquity cycle (the local period of the model's own obliquity curve: the interval between successive same-kind events — maxima, minima, running-mean crossings — four full-cycle readings per cycle) and the ecliptic precession (the node-on-invariable-plane tangent) selectable; log/linear y-axis toggle (log by default: every series' percentage swing has the same height); each series against a like-for-like reading of a published table — La2004 ϖ of date, Vondrák (2011) p_A inside its ±200 kyr validity, La2010 ϖ and Ω in the invariable-plane frame, and the same local-period estimator on the La2004 obliquity (its intervals as markers) — with rms per pair over the overlap (the tangent pairs also as a rate in ″/yr, finite across the plateaus, nothing skipped); an optional grey e(t) context trace on a right-hand axis (off by default) (the model's own eccentricity — every swing of the perihelion lines sits on an eccentricity extremum) and the J2000 marker. A tangent period passes through infinity where its angle's rate crosses zero (the perihelion swings back at eccentricity minima), so each series is clamped at three times its own median (high side only — a short period is a fast, well-defined rate), the clamped stretches drawn dotted, and those samples are skipped in the rms |
-| **Earth cycles · Climatic Precession (e·sin ϖ)** | The third Milankovitch curve beside eccentricity and obliquity: the eccentricity-modulated precession of Earth's perihelion against the equinox of date, from the series sampler's own e·sin ϖ (the Perihelion Longitude panel's angle), against La2004 built from its own e and ϖ columns with the same convention; Laskar's perigee-based e·sin ϖ̃ is the negative of it (stated in the Note); the ~21-kyr envelope is the eccentricity of date |
+| **Earth cycles · Climatic Precession (e·sin ϖ)** | The third Milankovitch curve beside eccentricity and obliquity: the eccentricity-modulated precession of Earth's perihelion against the equinox of date, from the series sampler's own e·sin ϖ (the Perihelion Longitude panel's angle), against La2004 built from its own e and ϖ columns with the same convention; Laskar's perigee-based e·sin ϖ̃ is the negative of it (stated in the Reading); the ~21-kyr envelope is the eccentricity of date |
 | **Earth cycles · Summer Insolation (65°N)** | The forcing curve the climate record is read against: mean daily insolation at the top of the atmosphere on the June solstice at 65°N, Berger (1978)'s closed form (S₀ = 1361 W/m²) on the model's own e, ε and ϖ of date, against the same formula on La2004's e, ε and ϖ (valid −248 → +102 kyr); a generic panel — four windows, hover, residual, export. Reads ~478 W/m² at J2000 |
 | **Earth cycles · Milankovitch Overview** | The classic stacked figure from the model's own curves: seven strips on one time axis — obliquity, eccentricity, perihelion of date (sin ϖ), climatic precession (e·sin ϖ), June-solstice insolation at 65°N, then the LR04 benthic δ¹⁸O stack (axis inverted, colder down) and the EPICA Dome C CO₂ record (the Earth Climate Analysis's app-loaded JSON, fetched on first open); its own four windows (150,000 BC → 20,000 AD · 250,000 BC → 100,000 AD · the figure's 800,000 BC → 800,000 AD · ±1 Myr); each model strip's label carries the period MEASURED on the window as the mean spacing of the curve's prominent maxima (a dip of ≥ 10 % of the range between two maxima), the eccentricity also its envelope; hover reads every strip at one year; Export prints the current window on white. The proxies are shown for their pacing, never fitted — an open correspondence, not a validation. The figure's "axial precession 26,000 years" label on the e·sin ϖ strip is not reproduced: that curve runs at the ~21-kyr climatic precession |
 | **Earth cycles · Analemma** | The Sun's figure-8 (declination against the equation of time at a fixed mean solar time) at four editable epochs, defaults 113,000 BC · 44,000 BC · 2000 AD · 28,000 AD: the two-body analemma on the model's elements of date — obliquity (height), eccentricity (size), perihelion longitude of date (tilt and twist) — on one shared scale, sky view facing south, daily dots, the cardinal points and the perihelion marked, e / ε / the Sun's perigee / the perihelion's offset from the nearest cardinal point / the equation-of-time extremes per figure; a "symmetric years" button loads the model's own four years where the perigee sits on a cardinal point (one perihelion cycle from the December-solstice crossing nearest to now); Export prints the four figures on white. Valid across the banked ±10 Myr series span |
 | **Moon · Mean Arguments** | The accumulated angles the eclipse chain consumes, shown as ABSOLUTE curves (an argument advances 12–14° a day, so its raw value is a sawtooth of thousands of turns): each argument's secular departure from its own J2000 linear rate, A(t) − (A₀ + Ȧ₀·T), the T² and higher content — the model's framework-native L′, D, M′, F and the pure Meeus Ch. 47 polynomial as two lines per strip against ONE linear reference (Meeus's J2000 constant and rate, so both read 0 at J2000), in arcseconds (degrees when large), a legend above (model in each strip's colour, Meeus magenta), the zero line dashed, the canon's −2000 → 3000 validity shaded, the Meeus line dotted beyond it (its tails run away there — the polynomial, not the model); its own four windows (1000 → 2500 · the canon · ±5 kyr · ±10 kyr — beyond that M′'s secular term would wrap); each label carries the model − Meeus rms and max inside the canon; hover reads model · Meeus · Δ for all four at one year; Export prints the current window. The Month Lengths and precession panels verify the arguments' rates; this panel is their integral, where a curvature split reads as two parabolas parting |
-| **Moon · Month Lengths** | The model's five months of date as strips on one time axis, each with its own scale (the months differ by two days while their drifts are fractions of a second): the sidereal and synodic months on by default, the anomalistic, draconic and tropical selectable. THE MODEL SIDE IS THE MEAN-LONGITUDE RATE: each month is 360° over the one-day central-difference rate of the model's own lunar mean argument of date (L′, D, M′, F — the skeleton the Moon evaluator runs on: the tidal month chain plus the planetary, obliquity and secular-completion carriers), the sidereal month with the model's axial precession removed — mirroring Meeus's definition term for term. The chain's orbit-size (Kepler) month was the first build's model line and read 2.3× the observed slope: it lengthens at the tidal rate alone, while the observed mean longitude also carries the planetary secular term (Earth's decreasing eccentricity weakening the solar perturbation, +5.9″/cy² against the tides' −12.8″/cy²) — stated in the Reading. Each strip against the Meeus Ch. 47 rate of date — tropical 360°/L̇′, sidereal 360°/(L̇′ − ṗ_A) with the IAU 2006 general precession, synodic 360°/Ḋ, anomalistic 360°/Ṁ′, draconic 360°/Ḟ — solid on the canon's −2000 → 3000 range, dotted beyond; the strip label carries the rms inside validity, the Reading the J2000 pairs; hover reads every shown month at one year; the four standard windows; Export prints the current one |
-| **Moon · Perigee Precession / Node Regression** | The lunar twin of the Earth precession panels: the period of the perigee's advance (~3,231.5 d, 8.85 yr — the apsidal precession) and of the node's regression (~6,798.4 d, 18.61 yr — the nodal precession) against the equinox of date, in days of 86,400 s (as the planet stats — a "year" is Julian in one place and mean solar in another). THE MODEL LINE is the model's own angle of date: ϖ = L′ − M′ and Ω = L′ − F from the model's lunar arguments (the Moon evaluator's skeleton, one home with the Month Lengths panel), 360° over their ±½-yr rate — the exact mirror of Meeus's d(L′ − M′)/dT and d(L′ − F)/dT; their secular term is the phase-aware solar-eccentricity channel. A clickable second line is the chain's dynamical route (Brouwer–Clemence m² with the same eccentricity modulation, star-referenced, bridged to date through the model's axial precession, 1/T_date = 1/T_star ± 1/T_p) — the deep-time tier the months ride; the first build used it as the model line and read a steeper slope than Meeus (node 0.29 d vs 0.22 d over 1000 → 2500), the split the second line keeps measurable. The chain's of-date cycle counter (a bookkeeping convention with no orbital physics) stays in the engine, unsurfaced. Reference: the Meeus Ch. 47 mean-argument rates (36,000° over d(L′ − M′)/dT and d(L′ − F)/dT; a J2000-centred polynomial, offered on the canon's −2000 → 3000 range), the registry's J2000 anchors as the observed points |
+| **Moon · Month Lengths** | The model's five months of date as strips on one time axis, each with its own scale (the months differ by two days while their drifts are fractions of a second): the sidereal and synodic months on by default, the anomalistic, draconic and tropical selectable. THE MODEL SIDE IS THE MEAN-LONGITUDE RATE: each month is 360° over the one-day central-difference rate of the model's own lunar mean argument of date (L′, D, M′, F — the skeleton the Moon evaluator runs on: the tidal month chain plus the planetary, obliquity and secular-completion carriers), the sidereal month with the model's axial precession removed — mirroring Meeus's definition term for term (the Reading states why the chain's orbit-size month is not the model line: it lengthens at the tidal rate alone, while the observed mean longitude also carries the planetary secular term). Each strip against the Meeus Ch. 47 rate of date — tropical 360°/L̇′, sidereal 360°/(L̇′ − ṗ_A) with the IAU 2006 general precession, synodic 360°/Ḋ, anomalistic 360°/Ṁ′, draconic 360°/Ḟ — solid on the canon's −2000 → 3000 range, dotted beyond; the strip label carries the rms inside validity, the Reading the J2000 pairs; hover reads every shown month at one year; the four standard windows; Export prints the current one |
+| **Moon · Perigee Precession / Node Regression** | The lunar twin of the Earth precession panels: the period of the perigee's advance (~3,231.5 d, 8.85 yr — the apsidal precession) and of the node's regression (~6,798.4 d, 18.61 yr — the nodal precession) against the equinox of date, in days of 86,400 s (as the planet stats — a "year" is Julian in one place and mean solar in another). THE MODEL LINE is the model's own angle of date: ϖ = L′ − M′ and Ω = L′ − F from the model's lunar arguments (the Moon evaluator's skeleton, one home with the Month Lengths panel), 360° over their ±½-yr rate — the exact mirror of Meeus's d(L′ − M′)/dT and d(L′ − F)/dT; their secular term is the phase-aware solar-eccentricity channel. A clickable second line is the chain's dynamical route (Brouwer–Clemence m² with the same eccentricity modulation, star-referenced, bridged to date through the model's axial precession, 1/T_date = 1/T_star ± 1/T_p) — the deep-time tier the months ride, its split from the mean-argument line kept measurable. The chain's of-date cycle counter (a bookkeeping convention with no orbital physics) stays in the engine, unsurfaced. Reference: the Meeus Ch. 47 mean-argument rates (36,000° over d(L′ − M′)/dT and d(L′ − F)/dT; a J2000-centred polynomial, offered on the canon's −2000 → 3000 range), the registry's J2000 anchors as the observed points |
 | **Earth clock · Anomalistic Year** | Perihelion to perihelion, of date, in SI days beside the Tropical and Sidereal Year panels: the model line is the year-lengths factory's construction on the movement's own apsidal line (1/T_anom = 1/T_trop − ϖ̇_eq/(360°·365.25 d), ϖ̇_eq the year-over-year advance of the series' perihelion of date against the equinox — the scene's perihelion passages read it to milliseconds, the scene-sampled gate; the rate family the Precession Periods panel and Earth's Prec. cell show, λ̇-corrected — one home), so the curve swings by minutes with the eccentricity cycle (slow perihelion motion near eccentricity maxima, fast near the minima); NaN before the series has loaded; the witness is "Meeus (1998), derived" — Chapront's sidereal year with the Table 31.B perihelion rate in the J2000 ecliptic frame (the sidereal motion the definition needs), valid ±10 kyr; the IAU anomalistic year (365.259636 d) is the J2000 anchor |
 | **Earth-only elsewhere** | The twenty-one Earth formula categories describe Earth's orbit + spin axis (+ ΔT), the four Moon panels its satellite's arguments, months and precession cycles; per-planet observational validation lives in the Perihelion of Planets Verification and the three all-planet panels |
 
@@ -712,40 +649,7 @@ The renderers live in `src/framework-images.js` (no THREE; each `render(ctx) →
 
 ## Validation: Angular Momentum Calculation
 
-### Purpose
-
-Validates that the invariable plane orientation calculated from orbital elements matches the published Souami & Souchay (2012) values.
-
-### Displayed Values
-
-| Field | Expected | Description |
-|-------|----------|-------------|
-| Calc. Tilt (°) | ~1.5787° | Calculated plane tilt from ecliptic |
-| Calc. Asc.Node (°) | ~107° | Calculated ascending node |
-| Jupiter L (%) | ~60% | Jupiter's angular momentum contribution |
-| Saturn L (%) | ~25% | Saturn's angular momentum contribution |
-| A vs B Diff (°) | < 0.01° | Difference between calculated and published |
-
-### Calculation Method
-
-The calculation sums mass-weighted angular momentum vectors:
-
-```javascript
-L_total = Σ (m_i × √(GM_☉ × a_i × (1 - e_i²))) × n̂_i
-```
-
-Where `n̂_i` is the orbital plane normal for each planet.
-
-The tilt is then: `arccos(L_total.y / |L_total|)`
-
-### Achieved Accuracy
-
-| Source | Tilt Value | Error |
-|--------|------------|-------|
-| Souami & Souchay (2012) | 1.5787° | Reference |
-| Our calculation | 1.5786° | 0.0001° (0.36 arcsec) |
-
-This 99.994% agreement validates that our orbital elements are consistent with published values.
+The Plane Verification rows (Positions (Invariable Plane) › Plane Verification) — the plane's tilt and node from the summed angular momenta against the published Souami & Souchay (2012) values, with each planet's share — are described in [doc 05 § Angular Momentum Validation (Option A vs B)](05-invariable-plane-overview.md#angular-momentum-validation-option-a-vs-b).
 
 ---
 

@@ -7,9 +7,9 @@ status: current
 
 # Year and Day Length Formulas
 
-> **Status — one year family, one J2000 day.** The year lengths are ONE of-date family — `createYearLengths` in `@essrt/physics` (doc 110 chain 3): the sidereal year on the λ̇ channel and the solar-mass law, the tropical year as its beat with the general precession of date, the anomalistic year with the series' apsidal rate. Every displayed and served value (tweakpane year rows, Framework Verification model lines, the report's Physics columns, the API) rides it; day counts divide by the kinematic day of date (`lodKinematic`, the Layer-0 tidal mean day), which at J2000 is the SI day, 86,400 s. *Record:* the former Fourier-harmonic year laws on the fitted unit's divisors (the "era device", with its rounded 365.2422-d input) are deleted at plan 09 — what went is listed in `public/input/model-version.json` `_v24Note`, the comb-era research record in doc 109 §22.
+> **Status — one year family, one J2000 day.** The year lengths are ONE of-date family — `createYearLengths` in `@essrt/physics` (doc 110 chain 3): the sidereal year on the λ̇ channel and the solar-mass law, the tropical year as its beat with the general precession of date, the anomalistic year with the series' apsidal rate. Every displayed and served value (tweakpane year rows, Framework Verification model lines, the report's Physics columns, the API) rides it; day counts divide by the kinematic day of date (`lodKinematic`, the Layer-0 tidal mean day), which at J2000 is the SI day, 86,400 s.
 
-> **Scope.** This document describes the J2000 anchors and the of-date laws inside the one-family window. At deep-time / Phanerozoic / Hadean epochs the **mean values themselves shift** per the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-system-resonance-theory.md): the composed lunisolar precession period T_p(t) grows under Driver 1 (Earth-Moon tidal evolution → LOD grows) while the sidereal year in seconds shifts under Driver 2 (solar mass loss → Kepler `dT/T = −2 dM/M`). For deep-time work use the epoch-dependent helpers (`meanLodSecondsAtAge`, `meanSiderealYearSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanTropicalYearSecondsAtAge`) — see [Doc 20 §"ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the J2000-constant → helper map.
+> **Scope.** This document describes the J2000 anchors and the of-date laws inside the one-family window. At deep-time / Phanerozoic / Hadean epochs the **mean values themselves shift** per the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-system-resonance-theory.md): the composed lunisolar precession period T_p(t) grows under Driver 1 (Earth-Moon tidal evolution → LOD grows) while the sidereal year in seconds shifts under Driver 2 (solar mass loss → Kepler `dT/T = −2 dM/M`). For deep-time work use the epoch-dependent helpers (`meanLodSecondsAtAge`, `meanSiderealYearSecondsAtAge`, `lunisolarPrecessionPeriodYearsAtAge`, `meanTropicalYearSecondsAtAge`) — see [Doc 20 §"ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the J2000-constant → helper map.
 
 ## Architecture
 
@@ -63,8 +63,7 @@ of <!--v:siderealYearAtHadeanSiDays-->364.96<!--/v--> —
 <!--v:tropicalYearAtHadeanSolarDays-->1,590<!--/v--> solar days of date, the count
 a rhythmite would record. The ratio to today's tropical year,
 <!--v:tropicalYearAtHadeanOverJ2000-->0.9987<!--/v-->, is the factor by which any
-unit sized in the position's year count shrinks there (the simulator's time
-steps read 54 minutes for an hour until plan 30 item I; doc 41 §15.7). The
+unit sized in the position's year count shrinks there. The
 clock at the edge is the COUPLED spin–orbit precession of the Laplace-plane
 regime (plan 31 A, doc 111 §1.42): inside the Laplace radius
 (<!--v:laplaceRadiusAtHadeanRE-->15.15<!--/v--> R⊕ there on the oblateness of
@@ -112,7 +111,7 @@ The window CSV (Step 6a2) is the measurement export the laws are checked against
 
 ### Tropical Year
 
-The tropical year is measured at the actual solstices and equinoxes (declination extrema and zero-crossings), NOT at RA crossings. The mean tropical year is the average of 4 cardinal point intervals: SS-to-SS, WS-to-WS, VE-to-VE, AE-to-AE — `computeSolarYearDaysFromCardinals(year)`, the intervals between successive APPARENT crossings of the one certified Sun (`createModel().cardinal.yearLengthDays`, whose mean longitude integrates the one-source tropical year; plan 06 R1 — the fitted cardinal-point harmonic formula, CARDINAL_POINT_* with 23 harmonics per type plus the ECC/JOINT/DERIVED families, left the runtime at plan 06 R1; the record is [doc 109 §23](109-model-nbody-engine.md)). Kept for chart consistency in `charts/report` code paths that already display cardinal-point data.
+The tropical year is measured at the actual solstices and equinoxes (declination extrema and zero-crossings), NOT at RA crossings. The mean tropical year is the average of 4 cardinal point intervals: SS-to-SS, WS-to-WS, VE-to-VE, AE-to-AE — `computeSolarYearDaysFromCardinals(year)`, the intervals between successive APPARENT crossings of the one certified Sun (`createModel().cardinal.yearLengthDays`, whose mean longitude integrates the one-source tropical year). Kept for chart consistency in `charts/report` code paths that already display cardinal-point data.
 
 ### Sidereal Year
 
@@ -122,9 +121,9 @@ The sidereal year is measured by tracking the Sun's **world angle** (ICRF) at ea
 siderealYear = JD_interval × 360 / (360 − dWA)
 ```
 
-where `dWA` is the world-angle advancement over one tropical year interval (single-year step). For a span of n years, use `n × 360 − dWA` in the denominator. The retired year-length fitter used the same estimator.
+where `dWA` is the world-angle advancement over one tropical year interval (single-year step). For a span of n years, use `n × 360 − dWA` in the denominator.
 
-**Limits of that estimator (measured 2026-09).** Per cardinal type it is not the sidereal year: the world angle is read at the event, where the Sun's speed differs from the mean by up to 2e, so the missing arc `dWA` (≈50″) is traversed at the local speed — a ±50 s offset that drifts with the equation of centre as the perihelion moves against the equinox (VE-to-VE −54 → +35 s across −4000…+4000, SS-to-SS −6 → −52 → −32 s). The four cardinal types averaged cancel it through the third harmonic. Event to event it also carries the Sun's periodic terms — the 6.44″ lunar equation alone is ~150 s of event timing — so even a 200-year baseline resolves only ~1 s. The clean reading is the cumulative sidereal angle (one turn per event minus the world-angle advance), the four-cardinal mean, with the planetary completion removed per event (`sunLonDegAtJD − sunLonCompletedDegAtJD`), against TT: then a ±100-year window resolves milliseconds, and the scene reproduces the one-family sidereal, tropical and anomalistic years of date to a few ms at every epoch sampled (`tools/verify/scene-year-lengths.js`, the gate; `tools/explore/scene-sample-events.cjs` + `scene-sample-check.cjs`, the instruments).
+**Limits of that estimator.** Per cardinal type it is not the sidereal year: the world angle is read at the event, where the Sun's speed differs from the mean by up to 2e, so the missing arc `dWA` (≈50″) is traversed at the local speed — a ±50 s offset that drifts with the equation of centre as the perihelion moves against the equinox (VE-to-VE −54 → +35 s across −4000…+4000, SS-to-SS −6 → −52 → −32 s). The four cardinal types averaged cancel it through the third harmonic. Event to event it also carries the Sun's periodic terms — the 6.44″ lunar equation alone is ~150 s of event timing — so even a 200-year baseline resolves only ~1 s. The clean reading is the cumulative sidereal angle (one turn per event minus the world-angle advance), the four-cardinal mean, with the planetary completion removed per event (`sunLonDegAtJD − sunLonCompletedDegAtJD`), against TT: then a ±100-year window resolves milliseconds, and the scene reproduces the one-family sidereal, tropical and anomalistic years of date to a few ms at every epoch sampled (`tools/verify/scene-year-lengths.js`, the gate; `tools/explore/scene-sample-events.cjs` + `scene-sample-check.cjs`, the instruments).
 
 Sidereal year variations are much smaller than tropical — the orbital period is nearly constant, with only tiny perturbations from planetary gravitational interactions (the D6 λ̇ channel: about −0.1 s per millennium, `earth/sidereal-year-channel.cjs`).
 
@@ -187,7 +186,7 @@ Separately (physical/USNO branch — does NOT feed the derivation chain above):
 
 Both fluctuate over millennia as the sidereal year in days changes. See § "The ecliptic missing-motion LOD Correction" below.
 
-**The scene day basis.** The scene's measured year lengths — the tweakpane *days* rows, the window CSV — are counted in the SI day ω₀. The `lodRealPhysical` basis-consistency gate ties the ΔT joint fit to the same basis, and the `deltat-slope-basis` gate ties the DISPLAY to the INTEGRAND: at every 25-yr sample of 1700–2100 the pane's LOD_real − 86,400 equals the slope the shipped ΔT integrates (dΔT/dt ÷ 365.25) to 2 µs/day, and the physics-base twin (`meanLodSecondsAtAge` + the ecliptic term + the cycles) equals the displayed base to 0.1 µs/day — the two day bases are one since the kinematic day of date became the Layer-0 tidal mean (before that they parted by 0.43 ms/day). The day quantities that coexist and must not be conflated:
+**The scene day basis.** The scene's measured year lengths — the tweakpane *days* rows, the window CSV — are counted in the SI day ω₀. The `lodRealPhysical` basis-consistency gate ties the ΔT joint fit to the same basis, and the `deltat-slope-basis` gate ties the DISPLAY to the INTEGRAND: at every 25-yr sample of 1700–2100 the pane's LOD_real − 86,400 equals the slope the shipped ΔT integrates (dΔT/dt ÷ 365.25) to 2 µs/day, and the physics-base twin (`meanLodSecondsAtAge` + the ecliptic term + the cycles) equals the displayed base to 0.1 µs/day. The day quantities that coexist and must not be conflated:
 
 | basis | J2000 value | role |
 |---|---|---|
@@ -222,8 +221,7 @@ See § "The ecliptic missing-motion LOD Correction" below for the distinction be
 
 The model maintains two distinct LOD values that differ by a small correction on the nodal period of Earth's orbit plane (see below):
 
-**LOD_mean** — the kinematic baseline, the SI day (plan 09; the retired era
-device had anchored it on its integer identity, 86,399.99968 s):
+**LOD_mean** — the kinematic baseline, the SI day:
 ```
 LOD_mean = ω₀ = 86,400 s at J2000 (yearLengthRef.solarDay)
 ```
@@ -254,7 +252,7 @@ The correction represents Earth's need to rotate slightly MORE per solar day to 
 
 | LOD used | Purpose | Code path |
 |----------|---------|-----------|
-| **LOD_mean** | sidereal↔tropical conversions (day-count identity), calibrated ΔT correction integrand (Bond/Hallstatt/Jose4/5 stack expects this baseline), Meeus JD_UT → JD_TT, eclipse code, live accumulator | `meanDeltaTSecondsAtAge`, `updateDeltaT` |
+| **LOD_mean** | sidereal↔tropical conversions (day-count identity), calibrated ΔT correction integrand (Bond/Hallstatt/Jose4/5 stack expects this baseline), Meeus JD_UT → JD_TT, eclipse code, live accumulator | `meanDeltaTSecondsAtAge` |
 | **LOD_real** (Layer 4) | User-facing "physical" LOD display, pure-physics ΔT V-curve | `pureDeltaTAtAge`, Predictions panel LOD binding |
 
 **Why no other explicit corrections appear:** the axial precession is ALREADY implicit in the tropical year itself — the tropical year is the sidereal year less the equinox's return, 1/T_p of a turn, so over one T_p the sidereal frame counts one year fewer. Adding an explicit precession correction to the day count would double-count. The obliquity cycle is oscillatory (mean zero). The perihelion's motion contributes to the anomalistic year, not to the tropical-day counting relative to the Sun. Only the ecliptic's own turn (the nodal mode s₃) gives the correct reference for the Sun's apparent motion.
@@ -337,7 +335,7 @@ holds at every epoch — it is algebraically tautological. **Within the modern e
 
 ### Stellar−Sidereal Offset, and the Axial Coin Rotation
 
-These are **two different quantities** that happen to share a formula. Before the equator projection was applied they read the same number, which is why earlier revisions of this document treated them as one.
+These are **two different quantities** that happen to share a formula.
 
 **Axial coin rotation — <!--v:axialCoinRotationMs-->9.13<!--/v--> ms, on the ecliptic.** Axial precession accumulates exactly one extra sidereal day per precession period T_p (<!--v:axialPrecExact-->25,771.58<!--/v--> yr at J2000, 1,296,000/p_A on the IAU 2006 general precession input):
 
@@ -356,7 +354,7 @@ stellarDay = siderealDay × (1 + cos(ε) / (T_p(t) × rotationsPerYear))
 
 T_p is the physical period in both identities.
 
-**This was confirmed by measurement, not asserted.** Method D of the former stellar-day analysis (a console check, retired with its folder in plan 18 — [doc 52](52-analysis-export-tools.md) Part 5) tracked Earth's rotation about its own spin axis against ICRF — using no precession period at all, since the spin axis precesses on the precession cone and the projection plane tilts with it — and reproduces the IAU stellar day to ~0.02 ms. Methods A and B, which reference the ecliptic normal instead of the spin axis, overshoot by ~0.79 and ~0.47 ms respectively; that ~23.44° of axis difference *is* the cos ε.
+**This was confirmed by measurement, not asserted.** Method D of the stellar-day analysis tracked Earth's rotation about its own spin axis against ICRF — using no precession period at all, since the spin axis precesses on the precession cone and the projection plane tilts with it — and reproduces the IAU stellar day to ~0.02 ms. Methods A and B, which reference the ecliptic normal instead of the spin axis, overshoot by ~0.79 and ~0.47 ms respectively; that ~23.44° of axis difference *is* the cos ε.
 
 The obliquity used follows the family of the sidereal day it is applied to: the IAU J2000 obliquity input for the mean values, the hybrid obliquity of date (`_sceneEpsTargetDeg(year)`) for epoch-specific ones. At J2000 the choice is worth 0.0008 ms, but across the deep-time obliquity range (~22.0°–24.5°) the offset runs 8.46 → 8.30 ms.
 
@@ -449,7 +447,7 @@ The tropical year of date in days of the epoch is the published SI law over the 
 
 ```javascript
 function tropicalYearDaysOfDate(year) {
-  const s = _hybridSpinActive() && Math.abs(year - 2000) <= 2000000
+  const s = _hybridSpinActive() && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS
     ? _yearLengthsM().tropicalYearSecondsAtYear(year)          // the one-source family
     : meanTropicalYearSecondsAtAge((J2000_CALENDAR_YEAR - year) / 1e6);   // the tidal-chain mean before the series lands
   return s / _lodKinematicSecondsOfDate(year);                 // the Layer-0 tidal mean day, ω₀ at J2000
@@ -475,7 +473,7 @@ The sidereal and anomalistic years take the same form (`siderealYearDaysOfDate`,
 |------|------|
 | `src/script.js` | Runtime formulas |
 | `tools/lib/constants.js` | Pipeline constants (reads from JSON) |
-| `data/*.json` fit artifacts | The shipped fitted artifacts (the ΔT stack, the core-mantle resonator, the climate formula, the banked deep-time record `deep-time-fitted.json`) — embedded by `tools/constants/generate.mjs`; `public/input/fitted-coefficients.json`, the comb families' former home, was emptied at plan 09 and deleted at plan 11 step 1 |
+| `data/*.json` fit artifacts | The shipped fitted artifacts (the ΔT stack, the core-mantle resonator, the climate formula, the banked deep-time record `deep-time-fitted.json`) — embedded by `tools/constants/generate.mjs` |
 | `public/input/astro-reference.json` | IAU reference values — the J2000 year lengths, the SI day, the general precession |
 
 

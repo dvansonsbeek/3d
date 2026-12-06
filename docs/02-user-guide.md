@@ -20,8 +20,8 @@ The simulation runs entirely in your browser using Three.js - no installation re
 ### Initial View
 
 When you first load the simulation, you'll see:
-- The Sun at the center
-- Earth and other planets in their orbits
+- Earth at the origin, in the default bird's-eye view of it
+- The Sun and the other planets in their orbits
 - The current date and time displayed
 - Control panels on the sides
 
@@ -90,7 +90,7 @@ The display shows:
 - The instant in uniform time (the "Engine age (TT)" row under About — the axis radiometric ages are on)
 - Simulation speed
 
-**Date range**: the model is valid across ±500 Myr of J2000, and the scene can be set to any date in that span. A jump of hundreds of millions of years integrates Earth's spin axis from J2000 first, which takes the browser a minute or more before the scene shows the new date (the Earth–Moon Genesis Analysis panel under Tools plots the deep-time evolution over the Moon's whole cited history instead, without moving the scene).
+**Date range**: the scene navigates from the Earth–Moon genesis (4.43 Ga) to +1 Gyr; a jump to a deep date seats on the nearest banked checkpoint of the spin axis and of the Moon and walks from there (the first deep jump builds the tables and can take up to half a minute). The Earth–Moon Genesis Analysis panel under Tools plots the deep-time evolution over the Moon's whole cited history instead, without moving the scene.
 
 **Deep-time scrubbing (ESSRT).** When you scrub the date by millions of years, the simulation automatically applies **Expanding Solar System Resonance Theory** scaling — length-of-day, the precession period, planet orbital periods, and the Moon's distance all evolve smoothly according to the two physical drivers (Earth-Moon tidal evolution + solar mass loss). This mode is on by default. See [Doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) for the full model.
 
@@ -176,7 +176,7 @@ The **Positions (Invariable Plane)** folder shows which planets are currently ab
 
 ### Show / Hide
 
-The **Show / Hide** folder contains a chip-grid of toggle buttons grouped by planet (Sun, Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Uranus, Neptune). Click any chip to toggle visibility of that object. For the seven chain planets a group holds the planet, **Perihelion at Sun** (the perihelion point of the orbit of date, Sun + a(1−e) in the chain's perihelion direction, with a Sun → P line — the same construction as the Planet Orbit Analysis' P) and **Perihelion at Earth** (the geocentric direction marker at the legacy display radius); the device wheels behind the planets (the ecliptic-duration and fixed/real-perihelion wheels) and the retired eccentricity-cycle wobble centres have no chips. Pluto, Halley's and Eros have no group (they are not rendered). The Moon's group is the Moon, **Apsidal Precession** — the perigee of date, Earth + a(1−e) in the orbit plane at the argument F − M′ with an Earth → perigee line, advancing once per ~8.85 yr — and **Nodal Precession** — the line of nodes, the ascending ↑ and descending ↓ nodes on the mean-distance circle at the longitude L′ − F with a dashed line through Earth, regressing once per ~18.6 yr; both are drawn from the framework-native lunar arguments on the ecliptic of date (focus on Earth and zoom in to the Moon's orbit to see them). The Moon's device wheels have no chips, and neither do Earth's five precession wheels (the Earth frame is placed from the engine; Earth's group is the Earth, its Wobble Center and its Perihelion). The Sun's group is the Sun, **Sun barycenter** — the Solar System Barycenter as the mass-weighted sum of the chain's heliocentric positions of date (the same sum as the Sun panel's Sun-SSB rows), with a Sun → SSB line and the barycenter's path around the Sun over ±25 years (focus on the Sun and zoom in: the loops span about two solar radii) — and **Sun barycenter at Earth**, the same vector and path drawn from Earth's centre: a transposed display, not a position, so the Sun's wobble reads where the camera usually sits (the loops reach past the Moon's orbit).
+The **Show / Hide** folder contains a chip-grid of toggle buttons grouped by planet (Sun, Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Uranus, Neptune). Click any chip to toggle visibility of that object. For the seven chain planets a group holds the planet, **Perihelion at Sun** (the perihelion point of the orbit of date, Sun + a(1−e) in the chain's perihelion direction, with a Sun → P line — the same construction as the Planet Orbit Analysis' P) and **Perihelion at Earth** (the geocentric direction marker at the legacy display radius). Pluto, Halley's and Eros have no group (they are not rendered). The Moon's group is the Moon, **Apsidal Precession** — the perigee of date, Earth + a(1−e) in the orbit plane at the argument F − M′ with an Earth → perigee line, advancing once per ~8.85 yr — and **Nodal Precession** — the line of nodes, the ascending ↑ and descending ↓ nodes on the mean-distance circle at the longitude L′ − F with a dashed line through Earth, regressing once per ~18.6 yr; both are drawn from the framework-native lunar arguments on the ecliptic of date (focus on Earth and zoom in to the Moon's orbit to see them). Earth's group is the Earth, its Wobble Center and its Perihelion. The Sun's group is the Sun, **Sun barycenter** — the Solar System Barycenter as the mass-weighted sum of the chain's heliocentric positions of date (the same sum as the Sun panel's Sun-SSB rows), with a Sun → SSB line and the barycenter's path around the Sun over ±25 years (focus on the Sun and zoom in: the loops span about two solar radii) — and **Sun barycenter at Earth**, the same vector and path drawn from Earth's centre: a transposed display, not a position, so the Sun's wobble reads where the camera usually sits (the loops reach past the Moon's orbit).
 
 ### Sky and reference lines (the **Visualization** folder)
 
@@ -201,7 +201,7 @@ In the **Visualization** folder:
 
 | Control | Description |
 |---------|-------------|
-| **Orbits** | Toggle all orbital path lines on/off (also available as a chip in Show / Hide) |
+| **Orbits** | The **Orbits** chip in Show / Hide toggles all orbital path lines on/off — the chip is the only control |
 | **Planets Size Boost** | Slider to scale planet sizes for visibility |
 
 ### Elongations Display
@@ -232,13 +232,7 @@ The **Tools › Camera** folder shows and sets your viewpoint:
 
 ### Planet Orbit Analysis (Tools → Planet Orbit Analysis)
 
-When the Planet Orbit Analysis panel is open:
-
-| Key | Action |
-|-----|--------|
-| **←** or **P** | Previous planet |
-| **→** or **N** | Next planet |
-| **Escape** or **Q** | Close inspector |
+The keys the open Planet Orbit Analysis panel takes are listed in [doc 51 §8](51-planet-inspector-reference.md#8-keyboard).
 
 ---
 

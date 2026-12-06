@@ -48,7 +48,7 @@ completions).
 | Record | Window | Traditional date | Verdict |
 |---|---|---|---|
 | Lu −708 (Chunqiu, total, day *renchen*) | ±30 yr | −708-07-17, **total, mag 1.019** | **UNIQUE** — ganzhi + totality filter |
-| Babylon −135 (diary, "stars visible") | ±25 yr | −135-04-15, mag 0.986 (matcher run; current local-circumstance instrument: 0.988) | Best in window; no total candidate exists — the date stands ([doc 103](103-babylon-eclipse-bce135.md)) |
+| Babylon −135 (diary, "stars visible") | ±25 yr | −135-04-15, mag 0.988 | Best in window; no total candidate exists — the date stands ([doc 103](103-babylon-eclipse-bce135.md)) |
 | Thales −584 (Herodotus) | ±30 yr | −584-05-28, mag 0.975 | Clearly best (next: −587 annular 0.955) |
 | Thucydides −430 (crescent + stars, Athens) | ±10 yr | −430-08-03, mag 0.870 | Near-tie with −435 (0.861), traditional marginally ahead — an honest ambiguity historians also debate |
 | Plutarch +71 (near-total, Aegean) | ±15 yr | +71-03-20, **mag 1.000 (totality boundary)** | Clearly best |
@@ -143,9 +143,8 @@ confirms.
   verdicts at the 0.99 boundary are not.
 - The ganzhi day-name encodings are verified against the received
   Chunqiu text (ctext.org; six records, all at K = 50, four uniquely
-  matched in-window) — the earlier "re-verify against printed
-  Stephenson 1997 Ch. 8" caveat is closed; Stephenson's role is now
-  only the site identifications and era context.
+  matched in-window); Stephenson's role is the site identifications and
+  era context.
 - The 0.6 magnitude display threshold is a reporting choice, not a
   visibility claim; sub-0.6 own-date values for the Said rows are
   quoted directly.
@@ -156,5 +155,5 @@ confirms.
 
 - [Doc 103 — −135 Babylonian case study](103-babylon-eclipse-bce135.md) — the full −135 identification cascade and residual decomposition
 - [Doc 102 — GIA α(t) lunar validation](102-gia-alpha-lunar-validation.md) — the timed lunar corpus, the differential re-reduction, the dense-target cycle discrimination
-- [Doc 66 — Moon Meeus corrections](66-derived-moon.md) — audit-26 aggregate and the DE441 cross-check showing the Cairo cluster is not a Moon problem
+- [Doc 66 — Moon Meeus corrections](66-derived-moon.md) — the lunar series and its DE441 cross-check
 - Sources: Stephenson 1997 *Historical Eclipses and Earth's Rotation* Ch. 8; Said al-Andalusi / Ibn Yunus records via Stephenson, Morrison & Hohenkerk 2016

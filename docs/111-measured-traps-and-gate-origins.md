@@ -473,6 +473,8 @@ Pose ancestors first, in ONE pass, in dependency order
 (`_chainPoseOrbitContainer` before `_chainPlacePlanetPole`); a 10-Hz updater
 that moves a parent of an engine-placed child is the same bug waiting.
 
+**Also measured (the same class in the browser's lunar arguments, plan 06 R5):** the Moon-argument factory's lazy normalisations — the obliquity carrier's (ε₀, C) and the self-measured rate anchors — initialised on the FIRST Moon evaluation, before the async secular-series artifact had landed, from the fallback ε, while every later call read the hybrid; the rendered Moon parted from the Node twin (which loads the artifact synchronously) by 0.27″ at year 0, 6.7″ at ±100 kyr and 100″ at −5.34 Myr, Lp, D, Mp and F shifted together and M untouched — the signature of a phase error in the mean longitude. A Node emulation of the race reproduced all five numbers to 0.001″. The artifact-landing block resets the factory, and the cross-engine gate carries Moon-series rows (browser fixture lon/lat/dist against the engine at the same JD, 0.002″ in-era / 0.02″ deep). Rule: anything a lazy initialisation derives from a flag- or artifact-dependent evaluator before the flag settles is re-derived when it does.
+
 ### 1.26 A precession constant is not a precession rate — and a seam kicks the pole through n̂, not through its mean plane
 
 (plan 12 §8, measured) The composed lunisolar law scales the precession
@@ -2441,7 +2443,7 @@ J2000 ring row (i_L(0) ≡ the registry constant). The surface golden
 re-records the Moon's three rows and the Earth's deep tilt rows with the
 reason.
 
-**Also measured:** the hybrid carries no tidal evolution of its mean (23.2–23.4° at every age) where the cited mean reads 11.9° at the edge; the hand-over is C¹ across the 10 Myr past the domain's edge, 0.15° apart at the seam; the carrier read the scene ε for one build and moved the −400 Myr Moon 0.76 % of its distance; the cited obliquity put the umbra cap's footprint 54° from the tier's point; a new deep age costs 20–30 ms per region as a seat and walk, and the Obliquity Earth tab's 480 points took 14–23 s before the lazy 1-Myr node table.
+**Also measured:** the Moon stack's ring plane on the former flat J2000 base had read 0.54° at −3 kyr, 3.8° at −30 kyr and 8.7° at −5 Myr off the rendered Moon's orbit plane (the Node twin: the plane normal of the raw ring track against the rendered track over a month); on the plane of date it sits 0.09–0.22° off at every epoch. The hybrid carries no tidal evolution of its mean (23.2–23.4° at every age) where the cited mean reads 11.9° at the edge; the hand-over is C¹ across the 10 Myr past the domain's edge, 0.15° apart at the seam; the carrier read the scene ε for one build and moved the −400 Myr Moon 0.76 % of its distance; the cited obliquity put the umbra cap's footprint 54° from the tier's point; a new deep age costs 20–30 ms per region as a seat and walk, and the Obliquity Earth tab's 480 points took 14–23 s before the lazy 1-Myr node table.
 
 ### 1.45 A fitted series carries its small parameters at the epoch it was fitted — the m-family of the lunar inequalities (plan 33 step 1)
 
@@ -3454,7 +3456,7 @@ The `test:snapshot` chain also carries:
   prints what the model computes, so a model move that does not reach a
   figure is a stale reader, not a stale picture.
 - **`surface-rows`** (plan 30 §3 (1), §1.38) — the SURFACE golden: every
-  Planet Info row of every body (776) and 22 live fields of the Predictions
+  Planet Info row of every body (768) and 22 live fields of the Predictions
   panel at seven epochs (today, −3000, −400 Myr, −2.46 Ga, −4.4 Ga, the
   genesis edge, +990 Myr), pinned as the visitor reads them — the rendered
   `value | unit` string per epoch and each row's CLASS: whether it moves with

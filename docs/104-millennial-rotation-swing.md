@@ -9,9 +9,9 @@ status: current
 
 ## Status
 
-Research synthesis — closes the former TODO item "identify the physical channel for the ~0.5 ms/century fractional non-tidal secular rate." The residual is fully decomposed; its millennial component is identified with the documented core–mantle LOD fluctuation, independently confirmed against archeomagnetic core-flow reconstructions, and found to be representable in-window as the shipped ΔT stack's own lattice difference tones with a physically motivated damping interpretation — quantified in §6 as a driven-damped-resonator formula (T₀ ≈ 3.8–4.0 kyr, low Q, in the published axiMC eigenmode range) with a first guard-passing "channel-4" implementation form. Builds on docs 92 (the L1 lines; the former doc 93 is archived), 99 (ESSRT), 102 (GIA α), 103 (Babylonian case study). Companion evidence — the tracked result artifacts each section cites below: `data/lod-swing-archeomag-calibration.json`, `data/bond-coreflow-phase-lock-test.json`, `data/deltaT-142yr-window-test.json`, `data/deltaT-swing-difference-tones.json`, `data/core-mantle-resonator-fit.json`, `data/core-mantle-excitation-inversion.json`, `data/core-mantle-channel4-feasibility.json`, `data/deltaT-swing-interaction-network.json`, `data/h26-phase-locked-test.json`, plus the Stage-E / phantom-check instrumentation in `tools/fit/dt-corrections-fit.js`. The campaign's one-off derivation scripts are **not shipped**: they ran against the pre-joint world and cannot reproduce today's numbers (the shipped fit is `dt-corrections-fit.js --joint`, validated by `tools/fit/validate-resonator.js`). These JSONs are the permanent record of what each step measured.
+Research synthesis — closes the former TODO item "identify the physical channel for the ~0.5 ms/century fractional non-tidal secular rate." The residual is fully decomposed; its millennial component is identified with the documented core–mantle LOD fluctuation, independently confirmed against archeomagnetic core-flow reconstructions, and found to be representable in-window as the shipped ΔT stack's own lattice difference tones with a physically motivated damping interpretation — quantified in §6 as a driven-damped-resonator formula (T₀ ≈ 3.8–4.0 kyr, low Q, in the published axiMC eigenmode range) with a first guard-passing "channel-4" implementation form. Builds on docs 92 (the L1 lines), 99 (ESSRT), 102 (GIA α), 103 (Babylonian case study). Companion evidence — the tracked result artifacts each section cites below: `data/lod-swing-archeomag-calibration.json`, `data/bond-coreflow-phase-lock-test.json`, `data/deltaT-142yr-window-test.json`, `data/deltaT-swing-difference-tones.json`, `data/core-mantle-resonator-fit.json`, `data/core-mantle-excitation-inversion.json`, `data/core-mantle-channel4-feasibility.json`, `data/deltaT-swing-interaction-network.json`, `data/h26-phase-locked-test.json`. The campaign's one-off derivation scripts are **not shipped**: they ran against the pre-joint world and cannot reproduce today's numbers (the shipped fit is `dt-corrections-fit.js --joint`, validated by `tools/fit/validate-resonator.js`). These JSONs are the permanent record of what each step measured.
 
-**Update — the swing NOW SHIPS.** After this document was written, the campaign continued (joint fit, impulse-consistent episode) and the Core-mantle swing was integrated as the model's 4th dLOD/dt driver (Resonator), default-ON. §6 closes with the shipped joint-world form ("The shipped form" below — episode constants, joint-fit design, and the anchors that moved with it); §8 records how each of the original shipping constraints was resolved. The campaign's research scripts are not shipped — they ran against the pre-joint world and cannot reproduce today's numbers; each step's findings are preserved in the tracked `data/*.json` artifacts cited below (see the shipped fit `tools/fit/dt-corrections-fit.js --joint`).
+**The swing ships** as the model's 4th dLOD/dt driver (Resonator), default-ON — the impulse-consistent core-mantle episode through the joint fit. §6 closes with the shipped joint-world form ("The shipped form" below — episode constants, joint-fit design, and the anchors that moved with it); §8 states the caveat that stands and the forward path.
 
 ---
 
@@ -32,7 +32,7 @@ historical record of how the episode was found, not a shipped mechanism.
 
 ## 1. The phenomenon
 
-After the model's kinematic trend and the shipped 4-flag ΔT stack (Bond 1466 yr, Hallstatt 2430 yr, Jose5 897 yr, Jose4 716 yr — n = 1830 / 1104 / 2989 / 3749 as identifiers) are removed from the Stephenson eclipse record, one aperiodic structure remains — the **millennial rotation swing**:
+After the model's kinematic trend and the shipped 4-flag ΔT stack (Bond 1466 yr, Hallstatt 2430 yr, Jose5 897 yr, Jose4 716 yr) are removed from the Stephenson eclipse record, one aperiodic structure remains — the **millennial rotation swing**:
 
 | Era | Behavior |
 |---|---|
@@ -41,7 +41,7 @@ After the model's kinematic trend and the shipped 4-flag ΔT stack (Bond 1466 yr
 | 1000 … 1800 | Overshoot: day **~0.5–1.1 ms LONGER** than trend (Earth slow) |
 | Instrumental era | Converged; residual ≈ 0 |
 
-The often-quoted "~0.75 ms/day missing motion" is the window-average of this swing (−0.67 ms/day computed over −720…2016). Established by elimination: it is not a constant (2D epoch sweep: the ancient window wants δ ≈ −750 μs/day, the modern window pins δ ≈ 0), not a secular rate (solar signed-drift bound r = −0.13 ± 0.09 ms/cy), and not any single lattice harmonic (H/46 test; transient-first scan of the full resolvable band).
+The often-quoted "~0.75 ms/day missing motion" is the window-average of this swing (−0.67 ms/day computed over −720…2016). Established by elimination: it is not a constant (2D epoch sweep: the ancient window wants δ ≈ −750 μs/day, the modern window pins δ ≈ 0), not a secular rate (solar signed-drift bound r = −0.13 ± 0.09 ms/cy), and not any single harmonic (transient-first scan of the full resolvable band).
 
 ### Identification
 
@@ -138,7 +138,7 @@ Hypothesis (formulated as a falsifiable prediction, tested before publication): 
 **Result: no lock, at every level.**
 
 - Bond events are quasi-periodic (Rayleigh vs 1,465.9 yr: p ≈ 0.75–0.82; spacings 800–2,200 yr, mean 1,338 ± 430);
-- the Bond stack's spectrum peaks at **~1,000 and ~2,450 yr** with almost nothing at <!--v:bondYr-->1,466<!--/v--> (R² = 0.046) — independently reproducing Obrochta et al. 2012 (*Quat. Sci. Rev.* 55:23, the "1,500-yr cycle" as a ~1,000/~2,000-yr mixture); note the 2,450-yr peak coincides with the stack's Hallstatt line (<!--v:hallstattYr-->2,430<!--/v--> yr; its retired lattice label was n = 1104);
+- the Bond stack's spectrum peaks at **~1,000 and ~2,450 yr** with almost nothing at <!--v:bondYr-->1,466<!--/v--> (R² = 0.046) — independently reproducing Obrochta et al. 2012 (*Quat. Sci. Rev.* 55:23, the "1,500-yr cycle" as a ~1,000/~2,000-yr mixture); note the 2,450-yr peak coincides with the stack's Hallstatt line (<!--v:hallstattYr-->2,430<!--/v--> yr);
 - CFF core-flow episodes: Rayleigh p ≈ 0.9; CFF spectral power at <!--v:bondYr-->1,466<!--/v--> yr ≈ 0.004 (its peaks: ~3,000–3,300 yr);
 - cross-coherence (millennial band, ±1,000-yr lags): max r = 0.34, below the phase-randomized null p95 = 0.49.
 
@@ -150,15 +150,11 @@ The Bond flag is what the eclipse window shows it to be — the periodic part of
 
 Evidence: `data/deltaT-swing-difference-tones.json`.
 
-### Beat closure — archived
-
-The closure of the eigenperiod under difference tones was measured in the retired lattice framing and is archived; the eigenperiod is a period stated in years (`T0_yr`, below).
-
 ### Findings
 
-1. **The swing is the stack's two dominant difference tones, in-window.** Forcing exactly n = 726 (3,695 yr) and n = 2645 (1,014 yr) — amplitudes/phases fitted, divisors fixed a priori — collapses the post-stack residual from 268.8 to 38.3 s RMS (~98% of variance; amplitudes ~395 + 77 s). A blind scan over 6,328 divisor pairs independently selects the same tone pair.
+1. **The swing is the stack's two dominant difference tones, in-window.** Forcing exactly the 3,695-yr and 1,014-yr tones — amplitudes/phases fitted, periods fixed a priori — collapses the post-stack residual from 268.8 to 38.3 s RMS (~98% of variance; amplitudes ~395 + 77 s). A blind scan over period pairs independently selects the same tone pair.
 2. **Zero-parameter phase test.** Quadratic mixing predicts each difference tone's phase as φ₁ − φ₂ of its shipped parents. The 1,014-yr tone matches within **22° (62 yr)**; the 3,695-yr tone within 50° (509 yr) — the latter fits only ~0.7 of a period in-window, so its phase is weakly constrained in both directions. Joint chance coincidence ~3% (suggestive, not decisive).
-3. **Sum tones are absent.** Quadratic mixing also creates sum tones (n₁+n₂); all four sit at or below the 14.6-s noise floor while the difference tones carry ~400 s. The mixing element **integrates** — a low-pass rectifier, which is physically correct for core–mantle coupling with multi-century time constants.
+3. **Sum tones are absent.** Quadratic mixing also creates sum tones (f₁ + f₂); all four sit at or below the 14.6-s noise floor while the difference tones carry ~400 s. The mixing element **integrates** — a low-pass rectifier, which is physically correct for core–mantle coupling with multi-century time constants.
 4. **Envelope timing.** The deterministic beat envelopes of the shipped pairs (zero free parameters) place the hallstatt×jose5 destructive minimum at **997 CE** — the swing's turnaround — and near-total jose4×jose5 cancellation at ~44 CE.
 5. **Constant amplitudes are vetoed** by the modern window (~1.5 ms/day predicted vs ≈ 0 observed): the tones must decay toward the present.
 
@@ -192,11 +188,11 @@ Two structurally different models independently select **T₀ ≈ 3.8–3.9 kyr*
 
 The production episode, as shipped by `tools/fit/dt-corrections-fit.js --joint --write` (constants in `data/core-mantle-resonator-stage1.json` — read directly by `tools/lib/deep-time.js` and, via the generated constants module, `src/script.js`; the website consumes the same block through the published `@essrt/physics` package (`FITTED_COEFFICIENTS.DT_RESONATOR`) since the Phase-14 split):
 
-- **Eigenperiod** T₀ = 3,916.1 yr (a period stated in years — `T0_yr` in the fit file; numerically the retired lattice label Y₈/685, which carries no physics since T5 and left the runtime with the unit at plan 09; the bare axiMC eigenmode is core-material physics — recorded caveat), **Q = 1.8**.
+- **Eigenperiod** T₀ = 3,916.1 yr (`T0_yr` in the fit file; the bare axiMC eigenmode is core-material physics — recorded caveat), **Q = 1.8**.
 - **Impulse-consistent 2-kick episode**: kicks are sin-only (displacement-continuous — ΔT is accumulated angle and must not step; the impulses live in the slope). Excitation at **−1600**, termination at **+1600**. At the 2026-07 joint-world flip the amplitudes were sin 760.35 s / sin −75.19 s (excitation just below the 773.3-s cap); the IAU-2006 refit moved them with the anchors to the shipped **sin 698.10 s / sin −52.02 s** (`DT_RESONATOR.kick_coefficients_s`). The kick epochs are CONVENTION, not data-dated: the record starts at −720 with the swing already at full amplitude (so excitation genuinely predates −720), and the stability box t₁ ∈ [−2350, −750] is flat. The excitation kick steps δLOD by ≈ +3.6 ms/day (the flip-era 760.35-s kick stepped +3.878; the step scales with the kick amplitude at fixed T₀/Q) — inside the SMH ±3–4 ms envelope — and Dumberry & Finlay-class core-flow reorganizations of that size within <100 yr are documented physics.
 - **Drive tone** at the bond−hallstatt difference frequency 3,695 yr, phase LOCKED to the quadratic-mixing prediction φ_bond − φ_hallstatt — **shipped at amplitude 0** (the artifact's `amp_s: 0`, RETIRED: it bought nothing, §6); the switch-on compensation (its displacement at the excitation epoch cancelled by an eigenmode transient) is the recorded design.
 - **Joint fit design**: 4 flags + resonator in ONE equality-constrained solve; the USNO J2000 solar-day closure is a hard anchor row; amplitude caps are FIXED convention constants (never derived from the mutable fit JSON — the cap-creep lesson); resonator phases enter as locked unit shapes (free phases balloon under the cap cascade); composite selection = best Espenak RMS subject to full-window Stephenson RMS ≤ 40 s.
-- **Shipped anchors** (move atomically with the coefficients): at the 2026-07 joint-world flip these were USNO 86,400.0014 s (interior optimum, within 0.2 ms of the observed EO value 86,400.0016 that no recalibration of the retired unit could reach — the resonator was the missing piece), deltaTStart 56.049 s, Espenak RMS 12.60 s, full-window Stephenson RMS 31.3 s (best ever at the time). The IAU-2006 refit later moved the pair to USNO <!--v:usnoLodJ2000-->86,400.0012<!--/v--> s / deltaTStart <!--v:deltaTStart-->56.07<!--/v--> s (the target tracked the 6d sidereal-anchor move — a day-basis shift, not a physics change; doc 99 § "The J2000 day basis").
+- **Shipped anchors** (move atomically with the coefficients): USNO <!--v:usnoLodJ2000-->86,400.0012<!--/v--> s / deltaTStart <!--v:deltaTStart-->56.07<!--/v--> s (doc 99 § "The J2000 day basis").
 - **Termination-kick interpretation**: in the joint world the explicit counter-kick is small (−52 s vs the 698-s excitation) — the medieval shutdown is largely carried by damping plus flag interference, with the counter-kick as a residual trim. The excitation inversion's push–pull structure survives as the physical reading; the counter-kick's smallness is the joint-fit's restatement of it.
 - **Post-ship validation**: `tools/fit/validate-resonator.js` ALL PASS (ΔT(J2000) = 0, pure LOD untouched, deep time bit-identical ±200 Myr); the L-5b §12–§17 diagnostics in the joint world confirm closure on every axis — anchor drift 6.7 μs/day (was ~730–750), rate-equivalent 0.010 ms/cy (was the ~0.5 ms/cy channel), bump-symmetry structure gone, residual at the Stephenson-fit noise floor (2 s excess).
 
@@ -205,7 +201,7 @@ The production episode, as shipped by `tools/fit/dt-corrections-fit.js --joint -
 Two astronomically flavored driver hypotheses were tested and rejected for the swing (both preserved as scripts/artifacts):
 
 1. **Earth-planet perihelion alignments** (invariable-plane-explorer epochs): alignment epochs vs CFF core-flow episodes give p = 0.58 (Monte-Carlo nearest-distance null) and no alignment marks the ~900 CE turnaround; independently, the configuration clocks (≥ ~11–70 kyr per Earth-relative perihelion synodic) are 5–20× too slow to pace the 1–3.5-kyr episodes. At most a slow modulating layer; not the driver.
-2. **The ~12,896.8-yr J/S-symmetric alignment comb** (`data/h26-phase-locked-test.json`): a ~12.9-kyr line IS archive-significant (free and epoch-locked fits both clear permutation p95 in Cheng ~50 cycles, EPICA ~62, GISP2 ~3.9) — but the superposed-epoch fold shows a **distributed pattern, not peaks** (no event-like anomaly at any alignment epoch), part of EPICA's significance is ~100-kyr termination aliasing, and the alignment comb is degenerate to ~295 yr with the retired lattice's perihelion-solstice (semi-precession) comb — mechanism attribution open, and irrelevant to the swing on timescale grounds. Retained as a genuine archive result of the broader lattice program.
+2. **The ~12,896.8-yr J/S-symmetric alignment comb** (`data/h26-phase-locked-test.json`): a ~12.9-kyr line IS archive-significant (free and epoch-locked fits both clear permutation p95 in Cheng ~50 cycles, EPICA ~62, GISP2 ~3.9) — but the superposed-epoch fold shows a **distributed pattern, not peaks** (no event-like anomaly at any alignment epoch), part of EPICA's significance is ~100-kyr termination aliasing — mechanism attribution open, and irrelevant to the swing on timescale grounds. Retained as a genuine archive result.
 
 ---
 
@@ -219,16 +215,13 @@ The ~14.2-yr line in the 270-observation eclipse residual is a **sampling-window
 
 ## 8. Shipping constraints and their resolution
 
-Four constraints originally kept the swing out of the runtime model. Each is now resolved — the swing ships as the 4th dLOD/dt driver (see §6 "The shipped form"):
+The swing ships as the 4th dLOD/dt driver (§6 "The shipped form": the impulse-consistent episode class, the kick epochs as convention, the USNO J2000 closure as a hard equality constraint). What stands is the honest caveat:
 
-1. ~~Envelope formalism missing~~ — **Resolved**: the impulse-consistent episode class (damped eigenmode + switch-on-compensated drive tone, analytic first and second derivatives) is implemented in `tools/lib/deep-time.js`, `src/script.js`, and the website's `deepTime.ts`, with exporter sync for all 11 scalar constants.
-2. ~~Excitation-epoch convention missing~~ — **Resolved as convention**: Stage-3 stability analysis showed the epochs are not data-pinnable (flat box t₁ ∈ [−2350, −750]); shipped (−1600, +1600) stand as convention, with the data-supported statement limited to "excitation predates the −720 record start."
-3. **Eclipse-fit purity — still the honest caveat**: the amplitudes are capped and jointly eclipse-fitted; archeomagnetic calibration cannot yet replace them (§4's ~300-yr lead systematic). The zero-eclipse-fitting claim applies to the pure-tidal + α(t) chain, not to the stack + swing.
-4. ~~Anchor discipline~~ — **Resolved by design**: the joint fit carries the USNO J2000 closure as a hard equality constraint — the anchor is exact by construction (the earlier Bond-integration revert is the precedent this design answers).
+- **Eclipse-fit purity**: the amplitudes are capped and jointly eclipse-fitted; archeomagnetic calibration cannot yet replace them (§4's ~300-yr lead systematic). The zero-eclipse-fitting claim applies to the pure-tidal + α(t) chain, not to the stack + swing.
 
-Forward path (unchanged in kind, updated in role — these now refine rather than gate): (i) an archeomagnetic flow model without the ~300-yr lead systematic would enable external amplitude/phase calibration (ArchKalmag14k-based flow/LOD series is the watch item); (ii) confirmation of the difference-tone phases in independent climate archives; (iii) more forcing extrema than two — only a longer clean record can firm up the drive attribution beyond "as-if."
+Forward path (these refine rather than gate): (i) an archeomagnetic flow model without the ~300-yr lead systematic would enable external amplitude/phase calibration (ArchKalmag14k-based flow/LOD series is the watch item); (ii) confirmation of the difference-tone phases in independent climate archives; (iii) more forcing extrema than two — only a longer clean record can firm up the drive attribution beyond "as-if."
 
-Remaining open questions: the ~12-s irreducible n = 2024 (1,325-yr) content (Stage-E floor of `tools/fit/dt-corrections-fit.js`; the joint-world L-5b §14 scan's degenerate ~990-yr ridge in the hallstatt−jose4 difference-tone band is the same family, fitted against the Stephenson spline rather than observations — research note, not a shipping candidate); the 3,695-yr tone's phase (window-degenerate — only a longer record or external data can pin it).
+Remaining open questions: the ~12-s irreducible 1,325-yr content (the joint-world L-5b §14 scan's degenerate ~990-yr ridge in the hallstatt−jose4 difference-tone band is the same family, fitted against the Stephenson spline rather than observations — research note, not a shipping candidate); the 3,695-yr tone's phase (window-degenerate — only a longer record or external data can pin it).
 
 ---
 

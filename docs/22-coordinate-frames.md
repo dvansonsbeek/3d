@@ -29,7 +29,7 @@ The simulation uses multiple coordinate reference frames to accurately represent
 | **Invariable Plane** | Sun | Total angular momentum | Fundamental physics |
 | **Heliocentric** | Sun | Ecliptic or Invariable | Distance calculations |
 
-> **Scope note (ESSRT).** The coordinate-frame transformations in this document (ecliptic ↔ equatorial via obliquity ε; ecliptic ↔ ICRF via the general precession period T_p; orbital plane ↔ invariable plane) are inherently geometric and date-independent — the formulas hold at any epoch. The numeric values quoted (e.g. J2000 ascending node 107.58°, mean obliquity 23.44°, inclination ranges) are J2000-anchored snapshots. Under [ESSRT](99-expanding-solar-system-resonance-theory.md) both the composed precession period T_p(t) and ε itself evolve at deep time via Driver 1 (Earth-Moon tidal LOD growth) and Driver 2 (solar mass loss → Kepler); see [doc 20](20-constants-reference.md) for the J2000 → `mean*AtAge` helper map.
+> **Scope note (ESSRT).** The transformations in this document are geometric and hold at any epoch; the numeric values quoted are J2000-anchored snapshots — see [doc 20 § ESSRT epoch dependence](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for how they evolve at deep time and the J2000 → `mean*AtAge` helper map.
 
 ---
 
@@ -47,7 +47,7 @@ The ICRF is the fundamental celestial reference frame defined by the positions o
 
 **In the simulation:**
 - Earth's apsidal period against the stars is the one-family beat of the anomalistic and sidereal years (registry `apsidalPrecYears`; `inclPrecYears` is its deprecated alias until the next model-values MAJOR)
-- Other planets: `<planet>PerihelionEclipticYears`, the chain's inertial apsidal period 1,296,000/g
+- Other planets: `<planet>PeriPeriodICRF`, the chain's inertial apsidal period 1,296,000/g
 
 ### 1.2 Ecliptic Coordinates
 
@@ -133,7 +133,6 @@ Where:
 
 | Function | Input | Output |
 |----------|-------|--------|
-| `longitudeToRARad(longitudeDeg, obliquityDeg)` | Ecliptic longitude (°) | RA (radians) |
 | `longitudeToRAHMS(longitudeDeg, obliquityDeg)` | Ecliptic longitude (°) | RA (HMS string) |
 
 **Notes:**
@@ -158,13 +157,6 @@ ecliptic_period = (ICRF × reference) / (ICRF + reference)
 Where:
 - reference = the general precession period T_p (1,296,000/p_A at J2000, the IAU 2006 input)
 
-**Implementation (`src/script.js`):**
-
-| Function | Description |
-|----------|-------------|
-| `precessionEclipticToICRF(ecliptic_years, reference_years)` | Convert to ICRF frame |
-| `precessionICRFToEcliptic(ICRF_years, reference_years)` | Convert to ecliptic frame |
-
 **Physical meaning:**
 - ICRF rates measure precession against fixed stars
 - Ecliptic rates measure precession against the moving ecliptic
@@ -174,32 +166,23 @@ Where:
 
 Transforms coordinates from ecliptic frame to invariable plane frame.
 
-**Step 1: Calculate ascending node on invariable plane (ICRF)**
-```
-Ω_inv(t) = Ω_J2000 + (360° / P_prec) × (t - 2000)
-```
+**Step 1: The ascending node on the invariable plane of date**
 
-**Step 2: Convert to ecliptic coordinates**
-```
-1/ecliptic_period = 1/ICRF_period + 1/reference_period
-```
-(Periods combine reciprocally — equivalently, the RATES add directly — because both the orbital plane and the ecliptic precess in the same direction)
+The node is the N-body chain's element of date, `_chainElementsOfDate(key, jd).ascNodeInvPlaneDeg` (the ecliptic node beside it, `.ascNodeEclipticDeg`).
 
-**Step 3: Calculate height above invariable plane**
+**Step 2: Calculate height above invariable plane**
 ```
-height = sin(i_inv) × sin(λ - Ω_inv) × r
+h = r⃗ · ẑ_inv
 ```
 
 Where:
-- i_inv = inclination to invariable plane
-- Ω_inv = ascending node on invariable plane
-- λ = ecliptic longitude
-- r = heliocentric distance
+- r⃗ = the chain's heliocentric vector of date
+- ẑ_inv = the unit normal of the model's banked invariable plane
 
 **Implementation (`src/script.js`):**
 - Function: `updatePlanetInvariablePlaneHeights()`
 - Outputs: `o.{planet}HeightAboveInvPlane` (AU), `o.{planet}AboveInvPlane` (boolean)
-- Note: for the chain bodies (the seven planets and Earth) the height is the exact projection `h = r⃗ · ẑ_inv` of the chain's heliocentric vector; the trigonometric construction above serves the no-chain bodies (see [doc 05](05-invariable-plane-overview.md))
+- Note: every body here is a chain body (the seven planets and Earth); the height is the exact projection of the chain's heliocentric vector, never a trigonometric reconstruction from node and inclination readouts (see [doc 05](05-invariable-plane-overview.md))
 
 ### 2.4 Heliocentric Latitude
 
@@ -227,10 +210,7 @@ heliocentricLatitude(i_deg, omega_deg, nu_deg)
 ### 3.1 Dynamic Inclination to Invariable Plane
 
 A planet's inclination to the invariable plane of date is the N-body
-chain's element (`_chainElementsOfDate(k, jd).inclInvPlaneDeg`). The former
-ψ-law `i(t) = i_mean + A·cos(ω̃_ICRF(t) − cycleAnchor)` —
-`computePlanetInvPlaneInclinationDynamic`, phased at the balanced year — is
-deleted with its inputs (plan 07 R5/R9; doc 109 is the evidence record).
+chain's element (`_chainElementsOfDate(k, jd).inclInvPlaneDeg`).
 
 ### 3.2 Dynamic Ecliptic Inclination
 
@@ -252,11 +232,11 @@ i_app = arccos(n_ecl · n_planet)
 
 **Implementation (`src/script.js`):**
 - Function: `updateDynamicInclinations()`
-- One value per planet (plan 07 R5): `o.{planet}EclipticInclinationDynamic` — the chain's own orbit plane (`inclEclipticDeg`, `ascNodeEclipticDeg`) against the engine Earth-orbit normal of date (`_chainEarthEngineOrbitNormalJ2000`), both in the J2000 ecliptic frame. At J2000 it equals the chain's `inclEclipticDeg`; away from it, it is the mutual inclination of the two planes of date. (The former second version on the Souami & Souchay device nodes left with the device.)
+- One value per planet: `o.{planet}EclipticInclinationDynamic` — the chain's own orbit plane (`inclEclipticDeg`, `ascNodeEclipticDeg`) against the engine Earth-orbit normal of date (`_chainEarthEngineOrbitNormalJ2000`), both in the J2000 ecliptic frame. At J2000 it equals the chain's `inclEclipticDeg`; away from it, it is the mutual inclination of the two planes of date.
 
 ### 3.3 Earth Inclination to the Invariable Plane
 
-Earth's inclination to the invariable plane is the **one-source engine reading** (plan 07 R5/R9): the engine's own Earth-orbit normal of date (the banked secular series inside ±10 Myr, the mode tail beyond) against the artifact's invariable plane — it matches La2010 at rms 0.003° over −500 kyr ([doc 05](05-invariable-plane-overview.md)). (Axial tilt — obliquity — is a separate quantity: the hybrid, `model.earth.obliquityDeg`.)
+Earth's inclination to the invariable plane is the **one-source engine reading**: the engine's own Earth-orbit normal of date (the banked secular series inside ±10 Myr, the mode tail beyond) against the artifact's invariable plane — it matches La2010 at rms 0.003° over −500 kyr ([doc 05](05-invariable-plane-overview.md)). (Axial tilt — obliquity — is a separate quantity: the hybrid, `model.earth.obliquityDeg`.)
 
 **Formula:**
 ```
@@ -314,16 +294,12 @@ For current values, see [Constants Reference](20-constants-reference.md).
 
 | Constant | Description |
 |----------|-------------|
-| `earthInvPlaneInclinationMean` | DELETED (plan 11 step 2) — the retired device's mean inclination, the invariable-plane disc's init pose; the disc is placed from the engine's one-source normal every frame |
-| `earthInvPlaneInclinationAmplitude` | DELETED (plan 11 step 4) — the K-device scaffold's tilt amplitude; the engine's inclination statistics are `earthInclMean/Min/Max` |
-| `earthAscendingNodeInvPlaneSouamiSouchay` | J2000 ascending node (S&S) |
 | `earthAscendingNodeInvPlaneVerified` | J2000 ascending node (S&S 2012) |
 
 ### 5.2 Obliquity
 
 | Constant | Description |
 |----------|-------------|
-| `earthtiltMean` | DELETED (plan 11 step 4) — the K-device scaffold's mean tilt; the rendered obliquity of date is the hybrid spin integration, its J2000 anchor the astro-reference input |
 | Default fallback | <!--v:obliquityCurrent-->23.4393<!--/v-->° — used when dynamic value unavailable |
 
 ### 5.3 General Precession
@@ -336,36 +312,14 @@ For current values, see [Constants Reference](20-constants-reference.md).
 
 ## Part 6: Implementation Details
 
-### 6.1 Three.js Rotation
-
-The simulation uses Three.js quaternions for 3D rotations:
-
-```javascript
-const quaternion = new THREE.Quaternion();
-quaternion.setFromAxisAngle(tiltAxis, angle);
-```
-
-### 6.2 Tilt Matrices
-
-Reusable matrices for coordinate transformations:
-
-```javascript
-const _liveDataInvTiltMatrix = new THREE.Matrix4();
-const _liveDataTiltMatrix = new THREE.Matrix4();
-```
-
-### 6.3 Function Locations
+### 6.1 Function Locations
 
 | Function | Purpose |
 |----------|---------|
-| `longitudeToRARad()` | Ecliptic → Equatorial |
 | `longitudeToRAHMS()` | Ecliptic → RA (HMS format) |
-| `precessionEclipticToICRF()` | Precession frame conversion |
-| `precessionICRFToEcliptic()` | Inverse precession conversion |
 | `heliocentricLatitude()` | Latitude calculation |
 | `updatePlanetInvariablePlaneHeights()` | Height above invariable plane |
 | `updateDynamicInclinations()` | Dynamic inclination updates |
-| `computePlanetInvPlaneInclinationDynamic()` | Laplace-Lagrange inclination |
 
 (All in `src/script.js` — search the function name.)
 

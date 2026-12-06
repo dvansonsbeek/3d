@@ -31,12 +31,10 @@ For current values, see [Constants Reference](20-constants-reference.md).
 | `meanlengthofday` | Mean solar day in SI seconds |
 | `meanSiderealday` | Mean sidereal day in SI seconds (derived) |
 | `meanStellarday` | Mean stellar day in SI seconds (derived) |
-| `meanAnomalisticYearinDays` | Mean anomalistic year in days (derived) |
-| `speedofSuninKM` | Earth's orbital speed around Sun (km/h) |
 | `currentAUDistance` / `o.lengthofAU` | Astronomical Unit in km (dynamic) |
 | `lightYear` | Light year in km (derived) |
 
-> **ESSRT epoch dependence.** The variables above (`meansolaryearlengthinDays`, `meansiderealyearlengthinSeconds`, `meanlengthofday`, `meanSiderealday`, `meanStellarday`, `meanAnomalisticYearinDays`) hold **J2000-anchored values** — the model's primary calibration anchor. Under the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-system-resonance-theory.md), the day and year values are epoch-dependent: the spin-tier periods follow the composed lunisolar precession period under Driver 1 (Earth-Moon tidal evolution → LOD growth) and the sidereal year in seconds shifts under Driver 2 (solar mass loss → Kepler's 3rd law). (The fitted anchor unit `holisticyearLength` that once headed this table is deleted — plan 09 step 7c; `model-version.json` `_v24Note`.) For deep-time / Phanerozoic / Hadean work, replace the day/year globals with the corresponding `mean*AtAge(t_Ma)` helpers in `src/script.js` (`meanLunisolarPrecessionPeriodYearsAtAge`, `meanLodSecondsAtAge`, `meanSiderealYearSecondsAtAge`, `meanTropicalYearSecondsAtAge`, etc.) — see [Doc 20 § "ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the complete J2000-constant → helper map.
+> **ESSRT epoch dependence.** The variables above (`meansolaryearlengthinDays`, `meansiderealyearlengthinSeconds`, `meanlengthofday`, `meanSiderealday`, `meanStellarday`) hold **J2000-anchored values** — the model's primary calibration anchor. Under the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-system-resonance-theory.md), the day and year values are epoch-dependent: the spin-tier periods follow the composed lunisolar precession period under Driver 1 (Earth-Moon tidal evolution → LOD growth) and the sidereal year in seconds shifts under Driver 2 (solar mass loss → Kepler's 3rd law). For deep-time / Phanerozoic / Hadean work, replace the day/year globals with the corresponding `mean*AtAge(t_Ma)` helpers in `src/script.js` (`lunisolarPrecessionPeriodYearsAtAge`, `meanLodSecondsAtAge`, `meanSiderealYearSecondsAtAge`, `meanTropicalYearSecondsAtAge`, etc.) — see [Doc 20 § "ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the complete J2000-constant → helper map.
 
 #### 1.1.2 Mathematical Constants
 
@@ -70,22 +68,7 @@ For current values, see [Constants Reference](20-constants-reference.md).
 
 **GM_SUN derivation:**
 
-The chain is **Earth/Moon → Sun**, because Kepler's 3rd law on Earth's orbit returns G(M_Sun + M_Earth), not GM_Sun alone. We back out GM_Sun by subtracting GM_Earth (which itself comes from the Moon's orbit with the `Δa = a_M·μ·m` solar-tidal correction). ONE home since plan 13 B3: `@essrt/physics/earth/mass-chain` (`computeMassChainJ2000`; the Moon's J2000 periods beside it, `computeMoonPeriodsJ2000`) — the package model, the Node constants module and the browser read the same function.
-
-```javascript
-// Step 1: GM_Earth from Moon's orbit (with Δa solar-tidal correction)
-const moonOrbitalShift = moonDistance * (1/(MASS_RATIO_EARTH_MOON+1)) * (moonSiderealMonth/meansiderealyearlengthinDays);
-const moonDistanceCorrected = moonDistance + moonOrbitalShift;
-const GM_EARTH_MOON_SYSTEM = 4π² · moonDistanceCorrected³ / (moonSiderealMonth × meanlengthofday)²;
-const GM_EARTH_ALONE = GM_EARTH_MOON_SYSTEM × M_E/(M_E + M_M);
-
-// Step 2: GM_Sun from Earth's orbit, minus GM_EARTH_ALONE (M+m correction)
-const GM_SUN_PLUS_EARTH = 4π² · currentAUDistance³ / meansiderealyearlengthinSeconds²;
-const GM_SUN = GM_SUN_PLUS_EARTH - GM_EARTH_ALONE;
-// Result: ~1.32712 × 10¹¹ km³/s²  (matches JPL DE440 to ~0.07 ppm)
-```
-
-For the full derivation including the physical interpretation of the Δa correction, see [24 — Moon Kepler Derivation](24-delta-a-mass-derivation.md).
+The chain is **Earth/Moon → Sun**, because Kepler's 3rd law on Earth's orbit returns G(M_Sun + M_Earth), not GM_Sun alone. We back out GM_Sun by subtracting GM_Earth (which itself comes from the Moon's orbit with the `Δa = a_M·μ·m` solar-tidal correction). ONE home: `@essrt/physics/earth/mass-chain` (`computeMassChainJ2000`; the Moon's J2000 periods beside it, `computeMoonPeriodsJ2000`) — the package model, the Node constants module and the browser read the same function. The steps of the chain and the physical interpretation of the Δa correction are stated in [24 — Moon Kepler Derivation](24-delta-a-mass-derivation.md).
 
 **Advantages of deriving GM:**
 - Self-consistent with simulation's orbital mechanics
@@ -100,20 +83,15 @@ For each planet (Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune):
 
 For current values, see [Constants Reference](20-constants-reference.md).
 
-The seven planets' live elements of date come from the N-body chain (`_chainElementsOfDate`), not from these constants. The constants are the J2000 catalogue inputs the chain is anchored on, the scene scaffolding's device parameters, and derived display values.
+The seven planets' live elements of date come from the N-body chain (`_chainElementsOfDate`), not from these constants. The constants are the J2000 catalogue inputs the chain is anchored on and derived display values.
 
 | Variable Pattern | Description |
 |------------------|-------------|
-| `{planet}SolarYearInput` | Orbital period input (days; `astro-reference.json`) |
-| `{planet}OrbitalEccentricity` | J2000 eccentricity (catalogue input; the chain's eccentricity of date is the live value) |
-| `{planet}EclipticInclinationJ2000` | J2000 orbital inclination to the ecliptic (catalogue input) |
 | `{planet}OrbitDistance` | Semi-major axis (a) in AU (derived) |
 | `{planet}PerihelionDistance` | Distance at perihelion |
-| `{planet}Speed` | Mean orbital velocity (km/h) |
 | `{planet}PerihelionEcliptic` | The chain's inertial apsidal period, 1,296,000/g (years) |
-| `{planet}Tilt` | Axial tilt |
 | `{planet}RotationPeriod` | Sidereal rotation period (hours) |
-| `planets.{planet}.ascendingNodeInvPlane` | The closed-form J2000 node on the invariable plane — a reference derivation, `planetOrbitalElements.<p>.ascendingNodeInvPlaneClosedForm` in `astro-reference.json` since plan 11 step 2 (the Node twin keeps the field name); the chain planets' node of date is the chain's ([doc 20 § Ascending Nodes](20-constants-reference.md#ascending-nodes-on-the-invariable-plane-at-j2000)) |
+| `planets.{planet}.ascendingNodeInvPlane` | The closed-form J2000 node on the invariable plane — a reference derivation, `planetOrbitalElements.<p>.ascendingNodeInvPlaneClosedForm` in `astro-reference.json` (the Node twin keeps the field name); the chain planets' node of date is the chain's ([doc 20 § Ascending Nodes](20-constants-reference.md#ascending-nodes-on-the-invariable-plane-at-j2000)) |
 | `diameters.{planet}Diameter` | Planet diameter (km) |
 
 ### 1.3 Per-Planet Live/Dynamic Variables (accessible via `o.`)
@@ -160,10 +138,8 @@ For current values, see [Constants Reference](20-constants-reference.md).
 | `moonTropicalMonth` | Tropical month, used for orbital speed (derived) |
 | `moonDistance` | Mean Earth-Moon distance (km) |
 | `moonEclipticInclinationJ2000` | Orbital inclination to ecliptic |
-| `moonOrbitalEccentricity` | Eccentricity |
+| `moonOrbitalEccentricityBase` | Eccentricity |
 | `moonTilt` | Axial tilt |
-| `moonStartposNodal` | Nodal precession start position (calibration) |
-| `moonStartposApsidal` | Apsidal precession start position (calibration) |
 
 #### 1.4.2 Dynamic Orbital Elements (computed by `updateMoonOrbitalElements()`)
 
@@ -171,7 +147,7 @@ These variables are computed each frame from the 3D scene geometry, using Earth 
 
 | Variable | Symbol | Description | Source |
 |----------|--------|-------------|--------|
-| `o.moonAscendingNode` | Ω | Ecliptic longitude of ascending node (°) | Orbit plane normal from `moonNodalPrecession.containerObj.matrixWorld` |
+| `o.moonAscendingNode` | Ω | Ecliptic longitude of ascending node (°) | Orbit plane normal from `moon.containerObj.matrixWorld` |
 | `o.moonDescendingNode` | — | Ecliptic longitude of descending node (°) | Ω + 180° |
 | `o.moonLongitudeOfPerigee` | ϖ | Ecliptic longitude of perigee (°) | `atan2()` of Earth − orbit center world positions |
 | `o.moonArgumentOfPerigee` | ω | Argument of perigee (°) | ϖ − Ω |
@@ -184,7 +160,7 @@ These variables are computed each frame from the 3D scene geometry, using Earth 
 
 **Key design difference from planets:** The Moon orbits Earth, not the Sun. The orbit center P is at `moonApsidalPrecession.pivotObj` (offset from Earth by a×e), and Earth replaces the Sun as the gravitational focus in all angle measurements.
 
-**Ascending node extraction:** The ascending node Ω is computed geometrically from the orbit plane normal. The `moonNodalPrecession.containerObj.matrixWorld` encodes all parent transforms (Earth orbital position, apsidal precession through tilted frame, coupling layers). The local Y direction of this matrix gives the orbit normal in world space, from which the line of nodes is derived via cross product with the ecliptic normal (0,1,0).
+**Ascending node extraction:** The ascending node Ω is computed geometrically from the orbit plane normal. The `moon.containerObj.matrixWorld` encodes all parent transforms (Earth orbital position, apsidal precession through tilted frame, coupling layers). The local Y direction of this matrix gives the orbit normal in world space, from which the line of nodes is derived via cross product with the ecliptic normal (0,1,0).
 
 ### 1.5 Earth-Specific Variables
 
@@ -268,7 +244,6 @@ These formulas calculate fundamental properties of celestial bodies.
 |----------|---------|-------------|
 | `meanDensity(M_kg, R_km)` | ρ = 3M / (4πR³) | Mean density of a body (kg/m³) |
 | `keplerPeriod(a_km)` | P = 2π√(a³/GM) | Orbital period from semi-major axis (days) |
-| `synodicPeriod(P1_days, P2_days)` | P_syn = \|P₁ × P₂ / (P₁ - P₂)\| | Synodic period between two planets (days) |
 
 **Implementation Note:** Mass (M) and gravitational parameter (GM) for planets are derived from orbital mechanics rather than direct measurement. The chain is Moon → Earth → Sun: `GM_Earth` from the Moon's orbit (with the `Δa = a_M·μ·m` solar-tidal correction, see [doc 24](24-delta-a-mass-derivation.md)), then `GM_Sun` from Earth's orbit minus `GM_Earth`. Planet GMs follow from `GM_Sun / massRatio_DE440`.
 
@@ -287,7 +262,6 @@ These formulas calculate the gravitational sphere of influence for celestial bod
 | `schwarzschildRadius(GM)` | r_s = 2GM/c² | Event horizon radius (km) |
 | `tidalForceRatio(M1, M2, r1_km, r2_km)` | ratio = (M₁/M₂) × (r₂/r₁)³ | Compares tidal forces from two bodies |
 | `gravitationalPotential(GM, r_km)` | Φ = -GM/r | Gravitational potential energy per unit mass (km²/s²) |
-| `tidalAcceleration(GM, r_km, delta_r_km)` | a = 2GM×Δr/r³ | Differential gravitational acceleration (m/s²) |
 
 ---
 
@@ -310,10 +284,7 @@ These formulas calculate orbital timing and angular motion rates.
 | Function | Formula | Description |
 |----------|---------|-------------|
 | `meanMotion(P_days)` | n = 360°/P | Mean angular motion (°/day) |
-| `meanMotionFromGM(GM, a_km)` | n = √(GM/a³) | Mean motion from gravitational parameter (rad/s) |
 | `keplerPeriod(a_km)` | P = 2π√(a³/GM) | Orbital period from Kepler's 3rd Law (days) |
-| `semiMajorAxisFromPeriod(P_seconds, GM)` | a = (GM×P²/4π²)^(1/3) | Semi-major axis from period (km) |
-| `synodicPeriod(P1_days, P2_days)` | P_syn = \|P₁P₂/(P₁-P₂)\| | Synodic period between two planets (days) |
 
 ---
 
@@ -328,8 +299,6 @@ These formulas calculate geometric properties of elliptical orbits.
 | `aphelionDist(a, e)` | Q = a × (1+e) | Farthest distance from Sun (AU) |
 | `semiLatusRectum(a, e)` | p = a × (1-e²) | Orbital radius at ν = 90° (AU) |
 | `focalDistance(a, e)` | c = a × e | Distance from ellipse center to focus (AU) |
-| `heliocentricDist(a, e, nu_deg)` | r = a(1-e²) / (1+e×cos(ν)) | Distance from orbit equation (AU) |
-| `distanceRatioApoPerip(e)` | Q/q = (1+e)/(1-e) | Ratio of aphelion to perihelion distance |
 | `radiusOfCurvature(a_km, e, nu_deg)` | ρ = p(1+e²+2e×cos(ν))^1.5 / (1+e×cos(ν))² | Radius of osculating circle (km) |
 
 ---
@@ -361,7 +330,6 @@ These formulas calculate energy and momentum quantities.
 | `specificEnergy(a_km)` | ε = -GM/(2a) | Total mechanical energy per unit mass (km²/s²) |
 | `specificAngularMomentum(a_km, e)` | h = √(GM × a × (1-e²)) | Angular momentum per unit mass (km²/s) |
 | `areaSweepRate(a_km, e)` | dA/dt = h/2 | Kepler's 2nd Law: constant area rate (km²/s) |
-| `orbitalEnergyRatio(r_km, a_km)` | ratio = r/a | Position relative to semi-major axis |
 
 ---
 
@@ -375,7 +343,6 @@ These formulas calculate longitude and position parameters.
 | `trueLongitude(nu_deg, lonPeri_deg)` | λ = ν + ϖ (mod 360°) | True ecliptic longitude (°) |
 | `argumentOfLatitude(omega_deg, nu_deg)` | u = ω + ν | Angle from ascending node in orbital plane (°) |
 | `heliocentricLatitude(i_deg, omega_deg, nu_deg)` | sin(β) = sin(i) × sin(u) | Angular distance above/below reference plane (°) |
-| `mutualInclination(i1_deg, i2_deg, dOmega_deg)` | cos(I) = cos(i₁)cos(i₂) + sin(i₁)sin(i₂)cos(ΔΩ) | Angle between two orbital planes (°) |
 
 ---
 
@@ -404,46 +371,11 @@ These formulas calculate time-related quantities.
 
 ---
 
-### 2.11 Precession & Newtonian Dynamics
-
-These formulas handle precession calculations and secular perturbation theory.
-
-| Function | Formula | Description |
-|----------|---------|-------------|
-| `precessionRateFromPeriod(period_years)` | Rate = 129,600,000 / P | Convert period to arcsec/century |
-| `precessionPeriodFromRate(arcsec_per_century)` | Period = 129,600,000 / Rate | Convert rate to full-cycle period (years) |
-| `precessionEclipticToICRF(ecliptic_years, ref_years)` | ICRF = (ecl × ref)/(ref - ecl) | Transform ecliptic to ICRF frame |
-| `precessionICRFToEcliptic(ICRF_years, ref_years)` | ecl = (ICRF × ref)/(ICRF + ref) | Transform ICRF to ecliptic frame |
-| `precessionAngularVelocity(arcsec_per_century)` | ω = (rate/100) × (π/648000) | Angular velocity (rad/year) |
-| `perturbationStrength(a_p, a_pert, m_pert, M_sun)` | strength = (m/M) × (a_ratio)² | Relative influence of perturbing planet |
-| `precessionRatio(rate1_arcsec, rate2_arcsec)` | ratio = rate₁ / rate₂ | Ratio between two precession rates |
-| `precessionDecomposition(total, ecliptic)` | {total, ecliptic, perturbations} | Decompose precession into components |
-
-(`holisticPrecessionRatio`, `precessionFromHolisticRatio` and `holisticRatioDescription` — the anchor-ratio helpers of the retired integer framing — are still defined in the helper object but have no caller.)
-
----
-
-### 2.12 Precession Breakdown (Lagrange-Laplace Secular Theory)
-
-Advanced functions for computing secular perturbations.
+### 2.11 Precession Breakdown (Lagrange-Laplace Secular Theory)
 
 | Function | Description |
 |----------|-------------|
 | `laplaceCoefficient_3_2_1(alpha)` | Laplace coefficient b₃/₂⁽¹⁾(α) — used for the diagonal A_ii secular self-precession rate of both inner and outer perturbers |
-| `laplaceCoefficient_3_2_2(alpha)` | Laplace coefficient b₃/₂⁽²⁾(α) — helper for off-diagonal A_ij eigenvector-mixing terms; not used by the current breakdown display |
-| `eccentricityCorrectionFactor(e_planet, e_perturber)` | First-order eccentricity correction (≈1.0) |
-| `inclinationCorrectionFactor(i_mutual_deg)` | g(I) = cos(I_mutual) |
-| `meanMotionRadPerYear(period_days)` | Mean motion in rad/year |
-| `secularPrecessionContribution(...)` | Full secular precession calculation (arcsec/century) |
-
-The `secularPrecessionContribution` function implements Lagrange-Laplace secular perturbation theory with parameters:
-- `n_rad_per_year` - Mean motion of perturbed planet
-- `m_perturber` - Mass of perturbing planet (kg)
-- `M_sun` - Mass of Sun (kg)
-- `a_planet_km`, `a_perturber_km` - Semi-major axes
-- `e_planet`, `e_perturber` - Eccentricities
-- `i_planet_deg`, `i_perturber_deg` - Inclinations
-- `deltaOmega_deg` - Ascending node difference
 
 **Reference:** Murray & Dermott (1999), *Solar System Dynamics*, Chapter 7
 
@@ -451,13 +383,9 @@ The `secularPrecessionContribution` function implements Lagrange-Laplace secular
 
 # Appendix: Extended Formula Documentation
 
-> **Note:** The sections below expand Part 2's one-line entries with full derivations, worked values, and physical interpretation. Section labels (A.5, A.6, A.8) are stable identifiers referenced from other documents.
+> **Note:** The sections below expand Part 2's one-line entries with worked values. The formulas live once, in `src/script.js` (`OrbitalFormulas`); the GM chain is [doc 24](24-delta-a-mass-derivation.md) (one home `@essrt/physics` `earth/mass-chain`); the frame transforms are [doc 22](22-coordinate-frames.md); the shipped periods are the registry's ([doc 20](20-constants-reference.md)).
 
 ---
-
-## A.5–A.8 The formula appendices — removed
-
-Three appendices restated every Part 2 formula with the code of the `OrbitalFormulas` object copied in (about 850 lines, three homes for one formula). The formulas live once, in `src/script.js` (`OrbitalFormulas`); the GM chain is [doc 24](24-delta-a-mass-derivation.md) (one home `@essrt/physics` `earth/mass-chain`); the frame transforms are [doc 22](22-coordinate-frames.md); the shipped periods are the registry's ([doc 20](20-constants-reference.md)). The appendices are archived out of the tree.
 
 ## A.6 Part 3 Formulas - Gravitational Influence & Surface Properties
 
@@ -465,7 +393,7 @@ Three appendices restated every Part 2 formula with the code of the `OrbitalForm
 
 For the derivation of `GM_Earth`, `GM_Moon`, and `GM_Sun` from the Moon's and Earth's orbits — including the `Δa = a_M · μ · m` correction that closes the Earth-Moon-Sun three-body residual — see [24 — Moon Kepler Derivation](24-delta-a-mass-derivation.md).
 
-#### 8.1.1 Derived from Kepler's 3rd Law
+#### A.6.1.1 Derived from Kepler's 3rd Law
 
 | Body | GM (km³/s²) | Mass (kg) | Derivation Method |
 |------|-------------|-----------|-------------------|
@@ -473,7 +401,7 @@ For the derivation of `GM_Earth`, `GM_Moon`, and `GM_Sun` from the Moon's and Ea
 | **Earth** | 398,601.91 | 5.972 × 10²⁴ | Moon's orbit with Δa = a_M·μ·m correction (matches JPL DE440 to 3.7 ppm) |
 | **Moon** | 4,902.82 | 7.346 × 10²² | Same Δa correction, split via M_M/(M_E+M_M) (matches DE440 to 3.7 ppm) |
 
-#### 8.1.2 Derived from Sun/Planet Mass Ratios
+#### A.6.1.2 Derived from Sun/Planet Mass Ratios
 
 | Body | Mass Ratio (Sun/Planet) | GM (km³/s²) | Mass (kg) |
 |------|------------------------|-------------|-----------|
@@ -486,7 +414,7 @@ For the derivation of `GM_Earth`, `GM_Moon`, and `GM_Sun` from the Moon's and Ea
 | **Neptune** | <!--v:neptuneMassRatioDE440-->19,412.237<!--/v--> | ~6,836,535 | ~1.02 × 10²⁶ |
 | **Pluto** | <!--v:plutoMassRatioDE440-->136,045,556<!--/v--> | ~975 | ~1.46 × 10²² |
 
-#### 8.1.3 Small Bodies (Direct Measurements/Estimates)
+#### A.6.1.3 Small Bodies (Direct Measurements/Estimates)
 
 | Body | GM (km³/s²) | Mass (kg) | Measurement Method |
 |------|-------------|-----------|-------------------|
@@ -563,7 +491,7 @@ For current values, see [Constants Reference](20-constants-reference.md).
 | Saturn | chain, of date | chain, of date | derived | `orbitalPeriodInputDays` |
 | Uranus | chain, of date | chain, of date | derived | `orbitalPeriodInputDays` |
 | Neptune | chain, of date | chain, of date | derived | `orbitalPeriodInputDays` |
-| Pluto | `orbitalEccentricityBase` (JSON input) | `invPlaneInclinationMean` (JSON input) | derived | `orbitalPeriodInputDays` |
+| Pluto | `orbitalEccentricityJ2000` (JSON input) | `invPlaneInclinationJ2000` (JSON input) | derived | `orbitalPeriodInputDays` |
 
 **How values are sourced:**
 - **Eccentricity**: the chain's element of date (`_chainElementsOfDate(k, jd).e`)
@@ -575,9 +503,8 @@ For current values, see [Constants Reference](20-constants-reference.md).
 > parameters. The planetStats "Orbital Period & Motion" rows for the seven
 > chain planets read the chain's measured window mean motion (governed
 > artifact `windowElementRates`, deg per Julian year, window 1800–2100) —
-> P = 360°/n, synodic = 360°/|n_planet − n_Earth|. Pluto, Halley and Eros,
-> where the geometric device is the model path (the archived doc 31), ride
-> their observed period inputs.
+> P = 360°/n, synodic = 360°/|n_planet − n_Earth|. Pluto, Halley and Eros
+> ride their observed period inputs.
 
 ### Live Variables Summary
 

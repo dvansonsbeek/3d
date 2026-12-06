@@ -14,7 +14,7 @@ and the invariable-plane argument of periapsis are computed, and the two
 live self-checks (angular-momentum validation and the mass-weighted
 balance gauge).
 
-> **Scope note (ESSRT).** The invariable plane itself (perpendicular to total angular momentum) is fixed in space; the angular-momentum conservation argument that defines it is scale-invariant. Earth's node and inclination quoted here are the one-source engine readings against the banked invariable plane (plan 07 R5/R9): the node regresses on the chain's nodal mode (<!--v:nodalPrecYears-->~68,751<!--/v--> yr), the inclination follows the orbit normal, and the apsidal line circulates on the chain's secular tangent (<!--v:earthPeriPeriodICRF-->111,581<!--/v--> yr at J2000). Under [ESSRT](99-expanding-solar-system-resonance-theory.md) the orbital tier scales with the solar-mass history only (Driver 2) at deep time.
+> **Scope note (ESSRT).** The invariable plane itself (perpendicular to total angular momentum) is fixed in space; the angular-momentum conservation argument that defines it is scale-invariant. Earth's node and inclination quoted here are the one-source engine readings against the banked invariable plane: the node regresses on the chain's nodal mode (<!--v:nodalPrecYears-->~68,751<!--/v--> yr), the inclination follows the orbit normal, and the apsidal line circulates on the chain's secular tangent (<!--v:earthPeriPeriodICRF-->111,581<!--/v--> yr at J2000). Under [ESSRT](99-expanding-solar-system-resonance-theory.md) the orbital tier scales with the solar-mass history only (Driver 2) at deep time.
 
 ---
 
@@ -38,7 +38,7 @@ The model's working invariable plane is **the engine's own**: the plane banked i
 
 The definitive published orientation is [Souami & Souchay (2012)](https://www.aanda.org/articles/aa/full_html/2012/07/aa19011-12/aa19011-12.html), *"The solar system's invariable plane"*, A&A — at J2000.0: inclination to ecliptic **1°34'43.3" ≈ 1.5787°**, ascending node on ecliptic **<!--v:invPlaneAscNode-->107.582<!--/v-->°**.
 
-For published surfaces (panels, reports), the chain's node longitudes are expressed in the Souami & Souchay origin (the plane's ascending node on the ICRF equator) via a **derived** conversion (`@essrt/physics/planets/inv-plane-frame`: banked plane + J2000 mean obliquity, zero fitted constants). This derivation closed the former ≈3.4° two-convention gap against La2010: the chain node lands on La2010's to 0.0001° at J2000, with a +0.04° mean offset over −500 kyr → 0.
+For published surfaces (panels, reports), the chain's node longitudes are expressed in the Souami & Souchay origin (the plane's ascending node on the ICRF equator) via a **derived** conversion (`@essrt/physics/planets/inv-plane-frame`: banked plane + J2000 mean obliquity, zero fitted constants). The chain node lands on La2010's to 0.0001° at J2000, with a +0.04° mean offset over −500 kyr → 0.
 
 ### Two frames, two node values — don't conflate
 
@@ -64,15 +64,6 @@ For the **chain bodies** (the seven planets and Earth), each frame:
 - **Inclination trend coloring** in the UI comes from the chain's own slope (±100 yr), not a phase rule.
 
 Implementation: `updatePlanetInvariablePlaneHeights()` in [src/script.js](../src/script.js), fed by the Keplerian chain (`@essrt/physics/planets/keplerian-chain`).
-
-The **no-chain bodies** (Pluto, Halley, Eros) used the geometric construction below and have since been removed — see [doc 04](04-orbital-elements.md). It is kept here as the record of how a body without an element chain was placed:
-
-```
-height = sin(i_inv) × sin(angleFromNode) × distance
-angleFromNode = trueAnomaly + argumentOfPeriapsis − ascendingNodeOnInvPlane
-```
-
-with the node precessing linearly from its J2000 anchor at the body's ecliptic perihelion period.
 
 ### Earth's crossings
 
@@ -109,7 +100,7 @@ Each orbital plane has **two distinct angles** evolving at different rates — a
 - **Inclination** `i(t)` — the "nodding" of the orbital plane. Changes **how far** above/below the plane the planet gets; it does not change the fact of two crossings per orbit.
 - **Ascending node** `Ω(t)` — the "spinning" of the line of nodes. Shifts **where/when** the crossings happen.
 
-For the planets both angles are **dynamical outputs of the chain** (elements of date; the long-term curves are the orbital dynamics engine's own secular modes). For Earth both angles are the **one-source engine reading** (plan 07 R5/R9): the engine's own Earth-orbit normal of date against the banked invariable plane gives the inclination, and that normal's node on the plane — expressed in the Souami & Souchay origin through the same derived conversion the planets use — gives Ω. The retired device's kinematic identities agreed with the engine at J2000 by construction and parted with distance (0.67° of inclination and 18° of node at −100 kyr); the record is [doc 109 §23](109-model-nbody-engine.md).
+For the planets both angles are **dynamical outputs of the chain** (elements of date; the long-term curves are the orbital dynamics engine's own secular modes). For Earth both angles are the **one-source engine reading**: the engine's own Earth-orbit normal of date against the banked invariable plane gives the inclination, and that normal's node on the plane — expressed in the Souami & Souchay origin through the same derived conversion the planets use — gives Ω.
 
 Earth's charted model inclination `i_inv(t)` is the **one-source** reading: the engine's own Earth-orbit normal (secular series inside ±10 Myr, mode tail beyond) against the artifact's invariable plane — it matches La2010 at rms 0.003° over −500 kyr.
 
@@ -166,7 +157,7 @@ Enable via **Reference Planes › Invariable plane**: a translucent disc centere
 ## Summary
 
 - The invariable plane is fixed, physics-defined, and giant-planet-dominated; the model banks **its own** plane from the chain artifact and expresses node longitudes in the Souami & Souchay origin via a derived, zero-fitted-constant conversion (0.0001° vs La2010 at J2000).
-- Every rendered body now gets exact projected heights (`r⃗ · ẑ_inv`) and element-of-date nodes from the chain; the geometric sin(i)·sin(u)·r construction went with the no-chain bodies.
+- Every rendered body now gets exact projected heights (`r⃗ · ẑ_inv`) and element-of-date nodes from the chain.
 - Inclination and node are two distinct angles at two distinct rates — for Earth both are the one-source engine normal read against the banked invariable plane, the node regressing on the dominant nodal mode s₃ — and every planet still crosses the plane twice per orbit regardless of tilt.
 - Two live self-checks (angular-momentum Option A vs B, mass-weighted balance) continuously verify the geometry.
 

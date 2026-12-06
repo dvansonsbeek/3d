@@ -7,7 +7,7 @@ status: current
 
 # Insolation Null Test — Does Classical Berger Insolation Add Anything to L1+L2+L3?
 
-> **Status (present state).** Measured on the shipped model: L1 is the engine's own physical line set ([doc 92 §2](92-climate-formula.md)), and the insolation features are the shipped model's Earth orbit (the N-body eccentricity series, the obliquity hybrid, ϖ of date). The comb-era measurement — the integer-label comb as L1, the single-line e(t) as the model's eccentricity — survives as the record in §10 and in git history; its pre-iNHG sensitivity and the n = 24 attribution were properties of that retired eccentricity law and do not exist on the shipped model (§4, §9).
+> **Status (present state).** Measured on the shipped model: L1 is the engine's own physical line set ([doc 92 §2](92-climate-formula.md)), and the insolation features are the shipped model's Earth orbit (the N-body eccentricity series, the obliquity hybrid, ϖ of date).
 
 > **TL;DR.** We tested whether adding the classical Berger 1978 insolation features
 > — obliquity ε(t), eccentricity e(t), and the climatic-precession products
@@ -31,12 +31,9 @@ status: current
 >
 > **The model's and La2004's features read alike** (§9: to the third decimal in
 > sample, within 0.005 out of sample, in every regime) — expected, since the
-> model's e(t) is the same secular system integrated from its own seed. The
-> comb-era measurement's pre-iNHG sensitivity to the *model's* e(t), attributed
-> there to a missing lattice line n = 24, was a property of the retired
-> single-line eccentricity law against the retired integer comb; on the shipped
-> model the pre-iNHG window reads <!--v:insolStabModelCvPreInhg-->−0.0323<!--/v-->
-> out of sample. §10 keeps that attribution as the record.
+> model's e(t) is the same secular system integrated from its own seed; the
+> pre-iNHG window reads <!--v:insolStabModelCvPreInhg-->−0.0323<!--/v-->
+> out of sample.
 
 > **Scope note (ESSRT).** The line periods and the climate-test windows (LR04 0–5320 kyr, EPICA 0–800 kyr, La2010 0–500 kyr) are J2000-evaluated; the orbital lines' deep-time drift over the 5.3-Myr record is at the sub-percent level (the solar-mass law, [doc 109](109-model-nbody-engine.md)). The linear-algebra reading of §5.1 — the four features are projections of the same secular modes the lines enumerate — is epoch-invariant.
 
@@ -210,10 +207,7 @@ Read with §8 and §9, the statistic makes two statements:
 2. **The model's own orbit and La2004 agree on this test.** In every regime
    the two feature sets read alike, in sample and out of sample (§9). The
    model's e(t) is the same secular system integrated from its own seed, so
-   this is expected — and it closes the comb-era finding that the pre-iNHG
-   window was sensitive to the *model's* e(t) alone (§10, the record): that
-   sensitivity belonged to the retired single-line eccentricity law, not to
-   the orbit. On the shipped model pre-iNHG reads
+   this is expected. Pre-iNHG reads
    <!--v:insolStabModelCvPreInhg-->−0.0323<!--/v--> (model) and
    <!--v:insolStabLaskarCvPreInhg-->−0.0282<!--/v--> (La2004) out of sample.
 
@@ -234,8 +228,7 @@ gravitational coupling among solar-system bodies that produces the secular line 
 Berger's secular theory derives ε(t) and e(t) as sums of beats among
 Laskar's fundamental frequencies (g₁..g₈, s₁..s₈). Those beats are L1's
 lines — the engine's own |gᵢ − gⱼ|, p + sᵢ and p + gᵢ combinations
-([doc 92 §2](92-climate-formula.md); the comb-era attribution record, doc 93,
-is archived). Once L1 is in the formula, adding the
+([doc 92 §2](92-climate-formula.md)). Once L1 is in the formula, adding the
 literally-derived quantities is double-counting at the linear level.
 
 ### 5.2 Classical insolation has very low standalone explanatory power for LR04
@@ -246,8 +239,7 @@ the four linear features alone explain about a quarter of post-MPT LR04,
 against <!--v:insolExtR2L1PostMpt-->0.780<!--/v--> for the lines alone. LR04 records
 **ice volume**, an integrated response, not the summer-day insolation at 65°N;
 the lines, each with its fitted amplitude and phase, carry that integrated
-response and the four features do not. (The comb-era mapping of LR04
-spectral peaks, doc 91, is archived.)
+response and the four features do not.
 
 ### 5.3 The synthesis: climate is determined by our solar system
 
@@ -408,7 +400,7 @@ Three questions the main result leaves open are answered:
    consistent. La2004/La2010 e(t) and ϖ(t) are Fourier decompositions of the
    same g/s secular rhythm the lines enumerate, and the residual gain of a
    4-feature projection on top of 28 fitted lines is small and not stable.
-3. **§5.3 forward reference to doc 95 (archived — git history carries it)** — the thesis "climate is determined by
+3. **The §5.3 synthesis** — the thesis "climate is determined by
    the solar system's rhythm, not by solar insolation directly" rests on the
    lines' explanatory power (§3.3) and reads the same with the model's orbit
    or with Laskar's.
@@ -466,9 +458,7 @@ Reading:
   <!--v:insolStabEccMinModel-->0.0006<!--/v-->–<!--v:insolStabEccMaxModel-->0.0578<!--/v-->
   over the record, La2004's
   <!--v:insolStabEccMinLaskar-->0.0002<!--/v-->–<!--v:insolStabEccMaxLaskar-->0.0578<!--/v-->
-  — the same multi-mode envelope. The comb-era pre-iNHG reading (a gain for
-  the model's features only, §10) was a property of the retired single-line
-  e(t): on the shipped model pre-iNHG reads
+  — the same multi-mode envelope. Pre-iNHG reads
   <!--v:insolStabModelCvPreInhg-->−0.0323<!--/v--> (model) and
   <!--v:insolStabLaskarCvPreInhg-->−0.0282<!--/v--> (La2004).
 
@@ -535,33 +525,11 @@ argmax follows the power.
 
 So the pre-iNHG record carries a stationary ~112.7-kyr line that the derived
 set does not contain: the secular beats bracket it (110.0 and 123.8 kyr) and
-neither holds its phase across the window. The comb-era reading of this
-measurement (§10) put it on the retired single-line e(t); on the shipped
-model it is an open residual line of the pre-iNHG regime — recorded, not
-explained.
+neither holds its phase across the window. It is an open residual line of the
+pre-iNHG regime — recorded, not explained.
 
 Outputs: [`data/l1-line-audit-results.json`](../data/l1-line-audit-results.json),
 [`data/ecc-period-scan-results.json`](../data/ecc-period-scan-results.json).
-
----
-
-## 10. The comb-era attribution of the pre-iNHG gain — retired to the record
-
-The comb-era measurement that stood here attributed the §9 pre-iNHG gain of the
-retired single-line e(t) to one missing line of the retired integer comb (its
-24th line, ~112 kyr): a free-phase pair at that period gave the identical
-cross-validated gain (+0.0144) and explained the model feature at R² 0.998, the
-data's phase sat 8.5° from the model's, and adding the line to the comb gave
-pre-iNHG ΔR² +0.0196 (rank 5 of 33). Both of its premises were since retired
-(plan 06 T1; the eccentricity is the N-body series), and on the shipped model
-the gain does not exist (§9). The script, its frozen result file and the
-registry keys were deleted at plan 09 step 7e; the headline numbers are the
-record table in [doc 109 §22](109-model-nbody-engine.md).
-What survives is the record's own stationary line: the free-period scan of
-§9.2 finds a pre-iNHG line at ~112.7 kyr, an open residual line of that regime
-2.5 % from the nearest derived beat, and the admission refit of that era moved
-the post-MPT L1 layer the deep-time α(t) reads, so `alphaClimateScalePerMille`
-was recalibrated and the ΔT stack re-closed (Step 7c, [doc 104](104-millennial-rotation-swing.md)).
 
 ---
 

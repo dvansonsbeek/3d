@@ -26,7 +26,7 @@ The mean lunisolar precession period — Earth's spin clock, <!--v:lunisolarPeri
 The ONE evaluator of Earth's orbit of date — eccentricity, longitude of perihelion, obliquity and the orbit's normal at any epoch: the N-body chain's banked secular series inside its ±10-Myr span, the anchored mode sums beyond it, with the obliquity integrated on that orbit plane. Every surface that shows one of these quantities — the scene, the API, the registry, the panels — reads this movement, which is why it is called one-source (`@essrt/physics` slice `one-source-movement`; [doc 110](110-calculation-map.md) chain 1).
 
 ### The hybrid obliquity
-The model's obliquity of date: the precession equation integrated on the one-source orbit plane — the banked series' plane inside its span, the mode-tail plane beyond, joined continuously at the span's edges (hence "hybrid"). It replaced the fitted obliquity law in plan 09 and is the one obliquity every surface reads ([doc 109 §18](109-model-nbody-engine.md)).
+The model's obliquity of date: the precession equation integrated on the one-source orbit plane — the banked series' plane inside its span, the mode-tail plane beyond, joined continuously at the span's edges (hence "hybrid"). It is the one obliquity every surface reads ([doc 109 §18](109-model-nbody-engine.md)).
 
 ### The one family (year lengths)
 All of-date year lengths — sidereal, tropical, anomalistic and the four cardinal-point years — and the lunisolar precession period derived from the one movement, so that their beats are identities rather than separately fitted numbers: the precession period is the sidereal and tropical years' beat, the anomalistic year rides the movement's own apsidal rate ([doc 110 §3.2](110-calculation-map.md)).
@@ -138,7 +138,7 @@ A coordinate system centered on Earth.
 ## Time Measurements
 
 ### Solar Year (Tropical Year)
-The time for the Sun to return to the same position relative to the vernal equinox, <!--v:tropicalYearMeanJ2000Days-->365.242190469<!--/v--> days at J2000. This is the year of the seasons. Under ESSRT the day-count shifts at deep time via Driver 1 (LOD growth) and the length in seconds via Driver 2 (solar mass loss). The planets' orbital-period inputs in `astro-reference.json` ([doc 20, Planet Orbital Periods](20-constants-reference.md#planet-orbital-periods-tuned)) are a different quantity — each planet's own period of date, in SI days.
+The time for the Sun to return to the same position relative to the vernal equinox, <!--v:tropicalYearMeanJ2000Days-->365.242190469<!--/v--> days at J2000. This is the year of the seasons. Under ESSRT the day-count shifts at deep time via Driver 1 (LOD growth) and the length in seconds via Driver 2 (solar mass loss). The planets' orbital-period inputs in `astro-reference.json` ([doc 20, Planet Orbital Periods](20-constants-reference.md#planet-orbital-period-inputs)) are a different quantity — each planet's own period of date, in SI days.
 
 ### Sidereal Year
 The time for the Sun to return to the same position relative to the fixed stars, <!--v:siderealYearJ2000Days-->365.25636300<!--/v--> days at J2000 — about 20 minutes longer than the solar year because of precession. Under ESSRT its length in seconds evolves at deep time via Driver 2 and its day-count via Driver 1.
@@ -210,4 +210,4 @@ For the complete glossary with detailed explanations, visit:
 ---
 
 **Previous**: [User Guide](02-user-guide.md) - How to use the simulation
-**Next**: [Dynamic Elements Overview](04-orbital-elements.md) - How orbital elements change over time
+**Next**: [Orbital Elements: the Chain and the Engine-K Hierarchy](04-orbital-elements.md) - How every body gets its orbital elements

@@ -330,9 +330,7 @@ with the opposite sign, mixes the two coordinates and is not a decomposition.
 The derivation uses the IAU longitude (λ = 77.457°). The scene's perihelion
 marker shows the model's own N-body longitude of perihelion of date
 (ϖ(2000) = 77.455° from the governed element chain — the same value the
-perihelion panels display). The `…Marker…` registry keys record the retired
-two-vector marker convention (λ + 0.97°) as historical bookkeeping — they
-are not a reading of the anomaly.
+perihelion panels display).
 
 **All planets.** The same projection, same constants:
 
@@ -420,8 +418,7 @@ Mercury and Icarus (a second ~5 % coincidence: at ϖ = 119° the RA stretch
 is ~4 %, and so is GR/Newtonian for Icarus) and fails Mars by 34σ, because
 in ecliptic longitude the projection is identically zero while the Mars
 data want ≈ 0 and the rule gives −101; a constant fraction of the
-Newtonian rate, k/a, and (as recorded) the nearest slot of the retired
-device's periods fail. The body-local slot is empty; a proposal is scored by defining its function there.
+Newtonian rate and k/a fail. The body-local slot is empty; a proposal is scored by defining its function there.
 
 **The model's own N-body.** The audit of every planet's perihelion and node
 rate with the model's own integrator, the Wisdom–Holman engine, the
@@ -441,7 +438,7 @@ long-term g₁ by 0.473 ″/yr — the same physics at the quantity-A level.
 For each planet: **WebGeoCalc observed** (JPL/NAIF short-baseline
 1900–2100, the actual observed rate) against **first-order L-L A_ii** (the
 diagonal sum from §1.1) — a window rate against a secular one, so the
-quantity types differ (doc 109 §9). All in
+quantity types differ. All in
 ″/century. A planet's apsidal period is the chain's 1,296,000/g and its
 present-epoch rates are the §1.8 table above; Earth's is the N-body series'
 perihelion-of-date rate.
@@ -461,8 +458,9 @@ First-order L-L is a reasonable approximation for Mercury and Mars but
 fails significantly for every other planet — structural failures of
 first-order theory (missing off-diagonal coupling, resonances, the frame
 collapse of §1.5a), not implementation bugs. The model's own planet
-positions are the N-body chain's, gated against JPL by `chain-vs-jpl-rms`
-(`data/chain-vs-jpl-rms.json`); its window apsidal rates are the §1.8
+positions are the N-body chain's, compared against JPL by the generator
+`tools/verify/measure-rms-by-epoch.js --write` (the recorded
+`data/chain-vs-jpl-rms.json`, its freshness gated by `check:artifacts`); its window apsidal rates are the §1.8
 table above, read on the same stencil as WebGeoCalc's. The
 per-planet dominances follow the α·ᾱ weighting (Jupiter ~83 % of Mars's
 rate; Venus ~52 % of Mercury's; Jupiter↔Saturn ~98 % of each other's

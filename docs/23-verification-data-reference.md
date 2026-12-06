@@ -13,14 +13,14 @@ This document describes the astronomical verification data embedded in the simul
 - [52 - Analysis & Export Tools](52-analysis-export-tools.md) - Planet report generation and data export
 - [51 - Planet Orbit Analysis Reference](51-planet-inspector-reference.md) - Where reports are displayed
 - [20 - Constants Reference](20-constants-reference.md) - Orbital constants and sources
-- [99 - Expanding Solar System Resonance Theory](99-expanding-solar-system-resonance-theory.md) - Deep-time integrator machinery referenced in the "Deep-time integration" subsection
+- [99 - Expanding Solar System Resonance Theory](99-expanding-solar-system-resonance-theory.md) - The deep-time integrator machinery
 - [102 - GIA α(t) lunar validation](102-gia-alpha-lunar-validation.md) and [106 - Deep-time validation dossier](106-deep-time-validation-dossier.md) - the deep-time validation docs
 
 ---
 
 ## Overview
 
-The simulation includes about 1,250 verification data points from authoritative astronomical sources. These allow users to compare the model's calculated positions against historically observed events such as planetary transits, oppositions, conjunctions, mutual occultations, and historical observations (notably Tycho Brahe's Mars observations).
+The simulation includes 1,255 verification data points from authoritative astronomical sources. These allow users to compare the model's calculated positions against historically observed events such as planetary transits, oppositions, conjunctions, mutual occultations, and historical observations (notably Tycho Brahe's Mars observations).
 
 **Location:** `src/script.js` (`PLANET_TEST_DATES`)
 
@@ -49,7 +49,7 @@ The simulation includes about 1,250 verification data points from authoritative 
 
 | Source | Used For |
 |--------|----------|
-| Tycho Brahe Mars observations | ~7,384 declination measurements (1580s–1600s) |
+| Tycho Brahe Mars observations | 581 declination measurements (1580s–1600s) |
 
 ### Mutual Planetary Events
 
@@ -75,8 +75,8 @@ Each verification entry has the following structure:
   label: 'NASA date',      // Description of the event
   comparePlanet: 'saturn', // For conjunctions/occultations - optional
   showOnScreen: true,      // Whether to display in reports
-  tier: '2R',              // Data quality tier (1A-1D, 2A-2R, 3)
-  weight: 2                // Optimization weight (0 = reference only)
+  tier: '2R',              // Data quality tier (1A-1D, 2A-2R, 3) — a record of the source's class
+  weight: 2                // Data-quality weight (0 = reference only) — nothing fits on it
 }
 ```
 
@@ -92,8 +92,8 @@ Each verification entry has the following structure:
 | `label` | Event type: 'NASA date', 'Opposition', 'Occultation', 'Tycho Brahe', etc. |
 | `comparePlanet` | For conjunctions, the other planet involved |
 | `showOnScreen` | If `true`, appears in default report output |
-| `tier` | Data quality tier used by the optimizer (1A=highest, 3=lowest) |
-| `weight` | Optimization weight: higher = more influence on parameter fitting |
+| `tier` | Data quality tier (1A=highest, 3=lowest) — a record of the source's class; no reader |
+| `weight` | Data-quality weight (0 = reference only) — a record; nothing fits on it |
 
 ### Data Quality Tiers
 
@@ -106,7 +106,7 @@ Each verification entry has the following structure:
 | 2A | 46 | Medium quality — opposition data |
 | 2B | 180 | Medium quality — conjunction/opposition data |
 | 2C | 69 | Medium quality — occultation dates |
-| 2R | 50 | Reference positions (RA+Dec) |
+| 2R | 47 | Reference positions (RA+Dec) |
 | 3 | 127 | Lower quality — older or less precise sources |
 
 ---
@@ -137,10 +137,10 @@ Each verification entry has the following structure:
 
 **Purpose:** Verify Venus positions during rare transit events and mutual occultations with Mercury.
 
-### Mars (~7,593 entries)
+### Mars (789 entries)
 
 **Sources:**
-- Tycho Brahe Mars observations (~7,384 entries) — historical declination measurements
+- Tycho Brahe Mars observations (581 entries) — historical declination measurements
 - Jean Meeus tables, nakedeyeplanets.com, stjerneskinn.com (~197 opposition entries)
 - Mutual occultation data (~12 entries)
 
@@ -151,7 +151,7 @@ Each verification entry has the following structure:
 
 **Date Range:** JD 1382451 to JD 2571132 (~930 BC to ~2330 AD)
 
-**Purpose:** The Tycho Brahe dataset provides a dense grid of historical Mars positions for optimizer training. Mars oppositions are prime observing opportunities where declination indicates sky position.
+**Purpose:** The Tycho Brahe dataset provides a dense grid of historical Mars positions. Mars oppositions are prime observing opportunities where declination indicates sky position.
 
 ### Jupiter (~118 entries)
 
@@ -202,12 +202,6 @@ Each verification entry has the following structure:
 **Date Range:** JD 1405723 to JD 2639740 (~860 BC to ~2520 AD)
 
 **Purpose:** Verify Neptune position during conjunctions and occultations.
-
-### Pluto, Halley's Comet, Eros (1 entry each)
-
-**Data Type:** Model start date position only (JD <!--v:startModelJD-->2,451,716.5<!--/v--> = 21 June 2000)
-
-**Purpose:** Baseline position verification at simulation start.
 
 ---
 
@@ -324,13 +318,12 @@ To add new verification entries:
 |--------|------------------|-------------|-------------|------------|-------|
 | Mercury | ~95 | - | - | - | ~95 |
 | Venus | ~79 | - | ~12 | - | ~91 |
-| Mars | ~197 | - | ~12 | ~7,384 | ~7,593 |
+| Mars | ~197 | - | ~12 | 581 | 789 |
 | Jupiter | 1 | ~75 | ~42 | - | ~118 |
 | Saturn | 1 | ~75 | ~19 | - | ~95 |
 | Uranus | 1 | ~3 | ~14 | - | ~18 |
 | Neptune | 1 | ~33 | ~15 | - | ~49 |
-| Others | 3 | - | - | - | 3 |
-| **Total** | **~378** | **~186** | **~114** | **580** | **~1,258** |
+| **Total** | **~378** | **~186** | **~114** | **581** | **1,255** |
 
 ---
 
@@ -345,4 +338,4 @@ To add new verification entries:
 ---
 
 **Previous**: [22 - Coordinate Frames](22-coordinate-frames.md)
-**Next**: [24 - Moon Kepler Derivation](24-delta-a-mass-derivation.md)
+**Next**: [24 - The Δa Mass Derivation](24-delta-a-mass-derivation.md)

@@ -9,7 +9,7 @@ status: current
 
 **Status**: the model places -135 Apr 15 Babylon at **BestGap <!--v:babylon135BestGapKm-->111<!--/v--> km at ΔUT <!--v:babylon135BestDeltaUT-->−0h50<!--/v-->** within the ±4h scan window; verdict **off-peak** — inside the regional class and consistent with the diary's totality report at the identification-cascade level. The ΔT-free matcher places the traditional date as the unique survivor with required-ΔT inside Stephenson's published totality window, and the local-circumstance instrument reads magnitude **0.988** at the site on the traditional date. The model's own predicted UT (<!--v:babylon135FrameworkUT-->06:07<!--/v-->) sits within 9 min of the documented UT (<!--v:babylon135DocumentedUT-->06:14<!--/v-->) — not a ΔT-signal event.
 
-Values are generated (`tools/verify/eclipse-audit.js --write`) through the umbra tier: the package besselian is the single umbra implementation — the same `@essrt/physics` chain the api centerline gate certifies. Its basis: the framework-native certified Sun (a mean longitude that integrates the one-source tropical year of date in SI/TT; Kepler's equation of centre on the banked N-body series' e(t) and ϖ(t) — the same eccentricity of date the Moon's E-factor reads; zero fitted sun constants end to end — [doc 99 §the framework-native Sun](99-expanding-solar-system-resonance-theory.md#the-framework-native-sun-e4e5--the-certified-apparent-solar-longitude); the year-harmonic drift shape, the two-component obliquity torque term and the fitted eccentricity line this sentence once named are deleted, plan 09), the derived 70-term planetary completion on framework-native carriers, the full-series Moon with the derived Delaunay + planetary tails and the doc-66 §1 secular completions in the arguments, the elliptical Sun distance, the exact axis∩ellipsoid ground mapping, and the WGS84 geodetic output convention. Against JPL over the modern window 1970–2049 this Sun reads <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ RMS (the Meeus Ch. 25 basis on the same completion: <!--v:meeusCh25SunVsJplRms-->1.02<!--/v-->″) and it sits <!--v:sunVsHorizonsMeanArcsec-->2.50<!--/v-->″ from Horizons on average over ±3000 yr; the Meeus polynomial remains only as the finders' un-injected default.
+Values are generated (`tools/verify/eclipse-audit.js --write`) through the umbra tier: the package besselian is the single umbra implementation — the same `@essrt/physics` chain the api centerline gate certifies. Its basis: the framework-native certified Sun (a mean longitude that integrates the one-source tropical year of date in SI/TT; Kepler's equation of centre on the banked N-body series' e(t) and ϖ(t) — the same eccentricity of date the Moon's E-factor reads; zero fitted sun constants end to end — [doc 99 §the framework-native Sun](99-expanding-solar-system-resonance-theory.md#the-framework-native-sun-e4e5--the-certified-apparent-solar-longitude)), the derived 70-term planetary completion on framework-native carriers, the full-series Moon with the derived Delaunay + planetary tails and the doc-66 §1 secular completions in the arguments, the elliptical Sun distance, the exact axis∩ellipsoid ground mapping, and the WGS84 geodetic output convention. Against JPL over the modern window 1970–2049 this Sun reads <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ RMS (the Meeus Ch. 25 basis on the same completion: <!--v:meeusCh25SunVsJplRms-->1.02<!--/v-->″) and it sits <!--v:sunVsHorizonsMeanArcsec-->2.50<!--/v-->″ from Horizons on average over ±3000 yr; the Meeus polynomial remains only as the finders' un-injected default.
 
 The residual decomposes into quantifiable physics contributors (the linear-rate Sun's along-track drift at antiquity, ΔT- and GMST-convention gaps vs Stephenson/IAU) plus the piercing-point-vs-radial-projection greatest-eclipse convention difference. The Meeus Ch. 47 Moon polynomial is exonerated (all modern lunar theories converge within 0.001° at year -135), and α(t) tuning across the full Peltier ICE-6G literature uncertainty range shifts the umbra by only ~3.3 km per 100 s of ΔT change — the α(t) constants are not load-bearing here.
 
@@ -31,7 +31,7 @@ The model agrees with the attribution at the off-peak class.
 
 ## Model prediction at -135 Apr 15
 
-The certified eclipse chain computes the Sun via the framework-native assembly above. The scene's Sun is placed at the SAME certified longitude by the engine every frame (`_applyEngineEarthFrame`, R4 — [doc 41](41-scene-graph-hierarchy.md) Part 7; the former δ overlay and the wheel's own equation-of-centre stack are retired), with no fitted longitude harmonics in the display path. Moon position comes from the model's full derived lunar series (Meeus Ch. 47 base + the derived Delaunay extension terms; λ <!--v:moonSeriesLonVsJplRms-->2.84<!--/v-->″ / β <!--v:moonSeriesLatVsJplRms-->0.35<!--/v-->″ vs JPL). Earth ΔT comes from the L1-orbital-coupled α(t) tidal integrator (`meanDeltaTSecondsAtAge`).
+The certified eclipse chain computes the Sun via the framework-native assembly above. The scene's Sun is placed at the SAME certified longitude by the engine every frame (`_applyEngineEarthFrame` — [doc 41](41-scene-graph-hierarchy.md) Part 7), with no fitted longitude harmonics in the display path. Moon position comes from the model's full derived lunar series (Meeus Ch. 47 base + the derived Delaunay extension terms; λ <!--v:moonSeriesLonVsJplRms-->2.84<!--/v-->″ / β <!--v:moonSeriesLatVsJplRms-->0.35<!--/v-->″ vs JPL). Earth ΔT comes from the L1-orbital-coupled α(t) tidal integrator (`meanDeltaTSecondsAtAge`).
 
 Audit-26 result for -135 Apr 15 (documented UT 06:14):
 
@@ -45,9 +45,9 @@ Audit-26 result for -135 Apr 15 (documented UT 06:14):
 
 ---
 
-## The linear-rate Sun at antiquity
+## The Sun's secular acceleration at antiquity
 
-The scene's raw wheel Sun is linear-rate by design — no T² polynomial term. Meeus's T² term (+0.0003032 °/T² in L₀) captures the Sun's real secular acceleration (planetary perturbations + tidal effects on Earth's mean motion); a linear rate calibrated near J2000 therefore drifts against a T²-accelerated polynomial away from the window:
+Meeus's T² term (+0.0003032 °/T² in L₀) captures the Sun's real secular acceleration (planetary perturbations + tidal effects on Earth's mean motion); a linear mean-longitude rate calibrated near J2000 — no T² polynomial term — drifts against a T²-accelerated polynomial away from the window:
 
 | Epoch | T (Jcy from J2000) | Meeus T² contribution | Linear rate | Δ |
 |---|---:|---:|---:|---:|
@@ -56,9 +56,9 @@ The scene's raw wheel Sun is linear-rate by design — no T² polynomial term. M
 | Year -135 | -21.35 | +0.138° | 0° | ~−0.3° |
 | Year ±7000 | ∓70 | +1.49° | 0° | ~−1.5° |
 
-The **certified eclipse chain carries this drift natively** — its mean longitude integrates the one-source tropical year of date, which supplies the secular shape without a fitted polynomial. What remains linear-rate are the scene's raw wheel laws underneath the δ term; in the scan-window metric any residual λ-drift acts along-track and is largely dial-degenerate with ΔT (absorbed by BestΔUT); the ΔT-free matcher measures the pair jointly and lands inside Stephenson's window.
+The **certified eclipse chain carries this drift natively** — its mean longitude integrates the one-source tropical year of date, which supplies the secular shape without a fitted polynomial — and the scene's Sun is that certified longitude, placed by `_applyEngineEarthFrame` (above); in the scan-window metric any residual λ-drift acts along-track and is largely dial-degenerate with ΔT (absorbed by BestΔUT); the ΔT-free matcher measures the pair jointly and lands inside Stephenson's window.
 
-The design position: sampling the model Sun against Meeus Ch. 25 across -800 to +3000 AD shows the residual is dominated by Meeus reference degradation past ±2000 yr — reference-limited, not fit-limited. Fitting harmonics to the T² shape would regress modern residuals (a single sinusoid cannot approximate T², and the fitted combs on the retired unit's divisors are deleted, plan 09), so no fitted term stands in for the drift: the derived tropical year of date carries the physical part.
+The design position: sampling the model Sun against Meeus Ch. 25 across -800 to +3000 AD shows the residual is dominated by Meeus reference degradation past ±2000 yr — reference-limited, not fit-limited. Fitting harmonics to the T² shape would regress modern residuals (a single sinusoid cannot approximate T²), so no fitted term stands in for the drift: the derived tropical year of date carries the physical part.
 
 ---
 
@@ -94,15 +94,15 @@ The Moon shift is 20–500× smaller than the Sun drift it stems from (the D-dep
 
 ## ΔT calibration
 
-The model's ΔT integrates LOD deviation from the J2000 anchor — the LLR-anchored Farhat 2022 tidal channel, the L1-orbital-coupled α(t) GIA channel, the 4-flag lattice stack and the Core-mantle swing ([doc 104](104-millennial-rotation-swing.md)) — with **no eclipse-fitted parameters**. At -135 the model's ΔT sits between the references (NASA Five Millennium Canon ~11,969 s; Stephenson 2016 ~12,230 s), and the ΔT-free required-ΔT lands inside the tablet's published totality window [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->, <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s (`u2-dt-free-matcher.mjs`).
+The model's ΔT integrates LOD deviation from the J2000 anchor — the LLR-anchored Farhat 2022 tidal channel, the L1-orbital-coupled α(t) GIA channel, the ΔT cycle stack and the Core-mantle swing ([doc 104](104-millennial-rotation-swing.md)) — with **no eclipse-fitted parameters**. At -135 the model's ΔT sits between the references (NASA Five Millennium Canon ~11,969 s; Stephenson 2016 ~12,230 s), and the ΔT-free required-ΔT lands inside the tablet's published totality window [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->, <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s (`u2-dt-free-matcher.mjs`).
 
-**α(t) sensitivity, measured**: the case-study diagnostic sweeps `EARTH_MOI_FACTOR_RATE_YR` across the Peltier ICE-6G literature uncertainty range — ~3.3 km of umbra shift per 100 s of ΔT change. The shipped α(t) constants (α = <!--v:alphaJ2000-->0.3306947<!--/v--> from IERS, dα/dt = -1.35e-11/yr from Cox & Chao dJ₂/dt with the Peltier factor-2.0 J₂→α conversion) are *empirically uncloseable* against this event: tuning them across their full literature range moves the umbra by tens of km. This is the direct empirical proof that the Peltier defaults are not load-bearing on the lunar-timing or solar-visibility results.
+**α(t) sensitivity**: ~3.3 km of umbra shift per 100 s of ΔT change, so the shipped α(t) constants (α = <!--v:alphaJ2000-->0.3306947<!--/v--> from IERS, dα/dt = -1.35e-11/yr from Cox & Chao dJ₂/dt with the Peltier factor-2.0 J₂→α conversion) are not load-bearing here: their full Peltier ICE-6G literature range moves the umbra by tens of km.
 
 ---
 
 ## GMST (Earth-rotation frame)
 
-The model's GMST is Newcomb's definition on the model's own mean Sun (doc 111 §1.51, `eclipse/besselian.cjs computeGmstDeg`): T₀ + 360°·d + [L(t) − L₀], the Sun's tropical mean longitude of date read at the TT instant — the UT axis counts solar days of date, so the mean Sun is on the Greenwich meridian at UT noon. Against the IAU 1982 polynomial (Meeus eq. 12.4, a function of the UT1 argument) it parts at −135 by 25 s of time (0.10°): the mean Sun's motion during ΔT − ΔT₀ (33 s) less the 0.3″·T² convention term (8 s) — a rotation-frame convention difference separate from ΔT, bounded by the `gmst-of-date` gate and one order below the record's own resolution. On this event it moved the best-gap verdict from 120 to 113 km and the best ΔUT by one minute (the audit's re-baseline of §1.51).
+The model's GMST is Newcomb's definition on the model's own mean Sun (doc 111 §1.51, `eclipse/besselian.cjs computeGmstDeg`): T₀ + 360°·d + [L(t) − L₀], the Sun's tropical mean longitude of date read at the TT instant — the UT axis counts solar days of date, so the mean Sun is on the Greenwich meridian at UT noon. Against the IAU 1982 polynomial (Meeus eq. 12.4, a function of the UT1 argument) it parts at −135 by 25 s of time (0.10°): the mean Sun's motion during ΔT − ΔT₀ (33 s) less the 0.3″·T² convention term (8 s) — a rotation-frame convention difference separate from ΔT, bounded by the `gmst-of-date` gate and one order below the record's own resolution.
 
 ---
 
@@ -150,16 +150,16 @@ At this high-γ presentation the model computes deep-totality-boundary circumsta
 
 ---
 
-## The two audits (formerly console buttons; now `eclipse-audit`'s babylon135 and audit26 sections)
+## The two audits (`eclipse-audit`'s babylon135 and audit26 sections)
 
-1. **The −135 Babylonian case study (root-cause + era sweep + L1-α sensitivity)** — root-cause decomposition at -135-04-15 (umbra ray-trace at model JD and NASA-UT, distances to Babylon and to NASA's greatest, component-level audit), the Babylonian-era Meeus β residual sweep across 8 documented events (-762 to -135), and the L1-α `ALPHA_CLIMATE_SCALE` sensitivity sweep (0.50× to 1.50×).
+1. **The −135 Babylonian case study** — the umbra's best gap and best ΔUT within the ±4h scan and the model's own UT against the documented UT at -135-04-15 (`data/eclipse-audit-summary.json` babylon135: `bestGapKm`, `bestDeltaUT`, `frameworkUT`, `documentedUT`).
 2. **The 26-preset solar eclipse audit** — full audit with ±4h scan per event; verdict summary + per-event best gap (`data/eclipse-audit-summary.json` audit26, regenerated by `tools/verify/eclipse-audit.js --write`).
 
 ---
 
 ## Cross-references
 
-- [Doc 102 — GIA α(t) lunar validation](102-gia-alpha-lunar-validation.md) — the α(t) formulation, 4-flag lattice stack, lunar and solar validation infrastructure
+- [Doc 102 — GIA α(t) lunar validation](102-gia-alpha-lunar-validation.md) — the α(t) formulation, the ΔT cycle stack, lunar and solar validation infrastructure
 - [Doc 107 — Ancient-record review](107-ancient-record-review.md) — the identification adjudication of the audit's ancient rows
 - [Doc 66 — Moon Meeus corrections](66-derived-moon.md) — the lunar series, the framework-native arguments, polynomial accuracy across lunar theories at antiquity
 - [Doc 104 — Millennial rotation swing](104-millennial-rotation-swing.md) — the Core-mantle ΔT channel

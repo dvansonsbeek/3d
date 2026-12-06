@@ -13,26 +13,26 @@ node rates once it integrated the solar system with **its own instruments**
 later a Wisdom–Holman engine, and a frequency analysis — instead of quoting
 secular theory. It grew out of the Mercury-anomaly work in doc 13 §1.8
 (the projection identity, the transit test and the candidate slot stay
-there); doc 108 asked the question this doc answers (a self-consistent
-secular solution from the model's own dynamics). Every comparison below
+there); an archived first-order Laplace–Lagrange derivation asked the
+question this doc answers (a self-consistent secular solution from the
+model's own dynamics). Every comparison below
 is labelled by what it is: **theory-vs-theory** (our integration against
 another integration or against secular theory — agreement shows the
 calculation is consistent, nothing more) or **theory-vs-observation**
 (transits, ranging-constrained positions, the measured J2000 values). An
 ephemeris is not an observation.
 
-> **Status (v24.0).** The lattice this record tests, and the fitted unit H
+> **Status.** The lattice this record tests, and the fitted unit H
 > its "8H/N" notation divides, are retired: the integer laws at plan 07 R6,
 > the unit with its counters, combs and the H/3 eccentricity law at plan 09.
 > The notation below is the record's own. What ships is the N-body chain and
 > series and the composed precession clock T_p(t); §22 is the record table
-> of the comb-era research deleted at plan 09 step 7e
-> (`public/input/model-version.json` `_v24Note` is the plan-level summary).
+> of the comb-era research deleted at plan 09 step 7e.
 
 Instruments (all `tools/explore/`): `perihelion-observation-audit.mjs`,
 `nbody-wh.mjs`, `lattice-long-window-test.mjs`, `naff-frequencies.mjs`,
 `derived-earth-orbit-vector.mjs`, `lattice-beat-null-test.mjs`; the bound
-campaign (§12): `nbody-forces.mjs` (the force plugins), `ebound-experiment.mjs`,
+campaign (archived): `nbody-forces.mjs` (the force plugins), `ebound-experiment.mjs`,
 `ebound-shapes-run.mjs`, `pibound-experiment.mjs`, `pibound-strata-run.mjs`,
 `zbound-experiment.mjs`, `zbound-l-projection.mjs`. Their headers carry the
 measured numbers; this doc carries the reading.
@@ -46,8 +46,7 @@ element (WebGeoCalc, 1800–2100). Saturn is the worked example: first-order
 Laplace–Lagrange gives +1,867 ″/cy (A); the window trend is −1,600 (C); the
 standard mean elements for 1800–2050 already read −1,508 (B). The theory
 does not "assume prograde"; the first-order *approximation* does, and nobody
-predicts with it. The lattice's 8H/N divisors are A-type claims and can only
-be tested against A-type quantities.
+predicts with it.
 
 Neptune is the extreme C-type case: on a near-circular orbit the osculating
 perihelion direction swings through the full circle on a decades-long cycle,
@@ -174,10 +173,6 @@ of this section is that the model's engine is now shown to be the standard
 secular system, so anything it says next about the lattice is said by the
 same engine.
 
-The secular g/s are not on 8H/N integers (closest: Mercury's g₂ component
-at 8H/16.00 and s₆ at −8H/54.5) — what doc 108 found from first-order
-theory, now measured from the model's own engine at 1 Myr.
-
 ## 14. The mass-scaling of the secular modes — measured beyond first order (W5)
 
 The two-expansions programme's scaling law — every Newtonian secular
@@ -227,11 +222,8 @@ while its measured M⁰ share is 10.1 %. So the analytic route brackets
 (1.000 < exponent ≤ 1.167) and the dynamical measurement places the
 value inside the bracket; it cannot replace the measurement.
 
-**The record is a generator's (plan 42).** The exponents above were W5's
-explore run, typed into this section and, as `const ENGINE = { beat_exponent:
-1.153, … }`, into the REBOUND generator (doc 111 §1.54's second case). Since
-plan 42 the engine's measurement is `tools/verify/w5-mass-exponents.js
---write` → `data/w5-mass-exponents.json`: W5's protocol on the WH engine for
+**The record is a generator's (plan 42).** The engine's measurement is
+`tools/verify/w5-mass-exponents.js --write` → `data/w5-mass-exponents.json`: W5's protocol on the WH engine for
 the NEWTONIAN system and the REAL one (the 1PN term and the Earth–Moon
 quadrupole on, both reading the ramped GM☉), at δ = 1 % and 0.5 % each — eight
 8.5-Myr integrations in parallel (~3.4 h), NAFF per window, the controlled
@@ -309,8 +301,7 @@ not physics: the same series reads 407.3 over 0–4 Myr and 405.6 over
 a long-window value, and a measured family is shown only inside its window
 (doc 111 §1.38).
 
-**The added rates are NOT mass-independent — a correction of this
-section's first version, which said they were.** Under adiabatic solar
+**The added rates are NOT mass-independent.** Under adiabatic solar
 mass loss a ∝ 1/M, so n ∝ M², and both terms scale as M⁴: GR's advance as
 (GM)^{3/2} a^{−5/2}, the lunar quadrupole's as n (a_M/a)² with a_M fixed.
 That is this record's own rule — plan 04's table: a mode with a 1PN share f
@@ -323,7 +314,7 @@ exponents (`w5-g2-shift-attribution.py`, written before the run): the
 g₂ − g₅ beat responds as M^1.258 (the Newtonian composition 1.161), g₂ as
 M^1.044 (plan 04's GR-only 1.035), g₅ unchanged at M^0.883; a result outside
 ±0.02 on the beat is a finding about the composition. The first measurement
-was `tools/explore/w5-gm-ramp-full-physics.mjs` (2026-11-29, ~4 h: W5's exact
+was `tools/explore/w5-gm-ramp-full-physics.mjs` (~4 h: W5's exact
 protocol with gr: true and the lunar quadrupole on, both reading the ramped
 GM☉ in flight — the frozen W5 script superseded, not edited, by the explore
 folder's rule): beat 1.2630, g₂ 1.0458, g₅ 0.8829. The generator reproduces
@@ -775,8 +766,7 @@ in the reference century.
 The pre-registered P6 run (Wisdom–Holman order 2, dt 2 d, 1PN, ±10 Myr
 from the JPL J2000 seed, DE440 masses — zero observation-fitted terms)
 was executed and its NAFF mode table extracted at 18 terms. The
-registered T5c criterion — the one the single epoch-local H/3 line can
-never meet — asked whether the engine's OWN dynamics carry the deep
+registered T5c criterion asked whether the engine's OWN dynamics carry the deep
 e-spectrum the rock record shows: the ~405-kyr long-eccentricity
 metronome as the STRONGEST line, with the ~124 and ~95-kyr companions
 present. **It does** — the strongest beat of the derived Earth z lands
@@ -806,7 +796,7 @@ The anchored evaluator (`moon/deep-ecc-channel.cjs`) therefore carries a
 second bounded term of the same class as its constant remainder: the
 run's own J2000 z-rate (script-written into the embed by `generate.mjs`
 from the banked series, the one home) minus the table's, through the
-arguments' H/12 cos² taper — linear inside the canon, a constant vector
+arguments' cos² taper (`SECULAR_COMPLETION_TAPER_YEARS`) — linear inside the canon, a constant vector
 offset beyond. Measured: ė −4.236e-5/cy, the perigee curvature −37.4″/cy²,
 the deep-time modulation moved by 5e-5 at 1 Ma; the era chain and the
 Eccentricity panel are untouched (they never read this channel).
@@ -827,7 +817,7 @@ own 100-Myr wander of g2 is 0.019 ″/yr) — and the beat
 <!--v:earthDeepBeatLa2004PeriodKyr-->405.7<!--/v--> and the rock value
 <!--v:earthDeepBeatRockKyr-->405.6<!--/v-->. No gap remains to attribute.
 g3 and g4 moved the same way (17.3560 → 17.3689 and 17.9055 → 17.9170
-″/yr, against La2004's 17.368 and 17.916), g5 not at all. Measured with
+″/yr), g5 not at all. Measured with
 `tools/explore/naff-frequencies.mjs` on the two 20-Myr dumps (the shipped
 one and its pre-lunar twin, both untracked). A short window cannot make
 this measurement: on the point-mass run the 1-Myr estimate of g2 reads
@@ -863,22 +853,12 @@ using the ROCK metronome, never the engine's reproduction of it; and
 per the registered two-tier decision the 1-Myr era-local table remains
 the in-window evaluator — this deep table owns deep time.
 
-Its T5d-(d) gate ran and the owner adopted decision (ii): **the entire
-lunar chain rides this table's e** (E-factor, perigee/node modulation
-and the integrated cycle counts, the argument Δe² and of-date rates —
-`moon/deep-ecc-channel.cjs`, one factory across all three runtimes),
-while the Sun/clock machinery (eclipse Sun equation of centre,
-besselian Sun distance, cardinal braid) stayed on the H/3 line — a
-certification split, not a physics one (the two agree within 4.2e-5
-across the historical era). Since plan 09 the split is closed: the H/3
-law is deleted and Earth's e of date is the N-body series on every path. Acceptance, measured and rebaselined: all 45 paleo
-anchors in bands; the ancient-eclipse dense-target χ² IMPROVED
-(full stack 44.7 → 32.9, Phase-C 5.4 → 4.7, ablation ordering
-preserved) — explained, not tuned: this e is La2004-corroborated
-in-era, 3× closer than the H/3 line; audit-26 3/12/5/0/6 (the one
-mover is −430 Athens/Thucydides crossing the geographic boundary at
-1043 km); Babylon −135 inside its 16-min UT window (12 min); the
-ΔT-band comparison bit-identical; cross-engine 157/157 bit-exact.
+**The entire lunar chain rides this table's e** (E-factor, perigee/node
+modulation and the integrated cycle counts, the argument Δe² and of-date
+rates — `moon/deep-ecc-channel.cjs`, one factory across all three
+runtimes), and Earth's e of date is the N-body series on every path: all
+45 paleo anchors in bands, cross-engine 157/157 bit-exact (the adoption's
+record is §23.6).
 
 ## 18. The obliquity hybrid — the spin family meets the chain (Stage C)
 
@@ -887,8 +867,7 @@ averaged precession equation and zero fitted constants: the spin axis
 integrated under ds/dt = α (ŝ·n̂)(ŝ×n̂), with the orbit normal n̂(t)
 from ENGINE D (the deep ζ-modes of `data/nbody-deep-secular-modes.json`,
 anchored at the JPL J2000 seed) and a single ENGINE-K anchor,
-α = p₀/cos ε₀, p₀ the J2000 precession rate (since plan 09 the IAU 2006
-input p_A; when this section was banked, the retired unit's thirteenth).
+α = p₀/cos ε₀, p₀ the J2000 precession rate (the IAU 2006 input p_A).
 Nothing else enters.
 
 Three results, banked as the governed artifact
@@ -906,18 +885,17 @@ First, **an input becomes an output**: the scene machinery *solves* its
 tilt amplitude against the IAU obliquity rate; the hybrid *derives*
 that rate from the engine's own node modes plus the p₀ anchor, to a
 quarter-percent. Second, **the obliquity period is derived, not asserted**:
-the dominant obliquity beat emerges as |ψ̇| − |s₃| ≈ 41 kyr — the retired
-lattice's spin-side identity produced natively by the dynamics. Third,
+the dominant obliquity beat emerges as |ψ̇| − |s₃| ≈ 41 kyr, produced
+natively by the dynamics. Third,
 **the fidelity ladder** (vs La2004, a theory reference): the era
 ζ-slice beats the same integration on the bare model's 18-mode ζ table
-(the series-less configuration; the comb-era 16-harmonic fitted law it
-first beat by an order of magnitude is deleted at plan 09) in the 13-kyr
+(the series-less configuration) in the 13-kyr
 insolation window, and the full deep ζ-table holds a flat ~0.1° error
 profile with correlation ≈ 0.99 across the entire megayear, where the
 mode-table ε decorrelates beyond ~50 kyr. The
 two-tier structure (era slice vs deep table) is the same measured
 era-local/deep-global tension the eccentricity story showed, resolved
-the same way. Fourth (v23.0), **the realized period is gated**: the
+the same way. Fourth, **the realized period is gated**: the
 shipped model's own ε(t) over the LR04 record, fitted with the full line
 set p + sᵢ and one free p, reads
 <!--v:obliqCycleRealizedFitLr04Years-->~40,916<!--/v--> yr against the
@@ -933,8 +911,7 @@ value). The convention catch worth recording: the J2000 celestial pole
 sits at ecliptic longitude +90°; the −90° choice produces a perfect
 ANTI-correlation — the instant tell.
 
-The hybrid IS the shipped ε of date (since model v15.0; the fitted ε law
-and the scene's amplitude-solve are gone) — this section is its evidence
+The hybrid IS the shipped ε of date — this section is its evidence
 record, and the verdict generator is its gate.
 
 **The deep-time statement — the sharpened falsification leg 1
@@ -948,24 +925,18 @@ hybrid precesses on exactly this evaluator) — while s₃ is a
 DYNAMICAL-tier frequency, scaled only by the measured solar-mass
 history (μ(2.48 Ga) = 1.00 ± 0.07 — effectively fixed). The obliquity
 band therefore follows the BEAT, **2π/(ψ̇(t) − |s₃|)**. The composed
-period T_p(t) is the model's one deep-time clock (the internal unit and
-its thirteen-period identity are deleted, plan 09), and the rock reads it
+period T_p(t) is the model's one deep-time clock, and the rock reads it
 directly: the composed rate matches the
 Precambrian precession constants
 (<!--v:anchorXiamalingPrec1400Pred-->86.42<!--/v--> vs Meyers &
 Malinverno 2018's 85.79 ± 2.72 ″/yr at 1.4 Ga,
 <!--v:anchorLantinkPrec2460Pred-->109.01<!--/v--> vs Lantink et al.
 2022's 108.6 ± 8.5 ″/yr at 2.46 Ga — both paleo-anchors gate rows). The
-model's earlier deep-time reading, the spin-only clock
-13·1,296,000/(H₀·LOD/LOD₀), fails both rows (24 % and 35 % low) and is
-retired; it was the frozen era clock's phase convention until that
-clock was deleted at plan 09 step 7a. The registry keys `obliqBeat*Kyr` (the
+registry keys `obliqBeat*Kyr` (the
 beat) / `obliqPrecScaled*Kyr` (the pure precession-scaling
 reading "obliquity period ∝ T_p" — the J2000 beat held proportional to
-T_p(t); plan 06 S5 retired its former T_p·13/8 form; the key was named
-`obliqH8Scaled*Kyr` until plan 16) carry the fork at J2000, 1.4
-and 2.46 Ga: today the readings are degenerate (ψ̇ ≫ s₃ — which is why
-the retired device's eighth-of-unit label always fit), while at 2.46 Ga the beat reads
+T_p(t)) carry the fork at J2000, 1.4
+and 2.46 Ga: today the readings are degenerate (ψ̇ ≫ s₃), while at 2.46 Ga the beat reads
 <!--v:obliqBeat2460MaKyr-->14.3<!--/v--> kyr against
 <!--v:obliqPrecScaled2460MaKyr-->19.0<!--/v--> for period ∝ T_p — a level
 cyclostratigraphy can discriminate. The existing 1.4/2.46-Ga
@@ -975,21 +946,12 @@ awaiting a precisely dated Precambrian obliquity band, stated before any
 such measurement is compared. **Read the live fork values from the keys,
 never this paragraph.**
 
-**The integration step and the checkpoint bank (plan 24, model v27.2).**
-The walk's RK4 step was a fixed 250 yr from the hybrid's first banking —
-converged inside the ±1-Myr window the verdict scores, and never measured
-beyond it. Measured against a 50-yr walk of the same law: the obliquity
-parted by 0.8″ at 5 Ma, 6″ at 25 Ma, 318″ at 100 Ma, 0.12° at 500 Ma, 2° at
-2.46 Ga, and at 4 Ga the axis had collapsed onto the orbit normal (ε 0.07°);
-the equinox phase by 1° at 25 Ma and 9° at 100 Ma. The cause is the torque
-period itself: T_p(t) shortens from 25,772 yr at J2000 to 12,000 yr at 2.5 Ga
-and 600 yr at 4.4 Ga, so a step that resolves the J2000 precession a
-hundred times per cycle resolves it twice per cycle at genesis — RK4 is
-outside its asymptotic regime there, and the error is the step, not the
-physics. The 50-yr walk is converged (0.10″ in ε and 10″ in phase at 100 Ma
-against a 10-yr walk; the ratios between step halvings read 3,000–30,000,
-far above the 16 the fourth order predicts, because the dominant error was
-the collapse, not the truncation). The step now rides a schedule in ONE
+**The integration step and the checkpoint bank (plan 24).**
+The torque period sets the step: T_p(t) shortens from 25,772 yr at J2000 to
+12,000 yr at 2.5 Ga and 600 yr at 4.4 Ga, so a step that resolves the J2000
+precession a hundred times per cycle resolves it twice per cycle at genesis
+— RK4 is outside its asymptotic regime there (the fixed step's record is
+§23.6 and doc 111 §1.29). The step rides a schedule in ONE
 place (`deep-orbital-history.cjs`, read by the generator and every
 runtime): 5 yr inside ±50 kyr, beyond it the largest divisor of 1,000 among
 50/25/20/10/5/4/2/1 yr that keeps at least 100 steps per torque period at
@@ -1014,13 +976,11 @@ Node twins at −3, −137 and −498 Myr, the generator's own gates pin
 seat-and-resume bit-exactness on the record and the schedule against a
 10-yr walk over the last 2 Myr before 100 Ma, 500 Ma and 2.46 Ga (REFUSE
 beyond 1″ / 60″). The bank is a seat, never a value: absent, every twin
-walks from J2000 at the same schedule and reads the same numbers. The
-scene's genesis handling changed with it — an age beyond the cited
-history's last sample (4,429 Ma) is held AT the edge with one console note,
-where it used to be refused per frame and left the scene at whichever epoch
-it had last reached.
+walks from J2000 at the same schedule and reads the same numbers. An age
+beyond the cited history's last sample (4,429 Ma) is held AT the edge with
+one console note.
 
-**The lunar cumulative bank (plan 25, model v27.3) — the other half of the
+**The lunar cumulative bank (plan 25) — the other half of the
 deep jump.** The spin seat buys a point read; the lunar arguments integrate
 from J2000: the five chain counts (the draconic, tropical, anomalistic and
 sidereal months, Jupiter — `chain-cycles/index.cjs`) and the two bounded Lp
@@ -1094,16 +1054,9 @@ falsification leg's statement — is the claim. The API serves
 scene's "Obliquity cycle" row says it, `createModel().earth.obliquityBandAt`
 is the one home.
 
-**The ice-age channel as physics (plan 26, model v27.4).** The GIA channel —
+**The ice-age channel as physics (plan 26).** The GIA channel —
 α(t) of the LOD/spin chain and J₂(t)/J₂₀ of the spin walk, one redistribution
-in two observables — read ONE fitted L1 line set, the post-MPT regime's
-(0–1,000 kyr of LR04), extrapolated to every epoch. Measured (plan 26 §2M.1):
-outside its window that set is a DEGENERATE solution — the closely spaced
-lines (29.0/29.6/29.8 kyr; 94.9–105 kyr) fit the window by cancellation and
-de-phase beyond it (R² −26 on the older LR04 windows, amplitude 3× the
-record), so the channel oscillated at ±7·10⁻⁴ at random phase for the whole
-deep past (the doc's "bounded ±5·10⁻⁴" was the in-window figure), and a
-Quaternary ice fit decided the Precambrian pole. The channel is now an
+in two observables — is an
 ICE-VOLUME history V(t) in its own currency: the three LR04 regimes
 (post-MPT, iNHG–MPT 1,000–2,700 kyr, pre-iNHG 2,700–5,320 kyr — each with
 its own fitted amplitudes: the orbital ice response grows toward the
@@ -1118,16 +1071,14 @@ giaIceInventory`): Greenland's 7.4 m of sea-level equivalent absent before
 the Northern-Hemisphere glaciation (2.58–2.90 Ma), all 65 m absent before the
 Antarctic one (the Eocene–Oligocene transition, 33.5–34.0 Ma), converted to
 the channel's currency by the LGM-to-present swing of the fitted response
-(120 m). The deep state is TODAY's ice minus what was absent — the first
-draft referenced the Quaternary window mean and read the Antarctic-only era
-as more ice than today. Result: J₂/J₂₀ − 1 = +2.0·10⁻⁵ in the Antarctic-only
+(120 m). The deep state is TODAY's ice minus what was absent. Result:
+J₂/J₂₀ − 1 = +2.0·10⁻⁵ in the Antarctic-only
 era and +1.74·10⁻⁴ before 34 Ma (plan 26 §2M.4's +1.7·10⁻⁴ estimate, between
 the rigid-Earth +4·10⁻³ and the deep-compensation +7·10⁻⁵ bounds; the same
 fraction of α's glacial swing, 2.8·10⁻⁷ of α — the deep LOD effect is
-negligible); the historical era moved by 3·10⁻⁹ of the factor (the 405-kyr
-line), the Quaternary by ≤ 1.7·10⁻⁶; the normalisation is unchanged (the
-observed J2000 rates over the fitted slope, no J₂→α factor). The deep walk
-no longer depends on the climate fit's phase.
+negligible); the normalisation is the observed J2000 rates over the fitted
+slope, no J₂→α factor. The deep walk does not depend on the climate fit's
+phase (the fitted-line-set channel it replaced is recorded in §23.6).
 
 ## 19. The solar-system spin landscape on the engine's own node lines (C-4)
 
@@ -1225,19 +1176,13 @@ row stays the chain's node rate); visit-order purity.
 envelope over ±1 Myr rather than an "obliquity cycle": on the
 quasi-periodic ζ tables Mars reads the Laskar–Robutel class as an envelope
 (≈13–35°), Jupiter, Saturn, Uranus and Neptune stay within a few degrees.
-The device rows (`axialPrecessionFraction`, `obliquityCycleFraction` —
-integer fractions of the retired unit) are RETIRED with the channel's second
-commit: the planets' rendered obliquity of date and the panel value ride
-`computePlanetObliquity` = the channel in both scene twins (the meshes had
-stood at the static J2000 tilt); the K eccentricity law's cycle period is
-the chain's own g-mode beat (`computeSecularShape`) and its obliquity input
-the derived J2000 obliquity — both constants of the artifacts, no fractions;
-the two-component device obliquity law, the `*ObliquityCycle` aliases, the
-wobble-beat of the fractions and the snapshot "mean obliquity" are gone.
-The registry keys `<planet>ObliqCycle` are
-removed (no obliquity cycle is claimed); `<planet>AxialPeriod` reads the
-channel (Mercury: the chain's node period) and `<planet>EccCycle` the
-g-mode beat.
+The planets' rendered obliquity of date and the panel value ride
+`computePlanetObliquity` = the channel in both scene twins; the K
+eccentricity law's cycle period is the chain's own g-mode beat
+(`computeSecularShape`) and its obliquity input the derived J2000 obliquity
+— both constants of the artifacts. No obliquity cycle is claimed;
+`<planet>AxialPeriod` reads the channel (Mercury: the chain's node period)
+and `<planet>EccCycle` the g-mode beat (the device rows' record is §23.6).
 
 ## 20. The invariable-plane node origin — derived, not fitted (K5c closure)
 
@@ -1301,9 +1246,7 @@ constant-GM drift (clamped beyond the span — never extrapolated);
 heliocentric orbit — planet-independence of the μ-response is exact at
 the two-body level, and the browser probe reproduces the adiabatic
 μ⁻² response to the physical mass-loss rate numerically (1−1.9e-7 at
-±1 Myr). The retired device's H·mSY scaling is gone: it mixed the
-recession driver (an Earth-spin quantity) into an orbital one — the
-driver-separation rule now in the project doctrine.
+±1 Myr).
 
 Two window findings came out of the construction, both measured:
 
@@ -1360,16 +1303,16 @@ The frozen era unit left the model at plan 09 steps 7a–7c. The research script
 | `milankovitch_8h_cheng_chronology_validation.py` + result file | The 100-kyr-band peak on the U-Th-dated Cheng 2016 speleothem vs orbitally-tuned LR04 | Same FFT bin (k = 6) on both — the chronology-bias contribution is bounded small | doc 92 §5.1 |
 | `milankovitch_8h_cenogrid_spectral.py`, `milankovitch_8h_cenogrid_windowed.py`, `cenogrid_mtm_ftest.py` + result files | The CENOGRID MTM peaks and windowed spectra read against the comb | The deep-time spectral evidence behind the comb-era reading of doc 106; the live deep-time claims ride the solar-mass scaling of the physical lines (§18, doc 99) | doc 106 |
 | `milankovitch_l1_n24_attribution.py` + `l1-n24-attribution-results.json` | Whether the comb-era pre-iNHG e(t) gain was one missing comb line (~112 kyr) | A free-phase pair at that period gave the same CV ΔR² (+0.0144), explained the model feature at R² 0.998, phase 8.5° from the model's; added to the comb: pre-iNHG ΔR² +0.0196, rank 5 of 33 — on the shipped model the gain does not exist | doc 94 §10 |
-| `t1_beat_model_vs_comb.py` + `t1-beat-model-vs-comb.json` | Pre-registered T1: the physical beat model against the comb on the same data, preprocessing, regimes, solver and line count | ΔR² (beat model − comb): post-MPT −0.068, pre-iNHG +0.052, full LR04 +0.168; 17 comb lines had an engine counterpart within 3 % (indices 20, 21, 22, 24, 25, 28, 30, 48, 50, 65, 66, 68, 96, 110, 113, 120, 141); the comb's short-window edge was carried by its lines without an Earth-forcing counterpart — the labels were retired on this measurement | doc 92 §2, §11 above |
+| `t1_beat_model_vs_comb.py` + `t1-beat-model-vs-comb.json` | Pre-registered T1: the physical beat model against the comb on the same data, preprocessing, regimes, solver and line count | ΔR² (beat model − comb): post-MPT −0.068, pre-iNHG +0.052, full LR04 +0.168; 17 comb lines had an engine counterpart within 3 % (indices 20, 21, 22, 24, 25, 28, 30, 48, 50, 65, 66, 68, 96, 110, 113, 120, 141); the comb's short-window edge was carried by its lines without an Earth-forcing counterpart — the labels were retired on this measurement | doc 92 §2 |
 | `t5_dt_stack_lattice_null.py` + `t5-dt-stack-lattice-null.json` | Pre-registered T5: the ΔT-stack's "integer division of the unit" and "shared prime factor" arguments against a random-comb null | Any period in 500–5000 yr lies within 0.045 % of a comb member; 6.3 % of integers in the band share a factor with the unit; the shipped four periods fit at R² 0.9985 against random combs' mean 0.9848 (p95 0.9988), p = 0.356 — both arguments at chance level | doc 102 |
-| `l1_vs_laskar_eigenmodes.py`, `l1_vs_laskar_50myr.py`, `l1_vs_laskar_published_50myr.py`, `l1_invariant_test.py`, `equilibrium_libration_test.py`, `solar_8H_lattice_test.py`, `eight_h_history.py`, `paleo_l1_renumbering.py` | The comb against Laskar's eigenmode beats over −50 Myr, the invariant-manifold and libration hypotheses (the Test C registry keys `testCInvariant*` / `testCLibrationPValue`), the solar-activity records, the paleo renumbering of the comb on the unit's history; their result files (`l1-vs-laskar-*.json`, `l1-invariant-test.json`, `l1-libration-test.json`, `solar-8H-lattice-test.json`, `eight-h-history.json`, `paleo-l1-renumbering.json`, `cenogrid-mtm-ftest.json`) and the orphaned `deltaT-1830-residual-fit.json`, `moon-months-audit.json` and `planet_eccentricity_cache.json` went with them | No live document quotes their numbers; §11 above restates the comb-vs-engine comparison on the engine's own modes, and the paleo lines ride the composed clock (doc 99) | scripts README |
+| `l1_vs_laskar_eigenmodes.py`, `l1_vs_laskar_50myr.py`, `l1_vs_laskar_published_50myr.py`, `l1_invariant_test.py`, `equilibrium_libration_test.py`, `solar_8H_lattice_test.py`, `eight_h_history.py`, `paleo_l1_renumbering.py` | The comb against Laskar's eigenmode beats over −50 Myr, the invariant-manifold and libration hypotheses (the Test C registry keys `testCInvariant*` / `testCLibrationPValue`), the solar-activity records, the paleo renumbering of the comb on the unit's history; their result files (`l1-vs-laskar-*.json`, `l1-invariant-test.json`, `l1-libration-test.json`, `solar-8H-lattice-test.json`, `eight-h-history.json`, `paleo-l1-renumbering.json`, `cenogrid-mtm-ftest.json`) and the orphaned `deltaT-1830-residual-fit.json`, `moon-months-audit.json` and `planet_eccentricity_cache.json` went with them | No live document quotes their numbers; the paleo lines ride the composed clock (doc 99) | scripts README |
 | `lod_residual_lattice_fit.py`, `lod_residual_lattice_cv.py`, `lod_residual_shipped_stack_cv.py`, `lod_residual_1851_refit.py`, `lod_residual_divisor_scan_jse.py`, `lod_residual_quad_fit.py`, `lod_residual_bond_plus_hallstatt.py`, `lod_residual_triple_bond_hallstatt_jose5.py`, `export_bond_cycle_residual_fit.py` + `deltaT-*-fit.json`, `deltaT-divisor-scan-jse.json` | Harmonic fits of the Stephenson ΔT residual on comb divisors, their cross-validation and joint variants | Divisor scan: a broad plateau at indices 1817–1863 (R² 0.974–0.975) with 1830 (1465.87 yr, 0.009 % from Bond's 1466) selected on the gcd filter of the time; the Bond-cycle residual fit R² 0.974, RMS 57 s, but trained on −720…1500 it predicted 1500…2016 at R² −1.8 — the shipped stack is the cascaded fit of `dt-corrections-fit.js`, not these | docs 102, 105 |
 | `lattice_harmonic_scan.py` + `lattice-scan-*.json` | Universal cross-archive scan: gcd-compliant divisors against Steinhilber Φ, Stephenson ΔT, Cheng δ¹⁸O, EPICA CO₂ and LR04 | Ranked index 1830 (1466 yr) first in the shipped-set scan; supplied doc 105's per-flag archive-support table and the Jose4 selection (0.083 % from 4×Jose, coherent in Steinhilber + EPICA); the Eddy and Emp862 rollbacks stay in the fit tool's CONFIG notes | docs 102, 105, fit README |
 | `hallstatt_steinhilber_amplitude.py`, `hallstatt_cheng_speleothem.py`, `hallstatt_epica_co2.py` + `hallstatt-*-fit.json` | The Hallstatt cycle (2430 yr) in the Steinhilber solar-modulation, Cheng 640-kyr and EPICA 800-kyr records | Steinhilber: the 2430-yr tone alone r² 0.112, amplitude 48.5 MV; the Cheng null and the EPICA CO₂ test as recorded in doc 102 | doc 102 |
 | `jupiter92_isolated_refit.py` + `jupiter92-isolated-refit.json` | The Jose-5 (898 yr) phase-isolation refit against the ΔT residual | Isolated amplitude 53.1 s, local r² 0.990, scaled 35 s — it cannibalised Bond signal rather than adding variance; not shipped | doc 102 |
-| `devonian_cross_check.py`, `paleo_lod_comparison.py` | The deep-time chain at the Devonian (380 Ma) read through the unit; the LOD history against mainstream reconstructions | Their J2000-vs-IAU and 380-Ma values are superseded by the API's epoch tools and the paleo-anchor gate (41 rows, doc 99) | doc 99 |
+| `devonian_cross_check.py`, `paleo_lod_comparison.py` | The deep-time chain at the Devonian (380 Ma) read through the unit; the LOD history against mainstream reconstructions | Their J2000-vs-IAU and 380-Ma values are superseded by the API's epoch tools and the paleo-anchor gate (45 rows, doc 99) | doc 99 |
 | `tools/lib/python/planet_beats.py`, `tools/fit/python/planet_eccentricity_jpl.py` | The six comb periods per planet and their pairwise beats; the base eccentricities of the retired balance construction | Both inputs retired with the planet channel (plan 07) and the comb (plan 09) | tools READMEs |
-| `tools/explore/`: `audit-moon-months.js`, `moon-cycles.js`, `derive-a1a2a3.js`, `regime-aware-recession-study.js`, `fq7s-h3-law-candidate.mjs`, `fq7s-laplace-lagrange-e.mjs`, `fq7s-jpl-preview.mjs`, `fq7s-annual-channel.mjs`, `diagonal-ll-rates.mjs`, `j2000-lattice-snapshot-null.mjs`, `sun-annual-correction.js` | Lunar counts per unit, the lunar-argument derivation on the comb, the recession study on the unit's history, the H/3 eccentricity-law candidates (retired at step 6), the J2000 snapshot null of §11, the Sun's annual correction on comb terms | §11 above keeps the snapshot-null facts; the annual-correction instrument read a raw residual ~198″ RMS and ~7″ with its 3-term fit (doc 65) | docs 65, 109 |
+| `tools/explore/`: `audit-moon-months.js`, `moon-cycles.js`, `derive-a1a2a3.js`, `regime-aware-recession-study.js`, `fq7s-h3-law-candidate.mjs`, `fq7s-laplace-lagrange-e.mjs`, `fq7s-jpl-preview.mjs`, `fq7s-annual-channel.mjs`, `diagonal-ll-rates.mjs`, `j2000-lattice-snapshot-null.mjs`, `sun-annual-correction.js` | Lunar counts per unit, the lunar-argument derivation on the comb, the recession study on the unit's history, the H/3 eccentricity-law candidates (retired at step 6), the J2000 snapshot null (archived), the Sun's annual correction on comb terms | The annual-correction instrument read a raw residual ~198″ RMS and ~7″ with its 3-term fit (archived) | doc 109 (the other citing doc archived) |
 
 Scripts that stayed were stripped of the unit instead: `dense-targets-residual-structure.mjs` (its comb periodogram section), `perihelion-excess-candidates.mjs` (its comb-slot candidate), `d2-joint-preview.mjs` / `n3-carrier-swap-preview.mjs` / `fq7s-sun-registry-metric.mjs` (the rounded mean-year input → the derived mean tropical year), `v4-frame-audit.js` (the device precession → the published J2000 precession period), `fit-regime-recession.js` (its unit rows; the script itself was deleted at plan 12 option A), `lattice-long-window-test.mjs` and `naff-frequencies.mjs` (their nearest-divisor columns — a hashed-recipe edit, so the N-body pair was re-stamped), and the Python `milankovitch_climate_formula.py` (the legacy comb list and labels), `climate_formula_mwp_check.py`, `milankovitch_insolation_laskar_check.py`, `constants_scripts.py`.
 
@@ -1541,7 +1484,7 @@ The frozen era clock's counter was deleted with the last comb that read it
 | the ∫dt/H_era table | cumulative ∫1/H_era over 10-kyr cells, TRAPEZOID rule, LINEAR interpolation, ±500 Myr, H_era = H₀·LOD/LOD₀ under the constant-moment-of-inertia α (the climate-modulated α integrates into a linear phase drift — measured ~18 s of cardinal JD); table zero at the cell nearest `startmodelYear` 2000.5; drift reference `startModelYearWithCorrection` = 2000.5 + correctionDays/mSY = 2000.4977 (two constants half a day apart). The grid survives as the deep calendar's and the pos table's (`phase/deep-calendar.cjs`). | **P** (H_era stands for ω(t)) + **U** | `phase/index.cjs` `createPhaseMachinery` |
 | cyclesBetween(A, B, N) | N × (∫_A^B dt/H_era − j2000Drift), j2000Drift = ∫_A^{ref} dt/H_era − (ref − A)/H_J2000; the anchor identified by CALL SHAPE (R3): (anchor, movingYear, N) or (J2000, anchor, N) — the correction depends on the FIXED endpoint only, so the integrated count equalled the snapshot count at J2000 and kept its shape at depth | **U** (the count) | `phase/index.cjs`; the engines' `cyclesBetweenYears`, `model.js` `epoch.cyclesBetween` |
 | the out-of-domain fallback | N·(B − A)/H_J2000 (the snapshot count) when the table was undefined (past the tidal-lock asymptote) | **U** | `model.js` |
-| **the balanced year** | `perihelionalignmentYear` 1246.03125 − `temperatureGraphMostLikely` 14.5 × H/16 = **−302,635** — the phase origin of EVERY comb until plan 07 R10: the obliquity 16 lines, the year-length 26, the cardinal 92 sinusoids + 8 equation-of-centre orders + 26 joint sidebands, the RA-day-offset 2, the inclination line, the H/3 eccentricity line | **L** (an origin expressed as 14.5 perihelion-of-date cycles before the 1246 alignment — half-integer, so the θ₁₆ phase at 1246 is π) | `script.js` `BALANCED_YEAR_J2000_FIXED` (a scaffold pose anchor since) |
+| **the balanced year** | `perihelionalignmentYear` 1246.03125 − `temperatureGraphMostLikely` 14.5 × H/16 = **−302,635** — the phase origin of EVERY comb until plan 07 R10: the obliquity 16 lines, the year-length 26, the cardinal 92 sinusoids + 8 equation-of-centre orders + 26 joint sidebands, the RA-day-offset 2, the inclination line, the H/3 eccentricity line | **L** (an origin expressed as 14.5 perihelion-of-date cycles before the 1246 alignment — half-integer, so the θ₁₆ phase at 1246 is π) | `script.js` `BALANCED_YEAR_J2000_FIXED` |
 
 Plan 07 R10 had moved the phase origin to J2000: the former origin (the
 "balanced year", −302,635) was part of the matched pair — every fitted
@@ -1685,6 +1628,72 @@ with it D, M′ and F alike, moved ≤ 1.2″ inside ±3 kyr, 6″ at −5000, 1
 −25 kyr and −100 kyr, 42″ at −1 Myr — the removed kinks; ϖ and Ω by the same
 through the remainder. The lunar records re-baselined on the tiny window
 deltas; doc 66's "the certified numbers" for the in-era Simpson is gone with it.
+
+### 23.6 Retirements recorded from §17, §18, §19a and §21
+
+**The lunar chain's e (§17).** After the T5d-(d) gate the owner adopted
+decision (ii): the entire lunar chain rode the deep table's e while the
+Sun/clock machinery (the eclipse Sun's equation of centre, the besselian Sun
+distance, the cardinal braid) stayed on the H/3 line — a certification split,
+not a physics one (the two agreed within 4.2e-5 across the historical era);
+plan 09 closed the split by deleting the H/3 law. Acceptance, measured and
+rebaselined: all 45 paleo anchors in bands; the ancient-eclipse dense-target
+χ² improved (full stack 44.7 → 32.9, Phase-C 5.4 → 4.7, ablation ordering
+preserved) — explained, not tuned: the series' e is La2004-corroborated
+in-era, 3× closer than the H/3 line; audit-26 3/12/5/0/6 (the one mover −430
+Athens/Thucydides crossing the geographic boundary at 1043 km); Babylon −135
+inside its 16-min UT window (12 min); the ΔT-band comparison bit-identical;
+cross-engine 157/157 bit-exact.
+
+**The spin-only deep-time clock and the obliquity keys (§18).** The model's
+earlier deep-time reading, the spin-only clock 13·1,296,000/(H₀·LOD/LOD₀) —
+the frozen era clock's phase convention until that clock was deleted at
+plan 09 step 7a — failed both Precambrian precession rows (24 % and 35 %
+low); its degeneracy with the beat at J2000 (ψ̇ ≫ s₃) is why the device's
+eighth-of-unit label always fit. The keys `obliqPrecScaled*Kyr` were named
+`obliqH8Scaled*Kyr` until plan 16, and plan 06 S5 retired their former
+T_p·13/8 form. When the hybrid was first banked its anchor p₀ was the
+retired unit's thirteenth (the IAU 2006 p_A since plan 09); the fitted ε law
+and the scene's amplitude-solve left with it, and the comb-era 16-harmonic
+fitted obliquity law the era ζ-slice first beat by an order of magnitude was
+deleted at plan 09 (§23.1).
+
+**The fixed spin-walk step (§18, plan 24).** The walk's RK4 step was a fixed
+250 yr from the hybrid's first banking — converged inside the ±1-Myr window
+the verdict scores, never measured beyond it. Against a 50-yr walk of the
+same law the obliquity parted by 0.8″ at 5 Ma, 6″ at 25 Ma, 318″ at 100 Ma,
+0.12° at 500 Ma, 2° at 2.46 Ga, and at 4 Ga the axis had collapsed onto the
+orbit normal (ε 0.07°); the equinox phase by 1° at 25 Ma and 9° at 100 Ma —
+the step, not the physics (the 50-yr walk converged to 0.10″ in ε and 10″ in
+phase at 100 Ma against a 10-yr walk; the step-halving ratios read
+3,000–30,000, far above the fourth order's 16, because the dominant error
+was the collapse). Before the bank an age beyond the cited history's last
+sample was refused per frame and left the scene at whichever epoch it had
+last reached. Doc 111 §1.29 carries the measurement.
+
+**The GIA channel on one fitted line set (§18, plan 26).** The channel read
+ONE fitted L1 line set, the post-MPT regime's (0–1,000 kyr of LR04),
+extrapolated to every epoch; measured (plan 26 §2M.1), outside its window
+that set was a degenerate solution — the closely spaced lines
+(29.0/29.6/29.8 kyr; 94.9–105 kyr) fit the window by cancellation and
+de-phased beyond it (R² −26 on the older LR04 windows, amplitude 3× the
+record), so the channel oscillated at ±7·10⁻⁴ at random phase for the whole
+deep past (the doc's "bounded ±5·10⁻⁴" was the in-window figure) and a
+Quaternary ice fit decided the Precambrian pole. The windowed form's first
+draft referenced the Quaternary window mean and read the Antarctic-only era
+as more ice than today; the ice-volume form moved the historical era by
+3·10⁻⁹ of the factor (the 405-kyr line) and the Quaternary by ≤ 1.7·10⁻⁶.
+
+**The planets' device rows (§19a).** The rows `axialPrecessionFraction` and
+`obliquityCycleFraction` (integer fractions of the retired unit), the
+two-component device obliquity law, the `*ObliquityCycle` aliases, the
+wobble-beat of the fractions, the snapshot "mean obliquity" and the registry
+keys `<planet>ObliqCycle` were retired with the spin channel's second commit
+(plan 06 Phase 7); the meshes had stood at the static J2000 tilt before it.
+
+**The H·mSY scaling (§21).** The retired device scaled the planets' mean
+motions by H·mSY, mixing the recession driver (an Earth-spin quantity) into
+an orbital one; the driver-separation rule replaced it.
 
 ## Related documents
 

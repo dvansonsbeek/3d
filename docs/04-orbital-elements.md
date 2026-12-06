@@ -21,9 +21,6 @@ two tiers, and knowing which body sits on which tier answers most
    and the Moon's 3D precession hierarchy. This is the two-engine
    interface; the historical gate suite is calibrated on it.
 
-The geometric elements device that once carried the no-chain bodies was
-deleted at plan 07 R5 (the record: [doc 109 §23](109-model-nbody-engine.md)).
-
 ---
 
 ## Tier 1: The Keplerian Chain (the planets)
@@ -86,8 +83,7 @@ documented where it lives: [doc 11](11-length-day-year-formulas.md)
 
 Earth's invariable-plane inclination and node of date are the one-source
 engine reading on every surface (the panel, the API's
-`earth.inclinationDeg`/`ascendingNodeDeg`, the registry); the retired
-orbital-plane wheels are recorded in [doc 109 §23](109-model-nbody-engine.md).
+`earth.inclinationDeg`/`ascendingNodeDeg`, the registry).
 
 ### Mean versus osculating — which element Earth publishes
 

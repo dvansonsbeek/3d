@@ -9,12 +9,12 @@ status: current
 
 This document describes the Three.js scene graph hierarchy used in the ESSRT simulation. Understanding this nested structure is essential because **all astronomical motions are implemented through composed rotations** of parent-child relationships.
 
-**Engine-D rendering (the ONLY planet path since the K5 legacy-chain excision):** the seven planets' rendered positions, orbit rings, traces, perihelion markers, panels and the invariable-plane machinery (heights, mass gauge, Sun-SSB) are computed from the model's own N-body chain (`@essrt/physics/planets/keplerian-chain` + the governed artifact `data/nbody-secular-frequencies.json`); Earth, the Moon and the Sun stay on the hierarchy (the two-engine interface — the Sun's chain hangs from the perihelion-of-Earth construction and every historical gate is calibrated on it). The geometric hierarchy below still exists and rotates, but serves only as anchor scaffolding for the display markers (the no-chain bodies Pluto, Halley and Eros are not rendered); its fitted corrections were deleted with the excision, and the `?keplerChains=0` opt-out is gone. The `Mid-Eccentricity Orbit` node (the one law's base′ reference circle) was removed with the flip.
+**Engine-D rendering (the ONLY planet path):** the seven planets' rendered positions, orbit rings, traces, perihelion markers, panels and the invariable-plane machinery (heights, mass gauge, Sun-SSB) are computed from the model's own N-body chain (`@essrt/physics/planets/keplerian-chain` + the governed artifact `data/nbody-secular-frequencies.json`); Earth, the Moon and the Sun stay on the hierarchy (the two-engine interface — the Sun's chain hangs from the perihelion-of-Earth construction and every historical gate is calibrated on it). The geometric hierarchy below still exists and rotates, but serves only as anchor scaffolding for the display markers (the no-chain bodies Pluto, Halley and Eros are not rendered).
 
 **Related Documents:**
 - [13 - Perihelion Precession](13-perihelion-precession.md) - How precession affects apparent measurements
 - [40 - Architecture](40-architecture.md) - Overall code structure
-- [04 - Dynamic Elements Overview](04-orbital-elements.md) - What orbital elements change over time
+- [04 - Orbital Elements: the Chain and the Engine-K Hierarchy](04-orbital-elements.md) - which tier each body's elements come from
 
 **Source:** [Technical Guide](https://www.holisticuniverse.com/en/simulation/technical-guide) on holisticuniverse.com
 
@@ -153,9 +153,9 @@ startingPoint (scene root)                            ← the world frame: the J
 > (RA 0 IS the equinox of date), and the Moon stack's root container takes
 > [X = n̂×ĝ, Y = n̂, Z = ĝ] — the ring's plane on the ecliptic of date, its
 > node zero on the true equinox (the scene convention's longitude zero is a
-> quarter turn from ĝ); on the device's flat J2000 base the ring's plane had
-> read 0.5° at −3 kyr and 8.7° at −5 Myr off the rendered Moon's orbit plane,
-> now 0.1–0.2° at every epoch. `_applyEngineEarthFrame` in both twins,
+> quarter turn from ĝ); the ring's plane sits 0.1–0.2° off the rendered
+> Moon's orbit plane at every epoch (the measurement: doc 111 §1.44).
+> `_applyEngineEarthFrame` in both twins,
 > identical ops; the bridge everything is placed through is R, the J2000
 > ecliptic frame (Part 2). The engine sampler's time coordinate is Julian
 > years from J2000 TT — not the scene's SI-year counter, which sits 10.3 d
@@ -188,7 +188,7 @@ view, its orbit node rests and its rotation axis is ENGINE-PLACED every frame:
 
 | Property | Value | Meaning |
 |----------|-------|---------|
-| orbitRadius | 0 | Earth sits at the scene origin; every instrument measures from `earth.planetObj` (measuring from a displaced wobble centre would run the perihelion 8% fast — the offset chain carries the full e(t)·û(ϖ) itself). The visible wobble-centre marker is a display-only *child* of Earth at the literal radius `WOBBLE_MARKER_RADIUS_SCENE_UNITS` (the former Law-4 amplitude × 100), placed each frame from the rendered axis projected into the sun plane (the solstice direction); nothing reads it |
+| orbitRadius | 0 | Earth sits at the scene origin; every instrument measures from `earth.planetObj` (measuring from a displaced wobble centre would run the perihelion 8% fast — the offset chain carries the full e(t)·û(ϖ) itself). The visible wobble-centre marker is a display-only *child* of Earth at the literal radius `WOBBLE_MARKER_RADIUS_SCENE_UNITS`, placed each frame from the rendered axis projected into the sun plane (the solstice direction); nothing reads it |
 | speed | 0 | nothing turns this node — the pivot frame is the fixed world frame; the axis of date is engine-placed |
 | rotationSpeed | 0 — the daily spin is **the tier's GMST at the scene's UT JD**, set every frame (`createModel().eclipse.gmstDegAtJD`; GMST = 270° + `rotation.y` under the Greenwich-at-−X chart; doc 111 §1.34) | Daily spin |
 | tilt | 0 (rest pose) | `earth.rotationAxis` takes [X = ŝ×ĝ, Y = ŝ, Z = ĝ] of date through R every frame; before the series artifact arrives the J2000 frame from the embedded anchors is placed, so the rest pose never renders |
@@ -257,7 +257,7 @@ world-Y form would miss (doc 111 §1).
 
 | Property | Value | Meaning |
 |----------|-------|---------|
-| orbitRadius | 0 | The Sun's orbit centre itself — the one eccentricity law has a single arm, carried by Perihelion Precession 2 (see §5.5) |
+| orbitRadius | 0 | The Sun's orbit centre itself — the one eccentricity law has a single arm, carried by Perihelion Precession 2 (see §5.2) |
 
 ### 7.2 Sun Position
 
@@ -268,33 +268,17 @@ world-Y form would miss (doc 111 §1).
 | startPos | 0 | The rest pose — the engine places the Sun at the certified longitude every frame |
 | rotation tilt | -7.155° | Solar axis inclination |
 
-**The Sun on the wheel (plan 06 R4).** The Sun's wheel angle is SET, every
+**The Sun on the wheel.** The Sun's wheel angle is SET, every
 frame, to the value that realizes the certified completed longitude
 `sunLonCompletedDegAtJD` (true TT: the finder-axis API plus the bridge) on the
 offset circle — two Newton steps in plain geometry
-(`solveWheelAngleForLongitude`), no scene read. The wheel's own longitude
-stack (linear tropical rate, EoC, the retired fitted harmonics and FQ-3
-corrector, the layer-B δ Newton read with its clock-convention taper) is
-superseded: the K wheel animates, the engine places. Both runtimes carry the
-identical placement (`_applyEngineEarthFrame`). Since the certified Sun is
-defined over the whole ±500 Myr domain, the former 3,000–20,000-yr taper
-between "the TT-clock Sun" and "the UT scene" is gone: every body of date —
-Sun, axis, sun plane, Moon, planets — rides one clock, true TT. (The planets
-caught up in R9: until then `_chainElementsOfDate` and the Node `_chainHelioAU`
-turned the scene's UT JD straight into the chain year, so the chain — a
-dynamical-time construct anchored at J2000.0 TT — lagged the Sun by ΔT of
-mean motion: Mercury 9″ at J2000, 0.8° at −500, 3.5° at −3000, an arbitrary
-phase at deep time; invisible to the cross-engine gate because both twins
-shared the convention, and to the browser golden because no row pinned a
-planet. Both twins now take the one engine year; the browser golden carries
-105 planet rows and the cross-engine gate compares them, parity ≤2e-6″.
-Against the UT-keyed JPL cache the 2000–2099 RMS moved Mercury 20.1 → 16.2″,
-Venus 38.3 → 32.4″; the 1650–1900 buckets slipped 1–5″ because the scene
-clock's ΔT is the model's MEAN curve — 80 s at 1650 and 38 s at 1700 where
-the historical ΔT is 50 and 9 s — not the historical stack; a Phase-5-class
-question for the clock, noted in plan 06.) Measured
-the equinox IS the sun plane's node on the equator, by construction, because
-both are placed from the engine. The eclipse umbra never reads the wheel: the
+(`solveWheelAngleForLongitude`), no scene read: the K wheel animates, the
+engine places. Both runtimes carry the identical placement
+(`_applyEngineEarthFrame`). Every body of date — Sun, axis, sun plane, Moon,
+planets — rides one clock, true TT; both twins take the one engine year, the
+browser golden carries 105 planet rows and the cross-engine gate compares
+them, parity ≤2e-6″. The equinox IS the sun plane's node on the equator, by
+construction, because both are placed from the engine. The eclipse umbra never reads the wheel: the
 package besselian in `@essrt/physics` is the **single umbra implementation**
 end to end — the scene consumes its output.
 
@@ -316,9 +300,9 @@ the 2000 equinoxes, browser ≡ Node to 0.000″. The Node fast Sun path
 
 ---
 
-### 7.3 The equation-of-centre split — historical note
+### 7.3 The equation-of-centre split
 
-Before R4 the Sun's wheel realized Kepler's equation itself, and the retired doc 65 derived why the wheel needed only HALF the eccentricity: the scene draws the orbit as a circle whose centre is offset from Earth by e(t)·100 units, and that off-centre viewing position already supplies half of the first-order Keplerian speed variation (apparent angle ≈ M + e·sin M against the true anomaly's M + 2e·sin M), so an explicit equation-of-centre on top had to carry eoc = e − e/2 = e/2 — a double count with the full value made the seasons too asymmetric (measured: 14.7 h rms over the four cardinal points). Since R4 the engine places the Sun's wheel angle from the certified longitude every frame (`_applyEngineEarthFrame`, Part 7.2), so no equation-of-centre is evaluated for the Sun; the geometric offset arm (the −e(t)·100 position of the Perihelion Precession 2 centre) remains the one place the eccentricity enters the scene's geometry.
+The engine places the Sun's wheel angle from the certified longitude every frame (`_applyEngineEarthFrame`, Part 7.2), so no equation-of-centre is evaluated for the Sun; the geometric offset arm (the −e(t)·100 position of the Perihelion Precession 2 centre) is the one place the eccentricity enters the scene's geometry.
 
 ## Part 8: Moon Hierarchy
 
@@ -338,22 +322,14 @@ earth.pivotObj
 **The rendered Moon is the shared series on the framework-native arguments,
 and the two runtimes must agree.** The browser and the Node
 engine build the same `@essrt/physics` Moon-argument factory with the same
-injected chains and the same one-source ε, at the same true-TT instant — yet
-the rendered Moon parted from the Node twin by 0.27″ at year 0, 6.7″ at
-±100 kyr and 100″ at −5.34 Myr (Lp, D, Mp, F shifted together, M untouched;
-latitude and distance moved in the Moon's own rate proportion, the signature
-of a phase error in the mean longitude). Measured cause: the factory's lazy
-normalisations — the obliquity carrier's (ε₀, C) and the self-measured rate
-anchors — initialise on the first Moon evaluation, the first frame, before
-the secular-series artifact has landed, so in the browser they read a
-pre-landing ε while every later call reads the hybrid; the Node engine loads
-the artifact synchronously. A Node emulation of that race reproduced all five
-numbers to 0.001″. The artifact-landing block resets the factory
-(`_moonArgsM.reset()`), and the cross-engine gate carries Moon-series rows
-(browser fixture lon/lat/dist vs the engine at the same JD, 0.002″ in-era /
-0.02″ deep) so the class cannot return. Rule: anything a lazy normalisation
-derives from a flag-dependent evaluator before the flag settles must be
-re-derived when it does.
+injected chains and the same one-source ε, at the same true-TT instant. The
+factory's lazy normalisations (the obliquity carrier's (ε₀, C) and the
+self-measured rate anchors) are reset by the artifact-landing block when the
+secular-series artifact lands, and the cross-engine gate carries Moon-series
+rows (browser fixture lon/lat/dist vs the engine at the same JD, 0.002″
+in-era / 0.02″ deep). Rule: anything a lazy normalisation derives from a
+flag-dependent evaluator before the flag settles must be re-derived when it
+does (the measured race: doc 111 §1.25).
 
 **Tilt/spin composition rule.** `createPlanet` applies orbit tilts STATICALLY
 on `containerObj`; the animated Y-spin runs inside it. A layer's own spin can
@@ -379,7 +355,7 @@ RA/Dec override).
 
 ## Part 9: Outer Planet Hierarchy
 
-All seven planets, Mercury to Neptune, are **siblings** of the Sun under `barycenterEarthAndSun`, not children of the Sun. (The minor bodies — Pluto, Halley's Comet, Eros, Ceres — are no-chain bodies on the geometric device, outside this chain.)
+All seven planets, Mercury to Neptune, are **siblings** of the Sun under `barycenterEarthAndSun`, not children of the Sun.
 
 ```
 barycenterEarthAndSun.pivotObj
@@ -402,12 +378,6 @@ rendered Sun with its normal along the chain's orbit normal of date (the
 `perihelion-at-sun` gate pins both). The Node twin `tools/lib/scene-graph.js`
 mirrors this wiring. Each planet's perihelion period is the chain's inertial apsidal period
 1,296,000/g — the values are in [Constants Reference](20-constants-reference.md).
-
----
-
-## Part 10: How Rotations Compose — superseded
-
-The transformation chain of the former precession layers is archived. Since R4 the Earth frame is PLACED from the engine every frame (`_applyEngineEarthFrame`, Part 5) and the planets from the N-body chain (Part 9); nothing composes a pose from nested wheels any more.
 
 ---
 
@@ -484,23 +454,20 @@ Deep-time / Phanerozoic / Hadean simulation. The same scene graph is rendered, b
 
 | Tag | Time base | Used for | Integrator |
 |---|---|---|---|
-| `_dtMoonIntegrator`, `_dtMoonAnchor`, `_dtMoonSign` | UT (`_currentYearSI`) | Moon-chain nodes (5 nodes) | `obj._dtMoonIntegrator(anchor, year)` |
+| `_dtMoonIntegrator`, `_dtMoonAnchor`, `_dtMoonSign` | TT (`_currentYearSI_TT`) | The Moon's orbit node (one tagged node) | `obj._dtMoonIntegrator(anchor, year)` |
 | `_dtPlanetIntegrator`, `_dtPlanetAnchor`, `_dtPlanetSign` | TT (`_currentYearSI_TT`) | Planet orbital nodes (Mercury–Neptune, 7 nodes) | `obj._dtPlanetIntegrator(anchor, year)` |
 
 The Earth frame, the Sun and the Moon stack's base carry no tag: they are
-engine-placed every frame (Part 5). The equation-of-centre perihelion phase
-keeps its snapshot form for the no-chain bodies.
+engine-placed every frame (Part 5).
 
-The asymmetric time-base treatment (Moon-chain stays on UT, planet orbitals go to TT) is principled, not arbitrary: the eclipse-visibility validation was co-developed under the Moon-chain UT convention, while planets have no analogous validation tied to the time-base choice.
-
-**The one deep clock (plan 27, doc 111 §1.36).** The scene's time coordinate `pos` is a tropical-year count of date from the scene epoch; its TT instant is the package calendar's position table (`phase/deep-calendar`, SI days per tropical year of date, one home with the Node twin and the model's own bridge); the UT Julian Day the scene navigates and labels by — the solar-day count the UT clock keeps — is that instant minus the engine's full ΔT, and a UT→position read solves that bridge implicitly (`jdUTToYear`). Each of the three reads its own axis (doc 111 §1.37): the position table's integrand is the tropical year of date at the age of the INSTANT (never at the count: dJD/dcount = D(age(JD)), an implicit trapezoid per cell with a closed-form inverse), the raw ΔT integral counts solar days per JULIAN year of its age axis, and its age is Julian years of TT ahead of the scene epoch (the civil year there is Gregorian) — so the UT day is the chain's day and a count year is a tropical year of date from +1 Gyr to the genesis (gate `deep-clock-axes.js`). So a label's age IS the age the physics draws: the epoch anchors, the Moon's ring and the Predictions rows read one age with the rendered Moon, Sun and frame. **The label — ONE clock, the calendar everywhere, the year of date beside it (plan 29, doc 111 §1.40).** Every label is written on the UT clock, the solar-day count the Earth's own rotation keeps and the records' axis, and the Date is the civil calendar date of the UT Julian Day at every position (`daysToDate`: Julian before 1582-10-15, Gregorian from it) — one format, one clock, no seam a visitor sees. A calendar year is 365.25 of today's days while a year of date holds 403 solar days at 400 Ma and 1,430 at the genesis, so far back the Date field counts days, not orbits: −6.76 billion at the 4.43-Ga edge, where the Earth has made 4.43 billion orbits. The **Year of date** field beside it counts those orbits — the tropical years of date from the calendar year 2000 (year 2000 · day 1 is 2000-01-01; `_orbitYearZeroPos`), the position's own unit — and the solar day of date within the current one, with the days that year holds: `−399998000 · day 217/403` (`yearOfDateLabel`; the day grid decides the year, the day holding the year's first instant being day 1). Typing a year, with `d217` or `day 217` for the day, lands on it at the Time shown (`posFromYearOfDate`); the two fields agree in the era (the count parts from the calendar by a day per ~3,300 yr today, 7.8 days per millennium under the Julian calendar) and the orbit count is the age in uniform time to 0.06 % at the genesis. The Time is the fraction of the solar day of date in 24 "hours" at every epoch, so 12:00 is Greenwich mean noon and the globe turns 15° per hour; a whole-year step moves the civil date by N years at the same time of day — a whole number of solar days, the globe's lit face staying put. The Date, the Time and the Year of date are read off ONE instant rounded to the second, or to twice the double's ulp where that is coarser (`_labelJdOfPos`; a 24:00:00 carries into the next date, a typed midnight at depth stays a grid point). The ENGINE-facing scene year (`o.currentYear`, `sceneYearOfDate`: the civil year of the TT instant beyond ±3,000 yr) is untouched — it is the age every physics read and the epoch sync take; beyond that seam the per-year solves (the cardinal rows, the perihelion-date rows, the Orbit Analysis paper) run in the ORBIT year (`_sceneLabelYear`, `_labelYearMidJD`, `_labelYearDayJD`), where a calendar year of 365.25 UT days may hold a cardinal point twice or not at all. A read-only "Engine age (TT)" row under About gives the instant in Julian years of uniform time, the axis radiometric ages are on: one instant, three counts (4,429 Myr of TT, 4.432 billion orbits, 2.471 trillion solar days at the genesis edge — the registry's `genesisEdge*` keys). Two forms came before: plan 27 wrote the TT instant's civil date beyond the seam — a second clock on the same panel, 7 h from the UT one at the seam (106° of the globe on a one-year typed step) and 341 Myr from the UT count at −2 Gyr; plan 29's first build wrote the orbit count into the Date field as `Y dD/N`, which the owner read as less clear. The navigable domain is the engine's (the civil TT year 2000 ∓ the navigable years); the position table carries its own margin beyond it, and every entry (the Julian Day, Date/Time and Year of date fields, a jump, a whole-year step, Play) lands on the edge, never past it. The render loop derives `o.julianDay` from the position (`jdFromPos`), never from the strings.
+**The one deep clock (plan 27, doc 111 §1.36).** The scene's time coordinate `pos` is a tropical-year count of date from the scene epoch; its TT instant is the package calendar's position table (`phase/deep-calendar`, SI days per tropical year of date, one home with the Node twin and the model's own bridge); the UT Julian Day the scene navigates and labels by — the solar-day count the UT clock keeps — is that instant minus the engine's full ΔT, and a UT→position read solves that bridge implicitly (`jdUTToYear`). Each of the three reads its own axis (doc 111 §1.37): the position table's integrand is the tropical year of date at the age of the INSTANT (never at the count: dJD/dcount = D(age(JD)), an implicit trapezoid per cell with a closed-form inverse), the raw ΔT integral counts solar days per JULIAN year of its age axis, and its age is Julian years of TT ahead of the scene epoch (the civil year there is Gregorian) — so the UT day is the chain's day and a count year is a tropical year of date from +1 Gyr to the genesis (gate `deep-clock-axes.js`). So a label's age IS the age the physics draws: the epoch anchors, the Moon's ring and the Predictions rows read one age with the rendered Moon, Sun and frame. **The label — ONE clock, the calendar everywhere, the year of date beside it (plan 29, doc 111 §1.40).** Every label is written on the UT clock, the solar-day count the Earth's own rotation keeps and the records' axis, and the Date is the civil calendar date of the UT Julian Day at every position (`daysToDate`: Julian before 1582-10-15, Gregorian from it) — one format, one clock, no seam a visitor sees. A calendar year is 365.25 of today's days while a year of date holds 403 solar days at 400 Ma and 1,430 at the genesis, so far back the Date field counts days, not orbits: −6.76 billion at the 4.43-Ga edge, where the Earth has made 4.43 billion orbits. The **Year of date** field beside it counts those orbits — the tropical years of date from the calendar year 2000 (year 2000 · day 1 is 2000-01-01; `_orbitYearZeroPos`), the position's own unit — and the solar day of date within the current one, with the days that year holds: `−399998000 · day 217/403` (`yearOfDateLabel`; the day grid decides the year, the day holding the year's first instant being day 1). Typing a year, with `d217` or `day 217` for the day, lands on it at the Time shown (`posFromYearOfDate`); the two fields agree in the era (the count parts from the calendar by a day per ~3,300 yr today, 7.8 days per millennium under the Julian calendar) and the orbit count is the age in uniform time to 0.06 % at the genesis. The Time is the fraction of the solar day of date in 24 "hours" at every epoch, so 12:00 is Greenwich mean noon and the globe turns 15° per hour; a whole-year step moves the civil date by N years at the same time of day — a whole number of solar days, the globe's lit face staying put. The Date, the Time and the Year of date are read off ONE instant rounded to the second, or to twice the double's ulp where that is coarser (`_labelJdOfPos`; a 24:00:00 carries into the next date, a typed midnight at depth stays a grid point). The ENGINE-facing scene year (`o.currentYear`, `sceneYearOfDate`: the civil year of the TT instant beyond ±3,000 yr) is untouched — it is the age every physics read and the epoch sync take; beyond that seam the per-year solves (the cardinal rows, the perihelion-date rows, the Orbit Analysis paper) run in the ORBIT year (`_sceneLabelYear`, `_labelYearMidJD`, `_labelYearDayJD`), where a calendar year of 365.25 UT days may hold a cardinal point twice or not at all. A read-only "Engine age (TT)" row under About gives the instant in Julian years of uniform time, the axis radiometric ages are on: one instant, three counts (4,429 Myr of TT, 4.432 billion orbits, 2.471 trillion solar days at the genesis edge — the registry's `genesisEdge*` keys). The two earlier label forms and their measurements: doc 111 §1.40. The navigable domain is the engine's (the civil TT year 2000 ∓ the navigable years); the position table carries its own margin beyond it, and every entry (the Julian Day, Date/Time and Year of date fields, a jump, a whole-year step, Play) lands on the edge, never past it. The render loop derives `o.julianDay` from the position (`jdFromPos`), never from the strings.
 
 ### 15.3 Both modes use the same scene graph
 
 The scene-graph hierarchy from Parts 3, 7, and 8 is identical in both modes. The only difference is **how each node's rotation is computed each frame**:
 
 - **Snapshot mode** reads `obj.speed` and `obj.startPos` directly (the J2000-anchored values mutated by `setEpoch()` if needed)
-- **Integrator mode** reads the `_dt*` tags and computes the integrated cycle count via the appropriate epoch-dependent helper (`meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanPlanetOrbitalPeriodAtAge`, etc. — see [Doc 20 § "ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the full helper map)
+- **Integrator mode** reads the `_dt*` tags and computes the integrated cycle count via the appropriate epoch-dependent helper (`meanLodSecondsAtAge`, `lunisolarPrecessionPeriodYearsAtAge`, `meanPlanetOrbitalPeriodAtAge`, etc. — see [Doc 20 § "ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the full helper map)
 
 Integrator mode preserves bit-equivalence to snapshot mode at the J2000 anchor (`anchor === STARTMODEL_YEAR_SI` → integrator returns 0 cycles → composition reduces to the snapshot path). At deep time, integrator mode produces physically-correct positions while snapshot mode would silently apply the J2000 rate retroactively to the full simulated interval.
 
@@ -514,7 +481,7 @@ The dLOD/dt layers (L1 tidal baseline · L2 + GIA α(t) · L3 + 4-flag ΔT stack
 | **Deep-time epoch anchors** | **Layer 2 only** | `recomputeEpochAnchors()` sets `meanlengthofday` from `meanLodSecondsAtAge()` (tidal + GIA). The stack + swing are a zero-mean ±ms *modulation* around the epoch mean, so folding them into the mean-LOD anchor would inject a phase-dependent offset into every derived day count. `meanLodSecondsWithCorrectionsAtAge()` exists for consistency with the corrected ΔT curve and is consumed only by the ESSRT modal display. |
 | **Visible scene-graph spin** | **The tier's GMST at the scene's UT JD** | The Earth's `rotation.y` is `createModel().eclipse.gmstDegAtJD(jdUT) − 270°` every frame — the ONE Earth rotation angle the certified umbra, the observer tier and the audits read (doc 111 §1.34). Since §1.51 it is Newcomb's definition on the model's own mean Sun — T₀ + 360°·d + [L(t) − L₀], L the Sun's tropical mean longitude of date at the engine year of the UT instant — so the mean Sun stands on the Greenwich meridian at UT noon at every age and the spin's rate per solar day is the published sidereal day of date; the IAU 1982 polynomial's T² (meaningless at −2 Gyr) is the gate's referee now, not the scene's. |
 
-In short: **the full corrected curve (Layer 4) governs all validated rotation physics, Layer 2 governs epoch means, and the rendered globe uses a fixed J2000 convention.** Deep-time LOD and precession-period evolution remains visible in the calculator displays and the ESSRT modal, which read `meanLodSecondsAtAge()` / `_axialPrecessionPeriodYearsAtAge()` directly.
+In short: **the full corrected curve (Layer 4) governs all validated rotation physics, Layer 2 governs epoch means, and the rendered globe turns by the tier's GMST of date.** Deep-time LOD and precession-period evolution remains visible in the calculator displays and the ESSRT modal, which read `meanLodSecondsAtAge()` / `_axialPrecessionPeriodYearsAtAge()` directly.
 
 ### 15.5 References
 
@@ -525,7 +492,7 @@ In short: **the full corrected curve (Layer 4) governs all validated rotation ph
 
 The Earth's day map is chosen by the TT age of the scene epoch from ONE table,
 `public/textures/earth/manifest.json` (written by
-`tools/pipeline/build-earth-tiers.js`, gated by `tools/verify/earth-tiers.js`):
+`tools/pipeline/build-earth-tiers.js`, gated by `tools/verify/surface-tiers.js`):
 the satellite map from the end of the LGM on, Scotese's cited paleogeography
 (PaleoAtlas v3, CC BY 4.0) at the atlas's own 5-Myr steps from 21 ka to 750 Ma
 — prepared with the present-day coastlines and political boundaries the atlas
@@ -575,7 +542,7 @@ Myr to the edge: the seas darkened under a vapour deck; Leconte 2013, Wolf &
 Toon 2015) — the mirror of the genesis sequence, their spans a reading of
 those papers and said so; the present-day tier is the one the manifest marks
 `present: true` (the gate requires exactly one per body), never index 0.
-The continents ahead MOVE (the owner, 2026-11-05): a snapshot every 5 Myr to
+The continents ahead MOVE: a snapshot every 5 Myr to
 +250 Myr — the atlas's own step and convention, each tier ± 2.5 Myr around
 its age with a 2.5-Myr cross-fade, the present tier fading into the +5-Myr
 snapshot over its first 2.5 Myr (Australia moves 285 km per step, so a fade
@@ -603,12 +570,14 @@ is no longer today's. The night texture carries no land.
 
 **The Origin tour (step D).** The "Origin Tour" button on the Tools folder's
 Analysis page (beside the genesis analysis; the owner's placement)
-runs its stations from the Earth–Moon genesis through today to the edge of
-the domain (4,429 → 4,415 → 4,200 → 3,800 → 3,200 → 2,460 → 2,400 → 1,400 →
+runs its stations from the Moon's origin through today to the edge of
+the domain (first the Moon's origin as an illustrated CHAPTER on its own
+scenario clock, the simulator's instant staying on the genesis edge, then
+4,429 → 4,415 → 4,200 → 3,800 → 3,200 → 2,460 → 2,400 → 1,400 →
 700 → 540 → 380 → 250 → 66 → 0.021 → 0 Ma, then +80 kyr, +50, +250, +600,
-+950 and +1,000 Myr — twenty-one; 12 s per station, Next / Back / Pause on the
++950 and +1,000 Myr — twenty-two; 12 s per station, Next / Back / Pause on the
 card, × closes, Escape closes). Each station: the card first with a landing line (the first
-deep jump builds the tables, up to half a minute — the owner's first remark),
+deep jump builds the tables, up to half a minute),
 then on the next tick a seated jump by position to January 1 of the station's engine year (plan 29: the Date field counts orbits beyond the seam) with the camera framed
 on the Earth 3.5 radii out from the sunlit side, then the full card
 (`#origin-tour`): the title, the age, one sentence on what the scene shows,
@@ -720,11 +689,10 @@ options at load in J2000 position units and `stepPosOfDate` converts a chosen
 step to the epoch's position units at use (Play's advance and the Step
 buttons), so one "day" is 86,400 s at the genesis as today — 4.4 solar days of
 date there, where the day is 5.5 h — and the "30 days" step (once "1 month")
-is thirty of them; the whole-year steps move the civil date. Before, a step
-was the captured fraction of the position's tropical-year COUNT, and the count
-year is the tropical year of date: "1 hour" advanced 53.9 min at the genesis.
+is thirty of them; the whole-year steps move the civil date (the measurement
+behind the rule: doc 111 §1.38).
 The whole
-surface — 776 Planet Info rows and 22 Predictions fields at seven epochs to the
+surface — 768 Planet Info rows and 22 Predictions fields at seven epochs to the
 genesis edge, value, unit and class — is the `surface-rows` golden of the
 browser tier (doc 111 §2).
 

@@ -40,7 +40,7 @@ If you read nothing else: [00](00-readme.md) this index → [99](99-expanding-so
 |---|----------|-------------|
 | 99 | [Expanding Solar System Resonance Theory (ESSRT)](99-expanding-solar-system-resonance-theory.md) | The theory: the two expansions — Earth's spin tier on the tidal history (the composed lunisolar precession clock: the day lengthens, the Moon recedes, the precession period grows), every orbit on the solar-mass history; the two-tier scaling split (the precession band moves with the clock, the 405-kyr metronome does not) confirmed at 1.4 and 2.46 Ga; the deep-time predictions and the falsification criteria |
 | 109 | [The model's own N-body: engine, frequencies, the retirement record](109-model-nbody-engine.md) | The re-evaluation record: the Wisdom–Holman engine reproduces every planet's rates from Newton + the measured masses (Mercury's −43″/cy closed by the 1PN term alone); the secular g/s to 0.1–1%; the lattice tested at its own quantity type (divisors retyped as means / present-epoch / window values); the bound experiments (§12) that showed the retired eccentricity law was only the epoch-local tangent of Earth's free eccentricity vector; §22 the record table of the comb-era research deleted at plan 09; §23 the planet-channel and era-device retirement record (plans 07–11) |
-| 110 | [The calculation map](110-calculation-map.md) | The audit's instrument: every published quantity traced to its inputs, formula, engine/type, code location and LIVE value (script-written, freshness-gated) with the audit's record of which quantities once rode the retired unit — the spreadsheet-checkable statement of what the model computes; chain 1 = Earth's eccentricity into the lunar chain |
+| 110 | [The calculation map](110-calculation-map.md) | The audit's instrument: every published quantity traced to its inputs, formula, engine/type, code location and LIVE value (script-written, freshness-gated) — the spreadsheet-checkable statement of what the model computes; chain 1 = Earth's eccentricity into the lunar chain |
 | 111 | [Measured traps and gate origins](111-measured-traps-and-gate-origins.md) | The record behind CLAUDE.md's one-line rules: each trap's measurement (numbers, commits, the gate that pins it), the browser tier's gates and the owner reports they were born from, and the falsification criterion's long form |
 | 112 | [The residual spectra](112-residual-spectra.md) | Plan 32's sweep: every residual series against an external record through one spectral harness with a pre-registered decision rule — no survivor without external physics; the Jose pair a fit convenience, the Sun tier's drifting arguments and missing sidebands, the swap gate's interpolation error, the lunar finder's opposition-versus-greatest-eclipse definition (tables script-written from `data/residual-spectrum-sweep.json`) |
 
@@ -121,12 +121,6 @@ The research one-offs that print and never fail live in `tools/explore/` (its RE
 
 > **Note:** `ascending-node-optimization.js` and `analytical-ascending-nodes.js` calculate the same ascending node values using different methods (numerical vs analytical). Both produce identical results, proving the geometric validity of the approach.
 
-**Data & spreadsheets**
-
-| File | Description |
-|------|-------------|
-| [Deep-time objects data](../data/01-holistic-year-objects-data.xlsx) | Planetary positions and orbital elements spanning a 335-kyr window |
-
 ---
 
 ## Project Infrastructure
@@ -162,7 +156,7 @@ Run in dependency order when model parameters change. See [`tools/fit/README.md`
 
 | File | Description |
 |------|-------------|
-| `reference-data.json` | JPL-verified reference positions for all planets (used by optimizer) |
+| `reference-data.json` | JPL-verified reference positions for all planets |
 | `jpl-cache.json` | Cached JPL Horizons API responses |
 | `tycho-mars-raw.csv` | Tycho Brahe's Mars opposition observations (1580–1600) |
 
@@ -184,6 +178,6 @@ See the [Python Scripts README](../scripts/README.md) for details.
 | Axial Precession | <!--v:axialPrecRound-->~25,772<!--/v--> yr | Earth's wobble around the EARTH-WOBBLE-CENTER |
 | Apsidal Precession | <!--v:apsidalPrecYears-->~111,581<!--/v--> yr | PERIHELION-OF-EARTH orbit period against the stars (<!--v:lunisolarApsidalPerPrecessionJ2000-->4.330<!--/v--> precession periods today) |
 | Perihelion Precession | <!--v:periPrecYears-->~20,936<!--/v--> yr | The perihelion-of-date cycle: the axial and apsidal rates add |
-| Obliquity Range | ~22.1° – ~24.5° | Earth's axial tilt oscillation |
+| Obliquity Range | <!--v:mainstreamObliqRange-->~22.1° to ~24.5°<!--/v--> | Earth's axial tilt oscillation |
 
 For all constants and their sources, see the [Constants Reference](20-constants-reference.md).

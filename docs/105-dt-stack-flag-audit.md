@@ -8,10 +8,7 @@ status: current
 # ΔT stack: what each flag buys
 
 Audit of the four ΔT correction flags (Bond 1466 yr, Hallstatt 2430 yr,
-Jose5 897 yr, Jose4 716 yr — identified in the coefficient file by their
-divisor n of the anchor's eight-unit interval, an identifier: plan 06 T5
-measured the labels carry zero information, the periods are what the stack
-carries) and the Core-mantle swing, measured through the authoritative
+Jose5 897 yr, Jose4 716 yr) and the Core-mantle swing, measured through the authoritative
 `--joint` fit with pre-registered pass criteria.
 
 **Outcome: no flag is removed.** The shipped four-flag configuration is the best
@@ -28,7 +25,7 @@ accuracy of the surrounding claims, not the model.
 
 ## 1. Read this before judging any flag
 
-`data/deltaT-4flag-fit.json` carries `fit_metrics.stage_a … stage_e`. **Those are
+`data/deltaT-4flag-fit.json` carries `fit_metrics.stage_a_bond_solo … stage_d_bond_hallstatt_jose5_jose4`. **Those are
 legacy single-shot cascade diagnostics, not the shipped fit**, and they rank the
 flags differently from the fit that actually ships.
 
@@ -170,8 +167,8 @@ holding them fixed across splits is correct.
 
 ## 5. Taper
 
-`holoceneTaper` in `tools/lib/deep-time.js` holds the stack full to ±300 kyr,
-fading to zero at ±400 kyr.
+`taperAt` in `@essrt/physics` `deltat/cycles.cjs`, on the artifact's
+`shipped_taper`, holds the stack full to ±300 kyr, fading to zero at ±400 kyr.
 
 ### The width is not observationally consequential
 
@@ -192,10 +189,9 @@ refit and a reship. **The taper width is a safety choice, not a derived value.**
 
 ### The periods are fixed in years, and that is the right form either way
 
-The four periods are constants in `CONFIG.cycles`, applied at full strength to
-±300 kyr and zero beyond ±400 kyr, with no epoch dependence and no solar-mass
-scaling; the "structural" notes beside them are the record of the retired
-divisor reading, not a live derivation. The question whether they SHOULD move
+The four periods are constants in the artifact's `config.cycles[].period_yr`,
+applied at full strength to ±300 kyr and zero beyond ±400 kyr, with no epoch
+dependence and no solar-mass scaling. The question whether they SHOULD move
 in time has one answer for both readings of what they are. If they are
 planetary-configuration periods (the Jose 178.7 yr is nine Jupiter–Saturn
 synodic periods; the shipped four sit within 0.1–0.4 % of 36, 45, 74 and 122
@@ -263,8 +259,7 @@ from a period match.
 
 ### Per-flag archive support
 
-From the retired cross-archive scan at the four shipped periods (the script
-was deleted at plan 09 step 7e; [doc 109 §22](109-model-nbody-engine.md)
+From the cross-archive scan at the four shipped periods ([doc 109 §22](109-model-nbody-engine.md)
 is its record; ✓ = amplitude exceeds the 95th-percentile permutation threshold):
 
 | flag | Steinhilber 9.4 kyr | EPICA 803 kyr | Cheng 639 kyr | LR04 | Stephenson ΔT |
@@ -314,6 +309,6 @@ Does **not** establish:
 
 - `tools/fit/README.md` — the fit pipeline and Step 7c
 - `tools/fit/dt-corrections-fit.js` — `--joint`, `DT_FLAGS`, `DT_FIT_WINDOW`, `DT_FIT_DUMP`
-- the unconstrained-OLS CV of the shipped periods and the cross-archive permutation scan — deleted at plan 09 step 7e, record in [doc 109 §22](109-model-nbody-engine.md)
+- the unconstrained-OLS CV of the shipped periods and the cross-archive permutation scan — record in [doc 109 §22](109-model-nbody-engine.md)
 - `docs/102` § "Defensible scientific position" item 7 — the climate correspondence
 - `docs/104` — the Core-mantle swing

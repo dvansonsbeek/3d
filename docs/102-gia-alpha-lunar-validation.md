@@ -7,7 +7,7 @@ status: current
 
 # Pure-tidal + L1-orbital-coupled α(t) validates against the historical lunar record
 
-**Status**: Validation complete — 267 primary-source historical lunar observations (Babylonian, Greek, Chinese, Arab; -720 BCE to 1280 CE) cross-validated against the pure-tidal Farhat 2022 (LLR-anchored α₁ giving da/dt = 3.82 cm/yr at J2000) + L1-orbital-coupled α(t) GIA model. Under the joint world (4-flag stack + Core-mantle swing, doc 104), model mean |residual| **20.2 min (1212 s)**, with **117/267 events (43.8%)** falling closer to observation than NASA Espenak/Meeus's polynomial. NASA polynomial mean |residual|: 20.0 min (1199 s); Stephenson 2016 spline polynomial: 20.2 min (1211 s) — both are fit to essentially this exact dataset, so per-event residuals against either index fit quality against a smoothed representation of the observations rather than physical validity; the model's excess over Stephenson's own fit is **2 s** — the dataset noise floor. The model's independent validation is the [26-event solar-eclipse alignment audit](https://holisticuniverse.com/model/historical-eclipse-validation): 3 confirmed + 13 off-peak, 5 regional, 0 with residual ΔT-signal (model agrees with the documented UT on every event), 5 geographic-class events (umbra-*centerline* >1,000 km from the site — a centerline-distance gate, not visibility: at high γ the shadow strikes the tilted Earth obliquely and the penumbra can still cover the site with a deep partial; the class collects penumbra-only sites and attribution debates — all unrelated to physics).
+**Status**: Validation complete — 267 primary-source historical lunar observations (Babylonian, Greek, Chinese, Arab; -720 BCE to 1280 CE) cross-validated against the pure-tidal chain on the cited Farhat 2022 Earth–Moon history (AstroGeo22, plan 12 option A) + L1-orbital-coupled α(t) GIA model. Under the joint world (4-flag stack + Core-mantle swing, doc 104), model mean |residual| **20.2 min (1212 s)**, with **117/267 events (43.8%)** falling closer to observation than NASA Espenak/Meeus's polynomial. NASA polynomial mean |residual|: 20.0 min (1199 s); Stephenson 2016 spline polynomial: 20.2 min (1211 s) — both are fit to essentially this exact dataset, so per-event residuals against either index fit quality against a smoothed representation of the observations rather than physical validity; the model's excess over Stephenson's own fit is **2 s** — the dataset noise floor. The model's independent validation is the [26-event solar-eclipse alignment audit](https://holisticuniverse.com/model/historical-eclipse-validation): 3 confirmed + 13 off-peak, 5 regional, 0 with residual ΔT-signal (model agrees with the documented UT on every event), 5 geographic-class events (umbra-*centerline* >1,000 km from the site — a centerline-distance gate, not visibility: at high γ the shadow strikes the tilted Earth obliquely and the penumbra can still cover the site with a deep partial; the class collects penumbra-only sites and attribution debates — all unrelated to physics).
 
 ---
 
@@ -17,8 +17,9 @@ status: current
 contribution whose dominant component matches the glacial isostatic
 adjustment (GIA) magnitude measured independently by satellite gravimetry.**
 
-**Pure-tidal Farhat 2022 evolution (LLR-anchored α₁ = 3.82 cm/yr recession
-at J2000, Dickey 1994 / Chapront 2002) PLUS the L1-orbital-coupled α(t) GIA
+**Pure-tidal evolution on the cited Farhat 2022 Earth–Moon history
+(AstroGeo22, plan 12 option A — a cited input, no fitted recession
+parameter) PLUS the L1-orbital-coupled α(t) GIA
 viscoelastic correction (Cox & Chao 2002 dJ₂/dt = -2.7e-11/yr with J₂→α
 conversion factor 2.0 in the Peltier ICE-6G LOD-coupling range, giving
 dα/dt = -1.35e-11/yr at J2000), together with a jointly-calibrated trend
@@ -302,13 +303,11 @@ response function, not fitted.
 ## The L-track validation pipeline
 
 Eight core phases (L-1, L-2 lunar, L-2 solar, L-3, L-4, L-5, L-5b, L-7),
-plus residual-investigation diagnostics. They were run as 20 console-test
-buttons in the simulator's Tools menu; the folder is retired, and the
-phases that are tests now run as recorded generators in `npm run check`:
-L-1 and the canon geometry in `lunar-alignment`, L-4 in `lunar-canon-recall`,
-L-5 in `lunar-alignment` visibility, L-5b Section 1 and L-7 in `eclipse-audit`
-(doc 52 Part 5 maps every former button). The phases are described here as
-they were run, with their findings:
+plus residual-investigation diagnostics. The phases that are tests run as
+recorded generators in `npm run check`: L-1 and the canon geometry in
+`lunar-alignment`, L-4 in `lunar-canon-recall`, L-5 in `lunar-alignment`
+visibility, L-5b Section 1 and L-7 in `eclipse-audit`. The phases and their
+findings:
 
 ### L-1 — Predictive lunar-eclipse finder (sanity check)
 
@@ -333,11 +332,10 @@ table, not a geometry error.
 Eclipses → Lunar Eclipses subfolder). Prev/Next buttons jump the 3D
 scene to each event.
 
-*Note*: the **L-2 lunar** and **L-2 solar** console-test buttons listed in
-the Reproducibility section are *predictive finders* (`findLunarEclipsesInRange`
-and `findSolarEclipsesInRange`) — used to discover events in arbitrary
-year ranges, including outside NASA's published windows. They are
-separate utilities from the L-2 navigation widget described here.
+*Note*: the predictive finders (`findLunarEclipsesInRange` and
+`findSolarEclipsesInRange`) discover events in arbitrary year ranges,
+including outside NASA's published windows; they are separate utilities
+from the L-2 navigation widget described here.
 
 ### L-3 — NASA Lunar Canon import + cross-check
 
@@ -381,9 +379,8 @@ Penumbral↔Partial within ~0.03 of 0). Tight (15 min) UT recall
 ΔT divergence, captured quantitatively by the per-century diagnostic. Certified under the framework-native lunar
 argument skeleton (`MOON_ARGS_FRAMEWORK_NATIVE` default ON) with the
 fully-derived e_E fluctuation (doc 66 §1): statistically
-indistinguishable from the pure-Meeus skeleton (recall/type within
-0.1–0.15 pp of the earlier astro-reference-anchored certification
-99.69/75.42/98.97) while bounded at deep time with zero fitted values.
+indistinguishable from the pure-Meeus skeleton while bounded at deep time
+with zero fitted values.
 
 ### L-5 — NASA "Historical Interest" cross-check (28 famous events)
 
@@ -496,7 +493,7 @@ amplitudes and phases are fitted, their periods are the canonical values
 The L1-orbital refinement replaces the `|t_Ma|`-symmetric viscoelastic
 form with direct coupling of α(t) to the L1 orbital layer of the
 canonical Climate Formula (documented in [doc 99](99-expanding-solar-system-resonance-theory.md)
-§"α(t) implementation"). This eliminates the derivative discontinuity
+§"Climate-driven α(t) — the L1-orbital coupling"). This eliminates the derivative discontinuity
 at J2000 and gives a physically-motivated glacial-cycle-driven α
 trajectory suitable for deep-time work. α_{J2000} and dα/dt_{J2000}
 are preserved exactly.
@@ -724,9 +721,9 @@ stack.
 
 Years 1000-1200 CE show the model slightly overshooting observations
 by ~20 min (~0.35 hr). This is the largest remaining structured signal
-in the residual. It is decomposed rigorously into physical components
-under the "Eight hypotheses tested" and "Complete residual
-decomposition" sections below. In brief preview, the decomposition has
+in the residual. It is decomposed under "The medieval residual — the
+hypothesis record" below; [doc 104](104-millennial-rotation-swing.md)
+carries the identification. In brief preview, the decomposition has
 three parts:
 
 - **A millennial-scale Bond oscillation** at 1466 yr (74 × Jupiter-Saturn
@@ -747,8 +744,8 @@ The Stephenson 2016 paper notes the medieval-era residual against
 their own polynomial fit is similar in character. The residual IS
 decomposable into named physical components (the three parts listed
 above); what is irreducible is a much smaller ~60 s RMS observation
-noise floor. See the "Complete residual decomposition" section for
-the full accounting.
+noise floor ([doc 104](104-millennial-rotation-swing.md) §8 carries the
+joint-world accounting).
 
 ---
 
@@ -1198,8 +1195,8 @@ What this validation establishes:
    modern analysis itself excludes it; a FRACTIONAL non-tidal
    contribution IS present.** A ~6 ms/century non-tidal rate carried
    into the past would over-correct Babylonian ΔT by ~2,700 s
-   (H1 constant-Holme test). The §16 rate sensitivity
-   diagnostic (see "Complete residual decomposition" above) finds a
+   (H1 constant-Holme test). The rate-sensitivity diagnostic (archived)
+   finds a
    **fractional non-tidal channel of ~0.5 ms/century (window-average)** present in
    the ΔT residual after Bond correction — approximately 2× the Cox &
    Chao 2002 satellite-measured GIA value. This fractional
@@ -1239,9 +1236,7 @@ What this validation establishes:
    uncloseable* even under aggressive tuning. This is the direct
    empirical proof that the choice of Peltier ICE-6G defaults isn't
    load-bearing on the lunar-timing or solar-visibility results, not
-   just an abstract "zero fitting" assertion. The sweep button
-   ("α(t) GIA tuning sweep at -135 Babylonian") is in Console Tests
-   (F12) > Historical Eclipses & ΔT.
+   just an abstract "zero fitting" assertion.
 
 4. **Earth-Moon angular momentum and Kepler's 3rd law preserved
    exactly**. α(t) is a purely Earth-internal mass redistribution; the
@@ -1424,8 +1419,7 @@ What we are NOT claiming:
 3. **Medieval residual** (years 800-1300, model overshoots by
    ~20 min under α(t) alone) is a residual signal that the model's
    α(t) does not fully capture. This has been decomposed in detail
-   (see "Complete residual decomposition" and "Companion millennial
-   harmonics") into four millennial harmonics (Bond 1466 yr, Hallstatt
+   (see "Companion millennial harmonics") into four millennial harmonics (Bond 1466 yr, Hallstatt
    2430 yr, Jose5 897 yr, Jose4 716 yr), plus the Core-mantle swing (the fractional
    non-tidal channel, ~0.5 ms/century window-average — doc 104), plus
    observation noise. The stack + swing are shipped default-ON,
@@ -1486,13 +1480,12 @@ The natural extensions, in order from most to least defensible:
    geomagnetic-secular-variation observations (rather than fit to
    eclipses). Cleanest research direction for the remaining residual.
 
-3. **Independent LLR cross-check — done**. The model's α₁ tidal
-   parameter is anchored directly to LLR (Dickey 1994 / Chapront 2002:
-   3.82 cm/yr Moon recession at J2000), closing the Moon secular-physics
-   half of the deep-time story alongside the L1-orbital α(t) coupling.
-   See [doc 99](99-expanding-solar-system-resonance-theory.md)
-   §"Predicted Moon-Earth distance through time" for the LLR anchor
-   derivation.
+3. **The Moon's recession**. The Earth–Moon distance history is a cited
+   input (Farhat et al. 2022, AstroGeo22 — plan 12 option A; no fitted
+   recession parameter), closing the Moon secular-physics half of the
+   deep-time story alongside the L1-orbital α(t) coupling. See
+   [doc 99](99-expanding-solar-system-resonance-theory.md)
+   §"Predicted Moon-Earth distance through time".
 
 4. **Deep-time α(t) behaviour**. The L1 orbital form couples α(t) to
    Milankovitch orbital forcing of glacial cycles — bounded and
@@ -1529,7 +1522,7 @@ Every result in this document is reproduced by a generator or gate of
 
 ### Where each check runs now
 
-The console-test buttons that reproduced these results are retired (plan 18); every check runs as a generator or gate of `npm run check` — the map is [doc 52](52-analysis-export-tools.md) Part 5: `tools/verify/lunar-alignment.js` (the 267-event comparison and its phase-C re-reduction; REFUSES on divergence), `tools/verify/lunar-canon-recall.js` (the full-canon recall), `tools/verify/eclipse-audit.js` (the solar audit), `tools/verify/lod-climate-correlation.js` (the stack against the climate record). The button tables that stood here are archived.
+Every check runs as a generator or gate of `npm run check` — the map is [doc 52](52-analysis-export-tools.md) Part 5: `tools/verify/lunar-alignment.js` (the 267-event comparison and its phase-C re-reduction; REFUSES on divergence), `tools/verify/lunar-canon-recall.js` (the full-canon recall), `tools/verify/eclipse-audit.js` (the solar audit), `tools/verify/lod-climate-correlation.js` (the stack against the climate record).
 
 ### Data sources (all in repository)
 

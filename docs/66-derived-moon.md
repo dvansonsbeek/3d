@@ -45,7 +45,7 @@ Applied in `moveModel()` for the object with `lunarPerturbations`, always on.
 ### Fundamental Arguments — Meeus reference form (polynomial in T = centuries from J2000)
 
 ```
-d  = (startmodelJD - 2451545.0) + pos * meanSolarYearDays
+d  = (o.julianDay − j2000JD) + ΔT      (days of TT from J2000.0 — the arguments are evaluated at the TT instant, argsAt(jd_tt))
 T  = d / 36525
 L' = 218.3164 + 481267.8812*T + ...  (Moon mean longitude)
 D  = 297.8502 + 445267.1114*T + ...  (mean elongation)
@@ -101,7 +101,7 @@ classical constant:
   s_Ω <!--v:moonEccSensitivityNodePhysical-->0.866<!--/v--> — derived from the
   shipped constants, never typed — which the 3-body laboratory reproduces
   from pure gravity at 100.3% / 101.5% (`tools/explore/v4-frame-audit.js`).
-  Since plan 23 the runtime carries the PHYSICAL pair in the channel on the
+  The runtime carries the PHYSICAL pair in the channel on the
   ICRF rates, and the frame share rides separately as ONE term on every
   of-date longitude alike: the Meeus polynomial's p₀T + T2_frame·T² in the
   snapshot branch (Meeus-exact T² as before), the model's own precession of
@@ -225,16 +225,7 @@ classical constant:
   SELF-MEASURED residual rate anchors on all five of-date compositions
   (±25-yr central difference of the raw compositions vs the certified
   bundle rates at build), applied through the same cos² taper — full in
-  the historical window, frozen ≤ ~0.9° at deep time. Before plan 23 pFix
-  rode Lp only while the apsidal/nodal chains carried the frame share frozen
-  inside the Meeus-effective exponents: in the window the two agreed to
-  0.006″/cy², beyond it M′ and F inherited the whole equinox wobble
-  uncancelled — measured 2.5° at ±10 kyr, 5° at ±20 kyr, 39° at −1 Myr
-  (0.22° of lunar latitude at 10 kyr) — and ϖ/Ω carried a 3% share of the
-  eccentricity channel's own excursion that was never theirs (tens of
-  degrees at 25 kyr). The measured change in the window: M′ −6″ / F −9″
-  around 0 AD, +76″ / +57″ at −3000 (≈ 8″ of lunar longitude, 16 s of
-  eclipse time), zero on L′, D and M. Certified state of the completed deep branch:
+  the historical window, frozen ≤ ~0.9° at deep time. Certified state of the completed deep branch:
   ≤0.06″/cy linears and ≤0.18″/cy² quadratics on ALL five arguments;
   dense-DE441 reads deep ≡ canon in const/linear/quadratic; at the −135
   eclipse instant deep−canon = +8.9″, with the residual vs DE441 there
@@ -247,7 +238,7 @@ classical constant:
   full system); the catalog inputs <!--v:moonApsidalPrecessionDaysInput-->3,231.493<!--/v-->/<!--v:moonNodalPrecessionDaysInput-->6,798.38<!--/v--> are their
   equinox-of-date partners (∓ one count per precession period T_p(t)).
   The frame term ṗ_A is itself derived: the composition
-  (`tools/explore/v4-pdot-composer{,2,3}.js`) builds the general-precession
+  (`tools/explore/v4-pdot-composer3.js`) builds the general-precession
   acceleration from the lab's gravity-derived ecliptic-of-date pole track
   (π̇ 47.49″/cy vs IAU 46.998) + the model ε(T) + a luni-solar cone
   about the moving pole with the classical cos ε torque law + one rate
@@ -257,8 +248,9 @@ classical constant:
   yields 61%; the balance is the planetary χ-channel (the ecliptic
   tilting under the equator).
 
-- **Deep-future validity.** The lunar chains span ±500 Myr symmetric
-  (the chains are smooth and physical throughout: LOD 24→27.4 hr, month
+- **Deep-future validity.** The lunar chains span the one navigable domain
+  (`time/navigable-domain`: the Earth–Moon genesis to +1 Gyr; the chains
+  are smooth and physical throughout: LOD 24→27.4 hr, month
   27.32→29.42 d at +500 Myr), and the Meeus-polynomial fallback clamps its
   T²/T³/T⁴ tails at |T| ≤ 100 cy — unclamped, the fitted T⁴ tail cancels
   the lunar mean motion at year ≈ 1,989,000 and reverses it beyond. The
@@ -271,7 +263,7 @@ classical constant:
   table freezes beyond ±1 Myr, the five rate anchors freeze at the
   taper edge (≤ ~0.9°), and Mp and F are frame-free at every epoch (plan
   23: the same pFix on L′, ϖ and Ω cancels in them exactly).
-  The scene Moon is prograde at every epoch out to ±1 Gyr by construction.
+  The scene Moon is prograde at every epoch of the navigable domain by construction.
 
 Certified references of the framework-native default: argument drift vs
 the Meeus polynomial M′ <!--v:lunarArgumentMpAheadAtMinus135Deg-->−0.02<!--/v-->° at −135 /
@@ -358,9 +350,8 @@ subtracted because the off-center orbit geometry already provides half.
 
 Same table-driven approach for ecliptic latitude (beta).
 Additional corrections: A3 and the Venus pair (A1 ± F); the flattening
-family (−2235 sin L′ with its +127/−115 sidebands) is no longer added as
-constants — it is the Laplace plane's J2000 tilt, and since plan 31 A2 the
-series evaluates in the Moon's mean plane and composes into the ecliptic
+family (−2235 sin L′ with its +127/−115 sidebands) is the Laplace plane's
+J2000 tilt: the series evaluates in the Moon's mean plane and composes into the ecliptic
 by the exact rotation of the plane by 2235 µ° × θ(t)/θ(0), every F-odd
 amplitude riding the free inclination of date (`moon/plane-of-date.cjs`;
 doc 111 §1.43). The truncated finder forms carry the same composition
@@ -399,13 +390,13 @@ Measured against the model's own m(t): the frozen-amplitude error is
 −300 Myr — an amplitude-scaling layer is BANKED until a deep-time lunar
 consumer needs the ≥10 Myr range. The eccentricity-family scaling (annual
 equation, E/E² terms) needs no layer: the model E-factor rides the
-derived e(t) channel, so it is epoch-aware in-chain. Two documented
-limits: the ratio scales all amplitudes linearly with a_M(t) (the
+derived e(t) channel, so it is epoch-aware in-chain. One documented
+limit: the ratio scales all amplitudes linearly with a_M(t) (the
 second-order m(t)-dependence is not modeled — negligible against the
-modern floor, relevant only to Myr-scale eclipse work); and the
-tools/lib engine's series pins the ratio at 1 — correct for every
-historical-era gate it serves, but the epoch-aware getter must be wired
-there before any deep-time eclipse work runs through that path.
+modern floor, relevant only to Myr-scale eclipse work); the tools/lib
+engine's series evaluates the ratio at the evaluated epoch like the other
+two runtimes (`getMoonDistanceKm(jdTT)` in `tools/lib/scene-graph.js`, the
+cited history at the engine age).
 
 **Derivation status
 (`tools/explore/derive-meeus-distance-amplitudes.js`).** The same 3-body
@@ -422,10 +413,10 @@ is gravity, not a discrepancy.
 ### 1.4 Post-hoc RA+Dec Override
 
 The full ecliptic longitude (L' + Sigma_l, the derived series-extension tail
-inside since plan 06 R3 item 1) and latitude (Sigma_b) are stored in
+inside) and latitude (Sigma_b) are stored in
 moveModel. In updatePositions, both RA and Dec are overridden with the
-equatorial coordinates from the ecliptic-to-equatorial conversion — since R3
-item 1 the override is ONLY that conversion: the rendered Moon is the
+equatorial coordinates from the ecliptic-to-equatorial conversion — the
+override is ONLY that conversion: the rendered Moon is the
 GEOMETRIC series Moon, on the same convention as the rendered Sun and
 planets. This bypasses the hierarchy's RA entirely (the 5-layer precession
 approximation alone would carry ~1.2° RA errors). The orbit ring still
@@ -445,20 +436,17 @@ by the exact integer identity N_drac = N_trop + N_nodI. The apsidal layer and
 its canceller run at the of-date perigee rate (8.8476 yr — the same frame
 choice as the nodal layer; count identity N_apsI = N_trop − N_anom), so the
 visible ring's perigee tracks the Meeus perigee across epochs; the pair
-cancels exactly, leaving the tropical-month sum untouched. The startPos values
-are J2000-element anchored (Ω = 125.0446°, ϖ = 83.3532°, Δ = 0.0000° via the
-in-sim anchoring meter). The stack's BASE is placed from the engine every
+cancels exactly, leaving the tropical-month sum untouched. Every stack layer
+carries `startPos: 0` and is placed from the lunar arguments every frame
+(§4). The stack's BASE is placed from the engine every
 frame like the sun plane (`_applyEngineEarthFrame`, both twins): its root
 container takes the ecliptic pole and true equinox of date, so the visible
 ring's plane follows the ecliptic of date — 0.09–0.22° from the rendered Moon's
-orbit plane at every epoch, where the device's flat J2000 base had read 0.54°
-at −3 kyr, 3.8° at −30 kyr and 8.7° at −5 Myr (measured on the Node twin, the
-plane normal of the raw ring track against the rendered track over a month).
+orbit plane at every epoch (measured on the Node twin, the plane normal of the
+raw ring track against the rendered track over a month; doc 111 §1.44).
 The moon layer's in-plane clock is the arguments' own F = L′ − Ω — the SAME
-lunar arguments the rendered Moon and the eclipse finders ride (the
-draconitic-month cycle count it replaced lacked the arguments' L′ completion
-and let the ring's Moon lag the rendered one by 1.7° at −3 kyr, 16° at
-−10 kyr, 81° at −30 kyr) — and the rendered distance rides the recession
+lunar arguments the rendered Moon and the eclipse finders ride — and the
+rendered distance rides the recession
 (the series' distance column carries the J2000 mean; × a(t)/a₀ from the
 month chain, 1 at J2000: −77 m at −2 kyr, +3.7 km at +100 kyr). Measured on
 the Node twin after both: the ring's Moon and the rendered Moon agree to
@@ -645,9 +633,7 @@ Moon and the Apsidal/Nodal markers, so ring ≡ markers ≡ Moon at every epoch,
 in both twins (`_applyEngineEarthFrame`). The stack's conventions: a layer
 angle θ carries the longitude 90° + θ, the apsidal arm points at the apogee,
 the Moon def's fixed tilt puts the ascending node at 180° under zero stack
-rotation. The anchoring meter's node-rate row (the world-frame regression
-−19.3551°/yr, the of-date −19.3411°/yr plus the equinox precession) reads
-the placed ring.
+rotation.
 
 ---
 
@@ -677,19 +663,15 @@ the scene-relative NASA-convention γ diagnostic
 **The scene-side apparent-place stack** (the corrections that make the
 scene chain match the tier):
 
-1. **Planetary aberration, each body its own** (plan 06 R3 item 1;
-   formerly "annual aberration, both bodies — cancels at syzygy", the
-   wrong physics): the Sun's derived κ = 2π a/(c T_sid √(1−e²)) (≈20.5″,
+1. **Planetary aberration, each body its own**: the Sun's derived
+   κ = 2π a/(c T_sid √(1−e²)) (≈20.5″,
    the light-time of a source at rest in the barycentric frame) and the
    Moon's RELATIVE light-time (its geocentric motion during dist/c,
    ≈0.7″). For a body co-moving with the observer the stellar aberration
    cancels against its barycentric light-time displacement, so Horizons'
-   apparent Moon is the geometric Moon to 0.7″ — aberrating the Moon by
-   κ had held it 20.5″ from its apparent place, and the fitted
-   `moonMeeusLpCorrection` (+32.75″ = κ + the Sun's then-missing long
-   inequality + the trend-ΔT offset) absorbed it. The anchor is retired
-   (0); the package besselian applies κ to the Sun and the light-time to
-   the Moon (`eclipse/besselian.cjs`). The remaining centerline residual
+   apparent Moon is the geometric Moon to 0.7″. The package besselian
+   applies κ to the Sun and the light-time to the Moon
+   (`eclipse/besselian.cjs`). The remaining centerline residual
    on NASA's UT instants (2–5″ in 1999–2026) is the model's trend ΔT
    against the observed one (9.5 s below IERS at 2000, 2.9 s at 2024, ×
    the Moon's 0.55″/s) — a ΔT-convention floor, never fitted here.
@@ -707,12 +689,9 @@ scene chain match the tier):
    tier rides) in the rotationAxis equatorial frame, placed exactly like
    the Moon override (dec = asin(sin ε sin λ), ra = atan2(cos ε sin λ,
    cos λ); distance keeps the scaffold value — the shadow DIRECTION is
-   the accuracy carrier). Since plan 06 R3 item 2 the scene clock IS true
+   the accuracy carrier). The scene clock IS true
    TT — UT + deltaTStart + curve, the published ΔT surface, the same bridge
-   the Besselian tier and the registry instruments apply; the curve-only
-   axis is the eclipse FINDERS' certified convention and had leaked into the
-   scene (the scene Moon 30″ west at true UT, the Sun 2.2″, the retired
-   moonMeeusLpCorrection compensating it). The scene ground track matches
+   the Besselian tier and the registry instruments apply. The scene ground track matches
    the scaffold-free Besselian tier to ~20 km at the −135 instant.
 
 The centerline scoreboard is machine-owned, not prose: the `centerlines`
@@ -726,12 +705,9 @@ convention — current mean **<!--v:centerlinesMeanArcsec-->6.3<!--/v-->″** /
 max **<!--v:centerlinesMaxArcsec-->10.1<!--/v-->″** shadow-plane (the VECTOR
 projection of the surface chord onto the plane perpendicular to the sun
 direction — exact for oblique geometry where `ground × sin alt` is not),
-with the ≤12″ api gate holding per point (restated from 8″ at plan 06 R3
-item 1: the former 1.3–2″ class of the modern events was the retired Moon
-anchor compensating the tier's mean Sun and the trend-ΔT offset; the
-physical floor on NASA's UT instants is that ΔT convention plus the
-series' syzygy scatter — 2001 Jun 21 reads 11.1″, the 9.5-s ΔT gap of
-that era). The in-sim test button
+with the ≤12″ api gate holding per point (the physical floor on NASA's UT
+instants is the ΔT convention plus the series' syzygy scatter — 2001 Jun 21
+reads 11.1″, the 9.5-s ΔT gap of that era). The in-sim test button
 "Centerlines: shadow-plane vs NASA path tables" prints the same table from
 the live scene. The 2021 Antarctica crossing stays in the set as the
 extreme-geometry stressor (highest latitude, lowest sun); the largest
@@ -763,29 +739,27 @@ belongs to the model's own ϖ(t)/e(t) laws), read analytically as a
 70-term table: main synodic tones plus eccentricity-modulation sidebands
 (main ± modulator anomaly, main ± M_E — the largest single terms ARE
 sidebands: 2(E−J)−M_E 8.3″, E−M−M_Ma 7.5″, invisible to
-constant-amplitude fitting), plus the LONG-PERIOD rows (plan 06 I2 → I3):
+constant-amplitude fitting), plus the LONG-PERIOD rows:
 the Earth–Mars–Jupiter long inequality 4λ_E − 8λ_Ma + 3λ_J (≈1783 yr, 6.9″
 at J2000) in D'Alembert form — a sum over Earth, Mars and Jupiter of
 e_X(t)·[a cos(θ + ϖ_X(t)) + b sin(θ + ϖ_X(t))] on the e-vectors OF DATE
 (the embedded 1-kyr grid from the banked series), derived on the model's
 own Wisdom–Holman engine over ±20,000 yr (the same Horizons J2000 seed and
 DE440 masses as the chain artifact) — and the Venus–Earth term 8λ_V −
-13λ_E (≈239 yr, 1.8″) as a constant row derived over ±3100 yr. The I2
-constant long-inequality row (derived over −5100..+1100 yr) was exact
-inside ±3000 yr and 3.7″ off outside, because the inequality is first order
-in the eccentricities and its composed amplitude rides the perihelia of
-date — the model's own run shows the line growing from 3.2″ at −18 kyr to
-9.0″ at +14 kyr; the D'Alembert row reproduces that to 0.05″ in band. The
+13λ_E (≈239 yr, 1.8″) as a constant row derived over ±3100 yr. The
+inequality is first order in the eccentricities and its composed amplitude
+rides the perihelia of date — the model's own run shows the line growing
+from 3.2″ at −18 kyr to 9.0″ at +14 kyr; the D'Alembert row reproduces that
+to 0.05″ in band. The
 Venus–Earth term is formally fifth order and resonant (a cluster of lines
 beating on ~20 kyr), so no single-ϖ form holds and its row is a local
 description of the historical era. These
 are terms a 200-yr extraction window folds into its secular basis, and the
 reason the certified Sun carried a 6″ ripple against Horizons over ±3000
 yr. The planetary mean-longitude RATES and the Moon-elongation rate are
-framework-native carriers injected by `model/sun-and-eclipses.js`: since I3 the planets'
+framework-native carriers injected by `model/sun-and-eclipses.js`: the planets'
 carriers are the model's own banked J2000 sidereal mean motions (the
-embedded artifact; the former record-based carriers sat 4.1″/yr off for
-Venus — 83° of the Venus–Earth argument at ±9000 yr), Earth the model
+embedded artifact), Earth the model
 sidereal year, the elongation from the sidereal month/year identity, and
 the lunar equation's argument is the model's own Moon elongation of
 date (ṅ included; the constant-rate carrier ran ~29° off it at ±9000 yr): a
@@ -818,8 +792,7 @@ modern window 1970–2049, full nutation bridge on the cache's UT instants
 (verified by re-query, plan 06 I1), mean removed): certified
 <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ vs the Meeus Ch. 25 basis with
 the same completion <!--v:meeusCh25SunVsJplRms-->1.02<!--/v-->″ (bare
-Meeus 10.07″). The former era-clock Sun read 0.80″ here — the modern-window
-cost of the physical year (plan 06 R1).
+Meeus 10.07″).
 
 **One eccentricity law for Sun and Moon.** Eccentricity is FRAME-INVARIANT
 (e = |z|, z = e·e^{iϖ}) and may carry only fixed-frame lattice content
@@ -829,13 +802,7 @@ period — the apsidal rotation seen from the moving equinox — belongs to
 series — the mean element of date, the same function the published Earth
 eccentricity serves — on every clock-side path — the eclipse Sun's equation
 of centre, the besselian Sun distance and the cardinal braid
-(`eccentricityAt` ≡ `sunEccentricityAt`; plan 21). *Record:* the eclipse Sun rode the
-J2000-anchored single-line law (the Moon's own law) until plan 06 layer B,
-and the cardinal-point path and the besselian distance rode the retired
-perihelion law until plan 09; while they shipped, over 250 kyr none of the
-model's e-laws tracked La2004 (`fq7s-orbit-vector-vs-laskar.mjs`), which
-the N-body series that replaced them does by construction of its secular
-modes. Two modern local-slope tensions are recorded as
+(`eccentricityAt` ≡ `sunEccentricityAt`). Two modern local-slope tensions are recorded as
 prediction-level tensions, not tuned: the chain's ė and ϖ̇ vs the
 JPL-class linear laws (both pass the 1246 perihelion–solstice anchor —
 a decade-wide plateau that cannot discriminate — and the 26-event corpus
@@ -958,8 +925,7 @@ J2000 distance, with the LLR rate α₁ as the J2000 slope —
 a_Moon(t_Ma) = a_now × r_Farhat(t_Ma),   r'(0) = α₁ (LLR)
 ```
 
-(the former quartic, calibrated to deep-time anchors, is deleted) and is
-independent of the Meeus formulas. The two are physically consistent at J2000:
+and is independent of the Meeus formulas. The two are physically consistent at J2000:
 
 ```
 da/dt|_J2000 = a_now × α₁ / 1e6 = +3.82 cm/yr    (LLR direct anchor)
@@ -976,16 +942,13 @@ entanglement the framework-native fundamental arguments resolve (the Lunar
 Precession Invariant carries the tidal MEAN rate; the bounded
 solar-eccentricity channel carries the oscillatory part; §1).
 
-Measured on the Framework Verification Moon panels (§8), the month and
+Measured on the Framework Verification Moon panels (§7), the month and
 precession rates of the framework-native arguments against the Meeus
 Ch. 47 rates over 1000 → 2500: sidereal, synodic, tropical and draconic
 months within 0.00–0.02 s rms, the anomalistic within 0.01 s; the perigee
 cycle within 0.0015 d and the node cycle within 0.0010 d, with the same
 secular slope — the of-date perigee curvature −37.4″/cy² against Meeus's
-−37.15″/cy² once the deep channel's slope anchor landed (before it, the
-chain's Kepler month alone lengthened at the tidal rate, 2.3× the observed
-slope, and the perigee curvature read −44″/cy²: the two findings the
-panels were built to expose). Beyond the canon's −2000 → 3000 the Meeus
+−37.15″/cy². Beyond the canon's −2000 → 3000 the Meeus
 rates are a J2000-centred polynomial and the two part, as they must.
 
 The deep-time Moon distance (`meanMoonDistanceMetresAtAge`), LOD evolution,
@@ -1002,7 +965,7 @@ The Five Millennium Canon is a numerical computation on Espenak & Meeus's ΔT po
 
 ---
 
-## 8. Validation Tools
+## 7. Validation Tools
 
 **Framework Verification · Moon group (live, in the simulator; doc 50).**
 Three panels read the framework-native arguments against the Meeus

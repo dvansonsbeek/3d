@@ -16,13 +16,7 @@ runs (so a number here can never be stale; `npm run docs:tables` fails if
 it is). The acceptance test is external: a chain counts as understood when
 the owner reproduces its values in a spreadsheet from this page alone.
 
-The tables once carried an **H-role column**, the audit's record of where the
-retired fitted unit entered each formula; since plan 09 (model v24.0) no
-formula carries it and the column is gone — the dispositions are
-[doc 109 §23](109-model-nbody-engine.md).
-
-
-Types follow plan 02 D1: **A** long-term frequency/mean · **B** present-epoch
+Types: **A** long-term frequency/mean · **B** present-epoch
 rate · **C** window trend · **L** local law valid over a stated span.
 
 ---
@@ -109,11 +103,6 @@ The deep-time lunar periods (step 7), from the Node engine's month chain
 | 650 | 24.440793 | 9.89243 | 20.79299 | 18449.0 | 0.9997902 | 0.9999113 |
 <!-- /generated:calcmap-lunar-periods -->
 
-### 1.4 Findings from this chain — resolved
-
-The audit's findings for this chain (the carrier's one home, the proxy the retired unit stood for) were all resolved at plans 06–09 and are archived; the one-home rule they led to is CLAUDE.md's.
-
-
 ## Chain 2 — the lunisolar precession: the Earth clock
 
 This is the chain plan 06 turns on. The luni-solar precession of Earth's
@@ -137,22 +126,16 @@ Earth's spin × the solar + lunar torques on the recession history).
 | 6 | **T_p(t), the composed lunisolar precession period** | **1,296,000″ / ψ̇(t)**, ψ̇(t) = p₀·[ω₀/ω]·[f_S + (1 − f_S)(a₀/a_M)³], p₀ = 1,296,000/T_p(J2000) | step 5; a_M(t) (step 1); f_S = 0.3165 from the shared constants (`derive-params`); T_p(J2000) = 25,771.575 yr = 1,296,000/p_A, the IAU 2006 general precession input (plan 09) | `deltat/deep-time.cjs` `lunisolarPrecessionPeriodYearsAtAge` (one formula home: `earth/precession-composed`) |
 | 7 | tropical year of age | 1/T_trop = 1/T_sid(t) + ψ̇(t)/(1,296,000″ · 365.25 d) — the sidereal year less one equinox turn per the composed precession period T_p(t). At J2000 it is the derived mean tropical year of 2.1 step 4c to 5 ns. The deep JD↔year calendar integrates this over the day of date | step 6's ψ̇(t) (ω₀/ω, f_S, a₀/a_M); T_sid(t) = T₀(1 − Δm)² (Driver 2) | `deltat/deep-time.cjs` `tropicalYearSecondsFromLod`; layer-0 twin `tropicalYearSecondsCore` (bit-identical, the layer0 gate) |
 
-The composed rate is anchored on the IAU 2006 p_A (plan 09), an input; the
-retired counters that once stood beside step 6 are recorded in
-[doc 109 §23](109-model-nbody-engine.md).
+The composed rate is anchored on the IAU 2006 p_A, an input.
 
 ### 2.2 The of-date precession period — the one-family beat
 
-The model exposes ONE of-date precession evaluator (plan 09 — the comb
-pair, route (A), is deleted; table 2.4 keeps route (B) against the
-composed clock). It is the beat of the sidereal and tropical years of date
+The model exposes ONE of-date precession evaluator. It is the beat of the sidereal and tropical years of date
 — T_p = T_sid·T_trop/(T_sid − T_trop), a duration — quoted in JULIAN years
 (÷ 365.25 d), the unit the frame's precession rate is expressed in, so
 360°/rate and the beat are the same number; the dimensionless
 T_sid/(T_sid − T_trop) counts TROPICAL years and sits 2.1×10⁻⁵ (0.55 yr)
-above it — the unit slip the scene-sampled check exposed in 2026-09 (the
-retired comb pair read 25,772.0 tropical years where the frame turned once
-per 25,771.4 Julian years; the tropical year absorbed the 26 ms).
+above it.
 
 | route | sidereal year of date | tropical year of date | code |
 | --- | --- | --- | --- |
@@ -160,12 +143,11 @@ per 25,771.4 Julian years; the tropical year absorbed the 26 ms).
 | the hybrid's own α(t) — the precession constant of date | — | — | `model/one-source-movement.js` (the `oneSourceM` wiring); `deep-orbital-history.cjs` (`alphaAtGeneral`); `climate/l1-orbital.cjs` (`j2RatioAt`) |
 
 At J2000 route (B) reads 25,771.575 yr = 50.28796 ″/yr — the IAU 2006 value
-exactly (P03's 5,028.796195″/cy, the input `generalPrecessionJ2000_arcsecPerYr`,
-plan 09; the S5-era derived beat 25,771.40 sat 8 ppm above it). This is the
+exactly (P03's 5,028.796195″/cy, the input `generalPrecessionJ2000_arcsecPerYr`). This is the
 model's ONE J2000 precession reading: the composed clock's anchor p₀, the
 hybrid's self-anchor target and every published face (`lunisolar`, the
 registry, the panels) read it. Away from J2000 the
-published route follows the hybrid (finding 5).
+published route follows the hybrid.
 
 ### 2.3 The torque composition — the physical rate
 
@@ -175,13 +157,12 @@ published route follows the hybrid (finding 5).
 history), the orbital side the solar term; f_S is the solar share of the
 J2000 torque. The
 composition's ONE home is the physics package
-(`earth/precession-composed`, plan 06 D6 — finding 2 below, RESOLVED); the
+(`earth/precession-composed`); the
 registry (`tools/docs/model-values.mjs`) and the instrument
 `tools/explore/w3-precession-crosscoupling.mjs` read it.
 
 **The precession of date.** The composition above is the SECULAR law: the
-deep-time clock T_p(t) rides it (so did the retired unit, until plan 09 step 7b
-deleted it). The spin integration (route B,
+deep-time clock T_p(t) rides it. The spin integration (route B,
 the published movement) multiplies it by two factors of date, both exactly
 1 at J2000 — ONE home, `earth/deep-orbital-history.cjs`:
 
@@ -203,7 +184,7 @@ fixed by the OBSERVED dJ₂/dt (input `j2RateJ2000PerYr`, Cox & Chao 2002:
 enters. Measured (`tools/verify/equinox-vs-vondrak.js`, theory against
 theory): the equinox of date sits within <!--v:equinoxVsVondrakMaxAbsArcsec-->7.9<!--/v-->″ of Vondrák et al. (2011)
 over ±3000 yr (<!--v:equinoxVsVondrakMaxAbsInnerArcsec-->0.6<!--/v-->″ inside −500…+2500) where the secular law alone reads
-<!--v:equinoxSecularOnlyMaxAbsArcsec-->28.1<!--/v-->″ — the whole of the Sun's former ancient residual against Horizons;
+<!--v:equinoxSecularOnlyMaxAbsArcsec-->28.1<!--/v-->″;
 the obliquity holds <!--v:obliqVsLa2004RmsLastMyrArcsec-->15.0<!--/v-->″ rms against La2004 over the last million years
 where the secular law alone reads <!--v:obliqSecularOnlyVsLa2004RmsLastMyrArcsec-->80.4<!--/v-->″ (La2004 integrates the same
 eccentricity-dependent torque). Over the last Myr F_sun averages
@@ -257,18 +238,11 @@ one-source movement):
 | 10000 | **25110.54** | 51.6118 | 25771.7 | 22.65350 |
 <!-- /generated:calcmap-ofdate-precession -->
 
-### 2.5 Findings from this chain — resolved
-
-The audit's findings for this chain (three coexisting J2000 precession rates → the one p_A; the composition's home; the deep-time content of the retired unit) were resolved at plans 06–09 and are archived.
-
-
 ## Chain 3 — the year lengths and the day
 
-Since plan 09 the J2000 year lengths are the IAU inputs on the SI day, and
+The J2000 year lengths are the IAU inputs on the SI day, and
 the year lengths of date are the one-family route (chain 2.2 B) over the
-kinematic day of date, the tidal chain's mean length of day. The certified
-clock device's year-length comb family that lived here is deleted; its
-record is kept below where a retired reading explains a present one.
+kinematic day of date, the tidal chain's mean length of day.
 
 ### 3.1 The J2000 identities (model/derived-constants.js)
 
@@ -282,19 +256,11 @@ record is kept below where a retired reading explains a present one.
 | **p₀, the J2000 precession anchor** | 50.28796195 ″/yr (T_p = 25771.575 yr) | `earthOrbital.generalPrecessionJ2000_arcsecPerYr` — IAU 2006 p_A |
 <!-- /generated:calcmap-j2000-identities -->
 
-The snap that used to sit in the second row — the input tropical year
-(365.2422 d) rounded so that one eighth of H contained a whole number of
-days, the "whole days per cycle" constraint the H fit satisfied — is gone
-with the device's year means (plan 09): the J2000 year lengths are the
-inputs, and "total days in H" is no longer an integer by construction (it
-was Ledger 2's lattice-shaped constraint on the fitted H; the Step-0 Sun
-fitter's lunar counts ride the real-valued product).
-
 ### 3.2 The year lengths of date — one family
 
 | family | sidereal | tropical | anomalistic | code |
 | --- | --- | --- | --- | --- |
-| **(B) the one-family route** (`model.yearLengths`) — THE SCENE'S FAMILY: the rendered Sun integrates its tropical year and turns with its frame and apsidal line, and the scene-sampled gate (`tools/verify/scene-year-lengths.js`) pins the measured sidereal, tropical and anomalistic years to it within 30 ms | D6 λ̇ channel | 1/T_trop = 1/T_sid + p/(360°·365.25 d), p the hybrid's general-precession rate (broken angle, per Julian year) | 1/T_anom = 1/T_trop − ϖ̇_eq/(360°·365.25 d), ϖ̇_eq the movement's own year-over-year apsidal advance against the equinox (the scene's perihelion; until 2026-09 the planet chain's secular tangent — seconds from the scene within a few millennia, 395 s at +25 kyr) | `earth/year-lengths.cjs` |
+| **(B) the one-family route** (`model.yearLengths`) — THE SCENE'S FAMILY: the rendered Sun integrates its tropical year and turns with its frame and apsidal line, and the scene-sampled gate (`tools/verify/scene-year-lengths.js`) pins the measured sidereal, tropical and anomalistic years to it within 30 ms | D6 λ̇ channel | 1/T_trop = 1/T_sid + p/(360°·365.25 d), p the hybrid's general-precession rate (broken angle, per Julian year) | 1/T_anom = 1/T_trop − ϖ̇_eq/(360°·365.25 d), ϖ̇_eq the movement's own year-over-year apsidal advance against the equinox (the scene's perihelion) | `earth/year-lengths.cjs` |
 | the same years in DAYS of the epoch (`model.lengths.siderealYearDays` / `tropicalYearDays` / `anomalisticYearDays`; the browser's `*YearDaysOfDate`) | (B) ÷ the kinematic day of date | (B) ÷ the kinematic day of date | (B) ÷ the kinematic day of date (null beyond the one-family window) | `model/year-day-lengths.js` `dayLengthSeconds` |
 
 
@@ -315,10 +281,10 @@ fitter's lunar counts ride the real-valued product).
 
 | quantity | formula | code |
 | --- | --- | --- |
-| LOD kinematic of date | the tidal mean 2πI(t)/(L_EM − L_M) (chain 2.1 step 3) — exactly ω₀ = 86,400 s at J2000 (plan 09; the retired form was the tidal-tier year in seconds over the comb-family year in days, the comb's λ̇ ripple written as a day ripple) | `model/year-day-lengths.js` `dayLengthSeconds`; `deltat/deep-time.cjs` 80–86 |
+| LOD kinematic of date | the tidal mean 2πI(t)/(L_EM − L_M) (chain 2.1 step 3) — exactly ω₀ = 86,400 s at J2000 | `model/year-day-lengths.js` `dayLengthSeconds`; `deltat/deep-time.cjs` 80–86 |
 | sidereal day | solar-year-seconds / (tropical-year-days + 1) | `model/one-source-movement.js` `siderealDaySeconds` |
-| stellar day | sidereal day + the RA-projection term (solar-year/(days+1)/T_p(t)/(days+1))·cos ε — one extra rotation per precession turn, T_p(t) the composed lunisolar period (S5: its certified J2000 anchor past the chain's domain) | `model/one-source-movement.js` `stellarDaySeconds` |
-| LOD with cycle corrections | tidal mean + the ΔT-stack cycle sum (Bond, Hallstatt, Jose5, Jose4 — fitted periods stated in years, amplitudes fitted; plan 06 T5 retired their former integer-divisor labels) | `deltat/deep-time.cjs` 187–193; `deltat/cycles.cjs` |
+| stellar day | sidereal day + the RA-projection term (solar-year/(days+1)/T_p(t)/(days+1))·cos ε — one extra rotation per precession turn, T_p(t) the composed lunisolar period | `model/one-source-movement.js` `stellarDaySeconds` |
+| LOD with cycle corrections | tidal mean + the ΔT-stack cycle sum (Bond, Hallstatt, Jose5, Jose4 — fitted periods stated in years, amplitudes fitted) | `deltat/deep-time.cjs` 187–193; `deltat/cycles.cjs` |
 
 <!-- generated:calcmap-day-lengths -->
 | year | LOD kinematic of date = the Layer-0 tidal mean (s) | sidereal day (s) | stellar day (s) |
@@ -333,17 +299,11 @@ fitter's lunar counts ride the real-valued product).
 | 10000 | 86400.15741 | 86164.2546 | 86164.2630 |
 <!-- /generated:calcmap-day-lengths -->
 
-### 3.4 Findings from this chain — resolved
-
-The audit's findings for this chain (the three fitted comb bases, deleted at plan 09; the goldens re-recorded on the one family) are archived.
-
-
 ## Chain 4 — the obliquity
 
 One evaluator computes ε(t): the **hybrid** integrates one torque law on
 the dynamical orbit plane of the N-body chain (zero fitted constants). The
-engine places the Earth frame from the hybrid every frame (R4); the two
-tilted wheels that once posed it were deleted at plan 11 step 4.
+engine places the Earth frame from the hybrid every frame.
 
 ### 4.1 The obliquity's readers — one surface
 
@@ -357,9 +317,7 @@ deep mode table serves only until the series lands). In the package the
 one surface is `model.earth.obliquityDeg` (the API's earth route and
 cross-validation curves, the registry's obliquity keys, the lunar
 arguments' obliquity-rate term and the eclipse tier). The stellar day's RA
-projection (chain 3.3) takes the IAU J2000 obliquity input. The fitted
-obliquity comb that preceded the hybrid, and the scene's wheel geometry it
-was fitted to, are the record of [doc 109 §23.1](109-model-nbody-engine.md).
+projection (chain 3.3) takes the IAU J2000 obliquity input.
 
 ### 4.2 The scene's Earth frame — engine-placed
 
@@ -378,14 +336,14 @@ frame. The Sun's declination at the June solstice is the scene's ε.
 | spin-axis law | dŝ/dt = α(t)·(ŝ·n̂)·(ŝ×n̂), RK4, unit-renormalised each step | 273–290 |
 | the step (plan 24) | 5 yr inside ±50 kyr; beyond, the largest of 50/25/20/10/5/4/2/1 yr with 100·h ≤ T_p at the 1,000-yr cell's near edge (converged: 0.10″ in ε at 100 Ma vs a 10-yr walk; the former fixed 250 yr read 318″ there, ε collapsed at 4 Ga) | `hStepAt`, `walkFrom` |
 | the checkpoint bank (plan 24) | the continuous walk's exact ŝ every 250 kyr, −4,425 … +1,000 Myr; a runtime seats on the nearest checkpoint on its near side and walks ≤ one spacing — nodes bit-identical to the full walk's (`test:sampler-purity` bank row) | `data/spin-axis-checkpoints.json` ← `tools/verify/spin-axis-bank.js --write`; `build`'s `cover` |
-| α(t) | ψ̇(t)/cos ε₀ × K_LUNI, ψ̇(t) = 2π/T_p(t) from the injected axial-precession evaluator — the composed lunisolar period `lunisolarPrecessionPeriodYearsAtAge` (chain 2.1 step 6; the comb pair's route A was deleted at plan 09; constant α when no evaluator is injected) | 189–203, 272 |
+| α(t) | ψ̇(t)/cos ε₀ × K_LUNI, ψ̇(t) = 2π/T_p(t) from the injected axial-precession evaluator — the composed lunisolar period `lunisolarPrecessionPeriodYearsAtAge` (chain 2.1 step 6; constant α when no evaluator is injected) | 189–203, 272 |
 | K_LUNI | the self-anchor: a ±0.5-yr probe of the integrated equinox rate at J2000 is corrected onto the target 360°/T_p(J2000); a ratio ≈ 1 with no new constant | 243–271 |
 | ŝ(0) | built FROM n̂(0): tilt ε₀ (IAU 23.4392794°) about the equinox direction projected into the orbit plane — ε(J2000) ≡ ε₀ by construction, frame-invariant | 234–242 |
 | ε(t) | acos(ŝ·n̂) | 298–316 (`sampleAt`); `tools/lib/deep-orbital-history.js` 161 (`epsDeg`) |
 | surfaces | banked series inside ±10 Myr, α(t)-coupled integration on the ζ tail beyond (α on the composed ψ̇(t), plan 06 D6); the scene's `_epsHybridSeriesAt`; the Node one-source movement (`createOneSourceMovement`) | `script.js` 20771; `tools/lib/deep-orbital-history.js` 59–161 |
 
-Inputs: ε₀ and T_p(J2000) only. Since S5 there is ONE α reading,
-54.811 ″/yr = the J2000 rate p₀ / cos ε₀ (p₀ = p_A since plan 09; the registry's
+Inputs: ε₀ and T_p(J2000) only. There is ONE α reading,
+54.811 ″/yr = the J2000 rate p₀ / cos ε₀ (p₀ = p_A; the registry's
 `lunisolarTorqueConstantJ2000ArcsecPerYr`, the verdict artifact and the
 hybrid's own K_LUNI target agree).
 
@@ -393,19 +351,17 @@ hybrid's own K_LUNI target agree).
 
 The pre-registered form is the beat **2π/(ψ̇(t) − |s₃|)** with s₃ the
 dominant Earth ζ mode (the orbital side, dynamical under the measured solar
-mass) and ψ̇(t) the spin precession. Plan 06 D6 (decided from finding 3
-below) fixed WHICH ψ̇(t), Phase 3 made the unit follow it, and S5 anchored
-it: the registry keys `obliqBeat*Kyr` evaluate ψ̇(t) = 1,296,000/T_p(t)
+mass) and ψ̇(t) the spin precession. The registry keys `obliqBeat*Kyr` evaluate ψ̇(t) = 1,296,000/T_p(t)
 with T_p(t) the composed lunisolar period on the J2000 anchor
-(25,771.6 yr, the IAU 2006 p_A input since plan 09; `meanLunisolarPrecessionPeriodYearsAtAge`, one home) — the
+(25,771.6 yr, the IAU 2006 p_A input; `lunisolarPrecessionPeriodYearsAtAge`, one home) — the
 evaluator the hybrid's injection scales on, the tidal-clock table of 2.1
 tabulates and the paleo-anchors gate rows `xiamaling-prec-1400` /
 `lantink-prec-2460` read. The deep chain's tidal-mean year pair beats at
-T_p(t) counted in sidereal years, + 1 (plan 09 step 5d; the 4.5 block asserts the identity
+T_p(t) counted in sidereal years, + 1 (the 4.5 block asserts the identity
 per row). The alternative
 `obliqPrecScaled*Kyr` is the "obliquity period ∝ T_p" reading —
 the J2000 beat held proportional to T_p(t), identical to the beat today —
-carried for the discrimination (D8 iii).
+carried for the discrimination.
 
 ### 4.5 Live values — the spreadsheet check
 
@@ -449,11 +405,6 @@ The beat at the deep anchors, both ψ̇ readings:
 s₃ = the dominant Earth ζ mode of data/nbody-deep-secular-modes.json = -18.8506 ″/yr (amplitude 0.00832); beat = 1,296,000/(ψ̇ᵢₙ − |s₃|) yr at an instant, ψ̇ᵢₙ the spin axis’s inertial rate; a RECORD sees the window mean of the pole rate with its of-date factors (createModel().lunisolar.spinAxisInertialRateMeanArcsecPerYr / obliquityPeriodRealizedYears — the obliquity lines ride the LR04-window mean, v23.0). ψ̇(t) is the composed lunisolar rate on the model’s one J2000 reading (T_p(J2000) = 25771.6 yr, 1,296,000/p_A on the IAU 2006 input). The third column is the deep chain’s tidal-mean year pair: its tropical year removes one equinox turn per T_p(t), so the pair’s beat is T_p(t) counted in sidereal years, + 1 (asserted per row). Registry keys `obliqBeatJ2000Kyr`/`obliqBeat1400MaKyr`/`obliqBeat2460MaKyr` are the fifth column; `obliqPrecScaled*Kyr` is the sixth, the pure precession-scaling alternative "obliquity period ∝ T_p" — the J2000 beat held proportional to T_p(t), identical to the beat today and the discriminated alternative at depth (D8 iii).
 <!-- /generated:calcmap-obliquity-beat -->
 
-### 4.6 Findings from this chain — resolved
-
-The audit's findings for this chain (the hybrid against the retired obliquity device, the two tilted wheels deleted at plan 11, the beat's rate) were resolved at plans 06–11 and are archived.
-
-
 ## Chain 5 — the cardinal points and the clock
 
 The four events of the year — March equinox (VE), June solstice (SS),
@@ -475,8 +426,8 @@ the ancient era (<!--v:cardinalVsHorizonsMeanM1000Min-->−1.82<!--/v--> min at 
 size of the difference between two equinoxes of date: the model's (within
 <!--v:equinoxVsVondrakMaxAbsArcsec-->7.9<!--/v-->″ of Vondrák et al. 2011 over the span, §2.3) and Horizons' own of-date
 frame (IAU76/80, a long-term model beyond ±200 yr from 2000). The
-retired device sat hours from the same reference (the gap table in §5.3:
-4.5 h at 0 AD, 6.5 d at −10000). The **one-source cardinal structure** (`createCardinalStructure`)
+retired device sat hours from the same reference (4.5 h at 0 AD, 6.5 d at
+−10000). The **one-source cardinal structure** (`createCardinalStructure`)
 returns the equation-of-centre layer — per-point year lengths, crossing
 offsets, the e(t)-spread, the anomalistic year — from the N-body movement's
 own e(t) and ϖ(t) with zero fitted constants; it deliberately carries no
@@ -502,7 +453,7 @@ of [doc 109 §23.2–23.3](109-model-nbody-engine.md).
 
 Validated against the banked CSV: bias ~1 s / rms ~101 s on the year
 lengths (the residual is the ecliptic-plane planetary-precession term the
-closed form does not carry). **The retired unit never entered this device.**
+closed form does not carry).
 
 ### 5.4 The scene's panel — one source
 
@@ -552,20 +503,14 @@ The e(t)-spread by both devices, the anomalistic year, the RA:
 The shipped RA is the target longitude by construction (the one-source movement); the retired device's RA formula and its constants are the record, doc 109 §23.
 <!-- /generated:calcmap-cardinal-spread -->
 
-### 5.6 Findings from this chain — resolved
-
-The audit's findings for this chain (the balanced-year origin, the device's inventory of the retired unit, the one-source cardinal structure as the successor) were resolved at plans 06–09 and are archived.
-
-
-## Chain 6 — the planets' spin channel (plan 06 Phase 7)
+## Chain 6 — the planets' spin channel
 
 The Earth channel (chain 2.3) composes ψ̇ from the solar and lunar torques
 on the recession history. Chain 6 is the same question for the seven
 planets: the precession constant from each planet's OWN quadrupole and spin
 with its regular satellites, on the model's OWN orbit and orbit-plane
 history. Engine: the orbital dynamics engine's chain and ζ tables + the
-cited spin inputs. The retired unit never entered this chain (its device
-rows were lattice claims, deleted).
+cited spin inputs.
 
 ### 6.1 The formula and its inputs
 

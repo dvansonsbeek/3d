@@ -23,20 +23,11 @@ inspector is computed on its own path.
 
 ---
 
-## 1. What replaced the hierarchy walk
+## 1. Built on the chain
 
-Until plan 06 R10 the inspector walked the K device's five nested wheels per
-planet (PerihelionDurationEcliptic1 → PerihelionFromEarth →
-PerihelionDurationEcliptic2 → RealPerihelionAtSun → planet) and showed each
-wheel's settings, runtime rotation, wiring validation and hierarchy path. Since
-the K5 excision those wheels are scene scaffolding: the planet meshes, the
-orbit rings and the perihelion markers are placed every frame from the N-body
-chain. The wheel pivots kept turning at the K start angle, so the old
-anomaly visual, which measured angles at a wheel pivot, opened 90° rotated
-from the rendered planet and measured nothing from the Sun. The walk, the
-settings, the runtime state, the validation, the hierarchy path, the
-solar-period reference and the "P2" device point are gone. The orbit visual
-was the valuable part and is rebuilt on the chain.
+The planet meshes, the orbit rings and the perihelion markers are placed every
+frame from the N-body chain, and the inspector's orbit visual is built on the
+same chain (the record is [doc 109 §23](109-model-nbody-engine.md)).
 
 ## 2. Sources
 
@@ -166,7 +157,7 @@ precession — not a sky view: over 10⁵ years the stars' proper motions
 displace the figures by degrees, which the band does not apply.
 The picture is shown in the chart-export modal (Download PNG / Download
 SVG / Share / Copy), and the `chart-export` browser gate renders it as one of
-the fourteen forms it checks.
+the fifteen forms it checks.
 
 ## 8. Keyboard
 

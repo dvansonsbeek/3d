@@ -42,11 +42,7 @@ ESSRT's clock is the structure of the FIRST:
   on the conservative first-order slope — the two-expansions programme).
 - **Planetary orbital SHAPES (perihelia, nodes, eccentricity vectors) are
   standard secular dynamics**, which the model's own N-body engine
-  reproduces (doc 109: the g/s eigenfrequencies to 0.1–1 % of Laskar, the
-  405-kyr metronome from gravity alone). The former planetary integer labels were
-  TYPED DESCRIPTORS of particular quantities at particular eras (doc 109
-  §9) — Mars ≈ its long-term mean, Mercury ≈ its present-epoch rate,
-  Jupiter/Saturn/Uranus window-epoch values — not dynamics; the measured
+  reproduces (doc 109: the 405-kyr metronome from gravity alone); the measured
   eigenfrequencies are incommensurate with EVERY base period (doc 109-class
   null, `tools/explore/lattice-base-scan.mjs`).
 
@@ -344,8 +340,7 @@ retired single-line law). The modulation is bounded at every epoch
 (e ∈ [0.0077, 0.0231]: perigee within ±0.1%, node within ±0.04%), so the
 mean is the law and the modulation a bounded oscillation about it — while
 Meeus's empirical T² polynomial, correct locally, diverges without bound at
-deep time. (The earlier Laskar-band composite formulation is superseded and
-retained in code for A/B research only.) This dissolves the historical
+deep time. This dissolves the historical
 "Brown m² wrong sign" tension: the mean answers the mean-trend question
 while the observed present-day perigee deceleration (Meeus's +T² on M′) is
 the oscillation phase of the e_E channel — two channels, both real,
@@ -364,10 +359,6 @@ The spin-tier quantities carry no invariant of this kind: the day, the
 precession clock and the lunar periods of date are movements — the inertial
 lunar chain composed with T_p(t), the day by angular-momentum conservation on
 the cited distance history.
-
-## The cardinal-point braid law — retired
-
-The braid law was the frozen era device's cardinal-point form; it is retired with the device (plan 09) and its record is archived out of the tree. The cardinal points ride the one-source movement — the composed precession clock and the N-body series' elements of date ([doc 110](110-calculation-map.md) chain 5).
 
 ---
 
@@ -452,25 +443,15 @@ the J₂ term itself. No observation reaches the equinox at the 10″ level
 prediction of where the equinox was, not a measured error. A theory-vs-theory
 tension at the 10⁻⁴ level, recorded with its parts named.
 
-**The scene-wheel overlay (SW)**: the visible wheel Sun adds one term on top
-of its untouched legacy stack, δ = λ_certified − λ_realized (the wheel's own
-longitude of date read from the scene each frame as the Sun's RA/Dec in the
-corrected axis frame, converted with the scene ε), applied inside the
-clock-convention window (full weight where eclipse truth lives, ≤ 3,000 yr
-from J2000; cos² taper to 20,000 yr where the TT-clock Sun would clash with
-the deliberately-UT deep-time scene — both endpoints derived, only the cos²
-easing shape is a convention). Measured (rendered − certified, both
-runtimes): ≤ 0.4″ across the full-weight window, −0.8″ at −3000 (the fade
-weight); the former analytic twin had left 96″ around 0–500 AD, 245″ at
-−1000 and 710″ at −3000. Replacing the legacy stack outright was
-measured and rejected — it double-counts the wheel's geometric-split ellipse
-(~1° error).
+**The scene Sun** is the certified apparent longitude itself, placed on its
+wheel every frame by `_applyEngineEarthFrame` — no overlay term and no
+separate stack.
 
 ## The ecliptic-precession LOD correction — REAL_LOD
 
 Two structural relations sit between the model's kinematic mean LOD and the observed physical LOD (USNO Earth Orientation Center measurement):
 
-1. **Raw ecliptic kinematic correction** — captures the "missing motion" from the ecliptic reference frame's precession over the nodal period T_s₃ (the chain's dominant nodal mode; until the plan 06 T2 restatement the retired unit's H/5). First-principles, no free parameters. Contribution at J2000: **+<!--v:h5LodCorrectionMs-->3.441<!--/v--> ms**.
+1. **Raw ecliptic kinematic correction** — captures the "missing motion" from the ecliptic reference frame's precession over the nodal period T_s₃ (the chain's dominant nodal mode). First-principles, no free parameters. Contribution at J2000: **+<!--v:h5LodCorrectionMs-->3.441<!--/v--> ms**.
 2. **Calibrated cyclic ΔT stack + Core-mantle swing** (Bond/Hallstatt/Jose5/Jose4 + the Resonator episode; the Core-mantle swing is the model's model of the documented millennial core–mantle LOD oscillation — a damped core-eigenmode episode, full derivation in doc 104). Jointly fitted — see "The calibrated ΔT stack's role" below. Net LOD contribution at J2000: **<!--v:stackNetLodJ2000Ms-->−2.24<!--/v--> ms**.
 
 Their sum closes the Layer 4 composite `LOD_real` onto the joint fit's USNO closure target — <!--v:usnoLodJ2000-->86,400.0012<!--/v--> s — exactly at J2000 by construction of the fit (one J2000 day basis since plan 09). The displayed composite (the tweakpane readout and every layer table below) reads <!--v:lodRealPhysical-->86,400.001200<!--/v--> s, on the same basis — see "The J2000 day basis" below.
@@ -527,11 +508,11 @@ Over one full ecliptic-precession cycle (T_s₃ = <!--v:nodalPrecYears-->~68,751
 δ_LOD = LOD_mean × δ_rev
 ```
 
-= <!--v:h5LodCorrectionMs-->3.441<!--/v--> ms per solar day at J2000 (`eclipticLodCorrectionSecondsAtAge`, the one home in `@essrt/physics` deep-time; the retired H/5 divisor read 4.083 × 10⁻⁸ and 3.527 ms).
+= <!--v:h5LodCorrectionMs-->3.441<!--/v--> ms per solar day at J2000 (`eclipticLodCorrectionSecondsAtAge`, the one home in `@essrt/physics` deep-time).
 
 ### Why the other precessions don't appear as raw kinematic corrections
 
-**The axial precession is already implicit** in the tropical year itself: the tropical year is the sidereal year less the equinox's return, 1/T_p of a turn, so over one T_p the sidereal frame counts one year fewer (the retired device wrote this as its H/(H − 13) calendar identity). Adding an explicit precession correction to LOD_mean would double-count.
+**The axial precession is already implicit** in the tropical year itself: the tropical year is the sidereal year less the equinox's return, 1/T_p of a turn, so over one T_p the sidereal frame counts one year fewer. Adding an explicit precession correction to LOD_mean would double-count.
 
 **The inertial apsidal precession is a fixed-frame (ICRF) motion** — Earth's perihelion turns relative to ICRF, but the Sun's apparent longitude is measured in the ecliptic-of-date, so the apsidal motion does not enter the day-length count directly.
 
@@ -555,7 +536,7 @@ Both ship in the fit's own artifact `data/deltaT-4flag-fit.json` (`optimum`), em
 | Concept | Definition | Where used |
 |:---|:---|:---|
 | **LOD_mean** (model kinematic baseline) | `LOD_mean = ω₀ = 86,400 s` at J2000 — the SI day, the Layer-0 tidal mean of date, no ecliptic term, no ΔT-cycle contribution | `meanDeltaTSecondsAtAge` integrand + Bond/Hallstatt/Jose5/Jose4 cyclic stack → calibrated ΔT for Meeus geometry, eclipse code, live accumulator, tweakpane "ΔT correction" |
-| **raw ecliptic kinematic** | `lod_kinematic + lod_kinematic/(T_s₃·mSY)` — the ecliptic correction only, no ΔT cycles | Intermediate scalar shown as the calibrated stack's raw-physics baseline (`pureH5DeltaTAtAge`, identifier kept); reported alongside LOD_real for transparency |
+| **raw ecliptic kinematic** | `lod_kinematic + lod_kinematic/(T_s₃·mSY)` — the ecliptic correction only, no ΔT cycles | Intermediate scalar shown as the calibrated stack's raw-physics baseline (`pureDeltaTAtAge`); reported alongside LOD_real for transparency |
 | **LOD_real** (Layer 4 composite, physical) | `lod_kinematic + lod_kinematic/(T_s₃·mSY) + Σ δ_LOD,i + δ_LOD,swing` — the ecliptic correction PLUS calibrated ΔT cycles PLUS Core-mantle swing | Physical LOD readout — tweakpane Solar Day decomposition, J2000 tables, USNO comparison. Displays <!--v:lodRealPhysical-->86,400.001200<!--/v--> s; closes on the USNO target by construction of the joint fit (one J2000 day basis since plan 09). |
 
 ### Deep-time behaviour
@@ -573,7 +554,7 @@ The raw ecliptic correction `δ_LOD = LOD_mean/(T_s₃·mSY)` **scales with LOD_
 δ_LOD = LOD_mean/(T_s₃·mSY) with T_s₃ = 1,296,000/|s₃| = 68,751 yr (the orbital nodal mode, constant under μ = 1) and mSY the tropical year in SI days — written by the engine from the shipped chain, the same evaluator the ΔT integral uses.
 <!-- /generated:doc99-ecliptic-lod -->
 
-(The calibrated ΔT-stack contribution at deep-time epochs is not tabulated here; it is a small, slowly-varying quantity determined by the fit at each epoch and is negligible compared to LOD_mean(t) growth. The retired H/5 divisor's last render — 3.527 ms and 4.083 × 10⁻⁸ at J2000, 3.493 ms at −380 Ma — is in git history.)
+(The calibrated ΔT-stack contribution at deep-time epochs is not tabulated here; it is a small, slowly-varying quantity determined by the fit at each epoch and is negligible compared to LOD_mean(t) growth.)
 
 ### Position in the model taxonomy
 
@@ -583,7 +564,7 @@ The raw ecliptic correction `δ_LOD = LOD_mean/(T_s₃·mSY)` **scales with LOD_
 | **Raw ecliptic LOD kinematic correction** | **`δ_LOD = LOD_mean/(T_s₃·mSY)`** | **Driver 1 + ecliptic precession** | **Structural (parameter-free geometry); fractional correction ≈ 3.98 × 10⁻⁸, absolute <!--v:h5LodCorrectionMs-->3.441<!--/v--> ms at J2000** |
 | **LOD_real (Layer 4 composite)** | **`LOD_real = lod_kinematic + raw ecliptic term + Σ calibrated ΔT δ_LOD + δ_LOD,swing`** | **raw ecliptic term + calibrated Bond/Hallstatt/Jose5/Jose4 stack + Core-mantle swing** | **Displays <!--v:lodRealPhysical-->86,400.001200<!--/v--> s; closes on the USNO target <!--v:usnoLodJ2000-->86,400.0012<!--/v--> s on the one J2000 day basis, by construction of the joint fit** |
 
-Cross-references: `pureDeltaTAtAge` in `src/script.js` (browser, raw kinematic baseline) and `meanDeltaTSecondsAtAge` in `tools/lib/deep-time.js` (Node lib mirror, calibrated stack); tweakpane bindings under Orbital → "ΔT (TT − UT1)" (raw kinematic curve), "ΔT correction (rel. J2000)" (calibrated stack) and the Solar Day decomposition sub-folder (Layer 1–4); chart config for `id: 'delta-t'`.
+Cross-references: `pureDeltaTAtAge` in `src/script.js` (browser, raw kinematic baseline) and `meanDeltaTSecondsAtAge` in `tools/lib/deep-time.js` (Node lib mirror, calibrated stack); tweakpane bindings under Day Lengths → "ΔT (TT − UT1)" (raw kinematic curve), "ΔT correction (rel. J2000)" (calibrated stack) and the Solar Day decomposition sub-folder (Layer 1–4); chart config for `id: 'delta-t'`.
 
 ### Layer 1 / Layer 2 / Layer 3 / Layer 4 — solar-day taxonomy
 
@@ -591,7 +572,7 @@ The model exposes four LOD values in the tweakpane **Day Lengths → Solar Day**
 
 | Layer | Definition | Physics content | J2000 value |
 |:---|:---|:---|---:|
-| **Layer 1 (Tidal Mean)** | pure-tidal chain (Farhat 2022, LLR α₁) + the ecliptic kinematic term, with α held at long-term L1-climate MEAN value | Isolates Moon-recession tidal drift from the glacial-cycle α oscillation. Sits ABOVE Layer 2 at J2000 because J2000 is near a Holocene interglacial (L1 minimum → α at J2000 < α at climate mean) | **86400.110143 s** |
+| **Layer 1 (Tidal Mean)** | pure-tidal chain (the cited Farhat 2022 history) + the ecliptic kinematic term, with α held at long-term L1-climate MEAN value | Isolates Moon-recession tidal drift from the glacial-cycle α oscillation. Sits ABOVE Layer 2 at J2000 because J2000 is near a Holocene interglacial (L1 minimum → α at J2000 < α at climate mean) | **86400.110143 s** |
 | **Layer 2 (+ GIA)** | Layer 1 with α(t) applied at the current epoch (at J2000 this is EARTH_MOI_FACTOR exactly) | Adds the GIA channel via the L1-orbital-coupled α(t) curve — the physics baseline used by year-length derivations | **<!--v:solarDayLayer2J2000-->86,400.003432<!--/v--> s** |
 | **Layer 3 (+ Cycles)** | Layer 2 + Σ Bond/Hallstatt/Jose5/Jose4 cyclic δLOD stack (flags only) | Cyclic sub-Milankovitch modulation WITHOUT the Core-mantle swing | **<!--v:solarDayLayer3J2000-->86,400.000704<!--/v--> s** |
 | **Layer 4 (REAL LOD)** | Layer 3 + Core-mantle swing (Resonator episode) | Physical length of one solar day — the shipped observable. Closes on the USNO target <!--v:usnoLodJ2000-->86,400.0012<!--/v--> s by construction of the joint fit (one J2000 day basis since plan 09 — see "The J2000 day basis") | **<!--v:lodRealPhysical-->86,400.001200<!--/v--> s** |
@@ -611,7 +592,7 @@ This gap is not fixed — it oscillates with the glacial cycle. Over the ~100 ky
 
 Cross-references: `meanLodSecondsAtAgeMeanAlpha` in `src/script.js` (Layer 1 tidal chain with climate-mean α), `meanLodSecondsAtAge` (Layer 2 tidal + GIA at α(t)), `dtCycleLodCorrectionSum` (cycles + swing sum), `resonatorSwingLodCorrection` (the Layer-4 addition), predictions bindings `solarDayLayer1` / `solarDayLayer2` / `solarDayLayer3` / `lodReal`.
 
-**Sidereal / stellar day source.** The simulator's live rows `siderealDayReal` and `stellarDayReal` (the Predictions pane, the Days & Years report and the Formula Verification panel — one day for the three) are derived from `lodReal`, the real solar day of date (the kinematic day plus the ecliptic-precession term and the cyclic corrections), so they sit above the IAU constants — which rest on the nominal 86,400-s day — by the real day's excess over 86,400 s (~1.8 ms at J2000); the stellar day's precession turn rides T_p (S5), not the counter. The registry publishes the two days on both bases: on LOD_real of J2000 (the simulator readout) <!--v:siderealDayJ2000Physical-->86,164.091730<!--/v--> s (sidereal) and <!--v:stellarDayJ2000Physical-->86,164.100105<!--/v--> s (stellar, of-date-obliquity RA projection), and on the SI day of exactly 86,400 s the IAU inputs <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> / <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s — the two columns apart by the day's excess, <!--v:lodRealJ2000ExcessMs-->1.20<!--/v--> ms. The kinematic day `o.lodKinematic` (the IAU-anchored baseline; the package's `lengths.siderealDaySeconds` / `stellarDaySeconds` moved onto LOD_real with physics 18, `lengths.lodRealSeconds`) stays the INTERNAL identity basis — it preserves the round-trip `siderealYearDays × o.lodKinematic = meansiderealyearlengthinSeconds = 31,558,149.7635 s` at every epoch — but its J2000 sidereal/stellar day values are no longer published (the former registry keys `siderealDayJ2000` / `stellarDayJ2000` were deleted 2026-10-09: a "J2000 day" needs its day basis named).
+**Sidereal / stellar day source.** The simulator's live rows `siderealDayReal` and `stellarDayReal` (the Predictions pane, the Days & Years report and the Formula Verification panel — one day for the three) are derived from `lodReal`, the real solar day of date (the kinematic day plus the ecliptic-precession term and the cyclic corrections), so they sit above the IAU constants — which rest on the nominal 86,400-s day — by the real day's excess over 86,400 s (~1.8 ms at J2000); the stellar day's precession turn rides T_p (S5), not the counter. The registry publishes the two days on both bases: on LOD_real of J2000 (the simulator readout) <!--v:siderealDayJ2000Physical-->86,164.091730<!--/v--> s (sidereal) and <!--v:stellarDayJ2000Physical-->86,164.100105<!--/v--> s (stellar, of-date-obliquity RA projection), and on the SI day of exactly 86,400 s the IAU inputs <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> / <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s — the two columns apart by the day's excess, <!--v:lodRealJ2000ExcessMs-->1.20<!--/v--> ms. The kinematic day `o.lodKinematic` (the IAU-anchored baseline; the package's `lengths.siderealDaySeconds` / `stellarDaySeconds` ride LOD_real, `lengths.lodRealSeconds`) stays the INTERNAL identity basis — it preserves the round-trip `siderealYearDays × o.lodKinematic = meansiderealyearlengthinSeconds = 31,558,149.7635 s` at every epoch — but its J2000 sidereal/stellar day values are not published: a "J2000 day" needs its day basis named.
 
 ### dLOD/dt decomposition at J2000
 
@@ -619,7 +600,7 @@ The model's Tidal + GIA secular rate at J2000 = **+1.77 ms/century**, matching I
 
 | Layer | Rate (J2000) | Physical mechanism | Sign explanation |
 |:---|---:|:---|:---|
-| **Tidal baseline** (Farhat 2022 / LLR α₁ 3.82 cm/yr) | **+2.12 ms/cy** | Moon recession; Earth loses angular momentum to the Moon via ocean tidal dissipation | Earth spins slower → LOD grows |
+| **Tidal baseline** (the cited Farhat 2022 history, 3.82 cm/yr today) | **+2.12 ms/cy** | Moon recession; Earth loses angular momentum to the Moon via ocean tidal dissipation | Earth spins slower → LOD grows |
 | **GIA** (L1-orbital α(t), dα/dt = −1.35×10⁻¹¹/yr at J2000) | **−0.35 ms/cy** | Continental rebound after LGM; mass migrating from oceans back onto polar continents; Earth's polar moment α decreases | Earth's I = αMR² shrinks, ω = L_E/I grows → LOD shrinks |
 | **All cycles** (Σ d/dt of Bond + Hallstatt + Jose5 + Jose4) | **−1.90 ms/cy** | Sub-Milankovitch cyclic modulation; zero-mean over long periods, sign flips on each half-period of each harmonic | Cyclic — sign depends on epoch; negative at J2000 (descending phase) |
 | **Core-mantle swing** (Resonator episode) | **+0.05 ms/cy** | Damped core-eigenmode episode (T₀ ≈ 3,916 yr, Q = 1.8); core–mantle angular-momentum exchange | Aperiodic — decaying tail of the terminated episode at J2000 |
@@ -649,7 +630,7 @@ GIA channel turns the observed secular dJ₂/dt (Cox & Chao 2002, the
 `giaJ2ToAlphaFactor` = <!--v:giaJ2ToAlphaFactor-->2.0<!--/v-->. The degree-2
 identity for a pure polar-moment change gives 1.5; the difference is the solar
 tide's share of the angular-momentum transfer, which the channel does not carry
-as its own term. The LOD-budget scan (2026-09) measured the alternatives against
+as its own term. The LOD-budget scan measured the alternatives against
 the eclipse-validated ΔT record: 1.5 alone is rejected outright, and the
 physical pair — 1.5 with a net solar tide of a few per cent of the lunar
 transfer — fits the record as well as the shipped factor, because the record
@@ -694,21 +675,9 @@ full rate = Tidal + GIA + Σ d(cycles)/dt + d(swing)/dt
 
 The tweakpane exposes all five rows — Tidal baseline, GIA, All cycles, Tidal + GIA, Tidal + GIA + all cycles — under the **dLOD/dt decomposition** sub-folder.
 
-#### Rate excursions map to named climate periods (deep-time projection)
+#### Rate excursions map to named climate periods
 
-*The table below predates the lagged GIA channel: under the shipped physics the GIA transient has the opposite sign during rapid melting and its maximum follows each deglaciation by ~τ — read the rows as the pre-lag shape; doc 102 carries the current curves.*
-
-Under the L1-orbital-coupled α(t) form, the GIA channel oscillates over the ~100-kyr glacial cycle with sign matching Milankovitch orbital forcing. Cross-checks at several epochs produce a specific mapping between the net LOD-growth rate and named Quaternary climate periods:
-
-| Epoch | GIA rate | Tidal + GIA rate | Climate interpretation |
-|---|---:|---:|:---|
-| −36,000 (LGM ramp) | +0.38 | +2.50 ms/cy | Ice building on continents (α ↑, Earth slowing extra) |
-| −23,000 | 0 (crossover) | +2.12 ms/cy | GIA sign flip — glaciation stops accelerating |
-| −11,000 (Younger Dryas → Holocene) | **−1.20** | **+0.93 ms/cy** | GIA minimum — mass rapidly moving equatorward, deglaciation |
-| +5,000 (projected future) | 0 (crossover) | +2.12 ms/cy | Interglacial peak — mass redistribution flipping direction |
-| +13,000 (projected next-glacial-max) | **+0.61** | **+2.73 ms/cy** | Ice returning to continents (α ↑ again, Earth slowing extra) |
-
-Between −11,000 and +5,000 (the current Holocene warm interval), sub-Milankovitch modulations (the "all cycles" term) superposed on the Tidal + GIA baseline are candidates for named climate excursions (mini-ice-age / Little Ice Age; Medieval Warm Period; Holocene Climatic Optimum) via faster-and-slower LOD-growth epochs on top of the smooth Milankovitch trajectory. This is a testable mechanism claim: the model predicts specific rate deviations at millennial-scale timing without any fitting to Holocene climate proxies.
+The GIA channel oscillates over the ~100-kyr glacial cycle; [doc 102](102-gia-alpha-lunar-validation.md) carries its curves. Between −11,000 and +5,000 (the current Holocene warm interval), sub-Milankovitch modulations (the "all cycles" term) superposed on the Tidal + GIA baseline are candidates for named climate excursions (mini-ice-age / Little Ice Age; Medieval Warm Period; Holocene Climatic Optimum) via faster-and-slower LOD-growth epochs on top of the smooth Milankovitch trajectory. This is a testable mechanism claim: the model predicts specific rate deviations at millennial-scale timing without any fitting to Holocene climate proxies.
 
 The predicted rhythm has been *compared* against an independent paleoclimate record. The comparison is an **open correspondence, not a validation** — it does not survive any null test we can currently run (see the end of this section, and [doc 102](102-gia-alpha-lunar-validation.md) § "Defensible scientific position" item 7). Σ_stack correlates with Bond 2001 IRD (North Atlantic drift-ice, the same signal Bond used to identify his cold events) at **r = +0.36 Pearson under the shipped joint world** (+0.49 with the pre-joint flags-only stack — part of the late-Holocene structure now lives in the Core-mantle swing) on the model's validated window −4000 BC to +1800 AD — out-of-sample, since the stack was fit against the Stephenson 2016 ΔT residual (an eclipse-timing dataset, not a climate record). Sign-convention (this is the STACK channel's rule — "Σ > 0 = LOD above baseline = surface mass equatorward = warm; Σ < 0 = cold"; the α(t)/GIA channel runs the other way, see "Two channels, opposite signs" above) holds on **4 of the 5 named events inside the window**: Bond 4 (Σ = −3.03 ms, cold ✓), 4.2 ka (−4.11, cold ✓), Roman Warm Period (+1.01, warm ✓), MWP (+1.97, warm ✓), Maunder Minimum (+0.45 — a MISS, the convention predicts warm). Dalton (1810) falls outside the +1800 window edge. Values are the shipped joint-world Σ (4 flags + Core-mantle swing); Maunder misses under either stack definition (flags-only it is +0.118 ms, still positive), so the Core-mantle swing is not what carries it across zero. Events pre-window (Younger Dryas, 8.2 ka, Holocene Optimum) drift with fit-window extrapolation; the Modern warm epoch is post-window and anthropogenic — the model, a pure orbital/tidal model, correctly does not predict it.
 
@@ -753,7 +722,7 @@ The model rolls the "secular GIA" and "modern ice-loss acceleration" together in
 
 #### The +2.12 vs mainstream +2.3 tidal edge
 
-The model's tidal +2.12 ms/cy sits at the lower edge of the published range (+2.0 to +2.4), computed via straightforward angular-momentum conservation on the LLR-anchored `da/dt = 3.82 cm/yr`. Higher published values (Stephenson-Morrison +2.3, Bills-Ray +2.4, Farhat +2.28) come from including secondary effects — Moon apsidal-precession contribution to L_M, solid-Earth tidal Love-number k₂ correction, or slightly different IAU-standard masses. The ~0.2 ms/cy gap versus these is worth a diagnostic pass at some point but doesn't affect the net-rate match materially because the calibration hits IERS +1.75 within 1% via emergent balance across both channels.
+The model's tidal +2.12 ms/cy sits at the lower edge of the published range (+2.0 to +2.4), computed via straightforward angular-momentum conservation on the cited history's `da/dt = 3.82 cm/yr`. Higher published values (Stephenson-Morrison +2.3, Bills-Ray +2.4, Farhat +2.28) come from including secondary effects — Moon apsidal-precession contribution to L_M, solid-Earth tidal Love-number k₂ correction, or slightly different IAU-standard masses. The ~0.2 ms/cy gap versus these is worth a diagnostic pass at some point but doesn't affect the net-rate match materially because the calibration hits IERS +1.75 within 1% via emergent balance across both channels.
 
 ## The clock and the day through geological time
 
@@ -1147,7 +1116,7 @@ If the precession clock has been lengthening with the tidal history, we can extr
 
 The derived chain runs on the cited distance history, and that history ends where its authors' lunar-age input puts the Moon's formation: Farhat et al. 2022's solution stops at **4,429 Ma** (lunar age 4.425 Ga, the Hf-W giant-impact chronometry), with the Moon at **<!--v:moonDistanceAtHadean-->39,509<!--/v--> km ≈ <!--v:moonDistanceAtHadeanRE-->6.19<!--/v--> R_E** — not at the rigid Roche limit. The model refuses beyond that age (null, never an extrapolation). At the end the conservation chain gives a day of ~5.5 h against the solution's own 5.8 h (the 0.3 h is the solar angular-momentum exchange Farhat's ocean model carries and the J2000-constant L_EM does not), and the composed precession period collapses to years under the near Moon's torque — a statement of the composition law at the edge of the input's domain, not a calibrated prediction. Two things follow from that period. The tropical year of date is the sidereal year beaten with it (1/T_trop = 1/T_sid + 1/T_p): <!--v:tropicalYearAtHadeanSiDays-->364.8<!--/v--> SI days against <!--v:siderealYearAtHadeanSiDays-->364.96<!--/v--> at the edge, <!--v:tropicalYearAtHadeanSolarDays-->1,590<!--/v--> solar days of date, a ratio of <!--v:tropicalYearAtHadeanOverJ2000-->0.9987<!--/v--> to today's year (doc 11). And the period is a floor, not the Earth's: the composed law's lunar term carries the J2000 lunar inclination to the ecliptic (the factor 1 − 3/2 sin² i_M), while inside the Laplace radius — ~10–17 R⊕ (Touma & Wisdom 1994), the earliest part of the history — the Moon's orbit follows Earth's equator and its torque on the equatorial bulge averages toward zero; on the solar torque alone the period there would be of order 10⁴ yr. Modelling the Laplace-plane transition is an open item (plan 30 K); until then every value inside ~15 R⊕ — the clock, the tropical year, the obliquity band, the first eclipse — is the law's, reproducible and not converged, and said so where it is shown.
 
-**Withdrawn (plan 12 option A):** the former claim that "the proper-physics formula naturally places the Moon at the rigid Roche limit at 4.498 Ga — a self-validation with no Hadean constraint in the fit". The 4.498 Ga Roche crossing was the deleted spline's PINNED endpoint (the regime block carried `genesisMa: 4498, rocheLimitKm: 9439.6` as parameters), and before the regime block it was the extrapolation of a quartic whose two higher coefficients were fitted to Farhat's curve, i.e. an echo of Farhat's lunar age through the fit. Neither was a derivation. The right order — Earth first (Patterson 1956, 4.54 Ga), the Moon shortly after — is the literature's result and the input carries it.
+The order — Earth first (Patterson 1956, 4.54 Ga), the Moon shortly after — is the literature's result and the input carries it.
 
 ### How the clock grew from genesis to present
 
@@ -1200,7 +1169,7 @@ So in 1 Gyr (1,000 Myr), the day would lengthen by about **22 %** under the line
 
 **Important caveat: the rate isn't constant.** It was much higher at Moon formation (Earth-Moon system far from equilibrium, strong tidal coupling) and slows asymptotically as the system approaches tidal-lock equilibrium. The current rates in the generated table are *modern* rates, not time-averages. The cited history carries this curvature as its authors' ocean-dissipation physics; the chain adds no term for it.
 
-The former pure-linear formula was anchored at the canonical Wells lunar-only rate (<!--v:wellsTidalRate-->0.00526<!--/v--> hr/Ma); the shipped chain reads the cited distance history instead, and Wells is one of the anchors that TEST it. Modern observed LOD rate (2.3 ms/century) includes both tidal and post-glacial-rebound contributions and would give a different long-term stretch; the Wells lunar-only rate is the correct choice for structural evolution timescales.
+The shipped chain reads the cited distance history; the canonical Wells lunar-only rate (<!--v:wellsTidalRate-->0.00526<!--/v--> hr/Ma) is one of the anchors that TEST it. Modern observed LOD rate (2.3 ms/century) includes both tidal and post-glacial-rebound contributions and would give a different long-term stretch.
 
 ### 🌌 The Expanding-Universe parallel
 
@@ -1279,7 +1248,7 @@ Two layers: a CITED distance history and exact conservation on it (plan 12 optio
 
 **Past → future range:** the past is the cited history's span (to 4,429 Ma; the model refuses beyond it). Forward of J2000 the input has no future, so the chain holds the LLR rate constant — a labelled extrapolation that **reaches the tidal-lock distance** (a → <!--v:tidalLockKm-->555,623<!--/v--> km) at about +4.5 Gyr, beyond which the formula returns `null`. This is a FORMULA horizon, not a physical event: in reality, Earth-Moon approaches true synchronous rotation over ~50 Gyr (the held rate doesn't model the future tidal-Q decay that slows the recession). For projections past ~+1 Gyr a tidal-Q model is required. By comparison, pure-linear LOD extrapolations have no asymptote at all.
 
-**Genesis**: the cited history ends at its lunar age, **<!--v:moonGenesisAgeGa-->4.429<!--/v--> Ga**, with the Moon at **<!--v:moonDistanceAtHadean-->39,509<!--/v--> km = <!--v:moonDistanceAtHadeanRE-->6.19<!--/v--> R_E** and a day of ~5.5 h by conservation (Farhat 2022's own 5.8 h: the 0.3 h is the solar angular momentum his model exchanges and the constant J2000 L_EM does not). The former "genesis validation" at the rigid Roche limit is withdrawn (§ Interpretation 2).
+**Genesis**: the cited history ends at its lunar age, **<!--v:moonGenesisAgeGa-->4.429<!--/v--> Ga**, with the Moon at **<!--v:moonDistanceAtHadean-->39,509<!--/v--> km = <!--v:moonDistanceAtHadeanRE-->6.19<!--/v--> R_E** and a day of ~5.5 h by conservation (Farhat 2022's own 5.8 h: the 0.3 h is the solar angular momentum his model exchanges and the constant J2000 L_EM does not).
 
 **Devonian note**: on the cited history, the composed precession period at the Devonian is **<!--v:axialPrecAtDevonian-->21,244<!--/v--> yr** and the Wells 1963 days-per-year row reads <!--v:anchorWellsFlagship380DeltaPct-->+0.71<!--/v--> % (a documented band: Wells's "~400" is a rounded count) — the curvature inside the Phanerozoic is what a linear approximation misses.
 
@@ -1299,7 +1268,7 @@ The model's value here is **distillation**, not discovery: we take well-establis
 
 **What the model adds, and what it does not (plan 12 option A):**
 
-1. **It adds no recession physics.** The Moon's distance history needs an ocean-dissipation history the model does not carry; Farhat et al. 2022's solution is that physics, and it is the input — as DE440's masses and IAU 2006's p_A are inputs. The former polynomial parametrization ("no t² term", α₃/α₄ fitted to eight of Farhat's points) and the regime spline fitted to the rocks are deleted: a closed-form copy of a numerical solution adds no physics, and a fit to the test data is not a test.
+1. **It adds no recession physics.** The Moon's distance history needs an ocean-dissipation history the model does not carry; Farhat et al. 2022's solution is that physics, and it is the input — as DE440's masses and IAU 2006's p_A are inputs. A closed-form copy of a numerical solution adds no physics, and a fit to the test data is not a test.
 2. **It adds the derived chain on that history**, one home per law: the day length by angular-momentum conservation with the J2000 L_EM constant; the composed lunisolar precession and the clock T_p(t); the obliquity beat 2π/(ψ̇ − |s₃|); the month chain; the year of date on the solar-mass law — and the gates that read every rock datum against them.
 3. **It states its discrepancies as bands.** The Mesoproterozoic precession constants of Zhou 2024 (<!--v:anchorZhouWumishanPrec1480DeltaPct-->−4.88<!--/v--> % and <!--v:anchorZhouChuanlinggouPrec1634DeltaPct-->−5.46<!--/v--> % at 1.48 and 1.63 Ga) are the open one; the Phanerozoic coral counts sit within ±1.4 %.
 
@@ -1502,7 +1471,7 @@ This formulation keeps Driver 1 (LOD and ψ̇ via tidal evolution) and Driver 2 
 | Mass-loss effect on the year in seconds at Phanerozoic | Small (−71 ppm at Devonian) but tracked |
 | Mass-loss effect on the year in seconds at Hadean (4.5 Gyr) | Significant (−845 ppm); critical for that scope |
 
-The model's architecture is the **same at any timescale**: two physical inputs (solar mass loss, tidal recession) composed through Kepler and angular-momentum conservation, and everything else derives (the retired device's day-count identity is deleted, plan 09 step 7a). The Phanerozoic-vs-Hadean difference is only in the magnitude of the corrections, not in the formulae used.
+The model's architecture is the **same at any timescale**: two physical inputs (solar mass loss, tidal recession) composed through Kepler and angular-momentum conservation, and everything else derives. The Phanerozoic-vs-Hadean difference is only in the magnitude of the corrections, not in the formulae used.
 
 ---
 
@@ -1628,25 +1597,24 @@ This gives the *timescale*. The shipped α(t) implementation goes further and pr
 
 #### Validation result
 
-The model's ΔT curve — LLR-anchored α₁ + L1-orbital-coupled α(t) with J₂→α factor 2.0 + jointly-calibrated trend anchor + 4-flag lattice stack + Core-mantle swing against the Espenak 2006 ΔT polynomial 1650–2017 — reports **20.2 minutes mean \|residual\|** against 267 valid primary-source lunar observations (-720 BCE to 1280 CE, Stephenson, Morrison & Hohenkerk 2016 tables S01/S02/S04/S05/S07/S09), versus NASA Espenak/Meeus's polynomial 20.0 minutes — a 13-s gap, with the excess over Stephenson's own fitted spline just 2 s. **117/267 events (43.8%) fall closer to observation than the NASA polynomial does.**
+The model's ΔT curve — the cited Earth–Moon history + the L1-orbital-coupled α(t) with J₂→α factor 2.0 + jointly-calibrated trend anchor + 4-flag ΔT stack + Core-mantle swing against the Espenak 2006 ΔT polynomial 1650–2017 — reports **20.2 minutes mean \|residual\|** against 267 valid primary-source lunar observations (-720 BCE to 1280 CE, Stephenson, Morrison & Hohenkerk 2016 tables S01/S02/S04/S05/S07/S09), versus NASA Espenak/Meeus's polynomial 20.0 minutes — a 13-s gap, with the excess over Stephenson's own fitted spline just 2 s. **117/267 events (43.8%) fall closer to observation than the NASA polynomial does.**
 
-Both NASA Espenak/Meeus and Stephenson 2016 are polynomials fit to essentially this lunar dataset, so per-event residuals against either index measure fit quality against a smoothed representation of the observations rather than physical validity. The model's independent validation is the **26-event eclipse alignment audit** on documented solar eclipses (see [doc 102](102-gia-alpha-lunar-validation.md)). The model uses literature-cited constants from independent satellite gravimetry (Cox & Chao 2002 dJ₂/dt with factor-2.0 J₂→α conversion) plus the L1 orbital layer of the canonical Climate Formula for the deep-time coupling; the trend anchor and lattice-stack amplitudes/phases are calibrated against the Espenak 2006 ΔT polynomial as a documented design choice, not against eclipse data.
+Both NASA Espenak/Meeus and Stephenson 2016 are polynomials fit to essentially this lunar dataset, so per-event residuals against either index measure fit quality against a smoothed representation of the observations rather than physical validity. The model's independent validation is the **26-event eclipse alignment audit** on documented solar eclipses (see [doc 102](102-gia-alpha-lunar-validation.md)). The model uses literature-cited constants from independent satellite gravimetry (Cox & Chao 2002 dJ₂/dt with factor-2.0 J₂→α conversion) plus the L1 orbital layer of the canonical Climate Formula for the deep-time coupling; the trend anchor and stack amplitudes/phases are calibrated against the Espenak 2006 ΔT polynomial as a documented design choice, not against eclipse data.
 
 #### Where the change lives
 
 | File | What it does |
 |---|---|
 | `src/script.js` (simulator) | `earthMoiFactorAtAge()`, `iEarthAtAge()`, applied inside `meanLodSecondsAtAge()` |
-| `src/lib/orbital/deepTime.ts` (holisticuniverse.com website) | Same two functions, same constants, mirrored |
 
 Downstream quantities auto-update through the calculation chain: LOD, sidereal day, stellar day, year-in-days, ΔT — all propagate from the single `meanLodSecondsAtAge` modification.
 
 #### Full validation details
 
 See `docs/102-gia-alpha-lunar-validation.md` for:
-- The complete L-1 through L-7 validation pipeline (11 console-test buttons)
+- The complete L-1 through L-7 validation pipeline
 - Per-table cross-source consistency analysis (Babylonian / Greek / Chinese / Arab)
-- Comprehensive hypothesis-testing section: eight alternative statistical hypotheses tested rigorously under the L1-orbital α(t) refinement, plus two follow-up predictive tests of proposed physical mechanisms (Path A: solar-activity → ionospheric coupling; Test 5: Jupiter-Saturn-Earth perihelion configuration) and a four-diagnostic drift-decomposition sequence. All correlation-based hypotheses (H3 mass-balance, Path A, Test 5) reduce to drift-tracking artifacts under per-era analysis: aggregate correlations appear strong (H3-lunar r = −0.38 "at ~4σ", Path A r = −0.54, Test 5 J-S r = −0.55) but per-era breakdowns reveal sign flips or near-zero medieval-window r values — the aggregates are drift-tracking, not causal per-observation links. The mechanisms that survive are structural: under the shipped joint-world residual none of the nine literature periodic forcings reaches FAP < 5% in the Lomb-Scargle scan (the L1-α-era Gleissberg / Jose-band detections did not survive the joint refit), the once-candidate 14.2-yr peak is resolved as a sampling-window artifact (the observation epochs' own spectral window peaks at 14.30 yr — the ~7.15-yr eclipse-cadence comb), and the residual decomposes cleanly into three physical components — a framework-native millennial-scale harmonic of the ΔT stack at **1466 yr (its n=1830 line = 74 × Jupiter-Saturn synodic)** (gcd(1830, H) = 61) capturing the "bump", shipped default-ON as the Bond component of the 4-flag sub-Milankovitch stack (Bond + Hallstatt + Jose5 + Jose4); a fractional non-tidal channel of ~0.5 ms/century window-average (approximately 2× Cox-Chao satellite value, ~10% of the full Munk-MacDonald postulate — full MM still rejected), carried by the Core-mantle swing episode (time-varying mantle-core coupling; see doc 104); and observation noise. See doc 102 §"Eight hypotheses tested" and §"Complete residual decomposition" for the full analysis.
+- Comprehensive hypothesis-testing section: eight alternative statistical hypotheses tested rigorously under the L1-orbital α(t) refinement, plus two follow-up predictive tests of proposed physical mechanisms (Path A: solar-activity → ionospheric coupling; Test 5: Jupiter-Saturn-Earth perihelion configuration) and a four-diagnostic drift-decomposition sequence. All correlation-based hypotheses (H3 mass-balance, Path A, Test 5) reduce to drift-tracking artifacts under per-era analysis: aggregate correlations appear strong (H3-lunar r = −0.38 "at ~4σ", Path A r = −0.54, Test 5 J-S r = −0.55) but per-era breakdowns reveal sign flips or near-zero medieval-window r values — the aggregates are drift-tracking, not causal per-observation links. The mechanisms that survive are structural: under the shipped joint-world residual none of the nine literature periodic forcings reaches FAP < 5% in the Lomb-Scargle scan (the L1-α-era Gleissberg / Jose-band detections did not survive the joint refit), the once-candidate 14.2-yr peak is resolved as a sampling-window artifact (the observation epochs' own spectral window peaks at 14.30 yr — the ~7.15-yr eclipse-cadence comb), and the residual decomposes cleanly into three physical components — a framework-native millennial-scale harmonic of the ΔT stack at **1466 yr (74 × Jupiter-Saturn synodic)** capturing the "bump", shipped default-ON as the Bond component of the 4-flag sub-Milankovitch stack (Bond + Hallstatt + Jose5 + Jose4); a fractional non-tidal channel of ~0.5 ms/century window-average (approximately 2× Cox-Chao satellite value, ~10% of the full Munk-MacDonald postulate — full MM still rejected), carried by the Core-mantle swing episode (time-varying mantle-core coupling; see doc 104); and observation noise. See doc 102 §"Eight hypotheses tested" and §"Complete residual decomposition" for the full analysis.
 
 #### Climate-driven α(t) — the L1-orbital coupling
 
@@ -1669,8 +1637,7 @@ transient's sign backwards — the physical sequence is spin-DOWN while the
 ice melts (meltwater equatorward, the Cheng, Tapley & Ries 2013 J₂ signal)
 and spin-UP for ~τ afterwards, of which today's −0.35 ms/cy is the tail;
 α peaks ~7–9 kyr after a deglaciation and the LGM sits slightly BELOW
-today. Its in-era slope had been carried by the fitted comb lines the T1
-test retired; the physical L1 cannot carry it and the lagged form closes
+today. The physical L1 carries no in-era slope, and the lagged form closes
 the eclipse record better (full-window RMS 21.3 s vs 28.8 s). The calibration (k derived at runtime from the Cox & Chao rate, τ measured through the joint fitter) and its record are doc 102's; the sign rule that survives is the paragraph below.
 
 The model binds α(t) to the ice-volume history V(t) built from the L1 orbital layer of the canonical Climate Formula ([docs/92-climate-formula.md](92-climate-formula.md)): each LR04 regime's fitted lines inside its own window (post-MPT 0–1 Ma, iNHG–MPT 1–2.7 Ma, pre-iNHG 2.7–5.3 Ma, joined smoothly over ±50 kyr — a fitted line set is never extrapolated beyond its window, [doc 111 §1.30](111-measured-traps-and-gate-origins.md)), the 405-kyr line left out of the ice proxy (the sea-level stack says it is not ice), and beyond the record today's ice state plus the cited ice inventory's baseline (Greenland absent before the Northern-Hemisphere glaciation, all ice before the Antarctic one; the ice-free J₂ sits 1.7 × 10⁻⁴ above today's). The physical chain is:
@@ -1894,15 +1861,11 @@ If ESSRT is correct, the following predictions should hold. All values from the 
 
 ### 1. Deep-time obliquity periods lengthen with the clock
 Devonian (380 Ma) obliquity beat 2π/(ψ̇ − |s₃|) at **<!--v:obliqBeatDevonianKyr-->30.7<!--/v--> kyr** (vs modern <!--v:obliqBeatJ2000Kyr-->41.1<!--/v--> kyr; generated tables above).
-**Status**: Consistent. Berger, Loutre & Laskar 1992's deep-time solution (29 kyr and 61 ″/yr at 500 Ma; theory) and Wu et al. 2024's inferred precession constants (59.5–64.5 ″/yr across 300–500 Ma; cyclostratigraphic inference) both sit within 2–8 % of the composed clock, which reads 2–4 % low in the Pangea window — two thirds of that residual closes on Wu's own recession rates (the "Pangea interval" section above: a timing difference against the cited history, not a missing regime), so it sits in the recession history there, not in the composition law. A Devonian obliquity gate row waits for a period with a stated 1σ verified from the primary paper (the Zeeden et al. 2023 class). The former "confirmed against 36–38 kyr (Meyers 2008, Boulila 2018)" was a mis-citation of Cretaceous and Eocene records, and the retired spin-only clock (37.7 kyr) matched them by that error — withdrawn (plan 06 D6/Phase 4b).
-
-### Withdrawn or resolved predictions
-
-Three former entries are no longer on this list: the short-eccentricity periods expanding with the clock (resolved AGAINST by measurement — only the ψ̇-carrying lines scale, see "Why the climate formula keeps its J2000 line periods"); the Saturn–Jupiter resonance lock at one ecliptic period (retired with the integer laws, plan 07; the chain's own Great-Inequality reading is [doc 109](109-model-nbody-engine.md)); and the Earth–Moon genesis at the rigid Roche limit (withdrawn at plan 12 option A — the genesis is the cited history's end, an input, not a result). Their text is archived.
+**Status**: Consistent. Berger, Loutre & Laskar 1992's deep-time solution (29 kyr and 61 ″/yr at 500 Ma; theory) and Wu et al. 2024's inferred precession constants (59.5–64.5 ″/yr across 300–500 Ma; cyclostratigraphic inference) both sit within 2–8 % of the composed clock, which reads 2–4 % low in the Pangea window — two thirds of that residual closes on Wu's own recession rates (the "Pangea interval" section above: a timing difference against the cited history, not a missing regime), so it sits in the recession history there, not in the composition law. A Devonian obliquity gate row waits for a period with a stated 1σ verified from the primary paper (the Zeeden et al. 2023 class).
 
 ### 3. Earth's precession period lengthens with the clock
 
-**A kinematic identity of the composed law.** The rotation count per precession period, N = T_p/(sidereal day of date), times the law's torque term [f_S + (1 − f_S)(a₀/a_M)³·R(t)] and its obliquity factor cos ε̄(t)/cos ε̄₀ is constant to 0.15 % over the whole history (9.44 × 10⁶ at J2000, 9.42 × 10⁶ at 4 Ga; the residual is the sidereal-to-solar day ratio Y/(Y + 1), which the law's spin factor does not carry): under the hydrostatic J₂ ∝ ω² the precession constant is ∝ H/ω ∝ ω, so T_p·ω does not depend on the spin rate and N counts the inverse torque term. It is an identity of the law, not an invariant of nature — N itself is 8.6 × 10⁶ at 400 Ma and 2.4 × 10⁶ at 4 Ga — and the retired era device's "day-count invariant" was its counter's tautology on the same cancellation.
+**A kinematic identity of the composed law.** The rotation count per precession period, N = T_p/(sidereal day of date), times the law's torque term [f_S + (1 − f_S)(a₀/a_M)³·R(t)] and its obliquity factor cos ε̄(t)/cos ε̄₀ is constant to 0.15 % over the whole history (9.44 × 10⁶ at J2000, 9.42 × 10⁶ at 4 Ga; the residual is the sidereal-to-solar day ratio Y/(Y + 1), which the law's spin factor does not carry): under the hydrostatic J₂ ∝ ω² the precession constant is ∝ H/ω ∝ ω, so T_p·ω does not depend on the spin rate and N counts the inverse torque term. It is an identity of the law, not an invariant of nature — N itself is 8.6 × 10⁶ at 400 Ma and 2.4 × 10⁶ at 4 Ga.
 Devonian precession period at **<!--v:axialPrecAtDevonian-->21,244<!--/v--> yr** (vs modern <!--v:earthAxialPeriod-->25,772<!--/v--> yr), i.e. ψ̇ ≈ 61 ″/yr (1,296,000″ over that period; the generated table above carries the rate).
 **Status**: Consistent with Wu et al. 2024's 61.5 ″/yr at 400 Ma (a cyclostratigraphic inference, 3 % apart) and with the Devonian climatic-precession band (Meyers 2008's ~17.7 kyr lies inside the 16.7–20.3-kyr band of the generated table). The Precambrian rows (1.4 and 2.46 Ga) are gated (`paleo-anchors`).
 
@@ -1935,8 +1898,6 @@ This is distinct from the tidal-channel coupling (which is faster, direct, and w
 |:---|:---|
 | Exact deep-past rate of the clock's evolution (variable tidal-Q regimes) | Open — the chain reads Farhat 2022's globally averaged ocean-tide history. Specific regimes (Bartlett-Stevenson Proterozoic stall, Snowball-boundary spike) are smoothed over. |
 | Williams 2000 (Ediacaran 620 Ma) <!--v:anchorWilliams620DeltaPct-->+7.26<!--/v--> % miss | Open — the chain matches Wells/Pannella/Winter to ≤1.4 % but misses Williams's rhythmite count. Whether this is Farhat's history over-smoothing the Cryogenian or Williams's count being locally biased is unresolved. |
-| Whether all L1 integers truly scale together (view 2) or only k-involving ones (view 1) | **DECIDED: view 1, by measurement** — the precession band moves with the clock while the eccentricity bands stay fixed (1.4/2.46-Ga sections; doc 109's engine derivation of the e-beats from the fixed g-modes). |
-| The mechanism by which planetary g_i, s_j frequencies would scale with the clock (per view 2) | **Moot** — no such coupling exists; the campaign measured the planetary shapes as standard secular dynamics (doc 109, E1–E25), and the g-modes' only drift is ∝ M_Sun (the mass-loss tier). |
 | The role of L2 (carbon-cycle 405-kyr line) — confirmed NOT scaling | Established; L2 is carbon-cycle resonance, not orbital. See doc 92 §3.1 (the 405-kyr thermostat). |
 | Whether L3 transitions (PETM, EOT, etc.) are coupled to the clock's evolution | Likely no; these are climate-system threshold transitions, not orbital periods. |
 | Future projections beyond +<!--v:essrtFormulaHorizonGyr-->4.48<!--/v--> Gyr (the formula horizon) | Formula returns null; would require explicit tidal-Q decay model to project to Sun's red-giant phase. |
