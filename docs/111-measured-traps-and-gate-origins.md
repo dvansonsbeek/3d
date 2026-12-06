@@ -28,6 +28,80 @@ Three kinds of record live here:
 The planet-channel and era-device retirement record (the former CLAUDE.md
 "integer-law retirement" paragraph) is doc 109 §23.
 
+## Contents
+
+The list is written by `tools/docs/render-doc111-toc.mjs` from the headings
+below (`npm run docs:tables` checks it, `npm run docs:doc111:write` re-renders it).
+
+<!-- generated:doc111-toc -->
+- **§1 Traps**
+  - §1.1 — `Verify at J2000: 0.0000″` is a tautology
+  - §1.2 — Errors can cancel
+  - §1.3 — Stability and a small formal SE are not evidence of correctness
+  - §1.4 — Declination is blind to a longitude error at the solstices
+  - §1.5 — Capture a baseline before touching shared machinery
+  - §1.6 — The solar-measurements check is the window CSV
+  - §1.7 — The deep-time alignment campaign is complete — and the matched-pair rule
+  - §1.8 — The braid law's counter-rotating sign is physics, not convention
+  - §1.9 — A purity freeze needs its pure twin
+  - §1.10 — A cache that changes resolution is mutable state
+  - §1.11 — A displayed rate must name its window
+  - §1.12 — Orbital quantities ride the μ-tier, spin quantities the H-tier
+  - §1.13 — The secular law is not the rate of date
+  - §1.14 — The scene is the reference — and it needs its own instrument
+  - §1.15 — A term's amplitude is a function of the elements, not a constant
+  - §1.16 — A campaign recording hashes what it runs on, or it goes stale unseen
+  - §1.17 — A fit-window edge phase-locked to the lattice masquerades as physics
+  - §1.18 — A structural list has one home
+  - §1.19 — The records run on the embedded coefficients, not the JSON
+  - §1.20 — A comb on H-divisors cannot carry a secular drift — three instances
+  - §1.21 — A number a doc cannot reproduce from an artifact gets written by the script
+  - §1.22 — Two precession rates, two uses — name which one a line carries
+  - §1.23 — Run a fitter at its own fit commit before blaming the engine
+  - §1.24 — A generator stopped between its two writes leaves a valid-looking artifact
+  - §1.25 — "Placed by the engine every frame" does not cover what was aligned once at init
+  - §1.26 — A precession constant is not a precession rate — and a seam kicks the pole through n̂, not through its mean plane
+  - §1.27 — A mean series anchored on an osculating snapshot carries the wobble's phase as a constant — and a Cartesian boxcar of a rotating vector is biased at every node
+  - §1.28 — A frame term frozen inside a channel exponent rides the wrong carrier — and the frame-free arguments inherit whichever argument carries the frame alone
+  - §1.29 — A step converged where it was measured is not converged where the period shrinks — and a walk that is pure in its state can be banked, never a walk that accumulates
+  - §1.30 — A fitted line cluster is never extrapolated beyond its window — and a baseline is referenced to TODAY's state, not to a window mean
+  - §1.31 — A clock has ONE age axis — a third one hides from every gate that rides it
+  - §1.32 — An artifact that reads the coefficients it feeds is a loop — cut it at the source, never declare it
+  - §1.33 — A scene has ONE navigable domain — three tables with three edges, and a line–sphere root without its sign
+  - §1.34 — A drawn body and its certified ground point share ONE rotation angle — two conventions agree only where both were calibrated
+  - §1.35 — The Earth–Moon genesis is not where the label says — the scene's deep clock, a tier span that overshot its bank, and a finder stepping the wrong month
+  - §1.36 — One deep clock — the UT clock counts solar days, and a bridge solved on the label is a bridge solved on the wrong instant
+  - §1.37 — An integrand's year is its axis's year — three more axes inside the one deep clock, and a tolerance per cell that added up
+  - §1.38 — A measured family is shown only inside its window — the one-source years beyond ±2 Myr
+  - §1.39 — The lunar arguments read the month history at the tick's year — a Moon at 39,700 km orbiting in 27 SI days
+  - §1.40 — One clock for the label — a civil year on a deep day count is a day count in disguise, and a seam between two clocks is a step of ΔT
+  - §1.41 — A residual's SPECTRUM is a gate the tolerances cannot replace — three things the spectra found inside the instruments, and one under them
+  - §1.42 — A ring near the equator does not precess the spin about the ecliptic pole — the Laplace-plane regime, and three things the build measured
+  - §1.43 — A fitted constant that IS a plane's tilt rides the plane — the lunar latitude of date (plan 31 A2)
+  - §1.44 — A scene draws ONE tilt — the drawn plane rides the series' plane, the drawn axis the API's rule (plan 31 A2, the browser part)
+  - §1.45 — A fitted series carries its small parameters at the epoch it was fitted — the m-family of the lunar inequalities (plan 33 step 1)
+  - §1.46 — The clock's grain is the eclipse instant's — the edge's eclipses are reproducible to the bridge's jitter, and a leash is in the axis's unit (plan 33, the formula)
+  - §1.47 — A backdrop has a frame and a provenance — measure it against the catalogue it shares the sky with (plan 28 §A)
+  - §1.48 — A sky is a catalogue with a clock — the stars move, the shapes dissolve, and the referee's model is named (plan 28 §B/C)
+  - §1.49 — The Moon's axial tilt of date is a Cassini state, not a composition — and a frozen figure cannot hold the early Moon
+  - §1.50 — A documented band is re-read at its source before it is explained — and a distance anchor is checked against its own day by conservation
+  - §1.51 — The sidereal angle is the mean Sun's — the last polynomial in deep time, and a UT convention named
+  - §1.52 — Two lists over one curve drift apart — a figure's markers are the ONE list, keyed, and a finder's edge margin is published beside it
+  - §1.53 — A fit reads the EMBED and stamps the JSON — and an age has ONE anchor
+  - §1.54 — A number on a page is not a source — a test's numbers are recorded by the instrument that measures them
+  - §1.55 — A key that is right for a ratio and wrong as an absolute line is recorded, never quoted — and the record says why
+  - §1.56 — A pre-registered agreement rule that fails is a finding, recorded as such — and diagnosed from the outside in
+  - §1.57 — A resolution rule is set on the axis it is read on — a difference of two lines inherits their resolution scaled by the line-to-beat ratio, and a polynomial through p + 1 points is an interpolation, not a fit
+  - §1.58 — A rendered value is a string, and a render rule's inverse has ONE home — a gate that parses the registry's strings reads the rule's output, not the number
+  - §1.59 — A channel's SIGN is read against a published computation of the same observable, never against the prose that names its mechanism — and an anchor at one instant does not fix a cycle's amplitude
+  - §1.60 — A drawn object has the unit of its OWN scene, a scene centred on a body has that body at its origin, and a cap is computed on the field the camera actually has
+  - §1.61 — A backdrop's fade takes only what belongs to the backdrop — what sits at a distance is placed at it, and a cross-fade between two drawings needs BOTH their brightness scales
+  - §1.62 — A map of measured positions is drawn where the photograph cannot show it — and said so
+  - §1.63 — A scale on a frame scales everything mapped THROUGH that frame — a size is not a distance, and a skip rule names what it skips
+- **§2 The browser tier's gates and their origins**
+- **§3 The falsification criterion — the long form**
+<!-- /generated:doc111-toc -->
+
 ---
 
 ## 1. Traps
@@ -685,8 +759,6 @@ re-rolling the roundings.
 
 ### 1.30 A fitted line cluster is never extrapolated beyond its window — and a baseline is referenced to TODAY's state, not to a window mean
 
-**Also measured:** the GIA channel's post-MPT line set scored R² −26 on the older LR04 windows and oscillated at ±7e-4 at random phase for the whole deep past; the Antarctic-only era read as more ice than today when the baseline was a window mean; the deep obliquity VALUE moves 450″ per 1e-6 of the precession constant at 100 Ma — a band, never a value.
-
 **Measured** (plan 26, 2026-10-28). The GIA channel read the post-MPT L1 set
 (28 lines fitted on 0–1,000 kyr of LR04, R² 0.785 there) at every epoch.
 Scored on the other LR04 windows with each window's own mean removed: R²
@@ -711,9 +783,9 @@ Antarctic glaciation and +2.0·10⁻⁵ after it; the deep obliquity's VALUE
 moves by degrees (its sensitivity, 450″ per 10⁻⁶ at 100 Ma, is the reason it
 is served as a band — §1.29).
 
-### 1.31 A clock has ONE age axis — a third one hides from every gate that rides it
+**Also measured:** the GIA channel's post-MPT line set scored R² −26 on the older LR04 windows and oscillated at ±7e-4 at random phase for the whole deep past; the Antarctic-only era read as more ice than today when the baseline was a window mean.
 
-**Also measured:** the browser's eclipse tier kept a civil-label ΔT of its own until plan 27 step F, and the Earth-focused light read the Sun's longitude through it — the Moon beside a focused Earth lit from a random direction at deep time (168° at −10 Myr), exact in the era. The lunar series read the cited distance history at the SI-linear age, 95 kyr past the engine age at the genesis, where the getter's fallback hid the refusal behind a constant (the eclipse tier's Moon at 366,681 km, the rendered one at 37,834; the umbra ring 49° off).
+### 1.31 A clock has ONE age axis — a third one hides from every gate that rides it
 
 **Measured** (the A-section review, 2026-11-01). The scene-year-lengths gate,
 run at ±100 kyr and ±1 Myr instead of its −4000/+10,000, found every level
@@ -816,9 +888,9 @@ finder itself: its Newton step is the J2000 rate per UT day, 3.7× too large at
 the genesis (0.2° of residual after 20 steps) — the slope of date, with the
 next model-slice edit.
 
-### 1.32 An artifact that reads the coefficients it feeds is a loop — cut it at the source, never declare it
+**Also measured:** the browser's eclipse tier kept a civil-label ΔT of its own until plan 27 step F, and the Earth-focused light read the Sun's longitude through it — the Moon beside a focused Earth lit from a random direction at deep time (168° at −10 Myr), exact in the era. The lunar series read the cited distance history at the SI-linear age, 95 kyr past the engine age at the genesis, where the getter's fallback hid the refusal behind a constant (the eclipse tier's Moon at 366,681 km, the rendered one at 37,834; the umbra ring 49° off).
 
-**Also measured:** three recorded values on identical declared inputs, each a different embed, gain 0.013 per pass and a by-hand ΔT re-close per pass; the loop is cut by recording the quantity at its physical precision (1e-9 ″/yr against a window edge worth 8e-6) and by pinning ONE BLAS thread in a fitting script (1 vs 16 threads: 1e-14 on identical inputs).
+### 1.32 An artifact that reads the coefficients it feeds is a loop — cut it at the source, never declare it
 
 **Measured** (the vocabulary cascade, 2026-11-01, first read as a run-to-run
 non-reproducibility). The T1 export's realized pole rate over the LR04
@@ -855,6 +927,8 @@ a governed artifact's inputs are what it READS, including the embed it reads
 through `createModel`; when what it reads is what it feeds, the loop is cut
 at the source by recording the quantity at its physical precision, never by
 declaring the input and never by a tolerance downstream.
+
+**Also measured:** three recorded values on identical declared inputs, each a different embed, gain 0.013 per pass and a by-hand ΔT re-close per pass; the loop is cut by recording the quantity at its physical precision (1e-9 ″/yr against a window edge worth 8e-6) and by pinning ONE BLAS thread in a fitting script (1 vs 16 threads: 1e-14 on identical inputs).
 
 ### 1.33 A scene has ONE navigable domain — three tables with three edges, and a line–sphere root without its sign
 
@@ -1046,8 +1120,6 @@ The genesis search itself waits on (a): a first eclipse found "after the
 edge" today is the first eclipse of the 3.08-Ga system, 445 scene days in.
 
 ### 1.36 One deep clock — the UT clock counts solar days, and a bridge solved on the label is a bridge solved on the wrong instant
-
-**Also measured:** the deep ΔT integrand divided by 86,400 where the UT clock counts yearS/LOD solar days read 7 % low at 400 Ma and 73 % at the genesis; the bridge took ΔT at the UT count's label, 341 Myr from the TT age at −2 Gyr; the position's tropical-year count parts from the civil TT year by 0.055 % (2.4 Myr at the genesis, where the Moon's history moves 20 %: the ring 27 % from the placed Moon); the walk's 1-yr floor collapsed ε at the edge from 23.16° to 0.0001° over the last 4 Myr (RK4 damps the perpendicular component ~θ⁶/72 per step at 9 steps per cycle; the 100-step integer tier still lost 30″ over the last 5 Myr); the channel-rate integral walked 4.4 Gyr of Simpson on EVERY Moon read at the edge (11.5 s per repeat landing with both banks seated).
 
 **What plan 27 step A measured first (A1).** The chain's deep ΔT is a Simpson
 integral of the LOD history whose integrand was `(86400 − LOD) × yearS / 86400`
@@ -1353,6 +1425,8 @@ a REPEAT landing on the edge, absolute; the values beyond the window move at
 the association's rounding level (the deep goldens re-recorded with this
 reason), the in-era values not at all.
 
+**Also measured:** the deep ΔT integrand divided by 86,400 where the UT clock counts yearS/LOD solar days read 7 % low at 400 Ma and 73 % at the genesis; the bridge took ΔT at the UT count's label, 341 Myr from the TT age at −2 Gyr; the position's tropical-year count parts from the civil TT year by 0.055 % (2.4 Myr at the genesis, where the Moon's history moves 20 %: the ring 27 % from the placed Moon); the walk's 1-yr floor collapsed ε at the edge from 23.16° to 0.0001° over the last 4 Myr (RK4 damps the perpendicular component ~θ⁶/72 per step at 9 steps per cycle; the 100-step integer tier still lost 30″ over the last 5 Myr); the channel-rate integral walked 4.4 Gyr of Simpson on EVERY Moon read at the edge (11.5 s per repeat landing with both banks seated).
+
 ### 1.37 An integrand's year is its axis's year — three more axes inside the one deep clock, and a tolerance per cell that added up
 
 §1.36 put the scene on one deep clock. Checking the year length at the genesis
@@ -1471,8 +1545,6 @@ have moved their recorded numbers with `check:artifacts` green. The three
 campaigns and the lunar bank list both files now.
 
 ### 1.38 A measured family is shown only inside its window — the one-source years beyond ±2 Myr
-
-**Also measured:** at the genesis the Predictions panel read 384.6 SI days and −19.6 yr of precession for the law's 328.2 and 8.92; the engine year of the instant and the position-count year the UT bridge returns are 25 kyr apart at 400 Ma and 2.6 Myr at the genesis; a "1 hour" step captured as a fraction of the position's year COUNT was 53.9 min at the genesis.
 
 The one-source year lengths (the tropical, anomalistic and cardinal years and
 every beat made of them) are MEASURED on the sampled movement, and the
@@ -1608,13 +1680,16 @@ where the package does — the "A displayed rate must name its window" rule
 correct value through an era convention is a surface defect the model gates
 cannot see; the instrument that finds it is the panel dumped beside the package.
 
+**Also measured:** at the genesis the Predictions panel read 384.6 SI days and −19.6 yr of precession for the law's 328.2 and 8.92; the engine year of the instant and the position-count year the UT bridge returns are 25 kyr apart at 400 Ma and 2.6 Myr at the genesis; a "1 hour" step captured as a fraction of the position's year COUNT was 53.9 min at the genesis.
+
 ### 1.39 The lunar arguments read the month history at the tick's year — a Moon at 39,700 km orbiting in 27 SI days
 
 Found by the owner's eye after plan 30 had made the Moon's month rows honest:
 at the genesis the sidereal-month row read 3.94 solar days of date (21.7 h,
 Kepler at 39,700 km), and one visible round of the rendered Moon took 121.15
 solar days of date (JD −2470620550205.87 → −2470620550084.72). Measured
-(`probe-moon-rate-genesis.mjs`, `probe-moon-edge-zone2.mjs`): the rendered
+(two scratchpad probes, `probe-moon-rate-genesis.mjs` and
+`probe-moon-edge-zone2.mjs` — instruments of the session, not repo files): the rendered
 Moon's series longitude and the package's `moon.lonDegAtJD` alike advanced
 2.7–3.4° per solar day of date everywhere within ~80,000 count-years of the
 past edge — the J2000 mean motion, 13.18° per SI day on the TT axis — and 360°
@@ -1657,8 +1732,6 @@ Moon still moving, still eclipsing) hides the refusal better than a dash
 would; the month row beside it, made honest by plan 30, is what exposed it.
 
 ### 1.40 One clock for the label — a civil year on a deep day count is a day count in disguise, and a seam between two clocks is a step of ΔT
-
-**Also measured:** a one-year typed step at −1000 turned the globe 106° (ΔT 7.08 h × 15°/h), 140° at +5000; the civil year on the deep day count read 6.76 "Gyr" at the 4.43-Ga edge (53 % over the age); the orbit count from the calendar year 2000 tracks the TT age to 6e-5 at 400 Ma and 5.9e-4 at the edge; the registry's triple for the edge is 4.429 Gyr TT, 4.432 G orbits, 2.471 T solar days; a whole-year Step on the position added 36,524.22 solar days per 100, the 0.22 day turning the globe 79° per step; the genesis button re-landed 126 s off its own label before the handler's guard covered preset jumps.
 
 **What the owner saw (2026-11-05).** Typing −999-06-21 and then −1000-06-21
 turned the globe 106.3° — ΔT(−1000) = 25,503 s = 7.08 h × 15°/h; every other
@@ -1768,9 +1841,9 @@ an age, wherever the day has changed. A seam between two clocks is a step of
 only near 1900). And a test hook takes the same guard as the handler it
 stands in for, or it measures itself.
 
-### 1.41 A residual's SPECTRUM is a gate the tolerances cannot replace — three things the spectra found inside the instruments, and one under them
+**Also measured:** a one-year typed step at −1000 turned the globe 106° (ΔT 7.08 h × 15°/h), 140° at +5000; the civil year on the deep day count read 6.76 "Gyr" at the 4.43-Ga edge (53 % over the age); the orbit count from the calendar year 2000 tracks the TT age to 6e-5 at 400 Ma and 5.9e-4 at the edge; the registry's triple for the edge is 4.429 Gyr TT, 4.432 G orbits, 2.471 T solar days; a whole-year Step on the position added 36,524.22 solar days per 100, the 0.22 day turning the globe 79° per step; the genesis button re-landed 126 s off its own label before the handler's guard covered preset jumps.
 
-**Also measured:** the referee sampled every 10 days and interpolated with a cubic across its own 29.5-d barycentre wobble (the 0.5-min line at 2.715 yr; the gate's cardinal sd 1.01 → 0.90 min once the known oscillation was taken out before interpolating); the event-definition term was 83 % of the lunar canon residual's variance; the canon's shadow rule shipped with tight recall 82 → 98 % and the 1600–2200 dynamical residual 9.8 → 0.9 min; the D ± M′ sidebands derived on the model's Moon are ≤ 0.04″; the model's M′ was 0.54° ahead of Meeus Ch. 49 at −1500 before the apsidal/nodal secular completion, whose drift the bundle's Taylor check had predicted at 97 %; M′ is within 0.04° of the polynomial over ±3 kyr since.
+### 1.41 A residual's SPECTRUM is a gate the tolerances cannot replace — three things the spectra found inside the instruments, and one under them
 
 **What plan 32 did (doc 112 is the record, `data/residual-spectrum-sweep.json`
 the artifact).** Every residual series the model produces against an external
@@ -1961,9 +2034,9 @@ comparison of the published elements passes the three banked artifacts in.
 The gate: `check:artifacts` on the governed artifact; `docs:tables` on doc
 112's blocks; the registry's `residualSweep*` keys.
 
-### 1.42 A ring near the equator does not precess the spin about the ecliptic pole — the Laplace-plane regime, and three things the build measured
+**Also measured:** the referee sampled every 10 days and interpolated with a cubic across its own 29.5-d barycentre wobble (the 0.5-min line at 2.715 yr; the gate's cardinal sd 1.01 → 0.90 min once the known oscillation was taken out before interpolating); the event-definition term was 83 % of the lunar canon residual's variance; the canon's shadow rule shipped with tight recall 82 → 98 % and the 1600–2200 dynamical residual 9.8 → 0.9 min; the D ± M′ sidebands derived on the model's Moon are ≤ 0.04″; the model's M′ was 0.54° ahead of Meeus Ch. 49 at −1500 before the apsidal/nodal secular completion, whose drift the bundle's Taylor check had predicted at 97 %; M′ is within 0.04° of the polynomial over ±3 kyr since.
 
-**Also measured:** the Laplace radius is 8.4 R⊕ today and 15 R⊕ at the cited history's end on the hydrostatic J₂ ∝ ω²; R(t) is 1 at J2000 and > 1 % only inside 3.6 Ga; the free inclination to the Laplace plane derived on the cited distance is 9–16° at the edge; the node and perigee of date carry the oblateness term at 3.2 / 1.7 yr at the edge; the internal spin–orbit pair is 180× the solar torque there, so a 2.4 % convention gap in the lunar term moved the coupled clock 9 %.
+### 1.42 A ring near the equator does not precess the spin about the ecliptic pole — the Laplace-plane regime, and three things the build measured
 
 **The trap.** The composed lunisolar law carried the Moon's torque at full
 strength on the ecliptic at every epoch, with the J2000 inclination factor:
@@ -2140,6 +2213,8 @@ registry: `laplaceRadius*`, `lunarRegime*`, `lunarFreeInclination*`,
 `axialPrecAtHadeanEclipticFormYr`, `axialPrecAtHadeanSolarOnlyYr`,
 `axialPrecMinimum*`.
 
+**Also measured:** the Laplace radius is 15 R⊕ at the cited history's end on the hydrostatic J₂ ∝ ω²; R(t) is 1 at J2000 and > 1 % only inside 3.6 Ga; the free inclination to the Laplace plane derived on the cited distance is 9–16° at the edge; the node and perigee of date carry the oblateness term at 3.2 / 1.7 yr at the edge; the internal spin–orbit pair is 180× the solar torque there, so a 2.4 % convention gap in the lunar term moved the coupled clock 9 %.
+
 ### 1.43 A fitted constant that IS a plane's tilt rides the plane — the lunar latitude of date (plan 31 A2)
 
 Meeus Ch. 47's latitude carries a "flattening of the Earth" family the
@@ -2231,8 +2306,6 @@ Moon's own axial tilt in the scene keeps the J2000 Cassini composition
 (the Cassini state of date is physics the model does not carry).
 
 ### 1.44 A scene draws ONE tilt — the drawn plane rides the series' plane, the drawn axis the API's rule (plan 31 A2, the browser part)
-
-**Also measured:** the hybrid carries no tidal evolution of its mean (23.2–23.4° at every age) where the cited mean reads 11.9° at the edge; the hand-over is C¹ across the 10 Myr past the domain's edge, 0.15° apart at the seam; the carrier read the scene ε for one build and moved the −400 Myr Moon 0.76 % of its distance; the cited obliquity put the umbra cap's footprint 54° from the tier's point; a new deep age costs 20–30 ms per region as a seat and walk, and the Obliquity Earth tab's 480 points took 14–23 s before the lazy 1-Myr node table.
 
 Two display quantities had kept a J2000 constant after the physics behind
 them had moved. (1) The Moon's drawn orbit plane: the stack's base was the
@@ -2367,6 +2440,8 @@ together), the tilt ≡ anchor × shape to 1e-12; `perihelion-at-sun` keeps its
 J2000 ring row (i_L(0) ≡ the registry constant). The surface golden
 re-records the Moon's three rows and the Earth's deep tilt rows with the
 reason.
+
+**Also measured:** the hybrid carries no tidal evolution of its mean (23.2–23.4° at every age) where the cited mean reads 11.9° at the edge; the hand-over is C¹ across the 10 Myr past the domain's edge, 0.15° apart at the seam; the carrier read the scene ε for one build and moved the −400 Myr Moon 0.76 % of its distance; the cited obliquity put the umbra cap's footprint 54° from the tier's point; a new deep age costs 20–30 ms per region as a seat and walk, and the Obliquity Earth tab's 480 points took 14–23 s before the lazy 1-Myr node table.
 
 ### 1.45 A fitted series carries its small parameters at the epoch it was fitted — the m-family of the lunar inequalities (plan 33 step 1)
 
@@ -2633,8 +2708,6 @@ handedness check (the Clouds) is this section's recorded measurement, not a
 gate: it needs the texture's pixels.
 
 ### 1.48 A sky is a catalogue with a clock — the stars move, the shapes dissolve, and the referee's model is named (plan 28 §B/C)
-
-**Also measured:** the 400,000 arriving stars (Gaia DR3 within 1.5 kpc that ever reach V 8 within ±50 Myr, their epicycle amplitudes ≤ 15 % of R₀) ride the closed form while the named catalogue is integrated; Hill's epicycle about the LSR was worse than the straight line at 1.3 Myr (the Sun's own 640-pc excursion), Sirius's epicycle floor is 9.7″ at 100 kyr and Arcturus breaks it outright (118° at 10 kyr); 3,192 catalogue stars live under 60 Myr; a genesis landing once integrated 880 nodes of 41,000 stars; the IAU boundary names all agree with astropy while the boundary sits up to 21″ off (20.5″ of annual aberration in the referee's geocentric frame), pinned at 25″; ERFA's two space-motion terms are 96″ and 43″ for Groombridge 1830 at 100 kyr, the net 52″.
 
 **The build.** The 310-star Yale extract (J2000 RA/Dec strings, a colour
 temperature, no distances, no motions) and the 100,000 RANDOM background
@@ -3157,13 +3230,15 @@ Aladfar (+36.2, 226), Sadalsuud (+51.3, 264). Said with it: 27 Myr of
 orbit turns a 1 km/s velocity error into 27 pc, and the band dates no real
 star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
-### 1.49 The Moon's axial tilt of date is a Cassini state, not a composition — and a frozen figure cannot hold the early Moon
+**Also measured:** the 400,000 arriving stars (Gaia DR3 within 1.5 kpc that ever reach V 8 within ±50 Myr, their epicycle amplitudes ≤ 15 % of R₀) ride the closed form while the named catalogue is integrated; Hill's epicycle about the LSR was worse than the straight line at 1.3 Myr (the Sun's own 640-pc excursion), Sirius's epicycle floor is 9.7″ at 100 kyr and Arcturus breaks it outright (118° at 10 kyr); 3,192 catalogue stars live under 60 Myr; a genesis landing once integrated 880 nodes of 41,000 stars; the IAU boundary names all agree with astropy while the boundary sits up to 21″ off (20.5″ of annual aberration in the referee's geocentric frame), pinned at 25″; ERFA's two space-motion terms are 96″ and 43″ for Groombridge 1830 at 100 kyr, the net 52″.
 
-**Also measured:** the scene had composed the J2000 state (1.54° + 5.15°) at every age; Ward's relation on the regime's node rate, free inclination and mean motion of date reads under 1° to the orbit in the first ~100 Myr, 27° at 33.5 R⊕ (4.15 Ga, Ward's 34 reproduced), a fall to ~50° in state 2, and 6.7° only inside the last ~2.5 Gyr; today's figure frozen at every age holds no low state inside 7 R⊕, so the early figure is hydrostatic (∝ a⁻³ inside 15 R⊕); the anchor is the measured J2000 composition (ratio 0.996). The origin chapter's hand-off: the Roche zone to the first sample in ~1e5 yr, a 16-fold band; a 5.1-h day at the first station, 3.8 R⊕ (the cited accretion distance, 1.2–1.4 Roche radii); browser ≡ Node to 1e-9; a point size of 0.06 scene units was 14 Earth radii per sprite.
+### 1.49 The Moon's axial tilt of date is a Cassini state, not a composition — and a frozen figure cannot hold the early Moon
 
 **Plan 31 B's first build (the measurement first: `tools/explore/plan31b-cassini-state-measure.cjs`, 2026-11-18).** The scene composed the Moon's J2000 Cassini state at every age — the measured 1.5424° to the ecliptic plus the 5.15° inclination, 6.70° to the orbit normal — a stated limitation since plan 31 A. The Cassini state is the equilibrium of three rates the regime already carries of date: Ward's (1975) triaxial relation α sin 2(θ − i) + (3/4) n γ sin(θ − i)(1 − cos(θ − i)) + 2 Ω̇ sin θ = 0 with α = (3/2) n (C − A)/C, θ the spin axis's angle from the Laplace pole, i the free inclination to the Laplace plane, Ω̇ the node's regression rate, n the mean motion — Peale 1969's physics as the IAU 2023 symposium paper on synchronous satellites reproduces it (its eq. 2). On the shipped regime it reproduces today's Moon to 0.03° (θ −1.57°, ε −6.73°; the figure's rounding and the free inclination's 0.01°). **The measurement that decides the figure:** with today's moment differences ((C − A)/C 6.3e-4, Yoder 1995; (B − A)/C 2.28e-4, Williams et al. 2014) FROZEN at every age — Ward's own assumption — the low-obliquity state 1 does not exist inside ~7 R⊕: the J₂ regime's 3-yr node regression is too fast for today's figure to follow. So the early figure must be HYDROSTATIC, the moment differences ∝ the tidal and rotational distortion ∝ n² ∝ a⁻³ inside the radius where today's figure was hydrostatic (15 R⊕ Peale 1969, 21 R⊕ Williams et al. 2001), today's values beyond; a_h moves only the first hundred million years (ε 0.3–1°). On that reading the Moon is in state 1 from the edge, ε rises to 2° at 12 R⊕, 5° at 27, 13° at 32 and 27° at 33.45 R⊕ (4,152 Ma; 33.76 / 4,122 on κ = 1/4), where state 1 merges with its unstable partner and vanishes — **Ward's 34 R⊕ reproduced on the cited history** (Ćuk et al. 2021: 27 hydrostatic, 34 with a fossil figure) — and the Moon falls to state 2 at ε ≈ −51°, decaying with the recession: 45° at 4.0 Ga, 24° at 40 R⊕, 13° at 45, 9.3° at 2.46 Ga, 8.2° at 1.4 Ga, 6.7° today. The band's four readings (κ = 1/2 or 1/4, a_h 15 or 21 R⊕) lie within 2° of each other at 2.46 Ga and their transitions within 0.3 R⊕. **The build:** ONE home `moon/cassini-state` (the equation's roots by a sign scan and bisection, the four states named, the occupied state 1 before the transition and 2 after, the transition memoised by bisection on the age, the shipped value anchored on the measured J2000 composition by the ratio 0.996 — exact at J2000), built by the browser on the chain's readers and by the Node gates on tools/lib's; the scene re-poses the Moon mesh's axis every frame from it (memoised on a 100-yr grain: the state solve is ~1 ms), the Planet Info row "Axial tilt (of date)" reads it with the band, the state, the transition and the standing in its hover — DERIVED on the regime and a cited figure, a labelled band, never a dated event; the transition is Ward's non-equilibrium episode (a damped oscillation), drawn as the equilibrium jump and said so. **Gates:** the regime gate (`test:laplace-regime`): the anchor exact, the equation's own J2000 state within 0.05°, the frozen figure holding no state 1 at the edge, state 1 at the edge under 1.5°, the transition at 33–34.5 R⊕ in 4,100–4,200 Ma with the last state-1 obliquity 20–30° and state 2 there 40–60°, state 2 at 2.46 Ga 8.5–10.5° and at 1.4 Ga 7.5–9°, the band within 2°, purity in the age; the epoch gate: the drawn axis ≡ the Node twin's state at the 2024 eclipse, −400 Myr, 2.46 Ga and the edge (1e-9°), state 1 at the edge, state 2 in the era with the measured composition. The surface golden re-recorded for the Moon's row (of date, no longer a constant). **The Obliquity Moon tab** (the owner: "a new tab … like Earth Obliquity") in the Earth–Moon Genesis Analysis panel: the obliquity to the orbit normal as the solid curve on the shipped reading, the tilt to the Laplace pole dashed, the band's four readings as the ribbon (240 samples, one Cassini solve per reading, ~1.5 s for the full range), the subtitle reading the history forward from the genesis with the standing; the tools-panels gate clicks every tab of the panel (eight render a curve, no page error) and reads the Moon tab's data through `moonObliquityAtAge` (state 1 under 1.5° at the edge, 15–25° at 4,180 Ma, above 40° in state 2 at 4,100 Ma with the band spanning both states, 8.5–10.5° at 2.46 Ga, 6.70° today). The owner, on the chart's corner at 4.13 Ga ("it goes to 50.6° and then all of a sudden goes down — why?"): the corner is the transition — state 1 stretched to 27° as the figure's hold weakens against the node's drag, then no equilibrium left on that side, the hand-over to state 2 at 51° and its relaxation; the equilibrium curves draw it as a jump where the real Moon fell into a free oscillation that internal friction damped over an interval the model does not derive — so the chart shades the window between the band's earliest and latest transition (4,122–4,152 Ma) and labels it Ward's non-equilibrium episode, drawn as the equilibrium jump; the gate reads the shaded window. **Not built (riders):** the API endpoint and a registry key for the tilt of date (a model slice edit — the next cascade). Part B's own measurement beside it (the early recession's time) is in the plan's status block: the cited history's first sample sits at 6.18 R⊕ with its band's lower edge at the Roche zone, the constant-dissipation law read off its first 1 / 3 / 10 samples spreads 16-fold, the Roche crossing 2e4–3e5 yr, the input's early dissipation 2–5× today's.
 
 **Parts B + C — the Moon's origin as ONE tour chapter on a scenario clock (the owner's decisions of 2026-11-18: the 3-sample window ships, 1 and 10 the band; tour-only, the navigable domain stays the cited history; the particle sequence as the medium; the alternatives named on the card, not drawn).** What a browser can honestly show is not a hydrodynamic run (an SPH run is a supercomputer's; a toy N-body in the page would be the §1.39 class of plausible fake) but a KEYFRAMED SEQUENCE whose times and extents are the published runs' — Theia's approach and the contact-and-shear hours (Canup 2004: a Mars-class impactor, ~45°, near the escape velocity), the debris in orbit within a day (Canup 2004), the disk of ~2 lunar masses inside ~5 R⊕ (Ida, Canup & Stewart 1997), the accretion outside the Roche zone within a month to a year (Kokubo, Ida & Makino 2000), then the early recession — with the particle POSITIONS inside each phase a seeded sketch, said so on every card ("illustrated after Canup 2004 …"). ONE home `src/moon-origin-chapter.js` carries the phase table (scenario seconds from the contact, screen seconds per phase), the scenario clock's label ("1 h 20 min before contact", "day 9", "month 4", "year 111,749"), the objects (Theia and the accreting Moon as meshes on the magma-ocean map, 3,000 debris sprites on the sky's glow texture, in units of the Earth's DRAWN radius in the Moon's orbit plane of date on the Earth's world position) and the card's body. The chapter is the tour's FIRST station, on the SAME landing as the genesis: the simulator's instant stays on the edge and the Date/Time fields never move (the gate reads the UT axis before, inside and after the chapter); the scene's Moon, its orbit line and its trace are hidden while the chapter draws its own and restored on leaving; the hold is the chapter's own end (`originChapterTick` at the render loop's end advances it and rewrites the card's body, through the label flag so the idling loop draws the next frame without a forced scene update; the tour's Pause holds it); a skip to a phase's end poses it at u = 1, where the next tick hands the tour over — so a reader holds the tour paused over the skip (the first snapshot run found the test's own "next" landing on station 2). The only derived content is the hand-off, ONE home `@essrt/physics` `moon/early-recession` (`createEarlyRecession`: the law da/dt = K a^(−11/2) with K read off the history's last m samples INSIDE the domain — the reader of date stops 15 kyr short of the first sample —, `yearsFromRoche`, `distanceReAtYears` (the inverse, closing on itself to 1e-9), `handover` (the domain's edge distance 6.22 R⊕ after ~1.1e5 yr on the 3-sample window, the band 1.9e4–3.0e5) and `stateAt` by the constant-L chain — the SAME operations as the chain's published LOD (layer0's `lodSecondsCore`: the orbit's angular momentum as the Moon's mass × √(GM a) × the eccentricity factor, the moment of inertia of date read at the edge age): at the first station a 5.1-h day, a 10.4-h month, the Moon 8.2° across, locked within ~6 yr (Peale 1977, t ∝ a⁶) — the first station being 3.8 R⊕, where the cited accretion runs assemble the Moon (1.2–1.4 Roche radii of 2.9; the owner's decision of 2026-11-19 — a first build sat at 3.0, the Roche limit itself, contradicting the chapter's own citation; the time to the first sample moved 3 %); a first form with the reduced mass read 5.485 h at the hand-over where the next station's card reads the chain's 5.510, so the regime gate holds the hand-over day ≡ the chain's LOD at the edge to 1e-9); the browser builds it on the chain's readers, the Node gates on tools/lib's. **The owner's first run ("it is causing a lot of performance") measured headless:** the chapter's JavaScript is ~1 ms per frame (the 3,000-particle loop) and the card's layout 1–2 ms; the load was GPU fill — a `PointsMaterial.size` is in SCENE units and ignores the group's scale, so the first build's 0.06 was 14 Earth radii per sprite (the Earth's drawn radius is 0.0043 units), ~360 px on a 720-px canvas, 3,000 of them additive: ~4·10⁸ blended pixels per frame (the disk phase at 2.8 fps in software GL against 3.6 for the other phases and 3.4 for ordinary Play at the same epoch). The size is 0.2 R now (5–8 px at the 14-R framing), the chapter wakes the idle loop by its own condition (the label flag also ran the CSS2D pass over both scenes every frame), and the card rebuilds at 10 Hz. **A size in scene units beside a geometry in a scaled group is the §1.46 class — a unit the transform does not carry.** The cited accretion distance (1.2–1.4 Roche radii, 3.5–4 R⊕) against the first build's station at the fluid Roche limit (3 R⊕) was the owner's choice: 3.8 R⊕ ships. **The second review (the owner: "analyze once again … what could we improve?"), by headless screenshots of every phase:** the staging cut the action off — the camera stood on the Sun's side with the Earth centred, the card lower left and the panel right, and the impact geometry sent the plume down and to the right (half off the bottom edge, behind the panel) and the hand-over Moon under the panel's corner; Theia started 12 R out and was in frame for 2.6 of the approach's 8 s; the disk blended from the plume's one-sided cloud for 62 % of its phase (an off-centre ring); the recession's log-time from year 1 left the Moon at 3.00 R for 12 of 20 s (3.3 R at year 1,000) with a "month 20" clock at its start; the hand-over time was quoted to the year with a 16-fold band. Fixed: **the stage is a yaw** — the focus follow keeps the Earth at the screen's centre every frame (a target offset is overwritten before the draw), so the chapter's one free parameter is its yaw about the orbit normal, chosen at the landing so the plume's and the Moon's azimuth projects straight up (Theia then falls in from the bottom, the receding Moon ends at the top: its azimuth is a function of the phase's progress ending on that side, never a per-frame increment); the camera 16 R out (the visible half-height 4.3 R); **Theia's approach is the exact parabola** of a body falling in from rest at infinity (v_imp ≈ v_esc is the canonical impact's premise, which is why Theia shares the Earth's orbit — a companion from L4/L5, Belbruno & Gott 2005, or the same feeding zone, Mastrobuono-Battisti et al. 2015; its origin named open on the card), the 45° contact fixing the pericentre q = r_c sin² 45° inside the Earth, the time by Barker's equation — checked by hand: 9.48 km/s at the contact point for v_esc 9.49, the angle 45.0°, 3.8 R out at 40 min before contact (the approach starts there now); each phase's blend settles in its first third; the recession runs from year 100 (the accretion's "~10² yr to finish"); the Moon mesh keeps one face to the Earth; the hand-over rows round to two figures; the card says the Earth's own spin is not shown. A heliocentric prelude (Theia at L4 drifting out) would draw one hypothesis with a free drift time — offered, not built. **The plan-34 cascade (2026-11-19, v27.18): the riders of the plans 31 and 33 close-outs, no model value moves.** (i) The Sun's mean-longitude table is its OWN slice (`model/sun-mean-longitude.js`, assembled before the eclipse tier) and the lunar cumulative bank hashes the model's slices MINUS the three whose outputs it never reads — the eclipse tier, the cardinal instants and the published surface (`tools/lib/artifact-inputs.js` `modelSourceFilesExcluding`, the exclusion named in the bank, a named slice refused if it does not exist); the bank's chain counts ride the chain, its carriers the published precession (published-periods.js stays an input), its channel the eccentricity channel, its Sun section the new slice — so an edit to the finders, the formula, the besselian or the surface no longer re-runs the 2-hour bank for identical values (plan 33's build had paid that for the formula's own file). The referee is the bank's plain run on the narrowed set. (ii) The eclipse formula's hardcoded values are named in ONE place: the solver's tuning block (`SOLVER`: the stencil, the floors, the iteration caps, the residual limit — every value the certified one), the recurrence defaults exported (`RECURRENCE_DEFAULTS`; the API's note interpolates them), the registry's synodic month as the mean rate's fallback through the formula's constants, `SECONDS_PER_DAY` through its one home, the engine year of a TT instant through the deep calendar's exact inverse (`jdTTToYear`, the linear Julian form where it answers null) — the eclipse-formula gate and the fixtures bit-exact. (iii) The Moon's axial tilt of date is PUBLISHED: `moon.axialTiltAtYear` and `axialTiltTransition` on the model surface (the lunar slice builds the Cassini state on the chain's readers — the fourth twin beside the browser's, the Node gates' and now the registry's), the API's `/moon` rows (`axialTiltOfDate`: the signed obliquity to the orbit normal, the tilt to the Laplace pole, the occupied state, the band; gated at 2000 — state 2 at the measured composition —, at the Devonian and at the navigable edge — state 1 within 1.5°), and eleven registry keys (`lunarObliquityAtHadeanDeg` 0.98°, `lunarCassiniTransitionRE` 33.45, `…TransitionMa` 4,152 with the band's 4,123–4,152, the obliquity before and after the transition 27.4° / 51.5°, at 2.46 Ga 9.31°, at 1.4 Ga 8.22°, the J2000 anchor 6.6997°); (iv) the eclipse formula's statistics at J2000 as registry keys (the eclipse year 346.62 d, 2.107 seasons per year, 2.32 lunar / 2.31 solar eclipses per year on the mean elements, the Saros as the node family's named pair 223/242); (v) the origin chapter's hand-off as registry keys (the first station 3.8 R⊕, the 5.10-h day, the 10.4-h month, the Moon 8.2° across, the time to the first sample ~110,000 yr with its 19,000–290,000 band). The version label, written before the cascade with the typecheck, re-stamps both banks through the constants embed (rule 14: the known 2.5 h of the 4.5). **A trap met on the way:** the composer's slice ORDER has two hand-written twins — the parity test's frame-freedom probe and the sweep's `model-internals.mjs` compose the slices themselves — and the new slice broke both (`late.sunMeanLongitudeDegAt is not a function`): the parity gate caught the first before the cascade, the sweep failed at its 49th minute on the second, after both banks had re-recorded (the cascade resumes from the stale set; nothing re-ran twice). A slice added to the composer is added to both lists; the one-home fix (the order exported from model.js and consumed by the twins) is an open housekeeping item. **The "Incl. Moon" tab** (the owner, 2026-11-19: "should we also add the ecliptic inclination values?") draws plan 31 A's inclination family as a history beside the obliquity tab rather than on it: the free inclination to the Laplace plane (solid; the κ = ¼ twin in the subtitle: 9.1° for 16.3° at the genesis), the Laplace plane's tilt as DRAWN (dashed — the series' anchor × the chain's shape, 8″ today, 11.5° at the genesis) and the inclination to the ecliptic as the band it swings over each node cycle (|i_L − θ| to i_L + θ: 5.155–5.160° today, 4.8–27.7° at the genesis — the Planet Info rows' range at one date); the tools-panels gate reads the tab's data through `moonInclinationAtAge` at today, 2.46 Ga and the edge. The chapter's last phase runs the recession on the law in log-time to the hand-over, where the next station (the genesis) shows the scene's own Moon at the history's first sample. **Gates:** `test:laplace-regime` (the hand-over 6.1–6.3 R⊕ in 5e4–2e5 yr with the band ordered, the state at 3 R⊕, the inverse closing); the snapshot golden (the chapter station's rows keyed apart from the genesis's — the two share an age —, the chapter active and drawing Theia and the debris at the start with the scene's Moon hidden and the UT date unmoved, the recession's end at the hand-over distance with the hand-off rows on the card, the next station with the chapter stopped and the scene's Moon back); the epoch gate (the browser's hand-off ≡ the Node twin to 1e-9). The chapter's phase table is a sketch's, so its hash is not a gate: a changed keyframe is a changed illustration, not a changed claim. **A harness trap met on this build's check chain:** `scene-year-lengths.js FAIL (exit 1)` with no message, alone this time (the tiers ran one after the other) — the gate passed standalone (54 checks) in 290 s on an idle box where it had measured 185 s two days earlier, with the Node scene path unchanged since the pushed commit (the Cassini commits add one module and one export; the CI run at that commit was green); the suite runner's 300-s `execFileSync` cap was a hang guard sitting 3 % above the gate's measured duration, so it is 600 s now, said so in the runner. The drift's cause is unmeasured and OPEN: time the gate per epoch before the next deep-table change (the four deep rows carry 185 of the 290 s by the plan-18 split).
+
+**Also measured:** the scene had composed the J2000 state (1.54° + 5.15°) at every age; Ward's relation on the regime's node rate, free inclination and mean motion of date reads under 1° to the orbit in the first ~100 Myr, 27° at 33.5 R⊕ (4.15 Ga, Ward's 34 reproduced), a fall to ~50° in state 2, and 6.7° only inside the last ~2.5 Gyr; the anchor is the measured J2000 composition (ratio 0.996).
 
 ### 1.50 A documented band is re-read at its source before it is explained — and a distance anchor is checked against its own day by conservation
 
@@ -3181,13 +3256,13 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 ### 1.52 Two lists over one curve drift apart — a figure's markers are the ONE list, keyed, and a finder's edge margin is published beside it
 
-**Also measured:** the forward figure's dates were quoted from a hand list on another selection rule (62 vs 58.5 kyr; two superlatives with no marker within 16 kyr), its labels collided at 47 px under a 100-px label, and the finder's ±16-kyr margin leaves the window's deepest trough (237 kyr, 1.71 ‰) unmarked.
-
 **The entry (found in the paper review; holisticuniverse TODO).** The simulator's forward figure (`15_LR04_Forward.png`, the Earth Climate Analysis panel's future tab) draws its glacial and interglacial markers from the curve it draws — the canonical formula's post-MPT regime carried 250 kyr past 2000 AD on a 0.5-kyr grid, a local extremum over ±32 samples (16 kyr) with ≥ 0.3 ‰ of prominence against its neighbourhood's ends, then the thresholds glacial ≥ 4.5 ‰ and interglacial ≤ 3.7 ‰ — and the one-manifest pass regenerated the figure. The prose describing it was a SECOND list, computed by hand on another selection rule (normalised C(t) over five extrema, "mild" and "local max" rows included): the website's five-row table and three of its dates in the section heading, the image's `alt` text, a comparison-table cell and two paragraphs; the paper's §9.1 item 3 carried three of them.
 
 **Measured.** The figure's first glacial sits at 62 kyr against the table's ~58,500 yr; the table's two superlatives (~164,000 and ~196,500 yr) have no marker within 16 kyr of them. The figure's own labels collided: "Interglacial 119 kyr" and "Interglacial 145 kyr" are 26 kyr = 47 px apart under a ~100-px label drawn at `text-anchor="middle"` on its own x, one of them unreadable in the shipped PNG — load-bearing once both surfaces said "read the dates off the figure". And the finder's rule has an edge margin: an extremum needs its whole ±16-kyr neighbourhood inside the forward half, so the last 16 kyr of the window carry no marker, and the curve's own warmest point of the window — 237 kyr out at 1.71 ‰, the deepest trough the figure draws — is unmarked, where the warmest MARKED interglacial is 119 kyr at 3.05 ‰: both surfaces' "a warmest interglacial inside that window" named a point the figure's rule does not mark.
 
 **Shipped.** ONE home `packages/physics/src/climate/forward-extrema.cjs`: the formula evaluator (the browser's `cfmEvalRaw` body, the coefficients passed in), the extrema finder and the rule as `CLIMATE_FORWARD_MARKER_RULE`; `computeClimateForwardExtrema(coeffs)` returns both sorted lists on the renderers' own grid loop with the grid, the margin and the curve's two extremes. Both chart renderers in `src/script.js` draw that list (the browser evaluates the formula through the package, no twin left) and their labels take a row stagger (a label takes the first row whose last label ends before it starts); the registry publishes the list as the `climateForward*` keys (the rule's constants, the counts, the two lists, the next / strongest / warmest marked, the unmarked window minimum — 20 keys, model-values 25.24.0), and the website's and the paper's prose cite the keys. The five-row table does not come back: two lists over one curve on two rules is how they drifted. Gate `test:climate-forward` (`test/climate-forward-extrema.test.mjs`): every marker in the forward half, on the grid, outside the margin, at its threshold, a local extremum of the formula over the half width; the window minimum inside the margin and unmarked; the registry's lists ≡ the module's. The `alt` text and a heading still cannot be keyed — the standing blind spot; they carry no dates now.
+
+**Also measured:** the forward figure's dates were quoted from a hand list on another selection rule (62 vs 58.5 kyr; two superlatives with no marker within 16 kyr), its labels collided at 47 px under a 100-px label, and the finder's ±16-kyr margin leaves the window's deepest trough (237 kyr, 1.71 ‰) unmarked.
 
 ### 1.53 A fit reads the EMBED and stamps the JSON — and an age has ONE anchor
 
@@ -3199,8 +3274,6 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 ### 1.54 A number on a page is not a source — a test's numbers are recorded by the instrument that measures them
 
-**Also measured:** on the current model the fitter's own cross-validation hook reads 148.8 s for the full set against 113.7 s for the trend anchor alone and 131.1 s with no correction, with three of seven reduced sets better than the full one (34.5 s without Hallstatt) — against the 85 s / 94–307 s / 223 s the website had quoted from a hand-recorded table of an earlier model state.
-
 **The entry (plan 38 §7.1, the third editorial review).** The website's Timekeeping page stated the ΔT stack's out-of-sample test with numbers: "Predicting −720 to 0 CE from post-CE data alone, the full set scores 85 s RMS against 94–307 s for any reduced set and a 223 s no-correction baseline." The third review asked for the numbers in the paper too, and they were written there from the website's sentence. Looking for the artifact behind them found none in `data/`, `tools/` or the fitting package, and none in the private repository's documents; the plan-40 pass later found the numbers' origin — doc 105 §4's hand-recorded table (the full set 85.4 s against 223.3 s, the reduced sets 94–307 s), a run of an earlier model state written into the doc by hand and never re-run, which the website had copied. A doc's table is a page too; the record replaced both (doc 105 §4 now carries the ladder's value tags).
 
 **Measured.** The fitter already carries the instrument — `DT_FIT_WINDOW` trains the joint solve on a sub-window and scores the solution on the complement, printing the held-out RMS of the fitted stack beside the trend anchor alone and no correction; `DT_FLAGS` and `DT_RESONATOR_COMPONENTS` reduce the design matrix. Run on the current model (v27.20), trained on 0..2017 step 10 and scored on −720..−10 (72 samples), with the shipped swing kicks: the full four-harmonic set 148.8 s, the trend anchor alone 113.7 s, no correction 131.1 s; the four leave-one-out triples 592.5 (without Bond), 34.5 (without Hallstatt), 112.0 (without Jose5), 151.5 s (without Jose4); the nested cascade 209.7 / 94.3 / 151.5 s. Three of the seven reduced sets predict the withheld era better than the full set; the set without Hallstatt beats both baselines by a factor of three. Without the swing columns every configuration is worse (the full set 377.3 s). On the fitter's own full window the leave-one-out Espenak RMS reads 56.6 / 12.7 / 16.3 / 29.9 s against the shipped 12.5 s, so "removing any harmonic degrades the in-sample closure" is true of Bond, Jose4 and Jose5 and barely of Hallstatt. None of the typed numbers reproduce; the claim they carried — that the full set is the out-of-sample optimum — is false on the current model.
@@ -3211,15 +3284,17 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 ---
 
-### 1.55 A key that is right for a ratio and wrong as an absolute line is recorded, never quoted — and the record says why
+**Also measured:** on the current model the fitter's own cross-validation hook reads 148.8 s for the full set against 113.7 s for the trend anchor alone and 131.1 s with no correction, with three of seven reduced sets better than the full one (34.5 s without Hallstatt) — against the 85 s / 94–307 s / 223 s the website had quoted from a hand-recorded table of an earlier model state.
 
-**Also measured:** the REBOUND leg of the 405-kyr exponent keys its own beat period, 421.6 kyr (Newtonian point masses: no GR, no lunar quadrupole, no asteroids), where the banked series reads 407.3 over the same window and the surfaces say 405.6; the two Newtonian exponents agree, 1.160 vs 1.153, while the real system's is steeper (1.262 ± 0.002 against a pre-registered 1.258); five of the leg's ten keys appear on no surface; the `adjustbox` conversion moved one table of 27 in the PDF.
+### 1.55 A key that is right for a ratio and wrong as an absolute line is recorded, never quoted — and the record says why
 
 **The case (the REBOUND leg of the 405-kyr exponent, 2026-11-28).** The second-integrator record (`data/w5-rebound-cross-check.json`, doc 109 §14) carries ten registry keys; five appear on no surface, and one of them is load-bearing by its absence. The REBOUND run's own g₂ − g₅ beat period at λ = 1 reads 421.6 kyr, not 405: that run is Newtonian point masses (no GR, no Earth–Moon quadrupole, no asteroids — W5's own scope), and GR plus the lunar quadrupole add ~0.1 ″/yr to Earth's apsidal rate, which the Venus–Earth mode g₂ inherits (7.332 against the banked series' 7.439 over the same window) while Jupiter's g₅ agrees to 1e-3 ″/yr. For the comparison with W5 — itself Newton-only — that scope is like for like, and the two agree (1.160 against 1.153 ± 0.002); but the agreement is Newtonian-to-Newtonian: both missing terms scale as M⁴ under solar mass loss (the record's own 1 + 3f rule), so the REAL system's exponent is steeper (first-order prediction 1.258; the engine measures 1.262 ± 0.002, a generator's record since plan 42; the REBOUND full-physics central-difference leg read 1.211, and the real-system exponent became two-source only once both integrators were read through ONE extractor, 1.258 against 1.262 — §1.56; doc 109 §14), and the owner's question "there cannot be two periods" is what surfaced it. As an ABSOLUTE line beside "the 405-kyr cycle" the same number would mislead. So it is keyed, recorded with its scope in the artifact's `physics_scope`, said in doc 109 §14, and quoted nowhere — and the reason is written where a later reader will look before calling the gap an oversight (the commit, the artifact, the doc). The other four unused keys (the g₂ exponent, the step, the span, the agreement flag) exist so the artifact's claims can be checked from the registry, not to be read on a page.
 
 **The rule.** When a record produces numbers of two kinds — a ratio the comparison is about, and absolutes whose scope differs from the surface's — key both, quote only the kind the surface can carry, and state the other's scope and the decision not to quote it in the record itself. A reviewer who checks the five unused keys must find the reason, not a hole. Companion rule from the same review, for the paper's build: a layout change is accepted by measuring it against the previous PDF, not by its rationale — the `adjustbox` conversion of 27 tables moved exactly one (Table 23, blown up to 12.46 pt by `\resizebox`, a quarter over body text), the other 26 were inert, which is why nothing else moved; the rationale alone could not have said so.
 
 ---
+
+**Also measured:** the REBOUND leg of the 405-kyr exponent keys its own beat period, 421.6 kyr (Newtonian point masses: no GR, no lunar quadrupole, no asteroids), where the banked series reads 407.3 over the same window and the surfaces say 405.6; the two Newtonian exponents agree, 1.160 vs 1.153, while the real system's is steeper (1.262 ± 0.002 against a pre-registered 1.258); five of the leg's ten keys appear on no surface; the `adjustbox` conversion moved one table of 27 in the PDF.
 
 ### 1.56 A pre-registered agreement rule that fails is a finding, recorded as such — and diagnosed from the outside in
 
@@ -3588,6 +3663,13 @@ The `test:snapshot` chain also carries:
   distance boost": the Sun ×250 and the Earth–Moon distance ×250 on the
   pre-fix build, measured; fail-proven via `ESSRT_BOOST_PLANT=1`, which
   expects the pre-fix values).
+- **`cross-engine`** (`test/cross-engine.test.mjs`, the Node test that closes
+  the chain) — the recorded BROWSER fixture values ≡ the NODE engine's live
+  outputs for every shared cardinal-point probe: the solstice JDs within a
+  measured few ULP in the era, the year lengths bit-exact (born as a
+  scratchpad one-off that caught nothing three times by luck, promoted to a
+  gate ahead of the Phase 7 extraction whose identity it is; it needs a fresh
+  browser fixture, so `test:snapshot` runs first).
 
 `npm run test:transparency` is the Phase 6 acceptance gate — **green
 (84/84, round-trip bit-exact) since Phase B** and required in CI; red there
@@ -3634,10 +3716,10 @@ points to; each gate's header states its own plant in full):
 
 | variable | gate | what it plants |
 |---|---|---|
-| `ESSRT_CAL_PLANT=1` | `test/browser/calendar-conversion.test.mjs` | one expected calendar golden perturbed |
 | `ESSRT_CHART_EXPORT_PLANT=1/2/3` | `test/browser/chart-export.test.mjs` | the PNG width by one pixel / a caption line / one printed figure number |
 | `ESSRT_BOOST_PLANT=1` | `test/browser/size-boost.test.mjs` | the pre-fix behaviour expected — the Sun's scale 250 and the Earth–Moon distance ×250 at the slider's end (§1.63) |
 | `ESSRT_CLIMATE_FORWARD_PLANT=1` | `test/climate-forward-extrema.test.mjs` | the glacial threshold 4.5 → 4.0 ‰ — the registry's published lists part from the module's (§1.52) |
+| `ESSRT_COMPANIONS_PLANT=1` | `tools/verify/galactic-companions.js` | one companion's longitude shifted 0.01° before the classical-rotation recompute (§1.62) |
 | `ESSRT_CSV_SMOKE_PLANT=1` | `test/csv-window-smoke.test.mjs` | one expected window-CSV row (the full run and the chain's `check:csv-smoke:short` window alike) |
 | `ESSRT_DT_SLOPE_PLANT=1` | `tools/verify/deltat-slope-basis.js` | +0.43 ms/day on the implied ΔT slope (the historical two-bases split) |
 | `ESSRT_GMST_PLANT=1/2/3` | `tools/verify/gmst-of-date.js` | 2″ on the transported non-rotating origin (the IAU 2006 referee row) / 4,500″ on the shipped GMST (the anchor and the convention bound) / the measured rate × (1 + 1e-4) (the sidereal-day rows) (§1.51) |
@@ -3651,6 +3733,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_SCENE_YEARS_PLANT=1` | `tools/verify/scene-year-lengths.js` | the compared sidereal law shifted by 0.1 s (the tolerance is 30 ms) |
 | `ESSRT_TOOLS_PLANT=1` | `test/browser/tools-panels.test.mjs` | one expected panel id renamed |
 | `ESSRT_SURFACE_PLANT=1` | `test/browser/surface-rows.test.mjs` | one row's class (moves) flipped in the measured set |
+| `ESSRT_SURFACE_TIERS_PLANT=1` | `tools/verify/surface-tiers.js` (`check:surface-tiers`) | a one-byte hash mismatch planted on the first raster of the first tier table |
 | `ESSRT_VALUES_PLANT=1` | `tools/docs/export-model-values-package.mjs` | the 16.0.0 offset (167.048°) re-injected on the first plausibility row |
 | `ESSRT_VOCAB_PLANT=1/2` | `tools/check-vocabulary.mjs` | one phantom docs hit (`=1`) / one phantom code hit (`=2`) |
 | `ESSRT_WOBBLE_PLANT=1` | `test/browser/wobble-center.test.mjs` | the tolerances tightened 10,000× |
@@ -3751,13 +3834,13 @@ cause, the Mesoproterozoic 1.8–2.6σ gap to Zhou 2024's precession constants
 being the stated open discrepancy).
 
 **(3) Two-expansions μ-consistency** — the rock-measured long-eccentricity
-period must track 405.6 kyr / μ^1.262 (the engine-measured beat response of
+period must track 405.6 kyr / μ^<!--v:p405MassExponentRealSystem-->1.262<!--/v--> (the engine-measured beat response of
 the REAL system — the 1PN term and the Earth–Moon quadrupole on — a
 generator's record since plan 42 and two-source since plan 44, the second
 integrator agreeing at −0.004 on the record's own extractor, §1.56; the
-Newtonian system's 1.153 is the benchmark, 1/μ the first-order case) under
-the measured solar mass history (currently μ(2.48 Ga) = 1.00 ± 0.054 from the
-record's Kuruman count-bracket inversion on the real system's slope; ± 0.069
+Newtonian system's <!--v:p405MassExponentEngine-->1.153<!--/v--> is the benchmark, 1/μ the first-order case) under
+the measured solar mass history (currently μ(2.48 Ga) = <!--v:muAt2480RealSystem-->1.00<!--/v--> ± <!--v:muAt2480RealSystemSigma-->0.054<!--/v--> from the
+record's Kuruman count-bracket inversion on the real system's slope; ± <!--v:muAt2480FirstOrderSigma-->0.069<!--/v-->
 on the first-order slope, the conservative band).
 
 The former Config-#7 criterion (checks 46–50 of the deleted `verify-laws`,
