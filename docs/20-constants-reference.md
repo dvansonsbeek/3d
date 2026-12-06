@@ -388,7 +388,7 @@ Newtonian plus the derived relativistic supplement:
 <!--v:mercuryPeriAnomalyGrArcsecCy-->42.98<!--/v--> =
 <!--v:mercuryPeriRateWithRelativisticArcsecCy-->572.0<!--/v--> ″/cy
 (design choice A — additive and stated, never folded into a divisor; see
-[doc 13 §1.8](13-perihelion-precession.md)).
+[doc 13 §1.5](13-perihelion-precession.md)).
 
 ## Moon Derived Cycles
 

@@ -10,23 +10,24 @@ status: current
 This document is the perihelion-precession reference: the distinct
 quantities the model computes and displays (ecliptic longitude of date vs
 Earth-frame right ascension), the Earth-frame fluctuation pattern and why
-it averages out, the first-order Laplace–Lagrange physics and its
-measured limitations, and §1.8 — the equatorial-projection account of the
+it averages out, the reference-frame distinction first-order secular
+theory collapses, and §1.5 — the equatorial-projection account of the
 Earth-frame rate for all seven planets (the Earth-frame rate IS that
 projection — one formula, zero fitted constants).
 
 The planet panels show the **chain's** secular-shape attribution (base
 mode / largest companion / remainder with % shares, plus the rate of
 date — read live from the governed element chain via `_chainSecularShape`).
-The first-order Laplace–Lagrange breakdown in this document is the
-educational reference for the underlying physics, not a shipped display.
+The first-order Laplace–Lagrange form appears in this document only as the
+benchmark the chain's rates are read against (§1.1; doc 109 §1), never as
+a shipped display.
 
 ---
 
 ## The Two Coordinates, and the Methods That Compute Them
 
 One perihelion motion appears in two coordinates, and keeping them apart
-is load-bearing for everything below (§1.8 "The two coordinates, kept
+is load-bearing for everything below (§1.5 "The two coordinates, kept
 apart"):
 
 **(a) Ecliptic longitude of date** — what every published perihelion rate
@@ -45,7 +46,7 @@ with ε at the engine year (`eclipticJ2000LongitudeToRaOfDateDeg` — RA of
 date, the frame Earth's own row reads from the scene); the rate form:
 
 - **The projection** (`perihelionFrameBreakdown`, plan 06 R8): the
-  Earth-frame RA rate is §1.8's identity applied to the chain's ecliptic motion
+  Earth-frame RA rate is §1.5's identity applied to the chain's ecliptic motion
   (rate × dα/dλ + ∂α/∂ε·ε̇), evaluated at any year for all seven planets —
   one formula, zero fitted constants. Mercury:
   <!--v:mercuryEarthFrameRa1900-->576.17<!--/v--> ″/cy at 1900,
@@ -82,92 +83,26 @@ so the long-term Earth-frame average equals the ecliptic value.
 
 ## Part 1: The Physics
 
-### 1.1 Secular Perturbation Theory (Laplace-Lagrange Theory)
+### 1.1 The perihelion rates are the chain's elements of date
 
-Perihelion precession is caused by gravitational perturbations from other planets. The **secular** (long-term averaged) precession rate from a single perturber is derived from the Laplace-Lagrange secular perturbation theory.
+Every perihelion rate on every surface — the ecliptic rate of the planet
+panels and the markers, the Earth-frame RA rate of the Planet Info rows —
+is read from the governed element chain: `perihelionFrameBreakdown` projects
+the chain's ecliptic motion of date into the equatorial frame (§1.5), and
+Earth's own perihelion of date is the N-body series' ϖ(t)
+([doc 109](109-model-nbody-engine.md)). The first-order Laplace–Lagrange
+secular solution — the diagonal sum (n_i/4)·ε·α·ᾱ·b₃/₂⁽¹⁾(α) over the
+perturbers, Murray & Dermott §7.4 — is doc 109 §1's quantity (A), the
+≥ 10⁵-yr secular mean the chain's rates are compared against, not a surface:
+no shipped number is computed from it, and its known limits (first order in
+the masses, no resonances, no frame of date, the low-eccentricity failure
+for Venus) are why it is the benchmark and not the model. The frame it
+collapses is §1.2.
 
-**Diagonal A_ii contribution from perturber j** (Murray & Dermott §7.4, eq 7.138):
+### 1.2 Reference Frames: why ecliptic-only L-L fails structurally
 
-```
-dω_i/dt = (n_i/4) × ε × α × ᾱ × b₃/₂⁽¹⁾(α)
-```
-
-Where:
-- `n_i` = mean motion of the perturbed planet (rad/year)
-- `ε` = m_j/M☉ = mass ratio of perturber to Sun
-- `α` = min(a_i, a_j)/max(a_i, a_j) (semi-major axis ratio, always ≤ 1)
-- `ᾱ` = α if j is outer of i (so α × ᾱ = **α²**)
-       1 if j is inner of i (so α × ᾱ = **α**)
-- `b₃/₂⁽¹⁾(α)` = Laplace coefficient (computed via numerical integration)
-
-**Key point:** The same Laplace coefficient `b₃/₂⁽¹⁾(α)` is used for both inner and outer perturbers. The distinction comes from the `α·ᾱ` prefactor, **not** from swapping in `b₃/₂⁽²⁾`. The `b₃/₂⁽²⁾` coefficient appears only in the off-diagonal A_ij terms (secular eigenvector mixing).
-
-The Laplace coefficient is computed using the integral definition (numerical integration, 1000 steps — series expansion is inaccurate for larger α such as Venus's 0.54):
-
-```
-b_s^j(α) = (1/π) × ∫₀^(2π) cos(jψ) / (1 - 2α cos(ψ) + α²)^s dψ
-```
-
-**Numerical values for Mercury's perturbers:**
-
-| Perturber | α      | b₃/₂⁽¹⁾(α) |
-|-----------|--------|------------|
-| Venus     | 0.5352 | 3.036      |
-| Earth     | 0.3871 | 1.576      |
-| Mars      | 0.2541 | 0.864      |
-| Jupiter   | 0.0744 | 0.226      |
-| Saturn    | 0.0406 | 0.122      |
-
-**Reference:** Murray & Dermott (1999), Park et al. (2017)
-
-### 1.2 Eccentricity and Inclination Corrections (Negligible)
-
-For first-order secular theory, eccentricity and inclination corrections are **negligible**: the eccentricity correction contributes ~2% for Mercury (e = 0.206) and the inclination correction ~1% for typical mutual inclinations — within the expected ~4% overestimate of first-order theory vs Park et al. (2017), so they are not included. If higher accuracy were needed: `f(e) ≈ 1 + (1/2)e²`, `g(I) = cos(I_mutual)`; for ≤1% accuracy, full numerical integration of the equations of motion is required (like JPL ephemerides).
-
-### 1.3 Sign Convention
-
-**All diagonal A_ii contributions are prograde (+).** The self-precession rate receives a positive contribution from every perturber, whether inner or outer — this follows directly from `α > 0`, `ᾱ > 0`, and `b₃/₂⁽¹⁾(α) > 0`. (The off-diagonal A_ij term, `−(n_i/4)·ε·α·ᾱ·b₃/₂⁽²⁾(α)`, does carry a negative sign, but it describes eigenvector mixing between planets, not the self-precession rate.)
-
-### 1.5 IMPORTANT: Fundamental Limitations of These Calculations
-
-**First-order Laplace-Lagrange values are APPROXIMATIONS, not precise predictions** — an educational simplification from the 18th-19th century; modern astronomy uses full numerical integration (JPL Development Ephemerides).
-
-| Limitation | Impact | Example |
-|------------|--------|---------|
-| **Ecliptic-frame-only** | Treats the ecliptic as a stable reference, ignoring that the ecliptic itself precesses (general precession p_A ≈ 50.3 ″/yr). See §1.5a. | Saturn ecliptic-retrograde observed but L-L gives prograde |
-| **First-order only** | Neglects terms of order m² in planetary masses | ~4% error for Mercury |
-| **Secular terms only** | Ignores all periodic (short-term) perturbations | Unknown systematic bias |
-| **Low-order in e, i** | Only uses 2nd order in eccentricity/inclination | Poor for high-e orbits |
-| **No indirect effects** | Venus→Earth→Mercury chains ignored | Park includes cross-terms |
-| **No resonances** | Jupiter-Saturn 5:2 resonance not captured | Saturn accuracy ~78% |
-| **Low eccentricity failure** | Theory breaks for near-circular orbits | Venus completely wrong |
-
-From [University of Texas celestial mechanics](https://farside.ph.utexas.edu/teaching/336k/Newtonhtml/node115.html):
-
-| Planet | Observed (″/yr) | Theoretical (″/yr) | Agreement |
-|--------|-----------------|-------------------|-----------|
-| Mercury | 5.75 | 5.50 | Reasonable |
-| **Venus** | **2.04** | **10.75** | **VERY POOR** |
-| Earth | 11.45 | 11.87 | Good |
-| Mars | 16.28 | 17.60 | Reasonable |
-| Jupiter | 6.55 | 7.42 | Reasonable |
-| Saturn | 19.50 | 18.36 | Good |
-
-**Venus is a known failure case** — its low eccentricity makes the perihelion direction extremely sensitive to tiny perturbations, causing first-order theory to give nonsense results.
-
-The L-L values should therefore be read as **illustrative and qualitative** — showing which planets have the largest gravitational influence — not as precise predictions (they may differ from reality by 5-50% depending on the planet). Accurate values need full numerical integration (DE440/DE441), second-order mass corrections (Brouwer-van Woerkom 1950), and higher-degree secular theories.
-
-**References:**
-- [Secular evolution of planetary orbits - UT Austin](https://farside.ph.utexas.edu/teaching/celestial/Celestial/node91.html)
-- [Perihelion Precession of the Planets - UT Austin](https://farside.ph.utexas.edu/teaching/336k/Newtonhtml/node115.html)
-- [Park et al. 2017 - MIT/JPL](https://dspace.mit.edu/handle/1721.1/109312)
-
----
-
-### 1.5a Reference Frames: why ecliptic-only L-L fails structurally
-
-This is the deepest limitation and deserves its own section because it
-explains most of the failure modes in §1.5:
+This is the deepest limitation of first-order secular theory and deserves
+its own section because it explains most of its failure modes:
 
 **L-L is an ecliptic-based theory.** The secular matrix A is derived in a
 single reference plane — traditionally the ecliptic-of-J2000 or the
@@ -220,7 +155,7 @@ The two are related by `ω_ICRF = ω_ecliptic − ω_gen` where
 J2000). This relation is applied as a formula; inside the scene the
 equatorial frame and the star field share the `earth` node's axial-precession
 rotation, so a scene measurement cannot separate "relative to the equinox"
-from "relative to the stars" — see §1.8, "Frames, measured". **The model
+from "relative to the stars" — see §1.5, "Frames, measured". **The model
 treats the ICRF as the stable foundation** — the frame of the chain's
 inertial apsidal periods — and derives the ecliptic rate from it via this relation. That's why the model's ecliptic
 rates match WebGeoCalc directly (both measure the date-frame) while L-L's
@@ -237,17 +172,17 @@ while its secular g₆ is prograde. Long-baseline JPL DE441 integrations
 
 ---
 
-### 1.6 Mercury's advance on the Cycles tab
+### 1.3 Mercury's advance on the Cycles tab
 
 The Cycles tab pairs Mercury's projection excess at the IAU J2000 perihelion
-longitude (§1.8, <!--v:mercuryPeriProjectionExcessJ2000-->42.51<!--/v-->″/cy)
+longitude (§1.5, <!--v:mercuryPeriProjectionExcessJ2000-->42.51<!--/v-->″/cy)
 with the general-relativistic advance derived from the model's own constants
-(<!--v:mercuryPeriAnomalyGrArcsecCy-->42.98<!--/v-->″/cy); §1.8 carries the
+(<!--v:mercuryPeriAnomalyGrArcsecCy-->42.98<!--/v-->″/cy); §1.5 carries the
 measured verdict on the projection.
 
-### 1.7 Historical Context
+### 1.4 Historical Context
 
-Urbain Le Verrier (1859) discovered that Mercury's observed perihelion precession (~575 ″/cy) exceeded Newtonian predictions (~532 ″/cy) by about 43 ″/cy; General Relativity (1915) explained the difference as spacetime curvature near the Sun — one of GR's first experimental confirmations. First-order secular theory **overestimates the Newtonian rate by ~4%** compared to Park et al. (2017) for Mercury (553 vs 532 ″/cy — see §1.2 and §1.5); the model's own value sits within
+Urbain Le Verrier (1859) discovered that Mercury's observed perihelion precession (~575 ″/cy) exceeded Newtonian predictions (~532 ″/cy) by about 43 ″/cy; General Relativity (1915) explained the difference as spacetime curvature near the Sun — one of GR's first experimental confirmations. First-order secular theory **overestimates the Newtonian rate by ~4%** compared to Park et al. (2017) for Mercury (553 vs 532 ″/cy — the benchmark's limits, §1.1); the model's own value sits within
 ~<!--v:mercuryModelVsParkNewtonianDeltaPct-->0.6<!--/v-->%:
 
 | Source | Mercury Newtonian rate |
@@ -258,7 +193,7 @@ Urbain Le Verrier (1859) discovered that Mercury's observed perihelion precessio
 
 **No calibration factors are used** — values are calculated from first principles, with all their inherent limitations (no indirect Venus→Earth→Mercury chains, no higher-order terms, no eccentricity/inclination corrections, short-period terms assumed to average to zero).
 
-### 1.8 The Earth-frame rate is the equatorial projection of the ecliptic advance
+### 1.5 The Earth-frame rate is the equatorial projection of the ecliptic advance
 
 The Earth-frame perihelion rate the model measures (the right ascension of
 the perihelion direction in the scene's equatorial frame — the projection
@@ -359,7 +294,7 @@ date (the N-body series' ϖ of date, <!--v:earthPeriRateEclipticOfDateArcsecCy--
 projects with an excess of <!--v:earthPeriProjectionExcessJ2000-->493.68<!--/v--> ″/cy
 against a GR advance of 3.84. This table is the pre-registered test of the
 statement "the Mercury anomaly is the equatorial projection of the ecliptic
-advance" applied to all planets; its frame wording is §1.8's — the
+advance" applied to all planets; its frame wording is §1.5's — the
 projection account, gate-pinned for all seven planets.
 
 **Frames, measured.** In the scene the equatorial frame (`earth.rotationAxis`)
@@ -367,7 +302,7 @@ and the star field (`zodiac`, a child of the scene — `scene.add(zodiac)` — p
 every frame from `earthPerihelionPrecession1.containerObj`'s world quaternion) share the `earth`
 node's axial-precession rotation, so a perihelion marker's rate is the same relative to the equinox
 and relative to the stars (Mercury: 532 ″/cy for both), whereas physically
-the two differ by the general precession. The "ICRF rate" of §1.5a
+the two differ by the general precession. The "ICRF rate" of §1.2
 (ω_ICRF = ω_ecl − ω_gen) is a formula applied outside the scene. The
 projection slope depends only on λ and ε and is unaffected; the words
 "of date" around it are the open frame decision of the plan.
@@ -440,10 +375,10 @@ long-term g₁ by 0.473 ″/yr — the same physics at the quantity-A level.
 
 For each planet: **WebGeoCalc observed** (JPL/NAIF short-baseline
 1900–2100, the actual observed rate) against **first-order L-L A_ii** (the
-diagonal sum from §1.1) — a window rate against a secular one, so the
-quantity types differ. All in
+first-order diagonal sum, §1.1 — doc 109 §1's quantity A) — a window rate
+against a secular one, so the quantity types differ. All in
 ″/century. A planet's apsidal period is the chain's 1,296,000/g and its
-present-epoch rates are the §1.8 table above; Earth's is the N-body series'
+present-epoch rates are the §1.5 table above; Earth's is the N-body series'
 perihelion-of-date rate.
 
 | Planet | WebGeoCalc observed | First-order A_ii | Notes |
@@ -460,10 +395,10 @@ perihelion-of-date rate.
 First-order L-L is a reasonable approximation for Mercury and Mars but
 fails significantly for every other planet — structural failures of
 first-order theory (missing off-diagonal coupling, resonances, the frame
-collapse of §1.5a), not implementation bugs. The model's own planet
+collapse of §1.2), not implementation bugs. The model's own planet
 positions are the N-body chain's, compared against JPL by the generator
 `tools/verify/measure-rms-by-epoch.js --write` (the recorded
-`data/chain-vs-jpl-rms.json`, its freshness gated by `check:artifacts`); its window apsidal rates are the §1.8
+`data/chain-vs-jpl-rms.json`, its freshness gated by `check:artifacts`); its window apsidal rates are the §1.5
 table above, read on the same stencil as WebGeoCalc's. The
 per-planet dominances follow the α·ᾱ weighting (Jupiter ~83 % of Mars's
 rate; Venus ~52 % of Mercury's; Jupiter↔Saturn ~98 % of each other's
@@ -473,7 +408,7 @@ why Earth out-contributes Saturn for Mars).
 Mercury's Newtonian shortfall is the famous case: the L-L sum (~553) plus
 higher-order Newtonian terms leaves the ~43 ″/cy that GR supplies —
 historically the most celebrated mismatch in celestial mechanics, and the
-subject of §1.8's projection analysis and transit test.
+subject of §1.5's projection analysis and transit test.
 
 ---
 

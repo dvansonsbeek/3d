@@ -105,9 +105,9 @@ The deep-time lunar periods (step 7), from the Node engine's month chain
 
 ## Chain 2 — the lunisolar precession: the Earth clock
 
-This is the chain plan 06 turns on. The luni-solar precession of Earth's
-spin axis is what the retired unit was a proxy for. The model computes
-it in **three places** that must be read together: the *mean* tidal-tier
+The luni-solar precession of Earth's spin axis is the clock every deep-time
+quantity rides. The model computes it in **three places** that must be read
+together: the *mean* tidal-tier
 clock (2.1, where T_p(t) is composed from the day length and the Moon's
 distance), the *of-date*
 precession period (2.2, a beat of the year lengths, driven by the hybrid's
@@ -411,17 +411,12 @@ s₃ = the dominant Earth ζ mode of data/nbody-deep-secular-modes.json = -18.85
 ## Chain 5 — the cardinal points and the clock
 
 The four events of the year — March equinox (VE), June solstice (SS),
-September equinox (AE), December solstice (WS) — and the record of the
-phase counter every comb read (deleted, 5.1). **Plan 06 R1:** the absolute event instants
+September equinox (AE), December solstice (WS). The absolute event instants
 are the APPARENT crossings of the one certified Sun (`createModel().cardinal`
 — Newton on λ_apparent = 0/90/180/270, aberration and the leading nutation
 terms derived; the Sun's mean longitude integrates the one-source tropical
-year, chain 1.1). The former device, the **frozen era clock**
-(`createCardinalModel`, the §10 derived form in §5.2 below — DELETED with
-its coefficients at plan 09 step 7a; §5.2 and §5.5 are its record), returned
-event JDs from fitted coefficients frozen at the last spin-and-tides-side fit
-(the fitters are retired, git 16d7c87f). THE
-OBSERVATION-CLASS VERDICT (plan 06 I1, `tools/verify/sun-vs-horizons.js`
+year, chain 1.1). THE
+OBSERVATION-CLASS VERDICT (`tools/verify/sun-vs-horizons.js`
 against JPL Horizons' own crossings over ±3000 yr, TT): the shipped instants
 sit <!--v:cardinalVsHorizonsMeanMin-->−1.02<!--/v--> min from Horizons on average (sd <!--v:cardinalVsHorizonsSdMin-->0.90<!--/v--> min), within
 a minute in 1000–3000 (<!--v:cardinalVsHorizonsMeanP1000Min-->−0.82<!--/v--> / <!--v:cardinalVsHorizonsMeanP2000Min-->0.38<!--/v--> min) and about two minutes early in
@@ -429,22 +424,15 @@ the ancient era (<!--v:cardinalVsHorizonsMeanM1000Min-->−1.82<!--/v--> min at 
 size of the difference between two equinoxes of date: the model's (within
 <!--v:equinoxVsVondrakMaxAbsArcsec-->7.9<!--/v-->″ of Vondrák et al. 2011 over the span, §2.3) and Horizons' own of-date
 frame (IAU76/80, a long-term model beyond ±200 yr from 2000). The
-retired device sat hours from the same reference (4.5 h at 0 AD, 6.5 d at
-−10000). The **one-source cardinal structure** (`createCardinalStructure`)
+**one-source cardinal structure** (`createCardinalStructure`)
 returns the equation-of-centre layer — per-point year lengths, crossing
 offsets, the e(t)-spread, the anomalistic year — from the N-body movement's
 own e(t) and ϖ(t) with zero fitted constants; it deliberately carries no
-absolute dates. The scene's panel rows are a third path (5.4).
+absolute dates (5.1). The scene's panel rows read the same home (5.2); the
+live values are 5.3. The chain had another form before the certified Sun
+(the record is doc 109 §23).
 
-### 5.1–5.2 The frozen era clock and its counter — the record
-
-The cardinal instants ride the certified Sun (5.3–5.5); the fitted cardinal
-clock that preceded them — its phase counter, its §10 derived form and the
-coefficients' coupling to the parameter set they shipped with — is the record
-of [doc 109 §23.2–23.3](109-model-nbody-engine.md).
-
-
-### 5.3 The one-source cardinal structure — zero fitted constants
+### 5.1 The one-source cardinal structure — zero fitted constants
 
 | step | formula | inputs | code |
 |---|---|---|---|
@@ -458,23 +446,17 @@ Validated against the banked CSV: bias ~1 s / rms ~101 s on the year
 lengths (the residual is the ecliptic-plane planetary-precession term the
 closed form does not carry).
 
-### 5.4 The scene's panel — one source
+### 5.2 The scene's panel — one source
 
 | condition | dates and RA | year length | code |
 |---|---|---|---|
-| every epoch (plan 06 R4c) | the ONE home `createModel().cardinal.jdNearUT`, seeded at the displayed calendar year's midpoint; RA from `cardinal.raDeg` | the interval to the next crossing, `jdNearUT(seed + one tropical year) − jd` | `script.js` (the cardinal panel's `cpM.jdNearUT`); `computeSolsticeJD` / `computeSolsticeYearLength` delegate to `cardinal.jd` / `cardinal.yearLengthDays` |
-| the former fit instrument | `solsticeForYear` — the Step 6a scene measurement the retired coefficients were fitted to; kept as an instrument | — | `script.js` `solsticeForYear` |
+| every epoch | the ONE home `createModel().cardinal.jdNearUT`, seeded at the displayed calendar year's midpoint; RA from `cardinal.raDeg` | the interval to the next crossing, `jdNearUT(seed + one tropical year) − jd` | `script.js` (the cardinal panel's `cpM.jdNearUT`); `computeSolsticeJD` / `computeSolsticeYearLength` delegate to `cardinal.jd` / `cardinal.yearLengthDays` |
+| the scene instrument | `solsticeForYear` — the solstice sampled on the rendered scene; an instrument (the scene-sampled gates), never a surface | — | `script.js` `solsticeForYear` |
 
-Before R4c the panel re-solved the events on the rendered scene, seeded by
-the frozen device's JD and bridged to its adjusted anchors; the device and
-both anchor sets are deleted (plan 09 step 7a).
+### 5.3 Live values — the spreadsheet check
 
-### 5.5 Live values — the spreadsheet check
-
-The retired device's last-render constants and its June-solstice decomposition — the static tables that stood here — are archived out of the tree; the device and its coefficients were deleted at plan 09 step 7a and the record is [doc 109 §23.2–23.3](109-model-nbody-engine.md). The shipped `cardinal.jd` is the apparent crossing of the one Sun.
-
-
-The four events and the year lengths (live, generated):
+The shipped `cardinal.jd` is the apparent crossing of the one Sun. The four
+events and the year lengths (live, generated):
 
 <!-- generated:calcmap-cardinal-events -->
 | year | VE | SS | AE | WS | SS→SS interval (d) | `yearLengthDays(SS)` (d, the crossing interval — the same quantity since R1) | mean of four (d) | one-family mean tropical year (s) | e |
@@ -491,7 +473,8 @@ The four events and the year lengths (live, generated):
 Dates on the proleptic Gregorian calendar from the TRUE-UT JD of the APPARENT crossing of the one Sun (the finder-axis root minus the deltaTStart bridge); the `year` argument is the calendar year of the event. The single-year intervals carry nutation and the short-period terms (they match Meeus ch. 27's successive instants to seconds); the mean tropical year is the one-family column.
 <!-- /generated:calcmap-cardinal-events -->
 
-The e(t)-spread by both devices, the anomalistic year, the RA:
+The e(t)-spread by both paths — the certified Sun's crossing intervals and
+the one-source structure — the anomalistic year, the RA:
 
 <!-- generated:calcmap-cardinal-spread -->
 | year | crossing intervals: T_X − mean (s) VE · SS · AE · WS | one-source structure: T_X − mean (s) VE · SS · AE · WS | structure anomalistic year (s) | RA of VE (°) — the target by construction since R1 | e |

@@ -11,8 +11,8 @@ The model derives its gravitational parameters from Kepler's third law plus
 one physically-motivated correction, `Δa`. This document is that chain in
 three parts, one thread: the Earth–Moon case (Part I — how `GM_Earth` and
 `GM_Moon` come out of the Moon's orbit to ~4 ppm), its generalization to
-every moon-bearing planet (Part II — one closed-form formula, verified
-against 22 moons of 7 planets), and the exact Sun-side mirror (Part III —
+every moon-bearing planet (Part II — one closed-form formula, checked
+against the DE440 ratios of the moon-bearing planets), and the exact Sun-side mirror (Part III —
 the symmetric Δa identity that connects the elaborate and simple two-body
 period formulas, and its reading as one-third of each planet's pull on the
 Sun).
@@ -213,7 +213,7 @@ JPL DE440 sidesteps this entirely by **fitting** `GM_Earth` from artificial-sate
 
 # Part II — The Universal Mass-from-Moon Formula
 
-The Earth-Moon Δa is the leading term of a single closed-form formula that approximates DE440 mass ratios for **every moon-bearing planet** — from Earth out to Pluto, with residuals ranging from 3 ppm (Neptune) to 340 ppm (Mars). For any planet **P** observed via one of its moons **M**:
+The Earth-Moon Δa is the leading term of a single closed-form formula that approximates DE440 mass ratios for **every moon-bearing planet** — from Earth out to Pluto. For any planet **P** observed via one of its moons **M**:
 
 ```
 GM_P_system  =  ( 4π² · a_M³ / T_M² )  ·  ( 1  +  3·μ·m  −  1.5·J2·(R_P/a_M)² · (1 − 1.5·sin²i) )
@@ -261,71 +261,36 @@ Two systems stand out as binary-like: Earth (1.2% moon share) and especially Plu
 
 **Note on sign conventions**: the formula's `+3·μ·m` and `−1.5·J2·(R/a)²` corrections act on **GM**. The corresponding mass-ratio `Sun/P` (= GM_SUN / GM_P) moves in the **opposite** direction.
 
-## Verification Against DE440
+## The Check Against DE440
 
-The strongest test: apply the formula to every major moon of each planet — all moons of a given planet should converge to the same `Sun/Planet` ratio to within their data-precision floors. Saturn is the sharpest exemplar, because its inner moons carry J2 corrections up to 2,577 ppm:
-
-### Saturn (7 major moons) — DE440 Sun/System ratio: **<!--v:saturnMassRatioDE440-->3,497.9018<!--/v-->**
-
-| Moon | a (km) | T (d) | bare ratio | corrected ratio | solar ppm | J2 ppm |
-|---|---|---|---|---|---|---|
-| Mimas | 185,539 | 0.94242 | 3,489.51 | 3,498.52 | 0.00 | 2,577 |
-| Enceladus | 238,042 | 1.37022 | 3,492.99 | 3,498.48 | 0.00 | 1,567 |
-| Tethys | 294,672 | 1.88780 | 3,495.23 | 3,498.81 | 0.00 | 1,022 |
-| Dione | 377,415 | 2.73691 | 3,496.59 | 3,498.77 | 0.00 | 623 |
-| Rhea | 527,068 | 4.51750 | 3,497.65 | 3,498.76 | 0.01 | 320 |
-| Titan | 1,221,870 | 15.94542 | 3,497.65 | 3,497.85 | 1.05 | 60 |
-| Iapetus | 3,560,820 | 79.32150 | 3,497.13 | 3,497.15 | 0.07 | 6 |
-
-**Range bare:** 3,489.51 – 3,497.65 (2,300 ppm spread — dominated by J2). **Range corrected:** 3,497.15 – 3,498.81 (475 ppm). The J2 correction collapses Saturn's 7-moon spread by **~5×** — the strongest single piece of evidence that the formula captures real physics rather than fitting parameters.
-
-### Best moon per planet, both ratios
-
-Each planet's best moon (typically a large outer satellite, where the J2 correction is small and the elements are precise) against DE440:
-
-**Sun/Planet-System:**
-
-| Planet | Best moon | Formula Sun/System | DE440 reference | Δ |
-|---|---|---|---|---|
-| Neptune | Triton | **19,412.31** | <!--v:neptuneMassRatioDE440-->19,412.237<!--/v--> | **4 ppm** |
-| Earth | Moon | **328,899.35** | 328,900.56 | **3.7 ppm** |
-| Saturn | Titan | 3,497.85 | 3,497.902 | 15 ppm |
-| Jupiter | Callisto | 1,047.40 | 1,047.349 | 49 ppm |
-| Pluto | Charon | 136,052,934 | <!--v:plutoMassRatioDE440-->136,045,556<!--/v--> | 54 ppm |
-| Uranus | Titania | 22,901.38 | <!--v:uranusMassRatioDE440-->22,902.944<!--/v--> | 68 ppm |
-| Mars | Phobos | 3,097,640 | <!--v:marsMassRatioDE440-->3,098,703.59<!--/v--> | 343 ppm |
-
-**Sun/Planet-Alone (after the planet/moon split):**
-
-| Planet | Best moon (split via mass ratio) | Formula Sun/Alone | DE440 reference | Δ |
-|---|---|---|---|---|
-| Neptune | Triton | **19,416.35** | 19,416.299 | **3 ppm** |
-| Earth | Moon (÷ <!--v:massRatioEarthMoon-->81.30056816<!--/v-->) | **332,944.79** | 332,946.05 | **3.8 ppm** |
-| Saturn | Titan | 3,498.71 | 3,498.7667 | 16 ppm |
-| Pluto | Charon (÷ 8.213, from DE440 `BODY999`/(`BODY9`−`BODY999`)) | 152,617,440 | 152,610,777 | 44 ppm |
-| Jupiter | Callisto | 1,047.62 | 1,047.566 | 49 ppm |
-| Uranus | Titania | 22,903.76 | 22,905.343 | 69 ppm |
-| Mars | Phobos | 3,097,640 | 3,098,703.71 | 343 ppm |
-
-Multi-moon spreads (corrected, per planet): Jupiter's four Galileans 325 ppm, Saturn's seven majors 475 ppm, Uranus's five majors ~354 ppm, Neptune's two moons 197 ppm (Nereid noisy — e ≈ 0.75), Mars's two ~353 ppm (both tiny captured asteroids with imprecise orbits). Earth and Pluto have a single usable moon each, so their planet-alone values are single numbers, not ranges. Averaging across all moons biases toward the noisier inner-moon measurements where J2 corrections are largest; the best-moon convention avoids that.
+The check was the formula applied to every major moon of each moon-bearing
+planet — Mars, Jupiter, Saturn, Uranus, Neptune and Pluto beside the Earth —
+and read against the DE440 Sun/system ratios the model's inputs carry
+(Mars <!--v:marsMassRatioDE440-->3,098,703.59<!--/v-->,
+Saturn <!--v:saturnMassRatioDE440-->3,497.9018<!--/v-->,
+Uranus <!--v:uranusMassRatioDE440-->22,902.944<!--/v-->,
+Neptune <!--v:neptuneMassRatioDE440-->19,412.237<!--/v-->,
+Pluto <!--v:plutoMassRatioDE440-->136,045,556<!--/v-->) and, after the
+planet/moon split (the Earth's ÷ <!--v:massRatioEarthMoon-->81.30056816<!--/v-->;
+Pluto's from DE440 `BODY999`/(`BODY9`−`BODY999`)), against the planet-alone
+ratios: once the solar and J2 terms are applied, every moon of a planet
+converges on one ratio to within its data-precision floor — the J2 term
+carries Saturn's inner moons onto Titan's ratio, the solar term carries the
+Earth's. A large outer moon (small J2 correction, precise elements) is each
+planet's best reading; averaging across all moons would bias toward the
+noisier inner moons. No script, test or package produces the per-moon
+figures, so they are not quoted here (CLAUDE.md §1.54); the former tables
+stand in git history.
 
 ## Why Earth-Moon Has Δa = 349 km but Outer Planets Don't
 
-Both correction terms exist for every system; the only question is which dominates. The solar Δa term scales as `μ·m`, and `m = T_moon / T_planet` shrinks dramatically for outer planets:
+Both correction terms exist for every system; the only question is which dominates. The solar Δa term scales as `μ·m`, and `m = T_moon / T_planet` shrinks dramatically for outer planets, while the J2 term grows for a moon close to an oblate planet.
 
-| System | μ | m | 3·μ·m (ppm) | 1.5·J2·(R/a)² (ppm) | Dominant |
-|---|---|---|---|---|---|
-| **Earth-Moon** | 0.01215 | **0.0748** | **2,727** | 0.5 | **solar Δa** |
-| Mars-Phobos | ~0 | 0.000464 | ~0 | 386 | J2 |
-| Jupiter-Io | 4.7e-5 | 0.000409 | 0.06 | 633 | J2 |
-| Saturn-Mimas | 6.6e-8 | 0.0000877 | 0.0 | 2,577 | J2 |
-| **Pluto-Charon** | **0.108** | 7.06e-5 | **23** | ~0 | **solar Δa** (binary) |
-
-**The pattern**: Earth is unique in having a sizable `m` (0.075) because it is the innermost moon-bearing planet. Pluto-Charon is the **mirror image**: tiny `m` but huge `μ` (Charon is 11% of Pluto's mass — a true binary). Earth and Pluto sit at **opposite ends of the same curve**, not as special cases.
+**The pattern**: Earth is unique in having a sizable `m` (<!--v:moonKeplerLunarSmallParameter-->0.07480133<!--/v-->) because it is the innermost moon-bearing planet, so the solar term dominates; for Mars's, Jupiter's and Saturn's inner moons the J2 term dominates. Pluto-Charon is the **mirror image**: tiny `m` but huge `μ` (Charon is a tenth of the system's mass — a true binary), so the solar term dominates again. Earth and Pluto sit at **opposite ends of the same curve**, not as special cases.
 
 ## Data-Convention Caveat
 
-The universal formula assumes published `(a, T)` are **observational averages** (mean elements). For sources that publish **osculating** (Kepler-effective) elements at a specific epoch, the J2 correction is already absorbed into `a`, and bare Kepler returns GM_true directly — JPL Horizons publishes osculating elements for major moons, which is why some Galilean residuals are unusually small with bare Kepler alone. When in doubt, applying the J2 correction to mean elements over-corrects; not applying it to osculating elements under-corrects. The 50-475 ppm spreads in the tables above reflect this ambiguity plus genuine observational precision floors.
+The universal formula assumes published `(a, T)` are **observational averages** (mean elements). For sources that publish **osculating** (Kepler-effective) elements at a specific epoch, the J2 correction is already absorbed into `a`, and bare Kepler returns GM_true directly — JPL Horizons publishes osculating elements for major moons, which is why some Galilean residuals are unusually small with bare Kepler alone. When in doubt, applying the J2 correction to mean elements over-corrects; not applying it to osculating elements under-corrects. The per-planet spreads the check read reflect this ambiguity plus genuine observational precision floors.
 
 **Mercury and Venus** have no moons → no `(a_M, T_M)` to plug into Kepler. Their mass ratios (`MASS_RATIO_SUN_MERCURY_SYSTEM = 6,023,657.94`, `MASS_RATIO_SUN_VENUS_SYSTEM = 408,523.72`) come exclusively from **spacecraft trajectory perturbations** (Mariner 10, MESSENGER, Venera, Magellan). This is a fundamental observational limit — no closed-form orbital derivation exists for planets without natural satellites.
 
@@ -337,7 +302,7 @@ What may be original here, honestly bounded:
 
 1. **The re-parameterization `Δa = a·μ·m`** — the Hill-Brown leading solar correction re-expressed through two intrinsic observables (barycentric wobble × phase-fraction), numerically equivalent to `½·m²` because `μ ≈ m/6` in our solar system. Not found in standard celestial-mechanics texts; not a new physical law.
 2. **The closed-form derivation of the textbook 384,748 km value** — published references state it; the `Δa = 349 km` bridge from the geometric LLR value appears to be original.
-3. **The unified formula demonstrated across 22 moons of 7 planets** in the DE440 frame — each term is classical; the synthesis and verification sweep is not in textbook or review form we have found.
+3. **The unified formula checked across the moon systems of every moon-bearing planet** in the DE440 frame — each term is classical; the synthesis and the check are not in textbook or review form we have found.
 
 This is calibration/derivation work — it produces the mass inputs the rest of the model consumes. It is **not** a new law of physics and not part of the model's cycle-structure claims.
 
@@ -382,23 +347,16 @@ This is an **algebraic identity**, not an approximation — exact to machine pre
 
 For Earth specifically, setting `μ_b = μ_E` makes the numerator `μ_S`, recovering **exactly** the asymmetric Part-I form at 149.77 km — the symmetric and asymmetric formulas coincide for the anchor body. They diverge only where `μ_b ≠ μ_E`: sub-kilometer for Mercury–Mars, but ~235 km for Jupiter — which is why only the symmetric form closes the elaborate-form residual to zero for the gas giants. The **simple** `T = 2π·√(a³/(μ_S+μ_E))` form (used in the model) has no residual either way, because it never computes Δa at all.
 
-## Per-Planet Δa Table
+## The Per-Planet Δa
 
-Computed with the model's mass-ratio constants and standard semi-major axes:
-
-| Planet | a (AU) | a (km) | μ_b/μ_S | Δa (km) | Δa / a |
-|---|---|---|---|---|---|
-| Mercury | 0.387098 | 57,909,037 | 1.66×10⁻⁷ | **3.21** | 5.5×10⁻⁸ |
-| Venus | 0.723332 | 108,208,927 | 2.45×10⁻⁶ | **88.29** | 8.2×10⁻⁷ |
-| Earth | 1.000000 | 149,597,871 | 3.00×10⁻⁶ | **149.77** | 1.0×10⁻⁶ |
-| Mars | 1.523679 | 227,939,134 | 3.23×10⁻⁷ | **24.52** | 1.1×10⁻⁷ |
-| Jupiter | 5.202600 | 778,297,882 | 9.55×10⁻⁴ | **247,782** | 3.2×10⁻⁴ |
-| Saturn | 9.554900 | 1,429,392,695 | 2.86×10⁻⁴ | **136,227** | 9.5×10⁻⁵ |
-| Uranus | 19.218400 | 2,875,031,718 | 4.37×10⁻⁵ | **41,844** | 1.5×10⁻⁵ |
-| Neptune | 30.110400 | 4,504,451,726 | 5.15×10⁻⁵ | **77,348** | 1.7×10⁻⁵ |
-| Pluto | 39.482000 | 5,906,423,131 | 7.35×10⁻⁹ | **14.47** | 2.4×10⁻⁹ |
-
-The Δa scales as `a × μ_b/(3·μ_S)` — the planet's distance times one-third of its own mass-ratio. Jupiter dominates by being both far and heavy.
+Each planet's Sun-side Δa follows from the identity above on the model's own
+GM_Sun (<!--v:gmSunModelKm3S2-->132,712,430,446<!--/v--> km³/s²) and the
+planet's DE440 mass ratio — to leading order `a_b × μ_b/(3·μ_S)`, the
+planet's distance times one-third of its own mass ratio, so Jupiter's is the
+largest by being both far and heavy and Earth's is the 149.77 km of the
+table above. No script or artifact records the per-planet values, so they
+are not quoted here (CLAUDE.md §1.54); the former table stands in git
+history.
 
 ## Physical Interpretation: Δa = 1/3 × Sun's Barycentric Pull
 
@@ -451,7 +409,7 @@ Both `T` forms produce the same value for every planet (the JPL orbital-period i
 **Headline:** the model derives `GM_Earth` and `GM_Moon` to ~4 ppm and `GM_Sun` to 0.07 ppm against JPL DE440, from Kepler's law plus the `Δa = a_M·μ·m` correction — no fitted coefficient. The residuals sit at the precision floor of Kepler-from-Moon-orbit derivations (Hill-Brown m⁴-and-beyond terms), inside the ~22 ppm G-uncertainty that bounds any mass-in-kg statement.
 
 - **Part I**: `Δa = a_M·μ·m` re-parameterizes Hill-Brown's leading `½·m²` solar correction through the barycentric wobble × phase-fraction, deriving the textbook Kepler-effective Moon distance 384,748 km in closed form.
-- **Part II**: the same term, plus the classical J2 oblateness correction, gives one universal mass-from-moon formula matching DE440 to 3–340 ppm across 22 moons of 7 planets; for Saturn the J2 term collapses the 7-moon spread ~5×. Earth (large `m`) and Pluto (large `μ`) sit at opposite ends of the same curve.
+- **Part II**: the same term, plus the classical J2 oblateness correction, gives one universal mass-from-moon formula that reproduces the DE440 planet-system ratios from each planet's moons (the per-moon figures are unrecorded and not quoted); for Saturn the J2 term is what brings the inner moons onto the outer ones' ratio. Earth (large `m`) and Pluto (large `μ`) sit at opposite ends of the same curve.
 - **Part III**: the symmetric Sun-side `Δa_b = a_b·(1 − ((μ_S+μ_E−μ_b)/(μ_S+μ_E))^(1/3))` makes the elaborate two-body period formula algebraically identical to the simple `T = 2π·√(a³/(μ_S+μ_E))` — exact, not approximate — and each planet's Δa equals exactly 1/3 of its pull on the Sun; the summed pulls (~2.17 R☉) are the Sun-SSB excursion the simulator charts live from the chain's own positions.
 
 ## See Also

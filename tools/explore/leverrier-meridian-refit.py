@@ -8,7 +8,7 @@ arXiv:1104.0548, "On the first determination of Mercury's perihelion advance"
 (Table, §2). Each row: coefficients of δε, δn, δe0, δπ0, δe′, δπ′; the
 observed-minus-computed APPARENT GEOCENTRIC LONGITUDE (″); the weight.
 
-Why it is here (doc 13 §1.8, plan IP-mercury-anomaly-projection T3): the
+Why it is here (doc 13 §1.5, plan IP-mercury-anomaly-projection T3): the
 question was whether Mercury's "missing advance" could be an equatorial
 projection artefact of the observers' chain. These equations are formed in
 ecliptic LONGITUDE — positions were converted from RA/Dec of date to longitude

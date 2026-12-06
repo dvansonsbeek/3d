@@ -118,7 +118,7 @@ function predictiveMachinery() {
     return (((d + 540) % 360) - 180) * 3600;   // ° per century → ″/cy
   };
   // The Earth-frame RA rate of a planet's perihelion motion IS the equatorial
-  // projection of the chain motion (doc 13 §1.8; twin: src/script.js
+  // projection of the chain motion (doc 13 §1.5; twin: src/script.js
   // perihelionFrameBreakdown, identical ops):
   //   α̇ = rate_ecl · dα/dλ(λ, ε) + ∂α/∂ε(λ, ε) · ε̇
   // λ the chain's perihelion longitude of date, ε the published one-source ε
@@ -137,7 +137,7 @@ function predictiveMachinery() {
   // of date is <p>PeriRateNowArcsecCy. Browser twin: src/script.js
   // perihelionFrameBreakdown, identical ops.
   const chainBaseline = (planet) => chainWindowNewton(planet);
-  // The projection terms of the chain motion at year y (doc 13 §1.8
+  // The projection terms of the chain motion at year y (doc 13 §1.5
   // "projection excess + obliquity-rate term"): the Earth-frame rate minus
   // the sidereal rate. Its extremes over one secular perihelion period (the
   // `<p>FluctuationMin/Max` keys) are a property of the projection — λ
@@ -3158,7 +3158,7 @@ export const VALUES = {
   // ── Fluctuation ranges + geocentric chain (11-2af) ──────────────────────
   // The per-planet "fluctuation" range is the range of the PROJECTION TERMS of
   // the chain motion (predictiveMachinery.chainFluct: projection excess +
-  // obliquity-rate term, doc 13 §1.8) over one perihelion cycle centred on
+  // obliquity-rate term, doc 13 §1.5) over one perihelion cycle centred on
   // J2000 — a property of the perihelion's longitude against the equinox, ε
   // from the published one-source movement. Mercury's extremes are refined to
   // the year. Earth's row stays the ERD form (×360,000, browser form).
@@ -3251,7 +3251,7 @@ export const VALUES = {
         unit: '″/cy',
       },
     };
-    // FRAME NOTE (doc 13 §1.8). Two coordinates carry a perihelion rate:
+    // FRAME NOTE (doc 13 §1.5). Two coordinates carry a perihelion rate:
     //   (a) ecliptic longitude — what observers publish (sidereal: the chain's
     //       Newtonian baseline `<p>ModelBaseline`; of date: + p_A);
     //   (b) right ascension in the scene's equator, which co-moves with its
@@ -3299,7 +3299,7 @@ export const VALUES = {
     // Newtonian rate" and builds the published identity on it — newton + the
     // 1PN supplement = the total era window, all three read from the SAME
     // window, so the sum is exact by construction (gr − newton). Projecting the
-    // 1PN-inclusive rate would count the 43″ twice (doc 13 §1.8). The model's
+    // 1PN-inclusive rate would count the 43″ twice (doc 13 §1.5). The model's
     // TOTAL rate of date is <p>PeriRateNowArcsecCy.
     const eclRate = (p) => chainWindowNewton(p);
     const grAdvance = (p) => {   // ″/cy, 6π GM_sun / (c² a (1 − e²)) per orbit × orbits per century
@@ -3351,16 +3351,16 @@ export const VALUES = {
       get: () => grAdvance('mercury') - mercuryProjExcessJ2000(),
       render: (v) => Number(v).toFixed(2),
       unit: '″/cy',
-      note: 'how far the equatorial projection of the Newtonian ecliptic rate falls SHORT of the relativistic advance — the residual that closed the projection reading (doc 13 §1.8); positive = the projection is too small',
+      note: 'how far the equatorial projection of the Newtonian ecliptic rate falls SHORT of the relativistic advance — the residual that closed the projection reading (doc 13 §1.5); positive = the projection is too small',
     };
     out.mercuryProjectionVsGrDeltaPct = {
       get: () => (grAdvance('mercury') - mercuryProjExcessJ2000()) / grAdvance('mercury') * 100,
       render: (v) => Number(v).toFixed(1),
       unit: '%',
-      note: 'the same residual as a fraction of the relativistic advance — the agreement level of the closed projection reading, not an exact identity (doc 13 §1.8)',
+      note: 'the same residual as a fraction of the relativistic advance — the agreement level of the closed projection reading, not an exact identity (doc 13 §1.5)',
     };
     // The model's Newtonian rate against Park 2017's Newtonian subtotal
-    // (575.31 ICRF − the GR advance): doc 13 §1.7's agreement figure, derived
+    // (575.31 ICRF − the GR advance): doc 13 §1.4's agreement figure, derived
     // so it tracks the chain (~0.6 % on the chain's Newtonian era window).
     out.mercuryModelVsParkNewtonianDeltaPct = {
       get: () => {
@@ -3369,7 +3369,7 @@ export const VALUES = {
       },
       render: (v) => Number(v).toFixed(1),
       unit: '%',
-      note: 'the chain’s Newtonian era window vs Park 2017 minus the derived GR advance (<mercuryNewtonianModern>) — doc 13 §1.7',
+      note: 'the chain’s Newtonian era window vs Park 2017 minus the derived GR advance (<mercuryNewtonianModern>) — doc 13 §1.4',
     };
     // Earth's perihelion-of-date rate is the one-family beat.
     const earthOfDateArcsecCy = () => 1296000 * 100 / oneYL().perihelionPrecessionYearsAtYear(2000);
@@ -3380,7 +3380,7 @@ export const VALUES = {
       out[`mercuryEarthFrameRa${y}`] = { get: () => pm().totalPrecession(y, 'mercury'), render: (v) => thousands(v, 2), unit: '″/cy', note: 'Earth-frame RA rate (scene equator co-moving with its stars); not an observable' };
       out[`mercuryEarthFrameExcess${y}`] = { get: () => pm().fluct(y, 'mercury'), render: (v) => thousands(v, 2), unit: '″/cy', note: 'Earth-frame RA rate minus the chain’s Newtonian baseline' };
     }
-    // Ecliptic longitude OF DATE (frame a), both reduction systems — doc 13 §1.8 / tools/explore/mercury-perihelion-frames.mjs
+    // Ecliptic longitude OF DATE (frame a), both reduction systems — doc 13 §1.5 / tools/explore/mercury-perihelion-frames.mjs
     out.generalPrecessionNewcombArcsecCy = { get: () => astro.knownValues.generalPrecessionNewcombArcsecCy, render: (v) => thousands(v, 3), unit: '″/cy', note: 'Newcomb general precession used in the Le Verrier→Clemence reductions — citation' };
     out.mercuryLonOfDateModel = { get: () => chainWindowGr('mercury') + 100 * astro.earthOrbital.generalPrecessionJ2000_arcsecPerYr, render: (v) => thousands(v, 2), unit: '″/cy', note: 'the chain’s 1800–2100 window rate (1PN) + IAU 2006 p_A — the model in frame (a), modern system' };
     out.mercuryLonOfDateModelClassical = { get: () => chainWindowGr('mercury') + astro.knownValues.generalPrecessionNewcombArcsecCy, render: (v) => thousands(v, 2), unit: '″/cy', note: 'the chain’s window rate + Newcomb p_A — the model in frame (a), classical system' };
