@@ -95,24 +95,34 @@ Note: `pivotObj` and `rotationAxis` are **siblings** under `orbitObj`, not top-l
 
 | Component | Purpose | How Updated |
 |-----------|---------|-------------|
-| **containerObj** | Orbital plane orientation (tilt) | `rotation.x`, `rotation.z` set from ascending node + inclination |
-| **orbitObj** | Angular position in orbit | `rotation.y = speed × pos - startPos` every frame |
-| **pivotObj** | Radial position (distance from focus) | `position.set(x, 0, z)` for elliptical orbits |
-| **rotationAxis** | Axial tilt and daily spin | `rotation.z` = axial tilt, `rotation.y` = day rotation |
+| **containerObj** | Orbital plane orientation (tilt) | `createPlanet` sets it ONCE from `orbitTilta/b`; the Earth frame, the sun plane and the Moon stack's base are world-placed every frame, the moon container's `rotation.z` re-posed to the free inclination of date (§2.2) |
+| **orbitObj** | Angular position in orbit | `moon.orbitObj` and the planets' orbit nodes turn by their integrator tags; every other node rests at `speed: 0, startPos: 0` and is ENGINE-PLACED (§2.2) |
+| **pivotObj** | Radial position (distance from focus) | `position.set(x, 0, z)` for elliptical orbits; the Moon's and the planets' pivots are then overridden — the series' place, the chain's |
+| **rotationAxis** | Axial tilt and daily spin | `rotation.z` = axial tilt (the Moon's the Cassini state of date), `rotation.y` = day rotation (the Earth's the tier's GMST, §15.4) |
 | **planetObj** | Visual mesh (sphere with textures) | No transform updates |
 
-### 2.2 Rotation Formula
+### 2.2 The in-plane angle — what turns and what is placed
 
-For each object every frame:
+The `createPlanet` device's rest form is the snapshot multiplication
 
 ```
 θ = speed × pos - startPos × (π/180)
 ```
 
-Where:
-- `speed` = angular velocity (radians per simulation year)
-- `pos` = current simulation time
-- `startPos` = initial phase offset (degrees, converted to radians)
+(`speed` in radians per simulation year, `pos` the simulation time,
+`startPos` the phase offset in degrees). The shipped scene turns by it
+nowhere that matters:
+
+- **`moon.orbitObj`** — the arguments' F = L′ − Ω of date, counted from the
+  anchor by `_dtMoonIntegrator` (the draconitic clock; §15.2) — the ONE
+  node of the Moon stack that turns;
+- **the planets' orbit nodes** — `_dtPlanetIntegrator` (§15.2), while their
+  meshes, rings and perihelion markers are placed from the N-body chain
+  (Part 9);
+- **everything else** — the Earth's axis, the perihelion pair, the Sun's
+  wheel and the five Moon ring layers — has `speed: 0, startPos: 0,
+  tilt: 0` and is ENGINE-PLACED every frame by `_applyEngineEarthFrame`
+  (Parts 5, 7, 8), identical ops in both twins.
 
 ---
 
@@ -133,7 +143,7 @@ startingPoint (scene root)                            ← the world frame: the J
     │           ├── PERIHELION-OF-EARTH               ← sibling
     │           └── [All planet chains]               ← siblings of Sun; every rendered planet quantity is the chain's
     │
-    └── Moon Hierarchy (see Part 8)                   ← base ENGINE-PLACED on the ecliptic of date; layers from the lunar arguments
+    └── Moon Hierarchy (see Part 8)                   ← base ENGINE-PLACED on the Laplace plane of date; layers from the lunar arguments
 ```
 
 ---
@@ -151,10 +161,14 @@ startingPoint (scene root)                            ← the world frame: the J
 > Sun sits on the wheel at the angle that realizes the certified longitude on
 > the offset circle, `earth.rotationAxis` takes [X = ŝ×ĝ, Y = ŝ, Z = ĝ]
 > (RA 0 IS the equinox of date), and the Moon stack's root container takes
-> [X = n̂×ĝ, Y = n̂, Z = ĝ] — the ring's plane on the ecliptic of date, its
-> node zero on the true equinox (the scene convention's longitude zero is a
-> quarter turn from ĝ); the ring's plane sits 0.1–0.2° off the rendered
-> Moon's orbit plane at every epoch (the measurement: doc 111 §1.44).
+> [X = n̂×ĝ, Y = n̂, Z = ĝ] turned about ĝ by the Laplace plane's tilt of
+> date θ(t) (§5.6, ONE home `moon/plane-of-date`) — the ring's plane on the
+> LAPLACE plane of date, its node zero on the true equinox (the scene
+> convention's longitude zero is a quarter turn from ĝ); below it the moon
+> container's tilt is re-posed to the free inclination of date and the
+> Moon's axis to the Cassini state of date (Part 8). On that plane the
+> ring sits 0.09–0.22° off the rendered Moon's orbit plane at every epoch
+> (the measurement: doc 111 §1.44).
 > `_applyEngineEarthFrame` in both twins,
 > identical ops; the bridge everything is placed through is R, the J2000
 > ecliptic frame (Part 2). The engine sampler's time coordinate is Julian
@@ -223,10 +237,9 @@ only, not a scene arm). The full
 vector matters beyond the Sun: the
 planet chains replicate the Sun *geometrically* (centre + circle, no
 equation of centre), so a constant mean offset left them 0.0012 AU short
-(Venus −80″ vs JPL, measured). The Sun node then carries only half its
-equation of centre (`eocEccentricity` = e(J2000)/2, overridden per frame
-with e(t)/2) and the FQ-3 corrector closes it exactly on the same
-realized offset.
+(Venus −80″ vs JPL, measured). The Sun's wheel angle is then placed from
+the certified longitude on that same realized offset circle every frame
+(§7.3): no equation of centre is evaluated for the Sun.
 
 ### 5.6 Summary Table
 
@@ -306,18 +319,31 @@ The engine places the Sun's wheel angle from the certified longitude every frame
 
 ## Part 8: Moon Hierarchy
 
-The Moon has its own set of precession cycles nested within Earth's frame:
+The Moon's stack is nested within Earth's frame and turns on no period:
+`_applyEngineEarthFrame` places every layer each frame from the lunar
+arguments of date — every ring layer `speed: 0, startPos: 0, tilt: 0`,
+the clock the override's true TT (`_moonArgsAt(_sceneJdTT(jdUT))`), the
+mirror `tools/lib/scene-graph.js`:
 
 ```
 earth.pivotObj
-└── moonApsidalPrecession.containerObj              ← of-date ~8.8476 yr apsidal advance (carries perigee offset)
-    └── moonApsidalNodalPrecession1.containerObj    ← ~5.997 yr beat (pair, geometrically inert)
-        └── moonApsidalNodalPrecession2.containerObj    ← ~5.997 yr (reverse of pair)
-            └── moonLunarLevelingCyclePrecession.containerObj    ← apsidal canceller (−8.8476 yr of-date; mirrors the apsidal layer)
-                └── moonNodalPrecession.containerObj    ← ~18.613 yr nodal regression (of-date) — rotates the tilted plane below
-                    └── moon.containerObj    ← carries the 5.14° inclination tilt (below the nodal spin)
-                        └── moon.orbitObj    ← draconitic (nodal-month) clock, 27.2122 d
+└── moonApsidalPrecession.containerObj          ← the stack's BASE, world-placed: the LAPLACE PLANE of date — [n̂×ĝ, n̂, ĝ] turned about ĝ by θ(t) (ONE home moon/plane-of-date; 8″ today, 11.8° at the edge)
+    │   .orbitObj                               ← the perigee of date: θ = ϖ − 90°, ϖ = L′ − M′ (the ring's eccentric offset a·e toward the apogee)
+    └── moonApsidalNodalPrecession1.containerObj    ← inert pair, rests at 0
+        └── moonApsidalNodalPrecession2.containerObj    ← inert pair, rests at 0
+            └── moonLunarLevelingCyclePrecession.containerObj    ← the apsidal canceller, −θ: the nodal layer's zero is the base's
+                └── moonNodalPrecession.containerObj    ← the ascending node of date: θ = Ω − 180°, Ω = L′ − F — rotates the tilted plane below
+                    └── moon.containerObj    ← rotation.z = −i_L(t), the FREE INCLINATION of date (`_moonFreeInclinationDegAtJD`: 5.16° today, 16° at the edge)
+                        └── moon.orbitObj    ← the ONE turning node: the arguments' F = L′ − Ω counted from the anchor (`_dtMoonIntegrator`, §15.2)
+                            ├── moon.pivotObj          ← POSITIONED by the override on the series' λ, β, r of date (doc 66 §1.4)
+                            └── moon.rotationAxis      ← the same position; rotation.z the AXIAL tilt of date — the Cassini state (`_moonAxialTiltDegAtJD`, ONE home moon/cassini-state)
 ```
+
+The inclination to the ecliptic of date is the composition of the two
+tilts, `composeEclipticInclinationDeg(i_L, θ, Ω)`: |i_L − θ| … i_L + θ over
+the node cycle (5.1551–5.1595° today; 4.5–28.1° at the cited history's
+end). The apsidal and nodal periods of date are published quantities
+(Planet Info, the registry), not angles any layer turns through.
 
 **The rendered Moon is the shared series on the framework-native arguments,
 and the two runtimes must agree.** The browser and the Node
@@ -335,21 +361,23 @@ does (the measured race: doc 111 §1.25).
 on `containerObj`; the animated Y-spin runs inside it. A layer's own spin can
 therefore never rotate its own tilt — an orbit PLANE follows only its PARENT
 rotations. Any layer that must visibly rotate a tilted plane needs the tilt
-placed on a CHILD container (this is why the Moon's 5.14° inclination lives
-on the moon container below the nodal spin; with the tilt on the nodal layer
-itself, the plane silently followed the parent sum — prograde — masked by the
+placed on a CHILD container (this is why the Moon's inclination lives on
+the moon container below the nodal spin — re-posed there to the free
+inclination of date every frame; with the tilt on the nodal layer itself,
+the plane silently followed the parent sum — prograde — masked by the
 RA/Dec override).
 
-### 8.1 Moon Precession Cycles (framework-native composition)
+### 8.1 What each layer carries — of date
 
-| Layer | Period | Physical Meaning |
-|-------|--------|------------------|
-| **Apsidal Precession** | +3,231.53 days (~8.8476 years, of-date) | Lunar perigee advance — of-date rate, so the ring's perigee tracks the Meeus perigee |
-| **Apsidal-Nodal 1** | −2,190 days (~5.997 years) | Apsidal-nodal beat (pair, inert) |
-| **Apsidal-Nodal 2** | +2,190 days (reverse) | Counter-rotation of the pair |
-| **Lunar Leveling Cycle** | −3,231.53 days (apsidal canceller, of-date pair) | Cancels the apsidal rotation for the plane; the 16.886-yr leveling beat remains a derived display quantity |
-| **Nodal Precession** | −6,798.33 days (18.6132 years, of-date) | Lunar node regression — drives the orbit plane (tilt sits below its spin) |
-| **Moon** | +27.2122 days (draconitic / nodal month) | In-plane clock; layer sum = tropical month by the exact integer identity N_drac = N_trop + N_nodI |
+| Layer | Placed every frame | From |
+|-------|--------------------|------|
+| **Apsidal Precession** (the base's orbitObj) | θ = ϖ − 90°, ϖ = L′ − M′ | the lunar arguments at the scene's TT |
+| **Apsidal-Nodal 1, 2** | 0 | inert |
+| **Lunar Leveling Cycle** | −θ (the apsidal canceller) | so the nodal layer's zero is the base's |
+| **Nodal Precession** | Ω − 180°, Ω = L′ − F | the lunar arguments |
+| **moon.containerObj** | rotation.z = −i_L(t) | the chain's free inclination of date (`meanLunarFreeInclinationDegAtAge`; sin i_L ∝ a^{−1/2}) |
+| **moon.orbitObj** | F = L′ − Ω counted from the anchor | `_dtMoonIntegrator` — the one turning node |
+| **moon.rotationAxis** | the Cassini state's obliquity to the orbit normal: −6.70° today (state 2; the J2000 composition is the anchor, ratio 0.996), −7.14° at −400 Myr, under a degree in the first ~100 Myr (state 1), tens of degrees around 4.1 Ga | `moon/cassini-state` on the regime of date — the browser epoch gate reads the drawn axis against the Node model's `moon.axialTiltAtYear` |
 
 ---
 
@@ -454,11 +482,13 @@ Deep-time / Phanerozoic / Hadean simulation. The same scene graph is rendered, b
 
 | Tag | Time base | Used for | Integrator |
 |---|---|---|---|
-| `_dtMoonIntegrator`, `_dtMoonAnchor`, `_dtMoonSign` | TT (`_currentYearSI_TT`) | The Moon's orbit node (one tagged node) | `obj._dtMoonIntegrator(anchor, year)` |
+| `_dtMoonIntegrator`, `_dtMoonAnchor`, `_dtMoonSign` | TT (`_currentYearSI_TT`) | `moon.orbitObj` — the arguments' F = L′ − Ω counted from the anchor (one tagged node; Part 8) | `obj._dtMoonIntegrator(anchor, year)` |
 | `_dtPlanetIntegrator`, `_dtPlanetAnchor`, `_dtPlanetSign` | TT (`_currentYearSI_TT`) | Planet orbital nodes (Mercury–Neptune, 7 nodes) | `obj._dtPlanetIntegrator(anchor, year)` |
 
-The Earth frame, the Sun and the Moon stack's base carry no tag: they are
-engine-placed every frame (Part 5).
+The Earth frame, the perihelion pair, the Sun's wheel, the Moon stack's
+base and its five ring layers, the moon container's tilt and the Moon's
+axis carry no tag: they are engine-placed every frame from the engine year
+(Parts 5, 8).
 
 **The one deep clock (plan 27, doc 111 §1.36).** The scene's time coordinate `pos` is a tropical-year count of date from the scene epoch; its TT instant is the package calendar's position table (`phase/deep-calendar`, SI days per tropical year of date, one home with the Node twin and the model's own bridge); the UT Julian Day the scene navigates and labels by — the solar-day count the UT clock keeps — is that instant minus the engine's full ΔT, and a UT→position read solves that bridge implicitly (`jdUTToYear`). Each of the three reads its own axis (doc 111 §1.37): the position table's integrand is the tropical year of date at the age of the INSTANT (never at the count: dJD/dcount = D(age(JD)), an implicit trapezoid per cell with a closed-form inverse), the raw ΔT integral counts solar days per JULIAN year of its age axis, and its age is Julian years of TT ahead of the scene epoch (the civil year there is Gregorian) — so the UT day is the chain's day and a count year is a tropical year of date from +1 Gyr to the genesis (gate `deep-clock-axes.js`). So a label's age IS the age the physics draws: the epoch anchors, the Moon's ring and the Predictions rows read one age with the rendered Moon, Sun and frame. **The label — ONE clock, the calendar everywhere, the year of date beside it (plan 29, doc 111 §1.40).** Every label is written on the UT clock, the solar-day count the Earth's own rotation keeps and the records' axis, and the Date is the civil calendar date of the UT Julian Day at every position (`daysToDate`: Julian before 1582-10-15, Gregorian from it) — one format, one clock, no seam a visitor sees. A calendar year is 365.25 of today's days while a year of date holds 403 solar days at 400 Ma and 1,430 at the genesis, so far back the Date field counts days, not orbits: −6.76 billion at the 4.43-Ga edge, where the Earth has made 4.43 billion orbits. The **Year of date** field beside it counts those orbits — the tropical years of date from the calendar year 2000 (year 2000 · day 1 is 2000-01-01; `_orbitYearZeroPos`), the position's own unit — and the solar day of date within the current one, with the days that year holds: `−399998000 · day 217/403` (`yearOfDateLabel`; the day grid decides the year, the day holding the year's first instant being day 1). Typing a year, with `d217` or `day 217` for the day, lands on it at the Time shown (`posFromYearOfDate`); the two fields agree in the era (the count parts from the calendar by a day per ~3,300 yr today, 7.8 days per millennium under the Julian calendar) and the orbit count is the age in uniform time to 0.06 % at the genesis. The Time is the fraction of the solar day of date in 24 "hours" at every epoch, so 12:00 is Greenwich mean noon and the globe turns 15° per hour; a whole-year step moves the civil date by N years at the same time of day — a whole number of solar days, the globe's lit face staying put. The Date, the Time and the Year of date are read off ONE instant rounded to the second, or to twice the double's ulp where that is coarser (`_labelJdOfPos`; a 24:00:00 carries into the next date, a typed midnight at depth stays a grid point). The ENGINE-facing scene year (`o.currentYear`, `sceneYearOfDate`: the civil year of the TT instant beyond ±3,000 yr) is untouched — it is the age every physics read and the epoch sync take; beyond that seam the per-year solves (the cardinal rows, the perihelion-date rows, the Orbit Analysis paper) run in the ORBIT year (`_sceneLabelYear`, `_labelYearMidJD`, `_labelYearDayJD`), where a calendar year of 365.25 UT days may hold a cardinal point twice or not at all. A read-only "Engine age (TT)" row under About gives the instant in Julian years of uniform time, the axis radiometric ages are on: one instant, three counts (4,429 Myr of TT, 4.432 billion orbits, 2.471 trillion solar days at the genesis edge — the registry's `genesisEdge*` keys). The two earlier label forms and their measurements: doc 111 §1.40. The navigable domain is the engine's (the civil TT year 2000 ∓ the navigable years); the position table carries its own margin beyond it, and every entry (the Julian Day, Date/Time and Year of date fields, a jump, a whole-year step, Play) lands on the edge, never past it. The render loop derives `o.julianDay` from the position (`jdFromPos`), never from the strings.
 
@@ -466,7 +496,7 @@ engine-placed every frame (Part 5).
 
 The scene-graph hierarchy from Parts 3, 7, and 8 is identical in both modes. The only difference is **how each node's rotation is computed each frame**:
 
-- **Snapshot mode** reads `obj.speed` and `obj.startPos` directly (the J2000-anchored values mutated by `setEpoch()` if needed)
+- **Snapshot mode** reads `obj.speed` and `obj.startPos` directly (the J2000-anchored values mutated by `setEpoch()` if needed; the engine-placed nodes rest at 0/0 in both modes)
 - **Integrator mode** reads the `_dt*` tags and computes the integrated cycle count via the appropriate epoch-dependent helper (`meanLodSecondsAtAge`, `lunisolarPrecessionPeriodYearsAtAge`, `meanPlanetOrbitalPeriodAtAge`, etc. — see [Doc 20 § "ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the full helper map)
 
 Integrator mode preserves bit-equivalence to snapshot mode at the J2000 anchor (`anchor === STARTMODEL_YEAR_SI` → integrator returns 0 cycles → composition reduces to the snapshot path). At deep time, integrator mode produces physically-correct positions while snapshot mode would silently apply the J2000 rate retroactively to the full simulated interval.

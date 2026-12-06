@@ -134,31 +134,38 @@ around the slowly turning mean, and in the residual view the wobble alone.
 
 ### The Moon
 
-The Moon's dynamic elements are computed by `updateMoonOrbitalElements()`
-from its own 3D precession hierarchy — not from Earth's plane devices and
-not from the chain:
+The Moon's stack turns on no period. Every layer is ENGINE-PLACED each
+frame by `_applyEngineEarthFrame` from the lunar arguments of date (every
+ring layer `speed: 0, startPos: 0, tilt: 0`): the stack's base is the
+Laplace plane of date (ONE home `@essrt/physics/moon/plane-of-date`), the
+apsidal layer carries the perigee of date ϖ = L′ − M′ and the nodal layer
+the ascending node of date Ω = L′ − F, the moon container is tilted by the
+free inclination of date (`_moonFreeInclinationDegAtJD`; the inclination to
+the ecliptic of date is the composition of the two,
+`composeEclipticInclinationDeg`), the Moon's axial tilt is the Cassini
+state of date (`_moonAxialTiltDegAtJD`, ONE home `moon/cassini-state`), and
+the mesh is placed by the override in `updatePositions` on the series'
+longitude, latitude and distance of date ([doc 66 §1.4](66-derived-moon.md)).
+The hierarchy itself: [doc 41 Part 8](41-scene-graph-hierarchy.md).
 
-```
-earth.pivotObj
-  └── moonApsidalPrecession    (Y-rot: ~8.85 yr prograde, tilt: −1.54°)
-      └── coupling layers       (apsidal-nodal interaction)
-          └── moonNodalPrecession  (Y-rot: ~18.6 yr retrograde, tilt: 5.14°)
-              └── moon             (Y-rot: ~27.3-day orbital motion)
-```
+`updateMoonOrbitalElements()` then READS the elements off the placed
+geometry — Earth as the focus, the apsidal layer's pivot as the orbit
+centre, the orbit normal from `moon.containerObj.matrixWorld` — not from
+Earth's plane devices and not from the chain:
 
 | Aspect | Planets (chain) | Moon |
 |--------|---------|------|
-| **Ascending node source** | Element set of date | Orbit plane normal from `moonNodalPrecession.containerObj.matrixWorld` |
-| **What drives Ω** | The chain's measured node evolution | 3D nodal precession chain (~18.6 yr retrograde) |
-| **What drives ω/ϖ** | The chain's measured perihelion evolution | 3D apsidal precession chain (~8.85 yr prograde) |
+| **Ascending node source** | Element set of date | Orbit plane normal from `moon.containerObj.matrixWorld` (the placed stack) |
+| **What drives Ω** | The chain's measured node evolution | The lunar arguments' Ω = L′ − F of date, placed on the nodal layer |
+| **What drives ω/ϖ** | The chain's measured perihelion evolution | The lunar arguments' ϖ = L′ − M′ of date, placed on the apsidal layer |
 | **Anomaly focus** | Sun | Earth |
 
-10 dynamic `o.moon*` variables are computed each frame (Ω, ϖ, ω, ν, M,
-E, distance, phase angle, elongation, descending node) — extracted
-geometrically from `matrixWorld` rather than analytically. See
+Nine `o.moon*` variables are computed each frame (Ω, the descending node,
+ϖ, ω, ν, M, E, distance, phase angle) — extracted geometrically from the
+placed `matrixWorld`s rather than analytically; the elongation is
+`getElongationFromSun`'s, as for every body. See
 [doc 21 §1.4.2](21-orbital-formulas-reference.md) for the full list and
-[doc 66](66-derived-moon.md) for the Moon's correction
-model.
+[doc 66](66-derived-moon.md) for the series that places the Moon.
 
 ## The no-chain bodies
 
@@ -183,7 +190,7 @@ Two rules keep element comparisons honest across both tiers:
   rate differ by the general precession (p_A, the model's J2000 input); the scene's equatorial
   frame co-moves with its star field, so scene measurements cannot
   separate the two — the conversion is a formula applied outside the
-  scene ([doc 13 §1.5a/§1.8](13-perihelion-precession.md)).
+  scene ([doc 13 §1.2/§1.5](13-perihelion-precession.md)).
 
 ## Code Locations
 

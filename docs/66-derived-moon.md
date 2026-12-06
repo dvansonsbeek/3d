@@ -22,9 +22,11 @@ file remains the complete technical record behind it.
 
 The Moon's position in the model is determined by two systems working together:
 
-1. **5-layer precession hierarchy** (geometric): Handles the Moon's orbital period,
-   apsidal precession, nodal precession, and their interactions using nested rotating
-   containers in Three.js. This produces the orbital circle visible in the scene.
+1. **The engine-placed stack** (geometric): five ring layers nested in
+   Three.js containers, placed each frame from the lunar arguments of date
+   (the perigee, the node) on the Laplace plane of date, the container tilted
+   by the free inclination of date (§2, §4; doc 41 Part 8). This produces
+   the orbital circle visible in the scene; nothing in it turns on a period.
 
 2. **Meeus analytical corrections + derived extensions** (perturbative): the equation
    of center, solar perturbations (evection, variation, annual equation), ecliptic
@@ -368,8 +370,8 @@ r = [385,000.56 km + Σr·10⁻³] × (a_M(t) / a_M(J2000))
 Same table-driven summation as Σl but with **cosine** of the argument
 (the Σr convention) and the same E/E² factors on |M|=1/2 terms; the
 framework-native arguments are shared with the longitude/latitude
-evaluation, and the trailing ratio carries the Driver-1 deep-time
-scaling. Source: `public/input/meeus-lunar-tables.json → distanceTerms`,
+evaluation, and the trailing ratio carries the cited distance history at
+the engine age. Source: `public/input/meeus-lunar-tables.json → distanceTerms`,
 single-sourced to all three runtimes through the constants generator.
 The full series is load-bearing at syzygy — the 2D-family terms
 (evection, variation, …) all peak there; the series lands 0.1 km from
@@ -378,25 +380,31 @@ JPL at the 2024 Apr 8 eclipse, and the lunar-canon gate reads
 matched over 1600–2200 with <!--v:lunarCanonTypeAgree-->1,446<!--/v--> of
 them the canon's type.
 
-**Deep-time completeness.** (i) The Driver-1 ratio is evaluated AT THE
-EVALUATED EPOCH in all three runtimes (the series threads the evaluation
-jdTT to the distance getter; each runtime answers with its pure a_M(t)
-evaluator under bit-identical age arithmetic). (ii) The AMPLITUDE scaling
-study: the Σ-series amplitudes are J2000-frozen, but classical lunar
-theory scales the m-family terms with the month/year ratio (evection ∝ m,
-variation and parallactic inequality ∝ m²), which evolves under Driver 1.
-Measured against the model's own m(t): the frozen-amplitude error is
-< 0.5″ within ±1 Myr, ≈ 9″ at ±10 Myr, ≈ 1.5′ at ±100 Myr and ≈ 4′ at
-−300 Myr — an amplitude-scaling layer is BANKED until a deep-time lunar
-consumer needs the ≥10 Myr range. The eccentricity-family scaling (annual
-equation, E/E² terms) needs no layer: the model E-factor rides the
-derived e(t) channel, so it is epoch-aware in-chain. One documented
-limit: the ratio scales all amplitudes linearly with a_M(t) (the
-second-order m(t)-dependence is not modeled — negligible against the
-modern floor, relevant only to Myr-scale eclipse work); the tools/lib
-engine's series evaluates the ratio at the evaluated epoch like the other
-two runtimes (`getMoonDistanceKm(jdTT)` in `tools/lib/scene-graph.js`, the
-cited history at the engine age).
+**Deep-time completeness.** (i) The distance ratio a_M(t)/a_M(J2000) is
+evaluated AT THE EVALUATED EPOCH in all three runtimes (the series threads
+the evaluation jdTT to the distance getter; each runtime answers with the
+cited history at the engine age under bit-identical age arithmetic —
+`getMoonDistanceKm(jdTT)` in `tools/lib/scene-graph.js`). (ii) The
+m-family of date IS shipped (ONE home
+`@essrt/physics/moon/solar-perturbation-scales`; doc 111 §1.45; gate
+`test:solar-scales`). Every solar inequality of the Moon's motion is a
+power series in m = n_S/n_M — the variation ∝ m², the evection ∝ m·e_M,
+the annual equation ∝ m·e_E, the parallactic inequality ∝ m·a_M/a_S, every
+solar sideband at least m¹ — and a term's lowest power follows from its
+ARGUMENT (the characteristic: k_D = 0 → m⁰ lunar or m¹ annual; k_D ≠ 0 →
+max(1, |k_D| − |k_M′|)), so the series scales every Σl, Σb and Σr term by
+(m/m₀)^p, the odd-k_D (parallactic) terms by a_M/a_S of date beside it,
+both ratios on the chain's own month, year, distance and AU of date and
+exactly 1 at J2000. At its J2000 amplitude the m-family had mis-placed a
+syzygy by 8.8 min at 400 Ma, 26.5 min at 2.46 Ga and 3.6 min at the cited
+history's end (m ×0.938 / ×0.764 / ×0.0331). The shipped scaling is the
+LEADING order: the fitted amplitudes hold higher orders in m which shrink
+faster, so the ratio form overstates a deep amplitude by ~2 % of the
+variation at 400 Ma (1.5 min of instant), ~7 % at 2.46 Ga (5 min), nothing
+at the edge — the published Hill–Brown coefficient series is the
+refinement, the stated limit. With the E/E² family on the derived e_E(t)
+channel and the F-odd latitude family on sin i_L(t) (§1.2), every small
+parameter of the series is of date.
 
 **Derivation status
 (`tools/explore/derive-meeus-distance-amplitudes.js`).** The same 3-body
@@ -418,9 +426,10 @@ moveModel. In updatePositions, both RA and Dec are overridden with the
 equatorial coordinates from the ecliptic-to-equatorial conversion — the
 override is ONLY that conversion: the rendered Moon is the
 GEOMETRIC series Moon, on the same convention as the rendered Sun and
-planets. This bypasses the hierarchy's RA entirely (the 5-layer precession
-approximation alone would carry ~1.2° RA errors). The orbit ring still
-shows the hierarchy path, while the Moon mesh shows the correct position.
+planets. This bypasses the hierarchy's RA entirely (the ring's circle on
+the placed stack sits 0.2–0.4° from the series Moon — the periodic terms,
+§2). The orbit ring still shows the hierarchy path, while the Moon mesh
+shows the correct position.
 
 ---
 
@@ -428,30 +437,33 @@ shows the hierarchy path, while the Moon mesh shows the correct position.
 
 ### The scene composition
 
-The geometry is correct natively: the 5.14° inclination tilt lives on the
-moon container (below the nodal layer's spin), the nodal layer regresses the
-plane at the of-date 18.6132-yr period, the moon layer runs on the draconitic
-(nodal-month) clock 27.2122209 d, and the layer sum equals the tropical month
-by the exact integer identity N_drac = N_trop + N_nodI. The apsidal layer and
-its canceller run at the of-date perigee rate (8.8476 yr — the same frame
-choice as the nodal layer; count identity N_apsI = N_trop − N_anom), so the
-visible ring's perigee tracks the Meeus perigee across epochs; the pair
-cancels exactly, leaving the tropical-month sum untouched. Every stack layer
-carries `startPos: 0` and is placed from the lunar arguments every frame
-(§4). The stack's BASE is placed from the engine every
-frame like the sun plane (`_applyEngineEarthFrame`, both twins): its root
-container takes the ecliptic pole and true equinox of date, so the visible
-ring's plane follows the ecliptic of date — 0.09–0.22° from the rendered Moon's
-orbit plane at every epoch (measured on the Node twin, the plane normal of the
-raw ring track against the rendered track over a month; doc 111 §1.44).
-The moon layer's in-plane clock is the arguments' own F = L′ − Ω — the SAME
-lunar arguments the rendered Moon and the eclipse finders ride — and the
-rendered distance rides the recession
-(the series' distance column carries the J2000 mean; × a(t)/a₀ from the
-month chain, 1 at J2000: −77 m at −2 kyr, +3.7 km at +100 kyr). Measured on
-the Node twin after both: the ring's Moon and the rendered Moon agree to
-0.2–0.4° mean separation at every epoch — the periodic-terms floor, the
-Meeus latitude series being the only thing the override still adds.
+The geometry is of date, and nothing in it turns on a period. Every stack
+layer carries `speed: 0, startPos: 0, tilt: 0` and is placed from the lunar
+arguments every frame (§4): the apsidal layer the perigee ϖ = L′ − M′, the
+nodal layer the ascending node Ω = L′ − F, the canceller the apsidal angle's
+inverse so the nodal layer's zero is the base's. The stack's BASE is placed
+from the engine every frame like the sun plane (`_applyEngineEarthFrame`,
+both twins): its root container takes the LAPLACE PLANE of date — the
+ecliptic of date [n̂×ĝ, n̂, ĝ] turned about the equinox line ĝ by the tilt
+the series' latitude rides (ONE home `moon/plane-of-date`, θ(t) = 2235 µ° ×
+θ(t)/θ(0): 8″ today, 11.8° at the cited history's end), its node zero on
+the true equinox. The moon container below the nodal spin carries the FREE
+INCLINATION of date, `rotation.z = −i_L(t)` (`_moonFreeInclinationDegAtJD`
+on the chain's `meanLunarFreeInclinationDegAtAge`: 5.16° today, 16° at the
+edge), so the inclination to the ecliptic of date is the composition of the
+two, `composeEclipticInclinationDeg(i_L, θ, Ω)` — |i_L − θ| … i_L + θ over
+the node cycle (5.1551–5.1595° today). On that plane the visible ring sits
+0.09–0.22° from the rendered Moon's orbit plane at every epoch (measured on
+the Node twin, the plane normal of the raw ring track against the rendered
+track over a month; doc 111 §1.44). The moon layer's in-plane clock is the
+arguments' own F = L′ − Ω — the SAME lunar arguments the rendered Moon and
+the eclipse finders ride (`_dtMoonIntegrator`, doc 41 Part 15.2) — and the
+rendered distance is the series' distance column (the J2000 mean) ×
+a_M(t)/a_M(J2000) at the engine age (§1.3; 1 at J2000: −77 m at −2 kyr,
++3.7 km at +100 kyr). Measured on the Node twin after both: the ring's Moon
+and the rendered Moon agree to 0.2–0.4° mean separation at every epoch —
+the periodic-terms floor, the Meeus latitude series being the only thing
+the override still adds.
 The Meeus latitude series (the full 60-term Ch. 47
 table plus the derived extension tails) is the source of the PERIODIC
 perturbation terms and drives the displayed position; the secular geometry
@@ -508,7 +520,8 @@ compression to 1″ at the real Moon and is disproved as a theorem by m-scaling
 ((3/2)e_M² + sin²i/8 ≈ m² at our Moon); the analytic theorem needs a
 leakage-clean estimator (open research).
 
-**The Cassini axial tilt — ε_ecl derived.** The Moon's obliquity to the
+**The Cassini axial tilt — ε_ecl derived (the J2000 anchor; the state OF
+DATE is the shipped composition below).** The Moon's obliquity to the
 ecliptic (measured ε_ecl = <!--v:moonObliquityEcliptic-->1.5424<!--/v-->° — the only independently measured member
 of the catalog composition moonTilt <!--v:moonAxialTilt-->6.687<!--/v-->° = i + ε) is derived as the
 equilibrium of Cassini state 2 (`tools/explore/cassini-moontilt.js`):
@@ -569,12 +582,23 @@ cancellation of large terms means the naive form overstates the torque by
 m²-class solar modification behind the "which a" question (two-body Kepler
 384,748 km vs three-body <!--v:moonKeplerEffectiveDistance-->386,321<!--/v--> km — doc 24).
 
-Scene composition (shipped): the mesh tilt composes
+Scene composition (shipped): the Moon's axis is re-posed every frame to
+the CASSINI STATE of date (`_moonAxialTiltDegAtJD`, ONE home
+`@essrt/physics/moon/cassini-state`; doc 111 §1.49) — Ward's relation on
+the regime's node rate, free inclination and mean motion of date, the
+figure cited (Yoder 1995; Williams et al. 2014) and hydrostatic ∝ a⁻³
+inside 15 R⊕. The J2000 composition
 `moonEclipticInclinationJ2000 + moonObliquityEclipticJ2000` (6.6997° in
-the scene's own convention) so the rendered spin-to-ecliptic obliquity
-equals the measured <!--v:moonObliquityEcliptic-->1.5424<!--/v-->°;
-`moonObliquityEclipticJ2000` lives in astro-reference.json with tools
-mirrors.
+the scene's own convention; the rendered spin-to-ecliptic obliquity the
+measured <!--v:moonObliquityEcliptic-->1.5424<!--/v-->°) is the ANCHOR: the
+state's obliquity of date is scaled by the anchor's ratio (0.996), exact at
+J2000. The drawn tilt to the orbit normal is −6.70° today (state 2),
+−7.14° at −400 Myr, under a degree in the first ~100 Myr (state 1), tens of
+degrees around 4.1 Ga — the model publishes it as `moon.axialTiltAtYear`
+(a labelled band: the figure's two readings × the inclination's two
+exponents, never a dated event) and the browser epoch gate reads the drawn
+axis against it. `moonObliquityEclipticJ2000` lives in
+astro-reference.json.
 
 **Stage 2 — Visual 3D position correction**:
 
