@@ -37,10 +37,10 @@ status: current
 The Interactive 3D Solar System Simulation is a sophisticated WebGL-based astronomical visualization tool that implements the Expanding Solar System Resonance Theory (ESSRT). It provides accurate planetary positions, precession cycles, and orbital mechanics calculations spanning hundreds of thousands of years.
 
 **Key Statistics:**
-- Single monolithic script.js (~37,000 lines since plan 18 retired the console-test folder and plan 20 the dead code)
+- Single monolithic script.js (~38,900 lines)
 - 10 rendered bodies (Sun, Earth, Moon and the seven chain planets)
 - 50+ astronomical calculation functions
-- Real-time 3D visualization at 60 FPS
+- Real-time 3D visualization
 - Support for date ranges from millennia (snapshot mode) to millions of years (deep-time mode, the shipped default)
 
 **Core Capabilities:**
@@ -134,7 +134,7 @@ Scene Update (Three.js)
     └─▶ Label Updates (CSS2D renderer)
     │
     ▼
-WebGL Render (60 FPS target)
+WebGL Render
 ```
 
 ---
@@ -155,7 +155,7 @@ The repository's layout — the browser monolith, the Node engine in `tools/lib/
 | **Language** | JavaScript | ES2021 | Application logic |
 | **Rendering** | WebGL 2.0 | - | Hardware-accelerated graphics |
 | **Labels** | CSS2DRenderer | Three.js | HTML labels in 3D space |
-| **Performance** | Stats.js | - | FPS monitoring |
+| **Performance** | the opt-in `?perf=1` frame-time readout (`PERF_HUD`) | - | frame-time readout |
 
 ### Browser Compatibility
 
@@ -171,7 +171,7 @@ The repository's layout — the browser monolith, the Node engine in `tools/lib/
 
 ### script.js Organization
 
-The monolithic script.js (~37,000 lines) is organized into logical sections. Constants are grouped by source (A = the scene epoch, the research toggles and the two display literals — the former model-parameters.json, retired leaf by leaf and deleted at plan 11 step 6, B = the shipped fit artifacts under data/ — the former fitted-coefficients.json, deleted at plan 11 step 1, C = astro-reference.json, D = meeus-lunar-tables.json, E = derived, F = display-only).
+The monolithic script.js (~38,900 lines) is organized into logical sections. Constants are grouped by source (A = the scene epoch, the research toggles and the two display literals — the former model-parameters.json, retired leaf by leaf and deleted at plan 11 step 6, B = the shipped fit artifacts under data/ — the former fitted-coefficients.json, deleted at plan 11 step 1, C = astro-reference.json, D = meeus-lunar-tables.json, E = derived, F = display-only).
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -200,7 +200,7 @@ The monolithic script.js (~37,000 lines) is organized into logical sections. Con
 │  - Renderer, camera, orbit controls                                 │
 │  - createPlanet calls and hierarchy wiring (.add() calls)           │
 │  - Invariable plane system, node markers                            │
-│  - PLANET_TEST_DATES verification data (~8,000 entries)             │
+│  - PLANET_TEST_DATES verification data (1,255 entries)              │
 ├─────────────────────────────────────────────────────────────────────┤
 │  VISUAL SYSTEMS                                                     │
 │  - Orbit visualization, starfield, constellations                   │
@@ -286,7 +286,6 @@ function render(now) {
   // ═══════════════════════════════════════════════════════════════
   // FRAME GATE
   // ═══════════════════════════════════════════════════════════════
-  if (now - lastFrameTime < 16.0) return;     // 60 FPS cap
   const delta = (now - lastFrameTime) * 0.001;
   lastFrameTime = now;
 
@@ -400,7 +399,7 @@ stack in it every frame.
 ### Precession Cycles (dynamical, J2000)
 
 The published periods are dynamical; the *displayed of-date* values are
-the beats of the one-source year-length family (e.g. axial ≈ 25,771.6 yr
+the beats of the one-source year-length family (e.g. axial ≈ <!--v:lunisolarPeriodJ2000Yr-->25,771.6<!--/v--> yr
 at J2000, declining with date). See
 [doc 20 § Precession Periods](20-constants-reference.md) for the registry
 values.
@@ -410,8 +409,8 @@ values.
 | **Axial Precession** | 1,296,000/p_A at J2000 (IAU 2006 input); the composed T_p(t) at deep time | Earth's rotational axis wobble |
 | **Perihelion Precession** | the perihelion-of-date beat, 1/T_peri = 1/T_p + 1/T_aps | Closest approach point shifts (climatic precession) |
 | **Apsidal Precession** | the one-family anomalistic/sidereal beat | Perihelion revolution vs the fixed stars |
-| **Obliquity Cycle** | the beat 2π/(ψ̇ᵢₙ − \|s₃\|) | Axial tilt oscillation (~22.2° - ~24.7°) |
-| **Eccentricity Cycle** | the N-body secular series (e.g. the 405.6-kyr g₂ − g₅ line) | Orbital shape variation |
+| **Obliquity Cycle** | the beat 2π/(ψ̇ᵢₙ − \|s₃\|) | Axial tilt oscillation (<!--v:mainstreamObliqRange-->~22.1° to ~24.5°<!--/v-->) |
+| **Eccentricity Cycle** | the N-body secular series (e.g. the <!--v:earthDeepBeatPeriodKyr-->405.6<!--/v-->-kyr g₂ − g₅ line) | Orbital shape variation |
 
 ### Invariable Plane System
 
@@ -426,7 +425,7 @@ Features:
 ├── Option A vs B validation
 │   ├── Option A: Dynamic calculation from angular momentum
 │   └── Option B: Souami & Souchay 2012 orbital elements
-└── Angular momentum contribution display (Jupiter ~60%, Saturn ~25%)
+└── Angular momentum contribution display (Jupiter <!--v:invPlaneMomentumShareJupiterPct-->61.5<!--/v-->%, Saturn <!--v:invPlaneMomentumShareSaturnPct-->24.9<!--/v-->%)
 ```
 
 ### Earth's perihelion device and the planets' Earth-frame rate
@@ -477,7 +476,6 @@ The pane's folder tree is the code's — `setupGUI()`, the `addFolder` titles; [
 | Strategy | Implementation | Benefit |
 |----------|---------------|---------|
 | **Idle Early-Return** | Single `active` check skips entire frame when nothing changes | ~3% CPU when idle (down from ~10%) |
-| **60 FPS Cap** | Skip frame if < 16ms since last | Prevents unnecessary work |
 | **Camera Epsilon** | Only detect movement > 1e-6 per axis | OrbitControls damping settles to zero |
 | **Controls Target Guard** | Only recompute `controls.target` when scene moves | Prevents getWorldPosition() micro-jitter |
 | **CSS2D 30Hz Throttle** | Label renderer only called when `needsLabelUpdate` | Reduces DOM layout work |

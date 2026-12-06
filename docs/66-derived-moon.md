@@ -307,8 +307,8 @@ parabola is unbounded.
 
 **How ė is pinned (the (ė, s) degeneracy).** Only the product s·ė enters
 each element's T², but node and perigee share one ė: with the observed
-ė₀ = −4.204e-5/cy the node requires s_Ω = 1.018 and the perigee ratio then
-yields s_ϖ = 2.407 with no freedom — the Meeus-effective pair. First-principles status:
+ė₀ = −4.204e-5/cy the node requires s_Ω = <!--v:moonEccSensitivityNodeEffective-->1.018<!--/v--> and the perigee ratio then
+yields s_ϖ = <!--v:moonEccSensitivityPerigeeEffective-->2.407<!--/v--> with no freedom — the Meeus-effective pair. First-principles status:
 the laboratory derives the PHYSICAL exponents from pure gravity
 (2.486/0.880) and the of-date record minus the frame acceleration
 requires <!--v:moonEccSensitivityPerigeePhysical-->2.480<!--/v-->/<!--v:moonEccSensitivityNodePhysical-->0.866<!--/v-->
@@ -640,8 +640,8 @@ rotation.
 ## 5. Accuracy
 
 ### Eclipse accuracy (frame-independent ground truth)
-- 58 solar eclipses 2000-2025 (NASA GSFC catalog)
-- RMS Moon-Sun separation: **0.81 degrees** (geocentric)
+- <!--v:meeusEclipsesTestCount-->58<!--/v--> solar eclipses 2000-2025 (NASA GSFC catalog)
+- RMS Moon-Sun separation: **<!--v:meeusEclipseRMS-->0.81<!--/v--> degrees** (geocentric; the registry key `meeusEclipseRMS` carries the input `meeusEclipseRmsMinutes` with the unit "min" — the measurement is degrees, the input's unit label is a phase-4 item)
 - 25 eclipses within 0.5 degrees; best match 2020-Jun-21 annular at 0.11°
 
 ### The umbra tier (one implementation)
@@ -881,13 +881,13 @@ Instruments: `tools/explore/d2-*.mjs`, `m20h-*.mjs`, `fq7-*.mjs`,
 gitignored and regenerates from the instruments themselves.
 
 ### Geocentric parallax limit
-- The 0.81-degree RMS is the **theoretical best** for geocentric coordinates.
+- The <!--v:meeusEclipseRMS-->0.81<!--/v-->-degree RMS is the **theoretical best** for geocentric coordinates.
 - Solar eclipses are topocentric events. The Moon's parallax (~0.95 degrees)
   means the geocentric Moon-Sun separation at eclipse time is approximately
   |gamma| x 0.95 degrees, where gamma is the eclipse shadow offset.
 - Pearson r(|gamma|, geocentric_sep) = <!--v:meeusPearsonR-->0.9945<!--/v--> (r^2 = 0.989)
 - Residual RMS after subtracting expected parallax: **0.04 degrees**
-- Improving beyond 0.81 degrees requires topocentric correction (the
+- Improving beyond <!--v:meeusEclipseRMS-->0.81<!--/v--> degrees requires topocentric correction (the
   local-circumstance chain does exactly that where it matters).
 
 ### JPL Horizons comparison (with IAU precession correction)

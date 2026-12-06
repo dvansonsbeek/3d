@@ -252,8 +252,8 @@ GM_P_alone  =  GM_P_system − ΣGM_moons                   (multi-moon systems)
 | Earth | **1.2151%** | 328,900.56 | **332,946.05** | 1.012301 |
 | Mars | 0.0000% | 3,098,703.59 | 3,098,703.75 | 1.000000 |
 | Jupiter | 0.0207% | 1,047.349 | **1,047.566** | 1.000207 |
-| Saturn | 0.0247% | 3,497.902 | **3,498.769** | 1.000247 |
-| Uranus | 0.0104% | <!--v:uranusMassRatioDE440-->22,902.944<!--/v--> | **22,905.337** | 1.000105 |
+| Saturn | 0.0247% | 3,497.902 | **3,498.7667** | 1.000247 |
+| Uranus | 0.0104% | <!--v:uranusMassRatioDE440-->22,902.944<!--/v--> | **22,905.343** | 1.000105 |
 | Neptune | 0.0208% | 19,412.237 | **19,416.275** | 1.000208 |
 | Pluto | **10.8546%** | <!--v:plutoMassRatioDE440-->136,045,556<!--/v--> | **152,610,777** | **1.121676** |
 
@@ -301,10 +301,10 @@ Each planet's best moon (typically a large outer satellite, where the J2 correct
 |---|---|---|---|---|
 | Neptune | Triton | **19,416.35** | 19,416.299 | **3 ppm** |
 | Earth | Moon (÷ <!--v:massRatioEarthMoon-->81.30056816<!--/v-->) | **332,944.79** | 332,946.05 | **3.8 ppm** |
-| Saturn | Titan | 3,498.71 | 3,498.769 | 17 ppm |
+| Saturn | Titan | 3,498.71 | 3,498.7667 | 16 ppm |
 | Pluto | Charon (÷ 8.213, from DE440 `BODY999`/(`BODY9`−`BODY999`)) | 152,617,440 | 152,610,777 | 44 ppm |
 | Jupiter | Callisto | 1,047.62 | 1,047.566 | 49 ppm |
-| Uranus | Titania | 22,903.76 | 22,905.337 | 69 ppm |
+| Uranus | Titania | 22,903.76 | 22,905.343 | 69 ppm |
 | Mars | Phobos | 3,097,640 | 3,098,703.71 | 343 ppm |
 
 Multi-moon spreads (corrected, per planet): Jupiter's four Galileans 325 ppm, Saturn's seven majors 475 ppm, Uranus's five majors ~354 ppm, Neptune's two moons 197 ppm (Nereid noisy — e ≈ 0.75), Mars's two ~353 ppm (both tiny captured asteroids with imprecise orbits). Earth and Pluto have a single usable moon each, so their planet-alone values are single numbers, not ranges. Averaging across all moons biases toward the noisier inner-moon measurements where J2 corrections are largest; the best-moon convention avoids that.
@@ -432,7 +432,7 @@ For period computation, the **simple form is strictly preferable**:
 T_b  =  2π · √( a_b³ / (μ_S + μ_E) )
 ```
 
-No Δa, no body-specific term, same denominator for every planet, exact to machine precision. Implementation: [src/script.js §E2 / OrbitalFormulas.keplerPeriod](../src/script.js) uses the simple form with `GM_SUN_PLUS_EARTH` as the canonical denominator; the Δa machinery is documented here as the conceptual lens (it explains the 149.77 / 349 km mirror and makes the body-mass dependence visible).
+No Δa, no body-specific term, same denominator for every planet, exact to machine precision. Implementation: [src/script.js §E2 / OrbitalFormulas.keplerPeriod](../src/script.js) uses the simple form with the GM of date, `GM_SUN_PLUS_EARTH · AU_J2000_KM / currentAUDistance`, as the denominator, divides by the day length and multiplies by the solar/sidereal year ratio (solar days of date); the Δa machinery is documented here as the conceptual lens (it explains the 149.77 / 349 km mirror and makes the body-mass dependence visible).
 
 In spreadsheet notation, with `Q` = planet a (m), `G11` = GM_Sun_alone, `G15` = GM_Earth_alone, `G` = planet GM (m³/s²), `A28` = day length (s), `B29` = `meanSolarYear/meanSiderealYear`:
 
@@ -442,7 +442,7 @@ elaborate: T = ( 2*PI() * SQRT( (Q - M)^3 / (G11 + G15 - G) ) / A28 ) * B29
 simple:    T = ( 2*PI() * SQRT( Q^3 / (G11 + G15) ) / A28 ) * B29
 ```
 
-Both `T` forms produce the same value for every planet: Mercury 87.97 d, Venus 224.69 d, Earth 365.24 d, Mars <!--v:marsOrbitalPeriodInputDays-->686.93<!--/v--> d, Jupiter 4330.54 d, Saturn 10,746.92 d, Uranus 30,587.39 d, Neptune 59,800.74 d.
+Both `T` forms produce the same value for every planet (the JPL orbital-period inputs): Mercury <!--v:mercuryOrbitalPeriodInputDays-->87.9683<!--/v--> d, Venus <!--v:venusOrbitalPeriodInputDays-->224.695<!--/v--> d, Earth 365.24 d, Mars <!--v:marsOrbitalPeriodInputDays-->686.93<!--/v--> d, Jupiter <!--v:jupiterOrbitalPeriodInputDays-->4330.53<!--/v--> d, Saturn <!--v:saturnOrbitalPeriodInputDays-->10747<!--/v--> d, Uranus <!--v:uranusOrbitalPeriodInputDays-->30586<!--/v--> d, Neptune <!--v:neptuneOrbitalPeriodInputDays-->59800<!--/v--> d.
 
 ---
 

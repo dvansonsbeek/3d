@@ -7,7 +7,7 @@ status: current
 
 # Climate Formula — Architecture, Variance Decomposition & Implementation
 
-> **TL;DR.** The canonical climate formula's orbital layer (L1) is **the engine's own physical line set** — 25 Berger/Laskar-style beats of Earth's secular modes (|g_i − g_j| eccentricity, p + s_i obliquity, p + g_i climatic precession, at relative mode amplitude ≥ 0.1) **plus the 405.6-kyr g₂ − g₅ fundamental and its 2nd/3rd harmonics** (the former L2 carbon-thermostat family, folded in) — read from `data/l1-physical-lines.json`, one home (plan 06 T1; §2's generated table), **+ up to 6 Heaviside step terms** (L3), fitted per regime with sequential ridge regression. The 33-integer comb (periods as integer fractions of an eight-unit base) whose variance decomposition led there is RETIRED: the pre-registered test T1 measured the comb against the physical lines and retired the labels, and the comb-era measurement sections of this document were replaced at plan 09 step 7e by one record table, [doc 109 §22](109-model-nbody-engine.md). Per-regime fits reach **R² = <!--v:canonR2PostMpt-->0.7804<!--/v--> post-MPT**, **R² = <!--v:canonR2Epica-->0.7238<!--/v--> EPICA CO₂**, **R² = 0.7626 CenCO2PIP 0–66 Ma**; the full-LR04 fit is **R² = <!--v:canonR2Full-->0.3330<!--/v-->** (L1+L2+L3). This doc decomposes the residual into a layered taxonomy — **(L1) orbital lines**, **(L2) climate-system internal periodic** (canonical: 405-kyr silicate-weathering thermostat + its 202 / 135 kyr harmonics; investigated but not deployed: the 4.36-Myr Boulila libration, 9-Myr long-period carbon resonance), **(L3) boundary-condition shifts** (MPT regime change, iNHG, Cenozoic secular trend, tectonic gateways), **(L4) chronology**, **(L5) stochastic residual** — and reports measured ΔR² for each addition.
+> **TL;DR.** The canonical climate formula's orbital layer (L1) is **the engine's own physical line set** — 25 Berger/Laskar-style beats of Earth's secular modes (|g_i − g_j| eccentricity, p + s_i obliquity, p + g_i climatic precession, at relative mode amplitude ≥ 0.1) **plus the 405.6-kyr g₂ − g₅ fundamental and its 2nd/3rd harmonics** (the former L2 carbon-thermostat family, folded in) — read from `data/l1-physical-lines.json`, one home (plan 06 T1; §2's generated table), **+ up to 6 Heaviside step terms** (L3), fitted per regime with sequential ridge regression. The 33-integer comb (periods as integer fractions of an eight-unit base) whose variance decomposition led there is RETIRED: the pre-registered test T1 measured the comb against the physical lines and retired the labels, and the comb-era measurement sections of this document were replaced at plan 09 step 7e by one record table, [doc 109 §22](109-model-nbody-engine.md). Per-regime fits reach **R² = <!--v:canonR2PostMpt-->0.7804<!--/v--> post-MPT**, **R² = <!--v:canonR2Epica-->0.7238<!--/v--> EPICA CO₂**, **R² = <!--v:canonCenco2pipTotal-->0.692<!--/v--> CenCO2PIP 0–66 Ma**; the full-LR04 fit is **R² = <!--v:canonR2Full-->0.3330<!--/v-->** (L1+L2+L3). This doc decomposes the residual into a layered taxonomy — **(L1) orbital lines**, **(L2) climate-system internal periodic** (canonical: 405-kyr silicate-weathering thermostat + its 202 / 135 kyr harmonics; investigated but not deployed: the 4.36-Myr Boulila libration, 9-Myr long-period carbon resonance), **(L3) boundary-condition shifts** (MPT regime change, iNHG, Cenozoic secular trend, tectonic gateways), **(L4) chronology**, **(L5) stochastic residual** — and reports measured ΔR² for each addition.
 
 > **Scope note (ESSRT).** The L1 lines are the engine's own secular beats, and the layered taxonomy (L1 orbital lines / L2 carbon / L3 boundary shifts) holds at any epoch. The eccentricity lines |g_i − g_j| are fixed at every epoch (planetary g-modes, ∝ 1/μ under the solar-mass history only); the obliquity and climatic-precession lines p + s_i and p + g_i ride the composed precession rate ψ̇(t) at deep time — sub-percent over the LR04 5.3-Myr window covered by the post-MPT / iNHG-MPT / pre-iNHG ridge fits, modest over the 67-Myr CENOGRID window ([doc 99](99-expanding-solar-system-resonance-theory.md)'s generated tables give the lines at each age).
 >
@@ -43,8 +43,8 @@ Mixing them in one residual conflates the spectrum, makes the model look weaker 
 | Layer | Type | Examples | Spectral signature | Quantification status |
 |-------|------|----------|-------------------|----------------------|
 | **L1** | Orbital lines (the engine's secular beats) | Earth obliquity p+s_i, eccentricity beats g_i−g_j, climatic precession p+g_i | Sharp lines at the engine's own beat frequencies | Quantified — canonical: **28 physical lines (25 orbital + the 405-kyr family), post-MPT R² = <!--v:canonR2PostMpt-->0.7804<!--/v-->, full-LR04 R² = <!--v:canonR2Full-->0.3330<!--/v-->** (§2, §9.5) |
-| **L2** | Climate-system internal periodic | 405-kyr silicate-weathering thermostat + its 202 / 135 kyr harmonics; investigated: the 4.36-Myr Boulila libration, 9-Myr long-period carbon resonance | Sharp lines with anomalously high δ¹³C/δ¹⁸O ratio (carbon-cycle amplification) | Quantified — canonical (3 lines: 405-kyr family): post-MPT ΔR² = +0.003, pre-iNHG ΔR² = +0.049, EPICA CO₂ ΔR² = +0.012 (§3, §9.3, §10) |
-| **L3** | Boundary-condition shifts | MPT (~1 Ma), iNHG (~2.7 Ma), late-Pleistocene cooling trend, tectonic gateways (Panama ~3 Ma, Drake ~30 Ma, EOT ~34 Ma), PETM (~56 Ma) | Step changes, secular drifts — broadband not narrow-line | Quantified — 6 Heaviside steps (PETM/EOT/Mi-1/MMCT/iNHG/MPT) lift CENOGRID δ¹⁸O ΔR² = +0.61 / δ¹³C ΔR² = +0.34 / CenCO2PIP CO₂ ΔR² = +0.60; fitted amplitudes recover canonical Cenozoic climate history (§9.4, §11.3) |
+| **L2** | Climate-system internal periodic | 405-kyr silicate-weathering thermostat + its 202 / 135 kyr harmonics; investigated: the 4.36-Myr Boulila libration, 9-Myr long-period carbon resonance | Sharp lines with anomalously high δ¹³C/δ¹⁸O ratio (carbon-cycle amplification) | Folded into L1 in the shipped formula — the 405-kyr family is three of the 28 L1 lines — so its separate ΔR² reads <!--v:canonPostMptDeltaL2-->+0.000<!--/v--> in every regime (§3, §9.3, §10) |
+| **L3** | Boundary-condition shifts | MPT (~1 Ma), iNHG (~2.7 Ma), late-Pleistocene cooling trend, tectonic gateways (Panama ~3 Ma, Drake ~30 Ma, EOT ~34 Ma), PETM (~56 Ma) | Step changes, secular drifts — broadband not narrow-line | Quantified — 6 Heaviside steps (PETM/EOT/Mi-1/MMCT/iNHG/MPT) lift CENOGRID δ¹⁸O ΔR² = <!--v:canonCenogridD18oDeltaL3-->+0.613<!--/v--> / δ¹³C ΔR² = <!--v:canonCenogridD13cDeltaL3-->+0.342<!--/v--> / CenCO2PIP CO₂ ΔR² = <!--v:canonCenco2pipDeltaL3-->+0.644<!--/v-->; fitted amplitudes recover canonical Cenozoic climate history (§9.4, §11.3) |
 | **L4** | Chronology / methodology | Orbital tuning bias, stratigraphic sampling density, age-model uncertainty | Broadband noise + position uncertainty | Bounded (Cheng2016 validation: k=6 same FFT bin = chronology bias is small) |
 | **L5** | Stochastic residual | AMOC/MOC variability, volcanic injections, Heinrich/D-O (sub-LR04 resolution), regional asymmetries | Broadband noise | Lower bound — remainder after L1–L4 |
 
@@ -192,7 +192,7 @@ Beyond LR04's 5.3-Myr window, CENOGRID covers 67 Myr of progressive cooling:
 
 For the L1 fit to work on CENOGRID, the secular cooling trend must be removed first (linear detrending alone is a coarse first step; piecewise-linear at known transitions, polynomial detrend, or explicit Heaviside step covariates all do substantially better — see §9.4 below).
 
-> **Comb-era Tier A5-CENOGRID result** (record, [doc 109 §22](109-model-nbody-engine.md)): with **linear detrend only**, the 33-integer L1 fit reached R² ≈ **0.001 on both δ¹⁸O and δ¹³C** — i.e., the orbital lines essentially invisible at 67-Myr scale because the Cenozoic secular cooling dominates the variance budget. The remedy is the canonical L1+L2+L3 pipeline: with 6 Heaviside step covariates absorbing the Cenozoic boundary transitions, the canonical fit reaches **δ¹⁸O R² = 0.6177** and **δ¹³C R² = 0.3514** on the full 67-Myr CENOGRID record.
+> **Comb-era Tier A5-CENOGRID result** (record, [doc 109 §22](109-model-nbody-engine.md)): with **linear detrend only**, the 33-integer L1 fit reached R² ≈ **0.001 on both δ¹⁸O and δ¹³C** — i.e., the orbital lines essentially invisible at 67-Myr scale because the Cenozoic secular cooling dominates the variance budget. The remedy is the canonical L1+L2+L3 pipeline: with 6 Heaviside step covariates absorbing the Cenozoic boundary transitions, the canonical fit reaches **δ¹⁸O R² = <!--v:canonCenogridD18oTotal-->0.617<!--/v-->** and **δ¹³C R² = <!--v:canonCenogridD13cTotal-->0.349<!--/v-->** on the full 67-Myr CENOGRID record.
 
 ---
 
@@ -260,7 +260,7 @@ The variance-decomposition findings of Tiers A and B Rounds 1-3 are crystallized
 into a canonical, deployable formula at
 [`scripts/milankovitch_climate_formula.py`](../scripts/milankovitch_climate_formula.py).
 
-> **Why the §9 numbers differ slightly from §§3–8.** §§3–8 (variance-budget research) use **joint OLS** on each fit and report per-component ΔR² — useful for *attribution* of variance to individual lines. §9 (canonical formula) uses **sequential ridge regression** (L1 → residual → L2 → residual → L3) with λ=1 on L1. Sequential ridge trades ~0.6% absolute R² for **forward-projection stability** (§9.5 ridge analysis, measured on the comb: post-MPT OLS max amplitude 17.78 vs ridge 0.32 — ~56× shrinkage of degenerate coefficients). The headline drift to look out for: §4.1 Tier A5 joint-OLS post-MPT R² = 0.8975 (comb) vs the sequential-ridge post-MPT total of the shipped 28-line formula, R² = <!--v:canonR2PostMpt-->0.7804<!--/v--> (§9.3; the comb-era ridge figure was 0.868). Both are correct; they answer different questions (variance attribution vs deployable prediction) on different line sets.
+> **Why the §9 numbers differ slightly from §§3–8.** §§3–8 (variance-budget research) use **joint OLS** on each fit and report per-component ΔR² — useful for *attribution* of variance to individual lines. §9 (canonical formula) uses **sequential ridge regression** (L1 → residual → L2 → residual → L3) with λ=1 on L1. Sequential ridge trades <!--v:fitDiagLadderRidgeMinusOlsR2-->−0.0438<!--/v--> of L1-layer R² post-MPT for **forward-projection stability** (§9.5 ridge analysis on the shipped lines: post-MPT OLS max amplitude <!--v:fitDiagOlsMaxAmpPostMpt-->75067.998<!--/v--> vs ridge <!--v:fitDiagRidgeMaxAmpPostMpt-->2.196<!--/v--> — a <!--v:fitDiagLadderOlsOverRidgeMaxAmp-->34190.5<!--/v-->× shrinkage of degenerate coefficients). The headline drift to look out for: §4.1 Tier A5 joint-OLS post-MPT R² = 0.8975 (comb) vs the sequential-ridge post-MPT total of the shipped 28-line formula, R² = <!--v:canonR2PostMpt-->0.7804<!--/v--> (§9.3; the comb-era ridge figure was 0.868). Both are correct; they answer different questions (variance attribution vs deployable prediction) on different line sets.
 
 ### Inclusion / exclusion summary
 
@@ -279,7 +279,7 @@ C(t) = c₀
 
 Where:
 - **L1 lines** = the engine's own beats (§2, generated table from `data/l1-physical-lines.json`): 25 orbital lines + the 405-kyr family. The comb-era description that stood here — 33 of 200 possible divisors: the canonical 25 (Berger eigenmode beats + Mars/Jupiter direct planet cycles) plus 6 MTM-significant precession-band sidebands (96, 107, 110, 134, 152, 185) from Round 1 A1 plus 1 Berger-quintet-completion sideband (141 = k+g₃ Earth at ~19 kyr; subthreshold in LR04 at amp/median 2.03×, 3σ in Cheng monsoon at 3.60×; closes the Wigley 1976 combination tone `1/95 ≈ 1/141 − 1/113`)
-- **L2 periods** (3 lines, the silicate-weathering thermostat family) = 405-kyr fundamental + 202.25-kyr 2nd harmonic + 134.83-kyr 3rd harmonic — confirmed carbon-amplified across LR04, CENOGRID, and EPICA
+- **L2 periods** (3 lines, the silicate-weathering thermostat family) = 405-kyr fundamental + 202.81-kyr 2nd harmonic + 135.21-kyr 3rd harmonic (§2's generated table) — confirmed carbon-amplified across LR04, CENOGRID, and EPICA
 - **L3 transitions** (up to 6, applied only when inside the fit window) = PETM (56 Ma), EOT (34 Ma), Mi-1 (23 Ma), MMCT (14 Ma), iNHG (2.7 Ma), MPT (1 Ma)
 
 ### 9.2 Sequential fitting (vs joint OLS)
@@ -305,7 +305,7 @@ Each LR04 window fitted independently using `regime="post-mpt"` / `"inhg-mpt"` /
 | **pre-inhg** | 2.7–5.3 Ma | <!--v:canonPreInhgL1Only-->0.455<!--/v--> | <!--v:canonPreInhgDeltaL2-->+0.000<!--/v--> | <!--v:canonPreInhgDeltaL3-->+0.000<!--/v--> | <!--v:canonPreInhgTotal-->0.455<!--/v--> |
 | **lr04-full** | 0–5.3 Ma | <!--v:canonLr04FullL1Only-->0.325<!--/v--> | <!--v:canonLr04FullDeltaL2-->+0.000<!--/v--> | <!--v:canonLr04FullDeltaL3-->+0.008<!--/v--> (iNHG + MPT inside window) | <!--v:canonLr04FullTotal-->0.333<!--/v--> |
 
-(L1 fit uses ridge λ=1 — see §9.5. The ridge is a no-op for the three longer regimes because their design matrices are already well-conditioned; the post-MPT total drops 0.006 vs. plain OLS in exchange for forward-projection stability.)
+(L1 fit uses ridge λ=1 — see §9.5. The ridge is a no-op for the three longer regimes because their design matrices are already well-conditioned; the post-MPT L1 layer reads <!--v:fitDiagLadderRidgeMinusOlsR2-->−0.0438<!--/v--> of R² against plain OLS in exchange for forward-projection stability.)
 
 **Observations on the L1/L2/L3 split**:
 1. **L1 does the heavy lifting in every regime**. L1 alone explains R² = <!--v:canonPostMptL1Only-->0.780<!--/v--> of post-MPT variance.
@@ -318,15 +318,17 @@ Each CENOGRID window fitted independently using `regime="neogene"` / `"post-eot"
 
 | Proxy | Regime | Window | R² L1 | ΔR² L2 | ΔR² L3 | **Total R²** | n_steps |
 |-------|--------|--------|-------|--------|--------|--------------|---------|
-| δ¹⁸O | neogene | 0–23 Ma | 0.014 | +0.009 | +0.053 | 0.077 | 3 |
-| δ¹⁸O | post-eot | 0–34 Ma | 0.005 | +0.007 | **+0.443** | **0.454** | 4 |
-| δ¹⁸O | cenogrid (full) | 0–67 Ma | 0.001 | +0.004 | **+0.613** | **0.618** | 6 |
-| δ¹³C | neogene | 0–23 Ma | 0.009 | +0.013 | +0.051 | 0.073 | 3 |
-| δ¹³C | post-eot | 0–34 Ma | 0.004 | +0.011 | +0.311 | 0.326 | 4 |
-| δ¹³C | cenogrid (full) | 0–67 Ma | 0.001 | +0.008 | **+0.342** | **0.351** | 6 |
+| δ¹⁸O | neogene | 0–23 Ma | 0.034 | +0.000 | +0.053 | 0.087 | 3 |
+| δ¹⁸O | post-eot | 0–34 Ma | 0.020 | +0.000 | **+0.443** | **0.462** | 4 |
+| δ¹⁸O | cenogrid (full) | 0–67 Ma | <!--v:canonCenogridD18oL1Only-->0.004<!--/v--> | <!--v:canonCenogridD18oDeltaL2-->+0.000<!--/v--> | **<!--v:canonCenogridD18oDeltaL3-->+0.613<!--/v-->** | **<!--v:canonCenogridD18oTotal-->0.617<!--/v-->** | 6 |
+| δ¹³C | neogene | 0–23 Ma | 0.023 | +0.000 | +0.051 | 0.074 | 3 |
+| δ¹³C | post-eot | 0–34 Ma | 0.018 | +0.000 | +0.311 | 0.329 | 4 |
+| δ¹³C | cenogrid (full) | 0–67 Ma | <!--v:canonCenogridD13cL1Only-->0.006<!--/v--> | <!--v:canonCenogridD13cDeltaL2-->+0.000<!--/v--> | **<!--v:canonCenogridD13cDeltaL3-->+0.342<!--/v-->** | **<!--v:canonCenogridD13cTotal-->0.349<!--/v-->** | 6 |
+
+(The rows are `cenogrid_evaluation` in `data/milankovitch-climate-formula.json`; the 405-kyr family is folded into L1, so the ΔR² L2 column is zero by construction.)
 
 **Observations on CENOGRID**:
-1. **L1 is essentially absent at CENOGRID scale** (R² = 0.001 on 67 Myr). The 5-kyr binning smears precession content, and the long secular trend dominates.
+1. **L1 is essentially absent at CENOGRID scale** (R² = <!--v:canonCenogridD18oL1Only-->0.004<!--/v--> for δ¹⁸O on 67 Myr). The 5-kyr binning smears precession content, and the long secular trend dominates.
 2. **L3 step components ARE the variance carrier at CENOGRID scale**. They explain ~61% of δ¹⁸O and ~34% of δ¹³C variance over 67 Myr alone.
 3. **The fitted step amplitudes recover canonical Cenozoic climate history**:
 
@@ -432,37 +434,9 @@ The formula's predictive power is **honest about its limits**:
 - **Forward 0–250 kyr from now**: stays in post-MPT regime, no scheduled boundary-condition shift — projection is in-scope. With the ridge fix in §9.5, the predicted forward range stays inside the LR04 data range (peak-to-peak ≈ 4.8 ‰ in the full canonical projection — the summary table below; §9.5's ridge-diagnostic figure alone reads 2.2 ‰); plain OLS would extrapolate to peak-to-peak ≈ 23.7 ‰, which is unphysical.
 - **Forward >250 kyr or backward across MPT/iNHG**: out of scope — the forward-prediction tests across regime boundaries read R² catastrophically negative ([doc 109 §22](109-model-nbody-engine.md))
 
-#### Canonical forward projection — next 250 kyr
+#### The shipped forward extrema — next <!--v:climateForwardWindowKyr-->250<!--/v--> kyr
 
-From `forward_projection_250kyr` in the canonical JSON output:
-
-**Predicted glacial maxima:**
-
-| Years from now | AD date | C(t) normalized | Strength |
-|---:|---:|---:|---|
-| **58,500** | ~60,500 AD | **+2.27** | **next natural glaciation onset** |
-| 106,000 | ~108,000 AD | +0.24 | mild |
-| 130,500 | ~132,500 AD | +0.04 | very mild |
-| 153,000 | ~155,000 AD | −0.99 | (no glaciation; sits in interglacial) |
-| **196,500** | ~198,500 AD | **+2.48** | **strongest in window** |
-
-**Predicted interglacial peaks (between glacial maxima):**
-
-| Years from now | AD date | C(t) normalized |
-|---:|---:|---:|
-| 92,500 | ~94,500 AD | −0.62 |
-| 120,000 | ~122,000 AD | −0.54 |
-| 145,000 | ~147,000 AD | −1.44 |
-| **164,000** | ~166,000 AD | **−2.31 (warmest in window)** |
-
-**Canonical forward-projection summary:**
-
-| | Canonical (sequential ridge multi-proxy) — comb-era projection record; the shipped 28-line formula's projection is the modal's forward tab |
-|---|---:|
-| Next glacial onset | **~58,500 yr** |
-| Strongest peak in window | ~196,500 yr |
-| Warmest interglacial | ~164,000 yr |
-| Forward peak-to-peak | **~4.8 ‰ normalized (ridge-bounded, §9.5)** |
+The shipped 28-line formula carried past 2000 AD under the rule the forward figure draws its markers with (ONE home `@essrt/physics` `climate/forward-extrema`, [doc 111 §1.52](111-measured-traps-and-gate-origins.md); the `climateForward*` keys) marks <!--v:climateForwardGlacialCount-->4<!--/v--> glacial maxima at <!--v:climateForwardGlacialKyrList-->62, 97, 180 and 214<!--/v--> kyr and <!--v:climateForwardInterglacialCount-->3<!--/v--> interglacial peaks at <!--v:climateForwardInterglacialKyrList-->31, 119 and 145<!--/v--> kyr after 2000 AD: the next natural glaciation onset at **<!--v:climateForwardNextGlacialKyr-->62<!--/v--> kyr**, the strongest glacial maximum in the window at **<!--v:climateForwardStrongestGlacialKyr-->180<!--/v--> kyr** (δ¹⁸O <!--v:climateForwardStrongestGlacialPermil-->6.07<!--/v--> ‰) and the warmest interglacial at **<!--v:climateForwardWarmestInterglacialKyr-->119<!--/v--> kyr** (δ¹⁸O <!--v:climateForwardWarmestInterglacialPermil-->3.05<!--/v--> ‰). The last <!--v:climateForwardEdgeMarginKyr-->16<!--/v--> kyr before the window's edge carry no marker by the rule.
 
 The canonical fit agrees qualitatively with [Berger & Loutre 2002](https://www.science.org/doi/10.1126/science.1076120): long current interglacial, next major glaciation delayed beyond the typical ~10–20 kyr.
 
@@ -514,22 +488,27 @@ L1 alone explains R² = <!--v:canonEpicaCo2L1Only-->0.724<!--/v--> of CO₂ vari
 
 ### 10.3 Carbon-amplification ratios
 
-For each L1 line, the ratio of EPICA-fitted amplitude to LR04-post-MPT-fitted amplitude diagnoses whether the line manifests primarily through carbon-cycle dynamics (high ratio) or ice volume (low ratio). The table below is the comb-era record (lines indexed by comb integer n); the shipped coefficient file carries the same diagnostic for the 28 physical lines:
+For each L1 line, the ratio of EPICA-fitted amplitude to LR04-post-MPT-fitted amplitude diagnoses whether the line manifests primarily through carbon-cycle dynamics (high ratio) or ice volume (low ratio). The table below is the shipped coefficient file's block for the 28 physical lines, keyed by period (amplitudes in each record's normalized units):
 
-| n | Period (kyr) | LR04 amp | EPICA amp | Ratio | Identity |
-|---:|---:|---:|---:|---:|---|
-| 14 | 191.6 | 0.107 | 1.171 | **10.97×** | g₂−g₈ Venus-Neptune ecc |
-| 18 | 149.0 | 0.086 | 0.601 | **7.00×** | s₄−s₆ Mars-Saturn nodal |
-| 16 | 167.7 | 0.191 | 0.967 | **5.07×** | Mars axial (comb-era label) |
-| 30 | 89.4 | 0.086 | 0.417 | **4.83×** | g₃−g₇ Earth-Uranus ecc |
-| 96 | 27.9 | 0.021 | 0.071 | 3.47× | k+g₆ Saturn climatic precession sub-peak |
-| 12 | 223.5 | 0.209 | 0.710 | 3.40× | s₅−s₁ Jupiter-Mercury nodal |
-| 66 | 40.6 | 0.278 | 0.511 | 1.84× | obliquity-band centroid |
-| 28 | 95.8 | 0.752 | 0.555 | 0.74× | g₄−g₅ Mars-Jupiter ecc (Berger 95k) |
+| Period (kyr) | Line | LR04 amp | EPICA amp | Ratio |
+|---:|---|---:|---:|---:|
+| 53.62 | obliquity p + s₆ | 0.035 | 0.125 | **3.59×** |
+| 405.63 | eccentricity fundamental g₂ − g₅ | 0.093 | 0.290 | **3.12×** |
+| 29.00 | obliquity p + ζ₁₄ | 0.197 | 0.480 | **2.44×** |
+| 123.85 | eccentricity g₄ − g₂ | 0.411 | 0.890 | **2.17×** |
+| 27.27 | obliquity p + s₇ | 0.046 | 0.083 | 1.81× |
+| 101.01 | eccentricity z₅ − g₅ | 0.249 | 0.448 | 1.80× |
+| 19.16 | climatic precession p + g₃ | 0.066 | 0.103 | 1.55× |
+| 202.81 | climate-internal harmonic (g₂ − g₅)/2 | 0.181 | 0.267 | 1.48× |
+| … | | | | |
+| 94.88 | eccentricity g₄ − g₅ (Berger's 95-kyr line) | 2.196 | 1.264 | 0.58× |
+| 40.92 | obliquity p + s₃ | 1.181 | 0.343 | 0.29× |
+| 29.62 | obliquity p + ζ₉ | 0.629 | 0.120 | 0.19× |
+| 96.85 | eccentricity z₆ − g₅ | 1.295 | 0.237 | 0.18× |
 
-(Top 8 of 32 lines by ratio. Full table is in the `carbon_amplification_ratios` block of `public/input/climate-formula-coefficients.json` under regime `epica-co2`.)
+(Top 8 and bottom 4 of the 28 lines by ratio. Full table is in the `carbon_amplification_ratios` block of `public/input/climate-formula-coefficients.json` under regime `epica-co2`.)
 
-**Interpretation**: Lines like n=14, 18, 16, 30 (ratios 5–11×) are amplified in atmospheric CO₂ relative to ice volume — they manifest primarily through carbon-cycle dynamics (silicate weathering, ocean alkalinity, marine productivity), not through ice-sheet ablation/accretion. The classical Berger 95k line (n=28) shows a low ratio (0.74×), confirming it's primarily an ice-volume signature.
+**Interpretation**: the 405-kyr fundamental, the 53.6-kyr p + s₆ and 29.0-kyr p + ζ₁₄ obliquity lines and the 123.8-kyr g₄ − g₂ beat (ratios 2–3.6×) are amplified in atmospheric CO₂ relative to ice volume — they manifest primarily through carbon-cycle dynamics (silicate weathering, ocean alkalinity, marine productivity), not through ice-sheet ablation/accretion. Berger's 95-kyr g₄ − g₅ line (0.58×), the 40.9-kyr p + s₃ obliquity line (0.29×) and the 96.8-kyr z₆ − g₅ beat (0.18×) are primarily ice-volume signatures.
 
 This complements the broader **L2 carbon thermostat** (Section 3): individual L1 lines can also show carbon amplification, refuting any clean "L1 = orbital / L2 = carbon" dichotomy — carbon coupling is a per-line property.
 
@@ -570,16 +549,16 @@ Different signature from EPICA: at 66-Myr scale **L3 carries almost all of the e
 
 | Transition | β (normalized) | Raw jump (ppm) | Interpretation |
 |---|---:|---:|---|
-| PETM (56 Ma) | −1.880 | −393 | Paleocene-Eocene Thermal Maximum (CO₂ rises into Eocene) |
-| EOT (34 Ma) | +1.873 | +392 | Eocene-Oligocene transition (CO₂ drops into Oligocene) |
-| Mi-1 (23 Ma) | −0.916 | −192 | Antarctic deglaciation pulse |
-| MMCT (14 Ma) | +0.380 | +80 | Mid-Miocene cooling |
-| iNHG (2.7 Ma) | −0.740 | −155 | NH glaciation onset |
-| MPT (1.0 Ma) | +0.384 | +80 | Climate sensitivity shift |
+| PETM (56 Ma) | −2.250 | −471 | Paleocene-Eocene Thermal Maximum (CO₂ rises into Eocene) |
+| EOT (34 Ma) | +1.569 | +328 | Eocene-Oligocene transition (CO₂ drops into Oligocene) |
+| Mi-1 (23 Ma) | −0.213 | −44 | Antarctic deglaciation pulse |
+| MMCT (14 Ma) | −0.370 | −77 | Mid-Miocene cooling — the one step whose sign the shipped fit reads opposite to the earlier record |
+| iNHG (2.7 Ma) | −0.242 | −51 | NH glaciation onset |
+| MPT (1.0 Ma) | +0.250 | +52 | Climate sensitivity shift |
 
-(Sign convention: β is the step added when t ≥ transition, i.e., for OLDER ages.)
+(The betas are the shipped artifact's `regimes.cenco2pip.L3`; the ppm column is β × the regime's `denormalization.y_std` of 209.18 ppm, on the detrended record. Sign convention: β is the step added when t ≥ transition, i.e., for OLDER ages.)
 
-The PETM (−393 ppm older-than-PETM) and EOT (+392 ppm older-than-EOT) signs are correct: the Paleocene was cooler-CO₂ than the Early Eocene; the Late Eocene was higher-CO₂ than the early Oligocene. Both match the canonical CO₂ trajectory.
+The PETM (−471 ppm older-than-PETM) and EOT (+328 ppm older-than-EOT) signs are correct: the Paleocene was cooler-CO₂ than the Early Eocene; the Late Eocene was higher-CO₂ than the early Oligocene. Both match the canonical CO₂ trajectory.
 
 ### 11.4 Cross-proxy convergence
 
@@ -599,7 +578,7 @@ The Quaternary fits (LR04 + EPICA) emphasize L1; the Cenozoic-scale fit (CenCO2P
 
 ## 12. Stitched per-regime evaluation
 
-For chart views that span multiple regimes (Full LR04, Post-MPT extended, CENOGRID δ¹⁸O), a single joint fit dilutes the per-regime amplitudes (recall: lr04-full single fit gives R² = 0.25 vs per-regime stitched gives R² = <!--v:canonR2Stitched-->0.92<!--/v--> against the same LR04 data). The solution is a **stitched evaluation** that routes each time t through the appropriate regime's coefficients.
+For chart views that span multiple regimes (Full LR04, Post-MPT extended, CENOGRID δ¹⁸O), a single joint fit dilutes the per-regime amplitudes (recall: lr04-full single fit gives R² = <!--v:canonLr04FullTotal-->0.333<!--/v--> vs per-regime stitched gives R² = <!--v:canonR2Stitched-->0.92<!--/v--> against the same LR04 data). The solution is a **stitched evaluation** that routes each time t through the appropriate regime's coefficients.
 
 ### 12.1 Routing rules
 
@@ -617,13 +596,13 @@ Implemented in `src/script.js` as `cfmRegimeForAge(t)` + `cfmEvalStitched(t)` (L
 
 ### 12.2 Stitched R² against actual data
 
-Computed in JS at render time, comparing the stitched curve to the actual proxy samples in the visible window:
+Computed in JS at render time, comparing the stitched curve to the actual proxy samples in the visible window. Only the full-LR04 stitched value is recorded (`meta.stitched_lr04_r2` of the coefficient file, written by `export_climate_formula_browser.py`); the other tabs' stitched R² are on-screen readings with no artifact:
 
 | Tab | Stitched curve R² | Single-regime baseline R² |
 |---|---:|---:|
-| Full LR04 (5.3 Myr) | **0.9307** | lr04-full = 0.2537 (3.7× improvement) |
-| Post-MPT ext (1.2 Myr) | **0.8643** | lr04-post-mpt = 0.8676 (matches) |
-| CENOGRID δ¹⁸O (67 Myr) | **0.9477** | cenogrid-d18o = 0.6177 (1.5× improvement) |
+| Full LR04 (5.3 Myr) | **<!--v:canonR2Stitched-->0.92<!--/v-->** | lr04-full = <!--v:canonLr04FullTotal-->0.333<!--/v--> |
+| Post-MPT ext (1.2 Myr) | — | lr04-post-mpt = <!--v:canonPostMptTotal-->0.780<!--/v--> |
+| CENOGRID δ¹⁸O (67 Myr) | — | cenogrid-d18o = <!--v:canonCenogridD18oTotal-->0.617<!--/v--> |
 
 ### 12.3 CENOGRID–LR04 calibration offset
 

@@ -130,8 +130,8 @@ of the Earth's rotation; the timed observations cannot see it. The pair is a fit
 
 *The follow-up's decision (TODO item 4): the pair stays.* The joint fitter run with the pair
 excluded (`DT_CORRECTIONS_DISABLED=1 DT_FLAGS=bond,hallstatt node tools/fit/dt-corrections-fit.js
---joint`, report mode) scores the telescopic canon at 23.2 s rms against 12.5 s with all four
-cycles and the full window at 73.3 s against 21.4 s — the modern record does see the pair, and the
+--joint`, report mode) scores the telescopic canon at <!--v:dtStackFullWindowEspenakRmsBondHallstattSeconds-->23.17<!--/v--> s rms against <!--v:dtStackFullWindowEspenakRmsAllFourSeconds-->12.4<!--/v--> s with all four
+cycles and the full window at <!--v:dtStackFullWindowRmsBondHallstattSeconds-->73.27<!--/v--> s against <!--v:dtStackFullWindowRmsAllFourSeconds-->21.43<!--/v--> s — the modern record does see the pair, and the
 fitter's own composite rule (full-window rms ≤ 40 s) would not accept the two-cycle stack. The
 timed ancient corpus is indifferent (doc 102's ablation). A convenience the record it was fitted on
 needs is kept as what the paper calls it, a labelled hypothesis; nothing in the stack moves.

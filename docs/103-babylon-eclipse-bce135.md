@@ -136,15 +136,53 @@ What remains in the BestGap is the composite of the along-track dial degeneracy,
 
 Under the current shipped stack, the 26-event audit summary:
 
+<!-- generated:doc103-audit26-verdicts -->
 | Verdict | Count | Meaning |
 |---|---:|---|
-| ✓ confirmed | 3 | UT and geography match within 300 km at the model's own UT |
-| ↻ off-peak observer | 13 | Site on the path; observer wasn't at greatest moment |
-| ↶ regional match | 5 | Umbra in the same region as site (300-1000 km) |
-| ◇ ΔT-signal (any) | 0 | Model agrees with the documented UT on every event |
-| ⚠ geographic offset | 5 | Umbra *centerline* >1000 km from site at every scanned moment (an umbra-distance gate, not visibility — the penumbra can still cover the site) |
+| ✓ confirmed | 2 | UT and geography match within 300 km at the model's own UT |
+| ↻ off-peak observer | 14 | Site on the path; the observer was not at greatest moment |
+| ↶ regional match | 5 | Umbra in the same region as the site (300–1000 km) |
+| ◇ ΔT-signal | 0 | The model disagrees with the documented UT |
+| ⚠ geographic offset | 5 | Umbra centerline > 1000 km from the site at every scanned moment (an umbra-distance gate, not visibility — the penumbra can still cover the site) |
+| total | 26 | the audit's events |
+<!-- /generated:doc103-audit26-verdicts -->
 
-Modern eclipses (1900+): all within ~130 km BestGap (Carbondale 12 km and Agadez 127 km confirmed at greatest moment; Príncipe 24 km, Burgos 25 km, Dallas 48 km, Constanța 66 km off-peak). Mid-CE (1004–1715): off-peak or regional (Tuscany 12 km, Halley 1715 87 km, Cairo 1004 104 km, Cairo 993 241 km, England 1133 319 km, London 1654 642 km, Russia 1185 885 km). Deep antiquity: **-708 Lu 9 km · 71 Plutarch 37 km (confirmed, ΔUT +0h05) · -556 Nabonidus 104 km · -762 Nineveh 174 km · -135 Babylon · -584 Thales 211 km — the entire first-hand ancient corpus confirmed/off-peak class**; regional: -309 Antigonus 790 km, -430 Athens 853 km; geographic: -647 (early diary partial, 1,561 km) plus the four Cairo geographic rows (977/978/979/985 — [doc 107](107-ancient-record-review.md) adjudicates 978/979/985 as second-hand or misdated; 977 is the first-hand Ibn Yunus record). (Per-event values from the generated audit run — `tools/verify/eclipse-audit.js`.)
+The per-event verdicts, gaps and ΔUT offsets, written from the same artifact
+(`tools/docs/render-doc103-tables.mjs`; `npm run docs:tables` checks the two
+blocks, `npm run docs:doc103:write` re-renders them):
+
+<!-- generated:doc103-audit26-events -->
+| Event | Site | Verdict | Best gap (km) | ΔUT at best gap |
+|:---|:---|:---|---:|:---|
+| 2026 Aug 12 Total | Burgos–central path | ↻ off-peak observer | 33 | +0h42 |
+| 2024 Apr 8 Total | Dallas–central path | ↻ off-peak observer | 45 | +0h25 |
+| 2017 Aug 21 Total | Carbondale, IL | ✓ confirmed | 14 | -0h04 |
+| 1999 Aug 11 Total | Constanța, Romania | ↻ off-peak observer | 65 | +0h09 |
+| 1973 Jun 30 Total | Niger (Agadez) | ↻ off-peak observer | 124 | +0h07 |
+| 1919 May 29 Total | Príncipe (Eddington) | ↻ off-peak observer | 29 | +1h06 |
+| 1715 May 3 Total | London (Halley) | ↻ off-peak observer | 86 | -0h32 |
+| 1654 Aug 12 Total | London (European total) | ↶ regional match | 641 | -1h02 |
+| 1239 Jun 3 Total | Tuscany (Cerchiari) | ↻ off-peak observer | 13 | +0h23 |
+| 1185 May 1 Total | Russia (Igor’s Tale) | ↶ regional match | 884 | +1h14 |
+| 1133 Aug 2 Total | England (Henry I) | ↶ regional match | 309 | -0h26 |
+| 1004 Jan 24 Hybrid | Cairo record (Ibn Yunus) | ↻ off-peak observer | 80 | +1h43 |
+| 993 Aug 20 Total | Cairo record (Ibn Yunus) | ↻ off-peak observer | 243 | -1h11 |
+| 985 Jul 20 Total | Cairo record (Said) | ⚠ geographic offset | 3,289 | +1h44 |
+| 979 May 28 Annular | Cairo record (Said) | ⚠ geographic offset | 2,469 | +1h21 |
+| 978 Jun 8 Annular | Cairo record (Said) | ⚠ geographic offset | 1,777 | +1h32 |
+| 977 Dec 13 Total | Cairo record (Ibn Yunus) | ⚠ geographic offset | 1,576 | -1h13 |
+| 71 Mar 20 Hybrid | Aegean (Plutarch) | ✓ confirmed | 58 | +0h05 |
+| -135 Apr 15 Total | Babylon | ↻ off-peak observer | 111 | -0h50 |
+| -309 Aug 15 Total | Babylon (Antigonus) | ↶ regional match | 807 | -0h46 |
+| -430 Aug 3 Annular | Athens (Thucydides) | ↶ regional match | 796 | +1h05 |
+| -556 May 19 Total | Babylon (Nabonidus) | ↻ off-peak observer | 158 | +1h47 |
+| -584 May 28 Total | Anatolia (Thales/Halys) | ↻ off-peak observer | 216 | +1h31 |
+| -647 Apr 6 Total | Babylon (early diary) | ⚠ geographic offset | 1,569 | +0h08 |
+| -708 Jul 17 Total | Lu State (Chinese) | ↻ off-peak observer | 87 | +1h06 |
+| -762 Jun 15 Total | Nineveh (Bur-Sagale) | ↻ off-peak observer | 143 | -0h23 |
+<!-- /generated:doc103-audit26-events -->
+
+Reading the table: the modern eclipses (1900+) all sit within ~130 km best gap; the mid-CE records (1004–1715) are off-peak or regional; the first-hand ancient corpus (Lu, Plutarch, Nabonidus, Nineveh, Babylon, Thales) is the confirmed / off-peak class; the regional rows are Antigonus and Athens; the geographic rows are the early −647 diary partial and the four Cairo rows (977/978/979/985 — [doc 107](107-ancient-record-review.md) adjudicates 978/979/985 as second-hand or misdated; 977 is the first-hand Ibn Yunus record).
 
 At this high-γ presentation the model computes deep-totality-boundary circumstances at the site — consistent with the diary's language (Venus, Mercury and "Normal Stars" visible).
 

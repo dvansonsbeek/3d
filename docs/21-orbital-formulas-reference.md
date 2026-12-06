@@ -243,7 +243,7 @@ These formulas calculate fundamental properties of celestial bodies.
 | Function | Formula | Description |
 |----------|---------|-------------|
 | `meanDensity(M_kg, R_km)` | ρ = 3M / (4πR³) | Mean density of a body (kg/m³) |
-| `keplerPeriod(a_km)` | P = 2π√(a³/GM) | Orbital period from semi-major axis (days) |
+| `keplerPeriod(a_km)` | P = 2π√(a³/GM) / LOD × (T_solar/T_sidereal), GM of date = GM_SUN_PLUS_EARTH · AU_J2000_KM / currentAUDistance | Orbital period from semi-major axis (solar days of date) |
 
 **Implementation Note:** Mass (M) and gravitational parameter (GM) for planets are derived from orbital mechanics rather than direct measurement. The chain is Moon → Earth → Sun: `GM_Earth` from the Moon's orbit (with the `Δa = a_M·μ·m` solar-tidal correction, see [doc 24](24-delta-a-mass-derivation.md)), then `GM_Sun` from Earth's orbit minus `GM_Earth`. Planet GMs follow from `GM_Sun / massRatio_DE440`.
 
@@ -284,7 +284,7 @@ These formulas calculate orbital timing and angular motion rates.
 | Function | Formula | Description |
 |----------|---------|-------------|
 | `meanMotion(P_days)` | n = 360°/P | Mean angular motion (°/day) |
-| `keplerPeriod(a_km)` | P = 2π√(a³/GM) | Orbital period from Kepler's 3rd Law (days) |
+| `keplerPeriod(a_km)` | P = 2π√(a³/GM) / LOD × (T_solar/T_sidereal), GM of date = GM_SUN_PLUS_EARTH · AU_J2000_KM / currentAUDistance | Orbital period from Kepler's 3rd Law (solar days of date) |
 
 ---
 
@@ -356,7 +356,7 @@ These formulas calculate position-related quantities and anomalies.
 | `flightPathAngle(e, nu_deg)` | tan(γ) = e×sin(ν) / (1+e×cos(ν)) | Angle between velocity and horizontal (°) |
 | `trueAnomalyRate(n_deg_day, e, nu_deg)` | dν/dt = n(1+e×cos(ν))² / (1-e²)^1.5 | Rate of change of true anomaly (°/day) |
 | `eccentricAnomalyRate(n_deg_day, e, E_deg)` | dE/dt = n / (1-e×cos(E)) | Rate of change of eccentric anomaly (°/day) |
-| `phaseAngle(lambda1_deg, lambda2_deg)` | \|λ₁ - λ₂\| | Angular separation as seen from Sun (°) |
+| `phaseAngle(lambda1_deg, lambda2_deg)` | \|λ₁ - λ₂\| folded to [0°, 180°] | Angular separation as seen from Sun (°) |
 
 ---
 
@@ -397,9 +397,9 @@ For the derivation of `GM_Earth`, `GM_Moon`, and `GM_Sun` from the Moon's and Ea
 
 | Body | GM (km³/s²) | Mass (kg) | Derivation Method |
 |------|-------------|-----------|-------------------|
-| **Sun** | 132,712,430,441 | 1.988 × 10³⁰ | Kepler from Earth's orbit minus GM_Earth (M_Sun only; matches JPL DE440 to 0.07 ppm) |
-| **Earth** | 398,601.91 | 5.972 × 10²⁴ | Moon's orbit with Δa = a_M·μ·m correction (matches JPL DE440 to 3.7 ppm) |
-| **Moon** | 4,902.82 | 7.346 × 10²² | Same Δa correction, split via M_M/(M_E+M_M) (matches DE440 to 3.7 ppm) |
+| **Sun** | <!--v:gmSunModelKm3S2-->132,712,430,446<!--/v--> | 1.988 × 10³⁰ | Kepler from Earth's orbit minus GM_Earth (M_Sun only; matches JPL DE440 to 0.07 ppm) |
+| **Earth** | <!--v:gmEarthModelKm3S2-->398,601.93<!--/v--> | 5.972 × 10²⁴ | Moon's orbit with Δa = a_M·μ·m correction (matches JPL DE440 to 3.7 ppm) |
+| **Moon** | <!--v:gmMoonModelKm3S2-->4,902.82<!--/v--> | 7.346 × 10²² | Same Δa correction, split via M_M/(M_E+M_M) (matches DE440 to 3.7 ppm) |
 
 #### A.6.1.2 Derived from Sun/Planet Mass Ratios
 

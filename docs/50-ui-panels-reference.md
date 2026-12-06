@@ -271,18 +271,7 @@ Where:
 
 ### Planet Masses
 
-| Planet | Mass (Earth = 1) | % of Total |
-|--------|------------------|------------|
-| Mercury | 0.0553 | 0.01% |
-| Venus | 0.815 | 0.18% |
-| Earth | 1.000 | 0.22% |
-| Mars | 0.107 | 0.02% |
-| **Jupiter** | **317.8** | **71.14%** |
-| **Saturn** | **95.16** | **21.30%** |
-| Uranus | 14.54 | 3.25% |
-| Neptune | 17.15 | 3.84% |
-
-**Key insight**: Jupiter (71%) and Saturn (21%) dominate. The "balance" is essentially determined by these two gas giants.
+The planets' masses and their angular-momentum shares (Jupiter and Saturn dominate, so the "balance" is essentially set by the two gas giants) are the keyed table of [doc 05 § Angular Momentum Validation](05-invariable-plane-overview.md#angular-momentum-validation-option-a-vs-b); this document does not repeat it.
 
 ### Data Sources
 
@@ -442,7 +431,7 @@ Modal that visualizes the canonical **L1+L2+L3 climate formula** (see [doc 92](9
 | **Toggles (3)** | Proxy data (the record), Total (baseline + L1 + L2 + L3), L1 alone (the orbital lines — the 28 physical lines of doc 92 §2); the L2 carbon-cycle family and the L3 Heaviside steps (PETM/EOT/Mi-1/MMCT/iNHG/MPT) are folded into the Total curve |
 | **Proxy chart** | Observed proxy data + the formula evaluated at the same timestamps |
 | **CENOGRID proxy sub-toggle** | δ¹⁸O vs δ¹³C |
-| **Forward projection tab** | Predicts climate forcing forward — Holocene correctly identified as interglacial; next natural glaciation predicted ~58 kyr ahead |
+| **Forward projection tab** | Predicts climate forcing forward — Holocene correctly identified as interglacial; next natural glaciation predicted ~<!--v:climateForwardNextGlacialKyr-->62<!--/v--> kyr ahead |
 | **Hover tooltips** | Per-layer breakdown at any timestamp with detailed L1 line composition |
 
 ### Code locations
@@ -533,7 +522,7 @@ It is the interactive home of the **Σ_stack ↔ Bond 2001 IRD comparison** — 
 
 | Feature | Description |
 |---------|-------------|
-| **Layer toggles (9)** | **Tidal (L1)** (flat rust dashed, +2.12 ms/cy — pure Moon-recession reference) · **+ GIA (L2)** (teal secular baseline, +1.77 ms/cy at J2000, matches IERS +1.75) · **+ Cycles (L3)** (gold dashed, flags only, −0.13 ms/cy at J2000; gates the ▲/▼ transition markers) · **+ Core-mantle (L4)** (orange bold, −0.08 ms/cy — the shipped observable incl. the Resonator episode) · **Periods** (climate-band shading) · **Bond** (the 1,466-yr Bond harmonic isolated, lavender dashed, default OFF) · **Core** (the Core-mantle swing isolated on the L2 baseline, green, default OFF) · **GISP2** (opt-in proxy overlay, secondary °C axis) · **LR04** (opt-in inverted-δ¹⁸O overlay, green, covers the 200-kyr tab) |
+| **Layer toggles (9)** | **Tidal (L1)** (flat rust dashed, <!--v:dLodDtTidalJ2000-->+2.12<!--/v--> ms/cy — pure Moon-recession reference) · **+ GIA (L2)** (teal secular baseline, <!--v:dLodDtNetSecularJ2000-->+1.77<!--/v--> ms/cy at J2000, matches IERS <!--v:iersObservedDLodDt-->+1.75<!--/v-->) · **+ Cycles (L3)** (gold dashed, flags only, <!--v:dLodDtNetL3J2000-->+0.06<!--/v--> ms/cy at J2000; gates the ▲/▼ transition markers) · **+ Core-mantle (L4)** (orange bold, <!--v:dLodDtNetFullJ2000-->+0.07<!--/v--> ms/cy — the shipped observable incl. the Resonator episode) · **Periods** (climate-band shading) · **Bond** (the 1,466-yr Bond harmonic isolated, lavender dashed, default OFF) · **Core** (the Core-mantle swing isolated on the L2 baseline, green, default OFF) · **GISP2** (opt-in proxy overlay, secondary °C axis) · **LR04** (opt-in inverted-δ¹⁸O overlay, green, covers the 200-kyr tab) |
 | **Epoch tabs (7)** | 200,000 BC–2050 AD (glacial; fine 3,000-sample grid, crossing triangles suppressed above 120 crossings) · 27,500 BC–2050 AD · 13,000 BC–2050 AD · 4,000 BC–2050 AD · 750–2050 AD (default) · 1,200–2,500 AD (near future) · 13,000 BC–15,000 AD (full). Y-range auto-computed per tab from the currently-visible curves |
 | **Climate-period bands** | 18 named periods from mainstream literature (MIS 7 interglacial, Penultimate Glaciation MIS 6, Eemian MIS 5e, Last Glacial Period, LGM, Older/Younger Dryas, Holocene Optimum, 8.2 ka, Bond 4, 4.2 ka, Late Bronze Age Collapse, Iron Age cold, Roman Warm, Late Antique LIA, MWP, LIA incl. Maunder + Dalton, Modern warm) — cold = blue band, warm = red band; wide bands get inline labels, narrow bands get 45° leader labels in the top margin |
 | **Transition markers ▲/▼** | Zero-crossings of the stack rate on the + Cycles (L3) curve: ▲ PEAK (stack at max, rate turns negative → Earth spins up vs baseline → warm episode starts), ▼ TROUGH (stack at min → cooling starts) |
@@ -545,7 +534,7 @@ It is the interactive home of the **Σ_stack ↔ Bond 2001 IRD comparison** — 
 
 - **Chart overlay** = GISP2 (Alley 2000) — smoothest signal across the Holocene window
 - **Chart overlay (deep)** = LR04 benthic stack (Lisiecki & Raymo 2005) — derived at load from `public/input/lr04-data.json` (the Earth Climate Analysis's dataset) as inverted δ¹⁸O anomaly vs core-top (positive = warm, same sign convention as Bond IRD); 1-kyr resolution, covers the full 200,000 BC tab where GISP2 ends (~27,950 BC)
-- **Correlation target** = Bond 2001 IRD stack — Bond's *own* dataset, the most direct out-of-sample validation of the model's Bond harmonic (the IRD drift-ice signal is the same physical mass-redistribution signal the Bond harmonic (n = 1830, 1466 yr) models, which is why it correlates at +0.41 where GISP2 gives only +0.24, joint world (the recorded artifact's values))
+- **Correlation target** = Bond 2001 IRD stack — Bond's *own* dataset, the most direct out-of-sample validation of the model's Bond harmonic (the IRD drift-ice signal is the same physical mass-redistribution signal the Bond harmonic (n = 1830, 1466 yr) models, which is why it correlates at <!--v:bondIrdCorrelation-->+0.41<!--/v--> where GISP2 gives only +0.24, joint world (the recorded artifact's values))
 
 GISP2 + Bond live in `public/input/climate-proxy.json`; all are loaded/derived by `lcrLoadProxyData()` through `fetchRepoJson` (the copy the build ships beside the page, the repository as the fallback).
 

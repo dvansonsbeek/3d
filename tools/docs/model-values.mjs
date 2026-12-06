@@ -1881,6 +1881,16 @@ export const VALUES = {
               dtStackWithheldEraFullSetBeatsBaselines: { get: () => (S().full_set_beats_intercept_only && S().full_set_beats_no_correction ? 'yes' : 'no'), render: (v) => String(v), note: 'does the full set beat BOTH baselines out of sample' },
               dtStackFullWindowEspenakRmsAllFourSeconds: { get: () => fw('all_four').train.espenak_rms_s, render: s1, unit: 's', note: 'the same ladder on the fitter\'s full window: the Espenak 1650–2017 RMS of the full set (≡ the shipped optimum)' },
               dtStackFullWindowEspenakRmsWithoutMinSeconds: { get: () => Math.min(...loo.map((n) => fw(`without_${n.toLowerCase()}`).train.espenak_rms_s)), render: s1, unit: 's', note: 'the smallest Espenak RMS among the four leave-one-out triples on the full window' },
+              // Plan 53 phase 2: the in-sample closure of EVERY configuration the ladder fits on the full window
+              // (docs 104, 105, 112 had typed these rows from an earlier model state), and the shipped swing kicks
+              // as the same record carries them (two decimals; the full-precision pair is FITTED_COEFFICIENTS.DT_RESONATOR).
+              ...Object.fromEntries(Object.entries({ AllFour: 'all_four', BondOnly: 'bond_only', BondHallstatt: 'bond_hallstatt', BondHallstattJose5: 'bond_hallstatt_jose5',
+                WithoutBond: 'without_bond', WithoutHallstatt: 'without_hallstatt', WithoutJose5: 'without_jose5', WithoutJose4: 'without_jose4' }).flatMap(([K, fs]) => [
+                [`dtStackFullWindowEspenakRms${K}Seconds`, { get: () => fw(fs).train.espenak_rms_s, render: (v) => Number(v).toFixed(2), unit: 's', note: `Espenak RMS of the ${fs === 'all_four' ? 'shipped four-harmonic set' : `${LABEL[fs] ?? fs} configuration`} fitted on the fitter's own full window (−720..2017), in-sample — data/dt-stack-withheld-era.json full_window_in_sample` }],
+                [`dtStackFullWindowRms${K}Seconds`, { get: () => fw(fs).train.full_window_rms_s, render: (v) => Number(v).toFixed(2), unit: 's', note: `full-window RMS (every anchor and the Espenak era) of the ${fs === 'all_four' ? 'shipped four-harmonic set' : `${LABEL[fs] ?? fs} configuration`} fitted on the fitter's own full window, in-sample` }],
+              ]).filter(([k]) => k !== 'dtStackFullWindowEspenakRmsAllFourSeconds')),
+              resonatorKickOneSeconds: { get: () => fw('all_four').amplitudes_s.res_kick1, render: (v) => Number(v).toFixed(2), unit: 's', note: 'the Core-mantle swing\'s first kick amplitude (the −1600 kick, sin coefficient) as the withheld-era record carries the shipped set; the full-precision value is FITTED_COEFFICIENTS.DT_RESONATOR.kick_coefficients_s[0].sin' },
+              resonatorKickTwoSeconds: { get: () => fw('all_four').amplitudes_s.res_kick2, render: (v) => Number(v).toFixed(2), unit: 's', note: 'the Core-mantle swing\'s second kick amplitude (the +1600 kick, sin coefficient) as the withheld-era record carries the shipped set' },
               dtStackFullWindowEspenakRmsWithoutMaxSeconds: { get: () => Math.max(...loo.map((n) => fw(`without_${n.toLowerCase()}`).train.espenak_rms_s)), render: s1, unit: 's', note: 'the largest Espenak RMS among the four leave-one-out triples on the full window' },
             };
             for (const n of loo) {

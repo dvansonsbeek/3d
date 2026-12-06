@@ -28,7 +28,7 @@ because a miss that silently becomes a hit means the formula changed.
 The model's T_p(t)/LOD(t)/Moon-distance curve against the published
 paleontological record: **45 anchors** (40 chronology anchors plus the five
 precession rows at 1.4 and 2.46 Ga) across Wells 1963 (coral growth
-bands, ×9), de Winter 2020 (rudist bivalve), Pannella 1972 (bivalves), a
+bands, 10 including the flagship), de Winter 2020 (rudist bivalve), Pannella 1972 (bivalves), a
 Triassic compilation, Williams 2000 (Elatina tidal rhythmites),
 Mitchell–Kirscher 2023 (multi-proxy LOD), Wu et al. 2024 (34-record
 cyclostratigraphic inversion, LOD + Moon distance), and the mid-Precambrian
@@ -174,7 +174,6 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
 | The mid-Precambrian window (Driver 1½ retired) | the model carries NO thermal-tide pump and no fitted recession regime since plan 12 option A: the distance history is Farhat 2022's ocean-model solution, whose authors' own review concludes the day-length lock "is not supported" once the questionable stromatolite points are dropped. On it the derived precession reads Joffre <!--v:anchorLantinkPrec2460DeltaPct-->+0.37<!--/v--> %, Xiamaling <!--v:anchorXiamalingPrec1400DeltaPct-->+0.73<!--/v--> %, and Zhou 2024's older two sites <!--v:anchorZhouWumishanPrec1480DeltaPct-->−4.88<!--/v--> % / <!--v:anchorZhouChuanlinggouPrec1634DeltaPct-->−5.46<!--/v--> % (1.8–2.6σ) — the OPEN discrepancy, asserted as bands: either the solution lacks the Mesoproterozoic dissipation peak Zhou suspect or the inferred constants are biased; the model states the gap and does not fit it | [doc 99 §mid-Precambrian window](99-expanding-solar-system-resonance-theory.md#the-mid-precambrian-window-135-ga--the-cited-history-and-the-record) |
 | Wu 2024 Pangea interval (the 300–500 Ma Moon rows) | CORRECTED in plan 34: the rows had carried a ~5 R⊕ transcription error; against Wu's published Fig. 2A the model sits inside every band, and the one real disagreement is the ~50-Myr timing of the Pangea-era acceleration between the record and the cited history (~0.3 R⊕ over 250–325 Ma) | [doc 99 §Pangea](99-expanding-solar-system-resonance-theory.md#the-pangea-high-tidal-dissipation-interval-a-timing-difference-of-a-third-of-an-earth-radius), doc 111 §1.50 |
 | LOD–climate correlation | fails every null test → open correspondence, not validation | [doc 102](102-gia-alpha-lunar-validation.md) item 7 |
-| Uniform secular solar drift | bounded at r = −0.13 ± 0.09 ms/cy; a uniform −0.5 is disfavoured ~4σ | fit-anchor documentation |
 
 ## E. The μ partition of the anchors — which rows may calibrate, which may only test
 
@@ -191,7 +190,7 @@ pre-registered obligation of plan 04 §4):
 
 | class | n | anchors | hold |
 |---|---|---|---|
-| μ-independent | 15 | Wells corals 65–600 Ma (10) and the flagship 380 Ma; Winter 2020 (70); Pannella (90); Williams Elatina (620); Weeli Wolli rhythmite (2450); Moodies bundles (3200) | 15/15 (5 as documented-deviation bands) |
+| μ-independent | 15 | Wells corals 65–600 Ma (10, the flagship 380 Ma among them); Winter 2020 (70); Pannella (90); Williams Elatina (620); Weeli Wolli rhythmite (2450); Moodies bundles (3200) | 15/15 (5 as documented-deviation bands) |
 | μ-conditional | 28 | Wu 2024 TimeOptB LOD and distance (12); Zhou 2024 (9: the three k-derived precession rows and the six LOD/distance rows derived from the same k); Lantink Joffre LOD and precession (2); Xiamaling LOD and precession (2); Nanfen; Mitchell-Kirscher 650; the Triassic compilation | 28/28 (11 as bands) |
 | modern | 2 | Wu 0 Ma LOD and distance | 2/2 |
 

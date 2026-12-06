@@ -35,7 +35,7 @@ series term that carries the solar anomaly M.
 
 | evaluator | formula | anchor | engine · type | consumers | code |
 | --- | --- | --- | --- | --- | --- |
-| **deep-mode channel** | z(t) = Σₖ (reₖ + i·imₖ)·e^{iωₖt} + R, e = \ | z\ | ; R = z_J2000 − Σₖ(reₖ + i·imₖ) so e(J2000) is exact by construction; 18 modes (ω, re, im) from the ±10-Myr NAFF table | D · A (beyond ~5 Myr the table is spectrum-class: the attractor, not a pointwise ephemeris) | — | **the entire lunar chain** (this chain) | `packages/physics/src/moon/deep-ecc-channel.cjs` 60–120 |
+| **deep-mode channel** | z(t) = Σₖ (reₖ + i·imₖ)·e^{iωₖt} + R, e = \ | z\ | ; R = z_J2000 − Σₖ(reₖ + i·imₖ) so e(J2000) is exact by construction; 18 modes (ω, re, im) from the ±10-Myr NAFF table | D · A (beyond ~5 Myr the table is spectrum-class: the attractor, not a pointwise ephemeris) | — | **the entire lunar chain** (this chain) | `packages/physics/src/moon/deep-ecc-channel.cjs` `createDeepEccChannel` |
 | **banked series** | e = \ | z(t)\ | sampled from the same N-body run (`data/nbody-secular-series.json`, 500-yr nodes inside ±10 Myr, the de-rotated 1-kyr boxcar of the e-vector; the mode table beyond) — the MEAN element of date, anchored at J2000 on its own node: ϖ <!--v:earthMeanPerihelionJ2000Deg-->102.9369<!--/v-->°, e <!--v:earthMeanEccentricityJ2000-->0.0167083<!--/v--> (Simon 1994: 102.9373°, 0.0167086) | D · A | — | the published Earth ϖ and e (the API, the Earth panel), the eclipse Sun's equation of centre, the Besselian Sun distance, the cardinal braid, the lunar arguments' Sun perigee — ONE function (`model/earth-scalars.js`); the scene's readouts, the Eccentricity Path exhibit, the FV charts | `src/script.js` `_sceneEccTargetAt`, `tools/lib/deep-orbital-history.js`, `tools/verify/secular-series.js` (`zAnchorJ2000`) |
 
 The series and the mode table agree in-era and sit ~1×10⁻³ apart
@@ -49,13 +49,13 @@ shows two e's at 2000.
 
 | step | quantity | formula | inputs | code |
 |---|---|---|---|---|
-| 1 | g(e), g₀ | g = (1 − e²)^(−3/2); g₀ = g(e₀) | e₀ from the deep channel | `deep-ecc-channel.cjs` 91–92 |
+| 1 | g(e), g₀ | g = (1 − e²)^(−3/2); g₀ = g(e₀) | e₀ from the deep channel | `deep-ecc-channel.cjs` `g0` |
 | 2 | rate modulation | (g(e(t))/g₀)^s on the PHYSICAL sensitivities s_ϖ = <!--v:moonEccSensitivityPerigeePhysical-->2.480<!--/v--> (perigee), s_Ω = <!--v:moonEccSensitivityNodePhysical-->0.866<!--/v--> (node), derived from the Meeus-effective pair <!--v:moonEccSensitivityPerigeeEffective-->2.407<!--/v--> / <!--v:moonEccSensitivityNodeEffective-->1.018<!--/v--> by removing the frame's T² (<!--v:moonEccSensitivityFrameT2ArcsecPerCy2-->1.11113<!--/v-->″/cy², Lieske); the frame rides the arguments' pFix on L′, ϖ and Ω alike (plan 23) | step 1 | `deep-ecc-channel.cjs` `modulation`; the derivation `moon/ecc-sensitivities.cjs`, wired in `deltat/deep-time-chain.js` |
-| 3 | phase-aware channel integral | I(T, s) = ∫₀ᵀ [(g(e(t′))/g₀)^s − 1] dt′, T in Julian centuries; composite Simpson, step ≤ ~4 kyr | step 2 | `deep-ecc-channel.cjs` 106–118 |
-| 4 | perigee and node of date | ϖ(T) = (LP0 − MP0) + ϖ̇₀·(T + I(T, s_ϖ)); Ω(T) = (LP0 − F0) + Ω̇₀·(T + I(T, s_Ω)); ϖ̇₀ = LPR − MPR = 4069.0137 °/cy, Ω̇₀ = LPR − FR = −1934.1363 °/cy (Meeus Ch. 47 J2000 anchors; the rate SPEEDS UP and SLOWS DOWN with the e_E phase — replaces Meeus's frozen T²/T³) | step 3 | `arguments.cjs` 511–512 (era branch; the deep branch adds the rate completions) |
-| 5 | Meeus E-factor, bounded | E(t) = e(t)/e₀ (≡ 1 at J2000); replaces 1 − 0.002516T − 0.0000074T²; every series term carrying M is multiplied by E, terms with 2M by E² | step 1 | `model/lunar-theory.js` `fwEFactor`; `series.cjs` 180–181 |
-| 6 | the L′ planetary carrier (Δe²) | K_PL · ∫₀ᵀ (e(t′)² − e₀²) dt′ with K_PL derived from the ELP W1 T² budget (table 1.3) | e₀ (the channel's anchor constant, not eccAt(0)) | `arguments.cjs` 199–225 |
-| 7 | deep-time lunar periods | perigee period(t) = P₀ · (T_yr(t)/T_yr₀)² · (M_sid₀/M_sid(t)) / (g/g₀)^s_ϖ; node likewise with s_Ω; M_sid(t) from Kepler on the receded distance; T_yr(t) from the mass-loss tier | step 2 + the tidal chain | `month-chain.cjs` 186–206 |
+| 3 | phase-aware channel integral | I(T, s) = ∫₀ᵀ [(g(e(t′))/g₀)^s − 1] dt′, T in Julian centuries; composite Simpson, step ≤ ~4 kyr | step 2 | `deep-ecc-channel.cjs` `channelIntegral` |
+| 4 | perigee and node of date | ϖ(T) = (LP0 − MP0) + ϖ̇_ICRF·(T + I(T, s_ϖ)) + [p₀·T + T2F·T²] + the secular completion; Ω(T) = (LP0 − F0) + Ω̇_ICRF·(T + I(T, s_Ω)) + [p₀·T + T2F·T²] + the secular completion — the PHYSICAL pair s_ϖ / s_Ω on the ICRF (star-referenced) rates ϖ̇_ICRF, Ω̇_ICRF (Meeus's of-date rates ϖ̇₀ = LPR − MPR, Ω̇₀ = LPR − FR less the precession p), the frame term in brackets carried SEPARATELY and ridden by L′, ϖ and Ω alike (pFix in the deep branch; Meeus Ch. 47 J2000 anchors; the rate SPEEDS UP and SLOWS DOWN with the e_E phase — replaces Meeus's frozen T²/T³) | step 3 | `arguments.cjs` `fwArgs` (era branch); `fwArgsDeepPartsAt` (the deep branch: the of-date cycle counts + pFix + the rate completions) |
+| 5 | Meeus E-factor, bounded | E(t) = e(t)/e₀ (≡ 1 at J2000); replaces 1 − 0.002516T − 0.0000074T²; every series term carrying M is multiplied by E, terms with 2M by E² | step 1 | `model/lunar-theory.js` `fwEFactor`; `series.cjs` `sumTable` |
+| 6 | the L′ planetary carrier (Δe²) | K_PL · ∫₀ᵀ (e(t′)² − e₀²) dt′ with K_PL derived from the ELP W1 T² budget (table 1.3) | e₀ (the channel's anchor constant, not eccAt(0)) | `arguments.cjs` `makeDeepCarrier`, `kPlValue`, `planetaryIntegrand` |
+| 7 | deep-time lunar periods | the PUBLISHED perigee and node periods of date are the Laplace-plane regime's (`earth/laplace-plane`: the oblateness term of date plus the solar term) when the regime is injected; the solar fallback shown here otherwise: perigee period(t) = P₀ · (T_yr(t)/T_yr₀)² · (M_sid₀/M_sid(t)) / (g/g₀)^s_ϖ; node likewise with s_Ω; M_sid(t) from Kepler on the receded distance; T_yr(t) from the mass-loss tier | step 2 + the tidal chain | `month-chain.cjs` `perigeePrecessionSecondsAtAge` / `nodePrecessionSecondsAtAge` (`perigeePrecessionSolarSecondsAtAge` / `nodePrecessionSolarSecondsAtAge` the fallback) |
 | 7′ | the precession of date in this chain | the tropical month removes one equinox turn per T_p(t): `tropicalMonthSecondsAtAge` = M_sid·(1 − M_sid/(T_p·T_yr)); the of-date perigee and node are the count compositions N_trop − N_anom and N_drac − N_trop | `lunisolarPrecessionPeriodYearsAtAge` | `month-chain.cjs` |
 
 ### 1.3 Live values — the spreadsheet check
@@ -67,12 +67,12 @@ compose them (T = (year − 2000)/100; the of-date angles wrapped to 0–360°).
 | year | T (cy) | e — deep modes | e — the published series | E = e/e₀ | (g/g₀)^s_ϖ | (g/g₀)^s_Ω | I(T, s_ϖ) (cy) | I(T, s_Ω) (cy) | perigee ϖ of date (°) | node Ω of date (°) |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2000 | 0.00 | 0.0167083 | 0.0167083 | 1.000000 | 1.0000000 | 1.0000000 | 0.0000e+0 | 0.0000e+0 | 83.3531 | 125.0444 |
-| 1246 | -7.54 | 0.0170221 | 0.0170182 | 1.018779 | 1.0000382 | 1.0000162 | -1.4412e-4 | -6.0954e-5 | 2.4031 | 308.5499 |
-| -584 | -25.84 | 0.0177574 | 0.0177074 | 1.062788 | 1.0001306 | 1.0000552 | -1.6901e-3 | -7.1477e-4 | 53.1613 | 64.5085 |
-| -2584 | -45.84 | 0.0185144 | 0.0183532 | 1.108093 | 1.0002298 | 1.0000972 | -5.2980e-3 | -2.2406e-3 | 18.2060 | 230.1855 |
-| -10000 | -120.00 | 0.0206999 | 0.0196417 | 1.238894 | 1.0005394 | 1.0002281 | -3.4635e-2 | -1.4647e-2 | 180.7739 | 49.7280 |
+| 1246 | -7.54 | 0.0170221 | 0.0170182 | 1.018779 | 1.0000394 | 1.0000138 | -1.4848e-4 | -5.1851e-5 | 2.3854 | 308.5323 |
+| -584 | -25.84 | 0.0177574 | 0.0177074 | 1.062788 | 1.0001345 | 1.0000470 | -1.7412e-3 | -6.0802e-4 | 52.9533 | 64.3021 |
+| -2584 | -45.84 | 0.0185144 | 0.0183532 | 1.108093 | 1.0002367 | 1.0000827 | -5.4583e-3 | -1.9060e-3 | 17.5538 | 229.5383 |
+| -10000 | -120.00 | 0.0206999 | 0.0196417 | 1.238894 | 1.0005558 | 1.0001940 | -3.5683e-2 | -1.2459e-2 | 176.5094 | 45.4970 |
 
-Anchors the rows above use: e₀ (the series' J2000 mean element, the deep channel's anchor — plan 21) = 0.0167083470 · e(J2000) IAU (astro-reference) = 0.01671022 · g₀ = (1 − e₀²)^(−3/2) = 1.0004188995 · ϖ̇₀ = LPR − MPR = 4069.0137287 °/cy · Ω̇₀ = LPR − FR = -1934.1362891 °/cy · s_ϖ = 2.407, s_Ω = 1.018.
+Anchors the rows above use: e₀ (the series' J2000 mean element, the deep channel's anchor — plan 21) = 0.0167083470 · e(J2000) IAU (astro-reference) = 0.01671022 · g₀ = (1 − e₀²)^(−3/2) = 1.0004188995 · ϖ̇₀ = LPR − MPR = 4069.0137287 °/cy · Ω̇₀ = LPR − FR = -1934.1362891 °/cy · s_ϖ = 2.4798205387150416, s_Ω = 0.8659665572519352.
 <!-- /generated:calcmap-e-chain-values -->
 
 The Δe² carrier's coefficient (step 6), derived — not a constant:
@@ -94,13 +94,13 @@ The deep-time lunar periods (step 7), from the Node engine's month chain
 | age (Ma) | sidereal month (d) | perigee period (yr) | node period (yr) | T_p (yr) | (g/g₀)^s_ϖ | (g/g₀)^s_Ω |
 |---|---|---|---|---|---|---|
 | 0 | 27.321662 | 8.85038 | 18.59952 | 25771.6 | 1.0000000 | 1.0000000 |
-| 0.002584 | 27.321651 | 8.84920 | 18.59865 | 25771.5 | 1.0001306 | 1.0000552 |
-| 0.01 | 27.321621 | 8.84611 | 18.59640 | 25771.5 | 1.0004702 | 1.0001988 |
-| 0.1 | 27.321253 | 8.81378 | 18.57280 | 25770.4 | 1.0040457 | 1.0017091 |
-| 1 | 27.317557 | 8.81236 | 18.57339 | 25759.4 | 1.0043339 | 1.0018307 |
-| 10 | 27.280626 | 8.77647 | 18.56330 | 25650.5 | 1.0096412 | 1.0040663 |
-| 380 | 25.646057 | 9.43006 | 19.81683 | 21244.0 | 0.9996726 | 0.9998615 |
-| 650 | 24.440793 | 9.89243 | 20.79299 | 18449.0 | 0.9997902 | 0.9999113 |
+| 0.002584 | 27.321651 | 8.84920 | 18.59865 | 25771.5 | 1.0001345 | 1.0000470 |
+| 0.01 | 27.321621 | 8.84611 | 18.59640 | 25771.5 | 1.0004844 | 1.0001691 |
+| 0.1 | 27.321253 | 8.81378 | 18.57280 | 25770.4 | 1.0041684 | 1.0014536 |
+| 1 | 27.317557 | 8.81236 | 18.57339 | 25759.4 | 1.0044653 | 1.0015571 |
+| 10 | 27.280626 | 8.77647 | 18.56330 | 25650.5 | 1.0099344 | 1.0034580 |
+| 380 | 25.646057 | 9.43006 | 19.81683 | 21244.0 | 0.9996627 | 0.9998822 |
+| 650 | 24.440793 | 9.89243 | 20.79299 | 18449.0 | 0.9997839 | 0.9999245 |
 <!-- /generated:calcmap-lunar-periods -->
 
 ## Chain 2 — the lunisolar precession: the Earth clock
@@ -120,11 +120,11 @@ Earth's spin × the solar + lunar torques on the recession history).
 | --- | --- | --- | --- | --- |
 | 1 | Moon distance a_M(t) | a₀ · r(t), r the CITED history's ratio a(t)/a(0) (Farhat et al. 2022, AstroGeo22, 0–4,429 Ma at 1 Myr) on a monotone cubic Hermite with the J2000 end-slope = the LLR α₁; forward of J2000 the LLR rate held; null beyond 4,429 Ma (plan 12 option A — no fitted term) | the AstroGeo22 table; α₁; a₀ = 384,399.07 km | `deltat/moon-distance-history.cjs` |
 | 2 | Earth's moment-of-inertia factor α(t) | α_J2000 − k·[V(t) − V(2000)] — the GIA channel: the polar moment's LAGGED response to the ICE-VOLUME history V(t) = the three LR04 regimes' L1 line sets each inside its own fit window (C¹ joins; the 405-kyr line out — not ice), lagged by τ, plus the cited inventory's baseline beyond the record (Greenland absent before 2.58–2.90 Ma, all ice before 33.5–34.0 Ma; `astro-reference giaIceInventory`, converted by the 120-m LGM swing); k derived at construction from the observed dJ₂/dt, no stored scale (`climate/l1-orbital` `createAlphaGiaChannel`, plan 26); α_J2000 = 0.330695 | the L1 climate formula's three LR04 regimes + the ice inventory | `deltat/deep-time-chain.js` `alphaGia` (the model reads it through `model/deep-time-chain.js`; twin `tools/lib/deep-time.js`) |
-| 3 | day length LOD(t) | 2π·I(t) / (L_EM(t) − L_M(t)), I = α·M_E·R_E², L_M = m_M·√(GM_EM·a_M)·√(1 − e_M²) — angular-momentum conservation in the Earth–Moon system; L_EM constant (the solar channels that once made it time-dependent beyond the era were deleted at plan 12 option A) | steps 1–2; L_EM from Layer 0 (chain 1's √(1 − e_M²) factor) | `deltat/deep-time.cjs` 80–86; L_EM `layer0/derive-params.js` 63–64 |
+| 3 | day length LOD(t) | 2π·I(t) / (L_EM(t) − L_M(t)), I = α·M_E·R_E², L_M = m_M·√(GM_EM·a_M)·√(1 − e_M²) — angular-momentum conservation in the Earth–Moon system; L_EM constant (the solar channels that once made it time-dependent beyond the era were deleted at plan 12 option A) | steps 1–2; L_EM from Layer 0 (chain 1's √(1 − e_M²) factor) | `deltat/deep-time.cjs` `lodSecondsAtAge`; L_EM `layer0/derive-params.js` `deriveEpochParams` (`totalAngularMomentumKgM2S`) |
 | 4 | spin rate ω(t) | 2π / LOD(t) | step 3 | (implicit) |
-| 5 | the spin factor ω₀/ω(t) = LOD(t)/LOD₀ | **LOD(t)/LOD_J2000** | LOD_J2000 = ω₀ = 86,400 s (the SI day — plan 09; the device's kinematic day read 86,399.99968) | `earth/precession-composed` (the ω₀/ω factor of 2.3) |
-| 6 | **T_p(t), the composed lunisolar precession period** | **1,296,000″ / ψ̇(t)**, ψ̇(t) = p₀·[ω₀/ω]·[f_S + (1 − f_S)(a₀/a_M)³], p₀ = 1,296,000/T_p(J2000) | step 5; a_M(t) (step 1); f_S = 0.3165 from the shared constants (`derive-params`); T_p(J2000) = 25,771.575 yr = 1,296,000/p_A, the IAU 2006 general precession input (plan 09) | `deltat/deep-time.cjs` `lunisolarPrecessionPeriodYearsAtAge` (one formula home: `earth/precession-composed`) |
-| 7 | tropical year of age | 1/T_trop = 1/T_sid(t) + ψ̇(t)/(1,296,000″ · 365.25 d) — the sidereal year less one equinox turn per the composed precession period T_p(t). At J2000 it is the derived mean tropical year of 2.1 step 4c to 5 ns. The deep JD↔year calendar integrates this over the day of date | step 6's ψ̇(t) (ω₀/ω, f_S, a₀/a_M); T_sid(t) = T₀(1 − Δm)² (Driver 2) | `deltat/deep-time.cjs` `tropicalYearSecondsFromLod`; layer-0 twin `tropicalYearSecondsCore` (bit-identical, the layer0 gate) |
+| 5 | the spin factor ω(t)/ω₀ = LOD₀/LOD(t) | **LOD_J2000/LOD(t)** | LOD_J2000 = ω₀ = 86,400 s (the SI day) | `earth/precession-composed` `torqueRateArcsecPerYrAtAge` (`lodJ2000Seconds / lod`) |
+| 6 | **T_p(t), the composed lunisolar precession period** | **1,296,000″ / ψ̇(t)**, ψ̇(t) = [ω(t)/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M(t))³·R(t)] × cos ε̄(t)/cos ε̄(0), R(t) the Laplace-plane regime factor (1 at J2000, `earth/laplace-plane`), ε̄(t) the cited mean obliquity, p₀ = 1,296,000/T_p(J2000) | step 5; a_M(t) (step 1); f_S = <!--v:earthPrecSolarShareJ2000Pct-->31.6<!--/v--> % from the shared constants (`derive-params`); T_p(J2000) = 25,771.575 yr = 1,296,000/p_A, the IAU 2006 general precession input | `deltat/deep-time.cjs` `lunisolarPrecessionPeriodYearsAtAge` (one formula home: `earth/precession-composed`) |
+| 7 | tropical year of age | 1/T_trop = 1/T_sid(t) + ψ̇(t)/(1,296,000″ · 365.25 d) — the sidereal year less one equinox turn per the composed precession period T_p(t). At J2000 it is the derived mean tropical year of 2.1 step 4c to 5 ns. The deep JD↔year calendar integrates this over the day of date | step 6's ψ̇(t) (ω/ω₀, f_S, a₀/a_M, R, cos ε̄); T_sid(t) = T₀(1 − Δm)² (Driver 2) | `deltat/deep-time.cjs` `tropicalYearSecondsFromLod`; layer-0 twin `tropicalYearSecondsCore` (bit-identical, the layer0 gate) |
 
 The composed rate is anchored on the IAU 2006 p_A, an input.
 
@@ -142,8 +142,8 @@ above it.
 | **(B) the one-family route** — `model.yearLengths.axialPrecessionYearsAtYear` ("THE ONE HOME for the of-date year lengths") | the D6 λ̇ channel: massLossLaw(y)/lamDotRel(y), the engine's own banked mean-longitude drift (each node the least-squares quadratic slope of the run's unwrapped L over ±5 kyr) | 1/T_trop = 1/T_sid + p(y)/(360°·365.25 d) with p(y) the year-over-year retrograde advance of the hybrid's equinox in its GENERAL-PRECESSION longitude — the broken angle through the node of the ecliptic of date on the J2000 ecliptic (the p_A of the literature; the projected longitude atan2(g_y, g_x) parts from it with the square of the ecliptic's tilt: 0.05 s of year at ±4 kyr, ~1 s beyond 100 kyr, 5.9″ of Sun at −3000) — the lunisolar α-integration of ŝ against the engine's n̂(t), self-anchored so the realized J2000 rate equals 360/T_p,J2000 per Julian year exactly; the beat T_sid·T_trop/((T_sid − T_trop)·365.25 d) is quoted in Julian years, the unit of that rate | `earth/year-lengths.cjs`; `earth/sidereal-year-channel.cjs`; `earth/deep-orbital-history.cjs` (`generalPrecessionLonDeg`) |
 | the hybrid's own α(t) — the precession constant of date | — | — | `model/one-source-movement.js` (the `oneSourceM` wiring); `deep-orbital-history.cjs` (`alphaAtGeneral`); `climate/l1-orbital.cjs` (`j2RatioAt`) |
 
-At J2000 route (B) reads 25,771.575 yr = 50.28796 ″/yr — the IAU 2006 value
-exactly (P03's 5,028.796195″/cy, the input `generalPrecessionJ2000_arcsecPerYr`). This is the
+At J2000 route (B) reads 25,771.575 yr = <!--v:generalPrecessionIau2006ArcsecPerYr-->50.2880<!--/v--> ″/yr — the IAU 2006 value
+exactly (P03's <!--v:generalPrecessionIau2006ArcsecPerCy-->5,028.796195<!--/v-->″/cy, the input `generalPrecessionJ2000_arcsecPerYr`). This is the
 model's ONE J2000 precession reading: the composed clock's anchor p₀, the
 hybrid's self-anchor target and every published face (`lunisolar`, the
 registry, the panels) read it. Away from J2000 the
@@ -151,11 +151,13 @@ published route follows the hybrid.
 
 ### 2.3 The torque composition — the physical rate
 
-ψ̇(t) = [ω(t)/ω₀] · p₀ · ( f_S + (1 − f_S)·(a₀/a_M(t))³ ),  μ = 1
+ψ̇(t) = [ω(t)/ω₀] · p₀ · ( f_S + (1 − f_S)·(a₀/a_M(t))³·R(t) ) × cos ε̄(t)/cos ε̄(0),  μ = 1
 
 — the spin-and-tides side supplies ω(t) and a_M(t) (the recession
-history), the orbital side the solar term; f_S is the solar share of the
-J2000 torque. The
+history), the orbital side the solar term; R(t) is the Laplace-plane
+regime factor (`earth/laplace-plane`, 1 at J2000), the cosine ratio on
+the cited mean obliquity ε̄(t) makes the precession CONSTANT a RATE;
+f_S is the solar share of the J2000 torque. The
 composition's ONE home is the physics package
 (`earth/precession-composed`); the
 registry (`tools/docs/model-values.mjs`) and the instrument
@@ -281,10 +283,10 @@ kinematic day of date, the tidal chain's mean length of day.
 
 | quantity | formula | code |
 | --- | --- | --- |
-| LOD kinematic of date | the tidal mean 2πI(t)/(L_EM − L_M) (chain 2.1 step 3) — exactly ω₀ = 86,400 s at J2000 | `model/year-day-lengths.js` `dayLengthSeconds`; `deltat/deep-time.cjs` 80–86 |
+| LOD kinematic of date | the tidal mean 2πI(t)/(L_EM − L_M) (chain 2.1 step 3) — exactly ω₀ = 86,400 s at J2000 | `model/year-day-lengths.js` `dayLengthSeconds`; `deltat/deep-time.cjs` `lodSecondsAtAge` |
 | sidereal day | solar-year-seconds / (tropical-year-days + 1) | `model/one-source-movement.js` `siderealDaySeconds` |
 | stellar day | sidereal day + the RA-projection term (solar-year/(days+1)/T_p(t)/(days+1))·cos ε — one extra rotation per precession turn, T_p(t) the composed lunisolar period | `model/one-source-movement.js` `stellarDaySeconds` |
-| LOD with cycle corrections | tidal mean + the ΔT-stack cycle sum (Bond, Hallstatt, Jose5, Jose4 — fitted periods stated in years, amplitudes fitted) | `deltat/deep-time.cjs` 187–193; `deltat/cycles.cjs` |
+| LOD with cycle corrections | tidal mean + the ΔT-stack cycle sum (Bond, Hallstatt, Jose5, Jose4 — fitted periods stated in years, amplitudes fitted) | `deltat/deep-time.cjs` `lodSecondsWithCorrectionsAtAge`; `deltat/cycles.cjs` |
 
 <!-- generated:calcmap-day-lengths -->
 | year | LOD kinematic of date = the Layer-0 tidal mean (s) | sidereal day (s) | stellar day (s) |
@@ -317,7 +319,8 @@ deep mode table serves only until the series lands). In the package the
 one surface is `model.earth.obliquityDeg` (the API's earth route and
 cross-validation curves, the registry's obliquity keys, the lunar
 arguments' obliquity-rate term and the eclipse tier). The stellar day's RA
-projection (chain 3.3) takes the IAU J2000 obliquity input.
+projection (chain 3.3) reads the hybrid's ε of date — `model/one-source-movement.js`
+`raProjection`, the cosine of `oneSourceM.epsAt(year)` — not the J2000 input.
 
 ### 4.2 The scene's Earth frame — engine-placed
 
@@ -332,18 +335,18 @@ frame. The Sun's declination at the June solstice is the scene's ε.
 
 | step | formula | code |
 | --- | --- | --- |
-| orbit normal n̂(t) | from Earth's ζ = sin(i/2)·e^{iΩ} modes (`nbody-deep-secular-modes.json`; era tier 8 terms, deep tier 16), JPL-seed anchored | `deep-orbital-history.cjs` 179–187 |
-| spin-axis law | dŝ/dt = α(t)·(ŝ·n̂)·(ŝ×n̂), RK4, unit-renormalised each step | 273–290 |
-| the step (plan 24) | 5 yr inside ±50 kyr; beyond, the largest of 50/25/20/10/5/4/2/1 yr with 100·h ≤ T_p at the 1,000-yr cell's near edge (converged: 0.10″ in ε at 100 Ma vs a 10-yr walk; the former fixed 250 yr read 318″ there, ε collapsed at 4 Ga) | `hStepAt`, `walkFrom` |
-| the checkpoint bank (plan 24) | the continuous walk's exact ŝ every 250 kyr, −4,425 … +1,000 Myr; a runtime seats on the nearest checkpoint on its near side and walks ≤ one spacing — nodes bit-identical to the full walk's (`test:sampler-purity` bank row) | `data/spin-axis-checkpoints.json` ← `tools/verify/spin-axis-bank.js --write`; `build`'s `cover` |
-| α(t) | ψ̇(t)/cos ε₀ × K_LUNI, ψ̇(t) = 2π/T_p(t) from the injected axial-precession evaluator — the composed lunisolar period `lunisolarPrecessionPeriodYearsAtAge` (chain 2.1 step 6; constant α when no evaluator is injected) | 189–203, 272 |
-| K_LUNI | the self-anchor: a ±0.5-yr probe of the integrated equinox rate at J2000 is corrected onto the target 360°/T_p(J2000); a ratio ≈ 1 with no new constant | 243–271 |
-| ŝ(0) | built FROM n̂(0): tilt ε₀ (IAU 23.4392794°) about the equinox direction projected into the orbit plane — ε(J2000) ≡ ε₀ by construction, frame-invariant | 234–242 |
-| ε(t) | acos(ŝ·n̂) | 298–316 (`sampleAt`); `tools/lib/deep-orbital-history.js` 161 (`epsDeg`) |
-| surfaces | banked series inside ±10 Myr, α(t)-coupled integration on the ζ tail beyond (α on the composed ψ̇(t), plan 06 D6); the scene's `_epsHybridSeriesAt`; the Node one-source movement (`createOneSourceMovement`) | `script.js` 20771; `tools/lib/deep-orbital-history.js` 59–161 |
+| orbit normal n̂(t) | from Earth's ζ = sin(i/2)·e^{iΩ} modes (`nbody-deep-secular-modes.json`; era tier 8 terms, deep tier 16), JPL-seed anchored | `deep-orbital-history.cjs` `orbitNormal` |
+| spin-axis law | dŝ/dt = α(t)·(ŝ·n̂)·(ŝ×n̂), RK4, unit-renormalised each step | `deriv`, `rk4` |
+| the step | 5 yr inside ±50 kyr; beyond, the largest of 50, 25, 20, 10, 5, 4, 2, 1, 0.5, 0.25, 0.125, 0.0625, 0.03125 yr (`STEP_CANDIDATES`) giving 300 steps per precession period where T_p < 1,000 yr and 100 otherwise (`stepsPerCycle`), T_p read at the 1,000-yr cell's near edge; the fallback the smallest step; gated against a finer walk at the deep ages (doc 111 §1.29, §1.36) | `hStepAt`, `walkFrom` |
+| the checkpoint bank | the continuous walk's exact ŝ every 250 kyr, every 5 kyr where the step ≤ 2 yr, plus the edge, −4,425 … +1,000 Myr; a runtime seats on the nearest recorded state on its near side and walks from it — nodes bit-identical to the full walk's (`test:sampler-purity` bank row) | `data/spin-axis-checkpoints.json` ← `tools/verify/spin-axis-bank.js --write`; `recordStates`, `build`'s `cover` |
+| α(t) | ψ̇(t)/cos ε₀ × K_LUNI, ψ̇(t) = 2π/T_p(t) from the injected axial-precession evaluator — the composed lunisolar period `lunisolarPrecessionPeriodYearsAtAge` (chain 2.1 step 6; constant α when no evaluator is injected) | `alphaAtGeneral` (`alphaOfDate` / `alphaSecular`), `alphaAt` |
+| K_LUNI | the self-anchor: a ±0.5-yr probe of the integrated equinox rate at J2000 is corrected onto the target 360°/T_p(J2000); a ratio ≈ 1 with no new constant | `K_LUNI` |
+| ŝ(0) | built FROM n̂(0): tilt ε₀ (IAU 23.4392794°) about the equinox direction projected into the orbit plane — ε(J2000) ≡ ε₀ by construction, frame-invariant | `S0A` |
+| ε(t) | acos(ŝ·n̂) | `sampleAt`; `tools/lib/deep-orbital-history.js` `epsDeg` |
+| surfaces | banked series inside ±10 Myr, α(t)-coupled integration on the ζ tail beyond (α on the composed ψ̇(t), plan 06 D6); the scene's `_epsHybridSeriesAt`; the Node one-source movement (`createOneSourceMovement`) | `script.js` `_epsHybridSeriesAt`; `tools/lib/deep-orbital-history.js` `epsDeg` |
 
 Inputs: ε₀ and T_p(J2000) only. There is ONE α reading,
-54.811 ″/yr = the J2000 rate p₀ / cos ε₀ (p₀ = p_A; the registry's
+<!--v:lunisolarTorqueConstantJ2000ArcsecPerYr-->54.811<!--/v--> ″/yr = the J2000 rate p₀ / cos ε₀ (p₀ = p_A; the registry's
 `lunisolarTorqueConstantJ2000ArcsecPerYr`, the verdict artifact and the
 hybrid's own K_LUNI target agree).
 
@@ -386,7 +389,7 @@ hybrid and the K law at the exact years):
 | 30000 | 23.90871 | 23.90927 | -2 |
 | 50000 | 22.60696 | 22.60721 | -1 |
 
-dε/dt at J2000 (″/cy): hybrid series -46.79 (the published ε, S3b) · IAU 2006 -46.84 · banked verdict integrations: era-tier ζ -48.00, full-tier ζ -38.91 (data/obliquity-hybrid-verdict.json).
+dε/dt at J2000 (″/cy): hybrid series -46.79 (the published ε) · IAU 2006 -46.84 · banked verdict integrations: era-tier ζ -48.00, full-tier ζ -38.91 (data/obliquity-hybrid-verdict.json).
 α at J2000 (″/yr): p₀/cos ε₀ = 54.811 with p₀ = the IAU 2006 general precession p_A (the form the registry and the shipped hybrid use) · 54.811 in the verdict artifact (ψ̇ = the of-date beat 50.288 ″/yr) — the two J2000 precession readings of chain 2, finding 2.
 Banked window rms vs La2004 (″), hybrid on the series / the same hybrid on the 18-mode table: ±13 kyr 50 / 530 · ±50 kyr 427 / 389 · ±130 kyr 488 / 381 · ±270 kyr 490 / 452 (era-tier ζ). La2004 is a THEORY reference, not an observation.
 <!-- /generated:calcmap-obliquity-values -->
@@ -445,10 +448,10 @@ of [doc 109 §23.2–23.3](109-model-nbody-engine.md).
 
 | step | formula | inputs | code |
 |---|---|---|---|
-| crossing offset Δt_X | −(T_mean/360°)·EoC(M_X), M_X ≈ λ_X − (ϖ(t) + 180°) − EoC(M_X) (one fixed-point pass; the +180° is the Sun's geocentric perigee — the missing half-turn once swapped VE↔AE, SS↔WS in TYPE) | e(t), ϖ(t) from the one-source sampler; T_mean(t) in SI seconds (a days-of-date year hides ~2,400 s of LOD-vs-SI bias at −300 kyr) | `one-source-structure.cjs` 70–100 |
-| year length T_X | T_mean(y + ½) + Δt_X(y + 1) − Δt_X(y) — the exact DIFFERENCE form, never rate × span | step 1 | 102–110 |
-| D6 correction | T_X × the planetary λ̇ ratio (≡ 1 at J2000) — year LENGTHS only; offsets and spreads stay raw | the λ̇ channel | `year-lengths.cjs` 103–110 |
-| anomalistic year | T_mean(y + ½)·360/(360 − Δϖ_yr), Δϖ_yr the year-over-year advance of ϖ relative to the equinox (climatic precession) — no equation of centre at perihelion by definition | ϖ(t) | 122–134 |
+| crossing offset Δt_X | −(T_mean/360°)·EoC(M_X), M_X ≈ λ_X − (ϖ(t) + 180°) − EoC(M_X) (one fixed-point pass; the +180° is the Sun's geocentric perigee — the missing half-turn once swapped VE↔AE, SS↔WS in TYPE) | e(t), ϖ(t) from the one-source sampler; T_mean(t) in SI seconds (a days-of-date year hides ~2,400 s of LOD-vs-SI bias at −300 kyr) | `cardinal/one-source-structure.cjs` `eocOffsetSeconds` |
+| year length T_X | T_mean(y + ½) + Δt_X(y + 1) − Δt_X(y) — the exact DIFFERENCE form, never rate × span | step 1 | `yearLengthSeconds` |
+| D6 correction | T_X × the planetary λ̇ ratio (≡ 1 at J2000) — year LENGTHS only; offsets and spreads stay raw | the λ̇ channel | `year-lengths.cjs` `createYearLengths` (the λ̇ channel's `correctedYearSeconds`) |
+| anomalistic year | T_mean(y + ½)·360/(360 − Δϖ_yr), Δϖ_yr the year-over-year advance of ϖ relative to the equinox (climatic precession) — no equation of centre at perihelion by definition | ϖ(t) | `anomalisticYearSeconds` |
 | spread | T_X − T_mean, ∝ e(t): ±48 s at e = 0.0167, ±138 s at e = 0.050, phased by perihelion's passage of each cardinal point | — | 140–150 |
 
 Validated against the banked CSV: bias ~1 s / rms ~101 s on the year
@@ -518,7 +521,7 @@ cited spin inputs.
 |---|---|---|---|
 | precession constant | α = (3/2)(n²/ω)(1 − e²)^(−3/2)·(J₂ + q)/(λ + l) | J₂ at its reference radius, λ = C/MR², ω from the signed IAU rotation rate (`astro-reference.json` `planetSpinPhysical`); n = 2π√((1 + μ)/a³) and e from the chain's J2000 anchor elements | `packages/physics/src/planets/spin-channel.cjs` `computePlanetPrecessionConstant` |
 | satellite terms | q = ½Σ(m_i/M)(a_i/R)², l = Σ(m_i/M)(a_i/R)²(n_i/ω) | satellite GM and mean orbits (JPL SSD), M = the DE440 system GM minus the satellites; a_i at the same reference radius as J₂ | same |
-| the spin | dŝ/dt = α(ŝ·n̂)(ŝ×n̂), ŝ(J2000) = the IAU pole × sign(ω) | the planet's deep ζ table anchored at the chain's J2000 plane; the IAU J2000 pole (ecliptic J2000 via ε₀) | `createPlanetSpinChannel` (RK4, 25-yr steps, ±10 Myr) |
+| the spin | dŝ/dt = α(ŝ·n̂)(ŝ×n̂), ŝ(J2000) = the IAU pole × sign(ω) | the planet's deep ζ table anchored at the chain's J2000 plane; the IAU J2000 pole (ecliptic J2000 via ε₀) | `createPlanetSpinChannel` (RK4; the step clamp(T₀/300, 100 yr, 2000 yr), T₀ the planet's J2000 precession period; ±10 Myr) |
 | obliquity, rate, period | ε(t) = acos(ŝ·n̂); ψ̇ = −α cos ε(t); T = 2π/\|ψ̇\| | — | `obliquityDegAtYear`, `spinPrecessionRateArcsecPerYrAtYear`, `axialPrecessionPeriodYearsJ2000` |
 
 Type: α and the J2000 rate are **B** (present-epoch); the band is a **C**

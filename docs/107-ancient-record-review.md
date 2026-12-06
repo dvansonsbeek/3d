@@ -39,7 +39,10 @@ marked. That operationalizes the question "could it have been a
 `tools/explore/ancient-local-circumstances.mjs` and
 `tools/explore/lu-ganzhi-filter.mjs`; all values below are from the
 shipped stack (series-injected umbra chain, deep-branch argument
-completions).
+completions). The magnitudes and verdicts below are those scripts'
+readings; no tracked artifact records them — the audit's per-event
+gaps and verdict counts are [doc 103](103-babylon-eclipse-bce135.md)'s
+generated audit table.
 
 ---
 
@@ -129,7 +132,8 @@ Applied to the −708 window (±30 yr, local magnitude ≥ 0.6 at Qufu
 (−708 total 1.019 · −703 partial 0.869 · −687 partial 0.697) **→ the
 record's totality ("ji", complete) keeps exactly one** — the
 traditional −708-07-17, on which the model independently computes
-totality at the site (audit BestGap 9 km). The traditional
+totality at the site (the per-event gap is in [doc 103](103-babylon-eclipse-bce135.md)'s
+generated audit table). The traditional
 identification survives a filter that never consulted the chronology it
 confirms.
 

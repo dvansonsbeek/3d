@@ -33,7 +33,7 @@ The trap is concrete. The stage metrics show stage_d — adding Jose4 — *raisi
 `rms_post` from 19.75 s to 21.21 s, which reads as Jose4 not earning its place.
 Measured through `--joint`, which re-optimises the USNO/deltaTStart anchors
 together with the coefficients, Jose4 is the single largest contributor:
-Espenak RMS 34.89 → <!--v:deltaTEspenakRmsSeconds-->12.5<!--/v--> s.
+Espenak RMS <!--v:dtStackFullWindowEspenakRmsBondHallstattJose5Seconds-->29.93<!--/v--> → <!--v:dtStackFullWindowEspenakRmsAllFourSeconds-->12.4<!--/v--> s.
 
 To compare configurations, use `DT_FLAGS` with `--joint` (§5). Never the stage
 metrics.
@@ -65,11 +65,13 @@ Full −720…2017 window, `--joint`, anchors free to move:
 
 | configuration | Espenak RMS | full RMS |
 |---|---:|---:|
-| bond | 32.98 s | 77.37 s |
-| bond + hallstatt | 33.49 s | 72.70 s |
-| bond + hallstatt + jose5 | 34.89 s | 45.00 s |
-| bond + hallstatt + jose4 (jose5 removed) | 26.07 s | 74.81 s |
-| **all four (shipped)** | **<!--v:deltaTEspenakRmsSeconds-->12.5<!--/v--> s** | **<!--v:stephensonFullWindowRmsSeconds-->21.41<!--/v--> s** |
+| bond | <!--v:dtStackFullWindowEspenakRmsBondOnlySeconds-->21.34<!--/v--> s | <!--v:dtStackFullWindowRmsBondOnlySeconds-->78.88<!--/v--> s |
+| bond + hallstatt | <!--v:dtStackFullWindowEspenakRmsBondHallstattSeconds-->23.17<!--/v--> s | <!--v:dtStackFullWindowRmsBondHallstattSeconds-->73.27<!--/v--> s |
+| bond + hallstatt + jose5 (jose4 removed) | <!--v:dtStackFullWindowEspenakRmsBondHallstattJose5Seconds-->29.93<!--/v--> s | <!--v:dtStackFullWindowRmsBondHallstattJose5Seconds-->39.63<!--/v--> s |
+| bond + hallstatt + jose4 (jose5 removed) | <!--v:dtStackFullWindowEspenakRmsWithoutJose5Seconds-->16.3<!--/v--> s | <!--v:dtStackFullWindowRmsWithoutJose5Seconds-->53.5<!--/v--> s |
+| **all four (shipped)** | **<!--v:dtStackFullWindowEspenakRmsAllFourSeconds-->12.4<!--/v--> s** | **<!--v:dtStackFullWindowRmsAllFourSeconds-->21.43<!--/v--> s** |
+
+The rows are the record's `full_window_in_sample` block (`data/dt-stack-withheld-era.json`).
 
 ## 4. Configuration sweep — out-of-sample
 
@@ -131,9 +133,12 @@ centuries the fit never saw), three tests in one:
 
 ### Jose5 and Jose4 are a coupled pair
 
-Judged singly, each looks poor — jose5 without jose4 scores 227.4 s on split 2,
-jose4 without jose5 scores 306.8 s — while the pair together is the best result
-on every metric. Their periods are 5×Jose = 897 yr and 4×Jose = 715.5 yr, close
+Judged singly on split 2, jose5 without jose4 scores
+<!--v:dtStackWithheldEraRmsWithoutJose4Seconds-->151.5<!--/v--> s, jose4 without jose5
+<!--v:dtStackWithheldEraRmsWithoutJose5Seconds-->112.0<!--/v--> s and the pair together
+<!--v:dtStackWithheldEraRmsFullSetSeconds-->148.8<!--/v--> s (§4: the withheld era does not rank
+the stack); in-sample (§3) the pair together is the best configuration on both
+metrics. Their periods are 5×Jose = 897 yr and 4×Jose = 715.5 yr, close
 enough that the fit distributes structure between them. **Testing either alone
 measures a half-specified model, not that flag's contribution.**
 
@@ -173,19 +178,15 @@ holding them fixed across splits is correct.
 ### The width is not observationally consequential
 
 The stack's ΔT contribution is a sum of bounded sinusoids and does not grow with
-age, while ΔT itself grows quadratically:
-
-| year | stack ΔT | total ΔT | stack share |
-|---:|---:|---:|---:|
-| −2,000 | −420 s | 4.40e4 s | 0.96 % |
-| −10,000 | +254 s | 3.81e5 s | 0.067 % |
-| −100,000 | −393 s | 3.60e7 s | 0.0011 % |
-| −300,000 | +242 s | 3.41e8 s | 0.00007 % |
-| −400,000 | 0 s | 6.10e8 s | taper faded |
-
-Beyond ~10 kyr the stack is under 0.1 % of ΔT and never exceeds ~±420 s
-absolute. Narrowing the taper would change nothing measurable while costing a
-refit and a reship. **The taper width is a safety choice, not a derived value.**
+age, while ΔT itself grows quadratically. Its envelope is bounded by the cycles'
+amplitudes — Bond's fitted amplitude plus the 80 / 50 / 50-s caps of the three
+companions (`shipped_coefficients` in `data/deltaT-4flag-fit.json`) — so the
+stack never exceeds a few hundred seconds absolute, while ΔT passes 10⁵ s by
+−10 kyr and 10⁸ s by −300 kyr: beyond ~10 kyr the stack is under 0.1 % of ΔT.
+No instrument records a per-epoch table of that share; the fade itself is
+`taperAt` in `@essrt/physics` `deltat/cycles.cjs`. Narrowing the taper would
+change nothing measurable while costing a refit and a reship. **The taper
+width is a safety choice, not a derived value.**
 
 ### The periods are fixed in years, and that is the right form either way
 

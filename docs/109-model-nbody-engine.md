@@ -918,12 +918,18 @@ record, and the verdict generator is its gate.
 (owner-adopted; plan 06 D6 fixed WHICH ψ̇(t)).** At deep time the
 hybrid's two sides scale on the two measured tiers: the spin precession
 ψ̇(t) is the COMPOSED lunisolar rate — [ω(t)/ω₀]·p₀·[f_S + (1 − f_S)
-(a₀/a_M(t))³], the spin from the recession history carrying both
-torques and the lunar torque growing with the Moon's approach (engine
-K's chain, ONE home `@essrt/physics/earth/precession-composed`; the
-hybrid precesses on exactly this evaluator) — while s₃ is a
+(a₀/a_M(t))³·R(t)] × cos ε̄(t)/cos ε̄(0), the spin from the recession
+history carrying both torques, the lunar torque growing with the Moon's
+approach, R(t) the Laplace-plane regime factor of the lunar term (1 at
+J2000, > 1 % from it only inside 3.6 Ga; ONE home `earth/laplace-plane`),
+the cited mean obliquity's cosine making the constant's scaling the RATE
+(engine K's chain, ONE home `@essrt/physics/earth/precession-composed`;
+the hybrid precesses on exactly this evaluator) — while s₃ is a
 DYNAMICAL-tier frequency, scaled only by the measured solar-mass
-history (μ(2.48 Ga) = 1.00 ± 0.07 — effectively fixed). The obliquity
+history (μ(2.48 Ga) = <!--v:muAt2480RealSystem-->1.00<!--/v--> ±
+<!--v:muAt2480RealSystemSigma-->0.054<!--/v--> on the real system's slope,
+± <!--v:muAt2480FirstOrderSigma-->0.069<!--/v--> on the first-order slope —
+effectively fixed). The obliquity
 band therefore follows the BEAT, **2π/(ψ̇(t) − |s₃|)**. The composed
 period T_p(t) is the model's one deep-time clock, and the rock reads it
 directly: the composed rate matches the
@@ -968,10 +974,7 @@ seats exactly). The walk is pure
 in (ŝ, t) — a node is computed from the state alone, nothing accumulates —
 so a runtime seated on the nearest checkpoint on its near side walks at most
 one spacing (~5,000 steps, ~50 ms) for a POINT read of ε, the equinox or e —
-the lunar cumulative tables (chain-cycle counts, carriers) integrate from
-J2000 and still need the walk over the whole span, so a full scene jump to
-−400 Myr stays at the walk's cost (~220 s headless) until those sums are
-banked too — and yields nodes bit-identical to the full walk's; `test:sampler-purity`'s bank row pins that identity on both
+and yields nodes bit-identical to the full walk's; `test:sampler-purity`'s bank row pins that identity on both
 Node twins at −3, −137 and −498 Myr, the generator's own gates pin
 seat-and-resume bit-exactness on the record and the schedule against a
 10-yr walk over the last 2 Myr before 100 Ma, 500 Ma and 2.46 Ga (REFUSE

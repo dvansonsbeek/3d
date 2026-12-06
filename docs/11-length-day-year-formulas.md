@@ -23,7 +23,7 @@ siderealYearJ2000 = 365.256363004 d (IAU)      p_A = 50.28796195 ″/yr (IAU 200
         ▼                                            ▼
   ┌──────────────────────────────────────────────────────────────────────┐
   │ J2000 tropical year:  1/T_trop = 1/T_sid + p_A/(1,296,000″·365.25 d)   │ 365.242190469 d
-  │ J2000 anomalistic year: the one-family law of date at 2000 — the      │ 365.259634985 d
+  │ J2000 anomalistic year: the one-family law of date at 2000 — the      │ 365.259636543 d
   │   sidereal year and the series' own apsidal rate ϖ̇ (11.609 ″/yr)      │
   └──────────────────────────────────────────────────────────────────────┘
         │
@@ -46,7 +46,6 @@ siderealYearJ2000 = 365.256363004 d (IAU)      p_A = 50.28796195 ″/yr (IAU 200
         ▼  Days of the epoch
   ┌──────────────────────────────────────────────────────────────────────┐
   │ yearDays = yearSeconds / LOD(t)        LOD(t) the kinematic day of date │
-  │ siderealDay = T_sid/(T_sid/LOD + 1 + 1/T_p(t))                           │
   └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -236,7 +235,7 @@ where:
                        (T_s₃ = the nodal period 1,296,000/|s₃| = <!--v:nodalPrecYears-->~68,751<!--/v--> yr;
                         the identifier keeps its historical name)
   dtCycleLodCorrectionSum = Bond/Hallstatt/Jose5/Jose4 cyclic δLOD + Core-mantle
-                            swing (≈ −1.85 ms at J2000)
+                            swing (<!--v:stackNetLodJ2000Ms-->−2.24<!--/v--> ms at J2000)
 ```
 
 The correction represents Earth's need to rotate slightly MORE per solar day to catch the Sun on the meridian, because the Sun's apparent motion follows the ecliptic — whose plane turns on the invariable plane once per nodal period T_s₃ (the dominant nodal mode s₃ of Earth's orbit from the model's own N-body secular modes, <!--v:nodalPrecYears-->~68,751<!--/v--> yr). Over one solar day (= 1/mSY of one year), the ecliptic advances by 1/(T_s₃·mSY) revolutions — requiring that many extra revolutions of Earth rotation:
@@ -286,8 +285,8 @@ The coin rotation paradox manifests at every timescale:
 
 | Quantity | Model value | Reference |
 |----------|-------------|-----------|
-| Tropical year | 365.242190 days | 365.242190 days (IAU) |
-| Sidereal year | 365.256363 days | 365.256363 days (IAU) |
+| Tropical year | <!--v:meanSolarYearDaysFull-->365.242190469006<!--/v--> days | 365.242190 days (IAU) |
+| Sidereal year | <!--v:meanSiderealYearDaysFull-->365.256363004<!--/v--> days | 365.256363 days (IAU) |
 | Anomalistic year | <!--v:anomalisticYearJ2000Days-->365.2596365<!--/v--> days | <!--v:anomalisticYearSimon1994Days-->365.259636<!--/v--> days (Simon 1994 mean element; the model's law of date at 2000: <!--v:anomalisticYearJ2000Days-->365.2596365<!--/v-->) |
 | LOD_mean (kinematic, the SI day ω₀) | <!--v:meanSolarDaySeconds-->86,400.000000<!--/v--> s | — |
 | LOD_real (Layer 4: physical, + the ecliptic term + DT cycles + swing) | <!--v:lodRealPhysical-->86,400.001200<!--/v--> s | USNO joint-optimum target <!--v:usnoLodJ2000-->86,400.0012<!--/v--> s (fit's measured-day basis) |
@@ -312,10 +311,8 @@ The tropical year length depends on *which* cardinal point is used to measure it
 
 | Cardinal point | Year length | Relative to mean | Reason |
 |----------------|-------------|-------------------|--------|
-| Summer Solstice | 365.241617 days | −51 s (shortest) | Aphelion nearby → fast orbital speed |
 | Vernal Equinox | 365.242336 days | +12 s | Transition |
 | Autumnal Equinox | 365.242056 days | −13 s | Transition |
-| Winter Solstice | 365.242749 days | +47 s (longest) | Perihelion nearby → slow orbital speed |
 
 This pattern reverses when perihelion precesses to July. The *mean* of all four cardinal points cancels this effect and gives the true mean tropical year.
 

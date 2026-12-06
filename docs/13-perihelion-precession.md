@@ -314,12 +314,14 @@ The advance is one motion in two coordinates: (a) ecliptic longitude of date,
 right ascension of date, α̇ = λ̇·dα/dλ + ∂α/∂ε·ε̇ — what the scene's export
 measures for its marker and what no observer has published. Converting
 either way closes exactly, and the missing advance is the same gap in both:
-classical system (Newcomb p_A 5,025.645) observed 5,599.74 vs model
-5,557.08 → 42.66 ″/cy in longitude, 46.09 in RA (= 42.66 × slope); modern
+classical system (Newcomb p_A <!--v:generalPrecessionNewcombArcsecCy-->5,025.645<!--/v-->) observed <!--v:mercuryObservedLonOfDateClemence-->5,599.74<!--/v--> vs the model's
+p_A + ϖ̇ (the model's ϖ̇ is <!--v:mercuryPeriRateEclipticArcsecCy-->529.03<!--/v--> ″/cy) — the gap in longitude is the
+difference of the two, and in RA that difference times the RA slope; modern
 system, compared directly in ICRF (no equinox-referred determination
 exists there, and none may be manufactured by adding p_A to a ranging
-value): Park 575.31 vs the model's 531.44 → 43.87 in longitude (0.89 of
-it the baseline 532.33 − 531.44); p_A, common to both sides of an of-date
+value): Park <!--v:mercuryPark2017Rate-->575.31<!--/v--> vs the model's <!--v:mercuryPeriRateEclipticArcsecCy-->529.03<!--/v--> — the same
+gap (the chain's Newtonian baseline, <!--v:mercuryModelBaseline-->529.0<!--/v-->, and the rate agree to
+the rounding); p_A, common to both sides of an of-date
 statement, cancels in any within-system subtraction. The scene's
 Earth-frame rate is the RA rate in an equator that co-moves with its stars (no
 p_A); converted back to longitude it is the ecliptic advance again — the
@@ -345,7 +347,7 @@ perihelion panels display).
 | Neptune | <!--v:neptunePeriRateEclipticArcsecCy-->9,101.68<!--/v--> | <!--v:neptunePeriRaSlopeJ2000-->0.97447<!--/v--> | <!--v:neptunePeriRateRaProjectedJ2000-->8,869.34<!--/v--> | <!--v:neptunePeriProjectionExcessJ2000-->−232.34<!--/v--> | <!--v:neptunePeriAnomalyGrArcsecCy-->0.00<!--/v--> | <!--v:neptunePeriRateEarthFrameMeasuredJ2000-->8,872.20<!--/v--> |
 
 The projection excess reproduces the GR advance for Mercury and for no other
-planet (Venus −1.92 vs 8.62; Mars −100.85 vs 1.35; the outer planets' excesses
+planet (Venus <!--v:venusPeriProjectionExcessJ2000-->0.08<!--/v--> vs <!--v:venusPeriAnomalyGrArcsecCy-->8.62<!--/v-->; Mars <!--v:marsPeriProjectionExcessJ2000-->−92.68<!--/v--> vs <!--v:marsPeriAnomalyGrArcsecCy-->1.35<!--/v-->; the outer planets' excesses
 are large where their GR advances are negligible). The ranging ephemerides
 confirm the relativistic advances of all four inner planets directly:
 Pitjeva's EPM2008 residual corrections to the GR-inclusive perihelion rates
@@ -361,7 +363,8 @@ advance" applied to all planets; its frame wording is §1.8's — the
 projection account, gate-pinned for all seven planets.
 
 **Frames, measured.** In the scene the equatorial frame (`earth.rotationAxis`)
-and the star field (`zodiac`, a child of `earth.pivotObj`) share the `earth`
+and the star field (`zodiac`, a child of the scene — `scene.add(zodiac)` — posed
+every frame from `earthPerihelionPrecession1.containerObj`'s world quaternion) share the `earth`
 node's axial-precession rotation, so a perihelion marker's rate is the same relative to the equinox
 and relative to the stars (Mercury: 532 ″/cy for both), whereas physically
 the two differ by the general precession. The "ICRF rate" of §1.5a
@@ -417,7 +420,7 @@ As shipped: GR (zero parameters) passes; the equatorial projection passes
 Mercury and Icarus (a second ~5 % coincidence: at ϖ = 119° the RA stretch
 is ~4 %, and so is GR/Newtonian for Icarus) and fails Mars by 34σ, because
 in ecliptic longitude the projection is identically zero while the Mars
-data want ≈ 0 and the rule gives −101; a constant fraction of the
+data want ≈ 0 and the rule gives <!--v:marsPeriProjectionExcessJ2000-->−92.68<!--/v-->; a constant fraction of the
 Newtonian rate and k/a fail. The body-local slot is empty; a proposal is scored by defining its function there.
 
 **The model's own N-body.** The audit of every planet's perihelion and node
