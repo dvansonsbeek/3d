@@ -976,7 +976,8 @@ itself on every push:
 |---|---|---|
 | `tools/docs/`, `docs/*.md`, markers, the generated table blocks of docs 92/110 (`docs:tables`; doc 110 = the calculation map, values script-written) | `npm run check:docs` | ~40 s |
 | `tools/lib/`, `packages/physics/` | the full `npm run check` (the former `check:engine` tier, once it carried every gate that reads the package — `test:model`, the calendar, API, MCP and Python gates it had omitted — cost as much as the chain and was dropped in plan 18) | ~4.4 min |
-| ANY `public/input/*.json` (even a label — the constants hash embeds them wholesale and the N-body node re-stamps, ~30 min), `packages/fitting/`, `src/script.js`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~4.4 min + the cascade |
+| `src/*.js` (the simulator, `sky-of-date.js`, the origin chapter), `src/style.css`, `test/browser/` | the full `npm run check` (lint, `test:literals` and `test:vocabulary` read `src/script.js`; it is an input to NO stamped artifact — the regen dry run reads 0 stale after a script.js edit), then `npm run test:browser` — the only tier that guards the scene; never beside the chain | ~4.4 min + ~3 min |
+| ANY `public/input/*.json` (even a label — the constants hash embeds them wholesale and the N-body node re-stamps, ~30 min), `packages/fitting/`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~4.4 min + the cascade |
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless
 Chromium — the only tier that guards Phase 8 — plus the epoch-consistency
