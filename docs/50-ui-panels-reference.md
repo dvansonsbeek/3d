@@ -227,7 +227,7 @@ Drawn under CYCLES for Earth and each chain planet
 ### Perihelion-rate rows (Cycles tab)
 
 For Mercury through Neptune the perihelion rate is shown in two coordinates
-(doc 13 §1.8), every term computed live by `perihelionFrameBreakdown()`:
+(doc 13 §1.5), every term computed live by `perihelionFrameBreakdown()`:
 the chain's Newtonian era-window rate (`newton`), the equatorial projection
 excess (`projection`) and obliquity-rate term (`obliquityTerm`) at the IAU
 J2000 perihelion longitude, and the Earth-frame right-ascension rate
@@ -381,7 +381,7 @@ Shows the actual observed perihelion-precession history of each planet from JPL 
 
 ### Frame note
 
-All three angles are measured in **ECLIPJ2000** — Earth's mean ecliptic and equinox of J2000, a FIXED frame. The WebGeoCalc queries request it (`tools/lib/webgeocalc-client.js`, `referenceFrame = 'ECLIPJ2000'`; every cached entry carries it) and the model overlay reads the chain's J2000-frame ϖ (`_chainPerihelionEclLonDeg`). Rates in this frame are therefore already star-referenced: no general-precession term enters the comparison. The same motion referred to the moving equinox of date runs faster by the general precession, to first order (the ecliptic's own slow turn aside): ω_of-date ≈ ω_ECLIPJ2000 + p_A (p_A = 50.288 ″/yr, the IAU 2006 general precession, the model's J2000 input). The panel's model line is the N-body chain's ϖ(t) in the plotted frame — nothing is calibrated to the observations; agreement (Mercury: observed 572.0 vs the engine's 572.0 ″/cy window rate, relativity inside as a derived term) is the measurement. [Doc 13 §1.5a](13-perihelion-precession.md) has the full frame discussion. Only Mercury and Mars have reliably resolvable trends from the 1900–2026 window; Saturn's direction stays retrograde across windows but its magnitude varies by ~2× (sliding-window range −1,800 to −3,600 ″/cy), so it is flagged as un-determined.
+All three angles are measured in **ECLIPJ2000** — Earth's mean ecliptic and equinox of J2000, a FIXED frame. The WebGeoCalc queries request it (`tools/lib/webgeocalc-client.js`, `referenceFrame = 'ECLIPJ2000'`; every cached entry carries it) and the model overlay reads the chain's J2000-frame ϖ (`_chainPerihelionEclLonDeg`). Rates in this frame are therefore already star-referenced: no general-precession term enters the comparison. The same motion referred to the moving equinox of date runs faster by the general precession, to first order (the ecliptic's own slow turn aside): ω_of-date ≈ ω_ECLIPJ2000 + p_A (p_A = 50.288 ″/yr, the IAU 2006 general precession, the model's J2000 input). The panel's model line is the N-body chain's ϖ(t) in the plotted frame — nothing is calibrated to the observations; agreement (Mercury: observed 572.0 vs the engine's 572.0 ″/cy window rate, relativity inside as a derived term) is the measurement. [Doc 13 §1.2](13-perihelion-precession.md) has the full frame discussion. Only Mercury and Mars have reliably resolvable trends from the 1900–2026 window; Saturn's direction stays retrograde across windows but its magnitude varies by ~2× (sliding-window range −1,800 to −3,600 ″/cy), so it is flagged as un-determined.
 
 ### Data pipeline
 
@@ -534,7 +534,7 @@ It is the interactive home of the **Σ_stack ↔ Bond 2001 IRD comparison** — 
 
 - **Chart overlay** = GISP2 (Alley 2000) — smoothest signal across the Holocene window
 - **Chart overlay (deep)** = LR04 benthic stack (Lisiecki & Raymo 2005) — derived at load from `public/input/lr04-data.json` (the Earth Climate Analysis's dataset) as inverted δ¹⁸O anomaly vs core-top (positive = warm, same sign convention as Bond IRD); 1-kyr resolution, covers the full 200,000 BC tab where GISP2 ends (~27,950 BC)
-- **Correlation target** = Bond 2001 IRD stack — Bond's *own* dataset, the most direct out-of-sample validation of the model's Bond harmonic (the IRD drift-ice signal is the same physical mass-redistribution signal the Bond harmonic (n = 1830, 1466 yr) models, which is why it correlates at <!--v:bondIrdCorrelation-->+0.41<!--/v--> where GISP2 gives only +0.24, joint world (the recorded artifact's values))
+- **Correlation target** = Bond 2001 IRD stack — Bond's *own* dataset, the most direct out-of-sample validation of the model's Bond harmonic (the IRD drift-ice signal is the same physical mass-redistribution signal the Bond harmonic (1466 yr) models, which is why it correlates at <!--v:bondIrdCorrelation-->+0.41<!--/v--> where GISP2 gives only +0.24, joint world (the recorded artifact's values))
 
 GISP2 + Bond live in `public/input/climate-proxy.json`; all are loaded/derived by `lcrLoadProxyData()` through `fetchRepoJson` (the copy the build ships beside the page, the repository as the fallback).
 
