@@ -22,7 +22,9 @@ was re-measured component by component through the joint fitter
 window, recorded by the withheld-era ladder's `full_window_swings`): the two
 impulse kicks only — the shipped set — <!--v:dtStackFullWindowEspenakRmsKicksOnlySeconds-->12.45<!--/v--> / <!--v:dtStackFullWindowRmsKicksOnlySeconds-->21.43<!--/v--> s ·
 all three components <!--v:dtStackFullWindowEspenakRmsAllThreeSeconds-->12.39<!--/v--> / <!--v:dtStackFullWindowRmsAllThreeSeconds-->25.21<!--/v--> s (the tone column
-fitted jointly: within 0.1 s on the Espenak era, worse on the full window) · no swing <!--v:dtStackFullWindowEspenakRmsNoSwingSeconds-->29.82<!--/v--> / <!--v:dtStackFullWindowRmsNoSwingSeconds-->110.45<!--/v--> s ·
+fitted jointly, the fitter's composite selection — the best Espenak-era RMS
+subject to a full-window RMS under 40 s — spends the record for the modern
+era: within 0.1 s on the Espenak era, worse on the full window) · no swing <!--v:dtStackFullWindowEspenakRmsNoSwingSeconds-->29.82<!--/v--> / <!--v:dtStackFullWindowRmsNoSwingSeconds-->110.45<!--/v--> s ·
 tone only <!--v:dtStackFullWindowEspenakRmsToneOnlySeconds-->28.78<!--/v--> / <!--v:dtStackFullWindowRmsToneOnlySeconds-->132.18<!--/v--> s. The episode is load-bearing, as
 much as Bond — but only as the impulse-driven damped oscillation (the two
 kicks at −1600 / +1600 through the T₀/Q response). The continuous drive
