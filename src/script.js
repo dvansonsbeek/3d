@@ -291,8 +291,8 @@ const moonSiderealMonthInput = K.moonReference.moonSiderealMonthInput;  // IAU s
 // KEEP IN SYNC with public/input/astro-reference.json moonReference block.
 // Browser can't load JSON at runtime (Vite doesn't auto-inject), so these are
 // manually mirrored. tools/lib/constants.js reads the JSON directly.
-const moonApsidalPrecessionDaysInputICRF = K.moonReference.moonApsidalPrecessionDaysInputICRF;  // Meeus apsidal period
-const moonNodalPrecessionDaysInputICRF   = K.moonReference.moonNodalPrecessionDaysInputICRF;    // Meeus nodal period
+const moonApsidalPrecessionDaysOfDateInput = K.moonReference.moonApsidalPrecessionDaysOfDateInput;  // Meeus apsidal period
+const moonNodalPrecessionDaysOfDateInput   = K.moonReference.moonNodalPrecessionDaysOfDateInput;    // Meeus nodal period
 // SEEDED, not imported — recomputeMoonAndAuForEpoch reassigns this (§5e).
 let   moonDistance = K.moonReference.moonDistance;        // Mean Earth-Moon distance (km; Phase 2: mutable for deep-time mode)
 const moonEclipticInclinationJ2000 = K.moonReference.moonEclipticInclinationJ2000;  // Moon DYNAMICAL mean osculating inclination at J2000 (v4 E3c; the Brown/ELP theory constant 5.1453964 = sinF normalization is the documented partner in astro-reference.json)
@@ -825,18 +825,18 @@ const milkywayOrbitPeriod = (lightYear*greatattractorDistance*Math.PI*2)/(milkyw
 // orchestrators reassign them).
 const AXIAL_PRECESSION_J2000_DAYS = (1296000 / K.earthOrbital.generalPrecessionJ2000_arcsecPerYr) * DAYS_PER_JULIAN_YEAR;
 let   moonSiderealMonth = moonSiderealMonthInput;  // Phase 2: mutable
-let   moonApsidalPrecessionindaysICRF = moonApsidalPrecessionDaysInputICRF;  // Phase 6.5: mutable (equinox of date)
-let   moonNodalPrecessionindaysICRF = moonNodalPrecessionDaysInputICRF;  // Phase 6.5: mutable (equinox of date)
+let   moonApsidalPrecessionindaysOfDate = moonApsidalPrecessionDaysOfDateInput;  // Phase 6.5: mutable (equinox of date)
+let   moonNodalPrecessionindaysOfDate = moonNodalPrecessionDaysOfDateInput;  // Phase 6.5: mutable (equinox of date)
 const _MOON_PERIODS_J2000 = computeMoonPeriodsJ2000({
   moonSiderealMonthDays: moonSiderealMonth,
-  moonApsidalPrecessionDaysInput: moonApsidalPrecessionindaysICRF,
-  moonNodalPrecessionDaysInput: moonNodalPrecessionindaysICRF,
+  moonApsidalPrecessionDaysOfDate: moonApsidalPrecessionindaysOfDate,
+  moonNodalPrecessionDaysOfDate: moonNodalPrecessionindaysOfDate,
   axialPrecessionJ2000Days: AXIAL_PRECESSION_J2000_DAYS,
   meanSiderealYearDays: meansiderealyearlengthinDays_kinematic,
   meanSolarYearDays: meansolaryearlengthinDays,
 });
-let   moonApsidalPrecessionindaysEarth = _MOON_PERIODS_J2000.moonApsidalPrecessionDaysEarth;  // Phase 2: mutable (star-referenced)
-let   moonNodalPrecessionindaysEarth = _MOON_PERIODS_J2000.moonNodalPrecessionDaysEarth;  // Phase 2: mutable (star-referenced)
+let   moonApsidalPrecessionindaysInertial = _MOON_PERIODS_J2000.moonApsidalPrecessionDaysInertial;  // Phase 2: mutable (star-referenced)
+let   moonNodalPrecessionindaysInertial = _MOON_PERIODS_J2000.moonNodalPrecessionDaysInertial;  // Phase 2: mutable (star-referenced)
 let   moonAnomalisticMonth = _MOON_PERIODS_J2000.moonAnomalisticMonthDays;  // Phase 2: mutable
 let   moonNodalMonth = _MOON_PERIODS_J2000.moonNodalMonthDays;  // Phase 2: mutable
 let   moonSynodicMonth = _MOON_PERIODS_J2000.moonSynodicMonthDays;  // Phase 2: mutable
@@ -3753,13 +3753,13 @@ function recomputeMoonDerivedForEpoch(t_Ma) {
   moonFullMoonCycleEarth         = (moonSynodicMonth / (moonSynodicMonth - moonAnomalisticMonth)) * moonAnomalisticMonth;
   // equinox-of-date variants — 1/T_E = 1/T_star ∓ 1/T_p (the perigee advances prograde, the node regresses);
   // the full-moon cycle is a conjunction cycle and has no equinox-frame variant (plan 30 item L)
-  moonNodalPrecessionindaysICRF  = 1 / (1 / moonNodalPrecessionindaysEarth - 1 / Tp_days);
-  moonApsidalPrecessionindaysICRF = 1 / (1 / moonApsidalPrecessionindaysEarth + 1 / Tp_days);
+  moonNodalPrecessionindaysOfDate  = 1 / (1 / moonNodalPrecessionindaysInertial - 1 / Tp_days);
+  moonApsidalPrecessionindaysOfDate = 1 / (1 / moonApsidalPrecessionindaysInertial + 1 / Tp_days);
   // Apsidal-meets-nodal: beat of anomalistic + nodal months
   moonApsidalMeetsNodalindays    = (moonNodalMonth / (moonAnomalisticMonth - moonNodalMonth)) * moonAnomalisticMonth;
   // Lunar leveling: beat of nodal + apsidal precessions
   // Draconic year: harmonic sum of year + nodal precession
-  moonDraconicYearICRF           = 1 / ((1 / days) + (1 / moonNodalPrecessionindaysEarth));
+  moonDraconicYearICRF           = 1 / ((1 / days) + (1 / moonNodalPrecessionindaysInertial));
   moonDraconicYearEarth          = 1 / (1 / moonDraconicYearICRF - 1 / Tp_days);
   // Moon orbital speed in km/h
   return true;
@@ -3797,8 +3797,8 @@ function recomputeMoonAndAuForEpoch(t_Ma) {
   moonTropicalMonth    = T_trop_s / LOD_s;
 
   // Precession periods — re-derive from updated months
-  moonNodalPrecessionindaysEarth   = (moonSiderealMonth / (moonSiderealMonth - moonNodalMonth)) * moonNodalMonth;
-  moonApsidalPrecessionindaysEarth = (1 / ((moonAnomalisticMonth / moonSiderealMonth) - 1)) * moonAnomalisticMonth;
+  moonNodalPrecessionindaysInertial   = (moonSiderealMonth / (moonSiderealMonth - moonNodalMonth)) * moonNodalMonth;
+  moonApsidalPrecessionindaysInertial = (1 / ((moonAnomalisticMonth / moonSiderealMonth) - 1)) * moonAnomalisticMonth;
   return true;
 }
 
@@ -18065,7 +18065,7 @@ const VFP_CATEGORIES = [
     ],
     j2000extras: [
       { name: 'Registry anchor (Meeus/IERS, of date)', color: '#ef5350',
-        value: () => K.moonReference.moonApsidalPrecessionDaysInputICRF },
+        value: () => K.moonReference.moonApsidalPrecessionDaysOfDateInput },
     ],
     reading: 'The perigee advances once round the equinox of date in about 3,231.5 days (8.85 years) — the lunar apsidal precession. The model line is 360° over the rate of the model’s own perigee longitude of date, ϖ = L′ − M′ from the framework’s lunar arguments (the Moon evaluator’s skeleton, one home with the Month Lengths panel), whose secular term is the phase-aware solar-eccentricity channel: the perigee runs faster at every eccentricity maximum, and near J2000 its slope is the secular decrease of Earth’s eccentricity, the physics behind Meeus’s T² term. The clickable second line is the chain’s dynamical route — Brouwer–Clemence m² scaling with the same eccentricity modulation, star-referenced, bridged to date through the model’s axial precession (1/T_date = 1/T_star + 1/T_p) — the deep-time tier the months ride; its slope near J2000 is read against the first. Meeus’s line is 36,000° over d(L′ − M′)/dT from the Ch. 47 mean arguments (Chapront ELP-2000/82), a J2000-centred fit offered on the canon’s −2000 → 3000 range only.',
   },
@@ -18089,7 +18089,7 @@ const VFP_CATEGORIES = [
     ],
     j2000extras: [
       { name: 'Registry anchor (Meeus/IERS, of date)', color: '#ef5350',
-        value: () => K.moonReference.moonNodalPrecessionDaysInputICRF },
+        value: () => K.moonReference.moonNodalPrecessionDaysOfDateInput },
     ],
     reading: 'The node regresses once round the equinox of date in about 6,798.4 days (18.61 years) — the lunar nodal precession, the eclipse-season and lunar-standstill cycle. The model line is 360° over the rate of the model’s own node longitude of date, Ω = L′ − F from the framework’s lunar arguments (one home with the Month Lengths panel), whose secular term is the phase-aware solar-eccentricity channel on the node’s own sensitivity. The clickable second line is the chain’s dynamical route on the same m² law as the perigee, star-referenced and bridged to date through the model’s axial precession (1/T_date = 1/T_star − 1/T_p, the node running retrograde) — the deep-time tier the months ride. Meeus’s line is 36,000° over d(L′ − F)/dT from the Ch. 47 mean arguments (Chapront ELP-2000/82), a J2000-centred fit offered on the canon’s −2000 → 3000 range only.',
   },
@@ -29829,10 +29829,10 @@ const planetStats = {
        hover : [`The Moon's phase cycle — new moon to new moon. Longer than the sidereal month because while the Moon orbits Earth, Earth also moves along its orbit around the Sun, so the Moon needs ~2.2 extra days each orbit to catch up to the same Sun-Moon alignment. Derived from the sidereal month and the sidereal year: 1/synodic = 1/sidereal month − 1/sidereal year (the Sun's own orbit subtracts one alignment per year) = ${fmtNum(moonSynodicMonth,10,',')} solar days of date = ${monthHoursText(moonSynodicMonth)}. OF DATE — derived from the month chain and the year laws at the scene's epoch; today's value is 29.5305889 d (708.7 h)`]},
       {label : () => `Anomalistic month`,
        value : [ { v: () => moonAnomalisticMonth, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
-       hover : [`Time between successive perigee passages — the closest point in the Moon's elliptical orbit around Earth. Slightly longer than the sidereal month because the perigee point itself slowly advances (apsidal precession, ~8.85 yr cycle), so the Moon needs a little extra time to reach the shifting perigee. Kinematic identity 1/T_anom = 1/T_sid − 1/T_apsidal,star (the perigee's star-referenced period ${fmtNum(moonApsidalPrecessionindaysEarth,4,',')} d): T_anom = ${fmtNum(moonAnomalisticMonth,10,',')} solar days of date = ${monthHoursText(moonAnomalisticMonth)} (OF DATE; today 27.5545500 d, 661.3 h)`]},
+       hover : [`Time between successive perigee passages — the closest point in the Moon's elliptical orbit around Earth. Slightly longer than the sidereal month because the perigee point itself slowly advances (apsidal precession, ~8.85 yr cycle), so the Moon needs a little extra time to reach the shifting perigee. Kinematic identity 1/T_anom = 1/T_sid − 1/T_apsidal,star (the perigee's star-referenced period ${fmtNum(moonApsidalPrecessionindaysInertial,4,',')} d): T_anom = ${fmtNum(moonAnomalisticMonth,10,',')} solar days of date = ${monthHoursText(moonAnomalisticMonth)} (OF DATE; today 27.5545500 d, 661.3 h)`]},
       {label : () => `Draconic month (a.k.a. nodal period)`,
        value : [ { v: () => moonNodalMonth, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
-       hover : [`Time between successive crossings of the ascending node — where the Moon's orbit crosses the ecliptic plane going northward. Shorter than the sidereal month because the nodes slowly regress westward (nodal precession, ~18.6 yr cycle), so the Moon meets the retreating node a little sooner. Critical for predicting eclipses, which can only occur near the nodes. Kinematic identity 1/T_drac = 1/T_sid + 1/T_nodal,star (the node's star-referenced period ${fmtNum(moonNodalPrecessionindaysEarth,4,',')} d): T_drac = ${fmtNum(moonNodalMonth,10,',')} solar days of date = ${monthHoursText(moonNodalMonth)} (OF DATE; today 27.2122208 d, 653.1 h)`]},
+       hover : [`Time between successive crossings of the ascending node — where the Moon's orbit crosses the ecliptic plane going northward. Shorter than the sidereal month because the nodes slowly regress westward (nodal precession, ~18.6 yr cycle), so the Moon meets the retreating node a little sooner. Critical for predicting eclipses, which can only occur near the nodes. Kinematic identity 1/T_drac = 1/T_sid + 1/T_nodal,star (the node's star-referenced period ${fmtNum(moonNodalPrecessionindaysInertial,4,',')} d): T_drac = ${fmtNum(moonNodalMonth,10,',')} solar days of date = ${monthHoursText(moonNodalMonth)} (OF DATE; today 27.2122208 d, 653.1 h)`]},
       {label : () => `Tropical month`,
        value : [ { v: () => moonTropicalMonth, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
        hover : [`Time for the Moon to return to the same ecliptic longitude, measured relative to the vernal equinox. Slightly shorter than the sidereal month because the vernal equinox slowly drifts westward due to axial precession, so the Moon reaches the same longitude a little sooner. Derived from the sidereal month: the equinox turns account for general precession (one per axial precession period — the chain's calendar convention): the westward drift of the equinox adds one extra return to the same ecliptic longitude per precession period. 1/tropical = 1/sidereal month + 1/T_p (one equinox turn per precession period) = ${fmtNum(moonTropicalMonth,10,',')} solar days of date = ${monthHoursText(moonTropicalMonth)}. OF DATE — the sidereal month of date and the precession period of date (the published lunisolar T_p: 8.9 yr at the genesis, where the tropical month parts from the sidereal by 0.03 % against 0.004 % today)`],
@@ -29923,30 +29923,30 @@ const planetStats = {
        hover : [`Time for the Sun to return to the Moon's ascending node — the ECLIPSE YEAR (eclipses can only occur when the Sun is near a lunar node). A physical conjunction cycle, frame-independent: tropical year ⊕ of-date node and sidereal year ⊕ star-referenced node give the same value (the general precession cancels). Matches the observed 346.620 d. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
     null,
       {label : () => `Apsidal precession (of date)`,
-       value : [ { v: () => moonApsidalPrecessionindaysICRF, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
-       hover : [`Time for the Moon's line of apsides (the perigee–apogee axis) to complete one full prograde rotation relative to the EQUINOX OF DATE — the observed ≈${fmtNum(moonApsidalPrecessionindaysICRF/meansolaryearlengthinDays,2,',')}-year cycle (the Meeus/IERS observable). The star-referenced period is the row below; the two differ by the general precession (one cycle per axial precession period — the chain's calendar convention). Note: internal *ICRF variable names are legacy — the values are of-date. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
+       value : [ { v: () => moonApsidalPrecessionindaysOfDate, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
+       hover : [`Time for the Moon's line of apsides (the perigee–apogee axis) to complete one full prograde rotation relative to the EQUINOX OF DATE — the observed ≈${fmtNum(moonApsidalPrecessionindaysOfDate/meansolaryearlengthinDays,2,',')}-year cycle (the Meeus/IERS observable). The star-referenced period is the row below; the two differ by the general precession (one cycle per axial precession period — the chain's calendar convention). Note: internal *ICRF variable names are legacy — the values are of-date. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
       {label : () => ``,
-       value : [ { v: () => moonApsidalPrecessionindaysICRF/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
-       hover : () => [`The row above in TROPICAL YEARS OF DATE (the year of ${fmtNum(meansolaryearlengthinDays,1,',')} solar days at this epoch). In Julian years of 365.25 SI days — the unit of the Predictions panel's precession periods and the lunisolar clock — ${fmtNum(moonApsidalPrecessionindaysICRF*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr. Today the two years differ by 2e-5; at the genesis the tropical year is 328 SI days, so the two readings part by 10 %.`]},
+       value : [ { v: () => moonApsidalPrecessionindaysOfDate/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
+       hover : () => [`The row above in TROPICAL YEARS OF DATE (the year of ${fmtNum(meansolaryearlengthinDays,1,',')} solar days at this epoch). In Julian years of 365.25 SI days — the unit of the Predictions panel's precession periods and the lunisolar clock — ${fmtNum(moonApsidalPrecessionindaysOfDate*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr. Today the two years differ by 2e-5; at the genesis the tropical year is 328 SI days, so the two readings part by 10 %.`]},
       {label : () => `Apsidal precession (fixed stars)`,
-       value : [ { v: () => moonApsidalPrecessionindaysEarth, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
-       hover : [`Time for the Moon's perigee to complete one full rotation against the fixed star background (star-referenced / inertial). This is the beat frequency between the sidereal and anomalistic months: P = P_sid × P_anom / (P_anom − P_sid). ≈ ${fmtNum(moonApsidalPrecessionindaysEarth/meansolaryearlengthinDays,2,',')} years — reproduced from first principles by the planetary laboratory (3-body gravity) to 1 part in 10,000. Note: internal *Earth variable names are legacy — the values are star-referenced. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
+       value : [ { v: () => moonApsidalPrecessionindaysInertial, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
+       hover : [`Time for the Moon's perigee to complete one full rotation against the fixed star background (star-referenced / inertial). This is the beat frequency between the sidereal and anomalistic months: P = P_sid × P_anom / (P_anom − P_sid). ≈ ${fmtNum(moonApsidalPrecessionindaysInertial/meansolaryearlengthinDays,2,',')} years — reproduced from first principles by the planetary laboratory (3-body gravity) to 1 part in 10,000. Note: internal *Earth variable names are legacy — the values are star-referenced. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
       {label : () => ``,
-       value : [ { v: () => moonApsidalPrecessionindaysEarth/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
-       hover : () => [`The row above in TROPICAL YEARS OF DATE; in Julian years of 365.25 SI days (the Predictions panel's unit) ${fmtNum(moonApsidalPrecessionindaysEarth*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr.`]},
+       value : [ { v: () => moonApsidalPrecessionindaysInertial/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
+       hover : () => [`The row above in TROPICAL YEARS OF DATE; in Julian years of 365.25 SI days (the Predictions panel's unit) ${fmtNum(moonApsidalPrecessionindaysInertial*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr.`]},
      null,
       {label : () => `Nodal precession (of date)`,
-       value : [ { v: () => moonNodalPrecessionindaysICRF, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
-       hover : [`Time for the Moon's ascending node to complete one full westward regression relative to the EQUINOX OF DATE — the observed ≈${fmtNum(moonNodalPrecessionindaysICRF/meansolaryearlengthinDays,2,',')}-year cycle (the Meeus/IERS 18.61-yr observable; the retrograde node is chased by the precessing equinox, so the apparent cycle is slower than the true regression — and where the equinox regresses FASTER than the node, as at the genesis with a 9-yr precession period, the node moves forward against the equinox of date and this row reads NEGATIVE: −14,424 solar days there, a prograde cycle of the frame, not of the orbit). The star-referenced period is the row below. Note: internal *ICRF variable names are legacy — the values are of-date. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
+       value : [ { v: () => moonNodalPrecessionindaysOfDate, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
+       hover : [`Time for the Moon's ascending node to complete one full westward regression relative to the EQUINOX OF DATE — the observed ≈${fmtNum(moonNodalPrecessionindaysOfDate/meansolaryearlengthinDays,2,',')}-year cycle (the Meeus/IERS 18.61-yr observable; the retrograde node is chased by the precessing equinox, so the apparent cycle is slower than the true regression — and where the equinox regresses FASTER than the node, as at the genesis with a 9-yr precession period, the node moves forward against the equinox of date and this row reads NEGATIVE: −14,424 solar days there, a prograde cycle of the frame, not of the orbit). The star-referenced period is the row below. Note: internal *ICRF variable names are legacy — the values are of-date. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
       {label : () => ``,
-       value : [ { v: () => moonNodalPrecessionindaysICRF/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
-       hover : () => [`The row above in TROPICAL YEARS OF DATE; in Julian years of 365.25 SI days (the Predictions panel's unit) ${fmtNum(moonNodalPrecessionindaysICRF*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr (negative where the equinox regresses faster than the node — see the row above).`]},
+       value : [ { v: () => moonNodalPrecessionindaysOfDate/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
+       hover : () => [`The row above in TROPICAL YEARS OF DATE; in Julian years of 365.25 SI days (the Predictions panel's unit) ${fmtNum(moonNodalPrecessionindaysOfDate*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr (negative where the equinox regresses faster than the node — see the row above).`]},
       {label : () => `Nodal precession (fixed stars)`,
-       value : [ { v: () => moonNodalPrecessionindaysEarth, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
-       hover : [`Time for the Moon's ascending node to complete one full westward regression against the fixed star background (star-referenced / inertial — the true regression). This is the beat frequency between the sidereal and draconic months: P = P_sid × P_drac / (P_sid − P_drac). ≈ ${fmtNum(moonNodalPrecessionindaysEarth/meansolaryearlengthinDays,2,',')} years — reproduced from first principles by the planetary laboratory (3-body gravity) to 1 part in 10,000. Note: internal *Earth variable names are legacy — the values are star-referenced. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
+       value : [ { v: () => moonNodalPrecessionindaysInertial, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
+       hover : [`Time for the Moon's ascending node to complete one full westward regression against the fixed star background (star-referenced / inertial — the true regression). This is the beat frequency between the sidereal and draconic months: P = P_sid × P_drac / (P_sid − P_drac). ≈ ${fmtNum(moonNodalPrecessionindaysInertial/meansolaryearlengthinDays,2,',')} years — reproduced from first principles by the planetary laboratory (3-body gravity) to 1 part in 10,000. Note: internal *Earth variable names are legacy — the values are star-referenced. All OF DATE — derived from the month chain at the scene's epoch, whose J2000 values are the three IAU month inputs`]},
       {label : () => ``,
-       value : [ { v: () => moonNodalPrecessionindaysEarth/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
-       hover : () => [`The row above in TROPICAL YEARS OF DATE; in Julian years of 365.25 SI days (the Predictions panel's unit) ${fmtNum(moonNodalPrecessionindaysEarth*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr.`]},
+       value : [ { v: () => moonNodalPrecessionindaysInertial/meansolaryearlengthinDays, dec:10, sep:',' },{ small: UNIT_TROPICAL_YEARS_OF_DATE }],
+       hover : () => [`The row above in TROPICAL YEARS OF DATE; in Julian years of 365.25 SI days (the Predictions panel's unit) ${fmtNum(moonNodalPrecessionindaysInertial*meanlengthofday/(DAYS_PER_JULIAN_YEAR*SECONDS_PER_DAY),4,',')} yr.`]},
     null,
       {label : () => `Nodal meets Apsidal precession`,
        value : [ { v: () => moonApsidalMeetsNodalindays, dec:10, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
@@ -35580,10 +35580,10 @@ function moveModel(pos) {
   // FRAME. The planet chains replicate the Sun geometrically (centre offset
   // + circle, no equation of centre), so they must inherit the FULL vector
   // e(t)·û(ϖ) — a constant base' left them 0.0012 AU short (Venus −80″ mean
-  // vs JPL, measured in the engine twin). The Sun node then carries only the
-  // remaining half of its EoC (the split below) and the FQ-3 corrector closes
-  // it exactly on this same realized offset. Mirrors tools/lib/scene-graph.js
-  // moveModel; the year is derived exactly as the EoC block's `_eccYear`.
+  // vs JPL, measured in the engine twin). The Sun's wheel angle is then SET
+  // from the certified longitude on this same realized offset by
+  // _applyEngineEarthFrame (no equation of centre is evaluated for the Sun).
+  // Mirrors tools/lib/scene-graph.js moveModel.
   {
     // R4b: the engine year (true TT, Julian) — the frame placement below
     // re-sets this offset from the same sample; one argument everywhere.

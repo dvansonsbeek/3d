@@ -64,8 +64,8 @@ export function createDeepTimeChain(deps: {
     moonNodalJ2000Seconds: number;
     moonSiderealMonthJ2000Seconds: number;
     moonPeriods: {
-        moonApsidalPrecessionDaysEarth: number;
-        moonNodalPrecessionDaysEarth: number;
+        moonApsidalPrecessionDaysInertial: number;
+        moonNodalPrecessionDaysInertial: number;
         moonApsidalJ2000Seconds: number;
         moonNodalJ2000Seconds: number;
         moonSiderealMonthJ2000Seconds: number;

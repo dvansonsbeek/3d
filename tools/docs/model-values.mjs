@@ -1452,13 +1452,14 @@ export const VALUES = {
           o[`dtStack${K}PhaseDeg`] = { get: () => dtFit.shipped_coefficients[k].phase_deg, render: (v) => (v < 0 ? '−' : '') + Math.abs(Number(v)).toFixed(1), unit: '°', note: `the ${k} cycle's fitted phase φ in A·cos(2πy/P − φ), y the Julian year` };
           const cap = dtFit.config.cycles.find((c) => c.name === k).target_amp_s;
           if (cap !== null) o[`dtStack${K}AmplitudeCapSeconds`] = { get: () => cap, render: (v) => Number(v).toFixed(0), unit: 's', note: `the amplitude prior (cap) the joint solve holds the ${k} cycle to` };
-          // The amplitude the anchored solve read BEFORE the cap — the fitter's own record in
-          // target_amp_source ("CAPPED from anchored quad-fit free amp 100.73 s → 80 s prior" /
-          // "unconstrained: quad-fit free amp 47.06 s …"); plan 39 §2.3 blind spot 1.
+          // The amplitude the legacy cascade stage read BEFORE the cap — the fitter carries it in
+          // target_amp_source ("… (the legacy cascade stage's free amp 100.73 s)") beside the JOINT
+          // verdict (CAPPED at the prior / unconstrained), which is the shipped state since model
+          // v27.21 (plan 39 §2.3 blind spot 1; TODO A rider 3).
           if (cap !== null) o[`dtStack${K}FreeAmplitudeSeconds`] = {
             get: () => { const m = /free amp ([0-9.]+) s/.exec(String(dtFit.shipped_coefficients[k].target_amp_source ?? '')); if (!m) throw new Error(`deltaT-4flag-fit ${k}: no free amplitude recorded in target_amp_source`); return Number(m[1]); },
             render: (v) => Number(v).toFixed(1), unit: 's',
-            note: `the ${k} cycle's amplitude in the anchored solve before the cap, as the fitter recorded it in target_amp_source; where it exceeds the cap the shipped amplitude is the cap with the phase preserved`,
+            note: `the ${k} cycle's amplitude in the legacy cascade stage's solve before the cap, as the fitter records it in target_amp_source; the JOINT solve holds the cycle to its cap (the shipped amplitude), the phase preserved`,
           };
         }
         o.dtStackTaperFullHalfwidthKyr = { get: () => dtFit.shipped_taper.full_halfwidth_yr / 1000, render: (v) => Number(v).toFixed(0), unit: 'kyr', note: 'the stack is at full strength within this half-width of J2000' };
@@ -2138,24 +2139,15 @@ export const VALUES = {
       fullMoonCycleEarthExact: { get: () => C.moonFullMoonCycleEarth, render: (v) => thousands(v, 10), unit: 'd' },
       draconicYearICRF:  { get: () => C.moonDraconicYearICRF, render: (v) => thousands(v, 10), unit: 'd', note: 'the lunar chain\'s fixed-frame (inertial) draconic year' },
       draconicYearEarth: { get: () => C.moonDraconicYearEarth, render: (v) => thousands(v, 10), unit: 'd', note: 'observed eclipse year' },
-      // The Moon's apsidal and nodal periods, named by FRAME (model-values 25.27.0, plan 37 §7).
-      // The constants' ICRF/Earth suffixes are inverted relative to the frame they hold:
-      // `moonApsidalPrecessionDaysICRF` is the Meeus rate against the mean equinox OF DATE
-      // (8.8475 yr; the node 18.6134 yr) and the derived `…Earth` value is the INERTIAL one
-      // (1/T_Earth = 1/T_input ∓ 1/T_p: 8.8506 and 18.5999 yr). Every surface reads them by
-      // position and is right; the names below say what each value IS. The constants' rename
-      // is a code audit (TODO A); the old keys stay as deprecated aliases.
-      moonApsidalPeriodOfDateYears:   { get: () => C.moonApsidalPrecessionDaysICRF / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s apsidal period against the mean equinox of date (Meeus\'s perigee rate) — the constant is named …ICRF' },
-      moonApsidalPeriodInertialYears: { get: () => C.moonApsidalPrecessionDaysEarth / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s apsidal period against the fixed frame (ICRF): the of-date rate less the general precession — the constant is named …Earth' },
-      moonNodalPeriodOfDateYears:     { get: () => C.moonNodalPrecessionDaysICRF / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s nodal period against the mean equinox of date (Meeus\'s node rate, the 18.6-yr cycle as observed) — the constant is named …ICRF' },
-      moonNodalPeriodInertialYears:   { get: () => C.moonNodalPrecessionDaysEarth / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s nodal period against the fixed frame (ICRF): the retrograde node gains the general precession — the constant is named …Earth' },
-      moonNodalPeriodOfDateRoundYears: { get: () => C.moonNodalPrecessionDaysICRF / C.meanSolarYearDays, render: (v) => '~' + thousands(v, 1), unit: 'yr', note: 'the rounded 18.6-yr nodal cycle of date' },
-      apsidalPrecICRF:      { get: () => C.moonApsidalPrecessionDaysICRF / C.meanSolarYearDays, render: (v) => '~' + thousands(v, 2), unit: 'yr', note: 'DEPRECATED (25.27.0): misnamed — this is the OF-DATE apsidal period; read moonApsidalPeriodOfDateYears' },
-      apsidalPrecICRFexact: { get: () => C.moonApsidalPrecessionDaysICRF / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'DEPRECATED (25.27.0): misnamed — this is the OF-DATE apsidal period; read moonApsidalPeriodOfDateYears' },
-      apsidalPrecEarth:     { get: () => C.moonApsidalPrecessionDaysEarth / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'DEPRECATED (25.27.0): misnamed — this is the INERTIAL apsidal period; read moonApsidalPeriodInertialYears' },
-      nodalPrecICRF:        { get: () => C.moonNodalPrecessionDaysICRF / C.meanSolarYearDays, render: (v) => '~' + thousands(v, 1), unit: 'yr', note: 'DEPRECATED (25.27.0): misnamed — this is the OF-DATE nodal period; read moonNodalPeriodOfDateRoundYears' },
-      nodalPrecICRFexact:   { get: () => C.moonNodalPrecessionDaysICRF / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'DEPRECATED (25.27.0): misnamed — this is the OF-DATE nodal period; read moonNodalPeriodOfDateYears' },
-      nodalPrecEarth:       { get: () => C.moonNodalPrecessionDaysEarth / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'DEPRECATED (25.27.0): misnamed — this is the INERTIAL nodal period; read moonNodalPeriodInertialYears' },
+      // The Moon's apsidal and nodal periods, named by FRAME: `moonApsidalPrecessionDaysOfDate`
+      // is the Meeus period against the mean equinox OF DATE (8.8475 yr; the node 18.6134 yr),
+      // `…Inertial` the star-referenced one (1/T_inertial = 1/T_of-date ∓ 1/T_p: 8.8506 and
+      // 18.5999 yr). The constants carry the same names since model v27.21.
+      moonApsidalPeriodOfDateYears:   { get: () => C.moonApsidalPrecessionDaysOfDate / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s apsidal period against the mean equinox of date (Meeus\'s perigee rate) — the constant is named …ICRF' },
+      moonApsidalPeriodInertialYears: { get: () => C.moonApsidalPrecessionDaysInertial / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s apsidal period against the fixed frame (ICRF): the of-date rate less the general precession — the constant is named …Earth' },
+      moonNodalPeriodOfDateYears:     { get: () => C.moonNodalPrecessionDaysOfDate / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s nodal period against the mean equinox of date (Meeus\'s node rate, the 18.6-yr cycle as observed) — the constant is named …ICRF' },
+      moonNodalPeriodInertialYears:   { get: () => C.moonNodalPrecessionDaysInertial / C.meanSolarYearDays, render: (v) => thousands(v, 5), unit: 'yr', note: 'the Moon\'s nodal period against the fixed frame (ICRF): the retrograde node gains the general precession — the constant is named …Earth' },
+      moonNodalPeriodOfDateRoundYears: { get: () => C.moonNodalPrecessionDaysOfDate / C.meanSolarYearDays, render: (v) => '~' + thousands(v, 1), unit: 'yr', note: 'the rounded 18.6-yr nodal cycle of date' },
       moonLevelingCycle: { get: () => C.moonLunarLevelingCycleDays / C.meanSolarYearDays, render: (v) => '~' + thousands(v, 2), unit: 'yr' },
     };
   })(),
@@ -2223,8 +2215,8 @@ export const VALUES = {
       sunMeanLongitudeJ2000: { get: () => astro.earthOrbital.sunMeanLongitudeJ2000_deg, render: (v) => String(v), unit: '°', note: 'D5 aberration anchor' },
       moonSiderealMonthInput: { get: () => C.moonSiderealMonthInput, render: (v) => Number(v).toFixed(8), unit: 'd', note: 'the one dynamical lunar input' },
       moonAxialTilt: { get: () => C.moonTilt, render: (v) => String(v), unit: '°', note: 'to orbit plane' },
-      moonApsidalPrecessionDaysInput: { get: () => C.moonApsidalPrecessionDaysInputICRF, render: (v) => thousands(v, 3), unit: 'd' },
-      moonNodalPrecessionDaysInput:   { get: () => C.moonNodalPrecessionDaysInputICRF, render: (v) => thousands(v, 2), unit: 'd' },
+      moonApsidalPrecessionDaysInput: { get: () => C.moonApsidalPrecessionDaysOfDateInput, render: (v) => thousands(v, 3), unit: 'd' },
+      moonNodalPrecessionDaysInput:   { get: () => C.moonNodalPrecessionDaysOfDateInput, render: (v) => thousands(v, 2), unit: 'd' },
       moonKeplerEffectiveDistance: { get: () => astro.knownValues.moonKeplerEffectiveDistanceKm, render: (v) => thousands(v), unit: 'km', note: 'DLT-1 §3 three-body a (vs two-body 384,748)' },
       // The Moon-Kepler mass chain (docs 24; the website's "mass from the Moon"
       // page) — read from the ONE place that computes it, createModel().massChain
@@ -2252,11 +2244,11 @@ export const VALUES = {
       gmEarthResidualPpm: { get: () => (physModel().massChain.gmEarthKm3S2 / astro.knownValues.de440GmEarthKm3S2 - 1) * 1e6, render: (v) => Number(v).toFixed(1), unit: 'ppm', note: 'the model GM_Earth against DE440 — the Δa chain\'s residual (doc 24 §8)' },
       gmMoonResidualPpm: { get: () => (physModel().massChain.gmMoonKm3S2 / astro.knownValues.de440GmMoonKm3S2 - 1) * 1e6, render: (v) => Number(v).toFixed(1), unit: 'ppm', note: 'the model GM_Moon against DE440 (the same ratio as GM_Earth: the split is DE440\'s mass ratio)' },
       gmSunResidualPpm: { get: () => (physModel().massChain.gmSunKm3S2 / astro.knownValues.de440GmSunKm3S2 - 1) * 1e6, render: (v) => Number(v).toFixed(2), unit: 'ppm', note: 'the model GM_Sun against DE440' },
-      a1RateDegPerCy: { get: () => astro.knownValues.meeusA1RateDegPerCy, render: (v) => String(v), unit: '°/cy', note: 'Meeus A1 rate (18V−16E−M′ resonance) — duplicated from script.js:26562' },
+      a1RateDegPerCy: { get: () => astro.knownValues.meeusA1RateDegPerCy, render: (v) => String(v), unit: '°/cy', note: 'Meeus A1 rate (18V−16E−M′ resonance) — the input knownValues.meeusA1RateDegPerCy, the one home' },
       meeusLongitudeTerms: { get: () => 60, render: (v) => String(v), note: 'Meeus 47.A canonical count — tracked table carries 59 (60th is the distance-only term)' },
       meeusLatitudeTerms:  { get: () => 60, render: (v) => String(v), note: 'Meeus 47.B canonical count' },
       meeusEclipsesTestCount: { get: () => astro.knownValues.meeusEclipsesTestCount, render: (v) => String(v) },
-      meeusEclipseRMS:        { get: () => astro.knownValues.meeusEclipseRmsMinutes, render: (v) => Number(v).toFixed(2), unit: 'min' },
+      meeusEclipseRMS:        { get: () => astro.knownValues.meeusEclipseRmsDegrees, render: (v) => Number(v).toFixed(2), unit: '°', note: 'RMS geocentric Moon–Sun separation at the 58 Meeus test eclipses — DEGREES (tools/explore/moon-parallax-analysis.js; the input was named …Minutes until model v27.21)' },
       meeusParallaxResidual:  { get: () => astro.knownValues.meeusParallaxResidualArcsec, render: (v) => Number(v).toFixed(2), unit: '″' },
       meeusPearsonR:          { get: () => astro.knownValues.meeusPearsonR, render: (v) => String(v) },
       meeusJPLDecRMS:         { get: () => astro.knownValues.meeusJplDecRmsDeg, render: (v) => Number(v).toFixed(2), unit: '°' },
@@ -2865,8 +2857,6 @@ export const VALUES = {
     const mk = (name, tMa, label) => ({
       [`obliqBeat${name}Kyr`]: { get: () => beatKyr(tMa), render: (v) => Number(v).toFixed(1), unit: 'kyr', note: `the obliquity band as the BEAT 2π/(ψ̇ᵢₙ − |s₃|) at ${label} — ψ̇ᵢₙ the spin axis's inertial rate of date (the composed lunisolar RATE — the constant's scaling × the cited mean obliquity's cos ε̄(t)/cos ε̄(0) — times the hybrid's self-anchor factor), s₃ dynamical under measured μ (the adopted leg-1 form)` },
       [`obliqPrecScaled${name}Kyr`]: { get: () => h8Kyr(tMa), render: (v) => Number(v).toFixed(1), unit: 'kyr', note: `the pure precession-scaling reading "obliquity period ∝ T_p" (the J2000 beat × T_p(t)/T_p(J2000)) at ${label} — identical to the beat at J2000, the discriminated alternative at depth` },
-      // Deprecated alias (plan 16: no unit label in a published key name) — one version, for the website's pin; then it goes.
-      [`obliqH8Scaled${name}Kyr`]: { get: () => h8Kyr(tMa), render: (v) => Number(v).toFixed(1), unit: 'kyr', note: `deprecated alias of obliqPrecScaled${name}Kyr` },
     });
     // The band's WIDTH at depth (plan 39 §2.3 blind spot 5): the hybrid spin integration's swing (max − min of ε)
     // over ONE beat of date, as the obliquity beat table records it at every 1-Myr node (data/obliquity-beat-table.json,
@@ -4020,12 +4010,7 @@ export const VALUES = {
 // named the orbit plane's nodal mode. The old six keys stay ONE release on the
 // SAME getters so no installed consumer breaks, and leave at the next MAJOR.
 // New consumers read apsidalPrec* / nodalPrec*.
-for (const [alias, key] of [
-  ['inclPrecYears', 'apsidalPrecYears'], ['inclPrecFormula', 'apsidalPrecFormula'], ['inclPrecRateArcsecPerYr', 'apsidalPrecRateArcsecPerYr'],
-  ['eclPrecYears', 'nodalPrecYears'], ['eclPrecFormula', 'nodalPrecFormula'], ['eclPrecRateArcsecPerYr', 'nodalPrecRateArcsecPerYr'],
-]) {
-  VALUES[alias] = { ...VALUES[key], note: `DEPRECATED alias of ${key} (model-values 25.26.0) — removed at the next MAJOR` };
-}
+// (The six aliases left at model-values 26.0.0, plan 53 phase 4.)
 
 /**
  * DELIBERATELY ABSENT — values the prose quotes that cannot yet be derived

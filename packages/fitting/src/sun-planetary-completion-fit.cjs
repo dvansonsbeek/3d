@@ -106,7 +106,7 @@ const szMoon = await fetchLons('301', szJds), szSun = await fetchLons('10', szJd
 const mkRows = (jds, moonMap, sunMap) => jds.map((jd) => {
   const jb = jd + BRIDGE;
   const T = (jb - 2451545.0) / 36525;
-  const om = (N.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+  const om = (N.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
   const dPsiDeg = (N.psiOmega * Math.sin(om)) / 3600;
   return {
     jd, T,

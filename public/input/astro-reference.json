@@ -105,10 +105,10 @@
     "AE": 2451810.2271
   },
   "moonReference": {
-    "_comment": "Option C+ (2026-06): sidereal month + apsidal/nodal precession periods are the J2000 anchors. FRAME NOTE: the *ICRF key names are legacy — the VALUES are the EQUINOX-OF-DATE periods (Meeus/IERS observables); the star-referenced periods are the N-/+13 partners (apsidal 3232.60 d, nodal 6793.48 d). Anomalistic and nodal months are derived kinematically. Deep-time evolution: N_apsidal,N_nodal scale as H(t)^2 (T_apsidal*H = const law). I-CONVENTION (v4 E3c): moonEclipticInclinationJ2000 = 5.1573 is the Moon's DYNAMICAL mean osculating inclination (measured from the Meeus series via the h-vector over 2 node cycles) — the physically-correct orbital-plane tilt and D1-lab calibration target; moonInclinationConstantBrownELP = 5.1453964 is the Brown/ELP THEORY CONSTANT (latitude sinF-coefficient normalization: 5.128122/0.99665), kept as the documented partner. Pure gravity maps between the two at 0.01% (lab compression 0.9944).",
+    "_comment": "The sidereal month and the apsidal/nodal precession periods are the J2000 anchors. The two precession inputs are Meeus's periods against the mean equinox OF DATE (the observables); the inertial (star-referenced) periods are derived from them with the precession period, 1/T_inertial = 1/T_of-date ∓ 1/T_p (apsidal 3232.60 d, nodal 6793.48 d — computeMoonPeriodsJ2000 in @essrt/physics earth/mass-chain). The anomalistic and nodal months follow kinematically. I-CONVENTION: moonEclipticInclinationJ2000 = 5.1573 is the Moon's DYNAMICAL mean osculating inclination (measured from the Meeus series via the h-vector over 2 node cycles) — the orbital-plane tilt; moonInclinationConstantBrownELP = 5.1453964 is the Brown/ELP THEORY CONSTANT (latitude sinF-coefficient normalization: 5.128122/0.99665), kept as the documented partner. Pure gravity maps between the two at 0.01% (lab compression 0.9944).",
     "moonSiderealMonthInput": 27.32166156,
-    "moonApsidalPrecessionDaysInputICRF": 3231.493,
-    "moonNodalPrecessionDaysInputICRF": 6798.38,
+    "moonApsidalPrecessionDaysOfDateInput": 3231.493,
+    "moonNodalPrecessionDaysOfDateInput": 6798.38,
     "moonDistance": 384399.07,
     "moonRecessionAlpha1PerMa": -0.000099375895103,
     "_moonRecessionAlpha1Note": "The LLR-anchored lunar recession rate as the J2000 slope of the cited Earth–Moon distance history (plan 12 option A: data/astrogeo22-earth-moon.json, Farhat et al. 2022, read as the ratio a(t)/a(0) with this rate as the end-slope of its monotone cubic Hermite; forward of J2000 the rate is held constant): −(da/dt)/a₀ per Myr with da/dt = 3.82 cm/yr (Dickey et al. 1994 / Chapront et al. 2002; knownValues.modernLLRRecessionCmYr). The stored double is the INPUT OF RECORD (plan 11 step 1, moved verbatim from model-parameters deepTime.alpha1PerMa): 3.82 cm/yr over moonDistance 384,399.07 km gives 9.9375890790e-5, 4.3e-8 off this value — it was derived with a₀ = 384,399.054 km, a different rounding of the mean distance. Re-deriving would move every deep LOD and Moon-distance read by 4e-8 for no physics, so the derivation is a plausibility row (values:package), not a replacement.",
@@ -633,7 +633,7 @@
     "de440GmSunKm3S2": 132712440041.27942,
     "meeusA1RateDegPerCy": 131.849,
     "meeusEclipsesTestCount": 58,
-    "meeusEclipseRmsMinutes": 0.81,
+    "meeusEclipseRmsDegrees": 0.81,
     "meeusParallaxResidualArcsec": 0.04,
     "meeusPearsonR": 0.9945,
     "meeusJplDecRmsDeg": 0.02,

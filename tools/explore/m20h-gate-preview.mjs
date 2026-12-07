@@ -84,7 +84,7 @@ function allPhase() {
   const eL = [], eB = [];
   for (const [jd, jplLon, jplLat] of cache.rows) {
     const jb = jd + BRIDGE;
-    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
     const dPsi = (N.psiOmega * Math.sin(om)) / 3600;
     const s = shipMoon(jb);
     eL.push(wrap(s.lon - (jplLon - dPsi)) * AS);

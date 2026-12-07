@@ -164,7 +164,7 @@ const compShipped = (jd) => shipped.sunPlanetaryCompletionDeg((jd - 2451545.0) /
   const r0 = [], r1 = [];
   for (const [jd, jplSun] of cache.rows) {
     const jb = jd + BRIDGE;
-    const om = (Nnut.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+    const om = (Nnut.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
     const dPsiDeg = (Nnut.psiOmega * Math.sin(om)) / 3600;
     const raw = wrap(model.eclipse.sunLonDegAtJD(jb) - (jplSun - dPsiDeg)) * 3600;
     r0.push(raw - compShipped(jb) * 3600);

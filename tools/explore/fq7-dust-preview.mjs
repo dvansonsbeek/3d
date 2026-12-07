@@ -60,7 +60,7 @@ function evalCache(file, label, note) {
     if (!Number.isFinite(jd) || !Number.isFinite(jplLon)) continue;
     const jb = jd + BRIDGE;
     const T = (jb - J2000) / 36525;
-    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
     const dPsiDeg = (N.psiOmega * Math.sin(om)) / 3600;
     const ext = moonSeriesExtensionDeg(T);
     const ag = args4(T);

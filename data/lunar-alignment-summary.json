@@ -519,7 +519,7 @@
     "files": {
       "data/core-mantle-resonator-stage1.json": "sha256-json:1ff2031e54c01809c24aff4350bafe7ebd1011dd2bc791ca02d2a3c4f5200327",
       "data/deep-time-fitted.json": "sha256:cabf6484ed125969d7e1b829c29722939058fbfdd9fe45a604f869208250dd99",
-      "data/deltaT-4flag-fit.json": "sha256-json:e9b8496d82c8b92e817aa5a038696aec95c4b2331e7afd36c7a9e37bc6725d9f",
+      "data/deltaT-4flag-fit.json": "sha256-json:b3418ac573ea9625b27209ad4ef97392609f830e99fa3ace098b2c87d1bfc1c4",
       "data/nbody-secular-series.json": "sha256-json:000ae3b22c8619b476dcb084ab4b7e18dec746cf1dc4d4fb02e45519305dba1e",
       "data/rspa20160404supp2/Table-S10.txt": "sha256:67a949e3a80574880b3e79338c3527fe9b7be639dd2c06080a098b75610abe7f",
       "data/rspa20160404supp2/Table-S11.txt": "sha256:19538f6ff8889df919da4ed1587296d540c9827d1155b605d9f3da0428916d2c",
@@ -564,7 +564,7 @@
       "packages/physics/src/moon/series-extension.cjs": "sha256-tokens:2a46f71d48d25bed9180cb03b052e91a3fd210c1f4ea0776bf421177673b1e31",
       "packages/physics/src/moon/series.cjs": "sha256-tokens:b041b823733cde00acc23bb9529c64b9d3cb0a9a8c61aed5f02c18c05522e7b6",
       "packages/physics/src/phase/deep-calendar.cjs": "sha256-tokens:4bc28e3ea899ec4f70f568db3ebd167697b795b9740db3e2fb767d1b87f03259",
-      "public/input/astro-reference.json": "sha256:bbc50ac853950ba045b5717928253422e0aa8eb4b79301e7eb6f024453f9b10d",
+      "public/input/astro-reference.json": "sha256:8ef91da495412ddf6826ac6e8059b71a5242e1b6b6d9257f6078e1bf68b634bb",
       "public/input/climate-formula-coefficients.json": "sha256-json:3f38ec61c9ed682d89cf756036fd57b91e605e98a2cdf0dc1dbec8c93a9bb8a9",
       "public/input/lunar-eclipses-documented.json": "sha256:586806e4f83c3f0ebd2d5afefce41c19664d8fa24023b7a9e0f79b7c8a668558",
       "public/input/lunar-eclipses-historical.json": "sha256:81dd0c83007eb899abeb97b0b987ae2d128d0e7ec4356622c7d15ed8175ad6c1",

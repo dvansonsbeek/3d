@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.20
-coefficients: sha256:ca72029de8f1229d
+modelVersion: v27.21
+coefficients: sha256:2f3adeea10c60a99
 status: current
 ---
 
@@ -503,14 +503,14 @@ argmax follows the power.
   <!--v:eccScanPreInhgCvBestKyr-->112.8<!--/v--> kyr (CV ΔR²
   <!--v:eccScanPreInhgMaxCv-->+0.0294<!--/v-->, half-max
   <!--v:eccScanPreInhgCvHalfmaxLoKyr-->112.0<!--/v-->–<!--v:eccScanPreInhgCvHalfmaxHiKyr-->113.3<!--/v--> kyr).
-  The nearest shipped line is <!--v:eccScanPreInhgNearestLineLabel-->eccentricity g3−g4<!--/v-->
+  The nearest shipped line is <!--v:eccScanPreInhgNearestLineLabel-->eccentricity g3−g1<!--/v-->
   at <!--v:eccScanPreInhgNearestLineKyr-->110.0<!--/v--> kyr,
   <!--v:eccScanPreInhgOffsetFromNearestLinePct-->+2.5<!--/v--> % away, and at its
   own period the pair does not cross-validate
   (<!--v:eccScanPreInhgCvAtNearestLine-->−0.1158<!--/v-->): over 2,600 kyr a
   2.5 % period offset is 0.6 cycle of phase, enough to decorrelate. No shipped
   band line reads positive out of sample there (the best,
-  <!--v:eccScanPreInhgBestCvShippedLineLabel-->eccentricity g1−g2<!--/v-->, is
+  <!--v:eccScanPreInhgBestCvShippedLineLabel-->eccentricity g4−g2<!--/v-->, is
   <!--v:eccScanPreInhgBestCvShippedLineCv-->−0.0068<!--/v-->). The in-sample
   power peak sits at <!--v:eccScanPreInhgInBestKyr-->98.5<!--/v--> kyr (the
   classical ~100k) and does not cross-validate
@@ -518,7 +518,7 @@ argmax follows the power.
 - **Post-MPT, band open:** the stationary line is at
   <!--v:eccScanPostMptCvBestKyr-->93.5<!--/v--> kyr,
   <!--v:eccScanPostMptOffsetFromNearestLinePct-->−1.5<!--/v--> % from
-  <!--v:eccScanPostMptNearestLineLabel-->eccentricity g0−g2<!--/v-->
+  <!--v:eccScanPostMptNearestLineLabel-->eccentricity g4−g5<!--/v-->
   (<!--v:eccScanPostMptNearestLineKyr-->94.9<!--/v--> kyr), which does
   cross-validate at its own period
   (<!--v:eccScanPostMptCvAtNearestLine-->+0.0886<!--/v-->).

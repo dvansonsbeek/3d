@@ -363,6 +363,12 @@ the gate it became.
   by the Earth frame's SET scale (a decomposed world scale is 1 ± ulp and moves
   every golden) before the matrix; the Sun is skipped by identity; gate
   `size-boost` drives the slider through its own pane input. (§1.63)
+- **A record field a registry parses is an interface, and a generator's stamp
+  carries every flag that selects what it writes** — change a parsed record
+  string only with its parser and test the parser BEFORE the cascade
+  (`values:package:write`, 2 s); a stamp without its `--window 2` left a node
+  stale through a 14-h pass; a string is CONTENT for every declarer (a wording
+  change re-ran both banks, 4.5 h). (§1.64)
 
 ---
 

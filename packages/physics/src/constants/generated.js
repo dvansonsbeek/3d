@@ -35,17 +35,17 @@
  * carry it so a counterfactual is reproducible (§2d).
  * @type {string}
  */
-export const CONSTANTS_HASH = "9addcabf870241ee";
+export const CONSTANTS_HASH = "d775d3f4937f4b9c";
 
 /** Model version label — single source: public/input/model-version.json (§10 two-axis scheme). */
-export const MODEL_VERSION = "v27.20";
+export const MODEL_VERSION = "v27.21";
 
 /** Canonical preprint DOI — single source: public/input/model-version.json. */
 export const PREPRINT_DOI = "10.21203/rs.3.rs-8758810/v4";
 
 /** @type {Readonly<Record<string, unknown>>} */
 export const DEFAULT_CONSTANTS = Object.freeze({
-  hash: "9addcabf870241ee",
+  hash: "d775d3f4937f4b9c",
   additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": 90465,
@@ -187,8 +187,8 @@ export const DEFAULT_CONSTANTS = Object.freeze({
   },
   moonReference: {
     "moonSiderealMonthInput": 27.32166156,
-    "moonApsidalPrecessionDaysInputICRF": 3231.493,
-    "moonNodalPrecessionDaysInputICRF": 6798.38,
+    "moonApsidalPrecessionDaysOfDateInput": 3231.493,
+    "moonNodalPrecessionDaysOfDateInput": 6798.38,
     "moonDistance": 384399.07,
     "moonRecessionAlpha1PerMa": -0.000099375895103,
     "moonEclipticInclinationJ2000": 5.1573,
@@ -679,7 +679,7 @@ export const REFERENCE_DATA = Object.freeze({
     "de440GmSunKm3S2": 132712440041.27942,
     "meeusA1RateDegPerCy": 131.849,
     "meeusEclipsesTestCount": 58,
-    "meeusEclipseRmsMinutes": 0.81,
+    "meeusEclipseRmsDegrees": 0.81,
     "meeusParallaxResidualArcsec": 0.04,
     "meeusPearsonR": 0.9945,
     "meeusJplDecRmsDeg": 0.02,

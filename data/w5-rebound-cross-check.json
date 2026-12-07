@@ -313,8 +313,8 @@
         },
         "gm_over_gm0_final": 1,
         "gm_profile_max_abs_error": 0,
-        "ramp_segment_wall_seconds": 4757.39976644516,
-        "wall_seconds": 6078.395426988602
+        "ramp_segment_wall_seconds": 4652.41507768631,
+        "wall_seconds": 5947.565990447998
       },
       "delta_0.01": {
         "delta": 0.01,
@@ -391,8 +391,8 @@
         },
         "gm_over_gm0_final": 0.99,
         "gm_profile_max_abs_error": 2.0533885702889165e-10,
-        "ramp_segment_wall_seconds": 4701.7133910655975,
-        "wall_seconds": 6003.116094350815
+        "ramp_segment_wall_seconds": 4666.7066485881805,
+        "wall_seconds": 5961.380628347397
       },
       "delta_0.005": {
         "delta": 0.005,
@@ -469,8 +469,8 @@
         },
         "gm_over_gm0_final": 0.995,
         "gm_profile_max_abs_error": 1.0266931749214336e-10,
-        "ramp_segment_wall_seconds": 4717.913275003433,
-        "wall_seconds": 6017.0066447258
+        "ramp_segment_wall_seconds": 4650.353235721588,
+        "wall_seconds": 5948.335520744324
       }
     },
     "naff": {
@@ -973,8 +973,8 @@
         },
         "gm_over_gm0_final": 1,
         "gm_profile_max_abs_error": 0,
-        "ramp_segment_wall_seconds": 5484.513140201569,
-        "wall_seconds": 7132.129474639893
+        "ramp_segment_wall_seconds": 5393.291886806488,
+        "wall_seconds": 7011.213647842407
       },
       "delta_0.01": {
         "delta": 0.01,
@@ -1051,8 +1051,8 @@
         },
         "gm_over_gm0_final": 0.99,
         "gm_profile_max_abs_error": 2.0533885702889165e-10,
-        "ramp_segment_wall_seconds": 5479.611308097839,
-        "wall_seconds": 7132.289618968964
+        "ramp_segment_wall_seconds": 5423.026168823242,
+        "wall_seconds": 7035.250621557236
       },
       "delta_0.005": {
         "delta": 0.005,
@@ -1129,8 +1129,8 @@
         },
         "gm_over_gm0_final": 0.995,
         "gm_profile_max_abs_error": 1.0266931749214336e-10,
-        "ramp_segment_wall_seconds": 5489.090605974197,
-        "wall_seconds": 7138.319464206696
+        "ramp_segment_wall_seconds": 5398.193058729172,
+        "wall_seconds": 7017.867295265198
       }
     },
     "naff": {
@@ -1507,16 +1507,16 @@
     },
     "first_protocol_retired": "the central-difference full-physics leg of plan 42 (three separate constant-mass runs) read 1.2115 against the engine's 1.2621 and was found to lack the resolution its rule assumed (the real system's g2 wanders ~0.018 ″/yr between 4-Myr windows with no mass change — 0.24 of exponent at δ = 1 %); it is retired from this generator and stays on record in doc 109 §14 and plan 42 §4, reproducible from commit bfa39052"
   },
-  "generatedAtWalkSeconds": 7900.41,
+  "generatedAtWalkSeconds": 7789.28,
   "inputs": {
     "generator": "node tools/verify/w5-rebound-cross-check.js --write",
     "files": {
       "data/nbody-secular-series.json": "sha256-json:000ae3b22c8619b476dcb084ab4b7e18dec746cf1dc4d4fb02e45519305dba1e",
       "data/w5-mass-exponents.json": "sha256-json:7d1b196a6a91c02f1aaa76dbbe345950d2a74f3fed8b486bf820c9b01b566b13",
-      "public/input/astro-reference.json": "sha256:bbc50ac853950ba045b5717928253422e0aa8eb4b79301e7eb6f024453f9b10d",
+      "public/input/astro-reference.json": "sha256:8ef91da495412ddf6826ac6e8059b71a5242e1b6b6d9257f6078e1bf68b634bb",
       "tools/explore/j2000-state.mjs": "sha256-tokens:e81bfcb5d4748762160e2724c9a6092ab92437c08b9f0f90bf75ce9200bace77",
       "tools/explore/naff-frequencies.mjs": "sha256-tokens:c51c7c47511b682efd9d83e38758bbaa69efe4ea21948ebd1513acf24b132e74",
-      "tools/lib/constants.js": "sha256-tokens:1edb5f803dacfb18214302ff6d25f6c55e88ced9a029cc57a655e17487ca2a4f",
+      "tools/lib/constants.js": "sha256-tokens:6945c3ced8f2a1de08796399ab77cc9bdc83ee828c0390dad7617dde3336a3f6",
       "tools/verify/w5-mass-exponents.js": "sha256-tokens:93dee0553de9c1be95566917b59b7a066a4bf57bae2e4b71834dadd12026a6c8",
       "tools/verify/w5-rebound-cross-check.js": "sha256-tokens:f7ce46ebe31186c6a1c13f26d45ad7bdc3ffbf208cfbfca8e3c137b081dc886d",
       "tools/verify/w5-rebound-cross-check.py": "sha256:319d261a759401c107812321c1271215057999a5a62d49fd37606f1646ec572d"

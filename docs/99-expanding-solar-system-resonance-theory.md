@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.20
-coefficients: sha256:ca72029de8f1229d
+modelVersion: v27.21
+coefficients: sha256:2f3adeea10c60a99
 status: current
 ---
 
@@ -315,7 +315,7 @@ The inertial chain and its composition with the precession of date:
   the inertial periods composed with one equinox turn per T_p(t), the same
   relation the J2000 anchors are built from (star-referenced 8.8507 /
   18.5994 yr from the of-date 8.848 /
-  <!--v:nodalPrecICRFexact-->18.61335<!--/v--> yr);
+  <!--v:moonNodalPeriodOfDateYears-->18.61335<!--/v--> yr);
 - **the tropical month** — the sidereal month less one equinox turn per
   T_p(t); the chain's J2000 tropical month is within 0.1 ms of the IAU input.
 

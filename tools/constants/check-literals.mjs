@@ -115,8 +115,8 @@ const MIGRATED = [
   // the documented Brown/ELP partner constant and is not carried by script.js)
   // and the whole of astro.moonMeeus.
   'astro.moonReference.moonSiderealMonthInput',
-  'astro.moonReference.moonApsidalPrecessionDaysInputICRF',
-  'astro.moonReference.moonNodalPrecessionDaysInputICRF',
+  'astro.moonReference.moonApsidalPrecessionDaysOfDateInput',
+  'astro.moonReference.moonNodalPrecessionDaysOfDateInput',
   'astro.moonReference.moonDistance',
   // the LLR-anchored α₁ — script.js reads it as K.deepTime.alpha1PerMa through
   // the assembled block.

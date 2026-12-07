@@ -92,7 +92,7 @@ const era = runVariant(tierEra);
 // at the spin axis's INERTIAL rate (the self-anchored rate the hybrid
 // integrates on, 50.385 ″/yr at J2000 in the shipped series-driven model), not
 // the general precession — the beat is read from the shipped model's one home.
-const psiDotRadPerYr = (2 * Math.PI) / axialYears;   // the general-precession period (reported, psiDotH13ArcsecPerYr)
+const psiDotRadPerYr = (2 * Math.PI) / axialYears;   // the general-precession period (reported, psiDotGeneralPrecessionArcsecPerYr)
 const SERIES = JSON.parse(readFileSync(new URL('../../data/nbody-secular-series.json', import.meta.url), 'utf8'));
 const modelSeries = phys.createModel(undefined, { secularSeriesArtifact: SERIES });   // THE SHIPPED CONFIGURATION
 const beatKyr = modelSeries.lunisolar.obliquityBeatYearsAtYear(2000) / 1000;
@@ -181,7 +181,7 @@ for (const [label, v] of [['full ζ table', full], [`era ζ tier (${(MT.earthZet
 if (process.argv.includes('--json')) {
   console.log('@@OBLIQUITY_HYBRID_JSON@@ ' + JSON.stringify({
     alphaArcsecPerYr: tierFull.alphaArcsecPerYr,
-    psiDotH13ArcsecPerYr: (psiDotRadPerYr * R2D) * 3600,
+    psiDotGeneralPrecessionArcsecPerYr: (psiDotRadPerYr * R2D) * 3600,
     rateFullArcsecPerCy: full.rateArcsecPerCy,
     rateEraArcsecPerCy: era.rateArcsecPerCy,
     beatKyr,

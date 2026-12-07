@@ -792,16 +792,16 @@
       "sigma": 0.05438017124193518
     }
   },
-  "generatedAtWalkSeconds": 14.43,
+  "generatedAtWalkSeconds": 14025.3,
   "inputs": {
     "generator": "node tools/verify/w5-mass-exponents.js --write",
     "files": {
       "data/nbody-deep-secular-modes.json": "sha256-json:42d032d898a475df71d4082a25dbe9c2c2dd09d362b8dda56be5acec59d74690",
-      "public/input/astro-reference.json": "sha256:bbc50ac853950ba045b5717928253422e0aa8eb4b79301e7eb6f024453f9b10d",
+      "public/input/astro-reference.json": "sha256:8ef91da495412ddf6826ac6e8059b71a5242e1b6b6d9257f6078e1bf68b634bb",
       "tools/explore/j2000-state.mjs": "sha256-tokens:e81bfcb5d4748762160e2724c9a6092ab92437c08b9f0f90bf75ce9200bace77",
       "tools/explore/naff-frequencies.mjs": "sha256-tokens:c51c7c47511b682efd9d83e38758bbaa69efe4ea21948ebd1513acf24b132e74",
       "tools/explore/nbody-wh.mjs": "sha256-tokens:ac555e857e2553870716ebf687b17371de86a5ca5400ea8a670b7f89158dd618",
-      "tools/lib/constants.js": "sha256-tokens:1edb5f803dacfb18214302ff6d25f6c55e88ced9a029cc57a655e17487ca2a4f",
+      "tools/lib/constants.js": "sha256-tokens:6945c3ced8f2a1de08796399ab77cc9bdc83ee828c0390dad7617dde3336a3f6",
       "tools/lib/laskar-2004-secular-frequencies.js": "sha256-tokens:de1fbcfc08de1c5787ca0bc53af414f005938013822ee265e06c15613986a26e",
       "tools/verify/w5-mass-exponents.js": "sha256-tokens:93dee0553de9c1be95566917b59b7a066a4bf57bae2e4b71834dadd12026a6c8",
       "tools/verify/w5-rebound-cross-check.py": "sha256:319d261a759401c107812321c1271215057999a5a62d49fd37606f1646ec572d"

@@ -2,14 +2,14 @@
 // Gives the TypeScript website full type safety at the boundary (§2g) while
 // packages/physics stays JavaScript.
 
-export declare const CONSTANTS_HASH: "9addcabf870241ee";
+export declare const CONSTANTS_HASH: "d775d3f4937f4b9c";
 
 export declare const MODEL_VERSION: string;
 
 export declare const PREPRINT_DOI: string;
 
 export declare const DEFAULT_CONSTANTS: {
-  readonly hash: "9addcabf870241ee";
+  readonly hash: "d775d3f4937f4b9c";
   readonly additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": number;
@@ -151,8 +151,8 @@ export declare const DEFAULT_CONSTANTS: {
   };
   readonly moonReference: {
     "moonSiderealMonthInput": number;
-    "moonApsidalPrecessionDaysInputICRF": number;
-    "moonNodalPrecessionDaysInputICRF": number;
+    "moonApsidalPrecessionDaysOfDateInput": number;
+    "moonNodalPrecessionDaysOfDateInput": number;
     "moonDistance": number;
     "moonRecessionAlpha1PerMa": number;
     "moonEclipticInclinationJ2000": number;
@@ -527,7 +527,7 @@ export declare const REFERENCE_DATA: {
     "de440GmSunKm3S2": number;
     "meeusA1RateDegPerCy": number;
     "meeusEclipsesTestCount": number;
-    "meeusEclipseRmsMinutes": number;
+    "meeusEclipseRmsDegrees": number;
     "meeusParallaxResidualArcsec": number;
     "meeusPearsonR": number;
     "meeusJplDecRmsDeg": number;

@@ -1,7 +1,7 @@
 ---
 docVersion: 2.0
-modelVersion: v27.20
-coefficients: sha256:ca72029de8f1229d
+modelVersion: v27.21
+coefficients: sha256:2f3adeea10c60a99
 status: current
 ---
 

@@ -320,8 +320,8 @@ export function createDeepTimeChain(deps) {
   // apsidal/nodal anchors the month chain rides, and the days forms the twins publish.
   const moonPeriods = computeMoonPeriodsJ2000({
     moonSiderealMonthDays: moonSiderealMonth,
-    moonApsidalPrecessionDaysInput: C.moonReference.moonApsidalPrecessionDaysInputICRF,
-    moonNodalPrecessionDaysInput: C.moonReference.moonNodalPrecessionDaysInputICRF,
+    moonApsidalPrecessionDaysOfDate: C.moonReference.moonApsidalPrecessionDaysOfDateInput,
+    moonNodalPrecessionDaysOfDate: C.moonReference.moonNodalPrecessionDaysOfDateInput,
     axialPrecessionJ2000Days, meanSiderealYearDays, meanSolarYearDays,
   });
   const { moonApsidalJ2000Seconds, moonNodalJ2000Seconds, moonSiderealMonthJ2000Seconds } = moonPeriods;

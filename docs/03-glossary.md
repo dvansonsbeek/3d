@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.20
-coefficients: sha256:ca72029de8f1229d
+modelVersion: v27.21
+coefficients: sha256:2f3adeea10c60a99
 status: current
 ---
 
@@ -66,10 +66,10 @@ The perihelion's revolution against the fixed stars — for Earth the one-source
 Two usages, both in the simulator. **For Earth** (the climate sense): the advance of the perihelion point through the seasons — the perihelion-of-date cycle, the beat of the two motions above: 1/T_peri = 1/T_p + 1/T_aps, <!--v:periPrecYears-->~20,936<!--/v--> years at J2000, the carrier of the climatic-precession band. **For a planet** (the standard planetary sense, as in "Mercury's perihelion precession"): the apsidal advance itself, quoted as a rate in arcseconds per century — the Perihelion of Planets Verification panel compares the chain's rate with the JPL WebGeoCalc observations in this sense ([doc 13](13-perihelion-precession.md)).
 
 ### Lunar Nodal Precession
-The westward drift of the Moon's orbital nodes (where its orbit crosses the ecliptic), one revolution in <!--v:nodalPrecICRFexact-->18.61335<!--/v--> years (equinox of date; an input of the month chain).
+The westward drift of the Moon's orbital nodes (where its orbit crosses the ecliptic), one revolution in <!--v:moonNodalPeriodOfDateYears-->18.61335<!--/v--> years (equinox of date; an input of the month chain).
 
 ### Lunar Apsidal Precession
-The rotation of the Moon's line of apsides (perigee to apogee), one revolution in <!--v:apsidalPrecICRFexact-->8.84753<!--/v--> years (equinox of date; an input of the month chain).
+The rotation of the Moon's line of apsides (perigee to apogee), one revolution in <!--v:moonApsidalPeriodOfDateYears-->8.84753<!--/v--> years (equinox of date; an input of the month chain).
 
 ---
 

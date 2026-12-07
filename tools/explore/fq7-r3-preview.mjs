@@ -55,7 +55,7 @@ const st = (v) => { const m = v.reduce((a, b) => a + b, 0) / v.length; return { 
     if (!Number.isFinite(jd) || !Number.isFinite(jplLon)) continue;
     const jb = jd + BRIDGE;
     const T = (jb - J2000) / 36525;
-    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
     const dPsiDeg = (N.psiOmega * Math.sin(om)) / 3600;
     const ext = moonSeriesExtensionDeg(T);
     const ag = args5(T);
@@ -84,7 +84,7 @@ const st = (v) => { const m = v.reduce((a, b) => a + b, 0) / v.length; return { 
   for (const [jd, jplLon, jplLat] of cache.rows) {
     const jb = jd + BRIDGE;
     const T = (jb - J2000) / 36525;
-    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+    const om = (N.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
     const dPsiDeg = (N.psiOmega * Math.sin(om)) / 3600;
     const ext = moonSeriesExtensionDeg(T);
     const ag = args5(T);

@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.20
-coefficients: sha256:ca72029de8f1229d
+modelVersion: v27.21
+coefficients: sha256:2f3adeea10c60a99
 status: current
 ---
 
@@ -397,8 +397,8 @@ All Moon cycles derive from the IAU inputs — the sidereal month and the two eq
 | Cycle | Variable | Formula | Value (days) |
 |-------|----------|---------|-------------|
 | Sidereal Month | `moonSiderealMonth` | the input `moonSiderealMonthInput` | ~27.3217 |
-| Apsidal precession, star-referenced | `moonApsidalPrecessionDaysEarth` | 1/(1/T_apsidal,of-date − 1/T_p) | ~3,232.6 |
-| Nodal precession, star-referenced | `moonNodalPrecessionDaysEarth` | 1/(1/T_nodal,of-date + 1/T_p) | ~6,793.4 |
+| Apsidal precession, star-referenced | `moonApsidalPrecessionDaysInertial` | 1/(1/T_apsidal,of-date − 1/T_p) | ~3,232.6 |
+| Nodal precession, star-referenced | `moonNodalPrecessionDaysInertial` | 1/(1/T_nodal,of-date + 1/T_p) | ~6,793.4 |
 | Anomalistic Month | `moonAnomalisticMonth` | 1/(1/T_sid − 1/T_apsidal,star) | <!--v:anomalisticMonth-->27.5545500869<!--/v--> |
 | Nodal Month | `moonNodalMonth` | 1/(1/T_sid + 1/T_nodal,star) | <!--v:draconicMonth-->27.2122207740<!--/v--> |
 | Synodic Month | `moonSynodicMonth` | T_sid·T_yr/(T_yr − T_sid), T_yr the sidereal year | <!--v:synodicMonth-->29.5305888682<!--/v--> |
@@ -406,10 +406,10 @@ All Moon cycles derive from the IAU inputs — the sidereal month and the two eq
 
 | Cycle | Variable | Value (days) | Value (years) |
 |-------|----------|-------------|--------------|
-| Apsidal Precession (star-referenced) | `moonApsidalPrecessionDaysEarth` | ~3,232.60 | ~8.8506 |
-| Apsidal Precession (equinox-of-date) | `moonApsidalPrecessionDaysICRF` | <!--v:moonApsidalPrecessionDaysInput-->3,231.493<!--/v--> | ~8.8475 |
-| Nodal Precession (star-referenced) | `moonNodalPrecessionDaysEarth` | ~6,793.43 | ~18.5994 |
-| Nodal Precession (equinox-of-date) | `moonNodalPrecessionDaysICRF` | <!--v:moonNodalPrecessionDaysInput-->6,798.38<!--/v--> | ~18.6132 |
+| Apsidal Precession (star-referenced) | `moonApsidalPrecessionDaysInertial` | ~3,232.60 | ~8.8506 |
+| Apsidal Precession (equinox-of-date) | `moonApsidalPrecessionDaysOfDate` | <!--v:moonApsidalPrecessionDaysInput-->3,231.493<!--/v--> | ~8.8475 |
+| Nodal Precession (star-referenced) | `moonNodalPrecessionDaysInertial` | ~6,793.43 | ~18.5994 |
+| Nodal Precession (equinox-of-date) | `moonNodalPrecessionDaysOfDate` | <!--v:moonNodalPrecessionDaysInput-->6,798.38<!--/v--> | ~18.6132 |
 | Apsidal-Nodal Beat | `moonApsidalMeetsNodalDays` | ~2,190.35 (derived, `moonApsidalMeetsNodalDays`) | — |
 | Lunar Leveling Cycle | `moonLunarLevelingCycleDays` | ~6,167.20 | <!--v:moonLevelingCycle-->~16.89<!--/v--> |
 | Draconic Year (ICRF) | `moonDraconicYearICRF` | ~346.6073 | — |
@@ -417,7 +417,7 @@ All Moon cycles derive from the IAU inputs — the sidereal month and the two eq
 | Full Moon Cycle (Earth frame) | `moonFullMoonCycleEarth` | ~<!--v:fullMoonCycleEarth-->411.78<!--/v--> | — |
 | Full Moon Cycle (ICRF) | `moonFullMoonCycleICRF` | <!--v:fullMoonCycleICRF-->411.7664607945<!--/v--> | — |
 
-> **Frame note (legacy naming):** the `…ICRF`-named variables hold the EQUINOX-OF-DATE periods (the Meeus/IERS observables) and the `…Earth`-named variables hold the STAR-REFERENCED (inertial) periods — the labels predate the frame audit. The star-referenced periods are reproduced from first principles by the planetary laboratory at ±1×10⁻⁴.
+> **Frame note:** the `…OfDate` variables hold the periods against the mean equinox OF DATE (the Meeus/IERS observables, the inputs) and the `…Inertial` variables the star-referenced periods derived from them with the precession period. The star-referenced periods are reproduced from first principles by the planetary laboratory at ±1×10⁻⁴.
 
 Eclipse cycles (from derived months): Saros = 223 synodic ≈ 6585.32 days, Exeligmos = 3 × Saros, Callippic = 940 synodic ≈ 76 solar years.
 

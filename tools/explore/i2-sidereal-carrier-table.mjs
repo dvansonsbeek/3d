@@ -148,7 +148,7 @@ if (LP) {
   const r0 = [], r1 = [], r2 = [];
   for (const [jd, jplSun] of cache.rows) {
     const jb = jd + BRIDGE, T = (jb - 2451545.0) / CY;
-    const om = (Nnut.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / Cc.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+    const om = (Nnut.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / Cc.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
     const raw = wrap(model.eclipse.sunLonDegAtJD(jb) - (jplSun - (Nnut.psiOmega * Math.sin(om)) / 3600)) * 3600;
     r0.push(raw - shipped(T) * 3600); r1.push(raw - candidateNoLong(T) * 3600); r2.push(raw - candidate(T) * 3600);
   }

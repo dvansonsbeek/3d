@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.20
-coefficients: sha256:ca72029de8f1229d
+modelVersion: v27.21
+coefficients: sha256:2f3adeea10c60a99
 status: current
 ---
 
@@ -665,7 +665,7 @@ rotation.
 
 ### Eclipse accuracy (frame-independent ground truth)
 - <!--v:meeusEclipsesTestCount-->58<!--/v--> solar eclipses 2000-2025 (NASA GSFC catalog)
-- RMS Moon-Sun separation: **<!--v:meeusEclipseRMS-->0.81<!--/v--> degrees** (geocentric; the registry key `meeusEclipseRMS` carries the input `meeusEclipseRmsMinutes` with the unit "min" — the measurement is degrees, the input's unit label is a phase-4 item)
+- RMS Moon-Sun separation: **<!--v:meeusEclipseRMS-->0.81<!--/v--> degrees** (geocentric; the input `meeusEclipseRmsDegrees`)
 - 25 eclipses within 0.5 degrees; best match 2020-Jun-21 annular at 0.11°
 
 ### The umbra tier (one implementation)

@@ -129,7 +129,7 @@ function meeusArgs(T) {
 const rows = [];
 for (const [jd, jplLonTrue] of DE441) {
   const jb = jd + BRIDGE;
-  const om = (NU.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / K.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+  const om = (NU.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / K.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
   const dPsiDeg = (NU.psiOmega * Math.sin(om)) / 3600;
   const fw = model.moon.lonDegAtJD(jb) + LP;
   let d = fw - (jplLonTrue - dPsiDeg);

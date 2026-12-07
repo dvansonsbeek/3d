@@ -35,16 +35,16 @@ export function computeMassChainJ2000(c: {
 };
 /**
  * The Moon's J2000 periods on the IAU inputs. The two precession inputs are
- * equinox-OF-DATE observables (3231.50 d / 6798.38 d; the legacy "ICRF" name
- * is kept); the star-referenced periods remove the equinox's own precession,
+ * the periods against the mean equinox OF DATE (3231.49 d / 6798.38 d,
+ * `…OfDate`); the star-referenced (`…Inertial`) periods remove the equinox's own precession,
  * 1/T_E = 1/T_I ∓ 1/T_p (the perigee advances, the node regresses), T_p the
  * J2000 precession anchor in days. The months follow kinematically.
  * @param {{
- *   moonSiderealMonthDays: number, moonApsidalPrecessionDaysInput: number, moonNodalPrecessionDaysInput: number,
+ *   moonSiderealMonthDays: number, moonApsidalPrecessionDaysOfDate: number, moonNodalPrecessionDaysOfDate: number,
  *   axialPrecessionJ2000Days: number, meanSiderealYearDays: number, meanSolarYearDays: number,
  * }} c
  * @returns {{
- *   moonApsidalPrecessionDaysEarth: number, moonNodalPrecessionDaysEarth: number,
+ *   moonApsidalPrecessionDaysInertial: number, moonNodalPrecessionDaysInertial: number,
  *   moonApsidalJ2000Seconds: number, moonNodalJ2000Seconds: number, moonSiderealMonthJ2000Seconds: number,
  *   moonAnomalisticMonthDays: number, moonNodalMonthDays: number, moonSynodicMonthDays: number, moonTropicalMonthDays: number,
  *   moonFullMoonCycleEarthDays: number, moonFullMoonCycleICRFDays: number,
@@ -54,14 +54,14 @@ export function computeMassChainJ2000(c: {
  */
 export function computeMoonPeriodsJ2000(c: {
     moonSiderealMonthDays: number;
-    moonApsidalPrecessionDaysInput: number;
-    moonNodalPrecessionDaysInput: number;
+    moonApsidalPrecessionDaysOfDate: number;
+    moonNodalPrecessionDaysOfDate: number;
     axialPrecessionJ2000Days: number;
     meanSiderealYearDays: number;
     meanSolarYearDays: number;
 }): {
-    moonApsidalPrecessionDaysEarth: number;
-    moonNodalPrecessionDaysEarth: number;
+    moonApsidalPrecessionDaysInertial: number;
+    moonNodalPrecessionDaysInertial: number;
     moonApsidalJ2000Seconds: number;
     moonNodalJ2000Seconds: number;
     moonSiderealMonthJ2000Seconds: number;

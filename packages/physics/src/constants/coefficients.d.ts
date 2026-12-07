@@ -2,10 +2,9 @@
 // The fitted coefficients' shapes for TypeScript consumers (§2g); values live
 // in coefficients.js, emitted VERBATIM from the fit artifacts under data/.
 
-export declare const COEFFICIENTS_HASH: "ca72029de8f1229d";
+export declare const COEFFICIENTS_HASH: "2f3adeea10c60a99";
 
 export declare const FITTED_COEFFICIENTS: {
-  readonly BALANCE_PRESETS: Array<Array<number | string>>;
   readonly CLIMATE_FORMULA_COEFFS: {
     "config": {
       "L1_lines": Array<{
@@ -491,18 +490,8 @@ export declare const FITTED_COEFFICIENTS: {
       "cos": number;
       "sin": number;
     }>;
-    "T0_lattice_n": number;
     "T0_yr": number;
     "Q": number;
-    "drive_tones": Array<{
-      "pair": string;
-      "dn": number;
-      "period_yr": number;
-      "phi_locked_rad": number;
-      "amp_s": number;
-      "phase_convention": string;
-      "retired": string;
-    }>;
     "rms_s": number;
     "raw_at_j2000_s": number;
     "lod_raw_at_j2000_s_per_day": number;
@@ -518,6 +507,13 @@ export declare const FITTED_COEFFICIENTS: {
     "regeneration_rule": string;
     "status": string;
     "impulse_consistent": boolean;
+    "drive_tones": Array<{
+      "pair": string;
+      "period_yr": number;
+      "phi_locked_rad": number;
+      "amp_s": number;
+      "retired": string;
+    }>;
   };
   readonly DT_STACK: {
     "bond": {
@@ -530,6 +526,7 @@ export declare const FITTED_COEFFICIENTS: {
       "phase_deg": number;
       "source": string;
       "joint_mode": boolean;
+      "target_amp_source": string;
     };
     "hallstatt": {
       "lattice_n": number;

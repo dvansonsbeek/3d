@@ -1793,6 +1793,20 @@ function runJointMode() {
     c.amplitude_s = Math.hypot(cos, sin);
     c.phase_deg = Math.atan2(sin, cos) * 180 / Math.PI;
     c.joint_mode = true;
+    // The record follows the JOINT fit here too (plan 39 blind spot 1 / TODO A rider 3): the
+    // legacy writer's `target_amp_source` named the cascade stage's free amplitude while the
+    // joint amplitude sat exactly on its cap — one field, two worlds. The cap is the FIXED
+    // convention amplitude (ALL_CAPS), never the mutable artifact's.
+    // The legacy cascade stage's free amplitude stays in the string as the record of that
+    // stage (the registry's dtStack*FreeAmplitudeSeconds parse it: "free amp N s").
+    const cap = ALL_CAPS[nm];
+    const prev = /free amp ([0-9.]+) s/.exec(String(c.target_amp_source ?? ''));
+    const legacyFree = prev ? ` (the legacy cascade stage's free amp ${prev[1]} s)` : '';
+    c.target_amp_source = cap === undefined
+      ? `free: no amplitude prior in the joint fit${legacyFree}`
+      : Math.abs(c.amplitude_s - cap) <= 1e-6 * cap
+        ? `CAPPED at the ${cap} s prior by the joint fit${legacyFree}`
+        : `unconstrained: joint-fit amplitude ${c.amplitude_s.toFixed(2)} s, below the ${cap} s prior${legacyFree}`;
   });
   fitJson.optimum = {
     usno_target_lod_s: best.usno,

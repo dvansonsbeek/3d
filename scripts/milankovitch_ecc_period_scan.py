@@ -31,6 +31,8 @@ import numpy as np
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
+sys.path.insert(0, str(SCRIPT_DIR.parent / 'tools' / 'fit' / 'python'))
+from artifact_inputs import build_inputs_block  # noqa: E402
 import milankovitch_climate_formula as mcf  # noqa: E402
 from milankovitch_climate_formula import (  # noqa: E402
     ClimateFormula, REGIME_WINDOWS, L1_LABELS, L1_PERIODS_KYR, load_lr04, preprocess,
@@ -143,6 +145,13 @@ def main():
         "post_mpt_best_cv_shipped_line_open": post["open"]["best_cv_shipped_line"],
     }
     out["metadata"]["runtime_sec"] = time.time() - t0
+    # The inputs stamp (plan 53 phase 4): check:artifacts governs this record like every other —
+    # before it, the band labels went stale unseen when the one-home line names moved.
+    out["inputs"] = build_inputs_block(
+        "python3 scripts/milankovitch_ecc_period_scan.py",
+        ["scripts/milankovitch_ecc_period_scan.py", "scripts/milankovitch_climate_formula.py",
+         "scripts/milankovitch_insolation_stability.py", "data/lr04-stack.txt", "data/l1-physical-lines.json"],
+    )
     OUT_PATH.write_text(json.dumps(out, indent=2))
     s = out["summary"]
     nl = s["pre_inhg_nearest_line_open"]

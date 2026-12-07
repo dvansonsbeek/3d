@@ -81,7 +81,7 @@ for (const [jd, jplLon] of cache.rows) {
   if (jd < JD_LO || jd > JD_HI) continue;
   const jb = jd + BRIDGE;
   const T = (jb - J2000) / 36525;
-  const om = (NU.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+  const om = (NU.omegaNodeJ2000Deg - 360 * (jb - J2000) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
   const Dm = (297.8501921 + 445267.1114034 * T) * D2R;
   const F = (93.2720950 + 483202.0175233 * T) * D2R;
   const dPsi = (NU.psiOmega * Math.sin(om) + 0.2062 * Math.sin(2 * om) - 1.3187 * Math.sin(2 * F - 2 * Dm + 2 * om) - 0.2274 * Math.sin(2 * F + 2 * om)) / 3600;

@@ -239,7 +239,7 @@ const usable = [];
 const stride = B.T[1] - B.T[0];
 for (const [jd, jplSun] of cache.rows) {
   const jb = jd + BRIDGE;
-  const om = (Nnut.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / C.moonReference.moonNodalPrecessionDaysInputICRF) * D2R;
+  const om = (Nnut.omegaNodeJ2000Deg - 360 * (jb - 2451545.0) / C.moonReference.moonNodalPrecessionDaysOfDateInput) * D2R;
   const dPsiDeg = (Nnut.psiOmega * Math.sin(om)) / 3600;
   const i = (jd - JD0) / stride, i0 = Math.floor(i);
   if (i0 < 0 || i0 + 1 >= N) continue;

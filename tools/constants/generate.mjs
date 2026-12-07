@@ -94,7 +94,6 @@ const EXTRA_COEFFICIENT_SOURCES = [
   // Its producer, balance-search.js (Step 7b), is a GENERATOR: it rewrites this
   // tracked file, and a plain inventory run of tools/verify/ once regenerated it
   // with real numeric drift. tools/verify/run-suite.mjs excludes it by name.
-  { dir: 'data', file: 'balance-presets.json', as: 'BALANCE_PRESETS', pick: (j) => j.presets },
 
   // The ΔT correction stack. FOUR channels — Bond, Hallstatt, Jose5, Jose4 —
   // and Jose5/Jose4 are a COUPLED PAIR, so a 3-channel source cannot describe
@@ -114,7 +113,14 @@ const EXTRA_COEFFICIENT_SOURCES = [
     dir: 'data',
     file: 'core-mantle-resonator-stage1.json',
     as: 'DT_RESONATOR',
-    pick: (j) => j.proposed_shipped_coefficients.resonator,
+    // The divisor-era fields the stage-1 record still carries (T0_lattice_n; the tones' dn and
+    // phase_convention, written on the retired unit) stay in the record and leave the embed —
+    // nothing reads them (deltat/deep-time-chain.js reads T0_yr, Q, the kicks and the tones'
+    // period_yr / phi_locked_rad / amp_s); plan 53 phase 4.
+    pick: (j) => {
+      const { T0_lattice_n: _n, drive_tones, ...rest } = j.proposed_shipped_coefficients.resonator;
+      return { ...rest, drive_tones: (drive_tones || []).map(({ dn: _dn, phase_convention: _pc, ...t }) => t) };
+    },
   },
 ];
 

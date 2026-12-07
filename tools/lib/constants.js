@@ -92,8 +92,8 @@ const perihelionRefJD = ASTRO_REFERENCE.perihelionPassageJ2000_JD;
 // ═══════════════════════════════════════════════════════════════════════════
 
 const moonSiderealMonthInput = astroRef.moonReference.moonSiderealMonthInput;
-const moonApsidalPrecessionDaysInputICRF = astroRef.moonReference.moonApsidalPrecessionDaysInputICRF;
-const moonNodalPrecessionDaysInputICRF = astroRef.moonReference.moonNodalPrecessionDaysInputICRF;
+const moonApsidalPrecessionDaysOfDateInput = astroRef.moonReference.moonApsidalPrecessionDaysOfDateInput;
+const moonNodalPrecessionDaysOfDateInput = astroRef.moonReference.moonNodalPrecessionDaysOfDateInput;
 const moonDistance = astroRef.moonReference.moonDistance;
 const moonEclipticInclinationJ2000 = astroRef.moonReference.moonEclipticInclinationJ2000;
 const moonOrbitalEccentricity = astroRef.moonReference.moonOrbitalEccentricityBase;
@@ -251,9 +251,9 @@ const eocEccentricity = ASTRO_REFERENCE.earthEccentricityJ2000 / 2;
 
 // ───── The Moon's J2000 periods on the IAU inputs ─────
 // Three observational anchors (astro-reference.json moonReference): the
-// sidereal month and the of-date apsidal and nodal precession periods (the
-// legacy-'ICRF' input names hold EQUINOX-OF-DATE periods, 3231.50 d /
-// 6798.38 d). The star-referenced (inertial) periods follow by removing the
+// sidereal month and the apsidal and nodal precession periods against the
+// mean equinox OF DATE (`…OfDateInput`, 3231.49 d / 6798.38 d). The
+// star-referenced (inertial) periods follow by removing the
 // equinox's own precession: 1/T_E = 1/T_I ∓ 1/T_p (perigee advances, node
 // regresses), T_p = the J2000 precession anchor in days (Julian years).
 // The anomalistic and nodal months are KINEMATIC consequences of sidereal +
@@ -263,16 +263,16 @@ const eocEccentricity = ASTRO_REFERENCE.earthEccentricityJ2000 / 2;
 // @essrt/physics/earth/mass-chain (the browser and the deep-time chain read
 // the same function; docs/66 §1 keeps the derivation record).
 const moonSiderealMonth = moonSiderealMonthInput;
-const moonApsidalPrecessionDaysICRF = moonApsidalPrecessionDaysInputICRF;
-const moonNodalPrecessionDaysICRF = moonNodalPrecessionDaysInputICRF;
+const moonApsidalPrecessionDaysOfDate = moonApsidalPrecessionDaysOfDateInput;
+const moonNodalPrecessionDaysOfDate = moonNodalPrecessionDaysOfDateInput;
 const _moonPeriods = computeMoonPeriodsJ2000({
   moonSiderealMonthDays: moonSiderealMonth,
-  moonApsidalPrecessionDaysInput: moonApsidalPrecessionDaysICRF,
-  moonNodalPrecessionDaysInput: moonNodalPrecessionDaysICRF,
+  moonApsidalPrecessionDaysOfDate,
+  moonNodalPrecessionDaysOfDate,
   axialPrecessionJ2000Days, meanSiderealYearDays, meanSolarYearDays,
 });
-const moonApsidalPrecessionDaysEarth = _moonPeriods.moonApsidalPrecessionDaysEarth;
-const moonNodalPrecessionDaysEarth = _moonPeriods.moonNodalPrecessionDaysEarth;
+const moonApsidalPrecessionDaysInertial = _moonPeriods.moonApsidalPrecessionDaysInertial;
+const moonNodalPrecessionDaysInertial = _moonPeriods.moonNodalPrecessionDaysInertial;
 const moonAnomalisticMonth = _moonPeriods.moonAnomalisticMonthDays;
 const moonNodalMonth = _moonPeriods.moonNodalMonthDays;
 const moonSynodicMonth = _moonPeriods.moonSynodicMonthDays;
@@ -487,8 +487,8 @@ module.exports = {
 
   // Moon inputs
   moonSiderealMonthInput,
-  moonApsidalPrecessionDaysInputICRF,
-  moonNodalPrecessionDaysInputICRF,
+  moonApsidalPrecessionDaysOfDateInput,
+  moonNodalPrecessionDaysOfDateInput,
   moonDistance,
   moonEclipticInclinationJ2000,
   moonOrbitalEccentricity,
@@ -528,10 +528,10 @@ module.exports = {
   moonTropicalMonth,
   moonFullMoonCycleEarth,
   moonFullMoonCycleICRF,
-  moonNodalPrecessionDaysEarth,
-  moonNodalPrecessionDaysICRF,
-  moonApsidalPrecessionDaysEarth,
-  moonApsidalPrecessionDaysICRF,
+  moonNodalPrecessionDaysInertial,
+  moonNodalPrecessionDaysOfDate,
+  moonApsidalPrecessionDaysInertial,
+  moonApsidalPrecessionDaysOfDate,
   moonApsidalMeetsNodalDays,
   moonLunarLevelingCycleDays,
   moonDraconicYearICRF,
