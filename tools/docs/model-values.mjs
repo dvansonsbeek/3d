@@ -53,6 +53,10 @@ const s3ArcsecPerYr = (() => {
 const C = require(join(ROOT, 'tools', 'lib', 'constants.js'));
 /** Lazy deep-time engine (loads the ΔT/LOD chain on first key that needs it). */
 const dtl = () => require(join(ROOT, 'tools', 'lib', 'deep-time.js'));
+// The embedded fit coefficients and the package's ΔT-cycle evaluator: the Core-mantle swing's keys read the
+// SHIPPED set and evaluate the shipped episode through the same function the chain runs (plan 54 §2.2's reader).
+const { FITTED_COEFFICIENTS: FITTED_EMBED } = await import(join(ROOT, 'packages', 'physics', 'src', 'constants', 'coefficients.js'));
+const { createDeltaTCycles } = require(join(ROOT, 'packages', 'physics', 'src', 'deltat', 'cycles.cjs'));
 // THE published of-date year-length / precession family is the one-family
 // route — the Node engine's instance of the package factory
 // (deep-orbital-history.js createOneSourceMovement().yearLengths, the same
@@ -1776,7 +1780,45 @@ export const VALUES = {
         const signedPct = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
         const signed2 = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}`;
         const lineKyr = (label) => { const l = rd('data/l1-line-audit-results.json').metadata.lines.find((x) => x.label.replace(/\s+/g, '') === label); if (!l) throw new Error(`data/l1-line-audit-results.json has no line '${label}'`); return l.period_kyr; };
-        const res = () => { const j = rd('data/core-mantle-resonator-stage1.json'); return j.variants[j.selected_variant]; };
+        // The Core-mantle swing's SHIPPED set — the joint fit's block, asserted ≡ the embed's DT_RESONATOR — never the
+        // stage-1 record's selected VARIANT: that variant (kicks −800 / 1600, RMS 53 s, peak 648 s) is the superseded first
+        // stage of the two-stage fit and printed "excited around 800 BC" on every surface until 2026-12-07 (doc 111 §1.54).
+        const res = () => {
+          const shipped = rd('data/core-mantle-resonator-stage1.json').proposed_shipped_coefficients.resonator;
+          const emb = FITTED_EMBED.DT_RESONATOR;
+          if (JSON.stringify(shipped.kick_epochs_year) !== JSON.stringify(emb.kick_epochs_year)
+            || JSON.stringify(shipped.kick_coefficients_s) !== JSON.stringify(emb.kick_coefficients_s)
+            || shipped.T0_yr !== emb.T0_yr || shipped.Q !== emb.Q) {
+            throw new Error('core-mantle-resonator-stage1.json proposed_shipped_coefficients.resonator ≠ the embed DT_RESONATOR — run npm run constants:generate');
+          }
+          return shipped;
+        };
+        // The shipped episode through the package's own evaluator (deltat/cycles.cjs, the function the chain runs): the raw
+        // displacement's extreme over −2000..2100 (the taper is 1 there) — what the plotted swing shows, never a typed peak.
+        const swingPeak = (() => {
+          let memo;
+          return () => memo || (memo = (() => {
+            const R = res();
+            const zero = { periodYears: 1000, cosCoeffSeconds: 0, sinCoeffSeconds: 0 };
+            const cyc = createDeltaTCycles({
+              taperFullHalfwidthYears: C.DT_STACK_TAPER_FULL_HALFWIDTH_YR,
+              taperTotalHalfwidthYears: C.DT_STACK_TAPER_TOTAL_HALFWIDTH_YR,
+              tropicalYearSecondsJ2000: C.meanSolarYearDays * C.meanLengthOfDay,   // the chain's own (deep-time-chain.js); the δLOD denominator — the ΔT scan below never divides by it
+              cycles: { bond: zero, hallstatt: zero, jose5: zero, jose4: zero },
+              resonator: {
+                t0Years: R.T0_yr, q: R.Q,
+                kicks: R.kick_epochs_year.map((t, i) => ({ tYear: t, cosSeconds: R.kick_coefficients_s[i].cos, sinSeconds: R.kick_coefficients_s[i].sin })),
+                tones: R.drive_tones.map((t) => ({ periodYears: t.period_yr, phiLockedRad: t.phi_locked_rad, ampSeconds: t.amp_s })),
+              },
+            });
+            let peak = { seconds: 0, year: null };
+            for (let y = -2000; y <= 2100; y++) {
+              const raw = cyc.swingDeltaTSecondsAt(y) + R.raw_at_j2000_s;
+              if (Math.abs(raw) > Math.abs(peak.seconds)) peak = { seconds: raw, year: y };
+            }
+            return peak;
+          })());
+        })();
         const fit = () => rd('data/deltaT-4flag-fit.json');
         const stagesRms = () => { const m = fit().fit_metrics; return { bond: m.stage_a_bond_solo.rms_post, bh: m.stage_b_bond_hallstatt_joint.rms_post, bhj5: m.stage_c_bond_hallstatt_jose5.rms_post, all: m.stage_d_bond_hallstatt_jose5_jose4.rms_post }; };
         /** the semi-major axis by Kepler's law on the planet's SIDEREAL period — the chain's era-window mean motion
@@ -1846,11 +1888,12 @@ export const VALUES = {
           lOneLineGFourGFiveKyr: { get: () => lineKyr('eccentricityg4−g5'), render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the L1 eccentricity line g₄ − g₅ (the recorded line audit, data/l1-line-audit-results.json)' },
           lOneLineGThreeGFiveKyr: { get: () => lineKyr('eccentricityg3−g5'), render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the L1 eccentricity line g₃ − g₅' },
           lOneLineGThreeGOneKyr: { get: () => lineKyr('eccentricityg3−g1'), render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the L1 eccentricity line g₃ − g₁' },
-          resonatorTZeroYr: { get: () => res().T0_yr, render: (v) => thousands(v), unit: 'yr', note: 'the Core-mantle swing\'s eigenperiod T₀ (the selected variant of data/core-mantle-resonator-stage1.json)' },
-          resonatorQ: { get: () => res().Q, render: (v) => Number(v).toFixed(1), note: 'the Core-mantle swing\'s quality factor' },
-          resonatorPeakAmplitudeSeconds: { get: () => res().peak_amp_s, render: (v) => thousands(v), unit: 's', note: 'the episode\'s peak ΔT amplitude' },
-          resonatorExcitationLabel: { get: () => yearLabel(res().t_exc), render: (v) => String(v), note: 'the episode\'s excitation epoch (the first kick)' },
-          resonatorTerminationLabel: { get: () => yearLabel(res().kicks[res().kicks.length - 1]), render: (v) => String(v), note: 'the episode\'s termination epoch (the last kick)' },
+          resonatorTZeroYr: { get: () => res().T0_yr, render: (v) => thousands(v), unit: 'yr', note: 'the Core-mantle swing\'s eigenperiod T₀ (the shipped DT_RESONATOR, pinned from the stage-1 convention)' },
+          resonatorQ: { get: () => res().Q, render: (v) => Number(v).toFixed(1), note: 'the Core-mantle swing\'s quality factor (the shipped DT_RESONATOR)' },
+          resonatorPeakAmplitudeSeconds: { get: () => Math.abs(swingPeak().seconds), render: (v) => thousands(v), unit: 's', note: 'the shipped episode\'s largest raw displacement over −2000..2100, read through the package\'s own evaluator (deltat/cycles.cjs) — never the stage-1 variant\'s peak_amp_s, a superseded first stage' },
+          resonatorPeakYearLabel: { get: () => yearLabel(swingPeak().year), render: (v) => String(v), note: 'the year of the shipped episode\'s largest displacement' },
+          resonatorExcitationLabel: { get: () => yearLabel(res().kick_epochs_year[0]), render: (v) => String(v), note: 'the first kick\'s epoch (the shipped DT_RESONATOR.kick_epochs_year) — a CONVENTION, not data-dated: the record opens at −720 with the swing already at full strength (doc 104)' },
+          resonatorTerminationLabel: { get: () => yearLabel(res().kick_epochs_year[res().kick_epochs_year.length - 1]), render: (v) => String(v), note: 'the second kick\'s epoch (the shipped DT_RESONATOR.kick_epochs_year); the kick fits to resonatorKickTwoSeconds against the first\'s resonatorKickOneSeconds and moves ΔT by under half a second — the decline after it is the eigenmode\'s damping, not a termination (doc 104)' },
           dtStackBondHallstattToneYr: { get: () => { const b = fit().shipped_coefficients.bond.period_yr, h = fit().shipped_coefficients.hallstatt.period_yr; return 1 / (1 / b - 1 / h); }, render: (v) => thousands(v), unit: 'yr', note: 'the Bond–Hallstatt difference tone 1/(1/T_B − 1/T_H) — the structure through which the core-mantle episode was first found, NOT a shipped component: the shipped fit runs without the tone column and fitted jointly it buys nothing (doc 104; the ladder\'s full_window_swings rows)' },
           dtStackLadderRmsBondOnlySeconds: { get: () => stagesRms().bond, render: (v) => Number(v).toFixed(1), unit: 's', note: 'the joint ΔT fit\'s ladder: post-fit RMS with Bond alone (fit_metrics.stage_a)' },
           dtStackLadderRmsBondHallstattSeconds: { get: () => stagesRms().bh, render: (v) => Number(v).toFixed(1), unit: 's', note: 'with Bond and Hallstatt (stage_b)' },
