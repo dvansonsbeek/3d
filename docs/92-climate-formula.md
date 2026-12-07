@@ -329,16 +329,20 @@ Each CENOGRID window fitted independently using `regime="neogene"` / `"post-eot"
 2. **L3 step components ARE the variance carrier at CENOGRID scale**. They explain ~61% of δ¹⁸O and ~34% of δ¹³C variance over 67 Myr alone.
 3. **The fitted step amplitudes recover canonical Cenozoic climate history**:
 
+<!-- generated:doc92-cenogrid-step-betas -->
 | Transition | δ¹⁸O step β | δ¹³C step β | Interpretation |
 |------------|-------------|-------------|----------------|
-| PETM (56 Ma) | **+1.94** | **+1.29** | Warm carbon excursion (matches the canonical PETM signature) |
-| EOT (34 Ma) | **−1.69** | −0.65 | Antarctic glaciation onset (strong δ¹⁸O cooling, modest δ¹³C) |
+| PETM (56 Ma) | +1.94 | +1.29 | Warm carbon excursion (matches the canonical PETM signature) |
+| EOT (34 Ma) | −1.69 | −0.65 | Antarctic glaciation onset (strong δ¹⁸O cooling, modest δ¹³C) |
 | Mi-1 (23 Ma) | +1.38 | −0.80 | Early Miocene Antarctic deglaciation pulse |
 | MMCT (14 Ma) | −0.57 | +0.88 | Mid-Miocene cooling |
 | iNHG (2.7 Ma) | −0.94 | +1.33 | NH glaciation onset, carbon-cycle reorganization |
 | MPT (1.0 Ma) | +0.96 | −1.34 | δ¹⁸O regime shift (climate sensitivity change) |
 
-(The betas are the shipped artifact's `regimes["cenogrid-d18o"].L3[].beta` and `regimes["cenogrid-d13c"].L3[].beta` in `public/input/climate-formula-coefficients.json`, normalized units, rounded to two decimals — no registry key carries them, so they are typed from the artifact. Sign convention as in §11.3: β is the step added when t ≥ transition, i.e., for OLDER ages.)
+The betas are the shipped artifact's `regimes["cenogrid-d18o"].L3[].beta` and `regimes["cenogrid-d13c"].L3[].beta` in `public/input/climate-formula-coefficients.json`, normalized units, two decimals — rendered by this block, never typed.
+<!-- /generated:doc92-cenogrid-step-betas -->
+
+(Sign convention as in §11.3: β is the step added when t ≥ transition, i.e., for OLDER ages.)
 
 These are not curve-fitted noise — they independently recover textbook Cenozoic climate history from the fit alone.
 

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Doc 92's generated table of the climate formula's L1 lines — written from
- * the ONE home (holisticuniverse plan 06, T1 disposition; Phase 4b).
+ * Doc 92's generated tables — the climate formula's L1 lines and §9.4's
+ * CENOGRID step betas — written from the ONE home (holisticuniverse plan 06,
+ * T1 disposition; Phase 4b; plan 54 §2.1 the step betas).
  *
- *   node tools/docs/render-doc92-tables.mjs --check    exit 1 if the block is stale
- *   node tools/docs/render-doc92-tables.mjs --write    re-render the block
+ *   node tools/docs/render-doc92-tables.mjs --check    exit 1 if a block is stale
+ *   node tools/docs/render-doc92-tables.mjs --write    re-render the blocks
  *
  * The shipped climate formula's orbital layer is the engine's own physical
  * lines — |g_i − g_j| (eccentricity), p + s_i (obliquity), p + g_i (climatic
@@ -56,7 +57,41 @@ function blockL1Lines() {
   return rows.join('\n');
 }
 
-const BLOCKS = { 'doc92-l1-physical-lines': blockL1Lines };
+// Doc 92 §9.4: the CENOGRID step betas — the L3 step amplitudes the shipped
+// coefficient file carries for the two CENOGRID regimes, joined by transition
+// label. The two regimes must carry the SAME transitions at the SAME ages (the
+// one-home check); the interpretation column is prose keyed by label and a
+// transition without one fails the render rather than printing a blank.
+const STEP_INTERPRETATION = {
+  'PETM': 'Warm carbon excursion (matches the canonical PETM signature)',
+  'EOT': 'Antarctic glaciation onset (strong δ¹⁸O cooling, modest δ¹³C)',
+  'Mi-1': 'Early Miocene Antarctic deglaciation pulse',
+  'MMCT': 'Mid-Miocene cooling',
+  'iNHG': 'NH glaciation onset, carbon-cycle reorganization',
+  'MPT': 'δ¹⁸O regime shift (climate sensitivity change)',
+};
+const signed2 = (v) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(2);
+const ma = (tKyr) => { const m = tKyr / 1000; return m >= 10 ? m.toFixed(0) : m.toFixed(1); };
+
+function blockStepBetas() {
+  const d18o = COEF.regimes['cenogrid-d18o'].L3;
+  const d13c = COEF.regimes['cenogrid-d13c'].L3;
+  if (d18o.length !== d13c.length || d18o.some((s, i) => s.label !== d13c[i].label || s.t_kyr !== d13c[i].t_kyr)) {
+    throw new Error('the two CENOGRID regimes carry different L3 step sets (label or age) — not one transition list');
+  }
+  const missing = d18o.map((s) => s.label).filter((l) => !(l in STEP_INTERPRETATION));
+  if (missing.length) throw new Error(`no interpretation for L3 step(s) ${missing.join(', ')} — add it to STEP_INTERPRETATION`);
+  const rows = [
+    '| Transition | δ¹⁸O step β | δ¹³C step β | Interpretation |',
+    '|------------|-------------|-------------|----------------|',
+  ];
+  d18o.forEach((s, i) => rows.push(`| ${s.label} (${ma(s.t_kyr)} Ma) | ${signed2(s.beta)} | ${signed2(d13c[i].beta)} | ${STEP_INTERPRETATION[s.label]} |`));
+  rows.push('');
+  rows.push(`The betas are the shipped artifact's \`regimes["cenogrid-d18o"].L3[].beta\` and \`regimes["cenogrid-d13c"].L3[].beta\` in \`public/input/climate-formula-coefficients.json\`, normalized units, two decimals — rendered by this block, never typed.`);
+  return rows.join('\n');
+}
+
+const BLOCKS = { 'doc92-l1-physical-lines': blockL1Lines, 'doc92-cenogrid-step-betas': blockStepBetas };
 
 const write = process.argv.includes('--write');
 let doc = readFileSync(DOC, 'utf8');
