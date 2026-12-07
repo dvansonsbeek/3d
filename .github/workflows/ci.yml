@@ -122,18 +122,15 @@ jobs:
   # (the reason Pages beat FTP for a public repo). Source maps stay out of
   # the deploy; textures/input JSONs load via the simulator's GitHub-raw
   # fallback exactly as they always have.
-  deploy:
+  pages-build:
     # A manual dispatch on main deploys too: the recovery path when GitHub drops
     # a push run (a startup_failure cannot be re-run — measured 2026-12-07).
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: [check, browser]
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: read
+      actions: read      # the artifact listing below
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -152,6 +149,33 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      - name: Wait until the artifact is listed
+        # deploy-pages reads this listing ONCE, ~0.3 s after the upload, and the
+        # API is eventually consistent: 2 of 4 lookups on 2026-12-07 read 0 artifacts.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 24); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+                  --jq '[.artifacts[] | select(.name=="github-pages")] | length')
+            if [ "$n" -ge 1 ]; then echo "listed after $(( (i-1)*5 )) s"; exit 0; fi
+            sleep 5
+          done
+          echo "::error::the github-pages artifact was uploaded but not listed within 120 s"
+          exit 1
+
+  # The deploy is its own job (the Pages template): a failed deploy is re-run in
+  # seconds, never by rebuilding the simulator.
+  deploy:
+    needs: pages-build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
