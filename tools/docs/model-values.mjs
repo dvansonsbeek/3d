@@ -188,6 +188,15 @@ const chainWindowGr = (p) => chainArt().windowRatesArcsecCy.gr[p];
 const chainWindowNewton = (p) => chainArt().windowRatesArcsecCy.newton[p];
 /** The J2000 general precession rate, ″/yr (the one-family beat at 2000). */
 const pAJ2000ArcsecPerYr = () => 1296000 / oneYL().axialPrecessionYearsAtYear(2000);
+/** The Sun's maximum barycentric excursion, km: Σ_b a_b · M_b / M_S over the
+ *  eight planets — the all-planets-aligned bound of the centre-of-mass sum
+ *  (doc 24; the simulator's Sun-SSB chart computes the same bound for its
+ *  fixed axes). a_b THE CHAIN's J2000 semi-major axes (Earth's included), M_b
+ *  the DE440 SYSTEM masses (Earth: the Earth–Moon system from the mass chain). */
+const SSB_PLANETS = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+const sunSsbMaxExcursionKm = () => SSB_PLANETS.reduce((s, p) => s
+  + chainArt().j2000AnchorElements[p].aAU * C.currentAUDistance
+  * (p === 'earth' ? C.GM_EARTH_MOON_SYSTEM / C.GM_SUN : C.massFraction[p]), 0);
 /** The chain's inclination to the invariable plane over the banked ±10-Myr
  *  series (the API's `invPlaneInclinationDeg`, sampled every 2 kyr): mean and
  *  half-range — the engine's replacement of the ψ law's mean/amplitude. A
@@ -2261,6 +2270,10 @@ export const VALUES = {
       sunTropicalYearDiff: { get: () => astro.knownValues.sunTropicalYearDiffSeconds, render: (v) => fmtSignedPct(v, 2), unit: 's' },
       sunSiderealYearDiff: { get: () => astro.knownValues.sunSiderealYearDiffSeconds, render: (v) => fmtSignedPct(v, 2), unit: 's' },
       sunDiameter: { get: () => astro.bodyDiametersKm.sun, render: (v) => thousands(v), unit: 'km' },
+      // Plan 54 §2.3: the Sun's maximum barycentric excursion, computed from the chain's J2000 semi-major axes and
+      // the DE440 system masses (never typed); doc 24 quotes both forms, the Sun-SSB chart computes the same bound.
+      sunSsbMaxExcursionKm: { get: sunSsbMaxExcursionKm, render: (v) => thousands(Math.round(v / 1e4) * 1e4), unit: 'km', note: 'Σ_b a_b · M_b / M_Sun over the eight planets — the Sun–SSB distance when all planets align (the centre-of-mass sum\'s bound, doc 24); a_b the chain\'s J2000 semi-major axes, M_b the DE440 system masses (Earth: the Earth–Moon system); rendered to 10,000 km' },
+      sunSsbMaxExcursionSolarRadii: { get: () => sunSsbMaxExcursionKm() / (astro.bodyDiametersKm.sun / 2), render: (v) => Number(v).toFixed(2), unit: 'R☉', note: 'the same bound in solar radii (R☉ = the mean diameter / 2); the simulator\'s Sun-SSB chart fixes its axes to this bound' },
       sunOrbitalCircumference: { get: () => 2 * Math.PI * C.currentAUDistance, render: (v) => thousands(v, 2), unit: 'km', note: '2π × model AU' },
       arcsecInCircle: { get: () => 360 * 3600, render: (v) => thousands(v), note: 'structural: 360 × 3600' },
     };

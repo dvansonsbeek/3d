@@ -365,8 +365,10 @@ The Sun's offset from the Solar System Barycenter (SSB) due to a single planet i
 Summing the per-planet barycentric pulls gives the **maximum Sun-SSB excursion** when all planets align:
 
 ```
-3 · Σ Δa  =  Σ (a_b · M_b / M_Sun)  ≈  1,510,000 km  ≈  2.17 R☉
+3 · Σ Δa  =  Σ (a_b · M_b / M_Sun)
 ```
+
+which the chain's J2000 semi-major axes and the DE440 system masses (Earth: the Earth–Moon system) put at <!--v:sunSsbMaxExcursionKm-->1,510,000<!--/v--> km ≈ <!--v:sunSsbMaxExcursionSolarRadii-->2.17<!--/v--> R☉.
 
 This is a well-known quantity in **solar inertial motion (SIM) studies** — Jose (1965, *Astron. J.* 70:193), Charvátová & Střeštík (1991, *Climatic Change* 19:91-101). The Sun's actual position relative to the SSB sweeps from ~0 (planets scattered) to ~2 R☉ (alignment) on a Jupiter-Saturn-dominated cycle of roughly 178.7 years (the "Jose cycle").
 
@@ -380,7 +382,7 @@ The computation is a **center-of-mass sum, not a gravity simulation**: for each 
 (x, y, z)_SSB  =  Σ_b  (M_b_SYSTEM / M_Sun) · r⃗_b_chain
 ```
 
-with `M_b_SYSTEM` the planet+moons DE440 masses and the chart axes fixed to the theoretical maximum excursion above (~2.17 R☉ in-plane). The current-position marker passes inside the Sun's body roughly every 20 years during Jupiter-Saturn cancellation events (e.g., around 1990, 2002, 2017, 2030). Source of truth: `computeSunSSBOffset(year)` and `buildSunSSBChart(currentYear)` in [src/script.js](../src/script.js) — the planet vectors come from the model's own N-body element chain (`@essrt/physics/planets/keplerian-chain`), the same path that renders the planets.
+with `M_b_SYSTEM` the planet+moons DE440 masses and the chart axes fixed to the theoretical maximum excursion above — the chart computes the same Σ a_b · M_b / M_Sun bound for its scale, <!--v:sunSsbMaxExcursionSolarRadii-->2.17<!--/v--> R☉ in-plane, so it never re-zooms as the window slides. The current-position marker passes inside the Sun's body roughly every 20 years during Jupiter-Saturn cancellation events (e.g., around 1990, 2002, 2017, 2030). Source of truth: `computeSunSSBOffset(year)` and `buildSunSSBChart(currentYear)` in [src/script.js](../src/script.js) — the planet vectors come from the model's own N-body element chain (`@essrt/physics/planets/keplerian-chain`), the same path that renders the planets.
 
 ## Practical Use
 
