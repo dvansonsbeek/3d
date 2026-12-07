@@ -28,6 +28,11 @@
  *                    harmonics alone)
  *   flag sets      : all four · the four leave-one-out triples · the nested
  *                    cascade (bond · bond+hallstatt · bond+hallstatt+jose5)
+ *   full window    : every flag set with the shipped kicks, in-sample only;
+ *                    and (plan 54 §2.2) the four-harmonic set with each swing
+ *                    component set — none · the two kicks · the tone alone ·
+ *                    all three — the swing ablation doc 104 quotes, recorded
+ *                    instead of typed.
  *
  * The fitter is NOT edited (it is a token-hashed input of the governed ΔT fit;
  * an edit there is a by-hand re-close). Its stdout is the interface: the BEST
@@ -195,6 +200,27 @@ for (const fsOpt of FLAG_SETS) {
   console.log(`  full window    ${fsOpt.id.padEnd(22)} Espenak RMS ${r.train.espenak_rms_s.toFixed(2).padStart(6)} s · full-window RMS ${r.train.full_window_rms_s.toFixed(2).padStart(6)} s`);
 }
 
+// Plan 54 §2.2 — the swing ablation on the full window: the four-harmonic set with each swing
+// component set, in-sample only. Doc 104's claim that the episode is load-bearing as the two
+// impulse kicks and that the drive tone buys nothing reads these rows. `kicks_only` IS the shipped
+// set: the shipped fit runs without the tone column, so the tone ships at amplitude 0; `all_three`
+// records what the tone column buys when it is fitted jointly (measured 2026-12-07: the tone fits
+// at 168 s, the Espenak RMS moves 0.06 s, the full-window RMS worsens by 3.8 s — nothing bought).
+const FULL_WINDOW_SWINGS = [
+  { id: 'no_swing', components: [] },
+  { id: 'kicks_only', components: ['kick1', 'kick2'] },
+  { id: 'tone_only', components: ['tone'] },
+  { id: 'all_three', components: ['kick1', 'kick2', 'tone'] },
+];
+const ALL_FOUR = FLAG_SETS.find((f) => f.id === 'all_four');
+const fullWindowSwings = [];
+for (const sw of FULL_WINDOW_SWINGS) {
+  const r = runFitter(ALL_FOUR.flags, sw.components, null);
+  fullWindowSwings.push({ id: `${sw.id}:all_four`, swing: sw.id, swing_components: sw.components, flag_set: ALL_FOUR.id, flags: ALL_FOUR.flags,
+    train: r.train, amplitudes_s: r.amplitudes_s, at_cap: r.at_cap, intercept_s: r.intercept_s });
+  console.log(`  full window    all_four · swing ${sw.id.padEnd(11)} Espenak RMS ${r.train.espenak_rms_s.toFixed(2).padStart(6)} s · full-window RMS ${r.train.full_window_rms_s.toFixed(2).padStart(6)} s`);
+}
+
 /** The ladder (SWINGS × FLAG_SETS) trained on one window and scored on its complement. */
 function runLadder(train, tag) {
   const out = [];
@@ -339,12 +365,26 @@ const compareRows = (now, recorded, tag) => {
     console.log(`  ${same ? 'REPRODUCED' : 'DIVERGED  '} ${tag}${r.id}: recorded ${was === undefined ? '—' : was}, computed ${a}`);
   }
 };
+// The full-window rows carry no held-out block: compared on the two in-sample RMS the fitter prints
+// to 0.01 s (equality at that grain).
+const compareFullWindowRows = (now, recorded, tag) => {
+  const prevRows = new Map((recorded || []).map((r) => [r.id, r]));
+  for (const r of now) {
+    const p = prevRows.get(r.id);
+    const same = p && Math.abs(r.train.espenak_rms_s - p.train.espenak_rms_s) < 0.005
+      && Math.abs(r.train.full_window_rms_s - p.train.full_window_rms_s) < 0.005;
+    if (!same) diverged++;
+    console.log(`  ${same ? 'REPRODUCED' : 'DIVERGED  '} ${tag}${r.id}: recorded ${p ? `${p.train.espenak_rms_s} / ${p.train.full_window_rms_s}` : '—'}, computed ${r.train.espenak_rms_s} / ${r.train.full_window_rms_s}`);
+  }
+};
 if (fs.existsSync(OUT)) {
   const prev = JSON.parse(fs.readFileSync(OUT, 'utf8'));
   compareRows(rows, prev.ladder, '');
   for (const sp of SPLITS) compareRows(splits[sp.id].ladder, prev.splits && prev.splits[sp.id] && prev.splits[sp.id].ladder, `${sp.id}:`);
   compareRows(rollingRows, prev.rolling && prev.rolling.rows, 'rolling:');
   compareRows(capsLiftedRows, prev.caps_lifted && prev.caps_lifted.rows, 'caps-lifted:');
+  compareFullWindowRows(fullWindow, prev.full_window_in_sample && prev.full_window_in_sample.rows, 'full-window:');
+  compareFullWindowRows(fullWindowSwings, prev.full_window_swings && prev.full_window_swings.rows, 'full-window-swing:');
 } else {
   console.log('\n  (no record yet — nothing to compare)');
 }
@@ -364,7 +404,9 @@ const artifact = {
     + '`rolling` (plan 40 §2.1) carries the rolling-origin splits — for each cut year, trained on −720..cut and scored forward, '
     + 'and trained on cut..2017 and scored backward — for the four configurations of the record\'s table; `caps_lifted` '
     + '(plan 40 §2.3) the three main splits for the same four sets with the three harmonic caps lifted, run on a temporary '
-    + 'copy of the fitter (the fitter itself untouched).',
+    + 'copy of the fitter (the fitter itself untouched). `full_window_swings` (plan 54 §2.2) the four-harmonic set on the '
+    + 'full window with each swing component set — none, the two kicks (the shipped set), the tone alone, all three — the '
+    + 'swing ablation doc 104 quotes, in-sample only.',
   training_window: TRAIN,
   held_out_window: { year_start: win.year_start, year_end: win.year_end, step_yr: TRAIN.step_yr, n: win.n },
   summary: summaries,
@@ -375,6 +417,11 @@ const artifact = {
   full_window_in_sample: {
     _note: 'the same configurations fitted on the fitter\'s own full window (−720..2017): in-sample closure only, no held-out block; the shipped set is all_four',
     rows: fullWindow,
+  },
+  full_window_swings: {
+    _note: 'plan 54 §2.2 — the four-harmonic set on the full window with each swing component set (in-sample closure only): no_swing (the harmonics alone), kicks_only (the shipped two impulse kicks), tone_only (the drive tone alone), all_three; the shipped fit runs without the tone column (the tone ships at amplitude 0), all_three records what that column buys when fitted jointly',
+    swings: FULL_WINDOW_SWINGS,
+    rows: fullWindowSwings,
   },
   inputs: buildInputsBlock('node tools/verify/dt-stack-withheld-era.js --write', INPUT_FILES),
 };

@@ -1866,6 +1866,10 @@ export const VALUES = {
             const S = () => wh().summary.shipped_kicks;
             const row = (swing, flagSet) => wh().ladder.find((r) => r.swing === swing && r.flag_set === flagSet);
             const fw = (flagSet) => wh().full_window_in_sample.rows.find((r) => r.flag_set === flagSet);
+            // Plan 54 §2.2: the swing ablation on the full window (the four-harmonic set with each swing component set).
+            const fws = (swing) => wh().full_window_swings.rows.find((r) => r.swing === swing);
+            const SWING_LABEL = { no_swing: 'no swing columns (the four harmonics alone)', kicks_only: 'the two impulse kicks only (the shipped set)',
+              tone_only: 'the drive tone only', all_three: 'the two kicks and the drive tone' };
             const LABEL = { without_bond: 'without Bond', without_hallstatt: 'without Hallstatt', without_jose5: 'without Jose5', without_jose4: 'without Jose4',
               bond_only: 'Bond alone', bond_hallstatt: 'Bond and Hallstatt', bond_hallstatt_jose5: 'Bond, Hallstatt and Jose5' };
             const reduced = () => wh().ladder.filter((r) => r.swing === 'shipped_kicks' && r.kind !== 'full');
@@ -1899,6 +1903,13 @@ export const VALUES = {
                 [`dtStackFullWindowEspenakRms${K}Seconds`, { get: () => fw(fs).train.espenak_rms_s, render: (v) => Number(v).toFixed(2), unit: 's', note: `Espenak RMS of the ${fs === 'all_four' ? 'shipped four-harmonic set' : `${LABEL[fs] ?? fs} configuration`} fitted on the fitter's own full window (−720..2017), in-sample — data/dt-stack-withheld-era.json full_window_in_sample` }],
                 [`dtStackFullWindowRms${K}Seconds`, { get: () => fw(fs).train.full_window_rms_s, render: (v) => Number(v).toFixed(2), unit: 's', note: `full-window RMS (every anchor and the Espenak era) of the ${fs === 'all_four' ? 'shipped four-harmonic set' : `${LABEL[fs] ?? fs} configuration`} fitted on the fitter's own full window, in-sample` }],
               ]).filter(([k]) => k !== 'dtStackFullWindowEspenakRmsAllFourSeconds')),
+              // Plan 54 §2.2: the swing ablation doc 104 quotes — the four-harmonic set on the full window with each swing
+              // component set, RECORDED by the ladder (the typed pair had no artifact; the shipped fit runs without the tone
+              // column, so the tone ships at 0 — all_three records what that column buys when fitted jointly).
+              ...Object.fromEntries(Object.entries({ NoSwing: 'no_swing', KicksOnly: 'kicks_only', ToneOnly: 'tone_only', AllThree: 'all_three' }).flatMap(([K, sw]) => [
+                [`dtStackFullWindowEspenakRms${K}Seconds`, { get: () => fws(sw).train.espenak_rms_s, render: (v) => Number(v).toFixed(2), unit: 's', note: `Espenak 1650–2017 RMS of the four-harmonic set with ${SWING_LABEL[sw]} on the fitter's full window (in-sample closure, the withheld-era ladder's record)` }],
+                [`dtStackFullWindowRms${K}Seconds`, { get: () => fws(sw).train.full_window_rms_s, render: (v) => Number(v).toFixed(2), unit: 's', note: `full-window RMS (−720..2017) of the four-harmonic set with ${SWING_LABEL[sw]} (in-sample closure, the withheld-era ladder's record)` }],
+              ])),
               resonatorKickOneSeconds: { get: () => fw('all_four').amplitudes_s.res_kick1, render: (v) => Number(v).toFixed(2), unit: 's', note: 'the Core-mantle swing\'s first kick amplitude (the −1600 kick, sin coefficient) as the withheld-era record carries the shipped set; the full-precision value is FITTED_COEFFICIENTS.DT_RESONATOR.kick_coefficients_s[0].sin' },
               resonatorKickTwoSeconds: { get: () => fw('all_four').amplitudes_s.res_kick2, render: (v) => Number(v).toFixed(2), unit: 's', note: 'the Core-mantle swing\'s second kick amplitude (the +1600 kick, sin coefficient) as the withheld-era record carries the shipped set' },
               dtStackFullWindowEspenakRmsWithoutMaxSeconds: { get: () => Math.max(...loo.map((n) => fw(`without_${n.toLowerCase()}`).train.espenak_rms_s)), render: s1, unit: 's', note: 'the largest Espenak RMS among the four leave-one-out triples on the full window' },
