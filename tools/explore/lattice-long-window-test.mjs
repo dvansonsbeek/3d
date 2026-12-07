@@ -115,10 +115,9 @@ if ((LUNAR_ON || ASTEROIDS_ON || MEAN_ON) && (KV.integrator || 'wh').toLowerCase
 }
 const D2R = Math.PI / 180, DAY = 86400;
 const GM_S = TL.GM_SUN, GM_EM = P.GM_EM;
-// (plan 09 step 7e: the retired lattice's unit and node counts, and the "nearest 8H/N"
-// columns of the console summary, are gone — the summary prints the long-window means
-// against the chain's secular apsidal rates only. The run itself is unchanged: this
-// script is the recipe of the three N-body artifacts, so the edit re-stamps them.)
+// This script is the recipe of the three N-body artifacts (a token-hashed input of each):
+// a literal edit here re-stamps them, a comment does not. The console summary prints the
+// long-window means against the chain's secular apsidal rates.
 
 const names = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 const gmOf = (k) => (k === 'earth' ? GM_EM : GM_S / TL.massRatioDE440[k]);

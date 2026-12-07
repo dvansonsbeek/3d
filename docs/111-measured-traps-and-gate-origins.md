@@ -786,7 +786,7 @@ Antarctic glaciation and +2.0·10⁻⁵ after it; the deep obliquity's VALUE
 moves by degrees (its sensitivity, 450″ per 10⁻⁶ at 100 Ma, is the reason it
 is served as a band — §1.29).
 
-**Also measured:** the GIA channel's post-MPT line set scored R² −26 on the older LR04 windows and oscillated at ±7e-4 at random phase for the whole deep past; the Antarctic-only era read as more ice than today when the baseline was a window mean.
+**Also measured:** the GIA channel's post-MPT line set scored R² −26 on the older LR04 windows and oscillated at ±7e-4 at random phase for the whole deep past; the Antarctic-only era read as more ice than today when the baseline was a window mean. Plan 55's renderer (doc 113, written from the package's AST) met two traps of its own class: a trailing `//` comment belongs to the line it ends, not to the next declaration (it had become `NAVIGABLE_FUTURE_YEARS`'s doc line until the parser demanded an own-line comment), and a renderer comment that named a plan step was retired vocabulary on a presentation file (`check-vocabulary`'s plan-step label) — a generated doc inherits every word of the code it reads, so the code's comments are surfaces too.
 
 ### 1.31 A clock has ONE age axis — a third one hides from every gate that rides it
 

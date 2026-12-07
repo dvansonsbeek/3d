@@ -1811,9 +1811,17 @@ export const VALUES = {
                 tones: R.drive_tones.map((t) => ({ periodYears: t.period_yr, phiLockedRad: t.phi_locked_rad, ampSeconds: t.amp_s })),
               },
             });
+            // The record's raw_at_j2000_s is VERIFIED against the evaluator before it anchors the peak: before the
+            // first kick the raw displacement is 0 by construction, so the anchored value there is −raw(2000)
+            // exactly (the taper is 1). The record's deep_time_checks_s are NOT asserted — they describe the
+            // stage-1 variant and throw until the joint writer recomputes them (the TODO's rider).
+            const rawAtJ2000 = -cyc.swingDeltaTSecondsAt(R.kick_epochs_year[0] - 400);
+            if (Math.abs(rawAtJ2000 - R.raw_at_j2000_s) > 1e-9) {
+              throw new Error(`core-mantle-resonator-stage1.json raw_at_j2000_s ${R.raw_at_j2000_s} ≠ the shipped evaluator's ${rawAtJ2000} — the record is stale`);
+            }
             let peak = { seconds: 0, year: null };
             for (let y = -2000; y <= 2100; y++) {
-              const raw = cyc.swingDeltaTSecondsAt(y) + R.raw_at_j2000_s;
+              const raw = cyc.swingDeltaTSecondsAt(y) + rawAtJ2000;
               if (Math.abs(raw) > Math.abs(peak.seconds)) peak = { seconds: raw, year: y };
             }
             return peak;
