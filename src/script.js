@@ -113,14 +113,16 @@ async function fetchRepoBytes(repoPath) {
 
   <https://www.gnu.org/licenses/>
 
-  Interactive 3D simulation of the solar system modelled from a geo-heliocentric
-  frame of reference. Two engines: the planets ride an N-body Keplerian chain
-  derived from one cited J2000 state + DE440 masses (zero free parameters);
-  Earth's spin-and-time hierarchy rides the composed lunisolar precession
-  clock T_p(t) (the IAU p_A at J2000, scaled on the recession history) and the
-  N-body series' elements of date; the K-device scaffold the Earth frame is
-  placed over turns uniformly at recorded J2000 wheel periods (a pose, not a
-  law; the retired device's record is doc 109 §23).
+  Interactive 3D simulation of the solar system, rendered Earth-centred (the
+  physics is heliocentric; the Earth sits at the scene's origin). Two engines:
+  the planets ride an N-body Keplerian chain derived from one cited J2000
+  state + DE440 masses (zero free parameters); Earth's spin-and-time hierarchy
+  rides the composed lunisolar precession clock T_p(t) — the IAU p_A at J2000
+  scaled on the cited Earth–Moon history, the Laplace-plane regime factor and
+  the mean obliquity of date — and the N-body series' elements of date. The
+  Earth frame, the Sun and the Moon stack are placed from the engine every
+  frame (_applyEngineEarthFrame); the Earth's spin angle is the eclipse tier's
+  GMST on the model's own mean Sun.
   The canonical parameter accounting (two engines, three ledgers) is
   docs/20-constants-reference.md § Parameter Accounting.
 
