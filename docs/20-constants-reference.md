@@ -47,7 +47,11 @@ At Devonian (380 Ma) T_p ≈ <!--v:axialPrecAtDevonian-->21,244<!--/v--> yr; at 
 engines, and its numbers fall into three ledgers. No single "N free
 parameters" headline is published — the ledgers are the accounting. Other
 documents (and the simulator's About panel) should reference this section
-rather than carrying their own counts.
+rather than carrying their own counts. The ledgers list what the model takes
+in at J2000; how each input then MOVES — the AU on the solar-mass law, the
+Moon's distance on the cited history, the day, the year, the precession and
+ΔT of date — is [doc 113](113-model-of-date.md), the model of date, where
+these inputs appear as the leaves of the derivation graph.
 
 ### Ledger 1 — the orbital dynamics engine's inputs (the planets — cited, not fitted)
 

@@ -15,6 +15,12 @@ computes it (file:line) and its **live value**, written by
 runs (so a number here can never be stale; `npm run docs:tables` fails if
 it is). The acceptance test is external: a chain counts as understood when
 the owner reproduces its values in a spreadsheet from this page alone.
+This page is the per-quantity audit; **what moves with time, by which law,
+reading what** — every `…AtYear` / `…AtAge` function of the package, the
+edges between them, their windows and live values at fixed epochs, and the
+walk-throughs of the AU, the Moon's distance, the day, the year, the
+precession, the obliquity and ΔT of date — is [doc 113](113-model-of-date.md),
+written from the same source by its own renderer.
 
 Types: **A** long-term frequency/mean · **B** present-epoch
 rate · **C** window trend · **L** local law valid over a stated span.

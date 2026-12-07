@@ -24,7 +24,7 @@ their diffs), and the sections below give the intended reading order instead.
 
 ### Five documents, in order
 
-If you read nothing else: [00](00-readme.md) this index → [99](99-expanding-solar-system-resonance-theory.md) the theory → [110](110-calculation-map.md) every published quantity traced to its formula, code and live value → [20](20-constants-reference.md) the constants and their provenance → [111](111-measured-traps-and-gate-origins.md) the measured traps behind every rule. Developers add [40](40-architecture.md) and [41](41-scene-graph-hierarchy.md).
+If you read nothing else: [00](00-readme.md) this index → [99](99-expanding-solar-system-resonance-theory.md) the theory → [110](110-calculation-map.md) every published quantity traced to its formula, code and live value → [113](113-model-of-date.md) what moves with time, by which law, reading what → [20](20-constants-reference.md) the constants and their provenance → [111](111-measured-traps-and-gate-origins.md) the measured traps behind every rule. Developers add [40](40-architecture.md) and [41](41-scene-graph-hierarchy.md).
 
 ### Start here
 

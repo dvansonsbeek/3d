@@ -347,12 +347,12 @@ function blockMeasures() {
 const WALKTHROUGHS = [
   { title: 'The astronomical unit of date', root: 'meanAuAtAge', why: 'the J2000 AU scaled by the solar-mass law on the age — Driver 2' },
   { title: 'The Moon\'s distance of date', root: 'distanceMetresAtAge', why: 'the cited Earth–Moon history (Farhat et al. 2022, AstroGeo22) interpolated on the age — the surface\'s moonDistanceKmAtYear reads it through the one converter' },
-  { title: 'The day of date (LOD)', root: 'lodSecondsAtYear', why: 'the Earth\'s angular-momentum budget on the Moon\'s distance and the moment of inertia' },
-  { title: 'The tropical year of date', root: 'publishedTropicalYearSecondsAtYear', why: 'the sidereal year on the solar-mass law less the equinox\'s advance' },
-  { title: 'The precession period of date', root: 'publishedAxialPrecessionYearsAtYear', why: 'the composed lunisolar clock on the cited history — the falsification criterion\'s first leg' },
-  { title: 'The mean obliquity of date', root: 'meanObliquityCitedDegAtYear', why: 'the cited mean obliquity history, the cosine factor of the precession rate' },
-  { title: 'ΔT of date', root: 'frameworkDeltaTSecondsAtJD', why: 'TT − UT: the integral of the day\'s excess, the stack and the swing on top' },
-  { title: 'The Sun\'s mean longitude at an eclipse instant', root: 'sunMeanLongitudeDegAtJD', why: 'the eclipse tier\'s Sun of date on the TT instant' },
+  { title: 'The day of date (LOD)', root: 'lodSecondsAtYear', why: 'the Earth\'s angular-momentum budget on the Moon\'s distance and the moment of inertia (the J2000 identities and the day lengths: doc 110 chain 3)' },
+  { title: 'The tropical year of date', root: 'publishedTropicalYearSecondsAtYear', why: 'the sidereal year on the solar-mass law less the equinox\'s advance (the year lengths of date as one family: doc 110 chain 3)' },
+  { title: 'The precession period of date', root: 'publishedAxialPrecessionYearsAtYear', why: 'the composed lunisolar clock on the cited history — the falsification criterion\'s first leg (the Earth clock\'s formula and live values: doc 110 chain 2)' },
+  { title: 'The mean obliquity of date', root: 'meanObliquityCitedDegAtYear', why: 'the cited mean obliquity history, the cosine factor of the precession rate (the obliquity\'s readers and the hybrid: doc 110 chain 4)' },
+  { title: 'ΔT of date', root: 'frameworkDeltaTSecondsAtJD', why: 'TT − UT: the integral of the day\'s excess, the stack and the swing on top (the clock and the cardinal points: doc 110 chain 5; the swing: doc 104)' },
+  { title: 'The Sun\'s mean longitude at an eclipse instant', root: 'sunMeanLongitudeDegAtJD', why: 'the eclipse tier\'s Sun of date on the TT instant (the certified chain: doc 20 § Sun Longitude; the eclipse formula of date: doc 111 §1.46)' },
 ];
 function blockWalkthroughs() {
   const out = [];

@@ -396,7 +396,7 @@ the cited Earth–Moon history (Farhat et al. 2022, AstroGeo22) interpolated on 
 
 ### The day of date (LOD)
 
-the Earth's angular-momentum budget on the Moon's distance and the moment of inertia. Root `lodSecondsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
+the Earth's angular-momentum budget on the Moon's distance and the moment of inertia (the J2000 identities and the day lengths: doc 110 chain 3). Root `lodSecondsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
 
 - `lodSecondsAtYear(year)` — `model/surface.js:97` · year → age · The Layer-2 mean day of date — the tidal + GIA base the deep-time law · **86400 · 86399.763 · 86378.62**
   - `lodSecondsAtAge(t_Ma)` — `deltat/deep-time.cjs:97` · age · Layer 1/2 mean LOD: LOD = 2π·I(t) / (L_EM(t) − L_moon(t)). · null outside its span · **86400 · 84335.576 · 78260.329 · 60641.519 (via `meanLodSecondsAtAge`)**
@@ -408,7 +408,7 @@ the Earth's angular-momentum budget on the Moon's distance and the moment of ine
 
 ### The tropical year of date
 
-the sidereal year on the solar-mass law less the equinox's advance. Root `publishedTropicalYearSecondsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
+the sidereal year on the solar-mass law less the equinox's advance (the year lengths of date as one family: doc 110 chain 3). Root `publishedTropicalYearSecondsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
 
 - `publishedTropicalYearSecondsAtYear(year)` — `model/published-periods.js:24` · year → age · *no doc line* · **31,556,925.26 · 31,556,956 · 31,556,915.36 (via `tropicalYearSecondsAtYear`)**
   - `tropicalYearSecondsAtAge(t_Ma)` — `deltat/deep-time.cjs:193` · age · Tropical year of date, seconds — the sidereal year less the equinox's own motion over one year: one turn per the composed lunisolar precession period T_p(t), 1/ · **31,556,925.26 · 31,556,280.14 · 31,554,314.08 · 31,541,061.14 (via `meanTropicalYearSecondsAtAge`)**
@@ -423,7 +423,7 @@ the sidereal year on the solar-mass law less the equinox's advance. Root `publis
 
 ### The precession period of date
 
-the composed lunisolar clock on the cited history — the falsification criterion's first leg. Root `publishedAxialPrecessionYearsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
+the composed lunisolar clock on the cited history — the falsification criterion's first leg (the Earth clock's formula and live values: doc 110 chain 2). Root `publishedAxialPrecessionYearsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
 
 - `publishedAxialPrecessionYearsAtYear(year)` — `model/published-periods.js:18` · year → age · *no doc line* · **25771.576 · 26459.781 · 25786.172 (via `axialPrecessionYearsAtYear`)**
   - `axialPrecessionYearsAtYear(y)` — `earth/year-lengths.cjs:129` · year · Axial precession period of date (equinox regression beat), JULIAN years. · **25771.576 · 26459.781 · 25786.172**
@@ -445,7 +445,7 @@ the composed lunisolar clock on the cited history — the falsification criterio
 
 ### The mean obliquity of date
 
-the cited mean obliquity history, the cosine factor of the precession rate. Root `meanObliquityCitedDegAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
+the cited mean obliquity history, the cosine factor of the precession rate (the obliquity's readers and the hybrid: doc 110 chain 4). Root `meanObliquityCitedDegAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
 
 - `meanObliquityCitedDegAtYear(year)` — `model/surface.js:144` · year → age · THE CITED MEAN OBLIQUITY OF DATE ε̄(t), degrees — Farhat et al. · **23.2545 · 23.254468 · 23.251859**
   - `meanObliquityCitedDegAtAge` — injected, filled by `meanObliquityDegAtAge`
@@ -453,14 +453,14 @@ the cited mean obliquity history, the cosine factor of the precession rate. Root
 
 ### ΔT of date
 
-TT − UT: the integral of the day's excess, the stack and the swing on top. Root `frameworkDeltaTSecondsAtJD`; values at the JD 2451545.0 (J2000) · 1356182.5 (−1000 CE), an age-function's values at the ages.
+TT − UT: the integral of the day's excess, the stack and the swing on top (the clock and the cardinal points: doc 110 chain 5; the swing: doc 104). Root `frameworkDeltaTSecondsAtJD`; values at the JD 2451545.0 (J2000) · 1356182.5 (−1000 CE), an age-function's values at the ages.
 
 - `frameworkDeltaTSecondsAtJD(jd)` — `model/lunar-theory.js:220` · JD → age · *no doc line* · **-0.0011180587 · 25482.991 (via `deltaTSecondsAtJD`)**
   - `meanDeltaTSecondsAtAge(tMa)` — `deltat/deep-time-chain.js:404` · age · ΔT in SI seconds at age tMa, RELATIVE TO J2000 (0 at tMa = 0); the raw Simpson integral plus the post-integration terms the flags switch, added one by one in th · **0 · 39,975,035,658,000 · 632,173,295,780,000 · 19,367,434,322,000,000** · (also defined in `model/delta-t.js:18`)
 
 ### The Sun's mean longitude at an eclipse instant
 
-the eclipse tier's Sun of date on the TT instant. Root `sunMeanLongitudeDegAtJD`; values at the JD 2451545.0 (J2000) · 1356182.5 (−1000 CE), an age-function's values at the ages.
+the eclipse tier's Sun of date on the TT instant (the certified chain: doc 20 § Sun Longitude; the eclipse formula of date: doc 111 §1.46). Root `sunMeanLongitudeDegAtJD`; values at the JD 2451545.0 (J2000) · 1356182.5 (−1000 CE), an age-function's values at the ages.
 
 - `sunMeanLongitudeDegAtJD(jdUT)` — `eclipse/besselian.cjs:142` · JD · the mean Sun's tropical longitude at the UT JD — read at the ENGINE year of the instant (deps.yearFromJD) · ***not exposed by name***
 <!-- /generated:doc113-walkthroughs -->
