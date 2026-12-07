@@ -96,6 +96,9 @@ function valuesFor(d) {
 const DOC = join(ROOT, 'docs/113-model-of-date.md');
 const SRC = join(ROOT, 'packages', 'physics', 'src');
 const NAME_RE = /(AtYear|AtAge|AtJD|OfDate)$/;
+// The ratchet (plan 56): the count of of-date functions WITHOUT a doc line may only fall; `--check`
+// fails above it. 0 — every of-date function carries its law in one sentence.
+const NO_DOC_LINE_RATCHET = 0;
 const BRIDGE_RE = /\b(yearToTMa|tMaToYear|jdToDecimalYear|engineYearFromJDUT|jdUTToPositionYear)\b/;
 
 // ── The tiers: the document's order is the model's. A file with of-date functions and no tier
@@ -157,30 +160,42 @@ for (const abs of listFiles(SRC)) {
    *  line comments, ending within two lines before `start`; null when neither exists. */
   const docBefore = (start) => {
     const before = comments.filter((c) => c.end <= start).sort((a, b) => b.end - a.end);
-    if (!before.length) return null;
-    const c = before[0];
-    const gap = text.slice(c.end, start);
-    if (/[^\s(),{}[\]=:;]/.test(gap) || (gap.match(/\n/g) || []).length > 2) return null;
-    if (c.type === 'Block') {
-      // the prose BEFORE the first tag, joined, cut at the first sentence end past 40 characters (or 160)
-      const lines = c.value.split('\n').map((l) => l.replace(/^\s*\*+\s?/, '').trim());
-      const prose = [];
-      for (const l of lines) { if (l.startsWith('@')) break; if (l) prose.push(l); }
-      if (!prose.length) return null;
-      const joined = prose.join(' ');
-      const stop = joined.indexOf('. ', 40);
-      return (stop > 0 && stop < 160 ? joined.slice(0, stop + 1) : joined.slice(0, 160)).trim();
-    }
-    // a run of line comments on their OWN lines (a trailing comment belongs to the line it ends): walk back while contiguous
     const ownLine = (d) => !/\S/.test(text.slice(text.lastIndexOf('\n', d.start) + 1, d.start));
-    if (!ownLine(c)) return null;
-    let first = c;
-    for (const d of before.slice(1)) { if (d.type !== 'Line') break; const g = text.slice(d.end, first.start); if (/\S/.test(g) || (g.match(/\n/g) || []).length > 1) break; first = d; }
-    return first.value.trim().replace(/^[-–—]\s*/, '') || null;
+    const contiguous = (c, anchor) => { const gap = text.slice(c.end, anchor); return !/[^\s(),{}[\]=:;]/.test(gap) && (gap.match(/\n/g) || []).length <= 2; };
+    const cut = (joined) => { const stop = joined.indexOf('. ', 40); return (stop > 0 && stop < 160 ? joined.slice(0, stop + 1) : joined.slice(0, 160)).trim(); };
+    let anchor = start;
+    for (let i = 0; i < before.length; i++) {
+      const c = before[i];
+      if (!contiguous(c, anchor)) return null;
+      if (c.type === 'Block') {
+        // the prose BEFORE the first tag; failing that, a @returns description (the code's words after the type);
+        // a tags-only block is skipped and the comment before it read instead (a `//` paragraph above a `/** @param */`)
+        const lines = c.value.split('\n').map((l) => l.replace(/^\s*\*+\s?/, '').trim());
+        const prose = [];
+        for (const l of lines) { if (l.startsWith('@')) break; if (l) prose.push(l); }
+        if (prose.length) return cut(prose.join(' '));
+        const ret = c.value.match(/@returns?\s+(?:\{[^}]*\}\s*)?([^@*]+)/);
+        if (ret && /[a-zA-Z]{3}/.test(ret[1])) return cut(ret[1].replace(/\s+/g, ' ').trim());
+        anchor = c.start;
+        continue;
+      }
+      // a run of line comments on their OWN lines (a trailing comment belongs to the line it ends): walk back while contiguous
+      if (!ownLine(c)) return null;
+      let first = c;
+      for (const d of before.slice(i + 1)) { if (d.type !== 'Line' || !ownLine(d)) break; const g = text.slice(d.end, first.start); if (/\S/.test(g) || (g.match(/\n/g) || []).length > 1) break; first = d; }
+      return first.value.trim().replace(/^[-–—]\s*/, '') || null;
+    }
+    return null;
   };
   const isFn = (n) => n && (n.type === 'FunctionExpression' || n.type === 'ArrowFunctionExpression' || n.type === 'FunctionDeclaration');
   const define = (name, fn, declStart, kind) => {
-    if (!NAME_RE.test(name)) return;
+    if (!NAME_RE.test(name) || /^assemble/.test(name)) return;   // a slice assembler is not a quantity
+    // a PASS-THROUGH — an arrow whose whole body is one call to the SAME name on another object — is an
+    // alias (the published surface re-exposing a channel), not a second home
+    if (fn.type === 'ArrowFunctionExpression' && fn.body.type === 'CallExpression' && terminalName(fn.body.callee) === name) {
+      aliases.push({ name, target: text.slice(fn.body.callee.start, fn.body.callee.end), file: rel, line: lineAt(fn.start) });
+      return;
+    }
     const reads = new Set();
     walk(fn.body, (n) => {
       if (n.type === 'Identifier' && NAME_RE.test(n.name) && n.name !== name) reads.add(n.name);
@@ -396,7 +411,15 @@ const BLOCKS = {
   'doc113-measures': blockMeasures,
 };
 
-if (process.argv.includes('--report')) { console.log(blockMeasures()); process.exit(0); }
+if (process.argv.includes('--report')) {
+  console.log(blockMeasures());
+  if (noDoc.length) console.log(`\nwithout a doc line (${noDoc.length}; ratchet ${NO_DOC_LINE_RATCHET}):\n  ${noDoc.map((d) => `${d.file}:${d.line} ${d.name}`).join('\n  ')}`);
+  process.exit(0);
+}
+if (noDoc.length > NO_DOC_LINE_RATCHET) {
+  console.error(`FAIL — ${noDoc.length} of-date function(s) without a doc line (ratchet ${NO_DOC_LINE_RATCHET}): ${noDoc.map((d) => `${d.file}:${d.line} ${d.name}`).join(', ')}`);
+  process.exit(1);
+}
 await buildEvaluators();
 const write = process.argv.includes('--write');
 let doc = readFileSync(DOC, 'utf8');

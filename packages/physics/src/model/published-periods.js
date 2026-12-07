@@ -14,13 +14,13 @@ export function assemblePublishedPeriods(ctx) {
   // beyond (S5: on the derived J2000 anchor, so the two faces agree at
   // 25,771.4 at J2000 and the deep tail is the same clock scaled; the
   // tidal-chain year). Shared by `epoch` and `lunisolar`.
-  /** @param {number} year @returns {number} */
+  /** The published axial precession period of date, years: the deep-time chain's T_p(t) on the engine year through the one converter; the certified J2000 period where the chain refuses (beyond the cited history). @param {number} year @returns {number} */
   const publishedAxialPrecessionYearsAtYear = (year) => {
     if (Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS) return yearLengthsM.axialPrecessionYearsAtYear(year);
     const p = deepLod.lunisolarPrecessionPeriodYearsAtAge(yearToTMa(year));
     return p === null ? certifiedAxialPrecessionJ2000Years() : p;
   };
-  /** @param {number} year @returns {number} */
+  /** The published tropical year of date, seconds: the deep-time chain's tropical year on the engine year through the one converter — the one-family year lengths' tropical member. @param {number} year @returns {number} */
   const publishedTropicalYearSecondsAtYear = (year) => {
     if (Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS) return yearLengthsM.tropicalYearSecondsAtYear(year);
     return deepLod.tropicalYearSecondsAtAge(yearToTMa(year));

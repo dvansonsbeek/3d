@@ -111,7 +111,7 @@ function createDeepTimeLod(deps) {
            (lEmAt(t_Ma) - K.mMoonAloneKg * Math.sqrt(K.gmEmM3PerS2 * a) * K.eFactorMoon);
   }
 
-  /** @param {number} t_Ma @returns {number|null} */
+  /** The same mean day of date in hours. @param {number} t_Ma @returns {number|null} */
   function lodHoursAtAge(t_Ma) {
     const s = lodSecondsAtAge(t_Ma);
     return (s === null) ? null : s / 3600;
@@ -203,7 +203,7 @@ function createDeepTimeLod(deps) {
     return 1 / (1 / sidSec + rate / (1296000 * 365.25 * 86400));
   }
 
-  /** @param {number} t_Ma @returns {number|null} */
+  /** The tropical year of date in SI days (86,400 s), null where the year is. @param {number} t_Ma @returns {number|null} */
   function tropicalYearDaysAtAge(t_Ma) {
     const seconds = tropicalYearSecondsAtAge(t_Ma);
     return seconds === null ? null : seconds / 86400;

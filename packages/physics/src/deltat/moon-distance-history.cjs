@@ -105,7 +105,9 @@ function createMoonDistanceHistory(deps) {
       + (-6 * s2 + 6 * s) * r[i + 1] + (3 * s2 - 2 * s) * h * m[i + 1]) / h;
   }
   return {
+    /** The Moon's distance of date, metres: today's distance × the cited ratio a(t)/a₀ (AstroGeo22, Farhat et al. 2022 — a monotone cubic Hermite interpolant of the table), null beyond the history's span. */
     distanceMetresAtAge: (tMa) => { const q = ratioAtAge(tMa); return q === null ? null : aNow * q; },
+    /** Its slope, metres per Myr — the tidal term of the LOD-rate decomposition. */
     slopeMetresPerMaAtAge: (tMa) => { const q = ratioSlopePerMaAtAge(tMa); return q === null ? null : aNow * q; },
     ratioAtAge,
     spanMa,

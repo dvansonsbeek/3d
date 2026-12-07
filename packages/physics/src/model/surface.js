@@ -99,7 +99,9 @@ export function assembleSurface(ctx) {
       // the registry's lodRealPhysical): the kinematic day + the ecliptic term
       // + the calibrated ΔT cycle stack. 86,400.001780 s at J2000.
       lodRealSecondsAtYear: /** @param {number} year @returns {number} */ (year) => lodRealSeconds(year),
+      // The Earth's moment-of-inertia factor α(t) of date (the ice/GIA history), on the engine year through the one converter.
       alphaAtYear: /** @param {number} year @returns {number} */ (year) => earthMoiFactorAtAge(yearToTMa(year)),
+      // The Moon's mean distance of date, km — the cited Earth–Moon history (AstroGeo22) on the engine year; NaN beyond its span.
       moonDistanceKmAtYear: /** @param {number} year @returns {number} */ (year) => moonDistanceKmAtYearOrNaN(year),
       // D6: OF-DATE — mass-loss law / the banked planetary λ̇ ratio
       // (identical at J2000 where the ratio ≡ 1 by construction)
@@ -311,6 +313,7 @@ export function assembleSurface(ctx) {
     // the single surface the panel, charts, API and website consume.
     yearLengths: yearLengthsM,
     moon: Object.freeze({
+      // The same distance of date under the Moon's own key — the cited history on the engine year; NaN beyond its span.
       distanceKmAtYear: /** @param {number} year @returns {number} */ (year) => moonDistanceKmAtYearOrNaN(year),
       siderealMonthDaysAtYear: moonSiderealMonthDaysAt,
       synodicMonthDays: moonSynodicMonthDays,
@@ -344,7 +347,9 @@ export function assembleSurface(ctx) {
       // The apparent-position chain (truncated Meeus Ch. 47 series on
       // framework-native arguments). JD(UT) axis — UT→TT applied internally.
       lonDegAtJD: /** @param {number} jd @returns {number} */ (jd) => moonSeries.truncatedLonDeg(jd),
+      // The Moon's geocentric ecliptic latitude of date, degrees — the same truncated series' latitude terms, JD(UT).
       betaDegAtJD: /** @param {number} jd @returns {number} */ (jd) => moonSeries.truncatedBetaDeg(jd),
+      // The Moon's geocentric distance of date, km — the series' distance terms, JD(UT).
       distanceKmAtJD: /** @param {number} jd @returns {number} */ (jd) => moonSeries.truncatedDistanceKm(jd),
       // THE GENERATOR'S HOOK (plan 25; tools/verify/lunar-cumulative-bank.js): the lunar tables'
       // coarse segment prefixes over ±limitYears — the bank's payload (plan 26 pickup: plus the
@@ -354,6 +359,7 @@ export function assembleSurface(ctx) {
       bankSeatStatus: () => ({ ...lunarSeatStatus(), sun: { meanLongitude: sunSeatStatus() } }),
     }),
     eclipse: Object.freeze({
+      // The Sun's geometric ecliptic longitude of date, degrees — the eclipse tier's certified Sun chain, JD(UT).
       sunLonDegAtJD: /** @param {number} jd @returns {number} */ (jd) => eclipseFinders.sunLonDegAt(jd),
       // The COMPLETED tier Sun (K8b follow-up, owner-approved injection):
       // the bare finder Sun minus the DERIVED planetary-completion table —

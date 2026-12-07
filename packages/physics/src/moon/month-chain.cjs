@@ -91,7 +91,7 @@ function createMoonMonthChain({ constants, fns }) {
   if (typeof distanceMetresAtAge !== 'function') throw new Error('month-chain: fns.distanceMetresAtAge (the cited distance history) is required');
   void aMoonNowMetres;
 
-  /** @param {number} tMa @returns {number|null} */
+  /** The Moon's distance of date in km — the cited history (fns.distanceMetresAtAge) / 1000, null beyond its span. @param {number} tMa @returns {number|null} */
   function distanceKmAtAge(tMa) {
     const m = distanceMetresAtAge(tMa);
     return m === null ? null : m / 1000;

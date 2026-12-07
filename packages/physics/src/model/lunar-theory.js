@@ -94,12 +94,12 @@ export function assembleLunarTheory(ctx) {
   const mcJupiter = (a, b) => chainCycles.cyclesBetween(jupiterPeriodFn, a, b);
   /** The Moon's sidereal (star-referenced) orbits — the series' A3 argument. @param {number} a @param {number} b @returns {number|null} */
   const mcSidereal = (a, b) => chainCycles.cyclesBetween(siderealMonthPeriodFn, a, b);
-  /** @param {number} a @param {number} b @returns {number|null} */
+  /** The Moon's apsidal cycles between two instants — tropical minus anomalistic months of date (the perigee's turns, as the series' argument on the chain's own periods). @param {number} a @param {number} b @returns {number|null} */
   const mcApsidalOfDate = (a, b) => {
     const t = mcTropical(a, b), n = mcAnomalistic(a, b);
     return (t === null || n === null) ? null : t - n;
   };
-  /** @param {number} a @param {number} b @returns {number|null} */
+  /** The Moon's nodal cycles between two instants — draconic minus tropical months of date (the node's regression, as the series' argument). @param {number} a @param {number} b @returns {number|null} */
   const mcNodalOfDate = (a, b) => {
     const dr = mcDraconic(a, b), t = mcTropical(a, b);
     return (dr === null || t === null) ? null : dr - t;
@@ -216,7 +216,7 @@ export function assembleLunarTheory(ctx) {
   // age; the fitted era corrections the chain adds (the Bond/Hallstatt/Jose cycles, the
   // resonator) were fitted on the civil calendar year of the UT count (the ΔT records' own
   // axis) and keep it — the two agree to 8 ms at −3000 and part at depth (11 days at −1 Myr).
-  /** @param {number} jd @returns {number} */
+  /** ΔT of date on a UT Julian Day, seconds: the anchor plus the chain's ΔT with its TWO ages named — the raw integral on the TT age, the fitted era corrections on the civil UT year — the UT→TT bridge solved on the instant; the civil-year reading where the bridge refuses. @param {number} jd @returns {number} */
   const frameworkDeltaTSecondsAtJD = (jd) => {
     const dT = deepCalendar.deltaTSecondsAtJdUT(jd);
     if (dT !== null && Number.isFinite(dT)) return dT;

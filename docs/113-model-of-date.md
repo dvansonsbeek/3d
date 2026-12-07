@@ -24,8 +24,8 @@ Every read runs on one of three axes, and a label is not an age (doc 111 §1.36�
 
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `jdAtYear(year)` | `phase/deep-calendar.cjs:304` | year | — | *— no doc line —* | null outside its span | *not exposed by name* |
-| `yearAtJD(jd)` | `phase/deep-calendar.cjs:322` | JD | — | *— no doc line —* | null outside its span | *not exposed by name* |
+| `jdAtYear(year)` | `phase/deep-calendar.cjs:304` | year | — | the Julian Day of a year of date | null outside its span | *not exposed by name* |
+| `yearAtJD(jd)` | `phase/deep-calendar.cjs:322` | JD | — | the year of date — the exact inverse of jdAtYear | null outside its span | *not exposed by name* |
 
 The bridges: 19 year- or JD-functions read an age-function through the one converter (`yearToTMa` / `tMaToYear`, the age in Myr before J2000 = 2000.0 — §1.53); each is marked "→ age (bridged)" in its tier's table. Crossings WITHOUT the converter: 0.
 <!-- /generated:doc113-time-axis -->
@@ -38,15 +38,15 @@ Two cited histories drive everything deep. The **solar-mass history** (the Sun's
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
 | `planetaryRelAtYear(year)` | `earth/sidereal-year-channel.cjs:75` | year | — | The planetary λ̇ ratio to J2000 (1 outside the banked span). | — | 1 · 1 · 1.0000001 |
-| `meanObliquityDegAtAge(tMa)` | `earth/mean-obliquity-history.cjs:77` | age | — | *— no doc line —* | null outside its span | 23.2545 · 22.997325 · 22.217694 · 19.730431 (via `meanObliquityCitedDegAtAge`) |
+| `meanObliquityDegAtAge(tMa)` | `earth/mean-obliquity-history.cjs:77` | age | — | the cited mean obliquity, degrees | null outside its span | 23.2545 · 22.997325 · 22.217694 · 19.730431 (via `meanObliquityCitedDegAtAge`) |
 | `siderealYearSecondsAtYear(year)` | `earth/sidereal-year-channel.cjs:77` | year | — | The sidereal year of date, SI seconds. @param {number} year | — | 31,558,149.76 · 31,558,148.66 · 31,558,139.18 |
 | `cosRatioAtAge(tMa)` | `earth/mean-obliquity-history.cjs:87` | age | `meanObliquityDegAtAge` | cos ε̄(t)/cos ε̄(0) — the factor the precession RATE of date carries on the precession constant. | — | *not exposed by name* |
-| `ratioAtAge(tMa)` | `deltat/moon-distance-history.cjs:90` | age | — | *— no doc line —* | null outside its span | *not exposed by name* |
+| `ratioAtAge(tMa)` | `deltat/moon-distance-history.cjs:90` | age | — | the ratio a(t)/a₀ | null outside its span | *not exposed by name* |
 | `lodSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:97` | age | `moiFactorAtAge ⇐ earthMoiFactorAtAge`, `moonDistanceMetresAtAge ⇐ distanceMetresAtAge` | Layer 1/2 mean LOD: LOD = 2π·I(t) / (L_EM(t) − L_moon(t)). | null outside its span | 86400 · 84335.576 · 78260.329 · 60641.519 (via `meanLodSecondsAtAge`) |
-| `ratioSlopePerMaAtAge(tMa)` | `deltat/moon-distance-history.cjs:99` | age | — | *— no doc line —* | null outside its span | *not exposed by name* |
-| `distanceMetresAtAge(tMa)` | `deltat/moon-distance-history.cjs:108` | age | `ratioAtAge` | *— no doc line —* | — | 384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`) |
-| `slopeMetresPerMaAtAge(tMa)` | `deltat/moon-distance-history.cjs:109` | age | `ratioSlopePerMaAtAge` | *— no doc line —* | — | *not exposed by name* |
-| `lodHoursAtAge(t_Ma)` | `deltat/deep-time.cjs:115` | age | `lodSecondsAtAge` | *— no doc line —* | — | 24 · 23.426549 · 21.73898 · 16.844866 (via `meanLodHoursAtAge`) |
+| `ratioSlopePerMaAtAge(tMa)` | `deltat/moon-distance-history.cjs:99` | age | — | d(ratio)/dt, per Ma | null outside its span | *not exposed by name* |
+| `distanceMetresAtAge(tMa)` | `deltat/moon-distance-history.cjs:109` | age | `ratioAtAge` | The Moon's distance of date, metres: today's distance × the cited ratio a(t)/a₀ (AstroGeo22, Farhat et al. | — | 384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`) |
+| `slopeMetresPerMaAtAge(tMa)` | `deltat/moon-distance-history.cjs:111` | age | `ratioSlopePerMaAtAge` | Its slope, metres per Myr — the tidal term of the LOD-rate decomposition. | — | *not exposed by name* |
+| `lodHoursAtAge(t_Ma)` | `deltat/deep-time.cjs:115` | age | `lodSecondsAtAge` | The same mean day of date in hours. @param {number} t_Ma @returns {number\|null} | — | 24 · 23.426549 · 21.73898 · 16.844866 (via `meanLodHoursAtAge`) |
 | `axialPrecessionYearsAtYear(y)` | `earth/year-lengths.cjs:129` | year | — | Axial precession period of date (equinox regression beat), JULIAN years. | — | 25771.576 · 26459.781 · 25786.172 |
 | `perihelionPrecessionYearsAtYear(y)` | `earth/year-lengths.cjs:131` | year | — | Perihelion (apsidal-vs-equinox) precession period of date, JULIAN years. | — | 20936.048 · 21990.845 · 22836.811 |
 | `inclinationPrecessionYearsAtYear(y)` | `earth/year-lengths.cjs:133` | year | — | Apsidal precession period of date vs the fixed stars, JULIAN years (hypersensitive: ±1 s ↔ ≈400 yr; the identifier keeps the historical "inclination" name). | — | 111581.38 · 130203.91 · 199661.53 |
@@ -59,29 +59,29 @@ Two cited histories drive everything deep. The **solar-mass history** (the Sun's
 | `earthMoiFactorAtAge(tMa)` | `deltat/deep-time-chain.js:182` | age | — | Exact-argument memo (pure dedupe, not a grid); the pin bypasses it. | — | 0.3306947 · 0.33069479 · 0.33069479 · 0.33069479 |
 | `j2RatioAtYear(year)` | `deltat/deep-time-chain.js:193` | year | — | J₂(t)/J₂₀ of the GIA channel at a calendar year — PURE in year. | — | 1 · 1.0001224 · 1.0000096 |
 | `tropicalYearSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:193` | age | `lodSecondsAtAge` | Tropical year of date, seconds — the sidereal year less the equinox's own motion over one year: one turn per the composed lunisolar precession period T_p(t), 1/ | — | 31,556,925.26 · 31,556,280.14 · 31,554,314.08 · 31,541,061.14 (via `meanTropicalYearSecondsAtAge`) |
-| `tropicalYearDaysAtAge(t_Ma)` | `deltat/deep-time.cjs:207` | age | `tropicalYearSecondsAtAge` | *— no doc line —* | — | 365.24219 · 365.23472 · 365.21197 · 365.05858 (via `meanTropicalYearDaysAtAge`) |
-| `yearInDaysAtAge(t_Ma)` | `deltat/deep-time.cjs:213` | age | `solarDaySecondsAtAge`, `tropicalYearSecondsAtAge` | *— no doc line —* | null outside its span | 365.24218 · 374.17518 · 403.19678 · 520.12319 (via `meanYearInDaysAtAge`) |
-| `iEarthAtAge(tMa)` | `deltat/deep-time-chain.js:219` | age | `earthMoiFactorAtAge` | *— no doc line —* | — | 80,343,051,296,000,000,000,000,000,000,000,000,000 · 80,343,074,123,000,000,000,000,000,000,000,000,000 · 80,343,074,123,000,000,000,000,000,000,000,000,000 · 80,343,074,123,000,000,000,000,000,000,000,000,000 |
+| `tropicalYearDaysAtAge(t_Ma)` | `deltat/deep-time.cjs:207` | age | `tropicalYearSecondsAtAge` | The tropical year of date in SI days (86,400 s), null where the year is. | — | 365.24219 · 365.23472 · 365.21197 · 365.05858 (via `meanTropicalYearDaysAtAge`) |
+| `yearInDaysAtAge(t_Ma)` | `deltat/deep-time.cjs:213` | age | `solarDaySecondsAtAge`, `tropicalYearSecondsAtAge` | tropical seconds / LOD(t) | null outside its span | 365.24218 · 374.17518 · 403.19678 · 520.12319 (via `meanYearInDaysAtAge`) |
+| `iEarthAtAge(tMa)` | `deltat/deep-time-chain.js:219` | age | `earthMoiFactorAtAge` | The Earth's moment of inertia of date, kg·m²: I(t) = α(t)·M_E·R_E² on the ice/GIA factor of date — what the LOD budget divides the angular momentum by. | — | 80,343,051,296,000,000,000,000,000,000,000,000,000 · 80,343,074,123,000,000,000,000,000,000,000,000,000 · 80,343,074,123,000,000,000,000,000,000,000,000,000 · 80,343,074,123,000,000,000,000,000,000,000,000,000 |
 | `solarDaySecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:229` | age | `eclipticLodCorrectionSecondsAtAge`, `lodSecondsAtAge` | The mean SOLAR day of date, seconds: the kinematic mean LOD plus the ecliptic missing-motion term below — the day the UT clock counts. | null outside its span | *not exposed by name* |
 | `eclipticLodCorrectionSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:248` | age | `lodSecondsAtAge`, `tropicalYearDaysAtAge` | The solar day's "ecliptic missing motion" correction, seconds: the mean solar day is counted against the Sun on the ECLIPTIC, whose plane turns on the invariabl | null outside its span | *not exposed by name* |
 | `deltaTRawIntegrandAtAge(tau)` | `deltat/deep-time.cjs:274` | age | `lodSecondsAtAge` | The raw ΔT integrand at an age: seconds of ΔT per Myr of TT. | — | *not exposed by name* |
 | `lunarRegimeFactorAtAge(tMa)` | `deltat/deep-time-chain.js:301` | age | `regimeFactorAtAge` | the Laplace-plane regime factor on the lunar term (built below, after the month chain | — | *not exposed by name* |
-| `lunarRegimeFactorAtAge(tMa)` | `deltat/deep-time-chain.js:312` | age | `regimeFactorAtAge` | *— no doc line —* | — | *not exposed by name* |
+| `lunarRegimeFactorAtAge(tMa)` | `deltat/deep-time-chain.js:312` | age | `regimeFactorAtAge` | The Laplace-plane regime factor R(t) of the lunar torque term — the coupled spin–orbit precession inside the Laplace radius, 1 at J2000 (ONE home earth/laplace- | — | *not exposed by name* |
 | `deltaTRawSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:321` | age | — | RAW ΔT integral relative to J2000 (0 at t = 0 by convention) — the cumulative table above plus the partial cell, WITHOUT the cycle corrections. | — | 0 · 39,975,035,658,000 · 632,173,295,780,000 · 19,367,434,322,000,000 (via `meanDeltaTSecondsAtAge`) |
-| `meanLodSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:330` | age | `lodSecondsAtAge` | *— no doc line —* | — | 86400 · 84335.576 · 78260.329 · 60641.519 |
-| `meanSiderealYearSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:332` | age | `siderealYearSecondsAtAge` | *— no doc line —* | — | 31,558,149.76 · 31,557,562.84 · 31,555,802.08 · 31,543,712.9 |
-| `meanLunisolarPrecessionPeriodYearsAtAge(tMa)` | `deltat/deep-time-chain.js:334` | age | `lunisolarPrecessionPeriodYearsAtAge` | *— no doc line —* | — | 25771.575 · 24601.555 · 21204.668 · 11889.146 |
+| `meanLodSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:330` | age | `lodSecondsAtAge` | The chain's name for the Layer-1/2 mean day of date (deepLod.lodSecondsAtAge): LOD = 2π·I(t)/(L_EM − L_Moon) on the cited history, null beyond its span. | — | 86400 · 84335.576 · 78260.329 · 60641.519 |
+| `meanSiderealYearSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:332` | age | `siderealYearSecondsAtAge` | The chain's name for the sidereal year of date (deepLod.siderealYearSecondsAtAge): the J2000 year on the solar-mass law. | — | 31,558,149.76 · 31,557,562.84 · 31,555,802.08 · 31,543,712.9 |
+| `meanLunisolarPrecessionPeriodYearsAtAge(tMa)` | `deltat/deep-time-chain.js:334` | age | `lunisolarPrecessionPeriodYearsAtAge` | The chain's name for the mean lunisolar precession period of date T_p(t) = 1,296,000/ψ̇(t) (deepLod.lunisolarPrecessionPeriodYearsAtAge), null beyond the histor | — | 25771.575 · 24601.555 · 21204.668 · 11889.146 |
 | `lodSecondsWithCorrectionsAtAge(t_Ma)` | `deltat/deep-time.cjs:348` | age | `lodSecondsAtAge` | Layer 3/4 LOD: tidal mean + the gated cycle δLOD sum. | null outside its span | 86399.998 · 84335.576 · 78260.329 · 60641.519 (via `meanLodSecondsWithCorrectionsAtAge`) |
-| `alphaOfDate(t)` | `earth/deep-orbital-history.cjs:359` | of date | — | *— no doc line —* | — | *not exposed by name* |
+| `alphaOfDate(t)` | `earth/deep-orbital-history.cjs:360` | of date | — | The precession constant of date α(t) the hybrid's integrator reads: the secular law × the solar-torque factor of e(t) × the ellipticity factor J₂(t)/J₂₀ — the t | — | *not exposed by name* |
 | `dLodDtDecompositionAtAge(t_Ma)` | `deltat/deep-time.cjs:366` | age | `lodSecondsAtAge`, `moiFactorAtAge ⇐ earthMoiFactorAtAge`, `moonDistanceMetresAtAge ⇐ distanceMetresAtAge`, `moonDistanceSlopeMetresPerMaAtAge ⇐ slopeMetresPerMaAtAge` | dLOD/dt driver decomposition, ms/century per channel. | null outside its span | {tidal, gia, stack, resonator, …} · {tidal, gia, stack, resonator, …} · {tidal, gia, stack, resonator, …} · {tidal, gia, stack, resonator, …} |
 | `meanDeltaTSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:404` | age | — | ΔT in SI seconds at age tMa, RELATIVE TO J2000 (0 at tMa = 0); the raw Simpson integral plus the post-integration terms the flags switch, added one by one in th | — | 0 · 39,975,035,658,000 · 632,173,295,780,000 · 19,367,434,322,000,000 |
-| `meanAuAtAge(tMa)` | `deltat/deep-time-chain.js:445` | age | `massLossScaledLinearAtAge` | *— no doc line —* | — | 149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63 |
-| `meanPlanetSemiMajorAxisAtAge(planetName, tMa)` | `deltat/deep-time-chain.js:448` | age | `massLossScaledLinearAtAge`, `meanAuAtAge` | *— no doc line —* | null outside its span | *needs (planetName, tMa)* |
-| `meanSiderealDayAtAge(tMa)` | `deltat/deep-time-chain.js:457` | age | `meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanSiderealYearSecondsAtAge` | *— no doc line —* | null outside its span | 86164.091 · 84110.786 · 78066.709 · 60525.152 |
+| `meanAuAtAge(tMa)` | `deltat/deep-time-chain.js:445` | age | `massLossScaledLinearAtAge` | The astronomical unit of date, km: the J2000 AU on the solar-mass law — Driver 2, a(t) = a₀·(1 − f·t) with f the cited mass-loss fraction per year (a ∝ 1/μ to f | — | 149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63 |
+| `meanPlanetSemiMajorAxisAtAge(planetName, tMa)` | `deltat/deep-time-chain.js:448` | age | `massLossScaledLinearAtAge`, `meanAuAtAge` | A planet's semi-major axis of date, km: its banked J2000 a/AU ratio times the AU on the same solar-mass law; Earth's is the AU of date; null for a planet withou | null outside its span | *needs (planetName, tMa)* |
+| `meanSiderealDayAtAge(tMa)` | `deltat/deep-time-chain.js:457` | age | `meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanSiderealYearSecondsAtAge` | The sidereal day of date, seconds: the sidereal year over its turns per year + 1 + 1/T_p — the stellar day with the equinox's regression projected in; null wher | null outside its span | 86164.091 · 84110.786 · 78066.709 · 60525.152 |
 | `meanStellarDayAtAge(tMa)` | `deltat/deep-time-chain.js:465` | age | `meanLodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | The browser's form: no projection of the precession offset. | null outside its span | 86164.099 · 84110.794 · 78066.718 · 60525.161 |
 | `meanStellarDayProjectedAtAge(tMa)` | `deltat/deep-time-chain.js:472` | age | `meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanSiderealDayAtAge`, `meanSiderealYearSecondsAtAge` | The Node twin's form: the precession offset projected onto the equator. | null outside its span | *not exposed by name* |
-| `meanPlanetOrbitalPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:552` | age | `driver2PeriodSecondsAtAge` | *— no doc line —* | — | *needs (tMa, periodJ2000Seconds)* |
-| `meanEarthPlanetSynodicPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:554` | age | `driver2PeriodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | *— no doc line —* | — | *needs (tMa, periodJ2000Seconds)* |
+| `meanPlanetOrbitalPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:552` | age | `driver2PeriodSecondsAtAge` | A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. | — | *needs (tMa, periodJ2000Seconds)* |
+| `meanEarthPlanetSynodicPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:554` | age | `driver2PeriodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | The Earth–planet synodic period of date: the planet's Driver-2 period and the sidereal year of date composed as 1/\|1/T_planet − 1/T_Earth\|. | — | *needs (tMa, periodJ2000Seconds)* |
 
 45 functions in 7 modules: `deltat/deep-time-chain.js`, `deltat/deep-time.cjs`, `deltat/moon-distance-history.cjs`, `earth/deep-orbital-history.cjs`, `earth/mean-obliquity-history.cjs`, `earth/sidereal-year-channel.cjs`, `earth/year-lengths.cjs`.
 <!-- /generated:doc113-tier-deep -->
@@ -94,16 +94,16 @@ The axial precession is the composed lunisolar rate ψ̇(t) = [ω(t)/ω₀]·p�
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
 | `computeEarthFrameOfDate(sample)` | `earth/frame-of-date.cjs:88` | of date | — | The Earth frame of date from a one-source sample, unit vectors in the J2000 ecliptic frame: `n` the ecliptic pole of date, `g` the equinox of date, `s` the spin | — | *not exposed by name* |
-| `lunarTorqueFactorAtAge(tMa)` | `earth/precession-composed.cjs:114` | age | `moonDistanceMetresAtAge ⇐ distanceMetresAtAge` | *— no doc line —* | — | *not exposed by name* |
+| `lunarTorqueFactorAtAge(tMa)` | `earth/precession-composed.cjs:114` | age | `moonDistanceMetresAtAge ⇐ distanceMetresAtAge` | The lunar torque's distance factor (a₀/a_M(t))³ on the cited Earth–Moon distance — the Moon's share of the precession constant grows as the Moon was closer; nul | — | *not exposed by name* |
 | `torqueTermAtAge(tMa)` | `earth/precession-composed.cjs:125` | age | `lunarTorqueFactorAtAge` | The torque term f_S + (1 − f_S)·(a₀/a_M)³·R — the bracket of the composed precession rate (deltat/deep-time.cjs; layer0 spells the SAME operations, the layer0 g | null outside its span | *not exposed by name* |
-| `obliquityFactorAtAge(tMa)` | `earth/precession-composed.cjs:135` | age | — | *— no doc line —* | — | 1 · 1.0019188 · 1.0076121 · 1.0245234 (via `precessionObliquityFactorAtAge`) |
+| `obliquityFactorAtAge(tMa)` | `earth/precession-composed.cjs:135` | age | — | The obliquity factor of the composed RATE, cos ε̄(t)/cos ε̄(0) on the cited mean obliquity history — 1 when no history is injected (the constant alone). | — | 1 · 1.0019188 · 1.0076121 · 1.0245234 (via `precessionObliquityFactorAtAge`) |
 | `torqueRateArcsecPerYrAtAge(tMa)` | `earth/precession-composed.cjs:140` | age | `lodSecondsAtAge`, `torqueTermAtAge` | THE PRECESSION CONSTANT OF DATE as a rate on the J2000 obliquity, ″/yr — [ω(t)/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M)³] = α(t)·cos ε̄₀. | null outside its span | *not exposed by name* |
-| `torquePeriodYearsAtAge(tMa)` | `earth/precession-composed.cjs:147` | age | `torqueRateArcsecPerYrAtAge` | *— no doc line —* | — | *not exposed by name* |
+| `torquePeriodYearsAtAge(tMa)` | `earth/precession-composed.cjs:147` | age | `torqueRateArcsecPerYrAtAge` | The torque period of date, years: 1,296,000 / the torque rate — the constant's scaling alone, before the obliquity factor makes it the rate. | — | *not exposed by name* |
 | `composedRateArcsecPerYrAtAge(tMa)` | `earth/precession-composed.cjs:155` | age | `obliquityFactorAtAge`, `torqueRateArcsecPerYrAtAge` | THE PRECESSION RATE OF DATE ψ̇(t), ″/yr — the constant × cos ε̄(t)/cos ε̄(0): the published rate (T_p(t) = 1,296,000/ψ̇, the obliquity beat, the tropical year o | null outside its span | *not exposed by name* |
-| `composedPeriodYearsAtAge(tMa)` | `earth/precession-composed.cjs:162` | age | `composedRateArcsecPerYrAtAge` | *— no doc line —* | — | *not exposed by name* |
+| `composedPeriodYearsAtAge(tMa)` | `earth/precession-composed.cjs:162` | age | `composedRateArcsecPerYrAtAge` | THE PRECESSION PERIOD OF DATE T_p(t), years: 1,296,000 / ψ̇(t) on the composed rate. | — | *not exposed by name* |
 | `composedRateRatioAtAge(tMa)` | `earth/precession-composed.cjs:171` | age | `composedRateArcsecPerYrAtAge` | ψ̇(t)/ψ̇₀ — the factor a consumer scales ITS OWN certified J2000 anchor by (since S5 p₀ and the hybrids' anchor are the same derived value, 25,771.4 yr; the rat | — | *not exposed by name* |
-| `composedRateArcsecPerYrAtYear(year)` | `earth/precession-composed.cjs:178` | year → age (bridged) | `composedRateArcsecPerYrAtAge` | *— no doc line —* | — | *not exposed by name* |
-| `composedPeriodYearsAtYear(year)` | `earth/precession-composed.cjs:179` | year → age (bridged) | `composedPeriodYearsAtAge` | *— no doc line —* | — | *not exposed by name* |
+| `composedRateArcsecPerYrAtYear(year)` | `earth/precession-composed.cjs:179` | year → age (bridged) | `composedRateArcsecPerYrAtAge` | The composed rate on the engine year, through the one converter (the age of the year). | — | *not exposed by name* |
+| `composedPeriodYearsAtYear(year)` | `earth/precession-composed.cjs:181` | year → age (bridged) | `composedPeriodYearsAtAge` | The composed period on the engine year, through the one converter. | — | *not exposed by name* |
 | `spinRatioAtAge(tMa)` | `earth/laplace-plane.cjs:207` | age | `lodSecondsAtAge` | ω(t)/ω₀ on the conservation LOD. @param {number} tMa @returns {number\|null} | — | *not exposed by name* |
 | `earthJ2AtAge(tMa)` | `earth/laplace-plane.cjs:212` | age | `spinRatioAtAge` | The hydrostatic oblateness of date J₂(t) = J₂₀ (ω/ω₀)². | — | *not exposed by name* |
 | `laplaceRadiusMetresAtAge(tMa)` | `earth/laplace-plane.cjs:217` | age | `spinRatioAtAge` | r_L(t), metres — r_L⁵ = J₂(t) R² a_p³ (M_E/M_S)(1 − e²)^{3/2}. | — | 53,606,524.12 · 54,127,606.05 · 55,770,749.16 · 61,761,113.55 (via `meanLaplaceRadiusMetresAtAge`) |
@@ -124,7 +124,7 @@ The axial precession is the composed lunisolar rate ψ̇(t) = [ω(t)/ω₀]·p�
 | `perigeeRateRadPerYrAtAge(tMa)` | `earth/laplace-plane.cjs:462` | age | `solarPerigeeRateAtAge` | The perigee's in-plane rate of date, rad/yr: the table's J₂ part + the LIVE solar term. | — | *not exposed by name* |
 | `perigeePeriodSecondsAtAge(tMa)` | `earth/laplace-plane.cjs:470` | age | `perigeeRateRadPerYrAtAge` | The lunar perigee's precession period of date, seconds (exact at the anchor). | null outside its span | *not exposed by name* |
 | `nodePeriodDirectSecondsAtAge(tMa)` | `earth/laplace-plane.cjs:478` | age | `coupledStateAtAge`, `nodeRateRadPerYrAtAge` | The node and perigee periods by the direct solve alone (the gate's table-vs-solve rows). | null outside its span | 586,956,115.93 · 595,040,595.09 · 625,535,166.85 · 767,391,500 (via `meanLunarNodePrecessionDirectAtAge`) |
-| `perigeePeriodDirectSecondsAtAge(tMa)` | `earth/laplace-plane.cjs:485` | age | `coupledStateAtAge`, `perigeeRateRadPerYrAtAge` | *— no doc line —* | null outside its span | 279,296,877.43 · 282,480,144.73 · 297,470,847.57 · 363,938,836.4 (via `meanLunarPerigeePrecessionDirectAtAge`) |
+| `perigeePeriodDirectSecondsAtAge(tMa)` | `earth/laplace-plane.cjs:485` | age | `coupledStateAtAge`, `perigeeRateRadPerYrAtAge` | The Moon's perigee precession period of date, seconds, from the DIRECT coupled spin–orbit solve: the J2000 apsidal period scaled by the ratio of the solved rate | null outside its span | 279,296,877.43 · 282,480,144.73 · 297,470,847.57 · 363,938,836.4 (via `meanLunarPerigeePrecessionDirectAtAge`) |
 
 32 functions in 3 modules: `earth/frame-of-date.cjs`, `earth/laplace-plane.cjs`, `earth/precession-composed.cjs`.
 <!-- /generated:doc113-tier-precession -->
@@ -144,9 +144,9 @@ The lunar months of date are the month chain on the Earth–Moon history and the
 <!-- generated:doc113-tier-moon -->
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `distanceKmAtAge(tMa)` | `moon/month-chain.cjs:95` | age | `distanceMetresAtAge` | *— no doc line —* | — | 384399.07 · 380602.04 · 368396.09 · 321185.74 (via `meanMoonDistanceAtAge`) |
-| `composeEclipticOfDate(lonDeg, latDeg, tiltAnchorDeg, tiltShape)` | `moon/plane-of-date.cjs:101` | of date | — | *— no doc line —* | — | *needs (lonDeg, latDeg, tiltAnchorDeg, tiltShape)* |
+| `distanceKmAtAge(tMa)` | `moon/month-chain.cjs:95` | age | `distanceMetresAtAge` | The Moon's distance of date in km — the cited history (fns.distanceMetresAtAge) / 1000, null beyond its span. | — | 384399.07 · 380602.04 · 368396.09 · 321185.74 (via `meanMoonDistanceAtAge`) |
 | `solarDeltaAKmAtAge(tMa, aApparentKm)` | `moon/month-chain.cjs:103` | age | `meanLodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | Solar Δa correction (km) for the Moon's apparent semi-major axis (doc 24). | null outside its span | *needs (tMa, aApparentKm)* |
+| `composeEclipticOfDate(lonDeg, latDeg, tiltAnchorDeg, tiltShape)` | `moon/plane-of-date.cjs:103` | of date | — | Compose the series' Laplace-frame longitude and latitude into the ecliptic of date by the exact rotation through the Moon's mean-plane tilt of date (ONE home; t | — | *needs (lonDeg, latDeg, tiltAnchorDeg, tiltShape)* |
 | `distanceCorrectedKmAtAge(tMa)` | `moon/month-chain.cjs:113` | age | `distanceKmAtAge`, `solarDeltaAKmAtAge` | Kepler-effective distance in km (a_apparent + solar Δa). | null outside its span | 384748.44 · 380939.71 · 368699.4 · 321390.72 (via `meanMoonDistanceCorrectedAtAge`) |
 | `rawAtAge(tMa, …)` | `moon/cassini-state.cjs:121` | age | `freeInclinationBandDegAtAge`, `freeInclinationDegAtAge`, `lunarNodePeriodSecondsAtAge ⇐ meanLunarNodePrecessionAtAge`, `moonDistanceMetresAtAge ⇐ distanceMetresAtAge` | The equation's four states at an age under a reading; null out of the histories. | null outside its span | *needs (tMa, …)* |
 | `siderealMonthSecondsAtAge(tMa)` | `moon/month-chain.cjs:122` | age | `distanceCorrectedKmAtAge` | Sidereal month in seconds (Kepler on the corrected a). | null outside its span | 2,360,591.56 · 2,325,626.19 · 2,214,441.35 · 1,802,210.62 (via `meanMoonSiderealMonthAtAge`) |
@@ -173,8 +173,8 @@ The planets ride the N-body Keplerian chain: one cited J2000 state and the DE440
 <!-- generated:doc113-tier-planets -->
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `massLossScaledLinearAtAge(tMa, valueJ2000, massLossFracPerYear)` | `planets/orbit-chain.cjs:24` | age | — | *— no doc line —* | — | *needs (tMa, valueJ2000, massLossFracPerYear)* |
-| `driver2PeriodSecondsAtAge(tMa, periodJ2000Seconds, massLossFracPerYear)` | `planets/orbit-chain.cjs:33` | age | — | *— no doc line —* | — | *needs (tMa, periodJ2000Seconds, massLossFracPerYear)* |
+| `massLossScaledLinearAtAge(tMa, valueJ2000, massLossFracPerYear)` | `planets/orbit-chain.cjs:26` | age | — | The solar-mass law on any heliocentric length: value(t) = value₀·(1 − f·t), f the cited mass-loss fraction per year and t the age in years — Driver 2's first-or | — | *needs (tMa, valueJ2000, massLossFracPerYear)* |
+| `driver2PeriodSecondsAtAge(tMa, periodJ2000Seconds, massLossFracPerYear)` | `planets/orbit-chain.cjs:37` | age | — | A heliocentric period on the same law: T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date (T² ∝ a³/μ with a ∝ 1/μ gives T ∝ 1/μ²). | — | *needs (tMa, periodJ2000Seconds, massLossFracPerYear)* |
 | `computePlanetElementsAtYear(year, planetChain, allChains)` | `planets/keplerian-chain.cjs:168` | year | — | Elements-of-date for one planet. | clamped to the domain | *needs (year, planetChain, allChains)* |
 | `obliquityDegAtYear(year)` | `planets/spin-channel.cjs:326` | year | — | obliquity to the planet's own orbit of date, degrees (angular-momentum sense: Venus ≈ 177°, Uranus ≈ 98°); null beyond ±10 Myr @param {number} year | null outside its span | *not exposed by name* |
 | `spinPrecessionRateArcsecPerYrAtYear(year)` | `planets/spin-channel.cjs:339` | year | `obliquityDegAtYear` | the pole's precession rate about the orbit normal of date, ″/yr — the spin equation's own rate, ψ̇ = −α cos ε(t), exact at the instant (the orbit plane's own pr | null outside its span | *not exposed by name* |
@@ -209,14 +209,14 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 | `heliocentricGalacticAtYear(star, sun, year)` | `sky/galactic-orbits.cjs:238` | year | `galactocentricPositionAtYear` | The heliocentric Galactic vector (pc) of a star at an engine year, in the inertial frame of today's Galactic axes (X toward the centre, Y l = 90°, Z north): the | — | *needs (star, sun, year)* |
 | `integratedStateAtYear(state0, epochYear, year, …)` | `sky/galactic-orbits.cjs:328` | year | — | A single body's integrated inertial position at a year from its epoch state, on the deterministic schedule (the nodes rebuilt from the epoch each call — the gat | — | *needs (state0, epochYear, year, …)* |
 | `sunHeightPcAtYear(year)` | `sky/galactic-orbits.cjs:342` | year | — | The Sun's height above the Galactic plane at an engine year (pc, north positive): the harmonic vertical motion of the model's potential from the J2000 state — z | — | *not exposed by name* |
-| `milkyWayLatitudeShiftDegAtYear(year)` | `sky/galactic-orbits.cjs:358` | year | `sunHeightPcAtYear` | *— no doc line —* | — | *not exposed by name* |
+| `milkyWayLatitudeShiftDegAtYear(year)` | `sky/galactic-orbits.cjs:358` | year | `sunHeightPcAtYear` | The Milky Way band's apparent Galactic-latitude shift of date, degrees: −atan(z☉(t) / 1,500 pc) — the Sun's height above the plane against the optical band's li | — | *not exposed by name* |
 
 6 functions in 2 modules: `sky/galactic-frame.cjs`, `sky/galactic-orbits.cjs`.
 <!-- /generated:doc113-tier-sky -->
 
 ## 9. The composed model — the slices in composition order
 
-`createModel()` runs these slices in dependency order on one shared context (plan 15); a quantity is found by its slice's file name. Each sub-table lists the slice's own of-date functions; a slice with none exposes J2000 constants or reads the earlier slices.
+`createModel()` runs these slices in dependency order on one shared context (plan 15); a quantity is found by its slice's file name. Each sub-table lists the slice's own of-date functions; a slice with none exposes J2000 constants or reads the earlier slices. One name below is defined twice on purpose and for now: the delta-t slice's `meanDeltaTSecondsAtAge` re-sums the chain's ΔT (the raw integral and the five fitted terms, always on) under the cardinal Newton solve's exact-argument memo — measured bit-identical to the chain's function at the default flags from 500 years to 2,460 Ma; the published `deltaTSecondsAtYear` is this value plus the anchor. It is one quantity in two homes, and the slice folds into the chain's function at the next cascade (the slice is a hashed input of every generator that runs on the model).
 
 <!-- generated:doc113-model-slices -->
 ### `derived-constants`
@@ -249,7 +249,7 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `meanDeltaTSecondsAtAge(tMa)` | `model/delta-t.js:18` | age | `deltaTRawSecondsAtAge` | *— no doc line —* | — | 0 · 39,975,035,658,000 · 632,173,295,780,000 · 19,367,434,322,000,000 |
+| `meanDeltaTSecondsAtAge(tMa)` | `model/delta-t.js:18` | age | `deltaTRawSecondsAtAge` | ΔT of date relative to J2000, seconds: the raw integral of the LOD history plus the five fitted terms (Bond, Hallstatt, Jose5, Jose4, the swing), always on — th | — | 0 · 39,975,035,658,000 · 632,173,295,780,000 · 19,367,434,322,000,000 |
 
 ### `planet-records`
 
@@ -261,9 +261,7 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 
 ### `planet-elements-of-date`
 
-| function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
-|---|---|---|---|---|---|---|
-| `assemblePlanetElementsOfDate(ctx)` | `model/planet-elements-of-date.js:13` | of date | `computePlanetElementsAtYear` | *— no doc line —* | — | *not exposed by name* |
+*No of-date function of its own (its quantities are J2000 constants or read the earlier slices).*
 
 ### `inv-plane-elements`
 
@@ -277,9 +275,9 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `mcApsidalOfDate(a, b)` | `model/lunar-theory.js:98` | of date | — | *— no doc line —* | — | *needs (a, b)* |
-| `mcNodalOfDate(a, b)` | `model/lunar-theory.js:103` | of date | — | *— no doc line —* | — | *needs (a, b)* |
-| `frameworkDeltaTSecondsAtJD(jd)` | `model/lunar-theory.js:220` | JD → age (bridged) | `meanDeltaTSecondsAtAge` | *— no doc line —* | — | -0.0011180587 · 25482.991 (via `deltaTSecondsAtJD`) |
+| `mcApsidalOfDate(a, b)` | `model/lunar-theory.js:98` | of date | — | The Moon's apsidal cycles between two instants — tropical minus anomalistic months of date (the perigee's turns, as the series' argument on the chain's own peri | — | *needs (a, b)* |
+| `mcNodalOfDate(a, b)` | `model/lunar-theory.js:103` | of date | — | The Moon's nodal cycles between two instants — draconic minus tropical months of date (the node's regression, as the series' argument). | — | *needs (a, b)* |
+| `frameworkDeltaTSecondsAtJD(jd)` | `model/lunar-theory.js:220` | JD → age (bridged) | `meanDeltaTSecondsAtAge` | ΔT of date on a UT Julian Day, seconds: the anchor plus the chain's ΔT with its TWO ages named — the raw integral on the TT age, the fitted era corrections on t | — | -0.0011180587 · 25482.991 (via `deltaTSecondsAtJD`) |
 
 ### `sun-mean-longitude` — fills a forward binding
 
@@ -293,8 +291,8 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `publishedAxialPrecessionYearsAtYear(year)` | `model/published-periods.js:18` | year → age (bridged) | `axialPrecessionYearsAtYear`, `lunisolarPrecessionPeriodYearsAtAge` | *— no doc line —* | — | 25771.576 · 26459.781 · 25786.172 (via `axialPrecessionYearsAtYear`) |
-| `publishedTropicalYearSecondsAtYear(year)` | `model/published-periods.js:24` | year → age (bridged) | `tropicalYearSecondsAtAge`, `tropicalYearSecondsAtYear ⇐ publishedTropicalYearSecondsAtYear` | *— no doc line —* | — | 31,556,925.26 · 31,556,956 · 31,556,915.36 (via `tropicalYearSecondsAtYear`) |
+| `publishedAxialPrecessionYearsAtYear(year)` | `model/published-periods.js:18` | year → age (bridged) | `axialPrecessionYearsAtYear`, `lunisolarPrecessionPeriodYearsAtAge` | The published axial precession period of date, years: the deep-time chain's T_p(t) on the engine year through the one converter; the certified J2000 period wher | — | 25771.576 · 26459.781 · 25786.172 (via `axialPrecessionYearsAtYear`) |
+| `publishedTropicalYearSecondsAtYear(year)` | `model/published-periods.js:24` | year → age (bridged) | `tropicalYearSecondsAtAge`, `tropicalYearSecondsAtYear ⇐ publishedTropicalYearSecondsAtYear` | The published tropical year of date, seconds: the deep-time chain's tropical year on the engine year through the one converter — the one-family year lengths' tr | — | 31,556,925.26 · 31,556,956 · 31,556,915.36 (via `tropicalYearSecondsAtYear`) |
 | `publishedSiderealYearSecondsAtYear(year)` | `model/published-periods.js:31` | year → age (bridged) | `siderealYearSecondsAtAge`, `siderealYearSecondsAtYear` | The published sidereal year of date, SI seconds — the one-family λ̇ channel inside the window, the mass-loss law beyond (plan 09: the `lengths` surface's days r | — | *not exposed by name* |
 
 ### `cardinal-instants` — fills a forward binding
@@ -307,35 +305,36 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 |---|---|---|---|---|---|---|
 | `lodSecondsAtYear(year)` | `model/surface.js:97` | year → age (bridged) | `lodSecondsAtAge` | The Layer-2 mean day of date — the tidal + GIA base the deep-time law | — | 86400 · 86399.763 · 86378.62 |
 | `lodRealSecondsAtYear(year)` | `model/surface.js:101` | year | — | LOD_real of date — the Layer-4 observable (the simulator's Solar Day, | — | 86400.001 · 86399.765 · 86378.624 |
-| `alphaAtYear(year)` | `model/surface.js:102` | year → age (bridged) | `earthMoiFactorAtAge` | *— no doc line —* | — | 0.3306947 · 0.33069477 · 0.33069471 |
-| `moonDistanceKmAtYear(year)` | `model/surface.js:103` | year | — | *— no doc line —* | — | 384399.07 · 384398.61 · 384360.58 |
-| `siderealYearSecondsAtYear(year)` | `model/surface.js:106` | year | — | D6: OF-DATE — mass-loss law / the banked planetary λ̇ ratio | — | 31,558,149.76 · 31,558,148.66 · 31,558,139.18 |
-| `meanPeriodYearsAtYear(year)` | `model/surface.js:134` | year → age (bridged) | `lunisolarPrecessionPeriodYearsAtAge` | The mean lunisolar precession period T_p(t), years — 1,296,000/the precession RATE of date (25,771.6 at J2000): THE published deep-time clock. | — | 25771.575 · 25771.435 · 25759.419 |
-| `meanRateArcsecPerYrAtYear(year)` | `model/surface.js:136` | year → age (bridged) | `lunisolarPrecessionRateArcsecPerYrAtAge` | THE PRECESSION RATE OF DATE ψ̇(t) = [ω/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M)³] × cos ε̄(t)/cos ε̄(0), ″/yr — the constant's scaling on the spin and the lunar torque t | — | 50.287962 · 50.288235 · 50.311694 |
-| `torqueRateArcsecPerYrAtYear(year)` | `model/surface.js:138` | year → age (bridged) | `lunisolarTorqueRateArcsecPerYrAtAge` | THE PRECESSION CONSTANT OF DATE as a rate on the J2000 obliquity, ″/yr — the spin and torque scaling alone (the hybrid obliquity integration's integrand: its ow | — | 50.287962 · 50.288223 · 50.310697 |
-| `torquePeriodYearsAtYear(year)` | `model/surface.js:140` | year → age (bridged) | `lunisolarTorquePeriodYearsAtAge` | 1,296,000/the torque rate, years. @param {number} year @returns {number} | — | 25771.575 · 25771.442 · 25759.929 |
-| `precessionObliquityFactorAtYear(year)` | `model/surface.js:142` | year → age (bridged) | `precessionObliquityFactorAtAge` | cos ε̄(t)/cos ε̄(0) — the rate of date's obliquity factor on the constant (1 at J2000; 1.0075 at the Devonian, 1.0245 at 2.46 Ga). | — | 1 · 1.0000002 · 1.0000198 |
-| `meanObliquityCitedDegAtYear(year)` | `model/surface.js:144` | year → age (bridged) | `meanObliquityCitedDegAtAge ⇐ meanObliquityDegAtAge` | THE CITED MEAN OBLIQUITY OF DATE ε̄(t), degrees — Farhat et al. | — | 23.2545 · 23.254468 · 23.251859 |
-| `solarTorqueFactorOfDateAtYear(year)` | `model/surface.js:150` | year | — | THE PRECESSION OF DATE — the solar-torque factor 1 + f_S·([(1 − e²)/(1 − e₀²)]^(−3/2) − 1) at the eccentricity of date (1 at J2000; +3.2·10⁻⁴ on the million-yea | — | 1 · 1.0000506 · 1.0003818 |
-| `ellipticityRatioOfDateAtYear(year)` | `model/surface.js:152` | year | — | THE PRECESSION OF DATE — J₂(t)/J₂₀, the oblateness of date from the GIA channel (ψ̇ ∝ J₂; 1 at J2000, bounded ±5·10⁻⁴; dJ₂/dt at J2000 = the observed satellite | — | 1 · 1.0001224 · 1.0000096 |
-| `lunarTorqueFactorAtYear(year)` | `model/surface.js:154` | year → age (bridged) | `lunarTorqueFactorAtAge` | (a₀/a_M(t))³ — the lunar torque's growth on the recession history. | — | 1 · 1.0000036 · 1.0003004 |
-| `torqueTermAtYear(year)` | `model/surface.js:156` | year → age (bridged) | `precessionTorqueTermAtAge ⇐ torqueTermAtAge` | f_S + (1 − f_S)(a₀/a_M)³ — the torque term of the composed precession rate. | — | 1 · 1.0000024 · 1.0002045 |
-| `spinAxisInertialRateArcsecPerYrAtYear(year)` | `model/surface.js:168` | year → age (bridged) | `lunisolarPrecessionRateArcsecPerYrAtAge` | THE SPIN AXIS'S INERTIAL PRECESSION RATE OF DATE, ″/yr — the composed rate scaled by the hybrid's self-anchor factor (the inertial-to-general ratio at J2000, th | — | 50.384552 · 50.384825 · 50.40833 |
-| `apsidalPeriodYearsAtYear(year)` | `model/surface.js:191` | year | `inclinationPrecessionYearsAtYear` | The apsidal (perihelion vs the stars) period of date, JULIAN years — the ONE movement's own apsidal rate (the scene's perihelion; anom/(anom − sid) of the one f | — | 111581.38 · 130203.91 · 199661.53 |
-| `apsidalPerPrecessionAtYear(year)` | `model/surface.js:193` | year | `inclinationPrecessionYearsAtYear`, `publishedAxialPrecessionYearsAtYear` | T_aps(t) / T_p(t) — the apsidal period in of-date precession periods (4.33 at J2000, a reading; 0.84 … 9.9 across ±26 kyr, measured); null beyond the published | null outside its span | 4.3296294 · 4.9208236 · 7.7429688 |
-| `periOfDatePeriodYearsAtYear(year)` | `model/surface.js:198` | year | `inclinationPrecessionYearsAtYear`, `publishedAxialPrecessionYearsAtYear` | T_peri(t) = 1/(1/T_p + 1/T_aps) — the perihelion-of-date period (equinox precession + inertial perihelion motion, frame arithmetic at every epoch), JULIAN years | null outside its span | 20936.048 · 21990.845 · 22836.811 |
-| `periOfDatePerPrecessionAtYear(year)` | `model/surface.js:204` | year | `inclinationPrecessionYearsAtYear`, `publishedAxialPrecessionYearsAtYear` | T_peri(t) / T_p(t) (0.812 at J2000 — the J2000 reading); null beyond the published window. | null outside its span | 0.81236969 · 0.83110458 · 0.88562238 |
-| `distanceKmAtYear(year)` | `model/surface.js:314` | year | — | *— no doc line —* | — | 384399.07 · 384398.61 · 384360.58 |
-| `axialTiltAtYear(year)` | `model/surface.js:322` | year → age (bridged) | `bandAtAge`, `stateAtAge` | PLAN 31 B — the Moon's axial tilt OF DATE: the Cassini state on the regime of date (ONE home | null outside its span | {obliquityToOrbitDeg, obliquityToLaplacePoleDeg, state, moonDistanceRE, …} · {obliquityToOrbitDeg, obliquityToLaplacePoleDeg, state, moonDistanceRE, …} · {obliquityToOrbitDeg, obliquityToLaplacePoleDeg, state, moonDistanceRE, …} |
-| `lonDegAtJD(jd)` | `model/surface.js:346` | JD | — | The apparent-position chain (truncated Meeus Ch. 47 series on | — | 223.31871 · 43.864599 |
-| `betaDegAtJD(jd)` | `model/surface.js:347` | JD | — | *— no doc line —* | — | 5.1715837 · -4.1212415 |
-| `distanceKmAtJD(jd)` | `model/surface.js:348` | JD | — | *— no doc line —* | — | 402444.8 · 367732.11 |
-| `sunLonDegAtJD(jd)` | `model/surface.js:357` | JD | — | *— no doc line —* | — | 280.38218 · 281.4134 |
-| `sunLonCompletedDegAtJD(jd)` | `model/surface.js:369` | JD | — | The COMPLETED tier Sun (K8b follow-up, owner-approved injection): | — | 280.37807 · 281.41652 |
-| `sunApparentLonDegAtJD(jdUT)` | `model/surface.js:373` | JD | — | The APPARENT Sun (completed geometric − the derived aberration constant + the leading nutation terms on the model's own arguments) — the quantity Horizons' obse | — | 280.36848 · 281.41007 |
-| `umbraGroundAtJD(jd)` | `model/surface.js:402` | JD | — | 20.3g location tier (see eclipse/besselian.cjs): | — | null · null |
-| `gmstDegAtJD(jdUT)` | `model/surface.js:404` | JD | — | THE ONE GMST — mean sidereal time at Greenwich, degrees, at a UT JD (eclipse/besselian.cjs computeGmstDeg; the observer tier's hour angle). | — | 280.46062 · 99.862461 |
-| `shadowRadiiAtJD(jdUT)` | `model/surface.js:408` | JD | — | The shadow cone's radii on the fundamental plane at JD(UT): the Besselian l₁/l₂ in km (the umbra signed, <0 total), γ and the Moon's geocentric distance — the s | — | {penumbraKm, umbraKm, gamma, moonDistanceKm} · {penumbraKm, umbraKm, gamma, moonDistanceKm} |
+| `alphaAtYear(year)` | `model/surface.js:103` | year → age (bridged) | `earthMoiFactorAtAge` | The Earth's moment-of-inertia factor α(t) of date (the ice/GIA history), on the engine year through the one converter. | — | 0.3306947 · 0.33069477 · 0.33069471 |
+| `moonDistanceKmAtYear(year)` | `model/surface.js:105` | year | — | The Moon's mean distance of date, km — the cited Earth–Moon history (AstroGeo22) on the engine year; NaN beyond its span. | — | 384399.07 · 384398.61 · 384360.58 |
+| `meanPeriodYearsAtYear(year)` | `model/surface.js:136` | year → age (bridged) | `lunisolarPrecessionPeriodYearsAtAge` | The mean lunisolar precession period T_p(t), years — 1,296,000/the precession RATE of date (25,771.6 at J2000): THE published deep-time clock. | — | 25771.575 · 25771.435 · 25759.419 |
+| `meanRateArcsecPerYrAtYear(year)` | `model/surface.js:138` | year → age (bridged) | `lunisolarPrecessionRateArcsecPerYrAtAge` | THE PRECESSION RATE OF DATE ψ̇(t) = [ω/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M)³] × cos ε̄(t)/cos ε̄(0), ″/yr — the constant's scaling on the spin and the lunar torque t | — | 50.287962 · 50.288235 · 50.311694 |
+| `torqueRateArcsecPerYrAtYear(year)` | `model/surface.js:140` | year → age (bridged) | `lunisolarTorqueRateArcsecPerYrAtAge` | THE PRECESSION CONSTANT OF DATE as a rate on the J2000 obliquity, ″/yr — the spin and torque scaling alone (the hybrid obliquity integration's integrand: its ow | — | 50.287962 · 50.288223 · 50.310697 |
+| `torquePeriodYearsAtYear(year)` | `model/surface.js:142` | year → age (bridged) | `lunisolarTorquePeriodYearsAtAge` | 1,296,000/the torque rate, years. @param {number} year @returns {number} | — | 25771.575 · 25771.442 · 25759.929 |
+| `precessionObliquityFactorAtYear(year)` | `model/surface.js:144` | year → age (bridged) | `precessionObliquityFactorAtAge` | cos ε̄(t)/cos ε̄(0) — the rate of date's obliquity factor on the constant (1 at J2000; 1.0075 at the Devonian, 1.0245 at 2.46 Ga). | — | 1 · 1.0000002 · 1.0000198 |
+| `meanObliquityCitedDegAtYear(year)` | `model/surface.js:146` | year → age (bridged) | `meanObliquityCitedDegAtAge ⇐ meanObliquityDegAtAge` | THE CITED MEAN OBLIQUITY OF DATE ε̄(t), degrees — Farhat et al. | — | 23.2545 · 23.254468 · 23.251859 |
+| `solarTorqueFactorOfDateAtYear(year)` | `model/surface.js:152` | year | — | THE PRECESSION OF DATE — the solar-torque factor 1 + f_S·([(1 − e²)/(1 − e₀²)]^(−3/2) − 1) at the eccentricity of date (1 at J2000; +3.2·10⁻⁴ on the million-yea | — | 1 · 1.0000506 · 1.0003818 |
+| `ellipticityRatioOfDateAtYear(year)` | `model/surface.js:154` | year | — | THE PRECESSION OF DATE — J₂(t)/J₂₀, the oblateness of date from the GIA channel (ψ̇ ∝ J₂; 1 at J2000, bounded ±5·10⁻⁴; dJ₂/dt at J2000 = the observed satellite | — | 1 · 1.0001224 · 1.0000096 |
+| `lunarTorqueFactorAtYear(year)` | `model/surface.js:156` | year → age (bridged) | `lunarTorqueFactorAtAge` | (a₀/a_M(t))³ — the lunar torque's growth on the recession history. | — | 1 · 1.0000036 · 1.0003004 |
+| `torqueTermAtYear(year)` | `model/surface.js:158` | year → age (bridged) | `precessionTorqueTermAtAge ⇐ torqueTermAtAge` | f_S + (1 − f_S)(a₀/a_M)³ — the torque term of the composed precession rate. | — | 1 · 1.0000024 · 1.0002045 |
+| `spinAxisInertialRateArcsecPerYrAtYear(year)` | `model/surface.js:170` | year → age (bridged) | `lunisolarPrecessionRateArcsecPerYrAtAge` | THE SPIN AXIS'S INERTIAL PRECESSION RATE OF DATE, ″/yr — the composed rate scaled by the hybrid's self-anchor factor (the inertial-to-general ratio at J2000, th | — | 50.384552 · 50.384825 · 50.40833 |
+| `apsidalPeriodYearsAtYear(year)` | `model/surface.js:193` | year | `inclinationPrecessionYearsAtYear` | The apsidal (perihelion vs the stars) period of date, JULIAN years — the ONE movement's own apsidal rate (the scene's perihelion; anom/(anom − sid) of the one f | — | 111581.38 · 130203.91 · 199661.53 |
+| `apsidalPerPrecessionAtYear(year)` | `model/surface.js:195` | year | `inclinationPrecessionYearsAtYear`, `publishedAxialPrecessionYearsAtYear` | T_aps(t) / T_p(t) — the apsidal period in of-date precession periods (4.33 at J2000, a reading; 0.84 … 9.9 across ±26 kyr, measured); null beyond the published | null outside its span | 4.3296294 · 4.9208236 · 7.7429688 |
+| `periOfDatePeriodYearsAtYear(year)` | `model/surface.js:200` | year | `inclinationPrecessionYearsAtYear`, `publishedAxialPrecessionYearsAtYear` | T_peri(t) = 1/(1/T_p + 1/T_aps) — the perihelion-of-date period (equinox precession + inertial perihelion motion, frame arithmetic at every epoch), JULIAN years | null outside its span | 20936.048 · 21990.845 · 22836.811 |
+| `periOfDatePerPrecessionAtYear(year)` | `model/surface.js:206` | year | `inclinationPrecessionYearsAtYear`, `publishedAxialPrecessionYearsAtYear` | T_peri(t) / T_p(t) (0.812 at J2000 — the J2000 reading); null beyond the published window. | null outside its span | 0.81236969 · 0.83110458 · 0.88562238 |
+| `distanceKmAtYear(year)` | `model/surface.js:317` | year | — | The same distance of date under the Moon's own key — the cited history on the engine year; NaN beyond its span. | — | 384399.07 · 384398.61 · 384360.58 |
+| `axialTiltAtYear(year)` | `model/surface.js:325` | year → age (bridged) | `bandAtAge`, `stateAtAge` | PLAN 31 B — the Moon's axial tilt OF DATE: the Cassini state on the regime of date (ONE home | null outside its span | {obliquityToOrbitDeg, obliquityToLaplacePoleDeg, state, moonDistanceRE, …} · {obliquityToOrbitDeg, obliquityToLaplacePoleDeg, state, moonDistanceRE, …} · {obliquityToOrbitDeg, obliquityToLaplacePoleDeg, state, moonDistanceRE, …} |
+| `lonDegAtJD(jd)` | `model/surface.js:349` | JD | — | The apparent-position chain (truncated Meeus Ch. 47 series on | — | 223.31871 · 43.864599 |
+| `betaDegAtJD(jd)` | `model/surface.js:351` | JD | — | The Moon's geocentric ecliptic latitude of date, degrees — the same truncated series' latitude terms, JD(UT). | — | 5.1715837 · -4.1212415 |
+| `distanceKmAtJD(jd)` | `model/surface.js:353` | JD | — | The Moon's geocentric distance of date, km — the series' distance terms, JD(UT). | — | 402444.8 · 367732.11 |
+| `sunLonDegAtJD(jd)` | `model/surface.js:363` | JD | — | The Sun's geometric ecliptic longitude of date, degrees — the eclipse tier's certified Sun chain, JD(UT). | — | 280.38218 · 281.4134 |
+| `sunLonCompletedDegAtJD(jd)` | `model/surface.js:375` | JD | — | The COMPLETED tier Sun (K8b follow-up, owner-approved injection): | — | 280.37807 · 281.41652 |
+| `sunApparentLonDegAtJD(jdUT)` | `model/surface.js:379` | JD | — | The APPARENT Sun (completed geometric − the derived aberration constant + the leading nutation terms on the model's own arguments) — the quantity Horizons' obse | — | 280.36848 · 281.41007 |
+| `umbraGroundAtJD(jd)` | `model/surface.js:408` | JD | — | 20.3g location tier (see eclipse/besselian.cjs): | — | null · null |
+| `gmstDegAtJD(jdUT)` | `model/surface.js:410` | JD | — | THE ONE GMST — mean sidereal time at Greenwich, degrees, at a UT JD (eclipse/besselian.cjs computeGmstDeg; the observer tier's hour angle). | — | 280.46062 · 99.862461 |
+| `shadowRadiiAtJD(jdUT)` | `model/surface.js:414` | JD | — | The shadow cone's radii on the fundamental plane at JD(UT): the Besselian l₁/l₂ in km (the umbra signed, <0 total), γ and the Moon's geocentric distance — the s | — | {penumbraKm, umbraKm, gamma, moonDistanceKm} · {penumbraKm, umbraKm, gamma, moonDistanceKm} |
+
+Aliases (one name standing for another, no computation): `siderealYearSecondsAtYear` = `yearLengthsM.siderealYearSecondsAtYear` (`model/surface.js:108`)
 <!-- /generated:doc113-model-slices -->
 
 ## 10. The forward bindings
@@ -358,18 +357,18 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 <!-- generated:doc113-measures -->
 | measure | value |
 |---|---|
-| of-date function definitions (distinct names) | 152 (149) |
-| by axis | age 87 · year 46 · of date 7 · JD 12 |
-| by form | const 33 · property 44 · function 74 · const (conditional) 1 |
-| aliases | 1 |
-| edges (an of-date body reading an of-date name) | 154 |
+| of-date function definitions (distinct names) | 150 (148) |
+| by axis | age 87 · year 45 · of date 6 · JD 12 |
+| by form | const 33 · property 43 · function 73 · const (conditional) 1 |
+| aliases | 2 |
+| edges (an of-date body reading an of-date name) | 153 |
 | names read from a deps parameter, resolved through their wiring | 10 |
 | names read and wired nowhere | 0 |
-| one name defined in two files | 2 — `meanDeltaTSecondsAtAge` (deltat/deep-time-chain.js, model/delta-t.js); `siderealYearSecondsAtYear` (earth/sidereal-year-channel.cjs, model/surface.js) |
+| one name defined in two files | 1 — `meanDeltaTSecondsAtAge` (deltat/deep-time-chain.js, model/delta-t.js) |
 | year/JD-functions reading an age-function | 19 (bridged 19, unbridged 0) |
-| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 46 of 152 |
+| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 150 |
 | functions declaring a window | 46 |
-| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 50 of 152 |
+| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 49 of 150 |
 | the epochs | engine years 2000 · −10,000 · −1,000,000; ages 0 · 100 · 400 · 2,460 Ma; JD 2451545.0 (J2000) · 1356182.5 (−1000 CE) |
 | modules with of-date functions and no tier | 0 |
 | parse failures | 0 |
@@ -384,15 +383,15 @@ Eight headline quantities, each rendered as the derivation graph's own path: the
 
 the J2000 AU scaled by the solar-mass law on the age — Driver 2. Root `meanAuAtAge`; values at the ages 0 · 100 · 400 · 2,460 Ma, an age-function's values at the ages.
 
-- `meanAuAtAge(tMa)` — `deltat/deep-time-chain.js:445` · age · *no doc line* · **149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63**
-  - `massLossScaledLinearAtAge(tMa, valueJ2000, massLossFracPerYear)` — `planets/orbit-chain.cjs:24` · age · *no doc line* · ***needs (tMa, valueJ2000, massLossFracPerYear)***
+- `meanAuAtAge(tMa)` — `deltat/deep-time-chain.js:445` · age · The astronomical unit of date, km: the J2000 AU on the solar-mass law — Driver 2, a(t) = a₀·(1 − f·t) with f the cited mass-loss fraction per year (a ∝ 1/μ to f · **149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63**
+  - `massLossScaledLinearAtAge(tMa, valueJ2000, massLossFracPerYear)` — `planets/orbit-chain.cjs:26` · age · The solar-mass law on any heliocentric length: value(t) = value₀·(1 − f·t), f the cited mass-loss fraction per year and t the age in years — Driver 2's first-or · ***needs (tMa, valueJ2000, massLossFracPerYear)***
 
 ### The Moon's distance of date
 
 the cited Earth–Moon history (Farhat et al. 2022, AstroGeo22) interpolated on the age — the surface's moonDistanceKmAtYear reads it through the one converter. Root `distanceMetresAtAge`; values at the ages 0 · 100 · 400 · 2,460 Ma, an age-function's values at the ages.
 
-- `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:108` · age · *no doc line* · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
-  - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · *no doc line* · null outside its span · ***not exposed by name***
+- `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:109` · age · The Moon's distance of date, metres: today's distance × the cited ratio a(t)/a₀ (AstroGeo22, Farhat et al. · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
+  - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · the ratio a(t)/a₀ · null outside its span · ***not exposed by name***
 
 ### The day of date (LOD)
 
@@ -403,59 +402,59 @@ the Earth's angular-momentum budget on the Moon's distance and the moment of ine
     - `moiFactorAtAge` — injected, filled by `earthMoiFactorAtAge`
       - `earthMoiFactorAtAge(tMa)` — `deltat/deep-time-chain.js:182` · age · Exact-argument memo (pure dedupe, not a grid); the pin bypasses it. · **0.3306947 · 0.33069479 · 0.33069479 · 0.33069479**
     - `moonDistanceMetresAtAge` — injected, filled by `distanceMetresAtAge`
-      - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:108` · age · *no doc line* · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
-        - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · *no doc line* · null outside its span · ***not exposed by name***
+      - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:109` · age · The Moon's distance of date, metres: today's distance × the cited ratio a(t)/a₀ (AstroGeo22, Farhat et al. · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
+        - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · the ratio a(t)/a₀ · null outside its span · ***not exposed by name***
 
 ### The tropical year of date
 
 the sidereal year on the solar-mass law less the equinox's advance (the year lengths of date as one family: doc 110 chain 3). Root `publishedTropicalYearSecondsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
 
-- `publishedTropicalYearSecondsAtYear(year)` — `model/published-periods.js:24` · year → age · *no doc line* · **31,556,925.26 · 31,556,956 · 31,556,915.36 (via `tropicalYearSecondsAtYear`)**
+- `publishedTropicalYearSecondsAtYear(year)` — `model/published-periods.js:24` · year → age · The published tropical year of date, seconds: the deep-time chain's tropical year on the engine year through the one converter — the one-family year lengths' tr · **31,556,925.26 · 31,556,956 · 31,556,915.36 (via `tropicalYearSecondsAtYear`)**
   - `tropicalYearSecondsAtAge(t_Ma)` — `deltat/deep-time.cjs:193` · age · Tropical year of date, seconds — the sidereal year less the equinox's own motion over one year: one turn per the composed lunisolar precession period T_p(t), 1/ · **31,556,925.26 · 31,556,280.14 · 31,554,314.08 · 31,541,061.14 (via `meanTropicalYearSecondsAtAge`)**
     - `lodSecondsAtAge(t_Ma)` — `deltat/deep-time.cjs:97` · age · Layer 1/2 mean LOD: LOD = 2π·I(t) / (L_EM(t) − L_moon(t)). · null outside its span · **86400 · 84335.576 · 78260.329 · 60641.519 (via `meanLodSecondsAtAge`)**
       - `moiFactorAtAge` — injected, filled by `earthMoiFactorAtAge`
         - `earthMoiFactorAtAge(tMa)` — `deltat/deep-time-chain.js:182` · age · Exact-argument memo (pure dedupe, not a grid); the pin bypasses it. · **0.3306947 · 0.33069479 · 0.33069479 · 0.33069479**
       - `moonDistanceMetresAtAge` — injected, filled by `distanceMetresAtAge`
-        - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:108` · age · *no doc line* · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
-          - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · *no doc line* · null outside its span · ***not exposed by name***
+        - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:109` · age · The Moon's distance of date, metres: today's distance × the cited ratio a(t)/a₀ (AstroGeo22, Farhat et al. · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
+          - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · the ratio a(t)/a₀ · null outside its span · ***not exposed by name***
   - `tropicalYearSecondsAtYear` — injected, filled by `publishedTropicalYearSecondsAtYear`
-    - `publishedTropicalYearSecondsAtYear(year)` — `model/published-periods.js:24` · year → age · *no doc line* · **31,556,925.26 · 31,556,956 · 31,556,915.36 (via `tropicalYearSecondsAtYear`)** · (seen above)
+    - `publishedTropicalYearSecondsAtYear(year)` — `model/published-periods.js:24` · year → age · The published tropical year of date, seconds: the deep-time chain's tropical year on the engine year through the one converter — the one-family year lengths' tr · **31,556,925.26 · 31,556,956 · 31,556,915.36 (via `tropicalYearSecondsAtYear`)** · (seen above)
 
 ### The precession period of date
 
 the composed lunisolar clock on the cited history — the falsification criterion's first leg (the Earth clock's formula and live values: doc 110 chain 2). Root `publishedAxialPrecessionYearsAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
 
-- `publishedAxialPrecessionYearsAtYear(year)` — `model/published-periods.js:18` · year → age · *no doc line* · **25771.576 · 26459.781 · 25786.172 (via `axialPrecessionYearsAtYear`)**
+- `publishedAxialPrecessionYearsAtYear(year)` — `model/published-periods.js:18` · year → age · The published axial precession period of date, years: the deep-time chain's T_p(t) on the engine year through the one converter; the certified J2000 period wher · **25771.576 · 26459.781 · 25786.172 (via `axialPrecessionYearsAtYear`)**
   - `axialPrecessionYearsAtYear(y)` — `earth/year-lengths.cjs:129` · year · Axial precession period of date (equinox regression beat), JULIAN years. · **25771.576 · 26459.781 · 25786.172**
   - `lunisolarPrecessionPeriodYearsAtAge(t_Ma)` — `deltat/deep-time.cjs:151` · age · The mean lunisolar precession period T_p(t), years — 1,296,000/ψ̇(t) on the rate of date; 25,771.6 at J2000 (the model's one J2000 precession reading, S5). · **25771.575 · 24601.555 · 21204.668 · 11889.146 (via `meanLunisolarPrecessionPeriodYearsAtAge`)**
-    - `composedPeriodYearsAtAge(tMa)` — `earth/precession-composed.cjs:162` · age · *no doc line* · ***not exposed by name***
+    - `composedPeriodYearsAtAge(tMa)` — `earth/precession-composed.cjs:162` · age · THE PRECESSION PERIOD OF DATE T_p(t), years: 1,296,000 / ψ̇(t) on the composed rate. · ***not exposed by name***
       - `composedRateArcsecPerYrAtAge(tMa)` — `earth/precession-composed.cjs:155` · age · THE PRECESSION RATE OF DATE ψ̇(t), ″/yr — the constant × cos ε̄(t)/cos ε̄(0): the published rate (T_p(t) = 1,296,000/ψ̇, the obliquity beat, the tropical year o · null outside its span · ***not exposed by name***
-        - `obliquityFactorAtAge(tMa)` — `earth/precession-composed.cjs:135` · age · *no doc line* · **1 · 1.0019188 · 1.0076121 · 1.0245234 (via `precessionObliquityFactorAtAge`)**
+        - `obliquityFactorAtAge(tMa)` — `earth/precession-composed.cjs:135` · age · The obliquity factor of the composed RATE, cos ε̄(t)/cos ε̄(0) on the cited mean obliquity history — 1 when no history is injected (the constant alone). · **1 · 1.0019188 · 1.0076121 · 1.0245234 (via `precessionObliquityFactorAtAge`)**
         - `torqueRateArcsecPerYrAtAge(tMa)` — `earth/precession-composed.cjs:140` · age · THE PRECESSION CONSTANT OF DATE as a rate on the J2000 obliquity, ″/yr — [ω(t)/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M)³] = α(t)·cos ε̄₀. · null outside its span · ***not exposed by name***
           - `lodSecondsAtAge(t_Ma)` — `deltat/deep-time.cjs:97` · age · Layer 1/2 mean LOD: LOD = 2π·I(t) / (L_EM(t) − L_moon(t)). · null outside its span · **86400 · 84335.576 · 78260.329 · 60641.519 (via `meanLodSecondsAtAge`)**
             - `moiFactorAtAge` — injected, filled by `earthMoiFactorAtAge`
               - `earthMoiFactorAtAge(tMa)` — `deltat/deep-time-chain.js:182` · age · Exact-argument memo (pure dedupe, not a grid); the pin bypasses it. · **0.3306947 · 0.33069479 · 0.33069479 · 0.33069479**
             - `moonDistanceMetresAtAge` — injected, filled by `distanceMetresAtAge`
-              - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:108` · age · *no doc line* · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
-                - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · *no doc line* · null outside its span · ***not exposed by name***
+              - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:109` · age · The Moon's distance of date, metres: today's distance × the cited ratio a(t)/a₀ (AstroGeo22, Farhat et al. · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)**
+                - `ratioAtAge(tMa)` — `deltat/moon-distance-history.cjs:90` · age · the ratio a(t)/a₀ · null outside its span · ***not exposed by name***
           - `torqueTermAtAge(tMa)` — `earth/precession-composed.cjs:125` · age · The torque term f_S + (1 − f_S)·(a₀/a_M)³·R — the bracket of the composed precession rate (deltat/deep-time.cjs; layer0 spells the SAME operations, the layer0 g · null outside its span · ***not exposed by name***
-            - `lunarTorqueFactorAtAge(tMa)` — `earth/precession-composed.cjs:114` · age · *no doc line* · ***not exposed by name***
+            - `lunarTorqueFactorAtAge(tMa)` — `earth/precession-composed.cjs:114` · age · The lunar torque's distance factor (a₀/a_M(t))³ on the cited Earth–Moon distance — the Moon's share of the precession constant grows as the Moon was closer; nul · ***not exposed by name***
               - `moonDistanceMetresAtAge` — injected, filled by `distanceMetresAtAge`
-                - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:108` · age · *no doc line* · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)** · (seen above)
+                - `distanceMetresAtAge(tMa)` — `deltat/moon-distance-history.cjs:109` · age · The Moon's distance of date, metres: today's distance × the cited ratio a(t)/a₀ (AstroGeo22, Farhat et al. · **384,399,070 · 380,602,044.45 · 368,396,088.65 · 321,185,738.3 (via `meanMoonDistanceMetresAtAge`)** · (seen above)
 
 ### The mean obliquity of date
 
 the cited mean obliquity history, the cosine factor of the precession rate (the obliquity's readers and the hybrid: doc 110 chain 4). Root `meanObliquityCitedDegAtYear`; values at the engine years 2000 · −10,000 · −1,000,000, an age-function's values at the ages.
 
-- `meanObliquityCitedDegAtYear(year)` — `model/surface.js:144` · year → age · THE CITED MEAN OBLIQUITY OF DATE ε̄(t), degrees — Farhat et al. · **23.2545 · 23.254468 · 23.251859**
+- `meanObliquityCitedDegAtYear(year)` — `model/surface.js:146` · year → age · THE CITED MEAN OBLIQUITY OF DATE ε̄(t), degrees — Farhat et al. · **23.2545 · 23.254468 · 23.251859**
   - `meanObliquityCitedDegAtAge` — injected, filled by `meanObliquityDegAtAge`
-    - `meanObliquityDegAtAge(tMa)` — `earth/mean-obliquity-history.cjs:77` · age · *no doc line* · null outside its span · **23.2545 · 22.997325 · 22.217694 · 19.730431 (via `meanObliquityCitedDegAtAge`)**
+    - `meanObliquityDegAtAge(tMa)` — `earth/mean-obliquity-history.cjs:77` · age · the cited mean obliquity, degrees · null outside its span · **23.2545 · 22.997325 · 22.217694 · 19.730431 (via `meanObliquityCitedDegAtAge`)**
 
 ### ΔT of date
 
 TT − UT: the integral of the day's excess, the stack and the swing on top (the clock and the cardinal points: doc 110 chain 5; the swing: doc 104). Root `frameworkDeltaTSecondsAtJD`; values at the JD 2451545.0 (J2000) · 1356182.5 (−1000 CE), an age-function's values at the ages.
 
-- `frameworkDeltaTSecondsAtJD(jd)` — `model/lunar-theory.js:220` · JD → age · *no doc line* · **-0.0011180587 · 25482.991 (via `deltaTSecondsAtJD`)**
+- `frameworkDeltaTSecondsAtJD(jd)` — `model/lunar-theory.js:220` · JD → age · ΔT of date on a UT Julian Day, seconds: the anchor plus the chain's ΔT with its TWO ages named — the raw integral on the TT age, the fitted era corrections on t · **-0.0011180587 · 25482.991 (via `deltaTSecondsAtJD`)**
   - `meanDeltaTSecondsAtAge(tMa)` — `deltat/deep-time-chain.js:404` · age · ΔT in SI seconds at age tMa, RELATIVE TO J2000 (0 at tMa = 0); the raw Simpson integral plus the post-integration terms the flags switch, added one by one in th · **0 · 39,975,035,658,000 · 632,173,295,780,000 · 19,367,434,322,000,000** · (also defined in `model/delta-t.js:18`)
 
 ### The Sun's mean longitude at an eclipse instant

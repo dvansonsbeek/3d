@@ -328,9 +328,9 @@ export function createDeepTimeChain(deps: {
     meanStellarDayProjectedAtAge: (tMa: number) => number | null;
     meanSiderealDayAtAge: (tMa: number) => number | null;
     meanPlanetSemiMajorAxisAtAge: (planetName: string, tMa: number) => number | null;
-    /** @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
+    /** A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
     meanPlanetOrbitalPeriodAtAge: (tMa: number, periodJ2000Seconds: number) => number;
-    /** @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
+    /** The Earth–planet synodic period of date: the planet's Driver-2 period and the sidereal year of date composed as 1/|1/T_planet − 1/T_Earth|. @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
     meanEarthPlanetSynodicPeriodAtAge: (tMa: number, periodJ2000Seconds: number) => number;
 }>;
 /**

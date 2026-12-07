@@ -110,7 +110,7 @@ function createComposedPrecession(deps) {
     }
     return p0Memo;
   };
-  /** @param {number} tMa */
+  /** The lunar torque's distance factor (a₀/a_M(t))³ on the cited Earth–Moon distance — the Moon's share of the precession constant grows as the Moon was closer; null beyond the history. @param {number} tMa */
   const lunarTorqueFactorAtAge = (tMa) => {
     const a = deps.moonDistanceMetresAtAge(tMa);
     return a === null || !(a > 0) ? null : Math.pow(deps.moonDistanceJ2000Metres / a, 3);
@@ -131,7 +131,7 @@ function createComposedPrecession(deps) {
   /** cos ε̄(t)/cos ε̄(0) from the cited mean obliquity — 1 when no history is
    * injected (the constant alone, bit-identical). @param {number} tMa @returns {number|null} */
   const cosRatio = deps.meanObliquityCosRatioAtAge;
-  /** @type {(tMa: number) => number|null} */
+  /** The obliquity factor of the composed RATE, cos ε̄(t)/cos ε̄(0) on the cited mean obliquity history — 1 when no history is injected (the constant alone). @type {(tMa: number) => number|null} */
   const obliquityFactorAtAge = cosRatio ? (tMa) => cosRatio(tMa) : () => 1;
   /** THE PRECESSION CONSTANT OF DATE as a rate on the J2000 obliquity, ″/yr —
    * [ω(t)/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M)³] = α(t)·cos ε̄₀. The hybrid
@@ -143,7 +143,7 @@ function createComposedPrecession(deps) {
     if (lod === null || !(lod > 0) || term === null) return null;
     return (deps.lodJ2000Seconds / lod) * p0() * term;
   };
-  /** @param {number} tMa */
+  /** The torque period of date, years: 1,296,000 / the torque rate — the constant's scaling alone, before the obliquity factor makes it the rate. @param {number} tMa */
   const torquePeriodYearsAtAge = (tMa) => {
     const r = torqueRateArcsecPerYrAtAge(tMa);
     return r === null ? null : 1296000 / r;
@@ -158,7 +158,7 @@ function createComposedPrecession(deps) {
     const f = obliquityFactorAtAge(tMa);
     return f === null ? null : r * f;
   };
-  /** @param {number} tMa */
+  /** THE PRECESSION PERIOD OF DATE T_p(t), years: 1,296,000 / ψ̇(t) on the composed rate. @param {number} tMa */
   const composedPeriodYearsAtAge = (tMa) => {
     const r = composedRateArcsecPerYrAtAge(tMa);
     return r === null ? null : 1296000 / r;
@@ -175,7 +175,9 @@ function createComposedPrecession(deps) {
   return {
     composedRateArcsecPerYrAtAge,
     composedPeriodYearsAtAge,
+    /** The composed rate on the engine year, through the one converter (the age of the year). */
     composedRateArcsecPerYrAtYear: (year) => composedRateArcsecPerYrAtAge(deps.yearToTMa(year)),
+    /** The composed period on the engine year, through the one converter. */
     composedPeriodYearsAtYear: (year) => composedPeriodYearsAtAge(deps.yearToTMa(year)),
     composedRateRatioAtAge,
     torqueRateArcsecPerYrAtAge,

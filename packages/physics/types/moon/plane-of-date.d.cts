@@ -1,4 +1,6 @@
 /**
+ * Compose the series' Laplace-frame longitude and latitude into the ecliptic of date by the exact rotation through the
+ * Moon's mean-plane tilt of date (ONE home; the anchor's first order removed before rotating — doc 111 §1.43).
  * @param {number} lonDeg  the series' longitude of date (continuous; carries Meeus's first-order tilt share)
  * @param {number} latDeg  the series' latitude WITHOUT the flattening family — the Laplace-frame latitude
  * @param {number} tiltAnchorDeg  the J2000 tilt the series' flattening family is anchored on (2235 µ°)

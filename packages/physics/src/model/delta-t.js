@@ -14,7 +14,7 @@ export function assembleDeltaT(ctx) {
   // 5.6 ms per panel year (8 solves) at modern epochs, values bit-identical.
   /** @type {Map<number, number>} */
   const dtMemo = new Map();
-  /** @param {number} tMa @returns {number} */
+  /** ΔT of date relative to J2000, seconds: the raw integral of the LOD history plus the five fitted terms (Bond, Hallstatt, Jose5, Jose4, the swing), always on — the chain's meanDeltaTSecondsAtAges(tMa, tMa) at the default flags, re-summed here under the Newton solve's exact-argument memo (one quantity in two homes, bit-identical; the twin named in doc 113 §9, to fold into the chain's at the next cascade). @param {number} tMa @returns {number} */
   const meanDeltaTSecondsAtAge = (tMa) => {
     if (tMa === 0) return 0;
     const hit = dtMemo.get(tMa);

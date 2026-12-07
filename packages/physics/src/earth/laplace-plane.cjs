@@ -481,7 +481,7 @@ function createLaplacePlaneRegime({ constants: K, fns }) {
     if (nodeRate0 === undefined) nodeRate0 = /** @type {number} */ (nodeRateRadPerYrAtAge(0));
     return K.moonNodalJ2000Seconds * nodeRate0 / s.nodeRateRadPerYr;
   }
-  /** @param {number} tMa */
+  /** The Moon's perigee precession period of date, seconds, from the DIRECT coupled spin–orbit solve: the J2000 apsidal period scaled by the ratio of the solved rates — the gate's instrument beside the fixed-grid regime (doc 111 §1.42); null where the state is. @param {number} tMa */
   function perigeePeriodDirectSecondsAtAge(tMa) {
     const s = coupledStateAtAge(tMa);
     if (s === null) return null;

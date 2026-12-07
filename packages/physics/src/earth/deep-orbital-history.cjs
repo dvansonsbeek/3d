@@ -356,6 +356,7 @@ function createDeepOrbitalHistory({
   // tier builds cost what they did before the factors), the values
   // bit-identical (a pure function of t).
   let memoT0 = NaN, memoV0 = 0, memoT1 = NaN, memoV1 = 0;
+  /** The precession constant of date α(t) the hybrid's integrator reads: the secular law × the solar-torque factor of e(t) × the ellipticity factor J₂(t)/J₂₀ — the two of-date factors the rate carries (doc 111 §1.13). */
   const alphaOfDate = (/** @type {number} */ t) => {
     if (t === memoT0) return memoV0;
     if (t === memoT1) return memoV1;

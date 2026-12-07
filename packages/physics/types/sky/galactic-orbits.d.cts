@@ -253,5 +253,5 @@ export function sunHeightPcAtYear(year: number): number;
  * all the same — the illustration's limit, said so. 0.8° today (z☉ 20.8 pc), 3.9° at the extremes.
  */
 export const MILKY_WAY_LIGHT_DISTANCE_PC: 1500;
-/** @param {number} year */
+/** The Milky Way band's apparent Galactic-latitude shift of date, degrees: −atan(z☉(t) / 1,500 pc) — the Sun's height above the plane against the optical band's light distance (an illustration parameter, said so above). @param {number} year */
 export function milkyWayLatitudeShiftDegAtYear(year: number): number;

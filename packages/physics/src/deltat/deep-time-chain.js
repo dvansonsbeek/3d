@@ -215,7 +215,7 @@ export function createDeepTimeChain(deps) {
     moonEclipticInclinationJ2000Deg: C.moonReference.moonEclipticInclinationJ2000,
     axialPrecessionJ2000Years: certifiedAxialPrecessionJ2000Years(),
   });
-  /** @param {number} tMa @returns {number} */
+  /** The Earth's moment of inertia of date, kg·m²: I(t) = α(t)·M_E·R_E² on the ice/GIA factor of date — what the LOD budget divides the angular momentum by. @param {number} tMa @returns {number} */
   const iEarthAtAge = (tMa) => earthMoiFactorAtAge(tMa) * EPOCH_PARAMS.earthMassKg * EPOCH_PARAMS.earthRadiusM * EPOCH_PARAMS.earthRadiusM;
 
   // ── The Earth–Moon distance history — the CITED INPUT (plan 12 option A) ──
@@ -309,7 +309,7 @@ export function createDeepTimeChain(deps) {
   });
 
   // ── Layer 0 primitives ────────────────────────────────────────────────────
-  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, alphaAtAgeMa: earthMoiFactorAtAge, moonDistanceMetresAtAge: recession.distanceMetresAtAge, meanObliquityCosRatioAtAge: meanObliquity.cosRatioAtAge, lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa) });
+  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, alphaAtAgeMa: earthMoiFactorAtAge, moonDistanceMetresAtAge: recession.distanceMetresAtAge, meanObliquityCosRatioAtAge: meanObliquity.cosRatioAtAge, /** The Laplace-plane regime factor R(t) of the lunar torque term — the coupled spin–orbit precession inside the Laplace radius, 1 at J2000 (ONE home earth/laplace-plane). */ lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa) });
 
   // ── The ONE deep e and the lunar month chain ──────────────────────────────
   const deepEcc = createDeepEccChannel(deps.deepModes);
@@ -326,11 +326,11 @@ export function createDeepTimeChain(deps) {
   });
   const { moonApsidalJ2000Seconds, moonNodalJ2000Seconds, moonSiderealMonthJ2000Seconds } = moonPeriods;
 
-  /** @param {number} tMa @returns {number|null} */
+  /** The chain's name for the Layer-1/2 mean day of date (deepLod.lodSecondsAtAge): LOD = 2π·I(t)/(L_EM − L_Moon) on the cited history, null beyond its span. @param {number} tMa @returns {number|null} */
   const meanLodSecondsAtAge = (tMa) => deepLod.lodSecondsAtAge(tMa);
-  /** @param {number} tMa @returns {number} */
+  /** The chain's name for the sidereal year of date (deepLod.siderealYearSecondsAtAge): the J2000 year on the solar-mass law. @param {number} tMa @returns {number} */
   const meanSiderealYearSecondsAtAge = (tMa) => deepLod.siderealYearSecondsAtAge(tMa);
-  /** @param {number} tMa @returns {number|null} */
+  /** The chain's name for the mean lunisolar precession period of date T_p(t) = 1,296,000/ψ̇(t) (deepLod.lunisolarPrecessionPeriodYearsAtAge), null beyond the history. @param {number} tMa @returns {number|null} */
   const meanLunisolarPrecessionPeriodYearsAtAge = (tMa) => deepLod.lunisolarPrecessionPeriodYearsAtAge(tMa);
 
   const moonChain = createMoonMonthChain({
@@ -441,10 +441,10 @@ export function createDeepTimeChain(deps) {
   const computeLodRealSecondsAtEpoch = (year) => computeLodKinematicSecondsAtEpoch(year) + h5Correction(year) + dtCycleLodCorrectionSum(year);
 
   // ── Driver 2 and the per-planet family ────────────────────────────────────
-  /** @param {number} tMa @returns {number} */
+  /** The astronomical unit of date, km: the J2000 AU on the solar-mass law — Driver 2, a(t) = a₀·(1 − f·t) with f the cited mass-loss fraction per year (a ∝ 1/μ to first order: the Sun was heavier, the orbit tighter). @param {number} tMa @returns {number} */
   const meanAuAtAge = (tMa) => massLossScaledLinearAtAge(tMa, currentAUDistance, EPOCH_PARAMS.solarMassLossFracPerYear);
   const planetAuRatios = deps.planetAuRatios ?? {};
-  /** @param {string} planetName @param {number} tMa @returns {number|null} */
+  /** A planet's semi-major axis of date, km: its banked J2000 a/AU ratio times the AU on the same solar-mass law; Earth's is the AU of date; null for a planet without a banked ratio. @param {string} planetName @param {number} tMa @returns {number|null} */
   const meanPlanetSemiMajorAxisAtAge = (planetName, tMa) => {
     if (planetName === 'earth') return meanAuAtAge(tMa);
     const ratio = planetAuRatios[planetName];
@@ -453,7 +453,7 @@ export function createDeepTimeChain(deps) {
   };
 
   // ── The stellar and sidereal days ─────────────────────────────────────────
-  /** @param {number} tMa @returns {number|null} */
+  /** The sidereal day of date, seconds: the sidereal year over its turns per year + 1 + 1/T_p — the stellar day with the equinox's regression projected in; null where the day is. @param {number} tMa @returns {number|null} */
   const meanSiderealDayAtAge = (tMa) => {
     const T_sid_s = meanSiderealYearSecondsAtAge(tMa);
     const LOD_s = meanLodSecondsAtAge(tMa);
@@ -548,9 +548,9 @@ export function createDeepTimeChain(deps) {
     meanLunarLevelingCycleAtAge: moonChain.lunarLevelingSecondsAtAge,
     meanStellarDayAtAge, meanStellarDayProjectedAtAge, meanSiderealDayAtAge,
     meanPlanetSemiMajorAxisAtAge,
-    /** @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
+    /** A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
     meanPlanetOrbitalPeriodAtAge: (tMa, periodJ2000Seconds) => driver2PeriodSecondsAtAge(tMa, periodJ2000Seconds, EPOCH_PARAMS.solarMassLossFracPerYear),
-    /** @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
+    /** The Earth–planet synodic period of date: the planet's Driver-2 period and the sidereal year of date composed as 1/|1/T_planet − 1/T_Earth|. @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
     meanEarthPlanetSynodicPeriodAtAge: (tMa, periodJ2000Seconds) => synodicPeriodSeconds(driver2PeriodSecondsAtAge(tMa, periodJ2000Seconds, EPOCH_PARAMS.solarMassLossFracPerYear), meanSiderealYearSecondsAtAge(tMa)),
   });
 }
