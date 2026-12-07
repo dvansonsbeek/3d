@@ -30,6 +30,69 @@ const require = createRequire(import.meta.url);
 const acorn = require(join(ROOT, 'node_modules', 'acorn'));
 const { MODEL_SLICES } = await import(join(ROOT, 'packages', 'physics', 'src', 'model.js'));
 
+// ── The live values (plan 55 §3.3): every of-date function the composed model or the deep-time chain
+//    exposes BY NAME is evaluated at fixed epochs on its axis — the engine years 2000 / −10,000 /
+//    −1,000,000, the ages 0 / 100 / 400 / 2,460 Ma, the Julian Days of J2000 and of −1000 CE. A function
+//    the model does not expose, or one needing more than its epoch, is listed without values and said
+//    so. The epochs sit inside the banked domain, so no deep walk is paid (measured: ~2 s for the set). ──
+const EPOCHS = { year: [2000, -10000, -1000000], age: [0, 100, 400, 2460], JD: [2451545.0, 1356182.5] };
+const EPOCH_LABEL = { year: 'engine years 2000 · −10,000 · −1,000,000', age: 'ages 0 · 100 · 400 · 2,460 Ma', JD: 'JD 2451545.0 (J2000) · 1356182.5 (−1000 CE)' };
+let evaluators = null; // name -> { fn, path }
+async function buildEvaluators() {
+  if (evaluators) return evaluators;
+  const { createModel } = await import(join(ROOT, 'packages', 'physics', 'src', 'index.js'));
+  const m = createModel(undefined, { secularSeriesArtifact: require(join(ROOT, 'data', 'nbody-secular-series.json')) });
+  const chain = require(join(ROOT, 'tools', 'lib', 'deep-time.js'));   // the package's deep-time chain through its thin consumer
+  const found = new Map(), seen = new Set();
+  const walkObj = (obj, path, depth) => {
+    if (!obj || (typeof obj !== 'object' && typeof obj !== 'function') || depth > 4 || seen.has(obj)) return;
+    seen.add(obj);
+    for (const k of Object.keys(obj)) {
+      let v; try { v = obj[k]; } catch { continue; }
+      if (typeof v === 'function' && NAME_RE.test(k) && !found.has(k)) found.set(k, { fn: v, path: `${path}.${k}` });
+      if (v && typeof v === 'object') walkObj(v, `${path}.${k}`, depth + 1);
+    }
+  };
+  walkObj(m, 'model', 0);
+  walkObj(chain, 'deepTime', 0);
+  evaluators = found;
+  return found;
+}
+const fmtValue = (v) => {
+  if (v === null) return 'null';
+  if (v === undefined) return '—';
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v)) return String(v);
+    const a = Math.abs(v);
+    if (a > 0 && a < 1e-4) return v.toExponential(4);
+    // large values keep their digits (the AU of date moves in its 5th significant figure), grouped for reading
+    if (a >= 1e6) return Number(v.toPrecision(11)).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    return String(Number(v.toPrecision(8)));
+  }
+  if (typeof v === 'object') return `{${Object.keys(v).slice(0, 4).join(', ')}${Object.keys(v).length > 4 ? ', …' : ''}}`;
+  return String(v);
+};
+/** The values of one definition at its axis's epochs, or the reason there are none. */
+function valuesFor(d) {
+  if (!evaluators) return '—';
+  if (d.params.split(',').filter((p) => p.trim()).length > 1) return `*needs (${d.params})*`;   // a law with more arguments than its epoch is not evaluated at an epoch
+  let ev = evaluators.get(d.name), via = '';
+  if (!ev) {
+    // not exposed under its own name: through a wiring property that exposes it under another
+    // (`lodSecondsAtAge: meanLodSecondsAtAge`-style), or through an exposed one-call wrapper whose
+    // body reads only this function (`const meanLodSecondsAtAge = (tMa) => deepLod.lodSecondsAtAge(tMa)`)
+    const key = injections.find((i) => i.target === d.name && evaluators.has(i.key) && evaluators.get(i.key).fn.length <= 1);
+    const wrapper = !key && defs.find((w) => w.reads.length === 1 && w.reads[0] === d.name && w.axis === d.axis && evaluators.has(w.name) && evaluators.get(w.name).fn.length <= 1);
+    const other = key ? key.key : wrapper ? wrapper.name : null;
+    if (other) { ev = evaluators.get(other); via = ` (via ${code(other)})`; }
+  }
+  if (!ev) return '*not exposed by name*';
+  if (ev.fn.length > 1) return `*needs (${d.params})*`;
+  const epochs = EPOCHS[d.axis];
+  if (!epochs) return '—';
+  return epochs.map((e) => { try { return fmtValue(ev.fn(e)); } catch (err) { return `ERR ${String(err.message).slice(0, 30)}`; } }).join(' · ') + via;
+}
+
 const DOC = join(ROOT, 'docs/113-model-of-date.md');
 const SRC = join(ROOT, 'packages', 'physics', 'src');
 const NAME_RE = /(AtYear|AtAge|AtJD|OfDate)$/;
@@ -200,9 +263,9 @@ const unassigned = [...new Set(defs.map((d) => d.file).filter((f) => !assigned.h
 const esc = (s) => String(s).replace(/\|/g, '\\|');
 const code = (s) => `\`${s}\``;
 const rowsFor = (list) => {
-  const out = ['| function | home | axis | reads | the law, in the code\'s words | window |', '|---|---|---|---|---|---|'];
+  const out = ['| function | home | axis | reads | the law, in the code\'s words | window | live values at the axis\'s epochs |', '|---|---|---|---|---|---|---|'];
   for (const d of list.sort((a, b) => a.line - b.line)) {
-    out.push(`| ${code(`${d.name}(${d.params})`)} | ${code(`${d.file}:${d.line}`)} | ${d.axis}${d.bridged && d.axis !== 'age' ? ' → age (bridged)' : ''} | ${d.reads.length ? d.reads.map((r) => code(resolveRead(r))).join(', ') : '—'} | ${d.doc ? esc(d.doc) : '*— no doc line —*'} | ${d.window || '—'} |`);
+    out.push(`| ${code(`${d.name}(${d.params})`)} | ${code(`${d.file}:${d.line}`)} | ${d.axis}${d.bridged && d.axis !== 'age' ? ' → age (bridged)' : ''} | ${d.reads.length ? d.reads.map((r) => code(resolveRead(r))).join(', ') : '—'} | ${d.doc ? esc(d.doc) : '*— no doc line —*'} | ${d.window || '—'} | ${valuesFor(d)} |`);
   }
   return out.join('\n');
 };
@@ -270,14 +333,63 @@ function blockMeasures() {
     `| year/JD-functions reading an age-function | ${crossings.length} (bridged ${crossings.length - unbridged.length}, unbridged ${unbridged.length}) |`,
     `| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | ${noDoc.length} of ${defs.length} |`,
     `| functions declaring a window | ${defs.filter((d) => d.window).length} |`,
+    `| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | ${evaluators ? defs.filter((d) => evaluators.has(d.name) && evaluators.get(d.name).fn.length <= 1).length : '—'} of ${defs.length} |`,
+    `| the epochs | ${Object.values(EPOCH_LABEL).join('; ')} |`,
     `| modules with of-date functions and no tier | ${unassigned.length}${unassigned.length ? ' — ' + unassigned.map(code).join(', ') : ''} |`,
     `| parse failures | ${parseFailures} |`,
   ];
   return lines.join('\n');
 }
 
+// ── The walk-throughs: a headline quantity rendered as the graph's own path from its root function down
+//    to the leaves, each step with its home, its law line and its live values — never a list typed
+//    beside the graph (§1.52). An injected read continues through the function that fills it. ──
+const WALKTHROUGHS = [
+  { title: 'The astronomical unit of date', root: 'meanAuAtAge', why: 'the J2000 AU scaled by the solar-mass law on the age — Driver 2' },
+  { title: 'The Moon\'s distance of date', root: 'distanceMetresAtAge', why: 'the cited Earth–Moon history (Farhat et al. 2022, AstroGeo22) interpolated on the age — the surface\'s moonDistanceKmAtYear reads it through the one converter' },
+  { title: 'The day of date (LOD)', root: 'lodSecondsAtYear', why: 'the Earth\'s angular-momentum budget on the Moon\'s distance and the moment of inertia' },
+  { title: 'The tropical year of date', root: 'publishedTropicalYearSecondsAtYear', why: 'the sidereal year on the solar-mass law less the equinox\'s advance' },
+  { title: 'The precession period of date', root: 'publishedAxialPrecessionYearsAtYear', why: 'the composed lunisolar clock on the cited history — the falsification criterion\'s first leg' },
+  { title: 'The mean obliquity of date', root: 'meanObliquityCitedDegAtYear', why: 'the cited mean obliquity history, the cosine factor of the precession rate' },
+  { title: 'ΔT of date', root: 'frameworkDeltaTSecondsAtJD', why: 'TT − UT: the integral of the day\'s excess, the stack and the swing on top' },
+  { title: 'The Sun\'s mean longitude at an eclipse instant', root: 'sunMeanLongitudeDegAtJD', why: 'the eclipse tier\'s Sun of date on the TT instant' },
+];
+function blockWalkthroughs() {
+  const out = [];
+  for (const w of WALKTHROUGHS) {
+    const roots = byName.get(w.root);
+    if (!roots) { out.push(`### ${w.title}`, '', `*Root ${code(w.root)} is not a definition in the package — the walk-through cannot be rendered.*`, ''); continue; }
+    out.push(`### ${w.title}`, '', `${esc(w.why)}. Root ${code(w.root)}; values at the ${EPOCH_LABEL[roots[0].axis] || 'axis\'s epochs'}, an age-function\'s values at the ages.`, '');
+    const visited = new Set();
+    const render = (name, depth, via) => {
+      const defsHere = byName.get(name);
+      const indent = '  '.repeat(depth);
+      if (!defsHere) {
+        const inj = injectedBy.get(name);
+        if (inj && depth < 10) {
+          const targets = [...new Set(inj.map((i) => i.target))];
+          out.push(`${indent}- ${code(name)} — injected, filled by ${targets.map(code).join(' / ')}`);
+          for (const t of targets) render(t, depth + 1, name);
+        } else out.push(`${indent}- ${code(name)} — ${via ? 'read from its deps, wired nowhere the parser sees' : 'a leaf'}`);
+        return;
+      }
+      const d = defsHere[0];
+      const key = `${d.file}:${d.line}`;
+      const cycle = visited.has(key);
+      visited.add(key);
+      out.push(`${indent}- ${code(`${d.name}(${d.params})`)} — ${code(key)} · ${d.axis}${d.bridged && d.axis !== 'age' ? ' → age' : ''} · ${d.doc ? esc(d.doc) : '*no doc line*'}${d.window ? ` · ${d.window}` : ''} · **${valuesFor(d)}**${defsHere.length > 1 ? ` · (also defined in ${defsHere.slice(1).map((x) => code(`${x.file}:${x.line}`)).join(', ')})` : ''}${cycle ? ' · (seen above)' : ''}`);
+      if (cycle || depth > 8) return;
+      for (const r of d.reads) render(r, depth + 1, name);
+    };
+    render(w.root, 0, null);
+    out.push('');
+  }
+  return out.join('\n').trimEnd();
+}
+
 const BLOCKS = {
   'doc113-time-axis': blockTimeAxis,
+  'doc113-walkthroughs': blockWalkthroughs,
   ...Object.fromEntries(TIERS.slice(1).map((t) => [`doc113-tier-${t.id}`, () => blockTier(t)])),
   'doc113-model-slices': blockModel,
   'doc113-bindings': blockBindings,
@@ -285,6 +397,7 @@ const BLOCKS = {
 };
 
 if (process.argv.includes('--report')) { console.log(blockMeasures()); process.exit(0); }
+await buildEvaluators();
 const write = process.argv.includes('--write');
 let doc = readFileSync(DOC, 'utf8');
 let stale = 0;
