@@ -1,6 +1,6 @@
 ---
 name: fitting-pipeline
-description: Use when running, modifying or reviewing any fitter in tools/fit — or when a fit result is about to be written to fitted-coefficients.json or synced into shipped code. Covers the greedy-write trap that was present in all three fitters, the shipped-vs-search distinction, and why coefficients and runtime form are a matched pair.
+description: Use when running, modifying or reviewing any fitter in tools/fit or packages/fitting — or when a fit result is about to be written to a governed fit artifact (data/deltaT-4flag-fit.json, core-mantle-resonator-stage1.json, public/input/climate-formula-coefficients.json) or embedded into shipped code. Covers the greedy-write trap that was present in all three fitters, the shipped-vs-search distinction, and why coefficients and runtime form are a matched pair.
 ---
 
 # Fitting pipeline — the traps that ship silently
@@ -8,11 +8,11 @@ description: Use when running, modifying or reviewing any fitter in tools/fit �
 Every item here is a *measured* failure in this project's own fitters. They share
 a property: nothing crashes, and a plausible number lands in a shipped file.
 
-## 1. Write the SHIPPED divisor set, never the greedy result
+## 1. Write the SHIPPED term set, never the greedy result
 
 **The single most dangerous trap here, and it was present in all three fitters.**
 
-A greedy search over divisor sets is a *diagnostic*. It tells you whether the
+A greedy search over term sets is a *diagnostic*. It tells you whether the
 shipped set is near-optimal. It is not a proposal to adopt.
 
 ```
@@ -20,34 +20,42 @@ greedy search  →  report the comparison
 shipped set    →  write the coefficients
 ```
 
-Writing the greedy winner silently churns a **structural claim** — the H-lattice
-divisor set is the theory, not a tuning parameter — in exchange for a
-rounding-level RMS gain. A refit that changes which divisors ship is a change to
+Writing the greedy winner silently churns a **structural claim** — the shipped
+term set is the model's statement of which named physics carries the residual
+(the ΔT stack's Bond, Hallstatt, Jose5 and Jose4 cycles and the swing; the
+climate formula's orbital lines), not a tuning parameter — in exchange for a
+rounding-level RMS gain. A refit that changes which terms ship is a change to
 the model, and must be an explicit, reviewed decision.
 
-Before any fitter writes: confirm the divisor set it is writing is the one in
-`fitted-coefficients.json`, not the one its search preferred.
+Before any fitter writes: confirm the term set it is writing is the governed
+artifact's (`data/deltaT-4flag-fit.json`, `public/input/climate-formula-coefficients.json`),
+not the one its search preferred.
 
-## 2. Corrections stay harmonic on H-lattice divisors
+## 2. Corrections stay a bounded harmonic basis on named physical periods
 
 **No T, T², T³.** Polynomial corrections fit the window and compound outside it.
 A fitted linear slope was **41 min wrong at −400 Ma**. A Sun T² term produced a
 visible offset and was disabled.
 
-Every correction is a harmonic on a divisor of H (or 8H). That constraint is what
-makes the model extrapolate rather than interpolate — a polynomial correction
-destroys the lattice claim even when it improves the in-window RMS.
+Every correction is a harmonic on a NAMED physical period — the ΔT stack's four
+cycles (Bond 1,466 yr, Hallstatt 2,430, Jose5 897, Jose4 716), the climate
+formula's orbital lines (the beats of the N-body chain's secular modes with the
+precession clock), the lunar theory's arguments. A bounded basis is what makes
+the model extrapolate rather than interpolate; a polynomial correction destroys
+that property even when it improves the in-window RMS (CLAUDE.md, the hard rule).
 
-If a residual cannot be expressed as a lattice harmonic, that is a finding to
-document, not a licence to add a polynomial.
+If a residual cannot be expressed as a harmonic on named physics, that is a
+finding to document (doc 112's spectral gate is the instrument), not a licence
+to add a polynomial.
 
 ## 3. Coefficients and runtime form are a matched pair
 
 The generator can emit terms the runtime cannot evaluate. That is not a runtime
 bug; it is a contract violation, and it must fail the build.
 
-Two shapes that have diverged here: `[div, sin, cos]` versus
-`{order, sin, cos}`. Same data, different reading, no error — just wrong numbers.
+Two shapes that have diverged here: a positional triple `[period, sin, cos]`
+versus an object `{order, sin, cos}`. Same data, different reading, no error —
+just wrong numbers.
 
 **Build assertion:** if the emitted term shape is not what the evaluator parses,
 the build fails. Do not add a tolerant parser; the tolerance is what hides it.
@@ -107,8 +115,8 @@ checked afterwards. Measured on the §10g cardinal-point sidebands:
   arbitrarily and breaking the quadrature gate (7.7°/17.6% spread). Free
   parameters always improve RMSE; the gain carries no information.
 - **A structural lock makes RMSE evidential.** 52 parameters SHARED across
-  the four points (phase = order·λ_X − 2π·div·c, quadrature enforced by
-  construction) captured 3× of residual with zero per-point freedom and
+  the four points (phase = order·λ_X − 2π·c on the cycle count, quadrature
+  enforced by construction) captured 3× of residual with zero per-point freedom and
   OOS ≡ in-sample. Under a lock, captured variance is evidence FOR the
   structure — there is nothing free to fake it with.
 - **Run the sign experiment.** Fit every discrete convention (rotation sense,
@@ -125,7 +133,7 @@ checked afterwards. Measured on the §10g cardinal-point sidebands:
 
 Before a fitter writes anything:
 
-- Is it writing the shipped divisor set, or its own search result?
+- Is it writing the shipped term set, or its own search result?
 - Any T/T²/T³ sneaking in as a "small correction"?
 - Does the emitted term shape match what the runtime parses — asserted, not assumed?
 - Out-of-sample rows held out, bias and scatter reported separately?

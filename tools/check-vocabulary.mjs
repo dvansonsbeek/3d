@@ -96,6 +96,9 @@ function surfaces() {
     join(ROOT, 'src', 'index.html'),   // the simulator's shell: title, meta description, keywords (a public surface)
     join(ROOT, 'packages/physics/README.md'), join(ROOT, 'packages/model-values/README.md'),
     join(ROOT, 'tools/fit/README.md'),
+    // the six project skills are loaded into every matching session — surfaces, by the same rule
+    ...['numerical-methods', 'units-and-frames', 'scientific-validation', 'fitting-pipeline', 'provenance-reproducibility', 'improvement-evidence']
+      .map((s) => join(ROOT, '.claude', 'skills', s, 'SKILL.md')),
     ...readdirSync(join(ROOT, 'docs')).filter((f) => /\.md$/.test(f)).map((f) => join(ROOT, 'docs', f)),
   ].filter(existsSync);
   return files;

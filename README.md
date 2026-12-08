@@ -158,7 +158,7 @@ npm run check             # the full gate chain (~4.4 min): lint, typecheck, bou
                           # API, MCP, fixtures, literals, vocabulary, python-physics pins,
                           # python smoke, docs freshness, artifact freshness, data provenance,
                           # doc values, packaged model-values, model gates, pipeline
-npm run check:docs        # scoped tier (~30 s) for docs/registry/marker edits;
+npm run check:docs        # scoped tier (~40 s) for docs/registry/marker edits;
                           # tools/lib and packages/physics edits take the full chain
 npm run test:browser      # golden masters in headless Chromium (~2.5 min, builds first)
 npm run test:verify:list  # how the tools/verify scripts classify (8 gates, 15 generators)

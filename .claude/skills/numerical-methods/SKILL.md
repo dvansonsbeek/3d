@@ -65,7 +65,7 @@ In-window correctness tells you nothing about extrapolation. Always test at
 A trapezoid-vs-Simpson table hypothesis was implemented, then refuted by a
 30-second estimate that should have come first: `f'' ≈ 2e-21` ⇒ trapezoid error
 ≈ 6e-9, against 1.2e-6 observed — 200× too small to be the cause. The real cause
-was a convention difference (α lattice reference).
+was a convention difference in the precession constant's reference, not quadrature.
 
 **Do the order-of-magnitude estimate before writing the fix.**
 

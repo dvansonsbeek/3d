@@ -97,7 +97,7 @@ export function assembleSurface(ctx) {
       lodSecondsAtYear: /** @param {number} year @returns {number|null} */ (year) => deepLod.lodSecondsAtAge(yearToTMa(year)),
       // LOD_real of date — the Layer-4 observable (the simulator's Solar Day,
       // the registry's lodRealPhysical): the kinematic day + the ecliptic term
-      // + the calibrated ΔT cycle stack. 86,400.001780 s at J2000.
+      // + the calibrated ΔT cycle stack; its J2000 value is the registry's lodRealPhysical.
       lodRealSecondsAtYear: /** @param {number} year @returns {number} */ (year) => lodRealSeconds(year),
       // The Earth's moment-of-inertia factor α(t) of date (the ice/GIA history), on the engine year through the one converter.
       alphaAtYear: /** @param {number} year @returns {number} */ (year) => earthMoiFactorAtAge(yearToTMa(year)),

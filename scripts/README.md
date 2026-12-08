@@ -59,6 +59,7 @@ These write artifacts that `npm run check` re-checks against their recorded inpu
 | `milankovitch_l1_line_audit.py` | Every shipped line on the same footing, per regime (doc 94 §9.1) |
 | `milankovitch_ecc_period_scan.py` | Which period the climate record prefers in the ~100-kyr band, against the shipped lines (doc 94 §9.2) |
 | `climate_formula_mwp_check.py` | Does the formula coincidentally place a peak at the Medieval Warm Period? |
+| `climate_nonlinear_response.py` | The climate-state-dependent (nonlinear) 100-kyr response, measured across LR04 windows — does a response whose amplitude depends on the climate state buy cross-window skill where every fixed line set has none? Reads `data/t7-model-orbital-histories.json` (TODO B, the Climate Formula beyond one fixed line set) |
 
 **The comb-era research scripts are gone.** The variance-budget decomposition that led to the physical line set, the Laskar-eigenmode and invariant-manifold comparisons, the cross-domain and paleo comb tests and the pre-registered comb tests T1 and T5 were deleted with their result files at plan 09 step 7e — git history carries them, and [doc 109 §22](../docs/109-model-nbody-engine.md) records each script's headline numbers. What stays: `nbody_50myr_backward.py` (the backward N-body ground truth; needs `rebound`, see [data/PROVENANCE.md](../data/PROVENANCE.md)) and `test_evolving_clock_climate_formula.py` (the p-carrying lines on the composed clock of date, with the warp-scale, sign and frequency-offset controls — [doc 99](../docs/99-expanding-solar-system-resonance-theory.md)).
 
@@ -89,6 +90,15 @@ Charney-ECS decomposition across paleoclimate eras on the L1 lines, cross-valida
 | `fetch_nasa_historical_lunar.py` | Parses NASA's "Lunar Eclipses of Historical Interest" |
 | `parse_stephenson_lunar.py` | Parses the Stephenson, Morrison & Hohenkerk 2016 timed-lunar tables → `public/input/lunar-eclipses-stephenson-2016.json` |
 | `parse_stephenson_solar.py` | Parses the Stephenson 2016 timed-solar tables → `public/input/solar-eclipses-stephenson-2016.json` |
+
+---
+
+## The sky of date — the external referees ([doc 111 §1.48](../docs/111-measured-traps-and-gate-origins.md))
+
+| Script | Produces |
+|--------|----------|
+| `star_motion_reference.py` | `data/star-motion-reference.json` — astropy's rigorous space motion (ERFA pmsafe) for the catalogue's high-motion stars at ±10 kyr and ±100 kyr, the referee record `tools/verify/star-catalogue.js` reads |
+| `zodiac_boundary_reference.py` | the astropy `get_constellation` referee of the zodiac band of date: reads `data/zodiac-boundary-reference.json` (the built scene's crossings and samples, written by `tools/pipeline/record-zodiac-boundaries.mjs --write`) and names each sample's constellation beside the solver's |
 
 ---
 
