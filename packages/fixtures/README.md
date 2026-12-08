@@ -1,45 +1,21 @@
 # @essrt/fixtures — golden masters
 
-Two tiers. They answer different questions, and conflating them is what makes a
-strangler-fig migration untrustworthy.
+What the tree does **today**, pinned bit-exact. A fixture here answers one question: did a change alter behaviour? It must stay green, always; a red fixture means the change moved a value, and the only honest responses are to attribute the move or to re-record it deliberately, saying so in the commit message. A re-record with no explanation is indistinguishable from silently accepting a regression.
 
-| tier | what it is | expected state | breaking it means |
-|---|---|---|---|
-| `regression/` | what the tree does **today** | **green, always** | your extraction changed behaviour — stop |
-| `targets/` | what attempt 1 **achieved**, on a tree that no longer exists | **red / partially measurable** | nothing; they go green as the remaining phases land (`npm run targets` reports the live state — currently 2 of 8 measurable, 6 blocked on out-of-repo sources) |
+## regression/
 
-Encoding targets as regression fixtures would give a suite that is red from day
-one and can therefore never distinguish a broken extraction from unfinished
-work. That distinction is the whole point of this package.
+- `tools-lib.json` — the Node engine (`tools/lib`, referentially transparent): the anchors, the mean day of date at −5/−1/0/+1/+5 Ma, the ΔT stack's terms at J2000, the cardinal instants. 724 values. Recorder: `tools/fixtures/record-tools-lib.mjs`.
+- `wander-window-baseline.json` — the quantities most sensitive to the Earth clock, on the grid where a re-expression can hurt: the ±26-kyr window in which the apsidal period wanders eightfold and the of-date precession period wobbles ±2 %, plus the deep-time anchors the falsification legs rest on, plus the planets' spin channel. 1,042 values, disjoint from `tools-lib.json`. Recorder: `tools/fixtures/record-wander-window-baseline.mjs` (a bare `createModel()` on purpose: it pins the package's own closed-form surfaces and the one-source movement it builds itself — a behaviour pin, not a published value; the registry, API, MCP and simulator pass the governed series).
+- `script-js.json` — the browser monolith: `f(Y)` over a year grid, read through the `window.__test__` surface. The tier that guards `src/script.js`; without it "the extraction changed nothing" is unverifiable for a 38,900-line file.
+- `surface-rows.json` — every Planet Info row of every body and the Predictions panel's live fields at seven epochs to the genesis edge (value, unit and class), read by the browser `surface-rows` test.
 
-## regression/ — freeze today
-
-- `tools-lib.json` — the Node engine: `H` and `LOD` at −5/−1/0/+1/+5 Ma, the ΔT
-  stack at J2000, and the anchors. Recorded from `tools/lib`, which is already
-  referentially transparent.
-- `script-js.json` — the browser monolith: `f(Y)` over a year grid, read through
-  the `window.__test__` surface. This is the tier that matters for **Phase 8**,
-  which dissolves `src/script.js`; without it, "the extraction changed nothing"
-  is unverifiable for ~64,700 lines.
-
-Re-record only when a change to behaviour is **intended**, and say so in the
-commit message:
+Both Node recorders check by default and re-record under `--write`; the browser goldens re-record through `npm run build && node test/browser/snapshot.test.mjs --write`. Every one is fail-proven by a planted 1-ULP change (`ESSRT_WANDER_PLANT=1` for the wander-window baseline; the plant variables per gate are listed in doc 111 §2).
 
 ```sh
 node tools/fixtures/record-tools-lib.mjs --write
+node tools/fixtures/record-wander-window-baseline.mjs --write
 npm run build && node test/browser/snapshot.test.mjs --write
 ```
-
-A re-record with no explanation is indistinguishable from silently accepting a
-regression.
-
-## targets/ — attempt-1 acceptance values
-
-`attempt1.json`. Sources in `~/holistic-archive/2026-08-01-attempt1/`, whose
-three harnesses are **specifications, not runnable seeds**: `runtime-check.js`
-throws on a missing attempt-1 key, `integral-truth.js` returns `NaN` for its
-comparison column (`DT._cumulIntegralAtYear` is gone), and only `yearlen-check.js`
-still runs — which is how the 16× year-length gap was found.
 
 ## The trap this package exists to avoid
 

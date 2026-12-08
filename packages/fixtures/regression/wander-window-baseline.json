@@ -1,5 +1,5 @@
 {
-  "_comment": "PLAN-06 BASELINE fixture — the H-carrying quantities as the code computes them today, on the wander window + the deep-time anchors. Must never change unintentionally across the lunisolar-clock restatement. Regenerate: node tools/fixtures/record-plan06-baseline.mjs --write",
+  "_comment": "THE WANDER-WINDOW BASELINE fixture — the quantities most sensitive to the Earth clock as the code computes them today: the ±26-kyr wander window, the deep-time anchors, the planets' spin channel. Must never change unintentionally. Regenerate: node tools/fixtures/record-wander-window-baseline.mjs --write",
   "_source": "@essrt/physics createModel/deep channel/chain + tools/lib/{deep-time,deep-orbital-history}.js",
   "values": {
     "spin.mercury.alphaArcsecPerYr": 834.6774056242697,

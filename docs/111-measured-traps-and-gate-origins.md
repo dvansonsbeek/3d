@@ -3736,7 +3736,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_LITERALS_PLANT=1/2` | `tools/constants/check-literals.mjs` | a retired-input file re-entering / 1 R⊕ on the Genesis panel's 400 Ma Wu Moon row (the panel twin, §1.50) |
 | `ESSRT_OBLIQ_REALIZED_PLANT=1` | `tools/verify/obliquity-hybrid.js` | the predicted realized obliquity period × 1.005 |
 | `ESSRT_PERI_SUN_PLANT=1` | `test/browser/perihelion-at-sun.test.mjs` | the expected marker distance shifted by 1 % |
-| `ESSRT_PLAN06_PLANT=1` | `tools/fixtures/record-plan06-baseline.mjs` | one fixture value by 1 ULP |
+| `ESSRT_WANDER_PLANT=1` | `tools/fixtures/record-wander-window-baseline.mjs` (the wander-window baseline, 1,042 values) | one fixture value by 1 ULP |
 | `ESSRT_PY_SMOKE_PLANT=1` | `tools/check-python-smoke.mjs` | one fake stage-C failure |
 | `ESSRT_REPORTS_PLANT=1` | `test/browser/reports-export.test.mjs` | one Infinity cell recorded in every exported sheet |
 | `ESSRT_SCENE_YEARS_PLANT=1` | `tools/verify/scene-year-lengths.js` | the compared sidereal law shifted by 0.1 s (the tolerance is 30 ms) |

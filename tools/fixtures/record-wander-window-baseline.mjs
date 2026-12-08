@@ -1,22 +1,21 @@
 #!/usr/bin/env node
 /**
- * PLAN-06 BASELINE — the quantities that move to new primitives when H
- * retires as a front-line constant and the lunisolar precession period
- * becomes the Earth clock (holisticuniverse plan 06, Phase 2b item 1).
+ * THE WANDER-WINDOW BASELINE — the quantities most sensitive to the Earth
+ * clock (the lunisolar precession period T_p(t)), pinned bit-exact as the
+ * code computes them today.
  *
- *   node tools/fixtures/record-plan06-baseline.mjs           check (default)
- *   node tools/fixtures/record-plan06-baseline.mjs --write   re-record
+ *   node tools/fixtures/record-wander-window-baseline.mjs           check (default)
+ *   node tools/fixtures/record-wander-window-baseline.mjs --write   re-record
  *
- * Recorded from the CURRENT code BEFORE the switch ("capture a baseline
- * before touching shared machinery" — CLAUDE.md), on the grid where the
- * switch can hurt: the ±26-kyr window in which the apsidal period wanders
- * 8× and the of-date precession period wobbles ±2 %, plus the deep-time
- * anchors the falsification legs rest on. Every re-expression of an
- * H-carrying formula onto T_p(t) must leave this fixture bit-identical
- * (plan 06 test T2 made executable); a drift is a hidden physics role
- * under a unit's name — attribute it, never absorb it.
+ * Recorded on the grid where a re-expression can hurt ("capture a baseline
+ * before touching shared machinery" — CLAUDE.md): the ±26-kyr window in which
+ * the apsidal period wanders 8× and the of-date precession period wobbles
+ * ±2 %, plus the deep-time anchors the falsification legs rest on, plus the
+ * planets' spin channel. Every re-expression of a formula onto T_p(t) must
+ * leave this fixture bit-identical; a drift is a hidden physics role under a
+ * unit's name — attribute it, never absorb it.
  *
- * Fail-proven: ESSRT_PLAN06_PLANT=1 perturbs one value by 1 ULP.
+ * Fail-proven: ESSRT_WANDER_PLANT=1 perturbs one value by 1 ULP.
  *
  * The bare `createModel()` here is DELIBERATE (artifact-less createModel audit,
  * 2026-10): the fixture pins the package's own closed-form surfaces and, inside
@@ -32,7 +31,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const OUT = join(ROOT, 'packages/fixtures/regression/plan06-baseline.json');
+const OUT = join(ROOT, 'packages/fixtures/regression/wander-window-baseline.json');
 const require = createRequire(join(ROOT, 'package.json'));
 
 const {
@@ -131,7 +130,7 @@ function measure() {
     v[`deep@${ma}Ma.lodSeconds`] = num(DT.meanLodSecondsAtAge(ma));
   }
 
-  if (process.env.ESSRT_PLAN06_PLANT === '1') {
+  if (process.env.ESSRT_WANDER_PLANT === '1') {
     const k = 'wander@2000.precessionPeriodOfDateYr';
     v[k] = /** @type {number} */ (v[k]) * (1 + Number.EPSILON);
   }
@@ -144,11 +143,11 @@ const write = process.argv.includes('--write');
 if (write) {
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, `${JSON.stringify({
-    _comment: 'PLAN-06 BASELINE fixture — the H-carrying quantities as the code computes them today, on the wander window + the deep-time anchors. Must never change unintentionally across the lunisolar-clock restatement. Regenerate: node tools/fixtures/record-plan06-baseline.mjs --write',
+    _comment: 'THE WANDER-WINDOW BASELINE fixture — the quantities most sensitive to the Earth clock as the code computes them today: the ±26-kyr wander window, the deep-time anchors, the planets\' spin channel. Must never change unintentionally. Regenerate: node tools/fixtures/record-wander-window-baseline.mjs --write',
     _source: '@essrt/physics createModel/deep channel/chain + tools/lib/{deep-time,deep-orbital-history}.js',
     values: measured,
   }, null, 2)}\n`);
-  console.log(`recorded ${Object.keys(measured).length} values -> packages/fixtures/regression/plan06-baseline.json`);
+  console.log(`recorded ${Object.keys(measured).length} values -> packages/fixtures/regression/wander-window-baseline.json`);
   process.exit(0);
 }
 
@@ -156,7 +155,7 @@ let expected;
 try {
   expected = JSON.parse(readFileSync(OUT, 'utf8')).values;
 } catch {
-  console.error(`No fixture at ${OUT}. Record it first:\n  node tools/fixtures/record-plan06-baseline.mjs --write`);
+  console.error(`No fixture at ${OUT}. Record it first:\n  node tools/fixtures/record-wander-window-baseline.mjs --write`);
   process.exit(1);
 }
 
@@ -168,7 +167,7 @@ for (const [k, want] of Object.entries(expected)) {
 }
 const added = Object.keys(measured).filter((k) => !(k in expected));
 
-console.log('PLAN-06 BASELINE — the H-carrying quantities');
+console.log('THE WANDER-WINDOW BASELINE — the quantities most sensitive to the Earth clock');
 console.log('='.repeat(74));
 console.log(`  ${Object.keys(expected).length} fixture values checked`);
 for (const { k, want, got } of drift.slice(0, 40)) {
