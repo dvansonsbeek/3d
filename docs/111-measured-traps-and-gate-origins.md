@@ -3504,6 +3504,23 @@ The `test:snapshot` chain also carries:
   test's perihelion-rate stencil ran on FLOORED years, so neighbours in one
   calendar year divided by zero and every rate cell read Infinity;
   fail-proven via `ESSRT_REPORTS_PLANT=1`).
+- **`controls-sweep`** (plan 60; plan 59's audit, finding A) — every live
+  pane control, driven through its own row input as the owner drives it:
+  perturbed (a checkbox toggled, a number ×1.1, a select advanced) and
+  restored, with four invariants after each step — no page error, the Sun's
+  rotationAxis scale 1, the placed Earth–Moon distance ≡ the model's at the
+  frame (1e-9), the pane still holding its controls — then every button
+  clicked once, the scene back at J2000. Born from the Size Boost defect's
+  CLASS (§1.63): a control that scales a frame or freezes a radius breaks
+  the picture while every displayed value stays right, and only the one
+  control the owner moved was gated; 38 live controls and 15 buttons
+  counted on introduction (16 `addButton` calls in the source, one not
+  rendered on the default page), the counts rows themselves (fewer fails by
+  name).
+  Text inputs that are not numbers (the clock labels) are listed as
+  skipped — their gate is epoch-consistency's one-clock rows. Fail-proven
+  via `ESSRT_SWEEP_PLANT=1` (the Sun's read scale ×250 on the first
+  perturbation).
 - **`perihelion-at-sun`** — the Show/Hide grid: the chain planets'
   "Perihelion at Sun" marker sits at a(1−e) in the orbit plane at the
   chain's ϖ, the Moon's "Apsidal/Nodal Precession" markers (the perigee at
@@ -3751,6 +3768,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_PACKAGE_PLANT=1` | `test/package-install.test.mjs` | the workspace coefficients hash compared as a wrong literal — the installed copy then fails the identity check |
 | `ESSRT_PERF_TIGHTEN=0.01` | `test/browser/perf-regression.test.mjs` | every limit × 0.01 — the ratio and time rows go red on the build they pass at 1.0 |
 | `ESSRT_TRANSPARENCY_PLANT=1` | `test/browser/transparency.test.mjs` | one probe's foreign-epoch value +1e-9 d — one violation where the invariant requires none |
+| `ESSRT_SWEEP_PLANT=1` | `test/browser/controls-sweep.test.mjs` | the Sun's read scale ×250 on the first perturbation — the invariant row goes red |
 
 (`test:perf` is tightened with `ESSRT_PERF_TIGHTEN=0.01`, above; the
 `tools/lib` golden masters fail on any 1-ULP change without a plant.)

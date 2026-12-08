@@ -43,7 +43,7 @@
     "test:verify": "node tools/verify/run-suite.mjs",
     "test:pipeline": "node packages/fitting/src/verify-pipeline.cjs",
     "test:verify:list": "node tools/verify/run-suite.mjs --list",
-    "test:snapshot": "node test/browser/snapshot.test.mjs && node test/browser/epoch-consistency.test.mjs && node test/browser/wobble-center.test.mjs && node test/browser/size-boost.test.mjs && node test/browser/chart-export.test.mjs && node test/browser/tools-panels.test.mjs && node test/browser/reports-export.test.mjs && node test/browser/perihelion-at-sun.test.mjs && node test/browser/surface-rows.test.mjs && node test/browser/sky-of-date.test.mjs && node test/cross-engine.test.mjs",
+    "test:snapshot": "node test/browser/snapshot.test.mjs && node test/browser/epoch-consistency.test.mjs && node test/browser/wobble-center.test.mjs && node test/browser/size-boost.test.mjs && node test/browser/controls-sweep.test.mjs && node test/browser/chart-export.test.mjs && node test/browser/tools-panels.test.mjs && node test/browser/reports-export.test.mjs && node test/browser/perihelion-at-sun.test.mjs && node test/browser/surface-rows.test.mjs && node test/browser/sky-of-date.test.mjs && node test/cross-engine.test.mjs",
     "test:perf": "node test/browser/perf-regression.test.mjs",
     "check:csv-smoke": "node test/csv-window-smoke.test.mjs",
     "check:csv-smoke:short": "node test/csv-window-smoke.test.mjs --windows 1980:2020",

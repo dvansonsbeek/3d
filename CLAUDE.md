@@ -427,7 +427,9 @@ Chromium — the only tier that guards Phase 8 — plus the epoch-consistency
 gate, `test:perf` (ratio thresholds, travel-speed, paused-idle and
 monitor-polling rows) and the `test:snapshot` chain: the goldens,
 `epoch-consistency`, `wobble-center` (the solstice marker and its trace),
-`size-boost` (§1.63), `chart-export`, `tools-panels` (every Tools panel and
+`size-boost` (§1.63), `controls-sweep` (every live pane control perturbed
+and restored, every button clicked, the Sun unscaled and the Moon's placed
+distance ≡ the model's after each), `chart-export`, `tools-panels` (every Tools panel and
 every Framework Verification category), `reports-export` (the three Reports
 exporters headless on a stubbed SheetJS), `perihelion-at-sun` (the markers,
 the star-field init alignment, the orbit-plane grid, the Planet Info eye, the
