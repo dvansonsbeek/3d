@@ -1,18 +1,19 @@
 /**
- * Record / check the `src/script.js` regression fixture (plan §5c).
+ * Record / check the `src/script.js` regression fixture — THE GOLDEN MASTERS OF THE SCENE.
  *
  *   node test/browser/snapshot.test.mjs           check  (exit 1 on drift)
- *   node test/browser/snapshot.test.mjs --write   re-record
+ *   node test/browser/snapshot.test.mjs --write   re-record (say why in the commit)
  *
- * THIS IS THE TIER THAT GUARDS PHASE 8. `tools/lib` is a few thousand lines and
- * already pure; `src/script.js` is ~64,700 lines and is what Phase 8 dissolves.
- * Without this snapshot, "the extraction changed nothing" is unverifiable for
- * the majority of the code.
+ * `src/script.js` is ~38,900 lines of scene, UI and formulas that no unit test reaches;
+ * this snapshot pins what it computes — f(Y) over a year grid, the cardinal instants, the
+ * Moon and planet probes, the surface tiers, the deep-time anchors — read through the
+ * `window.__test__` surface in headless Chromium. Without it, "the change moved nothing in
+ * the scene" is unverifiable; with it, a drift is a hidden behaviour change to attribute or
+ * to re-record deliberately. The fail-proof is the golden itself: any 1-ULP change fails.
  *
- * Everything is read at the J2000 epoch, which the harness resets to first —
- * `f(Y)` is currently epoch-dependent (see transparency.test.mjs), so a snapshot
- * taken at a drifting epoch would not be reproducible. That dependence is the
- * defect being tracked, not something this file works around silently.
+ * Everything is read at the J2000 epoch, which the harness resets to first: f(Y) is pure in
+ * Y (transparency.test.mjs holds that invariant, 84/84), and reading at one known epoch keeps
+ * the recorded values comparable across runs.
  *
  * Exact comparison, deliberately: see record-tools-lib.mjs for the reasoning.
  */

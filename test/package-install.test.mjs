@@ -43,8 +43,11 @@ try {
   `);
   const out = JSON.parse(execFileSync('node', [join(work, 'probe.mjs')], { encoding: 'utf8' }));
 
-  const local = readFileSync(join(PKG_DIR, 'src', 'constants', 'coefficients.js'), 'utf8')
-    .match(/COEFFICIENTS_HASH = "([0-9a-f]{16})"/)[1];
+  // ESSRT_PACKAGE_PLANT=1: the workspace hash compared as a wrong literal — the installed copy must then
+  // read as NOT carrying the workspace identity (the fail-proof of the identity comparison, doc 111 §2).
+  const local = process.env.ESSRT_PACKAGE_PLANT === '1' ? 'deadbeefdeadbeef'
+    : readFileSync(join(PKG_DIR, 'src', 'constants', 'coefficients.js'), 'utf8')
+      .match(/COEFFICIENTS_HASH = "([0-9a-f]{16})"/)[1];
   const failures = [];
   if (out.COEFFICIENTS_HASH !== local) failures.push(`installed COEFFICIENTS_HASH ${out.COEFFICIENTS_HASH} ≠ workspace ${local}`);
   if (!out.CONSTANTS_HASH) failures.push('installed copy exposes no CONSTANTS_HASH');

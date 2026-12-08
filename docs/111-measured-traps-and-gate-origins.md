@@ -3746,6 +3746,11 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_VALUES_PLANT=1` | `tools/docs/export-model-values-package.mjs` | the 16.0.0 offset (167.048°) re-injected on the first plausibility row |
 | `ESSRT_VOCAB_PLANT=1/2` | `tools/check-vocabulary.mjs` | one phantom docs hit (`=1`) / one phantom code hit (`=2`) |
 | `ESSRT_WOBBLE_PLANT=1` | `test/browser/wobble-center.test.mjs` | the tolerances tightened 10,000× |
+| `ESSRT_CROSS_PLANT=1` | `test/cross-engine.test.mjs` | the first planet-chain comparison forced to twice its tolerance |
+| `ESSRT_EPOCH_PLANT=1` | `test/browser/epoch-consistency.test.mjs` | the first evaluator-vs-anchor difference +1 d |
+| `ESSRT_PACKAGE_PLANT=1` | `test/package-install.test.mjs` | the workspace coefficients hash compared as a wrong literal — the installed copy then fails the identity check |
+| `ESSRT_PERF_TIGHTEN=0.01` | `test/browser/perf-regression.test.mjs` | every limit × 0.01 — the ratio and time rows go red on the build they pass at 1.0 |
+| `ESSRT_TRANSPARENCY_PLANT=1` | `test/browser/transparency.test.mjs` | one probe's foreign-epoch value +1e-9 d — one violation where the invariant requires none |
 
 (`test:perf` is tightened with `ESSRT_PERF_TIGHTEN=0.01`, above; the
 `tools/lib` golden masters fail on any 1-ULP change without a plant.)

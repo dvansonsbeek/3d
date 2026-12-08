@@ -1,53 +1,39 @@
 /**
  * Cross-engine identity gate: the recorded BROWSER fixture values must equal
- * the NODE engine's live outputs for every shared cardinal-point probe.
+ * the NODE engine's live outputs for every shared probe — the cardinal
+ * instants and year lengths, the Moon series inputs, the rendered planets.
  *
  *   node test/cross-engine.test.mjs        (exit 1 on divergence)
+ *   ESSRT_CROSS_PLANT=1 …                   (the fail-proof: one comparison forced past its tolerance)
  *
- * This is the check that caught nothing three times by luck — run as a
- * scratchpad one-off during the §10g and symmetric-set landings — promoted to
- * a permanent gate ahead of the Phase 7 physics/cardinal extraction, whose
- * gate is exactly this identity. Requires a fresh browser fixture
- * (test:snapshot runs first in the chain).
+ * The two twins run the same @essrt/physics code on the same data; what can
+ * separate them is the runtimes' arithmetic. Headless Chromium's V8 and Node's
+ * V8 differ at the last bit on 5–15 % of arguments for pow, exp, log, sin,
+ * cos, tan, atan2, cbrt, asin, acos, sinh and cosh (4,552 of 64,000 randomized
+ * evaluations; hypot and sqrt identical — tools/explore/runtime-math-fingerprint.mjs),
+ * and the chain integrals amplify those bits. Every tolerance below names what
+ * that class can do, measured; bit-exact still counts as exact. Requires a
+ * fresh browser fixture (test:snapshot runs first in the chain).
  *
- * Expectations, calibrated from measurement:
- *   - solstice JDs (in era, |year| ≤ 50 kyr): within 16 ULP of the compared
- *     JD (9.3e-10 d at JD 2.6e5 — year −4000; 3e-8 d at JD 1.37e7 — year
- *     32682, the largest in-era probe; 2 ULP until plan 24, whose cascade
- *     re-rolled the roundings to 1.5–11.5 ULP at −4000/−2000 through the
- *     hybrid's K_LUNI self-anchor, see ERA_JD_ULPS) — the two engines share the §10 evaluation
- *     form and the integrated-phase convention and read bit-exact (Object.is)
- *     from Phase 7.2 to v16.1; the v16.2 running-mean re-bank moved the
- *     hybrid's series inputs and three cardinal instants at year 6000 came
- *     out 1 ULP apart (4.7e-10 d) — the runtime last-bit class below reaching
- *     the certified window, identical code and data; the v22.0 lunisolar
- *     anchor (climate lines + the re-closed ΔT stack) moved the chain's
- *     roundings again and the four instants at 32682 came out 1–2 ULP apart
- *     (the fixed 1e-9 d had been sized for JD 4e6). Bit-exact still counts
- *     as exact; the tolerance names what the runtimes can do.
- *   - year lengths: BIT-EXACT since Phase 7.2 — the pre-extraction ≤5.6e-8 d
- *     gap turned out to be OPERATION-ORDER divergence between the two
- *     hand-mirrors (per-div phaseAdvance vs 2π·div·c), not the twins; the
- *     shared @essrt/physics/cardinal implementation dissolved it. In era a
- *     year length is the difference of two JDs, so it is allowed twice the
- *     JD's tolerance (v22.0: 1–2 ULP measured at 32682 only; plan 24: up to
- *     11.5 ULP per JD at −4000, the difference up to 23).
- *   - RA: bit-exact since the integrated-phase migration (same reason).
- *   - DEEP solstice JDs (|year| > 50 kyr): within 1e-6 d (0.1 s), NOT
- *     bit-exact — measured: headless Chromium's V8 and
- *     Node's V8 differ at the last bit on 5–15 % of arguments for pow, exp,
- *     log, sin, cos, tan, atan2, cbrt, asin, acos, sinh, cosh (4,552 of
- *     64,000 randomized evaluations; hypot and sqrt identical —
- *     tools/explore/runtime-math-fingerprint.mjs). The one-source hybrid's
- *     2-Myr, 400k-step RK4 chain amplifies those bits to ~2 ULP of the JD
- *     (3e-8 d) at −302,635, where the shared code was bit-exact under the
- *     previous climate coefficients by luck. Identical code, identical data,
- *     different runtime arithmetic — a tolerance is the honest statement,
- *     and the certified window (≤ 50 kyr) stays bit-exact.
- *   - DEEP year lengths (|year| > 50 kyr): within 1e-7 d — the same class
- *     (a year length is the difference of two deep JDs); measured 1–2 ULP
- *     of the JD at −302,635 once the deep eccentricity channel's slope
- *     anchor moved the Moon there. In-era year lengths stay bit-exact.
+ * The tolerances and their measurements:
+ *   - solstice JDs in era (|year| ≤ 50 kyr): 16 ULP of the compared JD
+ *     (ERA_JD_ULPS). The hybrid's self-anchor divides a one-year
+ *     equinox-longitude difference (0.0139°) by itself, so last-bit Math
+ *     differences become a ~1e-12 relative rate split, and 84° of walked
+ *     precession at −4000 turns that into 1e-10 d — measured 1.5–11.5 ULP at
+ *     −4000 / −2000, 1–2 ULP at 32682 (the largest in-era probe), 1 ULP at
+ *     6000. The ULP is the JD's own, not a fixed 1e-9 d: a JD of 1.37e7 has
+ *     a 1.86e-9-d ULP.
+ *   - year lengths in era: twice the JD's tolerance — a year length is the
+ *     difference of two JDs (measured up to 23 ULP at −4000).
+ *   - RA: bit-exact (the shared integrated-phase evaluation).
+ *   - DEEP solstice JDs (|year| > 50 kyr): within 1e-6 d (0.1 s) — the
+ *     2-Myr, 400k-step RK4 chain amplifies the last-bit class to ~2 ULP of
+ *     the JD (3e-8 d) at −302,635; the certified window stays bit-exact.
+ *   - DEEP year lengths: within 1e-7 d — the same class, measured 1–2 ULP of
+ *     the JD at −302,635.
+ *   - the Moon series inputs and the rendered planets: the tolerances at
+ *     their constants below, each ≥ 10× the measured post-fix residual.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -103,6 +89,9 @@ const MOON_DIST_TOL_KM = 0.01;
 // runtimes' last-bit Math (header) through the chain and the frame walk.
 const PLANET_TOL_ARCSEC = 0.01, PLANET_DIST_TOL_AU = 1e-9;
 let exact = 0, withinTol = 0, failures = 0;
+// ESSRT_CROSS_PLANT=1: the first planet-chain comparison forced to twice its tolerance — the fail-proof (doc 111 §2).
+const PLANT = process.env.ESSRT_CROSS_PLANT === '1';
+let planted = false;
 
 const moonNode = new Map();
 const moonSeriesNode = (jd) => { if (!moonNode.has(jd)) moonNode.set(jd, SG.moonSeriesInputsAt(jd)); return moonNode.get(jd); };
@@ -119,6 +108,7 @@ for (const [key, browserVal] of Object.entries(fixture)) {
     if (m[2] === 'thetaRad') { d = Math.abs(wrapDeg(SG.thetaToRaDeg(browserVal) - SG.thetaToRaDeg(n.ra))) * 3600; tol = PLANET_TOL_ARCSEC; unit = '″'; }
     else if (m[2] === 'phiRad') { d = Math.abs(SG.phiToDecDeg(browserVal) - SG.phiToDecDeg(n.dec)) * 3600; tol = PLANET_TOL_ARCSEC; unit = '″'; }
     else { d = Math.abs(browserVal - n.distAU); tol = PLANET_DIST_TOL_AU; unit = ' AU'; }
+    if (PLANT && !planted) { d = 2 * tol; planted = true; }
     if (d === 0) { exact++; continue; }
     if (d <= tol) { withinTol++; continue; }
     console.log(`  DIVERGED (planet chain, >${tol}${unit}) ${key}  Δ=${d.toExponential(3)}${unit}`);

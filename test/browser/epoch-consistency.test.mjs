@@ -293,7 +293,8 @@ for (const r of rows) {
     ['sidereal', r.sidEval, r.sidKinAnchor],
     ['tropical', r.solEval, r.solAnchor],
   ]) {
-    const d = evalV - anchorV;
+    // ESSRT_EPOCH_PLANT=1: the first evaluator-vs-anchor difference +1 d — the fail-proof (doc 111 §2)
+    const d = evalV - anchorV + (process.env.ESSRT_EPOCH_PLANT === '1' && r === rows[0] && label === 'sidereal' ? 1 : 0);
     const ok = Number.isFinite(d) && Math.abs(d) <= TOL_DAYS;
     if (!ok) fail++;
     console.log(`${ok ? '  ok ' : 'FAIL '} ${String(r.t).padStart(4)} Ma  ${label.padEnd(22)}`

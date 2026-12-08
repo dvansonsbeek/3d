@@ -31,7 +31,7 @@ const ROUNDTRIP_REL_TOL = 8 * Number.EPSILON;   // ~1.8e-15
 const s = await openSimulator();
 
 const result = await s.page.evaluate(
-  ({ YEARS, EPOCHS }) => {
+  ({ YEARS, EPOCHS, PLANT }) => {
     const T = window.__test__;
     const probes = {
       solar: (y) => T.computeSolarYearDaysFromCardinals(y),
@@ -53,7 +53,8 @@ const result = await s.page.evaluate(
       for (const y of YEARS) {
         const now = at(y);
         for (const n of names) {
-          const d = now[n] - baseline[y][n];
+          // PLANT (ESSRT_TRANSPARENCY_PLANT=1): one probe's foreign-epoch value +1e-9 d — the fail-proof (doc 111 §2)
+          const d = now[n] - baseline[y][n] + (PLANT && e === EPOCHS[0] && y === YEARS[0] && n === names[0] ? 1e-9 : 0);
           if (d !== 0) violations.push({ epoch: e, year: y, probe: n, deltaDays: d });
         }
       }
@@ -72,7 +73,7 @@ const result = await s.page.evaluate(
     }
     return { names, violations, roundTrip, epochAtEnd: T.currentEpochTMa() };
   },
-  { YEARS, EPOCHS },
+  { YEARS, EPOCHS, PLANT: process.env.ESSRT_TRANSPARENCY_PLANT === '1' },
 );
 
 const { names, violations, roundTrip, epochAtEnd } = result;
