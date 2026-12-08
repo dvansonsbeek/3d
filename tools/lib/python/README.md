@@ -2,7 +2,7 @@
 
 Shared Python library for the ESSRT model. Provides constants, formula builders, fitted coefficients, and prediction utilities used by training scripts and research analysis.
 
-All constants originate from `tools/lib/constants.js` (the single source of truth) and are loaded at import time via a Node.js bridge — no values are hardcoded here.
+All constants are read from `tools/lib/constants.js` at import time via a Node.js bridge — the module that keeps the export names and re-sources every value from `@essrt/physics`'s one-home helpers — so no value is hardcoded here.
 
 ---
 

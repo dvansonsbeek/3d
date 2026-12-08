@@ -516,7 +516,19 @@ table, the dense peaks, the cardinal split and crossing methods, the lunar canon
 five-term definition fit, Meeus Ch. 49 as the third instrument), `model-internals.mjs` (the
 composer's chain run slice by slice to read the lunar arguments the surface does not expose),
 `write-sweep.mjs --write` (the governed artifact), and the standalone
-scripts the exploration was done with (`run-*.mjs`, `classify-*.mjs`, `probe-*.mjs`). The model is
+scripts the exploration was done with, each the record of one reading above: `run-deltat.mjs`,
+`run-records.mjs` and `run-rest.mjs` (series 1–2, 4 and 7, 3/5/6/8 through the harness, the
+decision table printed and the sweep JSON written), `series-lunar.mjs` (series 6: the canon's lunar
+eclipses against the model's finder, matched as the recall generator matches them),
+`classify-arguments.mjs` (a line against integer combinations of the named arguments, §5–§7) and
+`classify-tones.mjs` (an LR04 peak against sum and difference tones of the formula's L1 lines, §4),
+`probe-cardinal.mjs` (the cardinal residual split into the apparent Sun's part and the tier's, the
+table of §6) and `probe-cardinal-interp.mjs` (the 2.715-yr line as the swap gate's own
+interpolation error — the quintic and the de-wobbled cubic, §6), `probe-dense-sun.mjs` (the dense
+windows searched to the 20-day Nyquist for the lines that alias onto the yearly series, §5),
+`probe-named.mjs` (the Sun's residual fitted directly at the named arguments, and the lunar canon's
+residual against gamma and in dynamical time, §5 and §7), `probe-lunar-node.mjs` (the 3.617-yr line
+read as the 12th harmonic of F under full-moon sampling, the node-distance sawtooth, §7). The model is
 `createModel()` with its three banked artifacts; a bare model has no series and its deep elements
 are the mode tail's. The artifact's `inputs` block hashes the model's sources, every record read
 and these scripts; `npm run check:artifacts` names it stale when any of them moves, and

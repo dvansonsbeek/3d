@@ -27,6 +27,9 @@ const V = (n) => join(ROOT, 'tools/verify', n);
  *   gate      — has a failing exit path; a real check
  *   generator — writes tracked artifacts; MUST NOT run in a suite
  * (liftable / narrative scripts no longer live here — tools/explore/)
+ * The one non-.js file in this directory, w5-rebound-cross-check.py, is the Python
+ * half the generator w5-rebound-cross-check.js spawns (REBOUND's WHFast) — not a
+ * script of its own; the enumeration below lists .js only, by design.
  */
 const MANIFEST = [
   // (The retired balance suite and the planet predict device's two gates are

@@ -1651,7 +1651,13 @@ decision (ii): the entire lunar chain rode the deep table's e while the
 Sun/clock machinery (the eclipse Sun's equation of centre, the besselian Sun
 distance, the cardinal braid) stayed on the H/3 line — a certification split,
 not a physics one (the two agreed within 4.2e-5 across the historical era);
-plan 09 closed the split by deleting the H/3 law. Acceptance, measured and
+plan 09 closed the split by deleting the H/3 law. The 13:3-permanence
+question had closed on the rate's own statistics (E26,
+`tools/explore/pomega-rate-distribution.mjs`): on the model's ±500-kyr
+Wisdom–Holman run the inertial perihelion rate's mode is ≈ 8 ″/yr with H/3 at
+the 75th percentile, and the time spent within ±5 % of H/3 is 5.7 % against a
+4.7 % uniform null — not the mode, barely above chance, every doorway tried.
+Acceptance, measured and
 rebaselined: all 45 paleo anchors in bands; the ancient-eclipse dense-target
 χ² improved (full stack 44.7 → 32.9, Phase-C 5.4 → 4.7, ablation ordering
 preserved) — explained, not tuned: the series' e is La2004-corroborated

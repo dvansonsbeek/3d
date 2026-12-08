@@ -10,8 +10,8 @@ beyond ±500 Myr the deep quantities are reproducible, not converged, and the
 obliquity is a band. [Preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4) ·
 [Live demo](https://3d.holisticuniverse.com)
 
-**Scale:** `src/script.js` ~38,900 lines (the console-test folder, 13,000 lines, retired in plan 18 — its checks are gates; plan 20 took ~2,600 lines of dead code out) · `tools/` ~245 tracked scripts
-across 14 directories (plus the untracked local archives) · ~43 Python files · 32 docs (the retired docs and the record sections cut from the live ones are archived out of the tree to `docs/archive/retired/`, gitignored — git history carries their diffs) · one web UI (the simulator; the Data Explorer dashboard is retired).
+**Scale:** `src/script.js` ~38,900 lines (the console-test folder, 13,000 lines, retired in plan 18 — its checks are gates; plan 20 took ~2,600 lines of dead code out) · `tools/` ~260 tracked files
+across 15 directories (plus the untracked local archives) · ~43 Python files · 32 docs (the retired docs and the record sections cut from the live ones are archived out of the tree to `docs/archive/retired/`, gitignored — git history carries their diffs) · one web UI (the simulator; the Data Explorer dashboard is retired).
 **`npm run check` is the enforced gate chain — the ONE list in package.json;
 CI runs it plus a headless-browser job and auto-deploys the simulator to
 GitHub Pages on green main.** Golden masters live in `packages/fixtures/`.

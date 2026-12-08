@@ -18,7 +18,9 @@ script that is itself kept. Everything else moves to the untracked
   labs by path). A few dozen of the scripts require each other; those
   edges stay inside the folder.
 - **Exempt from lint, typecheck and CI** by policy (§2e). `eslint.config.mjs`
-  ignores `tools/**`, and the CI check job's scope is `packages/` only.
+  ignores `tools/**`, and the CI chain (`npm run check`) runs no script here —
+  the three generators in `tools/verify/` that spawn one by path are the
+  only live callers.
 - **Read-only against the model.** They consume `tools/lib` and the JSON
   under `public/input/`; they do not define constants and must not be
   edited to. The Python equivalent of that rule is machine-enforced —
@@ -35,13 +37,9 @@ doc already cites. Write the new version in the folder appropriate to its
 purpose (`tools/fit`, `packages/`, or `scripts/` for analysis) and let this
 one stand.
 
-## Relocation note
+## If it is ever moved
 
-Moving this directory into `packages/research` was trialled and reverted.
-Two things made it costly rather than tidy: most of the files reach the
-engine through `require('../lib/…')`, and a two-level walk from
-`packages/research/src` lands inside `packages/`, where `packages/data`
-already exists — so a path would silently resolve to the wrong target
-instead of failing. Because the directory is exempt from every gate,
-nothing would have reported the breakage. If it is ever moved, build a
-path-resolvability gate first.
+Build a path-resolvability gate first. Most of the files reach the engine
+through `require('../lib/…')`, so a relocation that changes the walk can
+resolve a path to the WRONG existing target instead of failing — and
+because the directory is exempt from every gate, nothing would report it.

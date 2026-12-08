@@ -7,11 +7,7 @@ constants bridge. The verify suite is `tools/verify/` (gates and generators —
 `npm run test:verify:list`); the artifact regeneration order is
 `npm run regen:cascade`.
 
-The pre-plan-14 README (822 lines: the deleted steps 0–5c and 7a–7e, the
-frozen era clock, the retired cardinal conventions, the correction-stack
-record) is archived verbatim as
-`docs/archive/old-documents/fit-README-pre-plan14.md`; git history carries
-every intermediate state.
+Git history carries every earlier state of this README.
 
 ## What is fitted today
 
