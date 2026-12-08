@@ -30172,7 +30172,7 @@ const planetStats = {
     null,
       {label : () => `Orbit period of our Milky Way galaxy`,
        value : [ { v: () => milkywayOrbitPeriod, dec:0, sep:',' },{ small: 'years' }],
-       hover : [`Calculated based upon 2 mln light-years to the great attractor center, so (${fmtNum(greatattractorDistance,0,',')}*${fmtNum(lightYear,0,',')}*2*PI)/${fmtNum(milkywaySpeed,0,',')}/60/60*${fmtNum(meanlengthofday,6,',')}*${fmtNum(meansolaryearlengthinDays,6,',')} (at J2000)`],
+       hover : [`Calculated based upon 2 mln light-years to the great attractor center, so (${fmtNum(greatattractorDistance,0,',')}*${fmtNum(lightYear,0,',')}*2*PI)/${fmtNum(milkywaySpeed,0,',')}/60/60*${fmtNum(meanlengthofday,6,',')}*${fmtNum(meansolaryearlengthinDays,6,',')}`],
        static: true},
       {label : () => `Orbit distance to the Great Attractor`,
        value : [ { v: () => greatattractorDistance, dec:0, sep:',' },{ small: 'light-yr' }],

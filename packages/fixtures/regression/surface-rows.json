@@ -3627,7 +3627,7 @@
     "class": {
      "moves": false,
      "blank": false,
-     "hoverAtJ2000": true
+     "hoverAtJ2000": false
     },
     "values": {
      "today": "627,883,855,770 | years",
