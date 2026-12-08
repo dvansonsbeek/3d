@@ -19,9 +19,6 @@
  * whole extracted core had silently escaped the boundary and purity rules
  * (the Phase-2 planted-violation proofs predate the .cjs modules).
  *
- * `packages/analysis` is exempt by policy (§2f): the declared Python home.
- * (`packages/research` was deleted — the tools/explore relocation was
- * trialled and reverted, Phase 10; the freeze holds in place.)
  */
 import js from '@eslint/js';
 import boundaries from 'eslint-plugin-boundaries';
@@ -42,7 +39,6 @@ export default [
       // (src/script.js is IN scope — see SCOPE; a directory pattern cannot be negated, so the other source file is named)
       'src/framework-images.js', 'tools/**', 'scripts/**', 'public/**',
       'data/**', 'docs/**', 'web-bundles/**',
-      'packages/analysis/**',
       // Harness workspace — a KEPT git worktree under .claude/worktrees/ is a
       // full duplicate tree; without this ignore it swept 46k phantom lint
       // errors into the chain (measured, P5 K5b session).
@@ -106,8 +102,7 @@ export default [
         { type: 'model-values', pattern: 'packages/model-values/*' },
         { type: 'fitting',   pattern: 'packages/fitting/*' },
         { type: 'reference', pattern: 'packages/reference/*' },
-        { type: 'adapter',   pattern: 'packages/(api|mcp|render)/*', capture: ['name'] },
-        { type: 'app',       pattern: 'packages/(simulator)/*', capture: ['name'] },
+        { type: 'adapter',   pattern: 'packages/(api)/*', capture: ['name'] },
       ],
       'boundaries/include': ['packages/**/*.js', 'packages/**/*.mjs', 'packages/**/*.cjs'],
     },
@@ -161,10 +156,10 @@ export default [
 
           // Who may depend on whom. Adapters and apps may use physics and data,
           // never each other, and nothing may depend upward.
-          { from: { element: { type: 'physics' } },  disallow: { to: { element: { types: { anyOf: ['data', 'fitting', 'adapter', 'app', 'reference'] } } } }, message: 'physics may depend on nothing but physics (§2b); @essrt/reference is comparison material — the K2/K8 one-way wall.' },
-          { from: { element: { type: 'fixtures' } }, disallow: { to: { element: { types: { anyOf: ['data', 'fitting', 'adapter', 'app', 'reference'] } } } }, message: 'fixtures imports only physics (§2b).' },
-          { from: { element: { type: 'data' } },     disallow: { to: { element: { types: { anyOf: ['fitting', 'adapter', 'app', 'reference'] } } } }, message: 'data may not depend on its consumers (§2b) — nor on the reference wall (K2/K8).' },
-          { from: { element: { type: 'model-values' } }, disallow: { to: { element: { types: { anyOf: ['physics', 'data', 'fitting', 'adapter', 'app', 'reference'] } } } }, message: 'model-values is rendered output — it depends on nothing (the registry generates it).' },
+          { from: { element: { type: 'physics' } },  disallow: { to: { element: { types: { anyOf: ['data', 'fitting', 'adapter', 'reference'] } } } }, message: 'physics may depend on nothing but physics (§2b); @essrt/reference is comparison material — the K2/K8 one-way wall.' },
+          { from: { element: { type: 'fixtures' } }, disallow: { to: { element: { types: { anyOf: ['data', 'fitting', 'adapter', 'reference'] } } } }, message: 'fixtures imports only physics (§2b).' },
+          { from: { element: { type: 'data' } },     disallow: { to: { element: { types: { anyOf: ['fitting', 'adapter', 'reference'] } } } }, message: 'data may not depend on its consumers (§2b) — nor on the reference wall (K2/K8).' },
+          { from: { element: { type: 'model-values' } }, disallow: { to: { element: { types: { anyOf: ['physics', 'data', 'fitting', 'adapter', 'reference'] } } } }, message: 'model-values is rendered output — it depends on nothing (the registry generates it).' },
           // NOTE: no fitting→reference policy here — '@essrt/reference'
           // resolves through the workspace symlink and classifies as
           // EXTERNAL origin, so an element-type policy never matches it
@@ -173,12 +168,11 @@ export default [
           // packages that legitimately import externals (fitting, data) the
           // wall is the scoped core-rule block further down ("K2/K8
           // one-way reference wall").
-          { from: { element: { type: 'adapter' } },  disallow: { to: { element: { types: { anyOf: ['adapter', 'app', 'fitting'] } } } }, message: 'adapters may use physics and data, never each other (§2b).' },
-          { from: { element: { type: 'app' } },      disallow: { to: { element: { types: { anyOf: ['adapter', 'app', 'fitting'] } } } }, message: 'apps may use physics and data, never each other (§2b).' },
+          { from: { element: { type: 'adapter' } },  disallow: { to: { element: { types: { anyOf: ['adapter', 'fitting'] } } } }, message: 'adapters may use physics and data, never each other (§2b).' },
           // The reference package is STANDALONE comparison material (K2/K8):
           // it evaluates published theories from data/ JSON and depends on no
           // model package (adapters and apps may consume IT — one way only).
-          { from: { element: { type: 'reference' } }, disallow: { to: { element: { types: { anyOf: ['physics', 'fixtures', 'data', 'model-values', 'fitting', 'adapter', 'app'] } } } }, message: '@essrt/reference is standalone comparison material — it may not depend on the model (K2/K8).' },
+          { from: { element: { type: 'reference' } }, disallow: { to: { element: { types: { anyOf: ['physics', 'fixtures', 'data', 'model-values', 'fitting', 'adapter'] } } } }, message: '@essrt/reference is standalone comparison material — it may not depend on the model (K2/K8).' },
           { from: { element: { type: 'reference' } }, disallow: { to: { module: { origin: 'external' } } }, message: '@essrt/reference must import nothing external — it is bundled for browsers and stays self-contained.' },
           { from: { element: { type: 'reference' } }, disallow: { to: { module: { origin: 'core' } } }, message: '@essrt/reference must not import Node builtins — it runs in a browser too.' },
         ],

@@ -79,7 +79,7 @@ for (const file of files) {
     if (new RegExp(`\\b${name}\\b`).test(code)) {
       failures.push(
         `${rel}\n    Tychosium scene-graph schema "${name}" in packages/physics.\n` +
-        '    That scaffold is GPL-derived and belongs to packages/simulator (§2h).',
+        '    That scaffold is GPL-derived and belongs to the simulator, src/script.js (§2h).',
       );
     }
   }
