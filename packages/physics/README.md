@@ -41,15 +41,25 @@ const { createMoonSeries } = require('@essrt/physics/moon/series');
 subpath export) generated from the sources' JSDoc — `import` from
 `@essrt/physics` or any subpath is fully typed; no ambient shim needed.
 
-See the `exports` map in `package.json` for the full surface: moon
-(arguments, series, series-extension, apparent, ecc-channel,
-deep-ecc-channel, month-chain), earth (year-lengths, precession-composed,
-frame-of-date, sidereal-year-channel, deep-orbital-history), planets
-(keplerian-chain, orbit-chain, secular-shape, secular-series,
-inv-plane-frame, spin-channel, ecc-channel, geometry, model), deltat
-(cycles, deep-time, moon-distance-history + moon-distance-artifact — the cited
-AstroGeo22 Earth–Moon distance history, historical), the cardinal structure,
-the deep calendar, chain-cycles, sun, climate and eclipse finders.
+The full surface, written from the `exports` map in `package.json`:
+
+<!-- generated:physics-readme-exports -->
+47 subpath exports beside the root (`@essrt/physics`), each a CJS module with its declaration file in `types/`:
+
+- **(top level)** — `chain-cycles`
+- **cardinal** — `cardinal/one-source-structure`
+- **climate** — `climate/l1-orbital`, `climate/forward-extrema`
+- **constants** — `constants/units`
+- **deltat** — `deltat/deep-time-chain`, `deltat/cycles`, `deltat/deep-time`, `deltat/historical`, `deltat/moon-distance-history`, `deltat/moon-distance-artifact`
+- **earth** — `earth/mass-chain`, `earth/deep-orbital-history`, `earth/sidereal-year-channel`, `earth/year-lengths`, `earth/precession-composed`, `earth/frame-of-date`, `earth/scene-obliquity`
+- **eclipse** — `eclipse/finders`, `eclipse/formula`, `eclipse/sun-planetary-completion`
+- **math** — `math/angles`
+- **moon** — `moon/deep-ecc-channel`, `moon/ecc-sensitivities`, `moon/deep-modes-artifact`, `moon/month-chain`, `moon/arguments`, `moon/series`, `moon/series-extension`, `moon/plane-of-date`, `moon/solar-perturbation-scales`, `moon/cassini-state`, `moon/early-recession`, `moon/apparent`
+- **phase** — `phase/deep-calendar`
+- **planets** — `planets/geometry`, `planets/orbit-chain`, `planets/keplerian-chain`, `planets/spin-channel`, `planets/secular-shape`, `planets/inv-plane-frame`, `planets/secular-series`, `planets/model`, `planets/display-names`
+- **sky** — `sky/galactic-frame`
+- **time** — `time/calendar`, `time/navigable-domain`
+<!-- /generated:physics-readme-exports -->
 
 For rendered display values (day/year lengths, precession rates, orbital
 elements as preformatted strings), see
@@ -60,13 +70,14 @@ generated from this engine at the same model version.
 
 The canonical assembly, wired once inside the package:
 
+<!-- generated:physics-readme-example -->
 ```js
 import { createModel, DEFAULT_CONSTANTS } from '@essrt/physics';
 
 const model = createModel();
-model.identity.modelVersion;          // the shipped model identity (e.g. 'v21.0') + both content hashes
-model.lunisolar.meanPeriodYearsAtYear(2000 - 380e6); // 21699 — the Devonian precession period
-model.epoch.lodSecondsAtYear(2000 - 380e6);          // 78895 — the Devonian day (Wells 1963's coral count)
+model.identity.modelVersion;          // 'v27.21' — the shipped model identity, both content hashes beside it
+model.lunisolar.meanPeriodYearsAtYear(2000 - 380e6); // 21244 — the Devonian precession period
+model.epoch.lodSecondsAtYear(2000 - 380e6);          // 78331 — the Devonian day (Wells 1963's coral count)
 model.earth.obliquityDeg(2000);       // 23.4393
 model.cardinal.jd(2000, 'SS');        // 2451716.5751 — June solstice 2000, the apparent Sun's crossing (USNO 2451716.575)
 model.lengths.tropicalYearDays(2000); // 365.24219
@@ -80,8 +91,15 @@ const cf = createModel({
 cf.earth.obliquityDeg(2000);          // 23.5 — the injected anchor read through the assembly
 cf.identity.counterfactual;           // true
 ```
+<!-- /generated:physics-readme-example -->
 
-The surface groups: `time` (exact JD ↔ model-year conversion on the SI
+The values in the comments are written by the repository's `render-package-readmes.mjs` from this package at the version you are reading; they are not typed.
+
+<!-- generated:physics-readme-groups -->
+`createModel()` returns 18 groups: `constants`, `hash`, `eccentricity`, `identity`, `time`, `massChain`, `sun`, `epoch`, `lunisolar`, `earth`, `lengths`, `cardinal`, `cardinalStructure`, `yearLengths`, `moon`, `eclipse`, `climate`, `planets`.
+<!-- /generated:physics-readme-groups -->
+
+The main groups: `time` (exact JD ↔ model-year conversion on the SI
 axis the fits were anchored on — callers holding a JD convert here, never
 with their own formula), `identity` (version + hashes + citation DOI), `epoch`
 (the internal unit, LOD, α, ΔT, the precession period and the deep-time
@@ -108,12 +126,14 @@ the engine's banked N-body series — a 9-MB governed artifact kept in the
 (`data/nbody-secular-series.json`), not inside this package. Pass it in to
 get the published values:
 
+<!-- generated:physics-readme-series -->
 ```js
 const series = JSON.parse(readFileSync('nbody-secular-series.json', 'utf8'));
 const model = createModel(undefined, { secularSeriesArtifact: series });
-model.earth.eccentricity(2000 - 100000);   // 0.04008 — the series (La2004: 0.04006)
-createModel().earth.eccentricity(2000 - 100000);   // 0.03374 — the mode table
+model.earth.eccentricity(2000 - 100000);   // 0.04009 — the series (La2004: 0.04006)
+createModel().earth.eccentricity(2000 - 100000);   // 0.03373 — the mode table
 ```
+<!-- /generated:physics-readme-series -->
 
 `model.identity.earthElements` names which one a result came from
 (`'secular-series'` or `'mode-table'`), so a stored value is never ambiguous.

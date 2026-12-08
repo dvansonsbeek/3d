@@ -10,13 +10,17 @@ from the engine and its provenance-gated campaign artifacts, never typed
 by hand. The key count and the model identity of the version you have
 installed ship in `MODEL_VALUES_META`.
 
+<!-- generated:model-values-readme-example -->
 ```js
 import { MODEL_VALUES, MODEL_VALUES_META } from '@essrt/model-values';
 
-MODEL_VALUES.usnoLodJ2000;      // "86,400.0021"
-MODEL_VALUES_META.modelVersion; // the shipped model identity, e.g. "v21.0"
-MODEL_VALUES_META.keyCount;     // how many keys this version publishes
+MODEL_VALUES.usnoLodJ2000;      // "86,400.0012" — a rendered string, display precision included
+MODEL_VALUES_META.modelVersion; // "v27.21" — the shipped model identity
+MODEL_VALUES_META.keyCount;     // 2395 — how many keys this version publishes
 ```
+<!-- /generated:model-values-readme-example -->
+
+The values in the comments are written by the repository's `render-package-readmes.mjs` from the generated values of the version you are reading; they are not typed. The package ships `src/index.d.ts`: `MODEL_VALUES` is typed on the union of its keys, so a renamed key is a compile error in TypeScript, not a blank on a page.
 
 Values are **rendered strings** (display precision is part of the
 contract). `MODEL_VALUES_META` records the model identity every published

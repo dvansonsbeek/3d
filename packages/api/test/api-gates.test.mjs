@@ -355,6 +355,9 @@ for (const url of SAMPLE_REQUESTS) {
   const specPaths = Object.keys(spec.paths);
   for (const r of ROUTE_TEMPLATES) if (!specPaths.includes(r)) failures.push(`route ${r} missing from openapi.json`);
   for (const p of specPaths) if (!ROUTE_TEMPLATES.includes(p)) failures.push(`openapi path ${p} not implemented`);
+  // The contract's version IS the package's version (plan 57: the two had parted, 0.2.0 against 0.3.0, unseen).
+  const pkgVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+  if (spec.info.version !== pkgVersion) failures.push(`openapi.json info.version ${spec.info.version} ≠ packages/api/package.json version ${pkgVersion}`);
 }
 
 // ── RFC 9457: errors are problem+json with typed members, correct statuses ──
