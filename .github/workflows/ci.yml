@@ -1,14 +1,35 @@
 name: check
 
-# Architecture enforced BEFORE code moves (IP-unified-architecture.md, Phase 2).
+# The gate chain, the browser tier and the deploy of the simulator to GitHub
+# Pages — one workflow. Every gate here has been shown to FAIL on a planted
+# violation (doc 111 §2). The hosted scene is the build the browser tier
+# tested: that build is the artifact the deploy promotes, and the deploy job
+# reads it back from the live site before the run goes green.
 #
-# Every gate here has been shown to FAIL on a planted violation, not merely to
-# pass on clean code. A check that has never been seen to fail is not known to
-# work — which is the same reason Phase 4's referential-transparency test must be
-# present and failing before the fix lands.
+#   check        `npm run check` — the ONE gate list (package.json; CI runs that
+#                list, never its own copy) — plus the package installability
+#                proof and the dependency audit of the shipped set. Three rows
+#                SKIP on this runner by design and say so: the two AstroGeo22
+#                cache hashes (a gitignored dataset) and the CSV window smoke
+#                (the gitignored window CSV). The Python smoke's stage C runs
+#                here on the analysis environment installed below.
+#   browser      the build, then the snapshot chain, the perf gate and the
+#                referential-transparency gate in headless Chromium (SwiftShader
+#                supplies the GL context — `new THREE.WebGLRenderer` sits at
+#                module scope, so the page cannot load without one). Uploads
+#                the TESTED dist as `simulator-<sha>` and the perf gate's rows.
+#   pages-build  turns that artifact into the Pages artifact (source maps
+#                stripped, the custom domain written). No rebuild: two builds
+#                of one commit differ across machines (a module-order swap that
+#                also renames the bundle — measured 2026-12-09).
+#   deploy       deploy-pages on GitHub's short-lived OIDC token (no stored
+#                credential), then fetches index.html and the bundle it names
+#                from the live site and compares them with the artifact.
+#                Rollback: re-run the previous green run's deploy job — its
+#                artifact is kept 7 days.
 #
-# Scope is packages/ only. src/script.js, tools/ and scripts/ are
-# pre-migration and join as Phase 8 extracts from them.
+# Actions are pinned to commit SHAs (the version in the comment); Dependabot
+# proposes their updates weekly (.github/dependabot.yml).
 
 on:
   push:
@@ -18,44 +39,52 @@ on:
 
 concurrency:
   group: check-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer PR commit cancels the older run; main runs QUEUE, so a deploy in
+  # flight is never cancelled (two runs were, 2026-11-08 and 2026-11-22).
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 30      # measured 4.7–8.7 min over six runs
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
 
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
       - name: Install
         run: npm ci
 
-      # THE ONE CHAIN. `npm run check` in package.json is the single list of
-      # gates; CI runs that list, never its own copy (plan 13 A3 — the copy
-      # here had drifted to 16 of the 26 steps while CLAUDE.md said "CI runs
-      # the FULL chain"). Each step prints its own banner, so a failure still
-      # names the gate. What is not in `check` and runs here: the package
-      # installability proof and the build. Stage C of the Python smoke
-      # (numpy/scipy) reports SKIP on this runner by design.
+      # The analysis environment the Python smoke's stage C imports against
+      # (every scripts/*.py as a module). Without it the stage reports SKIP.
+      - name: Install the Python analysis environment
+        run: python -m pip install --quiet numpy scipy astropy
+
       - name: The gate chain (npm run check)
         run: npm run check
 
-      # Phase 13 — "package installable" demonstrated, not asserted: npm pack
+      # "package installable" demonstrated, not asserted: npm pack
       # @essrt/physics, install the tarball into a clean project, prove the
       # installed copy resolves (ESM root + CJS subpath) and carries the
       # workspace model identity (COEFFICIENTS_HASH bit-equal).
       - name: Package installability (@essrt/physics)
         run: npm run test:package
 
-      # The simulator must keep building while the packages are empty shells.
-      - name: Build simulator
-        run: npm run build
+      # The SHIPPED dependency set (`npm audit --omit=dev`) against the
+      # recorded allowlist (tools/audit-allowlist.json): an advisory of high
+      # or critical severity that is not accepted on record fails. Network-
+      # dependent, so a CI step and not a member of `npm run check`.
+      - name: Dependency audit (the shipped set)
+        run: npm run check:audit
 
-  # Separate job so a browser failure is never mistaken for a lint failure, and
+  # Its own job so a browser failure is never mistaken for a lint failure, and
   # so the Chromium download is cached independently of the fast checks above.
   browser:
     runs-on: ubuntu-latest
@@ -63,9 +92,9 @@ jobs:
     # 2.5 h on an apt-mirror flake): the whole job comfortably fits here.
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -75,19 +104,15 @@ jobs:
 
       - name: Cache Chromium
         id: pw-cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
-      # SwiftShader supplies the GL context. `new THREE.WebGLRenderer(...)` sits
-      # at module scope (src/script.js:12486), so the page cannot load without
-      # one — jsdom is not an option.
-      #
       # Cache HIT → skip the install entirely: `--with-deps` runs apt against
       # the Azure mirrors, which flake into multi-hour hangs (measured twice).
       # Cache MISS → install, but time-boxed to 15 min so a mirror hang fails
-      # fast and retriably instead of burning the 6-hour job limit.
+      # fast and retriably instead of burning the job limit.
       - name: Install Chromium
         if: steps.pw-cache.outputs.cache-hit != 'true'
         timeout-minutes: 15
@@ -96,59 +121,73 @@ jobs:
       - name: Build simulator
         run: npm run build
 
-      # §5c — the tier that guards Phase 8, which dissolves src/script.js.
-      # Proven to fail on a 1-ULP change.
+      # The golden masters of src/script.js and the snapshot chain (the scene's
+      # only guard; doc 111 §2 names every row). Proven to fail on a 1-ULP change.
       - name: Regression (script.js golden masters, headless)
         run: npm run test:snapshot
 
-      # Deep-time performance gate (plan 02 §11 rounds 4-8: four ratio
-      # regressions shipped ungated). RATIO thresholds — runner-speed
-      # independent; fail-proven via ESSRT_PERF_TIGHTEN.
+      # RATIO thresholds — runner-speed independent; fail-proven via
+      # ESSRT_PERF_TIGHTEN. The rows are kept as a run artifact (below) so the
+      # measured values are a trend across runs, not a line in an expiring log.
       - name: Performance regression (deep-time ratios, headless)
-        run: npm run test:perf
+        run: |
+          set -o pipefail
+          npm run test:perf 2>&1 | tee perf-rows.txt
 
-      # THE Phase 6 acceptance gate — GREEN since B.3b and REQUIRED from here on.
-      # It was red by design (21/84) while recomputeEpochAnchors mutated the
-      # sidereal Fourier baseline; the baseline is a frozen const now and reset
-      # restores the module-load seeds exactly (R16). f(Y) depends on Y alone.
-      # A red run here is a regression of the Phase 6 exit criterion.
-      - name: Referential transparency (Phase 6 exit criterion)
+      - name: Keep the perf gate's rows
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: perf-rows-${{ github.sha }}
+          path: perf-rows.txt
+          retention-days: 90
+          if-no-files-found: ignore   # the step above did not start
+
+      # f(Y) depends on Y alone: 84 probes, every foreign-epoch read restored
+      # exactly. A red run here is a regression of the simulator's purity.
+      - name: Referential transparency
         run: npm run test:transparency
 
-  # ── Deploy the simulator to GitHub Pages (3d.holisticuniverse.com) ────────
-  # Runs ONLY on green main pushes — both gate jobs must pass first, so the
-  # hosted scene is a pure function of a verified repo state. No stored
-  # credentials: actions/deploy-pages uses GitHub's short-lived OIDC token
-  # (the reason Pages beat FTP for a public repo). Source maps stay out of
-  # the deploy; textures/input JSONs load via the simulator's GitHub-raw
-  # fallback exactly as they always have.
+      # The build every gate above ran on — the one artifact the deploy promotes.
+      - name: Upload the tested build
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: simulator-${{ github.sha }}
+          path: dist
+          retention-days: 7
+          if-no-files-found: error
+
+  # ── The simulator to GitHub Pages (3d.holisticuniverse.com) ──────────────
+  # Runs ONLY on green main — both gate jobs first, so the hosted scene is a
+  # pure function of a verified repo state. Source maps stay out of the
+  # deploy; textures/input JSONs load via the simulator's GitHub-raw fallback.
   pages-build:
     # A manual dispatch on main deploys too: the recovery path when GitHub drops
     # a push run (a startup_failure cannot be re-run — measured 2026-12-07).
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: [check, browser]
     runs-on: ubuntu-latest
+    timeout-minutes: 15      # measured 0.4–1.1 min with a build; seconds without
     permissions:
       contents: read
-      actions: read      # the artifact listing below
+      actions: read      # the artifact download and the listing below
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - name: Download the tested build
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
-          node-version: 22
-          cache: npm
-      - name: Install
-        run: npm ci
-      - name: Build simulator
-        run: npm run build
+          name: simulator-${{ github.sha }}
+          path: dist
+
       - name: Strip source maps + set custom domain
         run: |
           find dist -name "*.map" -delete
           echo "3d.holisticuniverse.com" > dist/CNAME
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist
+
       - name: Wait until the artifact is listed
         # deploy-pages reads this listing ONCE, ~0.3 s after the upload, and the
         # API is eventually consistent: 2 of 4 lookups on 2026-12-07 read 0 artifacts.
@@ -169,13 +208,48 @@ jobs:
   deploy:
     needs: pages-build
     runs-on: ubuntu-latest
+    timeout-minutes: 10      # measured 0.1–0.8 min, plus the verification below
     permissions:
       pages: write
       id-token: write
+      actions: read      # the artifact download below
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      - name: Download the tested build
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: simulator-${{ github.sha }}
+          path: dist
+
+      # The run is green only when the live site serves the tested bytes:
+      # index.html and the bundle it names, compared by sha256 with the
+      # artifact. The query string defeats the CDN's cached copy of the
+      # previous deploy (Pages caches for 600 s); the loop bounds propagation.
+      - name: Verify the live site serves the tested build
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -u
+          base="${PAGE_URL%/}"
+          bundle=$(grep -oE '3d\.[0-9a-f]+\.js' dist/index.html | head -1)
+          [ -n "$bundle" ] || { echo "::error::dist/index.html names no bundle"; exit 1; }
+          want_index=$(sha256sum dist/index.html | cut -d' ' -f1)
+          want_js=$(sha256sum "dist/$bundle" | cut -d' ' -f1)
+          for i in $(seq 1 18); do
+            got_index=$(curl -fsSL --max-time 60 "$base/index.html?run=$RUN_ID" | sha256sum | cut -d' ' -f1)
+            got_js=$(curl -fsSL --max-time 120 "$base/$bundle?run=$RUN_ID" | sha256sum | cut -d' ' -f1)
+            if [ "$got_index" = "$want_index" ] && [ "$got_js" = "$want_js" ]; then
+              echo "verified after $(( (i-1)*10 )) s: $base serves index.html and $bundle of the tested build"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$base does not serve the tested build after 180 s (index ${got_index:0:12} vs ${want_index:0:12}; $bundle ${got_js:0:12} vs ${want_js:0:12}). Rollback: re-run the previous green run's deploy job."
+          exit 1

@@ -94,6 +94,7 @@ function surfaces() {
   const files = [
     join(ROOT, 'README.md'), join(ROOT, 'CLAUDE.md'),
     join(ROOT, 'src', 'index.html'),   // the simulator's shell: title, meta description, keywords (a public surface)
+    join(ROOT, '.github', 'workflows', 'ci.yml'),   // the pipeline's own voice — its comments are a surface by the same rule
     join(ROOT, 'packages/physics/README.md'), join(ROOT, 'packages/model-values/README.md'),
     join(ROOT, 'tools/fit/README.md'),
     // the six project skills are loaded into every matching session — surfaces, by the same rule

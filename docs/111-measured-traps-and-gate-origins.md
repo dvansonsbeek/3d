@@ -3769,6 +3769,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_PERF_TIGHTEN=0.01` | `test/browser/perf-regression.test.mjs` | every limit × 0.01 — the ratio and time rows go red on the build they pass at 1.0 |
 | `ESSRT_TRANSPARENCY_PLANT=1` | `test/browser/transparency.test.mjs` | one probe's foreign-epoch value +1e-9 d — one violation where the invariant requires none |
 | `ESSRT_SWEEP_PLANT=1` | `test/browser/controls-sweep.test.mjs` | the Sun's read scale ×250 on the first perturbation — the invariant row goes red |
+| `ESSRT_AUDIT_PLANT=1` | `tools/check-audit.mjs` (`check:audit`, a CI step: the shipped dependency set against `tools/audit-allowlist.json`) | one phantom high advisory on a shipped package — not on the allowlist, so the row fails |
 
 (`test:perf` is tightened with `ESSRT_PERF_TIGHTEN=0.01`, above; the
 `tools/lib` golden masters fail on any 1-ULP change without a plant.)

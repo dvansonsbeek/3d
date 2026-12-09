@@ -1,0 +1,11 @@
+# The actions in ci.yml are pinned to commit SHAs; Dependabot proposes their
+# updates (SHA and the version comment together) once a week. npm updates are
+# not scheduled here — Dependabot's security updates (a repository setting)
+# raise a PR when a shipped dependency gains an advisory; routine bumps are
+# priced by hand against the regen cascade (CLAUDE.md).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

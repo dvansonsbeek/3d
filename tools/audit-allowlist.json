@@ -1,0 +1,16 @@
+{
+  "_description": "Advisories on the SHIPPED dependency set (`npm audit --omit=dev`) accepted on record, read by tools/check-audit.mjs (`npm run check:audit`, a CI step). Each entry names the package, the advisory, WHY it does not apply here and when the acceptance expires; the check fails on a high/critical advisory not listed, on an expired entry and on an entry that matches no current advisory. `runtime_scripts` records what npm cannot see: the scripts the simulator loads from a CDN at run time.",
+  "advisories": [],
+  "runtime_scripts": [
+    {
+      "script": "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
+      "loaded_by": "src/script.js ensureSheetJs — on demand, by the three Reports exporters",
+      "advisories": [
+        "GHSA-4r6h-8v6p-xvw6 — prototype pollution in SheetJS (< 0.19.3)",
+        "GHSA-5pgg-2g8v-p4x9 — regular-expression denial of service in SheetJS (< 0.20.2)"
+      ],
+      "reason": "Both advisories concern input the library parses. No untrusted input reaches it here: the simulator never reads a workbook — it builds workbooks from the model's own numbers and hands them to the browser's download. The npm registry's last SheetJS release is 0.18.5; the maintainer distributes the fixed releases outside npm (https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js, sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT). Switching the loader to that URL with its integrity attribute closes both; it is a src/script.js edit.",
+      "expires": "2027-03-31"
+    }
+  ]
+}
