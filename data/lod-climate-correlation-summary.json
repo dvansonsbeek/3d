@@ -47,10 +47,10 @@
   "inputs": {
     "generator": "node tools/verify/lod-climate-correlation.js --write",
     "files": {
-      "data/core-mantle-resonator-stage1.json": "sha256-json:1ff2031e54c01809c24aff4350bafe7ebd1011dd2bc791ca02d2a3c4f5200327",
-      "data/deltaT-4flag-fit.json": "sha256-json:b3418ac573ea9625b27209ad4ef97392609f830e99fa3ace098b2c87d1bfc1c4",
+      "data/core-mantle-resonator-stage1.json": "sha256-content:18c0ba8fe97299f4c284bd069f760aad62b0ce87ab313e50ea87fd995f9fb194",
+      "data/deltaT-4flag-fit.json": "sha256-content:25c563088f59dc10f771d2bbd5ac38dd1c31416a9123fb5e479399e8e20aa846",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
-      "public/input/climate-proxy.json": "sha256:38ce7219824777c49605807181bd9f744ece56b2b15d60cc668289118e2c6304",
+      "public/input/climate-proxy.json": "sha256-content:b4949c26961825d786d70cd489af73db888fb534dd9d115d1371ebd2ba3073da",
       "tools/verify/lod-climate-correlation.js": "sha256-tokens:f1e863eb930f77eb639165e85737bea64c06125bda97f097bb9f067be8cfaecb"
     }
   }

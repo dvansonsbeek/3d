@@ -176,9 +176,9 @@
   "inputs": {
     "generator": "DT_CORRECTIONS_DISABLED=1 node tools/fit/dt-corrections-fit.js --joint --write <a FIT — re-close by hand, then npm run regen:cascade --run>",
     "files": {
-      "data/astrogeo22-earth-moon.json": "sha256-json:8ea7e84e287a6fa418c740e767d97f338fca7173b2ca003867856e8bddc097d0",
-      "data/core-mantle-resonator-stage1.json": "sha256-json:1ff2031e54c01809c24aff4350bafe7ebd1011dd2bc791ca02d2a3c4f5200327",
-      "data/deep-time-fitted.json": "sha256:cabf6484ed125969d7e1b829c29722939058fbfdd9fe45a604f869208250dd99",
+      "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
+      "data/core-mantle-resonator-stage1.json": "sha256-content:18c0ba8fe97299f4c284bd069f760aad62b0ce87ab313e50ea87fd995f9fb194",
+      "data/deep-time-fitted.json": "sha256-content:d9c63d5a23375762aa38543e47cd0ef47cc740da984c3996a536341c8e5d3dc1",
       "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:27825227379bc913960fc1423ad4cc2b647253e864a4860674edbfa21cd8d0d1",
       "packages/physics/src/climate/l1-orbital.cjs": "sha256-tokens:9245ff9cd9b2ace3c93fd1750a64157752056ec4a9a3085316da525c6894b344",
       "packages/physics/src/constants/units.cjs": "sha256-tokens:9c637ce8369837337da7789b612edd2d3bed575b3c7b61377c4a46b8128c20f7",
@@ -190,9 +190,9 @@
       "packages/physics/src/earth/mean-obliquity-history.cjs": "sha256-tokens:3f953f52855b3a555bbd8503b49f6c4c1f0e01b9289c7798eac9534e0d38ba74",
       "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
       "packages/physics/src/time/calendar.cjs": "sha256-tokens:1ae31eee4223f8523edde0916a820a969e591cbbccd1b9e7ec13c69e5b6d4d36",
-      "public/input/astro-reference.json": "sha256:8ef91da495412ddf6826ac6e8059b71a5242e1b6b6d9257f6078e1bf68b634bb",
-      "public/input/climate-formula-coefficients.json": "sha256-json:3f38ec61c9ed682d89cf756036fd57b91e605e98a2cdf0dc1dbec8c93a9bb8a9",
-      "public/input/stephenson-2016-deltaT-polynomial.json": "sha256:e8f9611c0e6173d2e2807c46bf920673e533c085b9366e1dfc424c6fd1186df7",
+      "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
+      "public/input/climate-formula-coefficients.json": "sha256-content:3f38ec61c9ed682d89cf756036fd57b91e605e98a2cdf0dc1dbec8c93a9bb8a9",
+      "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
       "tools/fit/dt-corrections-fit.js": "sha256-tokens:49330ba4c80f78e3bd2bc922b598f2a9cea0b597b80dda04085e98a7568c44a0",
       "tools/lib/constants.js": "sha256-tokens:6945c3ced8f2a1de08796399ab77cc9bdc83ee828c0390dad7617dde3336a3f6",
       "tools/lib/deep-time.js": "sha256-tokens:a706aa893d538d1a7735a1f075807fbd3cfde36355931a5abebb2bd6b8f49a52"

@@ -1,10 +1,11 @@
 // The artifact fingerprint's contract (tools/lib/artifact-inputs.js; doc 111 §1.36 "the price of a comment"):
 // a JavaScript source is fingerprinted by its TOKENS — a comment or whitespace edit leaves the fingerprint
-// unchanged, any token edit (a literal, an identifier, an operator) moves it — a stamped JSON artifact is
-// fingerprinted by its CONTENT minus its own `inputs` stamp and the record-only timing keys (a stamp of a stamp
-// re-staled identical content downstream), a data file without a stamp keeps its byte hash, and a RECORDED
-// fingerprint is verified in the convention it carries (bytes, tokens or content), so the stamps written before
-// either convention stay verifiable and migrate at their next write.
+// unchanged, any token edit (a literal, an identifier, an operator) moves it — ANY JSON file by its CONTENT minus
+// its `inputs` stamp, minus every underscore-prefixed key (documentation) and minus the record-only keys (the two
+// timing keys, the N-body records' runCommand / dumpFile) — a stamp of a stamp re-staled identical content
+// downstream, a description edit re-staled 30 nodes (plan 62 A) — a data file that is neither keeps its byte hash,
+// and a RECORDED fingerprint is verified in the convention it carries (bytes, tokens, v1 content, v2 content), so
+// the stamps written before a convention stay verifiable and migrate at their next write or by --restamp.
 //
 // Plant: ESSRT_ARTIFACT_INPUTS_PLANT=1 makes the source fingerprint the byte hash again — this test then FAILS
 // on the comment edit (the gate is shown to see what it names).
@@ -35,10 +36,10 @@ check('an untokenizable text yields null (the bytes then stand)', AI.hashSourceT
 
 // Real files: a source carries the token convention under the plant-free run, a data file the byte hash.
 const srcRel = 'tools/lib/artifact-inputs.js';
-const dataRel = 'package.json';
+const dataRel = 'README.md';
 const plant = process.env.ESSRT_ARTIFACT_INPUTS_PLANT === '1';
 check('a repository source is fingerprinted by tokens', plant || AI.fingerprint(srcRel).startsWith('sha256-tokens:'), AI.fingerprint(srcRel).slice(0, 24));
-check('a data file is fingerprinted by bytes', AI.fingerprint(dataRel).startsWith('sha256:') && AI.fingerprint(dataRel) === AI.hashFile(dataRel));
+check('a data file that is neither a source nor JSON is fingerprinted by bytes', AI.fingerprint(dataRel).startsWith('sha256:') && AI.fingerprint(dataRel) === AI.hashFile(dataRel));
 check('a recorded byte hash of a source is still verified by bytes', AI.matchesRecorded(srcRel, AI.hashFile(srcRel)) === true);
 check('a recorded token hash of a source is verified by tokens', AI.matchesRecorded(srcRel, AI.hashSource(srcRel)) === true);
 check('a wrong record of either convention is refused', AI.matchesRecorded(srcRel, 'sha256:' + '0'.repeat(64)) === false && AI.matchesRecorded(srcRel, 'sha256-tokens:' + '0'.repeat(64)) === false);
@@ -60,10 +61,38 @@ check('a value edit moves it', hj(art) !== hj(valueTwin));
 check('any other key edit moves it', hj(art) !== hj(keyTwin));
 check('a JSON text without a stamp yields null (the bytes then stand)', hj('{"value": 1}') === null && hj('[1,2]') === null && hj('not json') === null);
 const jsonRel = 'data/deltaT-4flag-fit.json';
-check('a stamped repository artifact is fingerprinted by content', plant || AI.fingerprint(jsonRel).startsWith('sha256-json:'), AI.fingerprint(jsonRel).slice(0, 22));
+check('a stamped repository artifact is fingerprinted by content (the v2 form)', plant || AI.fingerprint(jsonRel).startsWith('sha256-content:'), AI.fingerprint(jsonRel).slice(0, 25));
 check('a recorded byte hash of a JSON artifact is still verified by bytes', AI.matchesRecorded(jsonRel, AI.hashFile(jsonRel)) === true);
-check('a recorded content hash of a JSON artifact is verified by content', AI.matchesRecorded(jsonRel, AI.hashJson(jsonRel)) === true);
+check('a recorded v1 content hash of a JSON artifact is still verified in its own convention', AI.matchesRecorded(jsonRel, AI.hashJson(jsonRel)) === true);
 check('a wrong content record is refused', AI.matchesRecorded(jsonRel, 'sha256-json:' + '0'.repeat(64)) === false);
+
+// The v2 content fingerprint (plan 62 item A): EVERY JSON file — stamped or not — minus the stamp, minus every
+// underscore-prefixed key at any depth (documentation by convention) and minus the record-only keys (`runtime_sec`,
+// `generatedAtWalkSeconds`, and the N-body records' `runCommand` / `dumpFile` provenance strings).
+const doc = '{\n  "_description": "what this is",\n  "value": 1.5,\n  "nested": { "_note": "n", "k": 2, "runCommand": "node x", "dumpFile": "y.json" },\n  "meta": { "runtime_sec": 2.3 },\n  "inputs": { "generator": "node x --write", "files": { "a.js": "sha256:aa" } }\n}\n';
+const hc = AI.hashJsonContentText;
+check('a JSON text carries the v2 content convention', typeof hc(doc) === 'string' && hc(doc).startsWith('sha256-content:'), String(hc(doc)).slice(0, 25));
+check('an underscore-key edit at any depth leaves it unchanged', hc(doc) === hc(doc.replace('what this is', 'what this was').replace('"_note": "n"', '"_note": "m"')));
+check('a runCommand / dumpFile edit leaves it unchanged', hc(doc) === hc(doc.replace('"node x"', '"node renamed"').replace('y.json', 'z.json')));
+check('a per-run wall clock (wall_seconds, ramp_segment_wall_seconds) leaves it unchanged', hc('{"runs":{"twin":{"wall_seconds":5947.5,"ramp_segment_wall_seconds":4652.4,"beat":1.1475}}}') === hc('{"runs":{"twin":{"wall_seconds":6438.3,"ramp_segment_wall_seconds":5074.4,"beat":1.1475}}}'));
+check('a stamp edit and a re-formatting leave it unchanged', hc(doc) === hc(doc.replace('"sha256:aa"', '"sha256-tokens:bb"').replace(/\n {2}/g, '\n\t')));
+check('a value edit moves it', hc(doc) !== hc(doc.replace('"value": 1.5', '"value": 1.6')) && hc(doc) !== hc(doc.replace('"k": 2', '"k": 3')));
+check('an UNSTAMPED JSON text has a content fingerprint too — a cited input\'s description is not physics', hc('{"_description": "a", "v": 1}') === hc('{"_description": "b", "v": 1}') && hc('{"v": 1}') !== hc('{"v": 2}'));
+check('a non-JSON text yields null (the bytes then stand)', hc('not json') === null);
+const refRel = 'public/input/astro-reference.json';
+check('an unstamped repository input is fingerprinted by content', plant || AI.fingerprint(refRel).startsWith('sha256-content:'), AI.fingerprint(refRel).slice(0, 25));
+check('a recorded byte hash of it is still verified by bytes', AI.matchesRecorded(refRel, AI.hashFile(refRel)) === true);
+check('a recorded v2 content hash is verified by content, a wrong one refused', AI.matchesRecorded(jsonRel, AI.hashJsonContent(jsonRel)) === true && AI.matchesRecorded(jsonRel, 'sha256-content:' + '0'.repeat(64)) === false);
+// The plant on a real file: with ESSRT_ARTIFACT_INPUTS_PLANT=1 the JSON fingerprint is the byte hash — a description
+// edit then changes what a downstream generator would record.
+const tmpDocRel = 'test/.artifact-inputs-plant-probe-doc.json';
+try {
+  fs.writeFileSync(path.join(AI.ROOT, tmpDocRel), doc);
+  const before = AI.fingerprint(tmpDocRel);
+  fs.writeFileSync(path.join(AI.ROOT, tmpDocRel), doc.replace('what this is', 'what this was'));
+  const after = AI.fingerprint(tmpDocRel);
+  check('a description edit of a repository JSON leaves its fingerprint unchanged', before === after, `${before.slice(0, 22)} vs ${after.slice(0, 22)}`);
+} finally { try { fs.unlinkSync(path.join(AI.ROOT, tmpDocRel)); } catch { /* absent */ } }
 // The plant on a real file: with ESSRT_ARTIFACT_INPUTS_PLANT=1 the JSON fingerprint is the byte hash — a stamp edit
 // then changes what a downstream generator would record.
 const tmpJsonRel = 'test/.artifact-inputs-plant-probe.json';

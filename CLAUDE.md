@@ -88,15 +88,25 @@ structural set changes, grep for the **literal**, not for imports (doc 111 §1.1
 fitter or generator change: `npm run regen:cascade` (`--run`) regenerates every
 stale artifact in order with the constants module in its place; never stop a
 running generator to save a pass (doc 111 §1.24); after ANY fitter write the
-constants embed comes before the records (doc 111 §1.19). A JavaScript source
-in an `inputs` stamp is fingerprinted by its TOKENS (`tools/lib/artifact-inputs.js`
-on acorn; gate `test:artifact-inputs`): a comment or whitespace edit moves no
-stamp, any literal does; a stamped JSON artifact is fingerprinted by its
-CONTENT minus its own stamp and the record-only timing keys (`sha256-json:` —
-a stamp of a stamp re-staled every downstream node on identical content, and
-the cascade now skips a transitively planned node whose record still verifies
-at its turn); a byte-hash stamp written before either form stays valid and
-migrates at the artifact's next write (doc 111 §1.36).
+constants embed comes before the records (doc 111 §1.19). **The dry run is
+PRICED**: each node's measured runtime is in its record (`inputs.runtime_sec`,
+written by the runner), the plan prints the serial total and the costliest
+three — the price of an edit is read, never remembered (plan 62 C). A
+JavaScript source in an `inputs` stamp is fingerprinted by its TOKENS
+(`tools/lib/artifact-inputs.js` on acorn; gate `test:artifact-inputs`): a
+comment or whitespace edit moves no stamp, any literal does; ANY JSON input is
+fingerprinted by its CONTENT minus its stamp, minus every underscore-prefixed
+key (documentation — no generator reads one) and minus the record-only keys
+(the two timing keys, the N-body records' `runCommand` / `dumpFile`)
+(`sha256-content:` — a stamp of a stamp re-staled every downstream node on
+identical content, a one-word description edit re-staled 30 nodes, 16.7 h, and
+the cascade skips a transitively planned node whose record still verifies at
+its turn); a stamp written in an earlier convention stays valid and migrates
+at the artifact's next write or at once by `regen:cascade -- --restamp`
+(doc 111 §1.36). The 405-kyr campaign declares the VALUES it reads through
+`data/nbody-campaign-seed.json`, never `tools/lib/constants.js` or
+`astro-reference.json` whole (plan 62 B: a rename there cost 3.7 h of
+identical cells). The Python twin asks the Node module for every fingerprint.
 
 ---
 
@@ -422,7 +432,7 @@ itself on every push:
 | `tools/docs/`, `docs/*.md`, markers, the generated table blocks of docs 92/110 (`docs:tables`; doc 110 = the calculation map, values script-written) | `npm run check:docs` | ~40 s |
 | `tools/lib/`, `packages/physics/` | the full `npm run check` (the former `check:engine` tier, once it carried every gate that reads the package — `test:model`, the calendar, API, MCP and Python gates it had omitted — cost as much as the chain and was dropped in plan 18) | ~4.4 min |
 | `src/*.js` (the simulator, `sky-of-date.js`, the origin chapter), `src/style.css`, `test/browser/` | the full `npm run check` (lint, `test:literals` and `test:vocabulary` read `src/script.js`; it is an input to NO stamped artifact — the regen dry run reads 0 stale after a script.js edit), then `npm run test:browser` — the only tier that guards the scene; never beside the chain | ~4.4 min + ~3 min |
-| ANY `public/input/*.json` (even a label — the constants hash embeds them wholesale and the N-body node re-stamps, ~30 min), `packages/fitting/`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~4.4 min + the cascade |
+| ANY `public/input/*.json` VALUE (an underscore-prefixed description is free since plan 62 A — the dry run says which), `packages/fitting/`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~4.4 min + the cascade |
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless
 Chromium — the only tier that guards Phase 8 — plus the epoch-consistency
@@ -446,9 +456,11 @@ Phase B, required in CI).
 
 `/gates` runs the standalone model checks. **Never run a generator as a
 test** — every script in `tools/verify/` either FAILS or WRITES (`npm run
-test:verify:list`: 21 generators, 12 gates, each with its header's one-line
+test:verify:list`: 22 generators, 12 gates, each with its header's one-line
 contract; `npm run regen:cascade` lists the stale generators in regeneration
-order). The generators: the N-body trio (`nbody-secular.js`,
+order WITH their measured price — the only home of a generator's cost is its
+record, plan 62 C). The generators: the campaign's seed record
+(`nbody-campaign-seed.js`, the values the 405-kyr campaign declares), the N-body trio (`nbody-secular.js`,
 `deep-secular-modes.js`, `secular-series.js`), `obliquity-hybrid.js` (REFUSES
 if the realized obliquity period parts from the window-mean prediction),
 `measure-rms-by-epoch.js` and `equinox-vs-vondrak.js` (write under `--write`;
@@ -458,18 +470,18 @@ campaign generators (cassini-results / lod-climate-correlation / eclipse-audit
 divergence; `--write --rebaseline` is the conscious re-measurement path), the
 ΔT stack's withheld-era ladder (`dt-stack-withheld-era.js`, §1.54) and the
 solar audit's corpus overlap (`solar-audit-corpus-overlap.js`), the 405-kyr
-period's solar-mass exponents in the engine (`w5-mass-exponents.js --write`,
-~3.4 h), in a SECOND integrator (`w5-rebound-cross-check.js`, REBOUND, ~2.3 h,
-read by both extractors — the 2 × 2 table, §1.56) and from the ORDER
+period's solar-mass exponents in the engine (`w5-mass-exponents.js --write`;
+`--reread` rebuilds the record from its cache), in a SECOND integrator
+(`w5-rebound-cross-check.js`, REBOUND, read by both extractors — the 2 × 2 table, §1.56) and from the ORDER
 STRUCTURE (`w6-mass-order-scan.js --write`, `--window 2` the fresh cells,
 §1.57; the record and the rules in doc 109 §14), the Horizons comparison
 (`sun-vs-horizons.js` — the Sun tier's swap gate), the osculating-orbit
 exhibit (`earth-osculating-wobble.js`), the spin-axis checkpoint bank
-(`spin-axis-bank.js --write`, ~25 min — REFUSES if a checkpoint does not
+(`spin-axis-bank.js --write` — REFUSES if a checkpoint does not
 resume bit-exactly or the step schedule parts from a finer walk), the lunar
-cumulative bank (`lunar-cumulative-bank.js --write`, ~2.1 h — REFUSES if a
+cumulative bank (`lunar-cumulative-bank.js --write` — REFUSES if a
 segment prefix does not resume bit-exactly) and the obliquity beat table
-(`obliquity-beat-table.js --write`, ~4 min, §1.44). A plain run of any
+(`obliquity-beat-table.js --write`, §1.44). A plain run of any
 generator is its reproduction check, exit 1 on divergence. The gates, each
 named by what it reads: `galactic-companions.js` (§1.62), `gmst-of-date.js`
 (§1.51), `star-catalogue.js` (§1.48), `eclipse-formula.js` (§1.46),

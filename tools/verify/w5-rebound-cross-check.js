@@ -74,14 +74,16 @@ const DUMP_DIR = 'data/.cache/w5-rebound';          // repo-relative: the artifa
 const SERIES = 'data/nbody-secular-series.json';   // the engine's banked series: the same window through the same extractor
 const ENGINE_REL = 'data/w5-mass-exponents.json';  // the engine's own W5 record, both systems, NAFF and Hann cells (tools/verify/w5-mass-exponents.js)
 const TL = require('../lib/constants');
+// the seed VALUES this run reads are declared through their stamped record (tools/verify/nbody-campaign-seed.js),
+// never through tools/lib/constants.js and astro-reference.json whole (plan 62 B)
+const SEED_REL = 'data/nbody-campaign-seed.json';
 const INPUT_FILES = [
   'tools/verify/w5-rebound-cross-check.js',
   PY,
   ENGINE_GEN,
   NAFF,
   SEED_HOME,
-  'tools/lib/constants.js',
-  'public/input/astro-reference.json',
+  SEED_REL,
   SERIES,
   ENGINE_REL,
 ];

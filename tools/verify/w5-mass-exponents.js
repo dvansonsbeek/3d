@@ -50,8 +50,8 @@
  * with like (REBOUND·NAFF against this record's NAFF).
  *
  *   node tools/verify/w5-mass-exponents.js --smoke    # 2 % of the span, one variant, no write (~5 min; lines unresolved)
- *   node tools/verify/w5-mass-exponents.js --write    # the eight runs in parallel + NAFF + the record (~2.5 h wall on 16 cores)
- *   node tools/verify/w5-mass-exponents.js --reread   # the record rebuilt from the cached dumps and mode tables, no run (~1 min) — the same values bit for bit, plus the Hann cell
+ *   node tools/verify/w5-mass-exponents.js --write    # the eight runs in parallel + NAFF + the record (the price: `npm run regen:cascade`)
+ *   node tools/verify/w5-mass-exponents.js --reread   # the record rebuilt from the cached dumps and mode tables, no run (seconds) — the same values bit for bit, plus the Hann cell
  *   node tools/verify/w5-mass-exponents.js            # consistency check of the record against its inputs (exit 1 on divergence)
  * Dumps and mode tables: data/.cache/w5/ (gitignored). Plan 42 §1 R2: the Newtonian variant is
  * expected to reproduce W5's 1.153 ± 0.002, the full-physics one the explore run's 1.263.
@@ -79,15 +79,18 @@ const CACHE = path.join(ROOT, 'data/.cache/w5');
 const NAFF = 'tools/explore/naff-frequencies.mjs';
 const HANN = 'tools/verify/w5-rebound-cross-check.py';   // the ONE Hann extractor (--hann-lines), the REBOUND leg's reading method
 const MODES_REL = 'data/nbody-deep-secular-modes.json';
+// the seed VALUES this run reads (GM☉, the planets' GM, the J2000 state, the lunar factors) are declared through
+// their stamped record, never through tools/lib/constants.js and astro-reference.json whole (plan 62 B: a rename
+// there re-ran this 2.5-h campaign for identical physics)
+const SEED_REL = 'data/nbody-campaign-seed.json';
 const INPUT_FILES = [
   SELF,
   'tools/explore/nbody-wh.mjs',
   'tools/explore/j2000-state.mjs',
   NAFF,
   HANN,
-  'tools/lib/constants.js',
+  SEED_REL,
   'tools/lib/laskar-2004-secular-frequencies.js',
-  'public/input/astro-reference.json',
   MODES_REL,
 ];
 

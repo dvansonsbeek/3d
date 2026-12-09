@@ -907,7 +907,7 @@
   "generator": "node tools/verify/nbody-secular.js --write",
   "files": {
    "packages/physics/src/planets/keplerian-chain.cjs": "sha256-tokens:452c07a901b784415811ac020713cdcc68cde9f5049a0571a7349c4e66b72442",
-   "public/input/astro-reference.json": "sha256:8ef91da495412ddf6826ac6e8059b71a5242e1b6b6d9257f6078e1bf68b634bb",
+   "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
    "tools/explore/j2000-state.mjs": "sha256-tokens:e81bfcb5d4748762160e2724c9a6092ab92437c08b9f0f90bf75ce9200bace77",
    "tools/explore/k45-residual-naff.mjs": "sha256-tokens:d51a6b16492475e48b74f029a5176e492e249e1a11fd87e55a777b70cb54b9a2",
    "tools/explore/k45e-amplitude-solve.mjs": "sha256-tokens:35e79c96c161d9e3d408d69a7d45c1a1da99564eae6b375992df53d32c4e5b93",

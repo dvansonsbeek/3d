@@ -3,7 +3,7 @@
  * THE SPIN-AXIS CHECKPOINT BANK — the walk's exact state every 250 kyr (plan 24).
  *
  *   node tools/verify/spin-axis-bank.js            reproduce + compare against the record
- *   node tools/verify/spin-axis-bank.js --write    (re)write data/spin-axis-checkpoints.json (~25 min)
+ *   node tools/verify/spin-axis-bank.js --write    (re)write data/spin-axis-checkpoints.json (the price: `npm run regen:cascade`)
  *
  * WHAT IT IS. The one-source movement's obliquity and equinox of date come from
  * an RK4 walk of the spin axis ŝ from the J2000 state over the cited Earth–Moon

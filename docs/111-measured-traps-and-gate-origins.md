@@ -1380,6 +1380,43 @@ files (the fork rows 1e-6°, the ±500 Myr band edges 0.0023° off their record;
 the series values bit-identical) — the §1.16 class, the model's sources now
 declared.
 
+**Also measured (plan 62, the cascade flow audit, 2026-12-09): a description
+is not physics, and the price of an edit is read, never remembered.** The
+graph read from its own stamps — 40 nodes, 191 inputs, 18 h serial on the
+durations plan 53's pass recorded — priced a one-word edit to an underscore
+key of `astro-reference.json` (46 such keys, 18 declarers, byte-hashed
+because unstamped) at 30 stale nodes and 16.7 h, and to `model-version.json`
+(49 keys) at 26 nodes and 6.3 h; nothing in the repository reads an
+underscore key (the only `_meta` readers are the importers that write it and
+two gates on files no generator declares), and nothing reads the N-body
+records' `meta.runCommand` / `meta.dumpFile`, which priced the recipe's file
+rename at a full cascade. The 405-kyr campaign — four nodes, 12.2 of the 18 h
+— declared `tools/lib/constants.js` and `astro-reference.json` whole while
+reading a dozen values (plan 53 measured the consequence: a rename of the
+lunar constants invalidated every w6 sidecar, 3.7 h of identical cells). The
+generators' costs stood in four homes that disagreed (the lunar bank: 3 min,
+25 min, 2.1 h, 126 min measured), and the dry run printed a count. Resolved:
+(A) ANY JSON input is fingerprinted by its content minus the stamp, minus
+every underscore-prefixed key at any depth and minus the record-only keys,
+now including the two provenance strings (`sha256-content:`; the v1
+`sha256-json:` and the byte stamps stay verifiable in their own convention;
+`regen:cascade -- --restamp` re-encodes every entry that verifies today, 92
+entries in 23 artifacts on introduction, and the Python twin asks the Node
+module for every fingerprint — the byte-only twin had re-staled its artifacts
+on a stamp write); (B) the campaign declares the VALUES it reads through
+`data/nbody-campaign-seed.json` (`nbody-campaign-seed.js`, plain run = the
+record ≡ its homes), and a w6 sidecar validates on the inputs IT recorded and
+rewrites itself to the current set on reuse — the four records were
+re-declared from their caches with content identical (w5 15 s, each w6 window
+under a minute with all 14 cells reused; the per-cell provenance string
+"run" → "reused" is the only content that moved, on a leaf); (C) the runner
+writes each node's runtime into its record's `inputs` block and the dry run
+prints the serial price and the costliest three; the figures left the
+generators' headers, the suite manifest and CLAUDE.md. Gate
+`test:artifact-inputs` (the plant: a description edit of a repository JSON
+must leave its fingerprint unchanged — under `ESSRT_ARTIFACT_INPUTS_PLANT=1`
+it does not).
+
 **A bank's limit is measured from the anchor, and a segment keeps the cells
 before the first undefined one.** The three banked tables — the five chain
 counts (`chain-cycles/index.cjs`), the two carriers (`moon/arguments.cjs`) and

@@ -3,7 +3,7 @@
  * THE LUNAR CUMULATIVE BANK — the lunar tables' coarse segment prefixes every 250 kyr (plan 25).
  *
  *   node tools/verify/lunar-cumulative-bank.js            reproduce + compare against the record
- *   node tools/verify/lunar-cumulative-bank.js --write    (re)write data/lunar-cumulative-checkpoints.json (~3 min)
+ *   node tools/verify/lunar-cumulative-bank.js --write    (re)write data/lunar-cumulative-checkpoints.json (the price: `npm run regen:cascade`)
  *
  * WHAT IT IS. The lunar arguments integrate from J2000: five chain counts (the draconic,
  * tropical, anomalistic and sidereal months, Jupiter — chain-cycles/index.cjs), two

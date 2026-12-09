@@ -183,9 +183,9 @@
   "generator": "node tools/explore/t1-export-engine-frequencies.mjs --write",
   "files": {
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
-   "data/nbody-deep-secular-modes.json": "sha256-json:42d032d898a475df71d4082a25dbe9c2c2dd09d362b8dda56be5acec59d74690",
-   "data/nbody-secular-frequencies.json": "sha256-json:44c82a38fc2f5e18892ea4b6da18ef74a4c4790da341c4d5b32df97fd4ae835e",
-   "data/nbody-secular-series.json": "sha256-json:000ae3b22c8619b476dcb084ab4b7e18dec746cf1dc4d4fb02e45519305dba1e",
+   "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
+   "data/nbody-secular-frequencies.json": "sha256-content:ddca9bdad8149696e3da1f68fa29a3317ff4dab6b76a35d286dc2bf0e12eee85",
+   "data/nbody-secular-series.json": "sha256-content:75c859ac4ced80e13c87c734633840158b3afc3c2239944ce4b4a58db358aeef",
    "tools/explore/t1-export-engine-frequencies.mjs": "sha256-tokens:753d3eec1282734b043e716cf780dbb52a774bb8a33b244b646a2dd8d6584ff8"
   }
  }

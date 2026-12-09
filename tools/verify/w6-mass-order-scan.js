@@ -45,7 +45,7 @@
  * carries the cell — and given a sidecar then. The record says per cell whether it was run, reused or adopted.
  *
  *   node tools/verify/w6-mass-order-scan.js --smoke    # 2 % of the spans, every cell, no write (~5 min; lines unresolved); prints the real cache's plan
- *   node tools/verify/w6-mass-order-scan.js --write    # the cells the cache lacks, in parallel + NAFF + the record (~2.3 h wall for the three new cells per system)
+ *   node tools/verify/w6-mass-order-scan.js --write    # the cells the cache lacks, in parallel + NAFF + the record (the price: `npm run regen:cascade`)
  *   node tools/verify/w6-mass-order-scan.js            # consistency check: every fit re-derived from the recorded lines (exit 1 on divergence)
  * Dumps, mode tables and sidecars: data/.cache/w6/ (gitignored).
  */
@@ -77,8 +77,12 @@ const SELF = 'tools/verify/w6-mass-order-scan.js';
 const W5_REL = 'data/w5-mass-exponents.json';
 const CACHE = path.join(ROOT, 'data/.cache/w6');
 const W5_CACHE = path.join(ROOT, 'data/.cache/w5');
-// the inputs a dump depends on (the engine, the seed, the constants) — the sidecar's and the record's
-const ENGINE_INPUTS = ['tools/explore/nbody-wh.mjs', 'tools/explore/j2000-state.mjs', 'tools/lib/constants.js', 'public/input/astro-reference.json'];
+// the inputs a dump depends on (the engine, the seed module, the seed VALUES' record) — the sidecar's and the record's.
+// The values are declared through data/nbody-campaign-seed.json (tools/verify/nbody-campaign-seed.js), never through
+// tools/lib/constants.js and astro-reference.json whole: plan 53 measured 3.7 h of identical cells re-run after a
+// rename in constants.js invalidated every sidecar (plan 62 B).
+const SEED_REL = 'data/nbody-campaign-seed.json';
+const ENGINE_INPUTS = ['tools/explore/nbody-wh.mjs', 'tools/explore/j2000-state.mjs', SEED_REL];
 const INPUT_FILES = [
   SELF,
   'tools/verify/w5-mass-exponents.js',
@@ -199,14 +203,29 @@ function expectedSidecar(physics, eps) {
     naff: fingerprint(NAFF),
   };
 }
-const sameSidecar = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+/** A sidecar is valid when its cell, worker source and NAFF match the expected ones exactly and every engine input IT
+ *  recorded still verifies in the convention it carries. The set it records may be the former one (constants.js and
+ *  astro-reference.json whole, by bytes): a dump whose recorded inputs are unchanged is current whatever the current
+ *  declaration names, so the sidecar is rewritten to the current set on its first reuse — the cache migrates itself,
+ *  no cell is re-run for a declaration change (plan 62 B). */
+function sidecarValid(have, expected) {
+  if (!have || !have.engine_inputs || typeof have.engine_inputs !== 'object') return false;
+  const same = (k) => JSON.stringify(have[k]) === JSON.stringify(expected[k]);
+  if (!same('cell') || !same('worker_source') || !same('naff')) return false;
+  return Object.entries(have.engine_inputs).every(([rel, h]) => fs.existsSync(path.join(ROOT, rel)) && matchesRecorded(rel, h));
+}
 
-/** The REAL cache's plan for one cell: 'reuse' (sidecar matches), 'adopt' (a plan-45 cell the record vouches for), or 'run'. */
+/** The REAL cache's plan for one cell: 'reuse' (sidecar valid), 'adopt' (a plan-45 cell the record vouches for), or 'run'. */
 function cellPlan(physics, eps, record) {
   const have = fs.existsSync(realDumpPath(physics, eps)) && fs.existsSync(realModesPath(physics, eps));
   if (!have) return 'run';
   const expected = expectedSidecar(physics, eps);
-  if (fs.existsSync(sidecarPath(physics, eps))) return sameSidecar(rdJson(sidecarPath(physics, eps)), expected) ? 'reuse' : 'run';
+  if (fs.existsSync(sidecarPath(physics, eps))) {
+    const sidecar = rdJson(sidecarPath(physics, eps));
+    if (!sidecarValid(sidecar, expected)) return 'run';
+    if (JSON.stringify(sidecar.engine_inputs) !== JSON.stringify(expected.engine_inputs)) fs.writeFileSync(sidecarPath(physics, eps), JSON.stringify(expected, null, 2) + '\n');
+    return 'reuse';
+  }
   // no sidecar: a cell from before C0 — adopted only through the record's own stamp, once (window 1's cells only)
   if (WINDOW !== 1 || !record || !record.protocol || !record.inputs || !record.inputs.files) return 'run';
   const P = record.protocol;

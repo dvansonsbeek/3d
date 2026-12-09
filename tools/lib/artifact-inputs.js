@@ -101,28 +101,67 @@ function hashJsonText(text) {
   return 'sha256-json:' + crypto.createHash('sha256').update(content).digest('hex');
 }
 
-/** The content fingerprint of a repo-relative JSON file (the byte hash where it carries no stamp). */
+/** The v1 content fingerprint of a repo-relative JSON file (the byte hash where it carries no stamp) — kept so a
+ *  `sha256-json:` record stays verifiable in its own convention. New stamps record the v2 form below. */
 function hashJson(relPath) {
   if (process.env.ESSRT_ARTIFACT_INPUTS_PLANT === '1') return hashFile(relPath);   // the gate's plant: bytes again
   const text = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
   return hashJsonText(text) || hashFile(relPath);
 }
 
-/** The fingerprint a NEW stamp records: tokens for a JavaScript source, the content for a stamped JSON artifact,
- *  bytes for everything else. */
+/** The keys the v2 content fingerprint leaves out, at ANY depth: every key that starts with `_` (a description, a
+ *  note — documentation by convention; no generator reads one: checked across tools/, packages/ and scripts/ on
+ *  2026-12-09, the only `_meta` readers are the importers that write it and two gates on files no generator declares)
+ *  and the record-only keys a generator writes about its own run — the two timing keys and the N-body records'
+ *  `runCommand` / `dumpFile` provenance strings, read by nothing. Plan 62 item A measured why: 95 underscore keys in
+ *  the two hottest inputs priced a one-word description edit at 26–30 stale nodes (6–17 h), and the provenance
+ *  strings priced the N-body recipe's file rename at a full cascade. */
+const RECORD_ONLY_KEYS_V2 = [...RECORD_ONLY_KEYS, 'runCommand', 'dumpFile', 'wall_seconds', 'ramp_segment_wall_seconds'];   // the last two: the REBOUND record's per-run wall clocks — the only content that moved on an identical re-run
+function stripDocumentation(v) {
+  if (Array.isArray(v)) return v.map(stripDocumentation);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const [k, x] of Object.entries(v)) { if (k.startsWith('_') || RECORD_ONLY_KEYS_V2.includes(k)) continue; out[k] = stripDocumentation(x); }
+    return out;
+  }
+  return v;
+}
+
+/** The v2 content fingerprint of ANY JSON text — stamped or not — `sha256-content:<hex>`: the canonical JSON of the
+ *  parsed value minus its `inputs` stamp and minus the documentation and record-only keys. A cited input's
+ *  description is not physics either, so an unstamped JSON is fingerprinted by content too. Null where the text is
+ *  not JSON (the bytes then stand). */
+function hashJsonContentText(text) {
+  let j;
+  try { j = JSON.parse(text); } catch { return null; }
+  if (j && typeof j === 'object' && !Array.isArray(j)) { j = { ...j }; delete j.inputs; }
+  return 'sha256-content:' + crypto.createHash('sha256').update(JSON.stringify(stripDocumentation(j))).digest('hex');
+}
+
+/** The v2 content fingerprint of a repo-relative JSON file (the byte hash where it does not parse). */
+function hashJsonContent(relPath) {
+  if (process.env.ESSRT_ARTIFACT_INPUTS_PLANT === '1') return hashFile(relPath);   // the gate's plant: bytes again
+  const text = fs.readFileSync(path.join(ROOT, relPath), 'utf8');
+  return hashJsonContentText(text) || hashFile(relPath);
+}
+
+/** The fingerprint a NEW stamp records: tokens for a JavaScript source, the v2 content for any JSON file, bytes for
+ *  everything else. */
 function fingerprint(relPath) {
   const ext = path.extname(relPath);
   if (SOURCE_EXT.has(ext)) return hashSource(relPath);
-  if (ext === '.json') return hashJson(relPath);
+  if (ext === '.json') return hashJsonContent(relPath);
   return hashFile(relPath);
 }
 
-/** Does the file still match a RECORDED fingerprint? Compared in the convention the record carries, so a byte-hash
- *  stamp written before the token or the content convention stays verifiable and migrates at the artifact's next
- *  write (the Python twin stamps bytes only). Throws where the file is absent, like hashFile. */
+/** Does the file still match a RECORDED fingerprint? Compared in the convention the record carries, so a stamp
+ *  written before the token, the v1 content or the v2 content convention stays verifiable and migrates at the
+ *  artifact's next write — or at once through `regen:cascade -- --restamp`, which re-encodes every entry that
+ *  verifies today. Throws where the file is absent, like hashFile. */
 function matchesRecorded(relPath, recorded) {
   if (typeof recorded !== 'string') return false;
   if (recorded.startsWith('sha256-tokens:')) return hashSource(relPath) === recorded;
+  if (recorded.startsWith('sha256-content:')) return hashJsonContent(relPath) === recorded;
   if (recorded.startsWith('sha256-json:')) return hashJson(relPath) === recorded;
   return hashFile(relPath) === recorded;
 }
@@ -164,4 +203,12 @@ function modelSourceFilesExcluding(excludedSlices) {
   return modelSourceFiles().filter((p) => !excludedSlices.some((f) => p === `${dir}/${f}`));
 }
 
-module.exports = { ROOT, hashFile, hashSource, hashSourceText, hashJson, hashJsonText, fingerprint, matchesRecorded, buildInputsBlock, modelSourceFiles, modelSourceFilesExcluding };
+module.exports = { ROOT, hashFile, hashSource, hashSourceText, hashJson, hashJsonText, hashJsonContent, hashJsonContentText, fingerprint, matchesRecorded, buildInputsBlock, modelSourceFiles, modelSourceFilesExcluding };
+
+// The ONE home's command line, for the Python twin (tools/fit/python/artifact_inputs.py): one fingerprint per path,
+// `<path>\t<fingerprint>` — so a Python-written stamp carries the same conventions as a Node-written one.
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  if (args[0] !== '--fingerprint' || args.length < 2) { console.error('usage: node tools/lib/artifact-inputs.js --fingerprint <repo-relative path> [...]'); process.exit(2); }
+  for (const rel of args.slice(1)) process.stdout.write(`${rel}\t${fingerprint(rel)}\n`);
+}

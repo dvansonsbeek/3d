@@ -56,72 +56,72 @@
       {
         "physics": "newtonian",
         "eps": 0.5,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "newtonian",
         "eps": 0.625,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "newtonian",
         "eps": 0.75,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "newtonian",
         "eps": 0.875,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "newtonian",
         "eps": 1,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "newtonian",
         "eps": 1.125,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "newtonian",
         "eps": 1.25,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "full",
         "eps": 0.5,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "full",
         "eps": 0.625,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "full",
         "eps": 0.75,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "full",
         "eps": 0.875,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "full",
         "eps": 1,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "full",
         "eps": 1.125,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       },
       {
         "physics": "full",
         "eps": 1.25,
-        "source": "run"
+        "source": "reused (sidecar matched)"
       }
     ],
     "cache_rule": "plan 46 C0: a cell is reused only beside a sidecar matching the worker's source, the engine inputs' fingerprints and the cell's protocol; the plan-45 cells were adopted once through the record's stamp"
@@ -3935,19 +3935,18 @@
     "newtonian": null,
     "full": null
   },
-  "generatedAtWalkSeconds": 23494.95,
+  "generatedAtWalkSeconds": 0.23,
   "inputs": {
     "generator": "node tools/verify/w6-mass-order-scan.js --write",
     "files": {
-      "data/w5-mass-exponents.json": "sha256-json:7d1b196a6a91c02f1aaa76dbbe345950d2a74f3fed8b486bf820c9b01b566b13",
-      "public/input/astro-reference.json": "sha256:8ef91da495412ddf6826ac6e8059b71a5242e1b6b6d9257f6078e1bf68b634bb",
+      "data/nbody-campaign-seed.json": "sha256-content:aeca5d2cf27f43748d557f61c5ae774fde0a5e28539fef7ddf7f8b97fce1e5e8",
+      "data/w5-mass-exponents.json": "sha256-content:f808184007b8fd62b2f8bfb50e651c294e38d037305d432aab4e3aa92147aa2f",
       "tools/explore/j2000-state.mjs": "sha256-tokens:e81bfcb5d4748762160e2724c9a6092ab92437c08b9f0f90bf75ce9200bace77",
       "tools/explore/naff-frequencies.mjs": "sha256-tokens:c51c7c47511b682efd9d83e38758bbaa69efe4ea21948ebd1513acf24b132e74",
       "tools/explore/nbody-wh.mjs": "sha256-tokens:ac555e857e2553870716ebf687b17371de86a5ca5400ea8a670b7f89158dd618",
-      "tools/lib/constants.js": "sha256-tokens:6945c3ced8f2a1de08796399ab77cc9bdc83ee828c0390dad7617dde3336a3f6",
       "tools/lib/laskar-2004-secular-frequencies.js": "sha256-tokens:de1fbcfc08de1c5787ca0bc53af414f005938013822ee265e06c15613986a26e",
-      "tools/verify/w5-mass-exponents.js": "sha256-tokens:93dee0553de9c1be95566917b59b7a066a4bf57bae2e4b71834dadd12026a6c8",
-      "tools/verify/w6-mass-order-scan.js": "sha256-tokens:82289fdb55873ef918bc2076f6819403537cffc9660ec441b3086a07cddc03b1"
+      "tools/verify/w5-mass-exponents.js": "sha256-tokens:65ccdc334535534b445726ae6e6b6ad491638d32931e46f80a2dddef69d276e3",
+      "tools/verify/w6-mass-order-scan.js": "sha256-tokens:4da50907f23415e5eef63d31bc76f7c43b0ed03520c5f0252c91389e7a538763"
     }
   }
 }

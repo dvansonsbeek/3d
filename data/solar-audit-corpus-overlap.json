@@ -300,8 +300,8 @@
   "inputs": {
     "generator": "node tools/verify/solar-audit-corpus-overlap.js --write",
     "files": {
-      "data/eclipse-audit-summary.json": "sha256-json:cc73749b7a5d3916ba45bbb688b6b377fc555ce2e8541260036bd3b7ab7428df",
-      "public/input/solar-eclipses-stephenson-2016.json": "sha256:5356d24641c27b456fb27ac2c3b6dfab1538dd9fa8e609d7abb5bb9132f18794",
+      "data/eclipse-audit-summary.json": "sha256-content:20654030795a145c0a89dad9c099bbc20076ef2401c64f4c45fede92834e20e6",
+      "public/input/solar-eclipses-stephenson-2016.json": "sha256-content:f33f4bd02bd8de89e04e0b87b1ff853d2f5ba709608597208e0e3a3fbcbcb7b2",
       "tools/verify/solar-audit-corpus-overlap.js": "sha256-tokens:3ad1d2d8e2127de3cb4abf2303916144287fd3b181885b69fdfa1ae4620e33fc"
     }
   }
