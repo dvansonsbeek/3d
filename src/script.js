@@ -27776,7 +27776,13 @@ function ensureSheetJs () {
   return new Promise(res => {
     if (window.XLSX) return res();
     const s = document.createElement('script');
-    s.src   = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+    // The maintainer's own distribution: the npm registry (and jsDelivr's mirror
+    // of it) stops at 0.18.5, which carries two advisories fixed in 0.19.3 and
+    // 0.20.2. The integrity hash pins the bytes; cdn.sheetjs.com sends the CORS
+    // header the check needs. Recorded in tools/audit-allowlist.json.
+    s.src = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+    s.integrity = 'sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT';
+    s.crossOrigin = 'anonymous';
     s.onload = res;
     document.head.appendChild(s);
   });

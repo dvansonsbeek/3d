@@ -3,14 +3,12 @@
   "advisories": [],
   "runtime_scripts": [
     {
-      "script": "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js",
-      "loaded_by": "src/script.js ensureSheetJs — on demand, by the three Reports exporters",
-      "advisories": [
-        "GHSA-4r6h-8v6p-xvw6 — prototype pollution in SheetJS (< 0.19.3)",
-        "GHSA-5pgg-2g8v-p4x9 — regular-expression denial of service in SheetJS (< 0.20.2)"
-      ],
-      "reason": "Both advisories concern input the library parses. No untrusted input reaches it here: the simulator never reads a workbook — it builds workbooks from the model's own numbers and hands them to the browser's download. The npm registry's last SheetJS release is 0.18.5; the maintainer distributes the fixed releases outside npm (https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js, sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT). Switching the loader to that URL with its integrity attribute closes both; it is a src/script.js edit.",
-      "expires": "2027-03-31"
+      "script": "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+      "integrity": "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT",
+      "loaded_by": "src/script.js ensureSheetJs — on demand, by the three Reports exporters; crossOrigin anonymous, the integrity attribute pins the bytes",
+      "advisories": [],
+      "reason": "SheetJS 0.20.3 from the maintainer's own distribution (the npm registry and jsDelivr's mirror of it stop at 0.18.5, which carried GHSA-4r6h-8v6p-xvw6 and GHSA-5pgg-2g8v-p4x9, fixed in 0.19.3 and 0.20.2). npm audit cannot see a runtime script; this entry is the record, and the expiry is the date to re-read the maintainer's advisories. No untrusted input reaches the library in any case: the simulator only writes workbooks from the model's own numbers.",
+      "expires": "2027-06-30"
     }
   ]
 }
