@@ -39,11 +39,11 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 
-try:
-    import rebound
-except ImportError:
-    print("rebound not installed. pip install rebound")
-    sys.exit(1)
+# A plain import: where rebound is absent the import smoke (tools/check-python-smoke.py)
+# classifies the missing third-party module as a skip, while a sys.exit at
+# import time is a failure — the exit-on-import form was red on the runner
+# the day stage C first ran there.
+import rebound  # pip install rebound
 
 PLANET_NAMES = ["Mercury", "Venus", "Earth", "Mars",
                 "Jupiter", "Saturn", "Uranus", "Neptune"]

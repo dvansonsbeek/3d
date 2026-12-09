@@ -64,7 +64,7 @@ if (bridge.status !== 0) {
   failures.push(`B bridge: ${bridge.stderr.trim().split('\n').slice(-1)[0]}`);
   console.log(`  B  bridge     FAIL — constants_scripts does not import:\n${bridge.stderr}`);
 } else {
-  console.log(`  B  bridge     constants_scripts imports (${bridge.stdout.trim()} constants; plan 09 step 5a retired the kinematic mirror predictive_formula.py, step 7e the comb-era planet_beats.py)`);
+  console.log(`  B  bridge     constants_scripts imports (${bridge.stdout.trim()} constants)`);
 }
 
 // ── C: the scripts ─────────────────────────────────────────────────────────
