@@ -107,7 +107,7 @@
     "parcel": "^2.16.4",
     "playwright": "^1.62.1",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.65.0",
+    "typescript-eslint": "^8.75.0",
     "xlsx": "^0.18.5"
   }
 }
