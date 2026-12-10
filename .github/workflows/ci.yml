@@ -149,6 +149,21 @@ jobs:
       - name: Referential transparency
         run: npm run test:transparency
 
+      # The screenshot set (plan 59 C): three views at seven epochs from the
+      # built bundle, for the owner's eye — the only oracle for visual
+      # plausibility. Not a gate: it fails only on a page error.
+      - name: Screenshot set
+        run: npm run shots:set
+
+      - name: Keep the screenshot set
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: screenshots-${{ github.sha }}
+          path: screenshots
+          retention-days: 30
+          if-no-files-found: ignore   # the step above did not start
+
       # The build every gate above ran on — the one artifact the deploy promotes.
       - name: Upload the tested build
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

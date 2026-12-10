@@ -35,6 +35,7 @@ data/02-solar-measurements.csv
 data/02-solar-measurements-window.csv
 data/.cache/
 data/.cascade/
+screenshots/
 tools/tuning/01-holistic-year-planets-data.xlsx
 
 # Third-party data we may USE but may not REDISTRIBUTE. Fetch locally; see

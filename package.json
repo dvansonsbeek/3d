@@ -49,6 +49,7 @@
     "check:csv-smoke:short": "node test/csv-window-smoke.test.mjs --windows 1980:2020",
     "fit:6a2": "node tools/fit/export-solar-measurements.js --start -4000 --end 4000 --output data/02-solar-measurements-window.csv",
     "test:transparency": "node test/browser/transparency.test.mjs",
+    "shots:set": "node test/browser/screenshot-set.mjs --out screenshots",
     "test:package": "node test/package-install.test.mjs",
     "check:audit": "node tools/check-audit.mjs",
     "test:browser": "npm run build && npm run test:snapshot && npm run test:perf && npm run test:transparency",

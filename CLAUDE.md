@@ -455,7 +455,12 @@ Predictions panel's live fields at seven epochs to the genesis edge — value,
 unit and class), `sky-of-date` (the catalogue sky's referee, purity, fades,
 regime and counts, §1.48; the Galaxy from outside, its neighbours and its
 companions, §1.60–§1.62) and the Node `cross-engine` test. What each row
-guards and the owner report it was born from: doc 111 §2.
+guards and the owner report it was born from: doc 111 §2. Beside the gates,
+the browser job renders the SCREENSHOT SET (`npm run shots:set`,
+`test/browser/screenshot-set.mjs`: three views × seven epochs to the genesis
+edge, placed through the camera and clock hooks the gates use) into the run
+artifact `screenshots-<sha>` — not a gate, the owner's eye is the only oracle
+for visual plausibility (plan 59 C).
 `npm run test:transparency` is the Phase 6 acceptance gate (green 84/84 since
 Phase B, required in CI).
 
