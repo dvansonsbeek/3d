@@ -185,6 +185,28 @@ const citedBandPct = (column, ageMa) => {
 // rates (1PN and Newtonian), the J2000 anchor elements. Every planet key below
 // reads it; the key NAMES stay so the markers re-render.
 const chainArt = (() => { /** @type {any} */ let a; return () => a || (a = rd('data/nbody-secular-frequencies.json')); })();
+
+// THE TWINS (plan 59 B). Every record this registry reads that the constants EMBED also carries is asserted ≡ the
+// embed on the fields read here, once, at load — the resonator class (doc 111 §1.54): a registry key once read a
+// record's VARIANT of a shipped quantity and published it. An inequality means a generator wrote after the last
+// `constants:generate` (§1.19) or the embed stopped carrying a field a key reads; either way the registry refuses
+// rather than publish a second home. The records that have no embedded twin (the verdicts, the audits, the campaign
+// records) are read as themselves — this registry IS their reader.
+{
+  const { CHAIN_ARTIFACT } = await import(join(ROOT, 'packages', 'physics', 'src', 'planets', 'chain-artifact.js'));
+  const { DEEP_MODES_ARTIFACT } = require(join(ROOT, 'packages', 'physics', 'src', 'moon', 'deep-modes-artifact.cjs'));
+  const same = (/** @type {unknown} */ a, /** @type {unknown} */ b) => JSON.stringify(a) === JSON.stringify(b);
+  const stripDoc = (/** @type {any} */ v) => (Array.isArray(v) ? v.map(stripDoc) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => !k.startsWith('_')).map(([k, x]) => [k, stripDoc(x)])) : v);
+  const refuse = (/** @type {string} */ what) => { throw new Error(`model-values: ${what} ≠ the constants embed — a record was written after the last constants:generate (run it), or the embed no longer carries a field a key reads`); };
+  const { inputs: _chainStamp, ...chainRecord } = chainArt();
+  if (!same(chainRecord, CHAIN_ARTIFACT)) refuse('data/nbody-secular-frequencies.json (minus its stamp)');
+  const dm = rd('data/nbody-deep-secular-modes.json');
+  if (!same(dm.modes.earth.z, DEEP_MODES_ARTIFACT.earthZ) || !same(dm.modes.earth.zeta, DEEP_MODES_ARTIFACT.earthZeta)) refuse('data/nbody-deep-secular-modes.json modes.earth');
+  for (const p of Object.keys(dm.modes)) if (p !== 'earth' && (!same(dm.modes[p].z, DEEP_MODES_ARTIFACT.planetZ[p]) || !same(dm.modes[p].zeta, DEEP_MODES_ARTIFACT.planetZeta[p]))) refuse(`data/nbody-deep-secular-modes.json modes.${p}`);
+  const clim = stripDoc(rd('public/input/climate-formula-coefficients.json'));
+  if (!same(clim.config, FITTED_EMBED.CLIMATE_FORMULA_COEFFS.config) || !same(clim.regimes, FITTED_EMBED.CLIMATE_FORMULA_COEFFS.regimes)) refuse('public/input/climate-formula-coefficients.json config/regimes');
+  if (!same(dtFit.shipped_coefficients, FITTED_EMBED.DT_STACK)) refuse('data/deltaT-4flag-fit.json shipped_coefficients');
+}
 /** Leading secular apsidal frequency, ″/yr, prograde positive. @param {string} p */
 const chainG = (p) => chainArt().g[p].arcsecPerYr;
 /** The era window rates (1800–2100), ″/cy: gr = 1PN on, newton = off. @param {string} p */
