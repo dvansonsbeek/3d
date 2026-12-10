@@ -36,11 +36,18 @@
  * previous year's JD; a windowed run starts cold, so the first
  * WARMUP_YEARS of rows are excluded from the compare.
  *
- * LOCAL-ONLY. The 6a2 file is gitignored — in CI or a worktree this test
- * SKIPs (exit 0) with a clear notice. Run:
+ * THE FULL RANGE IS LOCAL-ONLY: the 6a2 file is gitignored, so without it the
+ * full compare SKIPs (exit 0) with a clear notice. THE SHORT WINDOW IS A
+ * FIXTURE (plan 62 D): `packages/fixtures/regression/solar-window-<a>-<b>.csv`
+ * holds the window's rows as the exporter wrote them, so the short compare runs
+ * everywhere — on the runner too, where the gate had never run (its reference
+ * cost 2 h 24 m, the window it compares 11 s). The fixture is re-recorded only
+ * when the frame of date moves deliberately, said so in the commit (the
+ * fixtures' rule, packages/fixtures/README.md):
  *   npm run fit:6a2               # (re)generate the 6a2 window artifact
- *   npm run check:csv-smoke       # the FULL range, ~25 min
- *   npm run check:csv-smoke:short # two short windows, ~15 s — IN `npm run check`
+ *   npm run check:csv-smoke       # the FULL range against it, ~25 min
+ *   npm run check:csv-smoke:short # the 1980..2020 window against its fixture, ~11 s — IN `npm run check`
+ *   node test/csv-window-smoke.test.mjs --windows 1980:2020 --write   # re-record that fixture
  *
  * SHORT WINDOW (plan 32 follow-up, TODO A12 — the local CSV had gone 6.3 s
  * stale at −3997 unseen, because the full compare was local-only and never
@@ -58,12 +65,14 @@
  * compare must go red on the same build that passes clean.
  */
 import { spawnSync } from 'node:child_process';
-import { readFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const TRACKED = join(ROOT, 'data', '02-solar-measurements-window.csv');
+const fixtureFor = (/** @type {number} */ a, /** @type {number} */ b) => join(ROOT, 'packages', 'fixtures', 'regression', `solar-window-${a}-${b}.csv`);
+const WRITE = process.argv.includes('--write');
 const WARMUP_YEARS = 3;
 // --windows a:b,c:d → short windows; absent → the full 6a2 range (fit:6a2)
 const wArg = process.argv.indexOf('--windows');
@@ -75,23 +84,33 @@ if (WINDOWS.some((w) => w.length !== 2 || !Number.isInteger(w[0]) || !Number.isI
   process.exit(2);
 }
 const MIN_ROWS = wArg >= 0 ? 50 : 1000;
+if (WRITE && wArg < 0) { console.error('--write records a short window\'s fixture: give --windows a:b'); process.exit(2); }
 
-if (!existsSync(TRACKED)) {
-  console.log('CSV-WINDOW-SMOKE: SKIP — data/02-solar-measurements-window.csv absent (gitignored; generate it with `npm run fit:6a2`).');
+// The reference for a window: its fixture where one exists (every short window in the chain has one), else the
+// tracked full-range CSV; absent both, SKIP — never a silent pass.
+const referenceFor = (/** @type {number} */ a, /** @type {number} */ b) => {
+  if (wArg >= 0 && existsSync(fixtureFor(a, b))) return fixtureFor(a, b);
+  return existsSync(TRACKED) ? TRACKED : null;
+};
+if (!WRITE && WINDOWS.some(([a, b]) => referenceFor(a, b) === null)) {
+  console.log(`CSV-WINDOW-SMOKE: SKIP — no reference for ${WINDOWS.filter(([a, b]) => referenceFor(a, b) === null).map(([a, b]) => `${a}..${b}`).join(', ')}: neither its fixture (record it: node test/csv-window-smoke.test.mjs --windows a:b --write) nor data/02-solar-measurements-window.csv (gitignored; generate it with \`npm run fit:6a2\`).`);
   process.exit(0);
 }
 
-// index the tracked CSV rows by (Type, Model Year)
+// index a reference CSV's rows by (Type, Model Year)
 const keyOf = (line) => {
   const c = line.split(',');
   return c[0] + '|' + c[1];
 };
-const tracked = new Map();
-for (const line of readFileSync(TRACKED, 'utf8').split('\n')) {
-  if (!line || line.startsWith('Type,')) continue;
-  const yr = parseFloat(line.split(',')[1]);
-  if (Number.isFinite(yr)) tracked.set(keyOf(line), line);
-}
+const indexRows = (/** @type {string} */ file) => {
+  const m = new Map();
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (!line || line.startsWith('Type,')) continue;
+    const yr = parseFloat(line.split(',')[1]);
+    if (Number.isFinite(yr)) m.set(keyOf(line), line);
+  }
+  return m;
+};
 
 const dir = mkdtempSync(join(tmpdir(), 'csv-smoke-'));
 let allOk = true;
@@ -108,22 +127,32 @@ try {
       process.exit(1);
     }
     const winLines = readFileSync(scratch, 'utf8').trim().split('\n');
+    const inWindow = (/** @type {string} */ line) => { const yr = parseFloat(line.split(',')[1]); return Number.isFinite(yr) && yr >= START + WARMUP_YEARS && yr <= END; };   // the warm-up, and the years the chain walks past the window, excluded
+    if (WRITE) {
+      // the fixture: the exporter's header and every compared row, as written — re-recorded only when the frame of date moves
+      const rows = winLines.slice(1).filter(inWindow);
+      writeFileSync(fixtureFor(START, END), [winLines[0], ...rows].join('\n') + '\n');
+      console.log(`recorded ${relative(ROOT, fixtureFor(START, END))}: ${rows.length} rows over ${START + WARMUP_YEARS}..${END}`);
+      continue;
+    }
+    const reference = /** @type {string} */ (referenceFor(START, END));
+    const tracked = indexRows(reference);
     let compared = 0, mismatched = 0, missing = 0, firstBad = '';
     for (const line of winLines.slice(1)) {
-      const yr = parseFloat(line.split(',')[1]);
-      if (!Number.isFinite(yr) || yr < START + WARMUP_YEARS || yr > END) continue;   // the warm-up, and the years the chain walks past the window
+      if (!inWindow(line)) continue;
       let expected = tracked.get(keyOf(line));
-      if (expected === undefined) { missing++; if (!firstBad) firstBad = 'no tracked row for ' + keyOf(line); continue; }
+      if (expected === undefined) { missing++; if (!firstBad) firstBad = `no row in ${relative(ROOT, reference)} for ` + keyOf(line); continue; }
       if (process.env.ESSRT_CSV_SMOKE_PLANT === '1' && compared === 10) expected += '0';
       if (line !== expected) { mismatched++; if (!firstBad) firstBad = keyOf(line) + '\n    got      ' + line + '\n    expected ' + expected; }
       compared++;
     }
     const ok = mismatched === 0 && missing === 0 && compared >= MIN_ROWS;
     allOk = allOk && ok;
-    console.log(`${ok ? 'PASS' : 'FAIL'}  ${compared} rows compared bit-exactly over ${START + WARMUP_YEARS}..${END} — ${mismatched} mismatched, ${missing} missing from the tracked CSV`);
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${compared} rows compared bit-exactly over ${START + WARMUP_YEARS}..${END} against ${relative(ROOT, reference)} — ${mismatched} mismatched, ${missing} missing`);
     if (!ok && firstBad) console.log('  first: ' + firstBad);
   }
-  console.log(allOk ? 'CSV-WINDOW-SMOKE: ALL PASS' : 'CSV-WINDOW-SMOKE: FAILURES — the engine no longer reproduces the 6a2 window artifact; if the movement change is INTENDED, re-base with `npm run fit:6a2` and say so in the commit.');
+  if (WRITE) { console.log('CSV-WINDOW-SMOKE: fixture(s) recorded — say in the commit why the frame of date moved.'); process.exit(0); }
+  console.log(allOk ? 'CSV-WINDOW-SMOKE: ALL PASS' : 'CSV-WINDOW-SMOKE: FAILURES — the engine no longer reproduces its solar-measurement rows; if the movement change is INTENDED, re-record the fixture (--write) or re-base the 6a2 file (`npm run fit:6a2`) and say so in the commit.');
   process.exit(allOk ? 0 : 1);
 } finally {
   rmSync(dir, { recursive: true, force: true });
