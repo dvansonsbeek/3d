@@ -12,7 +12,10 @@ obliquity is a band. [Preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4) ·
 
 **Scale:** `src/script.js` ~38,900 lines (the console-test folder, 13,000 lines, retired in plan 18 — its checks are gates; plan 20 took ~2,600 lines of dead code out) · `tools/` ~260 tracked files
 across 15 directories (plus the untracked local archives) · ~43 Python files · 32 docs (the retired docs and the record sections cut from the live ones are archived out of the tree to `docs/archive/retired/`, gitignored — git history carries their diffs) · one web UI (the simulator; the Data Explorer dashboard is retired).
-**`npm run check` is the enforced gate chain — the ONE list in package.json;
+**`npm run check` is the enforced gate chain — the ONE list in package.json
+(`check:steps`; `check` runs that list's members IN PARALLEL through
+`tools/run-check.mjs`, each member's output whole and in order, the first
+failure stopping new starts; `npm run check:steps` is the same list serially);
 CI runs it plus a headless-browser job, deploys the browser job's TESTED build
 to GitHub Pages on green main and reads the live site back against it;
 `check:audit` (the shipped dependency set, network) is a CI step beside the
@@ -131,8 +134,9 @@ the gate it became.
   `npm run check:csv-smoke`, regenerated whenever the engine's frame of date
   moves; the full-period file is retired. `check:csv-smoke:short` (one window
   containing 2000 — the exporter seeds at J2000, so only that window is cheap;
-  bit-exact) sits in `npm run check` and SKIPs where the gitignored CSV is
-  absent. (§1.6)
+  bit-exact) sits in `npm run check` against its FIXTURE
+  (`packages/fixtures/regression/solar-window-1980-2020.csv`), so it runs on
+  the runner too; the full range stays local against the gitignored CSV. (§1.6)
 - **Coefficients, runtime evaluation form AND numerics are a MATCHED PAIR** —
   never ship one without the other. (§1.7)
 - **The braid law's counter-rotating sign is physics, not convention.** (§1.8)
@@ -421,18 +425,19 @@ recommended correctness set — `src/script.js`; typecheck covers `packages/`
 and `test/`; `tools/` is pre-migration and joins when `tools/lib` collapses to
 adapters.
 
-**Scoped tiers** (measured in plan 18 step 0: the full chain ~4.4 min, of which
-`test:fixtures` 2.0 min and `test:verify` ~3.3 min in parallel — the
-scene-sampled `scene-year-lengths` gate's four deep rows the bulk of it; the
-browser tier ~3 min). Pick by what the change touches; CI runs `npm run check`
-itself on every push:
+**Scoped tiers** (measured 2026-12-10 on the 16-core dev box: the chain's 35
+members 636 s serially, 333 s through `run-check.mjs` — the floor is
+`test:verify` alone at 329 s, the scene-sampled `scene-year-lengths` gate's
+four deep rows the bulk of it; `test:fixtures` 105 s and `test:sampler-purity`
+100 s run beside it; the browser tier ~3 min). Pick by what the change touches;
+CI runs `npm run check` itself on every push:
 
 | changed | local gate | ~time |
 |---|---|---|
 | `tools/docs/`, `docs/*.md`, markers, the generated table blocks of docs 92/110 (`docs:tables`; doc 110 = the calculation map, values script-written) | `npm run check:docs` | ~40 s |
-| `tools/lib/`, `packages/physics/` | the full `npm run check` (the former `check:engine` tier, once it carried every gate that reads the package — `test:model`, the calendar, API, MCP and Python gates it had omitted — cost as much as the chain and was dropped in plan 18) | ~4.4 min |
-| `src/*.js` (the simulator, `sky-of-date.js`, the origin chapter), `src/style.css`, `test/browser/` | the full `npm run check` (lint, `test:literals` and `test:vocabulary` read `src/script.js`; it is an input to NO stamped artifact — the regen dry run reads 0 stale after a script.js edit), then `npm run test:browser` — the only tier that guards the scene; never beside the chain | ~4.4 min + ~3 min |
-| ANY `public/input/*.json` VALUE (an underscore-prefixed description is free since plan 62 A — the dry run says which), `packages/fitting/`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~4.4 min + the cascade |
+| `tools/lib/`, `packages/physics/` | the full `npm run check` (the former `check:engine` tier, once it carried every gate that reads the package — `test:model`, the calendar, API, MCP and Python gates it had omitted — cost as much as the chain and was dropped in plan 18) | ~5.5 min |
+| `src/*.js` (the simulator, `sky-of-date.js`, the origin chapter), `src/style.css`, `test/browser/` | the full `npm run check` (lint, `test:literals` and `test:vocabulary` read `src/script.js`; it is an input to NO stamped artifact — the regen dry run reads 0 stale after a script.js edit), then `npm run test:browser` — the only tier that guards the scene; never beside the chain | ~5.5 min + ~3 min |
+| ANY `public/input/*.json` VALUE (an underscore-prefixed description is free since plan 62 A — the dry run says which), `packages/fitting/`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~5.5 min + the cascade |
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless
 Chromium — the only tier that guards Phase 8 — plus the epoch-consistency
