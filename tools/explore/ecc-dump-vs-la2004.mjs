@@ -4,7 +4,7 @@
 // integration, not an observation; the measured referee stays the rock metronome.
 //
 //   node --max-old-space-size=8192 tools/explore/ecc-dump-vs-la2004.mjs [dump=<file>]
-//     dump defaults to tools/explore/lattice-long-window-ecliptic-20000000-gr.local.json
+//     dump defaults to tools/explore/nbody-long-window-ecliptic-20000000-gr.local.json
 //     (the shipped run: lunar quadrupole + Ceres/Vesta/Pallas); its point-mass twin is
 //     …-gr-pre-lunar.local.json. Both are untracked (337 MB each).
 //
@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const KV = Object.fromEntries(process.argv.slice(2).filter((a) => a.includes('=')).map((a) => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; }));
-const FILE = KV.dump || ROOT + 'tools/explore/lattice-long-window-ecliptic-20000000-gr.local.json';
+const FILE = KV.dump || ROOT + 'tools/explore/nbody-long-window-ecliptic-20000000-gr.local.json';
 
 const D = JSON.parse(readFileSync(FILE, 'utf8'));
 console.log(`dump ${FILE.split('/').pop()} — ${D.integrator} dt ${D.dt} d, ${D.gr ? '1PN' : 'Newton'}, ±${D.years / 2} yr, sample ${D.sampleDays} d`);

@@ -23,9 +23,9 @@
 // Newton only (the law is Newtonian; the 1PN share M^{1+3f} is a separate,
 // static result), WH order 2, dt 2 d, 9 bodies. Seed: the Horizons J2000
 // state (j2000-state.mjs, the one home) shifted to the BARYCENTRE exactly as
-// lattice-long-window-test.mjs does — V is barycentric in the WH layout.
+// nbody-long-window-test.mjs does — V is barycentric in the WH layout.
 // Elements sampled every 200 yr in ecliptic J2000 with μ(t) = GM☉(t) + GM_p;
-// the two windows are written as dumps in the lattice-long-window schema and
+// the two windows are written as dumps in the nbody-long-window schema and
 // analysed by the campaign's own NAFF (naff-frequencies.mjs, Gram–Schmidt
 // projection — never a re-implementation). Prediction: every well-resolved
 // mode frequency obeys f(W1)/f(W0) = 0.990000; mode AMPLITUDES (the
@@ -92,7 +92,7 @@ const LASKAR_G = { g1: 5.59, g2: 7.452, g3: 17.368, g4: 17.916, g5: 4.257452, g6
 const smoother = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (6 * x - 15) + 10));
 const gmSunOfT = (tSec) => GM_SUN * (1 - DELTA * smoother((tSec - T_RAMP0) / (T_RAMP1 - T_RAMP0)));
 
-// Barycentric seed, exactly as lattice-long-window-test.mjs builds it:
+// Barycentric seed, exactly as nbody-long-window-test.mjs builds it:
 // bodies = [sun@origin, planets at HZ]; shift all by the barycentre.
 function seed() {
   const gms = [GM_SUN, ...NAMES.map(gmOf)], n = gms.length;
@@ -106,7 +106,7 @@ function seed() {
 }
 
 // Osculating {w, Om, e, inc (deg), a (km)} from heliocentric r, v with μ = GM☉(t) + GM_p
-// — the oscul() of lattice-long-window-test.mjs, ecliptic readout (identity rotation).
+// — the oscul() of nbody-long-window-test.mjs, ecliptic readout (identity rotation).
 function oscul(r, v, mu) {
   const hv = [r[1] * v[2] - r[2] * v[1], r[2] * v[0] - r[0] * v[2], r[0] * v[1] - r[1] * v[0]];
   const rn = Math.hypot(...r);

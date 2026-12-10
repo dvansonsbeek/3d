@@ -87,7 +87,7 @@
 // Mars −1,504, Jupiter −3,047, Saturn −2,822, Uranus −433, Neptune −105 —
 // circulating, as they should in that plane (they librate in the J2000
 // ecliptic). The lattice's node column must be compared with the LONG-WINDOW
-// mean in this frame (lattice-long-window-test.mjs frame=invariable).
+// mean in this frame (nbody-long-window-test.mjs frame=invariable).
 //
 // JOINT-MASS EXPERIMENT (owner: "maybe ALL masses change slightly — find a
 // balanced set"): weighted least squares on the finite-difference sensitivity

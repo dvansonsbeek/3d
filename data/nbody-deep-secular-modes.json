@@ -9,7 +9,7 @@
   "gr": true,
   "seed": "JPL Horizons J2000 heliocentric state vectors (tools/explore/j2000-state.mjs, the one home)",
   "masses": "DE440 mass ratios (astro-reference physicalConstants)",
-  "runCommand": "node tools/explore/lattice-long-window-test.mjs years=20000000 integrator=wh dt=2 order=2 gr=1 frame=both sample=20000 lunar=1 asteroids=1 mean=1",
+  "runCommand": "node tools/explore/nbody-long-window-test.mjs years=20000000 integrator=wh dt=2 order=2 gr=1 frame=both sample=20000 lunar=1 asteroids=1 mean=1",
   "physics": {
    "lunarQuadrupole": {
     "qTilde": 0.012002947703527635,
@@ -29,7 +29,7 @@
    "accumulateDays": 20,
    "form": "z = e·e^{iϖ}, ζ = sin(i/2)·e^{iΩ}, the unwrapped L and a averaged over the interval centred on each sample instant; e/ϖ/i/Ω read back from the mean vectors"
   },
-  "dumpFile": "tools/explore/lattice-long-window-ecliptic-20000000-gr.local.json (untracked, 337 MB)",
+  "dumpFile": "tools/explore/nbody-long-window-ecliptic-20000000-gr.local.json (untracked, 337 MB)",
   "dumpSha256": "fc601c3a6000530e7948e6a5472d571f139c5a04623f5eb0e00b7609875d3eea",
   "conservationMaxDE": 1.2738960401328902e-8,
   "decimation": 4,
@@ -1432,10 +1432,11 @@
  ],
  "inputs": {
   "generator": "node tools/verify/deep-secular-modes.js --write",
+  "runtime_sec": 10287,
   "files": {
-   "tools/explore/lattice-long-window-test.mjs": "sha256-tokens:6b84f464f3cda8a3bade2306293d05f0cfa7a9a23c9a2c51b8cb603475d2298e",
    "tools/explore/naff-frequencies.mjs": "sha256-tokens:c51c7c47511b682efd9d83e38758bbaa69efe4ea21948ebd1513acf24b132e74",
-   "tools/verify/deep-secular-modes.js": "sha256-tokens:5e286ca335563e4168efaab99c69d5df08253464b8761a068a70a17e2f36267e"
+   "tools/explore/nbody-long-window-test.mjs": "sha256-tokens:a71bc4a4efad1c6399e9c78273b002847879a61ac85f23120bfdd21600821b14",
+   "tools/verify/deep-secular-modes.js": "sha256-tokens:4ff2fda8696be6925e8a6e5a74e02191b15dba21f5b78f7f6d670fd1ba765fd2"
   }
  }
 }

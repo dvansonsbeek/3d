@@ -457,7 +457,7 @@ function createDeepOrbitalHistory({
    *  precession literature (Lieske 1977; Simon et al. 1994: p_A = Λ_A − Π_A):
    *  the quantity the mean longitude OF DATE subtracts from the fixed-frame
    *  mean longitude — the N-body λ = Ω + ω + M is itself this broken angle
-   *  (lattice-long-window-test.mjs), so the tropical year of date must be
+   *  (nbody-long-window-test.mjs), so the tropical year of date must be
    *  built on THIS rate. NOT the projected longitude atan2(g_y, g_x)
    *  (equinoxLonJ2000Deg, which the frame reconstruction needs): the two
    *  agree at J2000, where the ecliptic of date coincides with the J2000

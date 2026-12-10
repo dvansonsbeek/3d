@@ -3,7 +3,7 @@
 // engine from the campaign seed — none / lunar-quadrupole proxy only / asteroids only / both (the
 // 20-Myr dump's configuration) — each compared, secular against secular (1-kyr boxcar of yearly
 // means), with DE441's EMB e-vector (fetch-emb-vectors-de441.mjs) and with the banked series.
-// The proxy and the asteroid bodies are built exactly as in lattice-long-window-test.mjs
+// The proxy and the asteroid bodies are built exactly as in nbody-long-window-test.mjs
 // (LUNAR_QUAD_EFFECTIVE_FACTOR, force-only Ceres/Pallas/Vesta appended after the planets).
 //
 //   node tools/explore/evector-ingredient-isolation.mjs      (~2 min)
@@ -20,7 +20,7 @@
 // into the secular band, where the series' 1-kyr boxcar cannot remove it — the same run decimated to
 // the dump's instants and boxcar'd reproduces the series' deviation class (rms Δe 0.75·10⁻⁵ vs the
 // series' 0.63, Δϖ 175″ vs 102″; the pattern differs with the sampling phase). Fix class: the dump
-// generator (lattice-long-window-test.mjs) should record the osculating elements as running MEANS
+// generator (nbody-long-window-test.mjs) should record the osculating elements as running MEANS
 // over each 20,000-d interval (or sample ≤ 0.5 yr and average) — a new 20-Myr run and the deep
 // cascade; owner decision. Theory against theory, but the fresh run IS the model's own physics.
 import { createRequire } from 'node:module';

@@ -5,7 +5,7 @@
  *
  * WRITES data/nbody-deep-secular-modes.json (tracked; --write only) from the
  * model's own ±10-Myr N-body run: the Wisdom–Holman 9-body integration
- * (tools/explore/lattice-long-window-test.mjs; exact Kepler drifts, 1PN,
+ * (tools/explore/nbody-long-window-test.mjs; exact Kepler drifts, 1PN,
  * DE440 masses, Horizons J2000 seed) and NAFF frequency analysis
  * (tools/explore/naff-frequencies.mjs, Laskar 1990/1993). This script
  * ORCHESTRATES those one-home scripts — it never re-implements either.
@@ -21,10 +21,10 @@
  * falsification criterion keeps using.
  *
  * PROVENANCE CHAIN (the 337-MB dump is untracked — too large for git):
- *   1. the run:   node tools/explore/lattice-long-window-test.mjs \
+ *   1. the run:   node tools/explore/nbody-long-window-test.mjs \
  *                   years=20000000 integrator=wh dt=2 order=2 gr=1 \
  *                   frame=both sample=20000 lunar=1 asteroids=1 mean=1   (~13 h)
- *      → tools/explore/lattice-long-window-ecliptic-20000000-gr.local.json
+ *      → tools/explore/nbody-long-window-ecliptic-20000000-gr.local.json
  *      (the calibrated lunar quadrupole on the Sun–EMB interaction and
  *      Ceres/Vesta/Pallas as force-only bodies — the dump's `physics` block
  *      records both and is copied into meta; the pre-lunar twin
@@ -83,8 +83,8 @@ const { ROOT, buildInputsBlock } = require('../lib/artifact-inputs');
 
 const WRITE = process.argv.includes('--write');
 const OUT = path.join(ROOT, 'data', 'nbody-deep-secular-modes.json');
-const DUMP = path.join(ROOT, 'tools', 'explore', 'lattice-long-window-ecliptic-20000000-gr.local.json');
-const RUN_CMD = 'node tools/explore/lattice-long-window-test.mjs years=20000000 integrator=wh dt=2 order=2 gr=1 frame=both sample=20000 lunar=1 asteroids=1 mean=1';
+const DUMP = path.join(ROOT, 'tools', 'explore', 'nbody-long-window-ecliptic-20000000-gr.local.json');
+const RUN_CMD = 'node tools/explore/nbody-long-window-test.mjs years=20000000 integrator=wh dt=2 order=2 gr=1 frame=both sample=20000 lunar=1 asteroids=1 mean=1';
 const DECIMATE = 4;
 const NAFF_TERMS = 18;
 // Stage C: the obliquity hybrid consumes the deep ζ table — 16 terms
@@ -207,7 +207,7 @@ const art = {
     physics: D.physics ?? null,
     // the dump's sampling form: running means over each 20,000-d interval
     sampling: D.sampling ?? null,
-    dumpFile: 'tools/explore/lattice-long-window-ecliptic-20000000-gr.local.json (untracked, 337 MB)',
+    dumpFile: 'tools/explore/nbody-long-window-ecliptic-20000000-gr.local.json (untracked, 337 MB)',
     dumpSha256: dumpSha,
     conservationMaxDE: maxDE,
     decimation: DECIMATE, naffTerms: NAFF_TERMS, naffZetaTerms: NAFF_ZETA_TERMS,
@@ -233,7 +233,7 @@ const art = {
   inputs: buildInputsBlock('node tools/verify/deep-secular-modes.js --write', [
     'tools/verify/deep-secular-modes.js',
     'tools/explore/naff-frequencies.mjs',
-    'tools/explore/lattice-long-window-test.mjs',
+    'tools/explore/nbody-long-window-test.mjs',
   ]),
 };
 fs.writeFileSync(OUT, JSON.stringify(art, null, 1) + '\n');

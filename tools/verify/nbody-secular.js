@@ -155,13 +155,13 @@ function main() {
   }
 
   const SPAN = parseFloat((process.argv.find((a) => a.startsWith('years=')) || 'years=1000000').slice(6));
-  const dumpScript = 'tools/explore/lattice-long-window-test.mjs';
+  const dumpScript = 'tools/explore/nbody-long-window-test.mjs';
   const naffScript = 'tools/explore/naff-frequencies.mjs';
 
   console.log(`[1/5] 1-Myr WH run, frame=both, 1PN on (dt 2 d) — the slow step`);
   run([dumpScript, `years=${SPAN}`, 'integrator=wh', 'dt=2', 'order=2', 'gr=1', 'frame=both', 'sample=1000']);
-  const longEcl = `tools/explore/lattice-long-window-ecliptic-${SPAN}-gr.local.json`;
-  const longInv = `tools/explore/lattice-long-window-invariable-${SPAN}-gr.local.json`;
+  const longEcl = `tools/explore/nbody-long-window-ecliptic-${SPAN}-gr.local.json`;
+  const longInv = `tools/explore/nbody-long-window-invariable-${SPAN}-gr.local.json`;
 
   console.log(`[2/5] window runs 1700–2300 (1PN on / Newton) for the 1800–2100 rates`);
   run([dumpScript, 'years=600', 'integrator=wh', 'dt=2', 'order=2', 'gr=1', 'frame=ecliptic', 'sample=10']);
@@ -190,8 +190,8 @@ function main() {
   if (Math.abs(g.saturn.arcsecPerYr - LASKAR2004.g.g6) > 0.05) throw new Error(`Saturn leading g ${g.saturn.arcsecPerYr} vs Laskar g6 ${LASKAR2004.g.g6} — seeding/step trap?`);
   if (Math.abs(g.jupiter.arcsecPerYr - LASKAR2004.g.g5) > 0.05) throw new Error(`Jupiter leading g ${g.jupiter.arcsecPerYr} vs Laskar g5 ${LASKAR2004.g.g5} — seeding/step trap?`);
 
-  const winGr = rdLocal('tools/explore/lattice-long-window-ecliptic-600-gr.local.json');
-  const winNt = rdLocal('tools/explore/lattice-long-window-ecliptic-600.local.json');
+  const winGr = rdLocal('tools/explore/nbody-long-window-ecliptic-600-gr.local.json');
+  const winNt = rdLocal('tools/explore/nbody-long-window-ecliptic-600.local.json');
   const windowRates = { gr: {}, newton: {} };
   for (const p of PLANETS) {
     windowRates.gr[p] = windowRate(winGr, p, -200, 100);
@@ -283,7 +283,7 @@ function main() {
     },
     inputs: buildInputsBlock('node tools/verify/nbody-secular.js --write', [
       'tools/verify/nbody-secular.js',
-      'tools/explore/lattice-long-window-test.mjs',
+      'tools/explore/nbody-long-window-test.mjs',
       'tools/explore/naff-frequencies.mjs',
       'tools/explore/nbody-wh.mjs',
       'tools/explore/j2000-state.mjs',

@@ -16,7 +16,7 @@
 //
 // WH order 2, dt 2 d, 9 bodies from the Horizons J2000 seed (j2000-state.mjs), gr: true (the 1PN
 // Sun–planet term reads the ramped GM☉ in flight — makeWH's GM_S), the lunar quadrupole on Earth as
-// lattice-long-window-test.mjs applies it ((3/4) q̃ a_EM² × the calibrated effective factor, reading
+// nbody-long-window-test.mjs applies it ((3/4) q̃ a_EM² × the calibrated effective factor, reading
 // the ramped GM☉ through its GMS argument); elements sampled every 200 yr; NAFF per window by the
 // campaign's naff-frequencies.mjs; a constant-mass TWIN of the same physics removes the natural
 // window-to-window wander (controlled ratio R = (f1/f0)_ramp ÷ (f1/f0)_twin).
@@ -57,7 +57,7 @@ const PREDICTED = { beat: 1.258, g2: 1.044, g5: 0.883, tolerance: 0.02 };
 const smoother = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * x * (x * (6 * x - 15) + 10));
 const gmSunOfT = (tSec) => GM_SUN * (1 - DELTA * smoother((tSec - T_RAMP0) / (T_RAMP1 - T_RAMP0)));
 
-// The lunar-quadrupole force exactly as lattice-long-window-test.mjs applies it (Earth only, index 2):
+// The lunar-quadrupole force exactly as nbody-long-window-test.mjs applies it (Earth only, index 2):
 // coefficient (3/4)·q̃·a_EM² × the calibrated effective factor, times the GM☉ in force at the step.
 const Q_TILDE_EM = TL.MASS_RATIO_EARTH_MOON / ((TL.MASS_RATIO_EARTH_MOON + 1) ** 2);
 const QUAD_K_EM = (3 / 4) * Q_TILDE_EM * TL.moonDistance * TL.moonDistance * LUNAR_QUAD_EFFECTIVE_FACTOR;

@@ -7,7 +7,7 @@
 // angle. Secular dynamics is a sum of rotating vectors, so the right object is
 // the complex variable z = e·e^{iϖ} (and ζ = sin(i/2)·e^{iΩ}) and its spectrum.
 // This script implements Laskar's numerical analysis of fundamental frequencies
-// (NAFF, Laskar 1990/1993) on the series dumped by lattice-long-window-test.mjs:
+// (NAFF, Laskar 1990/1993) on the series dumped by nbody-long-window-test.mjs:
 //   1. Hann-window the series; find the strongest peak of |⟨z, e^{iωt}⟩| on an
 //      FFT grid; refine ω by golden-section maximisation of the windowed product;
 //   2. project out that component (amplitude and phase by the windowed inner
@@ -42,7 +42,10 @@
 //   the model's own N-body are NOT on 8H/N integers (Mercury's g2 component at 8H/16.00 and s6 at
 //   −8H/54.54 are the closest) — the doc-108 conclusion, now from the model's own engine at 1 Myr.
 //
-//   node tools/explore/naff-frequencies.mjs [file=tools/explore/lattice-long-window-ecliptic-1000000.local.json] [terms=6]
+//   node tools/explore/naff-frequencies.mjs [file=tools/explore/nbody-long-window-ecliptic-1000000.local.json] [terms=6]
+//   (the default below still spells the dump's former name, lattice-…: that literal is a token this script's six declarers
+//   hash — the 405-kyr campaign among them — so it changes with the campaign's next cold run; a link under the old name
+//   keeps the default resolving meanwhile)
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';

@@ -28,7 +28,7 @@
 // (rock-confirmed), and the composed two-engine precession (doc 99).
 // Labeled: theory-vs-theory — the referee is the model's own engine D.
 //
-// Input dump: node tools/explore/lattice-long-window-test.mjs
+// Input dump: node tools/explore/nbody-long-window-test.mjs
 //   years=1000000 integrator=wh dt=2 order=2 gr=1 frame=both sample=1000
 // (the Batch D generator writes the same file.)
 //
@@ -41,7 +41,7 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const TL = createRequire(ROOT + 'package.json')(ROOT + 'tools/lib/constants.js');
 
 const KV = Object.fromEntries(process.argv.slice(2).filter((a) => a.includes('=')).map((a) => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; }));
-const FILE = KV.file || ROOT + 'tools/explore/lattice-long-window-ecliptic-1000000-gr.local.json';
+const FILE = KV.file || ROOT + 'tools/explore/nbody-long-window-ecliptic-1000000-gr.local.json';
 const BASE_YEARS = parseFloat(KV.baseYears || '2000');
 
 const D = JSON.parse(readFileSync(FILE, 'utf8'));

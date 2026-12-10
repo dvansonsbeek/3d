@@ -203,7 +203,7 @@ function modelSourceFilesExcluding(excludedSlices) {
   return modelSourceFiles().filter((p) => !excludedSlices.some((f) => p === `${dir}/${f}`));
 }
 
-module.exports = { ROOT, hashFile, hashSource, hashSourceText, hashJson, hashJsonText, hashJsonContent, hashJsonContentText, fingerprint, matchesRecorded, buildInputsBlock, modelSourceFiles, modelSourceFilesExcluding };
+module.exports = { ROOT, RECORD_ONLY_KEYS_V2, hashFile, hashSource, hashSourceText, hashJson, hashJsonText, hashJsonContent, hashJsonContentText, fingerprint, matchesRecorded, buildInputsBlock, modelSourceFiles, modelSourceFilesExcluding };
 
 // The ONE home's command line, for the Python twin (tools/fit/python/artifact_inputs.py): one fingerprint per path,
 // `<path>\t<fingerprint>` — so a Python-written stamp carries the same conventions as a Node-written one.

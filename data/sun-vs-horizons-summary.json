@@ -844,6 +844,7 @@
   },
   "inputs": {
     "generator": "node tools/verify/sun-vs-horizons.js --write",
+    "runtime_sec": 44,
     "files": {
       "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
       "data/nbody-secular-series.json": "sha256-content:75c859ac4ced80e13c87c734633840158b3afc3c2239944ce4b4a58db358aeef",
@@ -881,7 +882,7 @@
       "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
       "packages/physics/src/moon/arguments.cjs": "sha256-tokens:43fb935601b4aaa49e1e89620bc9c844faa3d02a9ebe9ebcacd720ae324d1cc0",
       "packages/physics/src/moon/deep-ecc-channel.cjs": "sha256-tokens:ddee4bc66d609cd5ee9f926ea4f995c697d41268cab126a7f985a371ec1d4cc2",
-      "packages/physics/src/moon/deep-modes-artifact.cjs": "sha256-tokens:fd10e676b15287efcc66334049f6ad8dc0daecfad655863b1479443f60546c88",
+      "packages/physics/src/moon/deep-modes-artifact.cjs": "sha256-tokens:34cc8168ccfa5230949169c8be95a0c94d8567249bbbe0acb729537b420f9437",
       "packages/physics/src/moon/plane-of-date.cjs": "sha256-tokens:25741cf0405897c5c9bcab9fb3ada5c91306e4aa726cf2237401774ef7e4c8b7",
       "packages/physics/src/moon/series-extension.cjs": "sha256-tokens:2a46f71d48d25bed9180cb03b052e91a3fd210c1f4ea0776bf421177673b1e31",
       "packages/physics/src/moon/series.cjs": "sha256-tokens:b041b823733cde00acc23bb9529c64b9d3cb0a9a8c61aed5f02c18c05522e7b6",

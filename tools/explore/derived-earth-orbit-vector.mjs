@@ -36,7 +36,7 @@
 // integration (Laskar's NAFF windows), i.e. the item-5 run; item 1 is parked on it. The
 // shipped H/3 law stays the local law until then. (This is the honest form of doc 108 §6.)
 //
-//   node tools/explore/derived-earth-orbit-vector.mjs [modes=tools/explore/naff-modes-ecliptic-1000000-gr.local.json] [series=tools/explore/lattice-long-window-ecliptic-1000000.local.json] [kyr=250]
+//   node tools/explore/derived-earth-orbit-vector.mjs [modes=tools/explore/naff-modes-ecliptic-1000000-gr.local.json] [series=tools/explore/nbody-long-window-ecliptic-1000000.local.json] [kyr=250]
 
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -47,7 +47,7 @@ const OE = require(ROOT + 'tools/lib/orbital-engine.js');
 const astro = JSON.parse(readFileSync(ROOT + 'public/input/astro-reference.json', 'utf8'));
 const KV = Object.fromEntries(process.argv.slice(2).filter((a) => a.includes('=')).map((a) => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; }));
 const MODES = JSON.parse(readFileSync(KV.modes || ROOT + 'tools/explore/naff-modes-ecliptic-1000000-gr.local.json', 'utf8'));
-const SERIES = JSON.parse(readFileSync(KV.series || ROOT + 'tools/explore/lattice-long-window-ecliptic-1000000.local.json', 'utf8'));
+const SERIES = JSON.parse(readFileSync(KV.series || ROOT + 'tools/explore/nbody-long-window-ecliptic-1000000.local.json', 'utf8'));
 const KYR = parseFloat(KV.kyr || '250');
 const R2D = 180 / Math.PI;
 

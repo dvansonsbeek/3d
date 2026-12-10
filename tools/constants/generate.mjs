@@ -35,6 +35,10 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const { SECULAR_COMPLETION_TAPER_YEARS } = createRequire(import.meta.url)('../../packages/physics/src/moon/arguments.cjs');
+// the keys a record writes about its own run (the recipe's command and dump name, the timing keys): provenance, never
+// embedded — a provenance string in the embed priced the recipe's file rename at every declarer of the embed (plan 62 G)
+const { RECORD_ONLY_KEYS_V2 } = createRequire(import.meta.url)('../lib/artifact-inputs.js');
+const withoutRunNotes = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !RECORD_ONLY_KEYS_V2.includes(k)));
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const IN = join(ROOT, 'public/input');
@@ -775,7 +779,7 @@ function buildDeepModes(chainArt) {
   // taper — ONE home, @essrt/physics moon/arguments.cjs)
   const slopeTaperYears = SECULAR_COMPLETION_TAPER_YEARS;
   const payload = {
-      meta: art.meta,
+      meta: withoutRunNotes(art.meta),   // the table's provenance of record (integrator, span, cadence) minus its run notes
       verdict: art.verdict,
       earthZ: art.modes.earth.z,
       // C-3: the deep ζ table + the plane anchors join the embed so the

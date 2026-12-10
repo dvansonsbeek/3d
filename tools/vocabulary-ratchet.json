@@ -1,17 +1,4 @@
 {
   "_comment": "Retired-vocabulary RATCHET (plan 06 D3). Counts may only go DOWN. Regenerate: node tools/check-vocabulary.mjs --write",
-  "files": {
-    "code:packages/physics/src/earth/deep-orbital-history.cjs": {
-      "comb / lattice": 1
-    },
-    "code:tools/verify/deep-secular-modes.js": {
-      "comb / lattice": 7
-    },
-    "code:tools/verify/nbody-secular.js": {
-      "comb / lattice": 6
-    },
-    "code:tools/verify/secular-series.js": {
-      "comb / lattice": 3
-    }
-  }
+  "files": {}
 }

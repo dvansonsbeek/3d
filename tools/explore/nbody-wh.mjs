@@ -43,7 +43,7 @@
 //     terms (EIH; ≲ 0.01 ″/cy), tides, Earth's spin (this is an ORBITAL integrator —
 //     obliquity/precession of Earth's axis are not computed).
 //   caller-wired via extraForces / extra bodies (the apsidal-fidelity campaign,
-//     lattice-long-window-test.mjs lunar=1 / asteroids=1): the LUNAR QUADRUPOLE on
+//     nbody-long-window-test.mjs lunar=1 / asteroids=1): the LUNAR QUADRUPOLE on
 //     the Sun↔EMB interaction at the real-Moon-calibrated coefficient (closes the
 //     measured 0.072 ″/yr Earth apsidal-rate deficit of the EMB-point-mass run —
 //     the missing Moon, quantitatively), and Ceres/Vesta/Pallas as force-only

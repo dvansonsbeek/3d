@@ -59,7 +59,7 @@
 //   Jupiter/Saturn near 0 vs −1,739 (their nodes precess about the invariable
 //   plane; the ecliptic-J2000 mean is not the lattice's quantity either).
 //
-//   node tools/explore/lattice-long-window-test.mjs [years=100000] [integrator=wh|rk4] [dt=2|0.2] [order=2|4] [gr=1] [sample=1000] [frame=ecliptic|equatorial|invariable] [lunar=1] [asteroids=1] [mean=1 [acc=20]]
+//   node tools/explore/nbody-long-window-test.mjs [years=100000] [integrator=wh|rk4] [dt=2|0.2] [order=2|4] [gr=1] [sample=1000] [frame=ecliptic|equatorial|invariable] [lunar=1] [asteroids=1] [mean=1 [acc=20]]
 //   (the node column must be read in frame=invariable — see the 1-Myr block;
 //    default integrator is Wisdom–Holman, nbody-wh.mjs: 1 Myr ≈ 13 min instead of 73)
 
@@ -381,7 +381,7 @@ if (KV.dump !== '0') {
       },
       t: Array.from(T), elements: {} };
     for (const k of names) out.elements[k] = Object.fromEntries(ELEMS.map((el) => [el, Array.from(ELF[fr][el][k])]));
-    const file = ROOT + `tools/explore/lattice-long-window-${fr}-${YEARS}${GR_ON ? '-gr' : ''}.local.json`;
+    const file = ROOT + `tools/explore/nbody-long-window-${fr}-${YEARS}${GR_ON ? '-gr' : ''}.local.json`;
     const txt = JSON.stringify(out); writeFileSync(file, txt);
     console.log(`wrote ${file} (${(txt.length / 1e6).toFixed(1)} MB)`);
   }

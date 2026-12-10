@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DUMP = path.join(ROOT, 'tools', 'explore', 'lattice-long-window-ecliptic-20000000-gr.local.json');
+const DUMP = path.join(ROOT, 'tools', 'explore', 'nbody-long-window-ecliptic-20000000-gr.local.json');
 const PLANETS = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 
 if (!fs.existsSync(DUMP)) { console.error('dump missing — see secular-series.js header'); process.exit(1); }

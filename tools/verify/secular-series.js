@@ -56,7 +56,7 @@ const WRITE = process.argv.includes('--write');
 const OUT = path.join(ROOT, 'data', 'nbody-secular-series.json');
 const PLANET_STEP_YR = 1000;
 const PLANETS7 = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
-const DUMP = path.join(ROOT, 'tools', 'explore', 'lattice-long-window-ecliptic-20000000-gr.local.json');
+const DUMP = path.join(ROOT, 'tools', 'explore', 'nbody-long-window-ecliptic-20000000-gr.local.json');
 const DEEP_MODES = path.join(ROOT, 'data', 'nbody-deep-secular-modes.json');
 const LA2004 = path.join(ROOT, 'data', 'la2004-earth-51myr-back.asc');
 const STEP_YR = 500;
@@ -75,7 +75,7 @@ if (!WRITE) {
 
 if (!fs.existsSync(DUMP)) {
   console.error(`REFUSING: dump missing (${path.relative(ROOT, DUMP)}). Reproduce it first:`);
-  console.error('  node tools/explore/lattice-long-window-test.mjs years=20000000 integrator=wh dt=2 order=2 gr=1 frame=both sample=20000');
+  console.error('  node tools/explore/nbody-long-window-test.mjs years=20000000 integrator=wh dt=2 order=2 gr=1 frame=both sample=20000');
   process.exit(1);
 }
 
@@ -848,7 +848,7 @@ const artifact = {
     },
   },
   inputs: buildInputsBlock('node tools/verify/secular-series.js --write', [
-    'tools/explore/lattice-long-window-test.mjs',
+    'tools/explore/nbody-long-window-test.mjs',
     'tools/verify/secular-series.js',
     'packages/physics/src/earth/deep-orbital-history.cjs',
     // R4 (measured): the VERDICT block runs the hybrid on the deep-time

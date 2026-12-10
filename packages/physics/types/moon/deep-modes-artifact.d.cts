@@ -8,7 +8,6 @@ export const DEEP_MODES_ARTIFACT: Readonly<{
         gr: boolean;
         seed: string;
         masses: string;
-        runCommand: string;
         physics: {
             lunarQuadrupole: {
                 qTilde: number;
@@ -28,7 +27,6 @@ export const DEEP_MODES_ARTIFACT: Readonly<{
             accumulateDays: number;
             form: string;
         };
-        dumpFile: string;
         dumpSha256: string;
         conservationMaxDE: number;
         decimation: number;
@@ -158,4 +156,4 @@ export const DEEP_MODES_ARTIFACT: Readonly<{
     anchorZDotPerYr: number[];
     slopeTaperYears: 27943.083333333332;
 }>;
-export const DEEP_MODES_ARTIFACT_HASH: "4148bbc5ae576422";
+export const DEEP_MODES_ARTIFACT_HASH: "5c7751c932d68bb0";
