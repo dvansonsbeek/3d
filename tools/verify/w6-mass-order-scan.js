@@ -553,7 +553,9 @@ async function main() {
       ...(plan47 ? { plan47 } : {}),
       w5_twin_w0_agreement: Object.fromEntries(SYSTEMS.map((s) => [s, w5TwinAgreement(s)])),
       generatedAtWalkSeconds: walkSeconds,
-      inputs: buildInputsBlock('node tools/verify/w6-mass-order-scan.js --write', INPUT_FILES),
+      // the stamp's generator string carries every flag that selects what it writes (doc 111 §1.64: a stamp without its
+      // `--window 2` ran window 1 twice through a 14-h cascade and never window 2)
+      inputs: buildInputsBlock(`node tools/verify/w6-mass-order-scan.js${WINDOW === 1 ? '' : ` --window ${WINDOW}`} --write`, INPUT_FILES),
     };
     fs.writeFileSync(OUT, JSON.stringify(artifact, null, 2) + '\n');
     console.log(`  ✓ wrote ${REL}`);

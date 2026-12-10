@@ -3935,9 +3935,9 @@
     "newtonian": null,
     "full": null
   },
-  "generatedAtWalkSeconds": 0.23,
+  "generatedAtWalkSeconds": 0.38,
   "inputs": {
-    "generator": "node tools/verify/w6-mass-order-scan.js --write",
+    "generator": "node tools/verify/w6-mass-order-scan.js --window 2 --write",
     "files": {
       "data/nbody-campaign-seed.json": "sha256-content:aeca5d2cf27f43748d557f61c5ae774fde0a5e28539fef7ddf7f8b97fce1e5e8",
       "data/w5-mass-exponents.json": "sha256-content:f808184007b8fd62b2f8bfb50e651c294e38d037305d432aab4e3aa92147aa2f",
@@ -3946,7 +3946,7 @@
       "tools/explore/nbody-wh.mjs": "sha256-tokens:ac555e857e2553870716ebf687b17371de86a5ca5400ea8a670b7f89158dd618",
       "tools/lib/laskar-2004-secular-frequencies.js": "sha256-tokens:de1fbcfc08de1c5787ca0bc53af414f005938013822ee265e06c15613986a26e",
       "tools/verify/w5-mass-exponents.js": "sha256-tokens:65ccdc334535534b445726ae6e6b6ad491638d32931e46f80a2dddef69d276e3",
-      "tools/verify/w6-mass-order-scan.js": "sha256-tokens:4da50907f23415e5eef63d31bc76f7c43b0ed03520c5f0252c91389e7a538763"
+      "tools/verify/w6-mass-order-scan.js": "sha256-tokens:8b97a6831772bad0df8ec6413352b35412a483c0c5a20cfafe51b5bc4b097b44"
     }
   }
 }

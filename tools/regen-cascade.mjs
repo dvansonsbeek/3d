@@ -57,7 +57,7 @@ function isGitIgnored(rel) {
 }
 
 // ── nodes ────────────────────────────────────────────────────────────────────
-/** @typedef {{ id: string, cmd: string, produces: string[], inputs: string[], stale: string[], manual: boolean }} Node */
+/** @typedef {{ id: string, cmd: string, produces: string[], inputs: string[], stale: string[], manual: boolean, windowMismatch?: string }} Node */
 /** @type {Map<string, Node>} */
 const nodes = new Map();
 let constantsCheckSeconds = 0;
@@ -73,7 +73,15 @@ for (const dir of ['data', 'public/input']) for (const f of readdirSync(join(ROO
     if (!existsSync(join(ROOT, p))) { if (!isGitIgnored(p)) stale.push(`${p} (missing)`); continue; }
     if (!matchesRecorded(p, h)) stale.push(p);
   }
-  nodes.set(rel, { id: rel, cmd: String(j.inputs.generator), produces: [rel], inputs: Object.keys(files), stale, manual: /<[^>]+>/.test(String(j.inputs.generator)) });
+  const cmd = String(j.inputs.generator);
+  // A record whose protocol names a window its generator string does not select (plan 62 F; doc 111 §1.64: a stamp
+  // without its `--window 2` ran window 1 twice through a 14-h pass and never window 2). Planned with a warning in the
+  // dry run; `--run` REFUSES to start such a node — the fix is the generator's stamp string, then its re-write.
+  const windowIndex = j.protocol && Number.isInteger(j.protocol.window_index) ? j.protocol.window_index : null;
+  const windowMismatch = windowIndex !== null && windowIndex > 1 && !new RegExp(`--window\\s+${windowIndex}(\\s|$)`).test(cmd)
+    ? `its record is window ${windowIndex} but its generator string "${cmd}" selects no window — --run refuses this node until the generator stamps "--window ${windowIndex}"`
+    : undefined;
+  nodes.set(rel, { id: rel, cmd, produces: [rel], inputs: Object.keys(files), stale, manual: /<[^>]+>/.test(cmd), windowMismatch });
 }
 
 // The generated constants module, as TWO nodes of one command: the embedded
@@ -267,6 +275,7 @@ order.forEach((id, i) => {
     if (p === null) { unpriced++; priceNote = '   (unpriced — no run recorded yet)'; } else { priced++; totalSeconds += p; costliest.push([p, n.cmd]); priceNote = `   last run ≈ ${fmtPrice(p)}`; }
   }
   console.log(`\n${String(i + 1).padStart(2)}. ${n.cmd}${n.manual ? '   [MANUAL — run by hand: a downloaded source, or a FIT whose re-close is a decision]' : priceNote}`);
+  if (n.windowMismatch) console.log(`      ⚠ ${n.windowMismatch}`);
   for (const r of /** @type {string[]} */ (reason.get(id)).slice(0, 6)) console.log(`      ← ${r}`);
   const more = /** @type {string[]} */ (reason.get(id)).length - 6;
   if (more > 0) console.log(`      ← … ${more} more`);
@@ -315,6 +324,7 @@ for (const id of order) {
   if (n.cmd === prevCmd) continue;   // the two constants nodes adjacent: one run suffices
   if (!ALL && !n.stale.length && !staleNow(n)) { console.log(`\n▶ FRESH at its turn (every recorded input still verifies — its upstream regenerated identical content): ${n.cmd}`); continue; }
   prevCmd = n.cmd;
+  if (n.windowMismatch) { console.error(`\nregen-cascade: REFUSING ${n.id} — ${n.windowMismatch}`); process.exit(1); }
   console.log(`\n▶ ${n.cmd}`);
   const t0 = Date.now();
   const r = spawnSync(n.cmd, { cwd: ROOT, stdio: 'inherit', shell: true });
