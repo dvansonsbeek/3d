@@ -137,7 +137,7 @@ jobs:
 
       - name: Keep the perf gate's rows
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: perf-rows-${{ github.sha }}
           path: perf-rows.txt
@@ -157,7 +157,7 @@ jobs:
 
       - name: Keep the screenshot set
         if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screenshots-${{ github.sha }}
           path: screenshots
@@ -166,7 +166,7 @@ jobs:
 
       # The build every gate above ran on — the one artifact the deploy promotes.
       - name: Upload the tested build
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: simulator-${{ github.sha }}
           path: dist
