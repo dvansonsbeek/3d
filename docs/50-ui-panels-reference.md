@@ -386,7 +386,7 @@ All three angles are measured in **ECLIPJ2000** — Earth's mean ecliptic and eq
 ### Data pipeline
 
 ```
-tools/lib/webgeocalc-client.js            ← HTTP client for WebGeoCalc REST API
+tools/explore/webgeocalc-client.js        ← HTTP client for WebGeoCalc REST API
         ▼
 tools/explore/wgc-perihelion-rates.js     ← queries Ω, ω, ϖ monthly 1800–2100 (the panel plots the 1900–2026 baseline); raw OLS + sin+lin fits
         ▼
@@ -404,7 +404,7 @@ The JSON carries per-planet `yrArr`, `omArr` (Ω), `wArr` (ω), `piArr` (ϖ) mon
 | Panel modal | `createWGCPanel()` / `openWGCPanel()` / `closeWGCPanel()` in `src/script.js` |
 | Per-planet content · SVG chart · angle unwrapping · linear regression | `wgcRenderPlanet()` · `wgcRenderChart()` · `wgcUnwrap()` · `wgcLinearFit()` in `src/script.js` |
 | Data loader | `loadWGCData()` (fetches `public/input/wgc-perihelion-data.json`) |
-| Data generator · HTTP client | `tools/explore/wgc-perihelion-rates.js` · `tools/lib/webgeocalc-client.js` |
+| Data generator · HTTP client | `tools/explore/wgc-perihelion-rates.js` · `tools/explore/webgeocalc-client.js` |
 | CSS | `.wgc-*` classes in `src/style.css` |
 
 ---

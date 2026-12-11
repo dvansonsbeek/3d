@@ -17,6 +17,6 @@
     "l1-line-audit-results.json": "scripts/milankovitch_l1_line_audit.py",
     "ecc-period-scan-results.json": "scripts/milankovitch_ecc_period_scan.py",
     "jpl-cache.json": "tools/lib/horizons-client.js",
-    "webgeocalc-cache.json": "tools/lib/webgeocalc-client.js"
+    "webgeocalc-cache.json": "tools/explore/webgeocalc-client.js"
   }
 }

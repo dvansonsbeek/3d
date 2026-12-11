@@ -14,7 +14,7 @@
 //
 // ═══════════════════════════════════════════════════════════════════════════
 
-const wgc = require('../lib/webgeocalc-client');
+const wgc = require('./webgeocalc-client');   // beside its one caller since plan 63 E (tools/lib holds what the engine and the gates share)
 
 const PLANETS = ['MERCURY', 'VENUS', 'EARTH', 'MARS', 'JUPITER', 'SATURN', 'URANUS', 'NEPTUNE'];
 
