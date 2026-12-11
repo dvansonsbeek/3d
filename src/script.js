@@ -148,18 +148,14 @@ const startmodelJD = K.timeReference.sceneEpochJD;         // June 21, 2000 00:0
 const startmodelYear = K.timeReference.sceneEpochYear;     // the epoch's year label — the age-anchor convention (2000.5, not the calendar decimal year)
 
 // ─── A5. Research toggles ────────────────────────────────────────────────
-// Six user-facing feature flags, canonical defaults. Full rationale for each
-// (Bond ΔT correction, Earth-rotation ΔT correction, deep-time mode, Sun
-// harmonics) lives in the doc-block at the original call site — the pointers
-// below reference those source-of-truth locations. This section collects the
-// declarations at the top of the file for discoverability.
+// The scene's feature flags, canonical defaults. The rationale for each lives in
+// the doc-block at its call site — the pointers below reference those
+// source-of-truth locations. This section collects the declarations at the top
+// of the file for discoverability. (The ΔT stack's five cycle terms have no
+// switch here: the browser runs every term ON; the ablation runs in the Node
+// twin on its DT_*_DISABLED environment variables.)
 const useVariableSpeed           = true;   // hard-wired in both twins — the equation of centre and the certified Moon override ARE the scene (the toggle's false branch was a 6.5°-of-Moon diagnostic nobody ran; measured by the reach audit). Mirror: tools/lib/constants.js.
 let   DEEP_TIME_MODE_ENABLED     = true;   // H/LOD/mSY evolve with age — see setEpochByAge
-let   BOND_DT_CORRECTION_ENABLED = true;  // Bond 1,466-yr ΔT correction (Option B research toggle) — rationale + constants at the BOND_PERIOD_YR block
-let   HALLSTATT_DT_CORRECTION_ENABLED = true;  // Hallstatt 2,430-yr ΔT correction (research toggle) — rationale + constants at the HALLSTATT_PERIOD_YR block
-let   JOSE5_DT_CORRECTION_ENABLED = true;  // Jose5 897-yr ΔT correction (5×Jose period) — rationale + constants at the JOSE5_PERIOD_YR block
-let   JOSE4_DT_CORRECTION_ENABLED = true;  // Jose4 715.5-yr ΔT correction (4×Jose period) — cross-archive coherent in Steinhilber Φ + EPICA CO2; rationale + constants at the JOSE4_LATTICE_N block
-let   RESONATOR_DT_CORRECTION_ENABLED = true;  // Core-mantle swing (Resonator driver) — episode of the core eigenmode (T₀ = 3,916 yr, Q=1.8) + locked bond−hallstatt drive tone. DEFAULT ON since the JOINT-world flip (2026-07-23): fitted JOINTLY with the 4 flags (dt-corrections-fit.js --joint; the anchors move with the coefficients — 2026-07: USNO 86400.0014 / deltaTStart 56.05; current after the IAU-2006 refit: 86400.0018 / 55.16, Espenak RMS 12.5 s). doc 104 §6/§8; constants + rationale near the Jose4 block
 let   MOON_ARGS_FRAMEWORK_NATIVE = true;       // Framework-native lunar argument skeleton (_moonArgsAt) feeding the _eclMoon* dispatchers: frame-decomposed rates + solar-eccentricity-channel T²/T³ (derivation record: docs/66 §1). OFF = pure Meeus Ch. 47 argument polynomials (A/B reference; flip via console for comparison runs)
 
 // ─── A2. The scene's world frame and its two display literals ──────────────
@@ -1627,11 +1623,8 @@ function _dtc() {
   if (_dtcM === null) {
     _dtcM = createDeepTimeChain({
       constants: K, fitted: FIT, deepModes: DEEP_MODES_ARTIFACT, moonDistanceArtifact: MOON_DISTANCE_ARTIFACT,
-      flagsAt: () => ({
-        bond: BOND_DT_CORRECTION_ENABLED, hallstatt: HALLSTATT_DT_CORRECTION_ENABLED,
-        jose5: JOSE5_DT_CORRECTION_ENABLED, jose4: JOSE4_DT_CORRECTION_ENABLED,
-        resonator: RESONATOR_DT_CORRECTION_ENABLED, cycleLodFollowsFlags: true,
-      }),
+      // every ΔT term ON — the browser has no switch for them (the ablation is the Node twin's)
+      flagsAt: () => ({ bond: true, hallstatt: true, jose5: true, jose4: true, resonator: true, cycleLodFollowsFlags: true }),
     });
   }
   return _dtcM;
@@ -2003,38 +1996,31 @@ function meanTropicalYearSecondsAtAge(t_Ma) { return _deepLod().tropicalYearSeco
 function _dtCycles() { return _dtc().dtCycles; }   // B2: the chain's (FIT.DT_STACK / FIT.DT_RESONATOR — the same values the constants above name)
 
 /** Anchored Bond cycle ΔT correction at calendar year (CE), in seconds.
- *  Returns 0 when the feature flag is OFF, exactly 0 at year 2000 by
- *  construction, and 0 outside the taper window. */
+ *  Exactly 0 at year 2000 by construction, and 0 outside the taper window. */
 function bondCycleDeltaTCorrection(year) {
-  if (!BOND_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleDeltaTSecondsAt('bond', year);
 }
 
 /** Anchored Hallstatt cycle ΔT correction at calendar year (CE), in seconds.
- *  Same structure as bondCycleDeltaTCorrection: returns 0 when flag OFF,
- *  exactly 0 at year 2000, and 0 outside the taper window (8.4-2: shared
- *  module — one taper serves all cycles; the per-cycle taper copies read
- *  the same JSON pair and are dissolved). */
+ *  Same structure as bondCycleDeltaTCorrection: exactly 0 at year 2000, and 0
+ *  outside the taper window (8.4-2: shared module — one taper serves all
+ *  cycles; the per-cycle taper copies read the same JSON pair and are
+ *  dissolved). */
 function hallstattCycleDeltaTCorrection(year) {
-  if (!HALLSTATT_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleDeltaTSecondsAt('hallstatt', year);
 }
 
 /** Anchored Jose5 cycle ΔT correction at calendar year (CE), in seconds.
- *  Same structure as Bond and Hallstatt: returns 0 when flag OFF, exactly
- *  0 at year 2000 by construction, 0 outside the taper window (8.4-2:
- *  shared module). */
+ *  Same structure as Bond and Hallstatt: exactly 0 at year 2000 by
+ *  construction, 0 outside the taper window (8.4-2: shared module). */
 function jose5CycleDeltaTCorrection(year) {
-  if (!JOSE5_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleDeltaTSecondsAt('jose5', year);
 }
 
 /** Anchored Jose4 cycle ΔT correction at calendar year (CE), in seconds.
- *  Same structure as Bond/Hallstatt/Jose5: returns 0 when flag OFF, exactly
- *  0 at year 2000 by construction, 0 outside the taper window (8.4-2:
- *  shared module). */
+ *  Same structure as Bond/Hallstatt/Jose5: exactly 0 at year 2000 by
+ *  construction, 0 outside the taper window (8.4-2: shared module). */
 function jose4CycleDeltaTCorrection(year) {
-  if (!JOSE4_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleDeltaTSecondsAt('jose4', year);
 }
 
@@ -2042,21 +2028,19 @@ function jose4CycleDeltaTCorrection(year) {
 // 8.4-2: the resonator episode (derived constants, raw/prime/second,
 // impulse-consistent tone compensation, J2000 anchor) lives in
 // @essrt/physics/deltat/cycles — see the _dtCycles factory in the Bond
-// section. Only the research-toggle gates remain here.
+// section. Only the named readers remain here.
 
 /** Anchored Core-mantle swing ΔT correction at calendar year (CE), seconds.
- *  Same anchoring conventions as the four flags: 0 when flag OFF, exactly 0
- *  at year 2000, tapered at deep time. Display name: "Core-mantle swing";
- *  driver taxonomy: Resonator. */
+ *  Same anchoring conventions as the four cycles: exactly 0 at year 2000,
+ *  tapered at deep time. Display name: "Core-mantle swing"; driver taxonomy:
+ *  Resonator. */
 function resonatorSwingDeltaTCorrection(year) {
-  if (!RESONATOR_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().swingDeltaTSecondsAt(year);
 }
 
 /** Instantaneous δLOD implied by the Core-mantle swing episode (seconds to
  *  add to LOD_mean). Product rule over taper × (raw − raw@J2000). */
 function resonatorSwingLodCorrection(year) {
-  if (!RESONATOR_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().swingLodSecondsAt(year);
 }
 
@@ -2066,7 +2050,6 @@ function resonatorSwingLodCorrection(year) {
  *  tab); numeric fallback in the taper transition. Renders the kick impulses
  *  as clean steps instead of finite-difference rectangles. */
 function resonatorSwingLodRate(year) {
-  if (!RESONATOR_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().swingLodRateAt(year);
 }
 
@@ -2096,22 +2079,18 @@ function resonatorSwingLodRate(year) {
 // within ±300 kyr of J2000 → the "raw − raw@J2000" term drops out and only
 // `raw'(y)` contributes at J2000.
 // The taper derivative and the per-cycle δLOD product rule live in the shared
-// module (the chain's dtCycles). Flags stay here.
+// module (the chain's dtCycles).
 
 function bondCycleLodCorrection(year) {
-  if (!BOND_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleLodSecondsAt('bond', year);
 }
 function hallstattCycleLodCorrection(year) {
-  if (!HALLSTATT_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleLodSecondsAt('hallstatt', year);
 }
 function jose5CycleLodCorrection(year) {
-  if (!JOSE5_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleLodSecondsAt('jose5', year);
 }
 function jose4CycleLodCorrection(year) {
-  if (!JOSE4_DT_CORRECTION_ENABLED) return 0;
   return _dtCycles().cycleLodSecondsAt('jose4', year);
 }
 
@@ -2164,11 +2143,9 @@ function meanLodSecondsWithCorrectionsAtAge(t_Ma) {
  *  ΔT(J2000) = deltaTStart, the joint fit's trend anchor), add `deltaTStart` to the return value — see the
  *  'delta-t' chart configuration for the display-layer convention.
  *
- *  If BOND_DT_CORRECTION_ENABLED is ON, an additional Bond-cycle correction
- *  is added POST-INTEGRATION (see the Bond section above). If
- *  HALLSTATT_DT_CORRECTION_ENABLED is ON, an additional Hallstatt cycle
- *  correction (2,430 yr) is added on top. LOD physics is untouched; the
- *  J2000 LOD anchor is preserved. */
+ *  The Bond-cycle correction and the Hallstatt cycle correction (2,430 yr)
+ *  are added POST-INTEGRATION (see the Bond section above). LOD physics is
+ *  untouched; the J2000 LOD anchor is preserved. */
 function meanDeltaTSecondsAtAge(t_Ma) {
   // ΔT(J2000) = 0 by convention for this function (integration reference).
   // The DISPLAY value adds deltaTStart (the joint fit's trend anchor) — done at the chart layer.
@@ -2409,7 +2386,7 @@ const _moonArgsM = (() => {
 // ═════════════════════════════════════════════════════════════════════════════
 
 // MOON_ARGS_FRAMEWORK_NATIVE is declared in the toggle block at the top of the
-// file (next to RESONATOR_DT_CORRECTION_ENABLED) — default ON.
+// file (next to DEEP_TIME_MODE_ENABLED) — default ON.
 
 // The _FW_MOON bundle now lives inside @essrt/physics/moon/arguments (8.2-5);
 // read via _moonArgsM().bundle. The v4 frame-attribution and K_PL budget
