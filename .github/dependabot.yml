@@ -9,3 +9,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # one pull request for every action bump of the week: the first week's three
+    # (upload-artifact, download-artifact, setup-python) arrived as three, each
+    # a run and a deploy of its own; the upload and download actions belong
+    # together anyway, since the pages job downloads what the browser job uploads
+    groups:
+      github-actions:
+        patterns: ['*']
