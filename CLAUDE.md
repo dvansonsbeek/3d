@@ -426,12 +426,13 @@ and `test/`; `tools/` is pre-migration and joins when `tools/lib` collapses to
 adapters.
 
 **Scoped tiers** (measured 2026-12-11 on the 16-core dev box: the chain's 35
-members 636 s serially, 245 s through `run-check.mjs` with the verify suite's
-own twelve gates in parallel too (`run-suite.mjs`) — the floor is ONE gate,
-the scene-sampled `scene-year-lengths` at 235 s, its four deep rows walked in
-series by one process; `test:fixtures` 84 s and `test:sampler-purity` 80 s run
-beside it; the browser tier ~3 min). Pick by what the change touches; CI runs
-`npm run check` itself on every push:
+members 636 s serially, 106 s through `run-check.mjs` with the verify suite's
+own twelve gates in parallel too (`run-suite.mjs`) and the scene-sampled
+`scene-year-lengths` running its six epochs in six child processes (74 s alone,
+the slowest epoch's time; 101 s under the chain's load; `--serial` is the old
+235-s walk) — the floor is now `test:fixtures` 106 s beside
+`test:sampler-purity` 101 s; the browser tier ~3 min). Pick by what the change
+touches; CI runs `npm run check` itself on every push:
 
 | changed | local gate | ~time |
 |---|---|---|

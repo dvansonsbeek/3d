@@ -40,8 +40,12 @@
  * Fail-proven: ESSRT_SCENE_YEARS_PLANT=1 shifts the compared sidereal law by
  * 0.1 s and the gate must fail.
  *
- *   node tools/verify/scene-year-lengths.js            the gate (~2 min)
+ *   node tools/verify/scene-year-lengths.js            the gate: the six epochs in six
+ *                                                      child processes at once (the time of
+ *                                                      the slowest epoch, ~1 min)
  *   node tools/verify/scene-year-lengths.js --report   + the per-epoch table
+ *   node tools/verify/scene-year-lengths.js --serial   the six epochs in this process
+ *   node tools/verify/scene-year-lengths.js --epoch Y0 one epoch (what a child runs)
  */
 'use strict';
 const fs = require('fs');
@@ -64,6 +68,38 @@ const PLANT = process.env.ESSRT_SCENE_YEARS_PLANT === '1' ? 0.1 : 0;
 // the frame and this gate ride the calendar axis (doc 111 §1.31). The deep
 // rows pin the Sun to the model's one clock where the era rows cannot see it.
 const EPOCHS = [-4000, 10000, -100000, 100000, -1000000, 1000000];
+const HEADER = 'SCENE-YEAR-LENGTHS GATE — the scene\'s measured years against the one-family laws';
+
+// The epochs are independent, and each is a minute-class walk of the scene twin, so the
+// plain run spawns one child per epoch (`--epoch Y0`) and prints their lines in the
+// epochs' order; `--serial` keeps everything in one process. The verify suite's runtime
+// was this gate's alone (235 s, the four deep rows in series) before the split.
+const EPOCH_ARG = process.argv.indexOf('--epoch');
+const ONLY = EPOCH_ARG >= 0 ? Number(process.argv[EPOCH_ARG + 1]) : null;
+if (ONLY !== null && !EPOCHS.includes(ONLY)) { console.error(`scene-year-lengths: --epoch must be one of ${EPOCHS.join(', ')}`); process.exit(2); }
+if (ONLY === null && !process.argv.includes('--serial')) {
+  const { execFile } = require('child_process');
+  const t0 = Date.now();
+  const child = (ep) => new Promise((resolve) => {
+    execFile(process.execPath, [__filename, '--epoch', String(ep), ...(REPORT ? ['--report'] : [])], { env: process.env, maxBuffer: 1 << 24 },
+      (err, stdout, stderr) => resolve({ ep, code: err ? (typeof err.code === 'number' ? err.code : 1) : 0, stdout, stderr }));
+  });
+  Promise.all(EPOCHS.map(child)).then((results) => {
+    console.log(HEADER);
+    for (const r of results) process.stdout.write(r.stdout);
+    if (PLANT) console.log('(planted: the compared sidereal law shifted by +0.1 s)');
+    const failed = results.filter((r) => r.code !== 0);
+    if (failed.length) {
+      console.error(`\nFAIL — ${failed.length} epoch(s) red:`);
+      for (const r of failed) process.stderr.write(r.stderr || `  epoch ${r.ep}: exit ${r.code} without a message\n`);
+      process.exit(1);
+    }
+    const checks = results.reduce((n, r) => n + (r.stdout.match(/^ {2}✓ /gm) || []).length, 0);
+    console.log(`\nPASS — ${checks} checks at ${EPOCHS.length} epochs (${EPOCHS.length} processes, ${((Date.now() - t0) / 1000).toFixed(0)} s).`);
+  });
+  return; // the parent: no model is built here
+}
+const EPOCHS_RUN = ONLY !== null ? [ONLY] : EPOCHS;
 const HALF = 100;
 const TOL = { yearS: 0.030, raArcsec: 0.30, epsArcsec: 0.001, e: 1e-6, periArcsec: 3.0, instantS: 8.0, axialYr: 0.3 };
 // The deep rows' year tolerance: the four-cardinal mean cancels the equation
@@ -162,7 +198,8 @@ const check = (label, value, tol, unit) => {
   if (!ok) failures.push(`${label}: ${value} ${unit} exceeds ${tol}`);
 };
 
-for (const ep of EPOCHS) {
+for (const ep of EPOCHS_RUN) {
+  const tEpoch = Date.now();
   const rows = sampleEpoch(ep);
   for (const t of Object.keys(rows)) {
     const r = rows[t]; let acc = 0;
@@ -183,7 +220,7 @@ for (const ep of EPOCHS) {
   const yc = CARD.reduce((s, t) => s + mid(t).y, 0) / 4;
   const wOf = (i) => 1 - ((i - HALF) / (HALF + 0.5)) ** 2;
   const wMean = (fn, t) => { let s = 0, w = 0; rows[t].forEach((e, i) => { const k = wOf(i); s += k * fn(e.y); w += k; }); return s / w; };
-  lines.push(`epoch ${ep} (engine year ${yc.toFixed(1)}, ±${HALF} yr, ${6 * (2 * HALF + 1)} events)`);
+  lines.push(`epoch ${ep} (engine year ${yc.toFixed(1)}, ±${HALF} yr, ${6 * (2 * HALF + 1)} events, ${((Date.now() - tEpoch) / 1000).toFixed(0)} s)`);
   // levels
   check('RA at the cardinals, max |dev|', Math.max(...CARD.flatMap((t) => rows[t].map((e) => Math.abs(w180(e.ra - TARGET[t])) * 3600))), TOL.raArcsec, '″');
   check('solstice declination − ε of date, max |dev|', Math.max(...rows.SS.map((e) => Math.abs(e.dec - M.epsDeg(e.y)) * 3600), ...rows.WS.map((e) => Math.abs(-e.dec - M.epsDeg(e.y)) * 3600)), TOL.epsArcsec, '″');
@@ -214,12 +251,13 @@ for (const ep of EPOCHS) {
   if (REPORT) lines.push(`  scene: sidereal ${(sid / 86400).toFixed(9)} d · tropical ${(trop / 86400).toFixed(9)} d · anomalistic ${(anom / 86400).toFixed(9)} d`);
 }
 
-console.log('SCENE-YEAR-LENGTHS GATE — the scene\'s measured years against the one-family laws');
+// a child prints its epoch's lines only; the parent adds the header and the summary
+if (ONLY === null) console.log(HEADER);
 console.log(lines.join('\n'));
-if (PLANT) console.log('(planted: the compared sidereal law shifted by +0.1 s)');
+if (ONLY === null && PLANT) console.log('(planted: the compared sidereal law shifted by +0.1 s)');
 if (failures.length) {
-  console.error(`\nFAIL — ${failures.length} check(s) outside tolerance:`);
+  console.error(`\nFAIL — ${failures.length} check(s) outside tolerance${ONLY !== null ? ` at epoch ${ONLY}` : ''}:`);
   for (const f of failures) console.error('  ' + f);
   process.exit(1);
 }
-console.log(`\nPASS — ${lines.filter((l) => l.startsWith('  ✓')).length} checks at ${EPOCHS.length} epochs.`);
+if (ONLY === null) console.log(`\nPASS — ${lines.filter((l) => l.startsWith('  ✓')).length} checks at ${EPOCHS.length} epochs.`);
