@@ -425,19 +425,20 @@ recommended correctness set — `src/script.js`; typecheck covers `packages/`
 and `test/`; `tools/` is pre-migration and joins when `tools/lib` collapses to
 adapters.
 
-**Scoped tiers** (measured 2026-12-10 on the 16-core dev box: the chain's 35
-members 636 s serially, 333 s through `run-check.mjs` — the floor is
-`test:verify` alone at 329 s, the scene-sampled `scene-year-lengths` gate's
-four deep rows the bulk of it; `test:fixtures` 105 s and `test:sampler-purity`
-100 s run beside it; the browser tier ~3 min). Pick by what the change touches;
-CI runs `npm run check` itself on every push:
+**Scoped tiers** (measured 2026-12-11 on the 16-core dev box: the chain's 35
+members 636 s serially, 245 s through `run-check.mjs` with the verify suite's
+own twelve gates in parallel too (`run-suite.mjs`) — the floor is ONE gate,
+the scene-sampled `scene-year-lengths` at 235 s, its four deep rows walked in
+series by one process; `test:fixtures` 84 s and `test:sampler-purity` 80 s run
+beside it; the browser tier ~3 min). Pick by what the change touches; CI runs
+`npm run check` itself on every push:
 
 | changed | local gate | ~time |
 |---|---|---|
 | `tools/docs/`, `docs/*.md`, markers, the generated table blocks of docs 92/110 (`docs:tables`; doc 110 = the calculation map, values script-written) | `npm run check:docs` | ~40 s |
-| `tools/lib/`, `packages/physics/` | the full `npm run check` (the former `check:engine` tier, once it carried every gate that reads the package — `test:model`, the calendar, API, MCP and Python gates it had omitted — cost as much as the chain and was dropped in plan 18) | ~5.5 min |
-| `src/*.js` (the simulator, `sky-of-date.js`, the origin chapter), `src/style.css`, `test/browser/` | the full `npm run check` (lint, `test:literals` and `test:vocabulary` read `src/script.js`; it is an input to NO stamped artifact — the regen dry run reads 0 stale after a script.js edit), then `npm run test:browser` — the only tier that guards the scene; never beside the chain | ~5.5 min + ~3 min |
-| ANY `public/input/*.json` VALUE (an underscore-prefixed description is free since plan 62 A — the dry run says which), `packages/fitting/`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~5.5 min + the cascade |
+| `tools/lib/`, `packages/physics/` | the full `npm run check` (the former `check:engine` tier, once it carried every gate that reads the package — `test:model`, the calendar, API, MCP and Python gates it had omitted — cost as much as the chain and was dropped in plan 18) | ~4 min |
+| `src/*.js` (the simulator, `sky-of-date.js`, the origin chapter), `src/style.css`, `test/browser/` | the full `npm run check` (lint, `test:literals` and `test:vocabulary` read `src/script.js`; it is an input to NO stamped artifact — the regen dry run reads 0 stale after a script.js edit), then `npm run test:browser` — the only tier that guards the scene; never beside the chain | ~4 min + ~3 min |
+| ANY `public/input/*.json` VALUE (an underscore-prefixed description is free since plan 62 A — the dry run says which), `packages/fitting/`, `tools/constants/` | `npm run regen:cascade -- --run` (the `--` is required: without it npm keeps the flag and the script prints a DRY RUN), then full `npm run check` | ~4 min + the cascade |
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless
 Chromium — the only tier that guards Phase 8 — plus the epoch-consistency

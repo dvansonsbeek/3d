@@ -15,7 +15,6 @@
  *   node tools/verify/run-suite.mjs --all      + the slow ones
  *   node tools/verify/run-suite.mjs --list     classification, run nothing
  */
-import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -149,21 +148,40 @@ if (list) {
 }
 
 const toRun = MANIFEST.filter((m) => m.class === 'gate' && (all || !m.slow));
-console.log(`\n  running ${toRun.length} gate(s)${all ? ' (--all)' : ''}; generator excluded by design\n`);
+const { availableParallelism } = await import('node:os');
+const { execFile } = await import('node:child_process');
+const limit = Math.max(1, Math.min(availableParallelism(), Number(process.env.ESSRT_CHECK_JOBS) || Infinity));
+console.log(`\n  running ${toRun.length} gate(s)${all ? ' (--all)' : ''}, up to ${limit} at once; generator excluded by design\n`);
+
+// The gates are independent processes (each reads the tree, none writes it), so they run together — plan 62's
+// follow-up: with the chain in parallel this suite alone was its floor (329 of 333 s, the serial sum of its gates).
+// Each gate's output is captured and reported in the manifest's order once it and every gate before it finished.
+// The 600-s cap is a hang guard, not a budget: scene-year-lengths.js alone measured 185 s (2026-11-16) and 290 s
+// (2026-11-18, idle 16-core box, the Node scene path unchanged between) — a 300-s cap turned a passing gate into
+// a message-less FAIL (doc 111 §1.49); the cause of the drift is unmeasured and named open there.
+const runGate = (m) => new Promise((resolve) => {
+  const t0 = Date.now();
+  execFile(process.execPath, [V(m.n)], { encoding: 'utf8', timeout: 600_000, maxBuffer: 64 * 1024 * 1024 }, (e, stdout, stderr) => {
+    resolve({ out: e ? `${e.stdout ?? stdout ?? ''}${e.stderr ?? stderr ?? ''}` : stdout, rc: e ? (e.status ?? e.code ?? 1) : 0, seconds: (Date.now() - t0) / 1000 });
+  });
+});
+const results = new Array(toRun.length);
+await new Promise((resolve) => {
+  let next = 0, running = 0;
+  const launch = () => {
+    while (running < limit && next < toRun.length) {
+      const i = next++;
+      running++;
+      runGate(toRun[i]).then((r) => { results[i] = r; running--; if (next >= toRun.length && running === 0) resolve(undefined); else launch(); });
+    }
+  };
+  launch();
+});
 
 let failed = 0;
-for (const m of toRun) {
-  let out = '';
-  let rc = 0;
-  try {
-    // a hang guard, not a budget: scene-year-lengths.js alone measured 185 s (2026-11-16) and 290 s (2026-11-18,
-    // idle 16-core box, the Node scene path unchanged between) — a 300-s cap turned a passing gate into a
-    // message-less FAIL (doc 111 §1.49); the cause of the drift is unmeasured and named open there
-    out = execFileSync(process.execPath, [V(m.n)], { encoding: 'utf8', timeout: 600_000 });
-  } catch (e) {
-    out = `${e.stdout ?? ''}${e.stderr ?? ''}`;
-    rc = e.status ?? 1;
-  }
+for (const [i, m] of toRun.entries()) {
+  const { out, rc, seconds } = results[i];
+  const took = `  (${seconds.toFixed(0)} s)`;
 
   if (m.expect) {
     // Golden master on the CHECK COUNT, not the exit code: verify-laws exits 1
@@ -171,13 +189,13 @@ for (const m of toRun) {
     // 43/45 (new breakage) and 45/45 (something changed) deserve attention.
     const mm = out.match(/Checks passed:\s*(\d+)\s*\/\s*(\d+)/);
     if (!mm) {
-      console.log(`  ${m.n.padEnd(30)} FAIL — could not parse the check count`);
+      console.log(`  ${m.n.padEnd(30)} FAIL — could not parse the check count${took}`);
       failed += 1;
       continue;
     }
     const [passed, total] = [Number(mm[1]), Number(mm[2])];
     const ok = passed === m.expect.passed && total === m.expect.total;
-    console.log(`  ${m.n.padEnd(30)} ${ok ? 'PASS' : 'FAIL'}  ${passed}/${total} (expected ${m.expect.passed}/${m.expect.total})`);
+    console.log(`  ${m.n.padEnd(30)} ${ok ? 'PASS' : 'FAIL'}  ${passed}/${total} (expected ${m.expect.passed}/${m.expect.total})${took}`);
     if (!ok) {
       failed += 1;
       console.log(`    ${passed < m.expect.passed ? 'REGRESSION — a check that used to pass now fails.' : 'IMPROVED or the suite changed — verify, then update the manifest.'}`);
@@ -187,8 +205,8 @@ for (const m of toRun) {
     continue;
   }
 
-  console.log(`  ${m.n.padEnd(30)} ${rc === 0 ? 'PASS' : `FAIL (exit ${rc})`}`);
-  if (rc !== 0) failed += 1;
+  console.log(`  ${m.n.padEnd(30)} ${rc === 0 ? 'PASS' : `FAIL (exit ${rc})`}${took}`);
+  if (rc !== 0) { failed += 1; console.log(out.trim().split('\n').slice(-12).map((l) => `      ${l}`).join('\n')); }
 }
 
 console.log(`\n${'='.repeat(78)}`);
