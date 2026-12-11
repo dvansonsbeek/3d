@@ -197,6 +197,26 @@ sha256; written by `scripts/star_motion_reference.py --write`).
 | IAU Catalog of Star Names (the WGSN; the maintainer's copy at `https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt`, the official list at `https://www.iau.org/public/themes/naming_stars/`) | the proper names, matched by HIP (367 of 451) | **CC BY 4.0** (IAU) |
 | the former `constellations.json` stroke list (the Yale/Stellarium-derived J2000 vertices, kept under `_legacy`) | re-keyed to HIP ids: every vertex matched to the nearest naked-eye catalogue star within 1° | as before (Yale BSC, public domain) |
 
+### The planet test dates — `public/input/planet-test-dates.json` (plan 63 D)
+
+TRANSCRIBED, not generated: 1,255 rows of event dates (Julian Day) with a reference
+position, read by the Reports panel's planet position report (`generatePlanetReport` in
+`src/script.js`, loaded on the first report) and exported with tier metadata to
+`data/reference-data.json` by `tools/pipeline/export-reference-data.js`. The file's
+`_fields` block names every field, its `_sources` block every catalogue. What is taken
+from each source is a FACT — an event's date and the body's position at it — and no text,
+table layout or commentary is reproduced; the compilation and the tier/weight annotation
+are this repository's own.
+
+| source | what is taken | basis |
+|---|---|---|
+| NASA GSFC transit catalogs (Mercury, Venus; `https://eclipse.gsfc.nasa.gov/transit/catalog/`) | the transit dates and the declination at each | US government work, public domain |
+| `https://stjerneskinn.com/mars-at-opposition.htm` (Jean Meeus's tables), `https://www.nakedeyeplanets.com/mars-oppositions.htm` | the Mars opposition dates and declinations | no stated licence; computed event dates and positions (facts), transcribed |
+| Tycho Brahe, *Opera Omnia* vols. 10 & 13 (Dreyer ed.), the Mars declinations 1582–1600 as digitized by Wayne Pafko (2000) | 580 observed declinations | the observations are public domain; the digitization is used as a transcription of them |
+| `https://astropixels.com/ephemeris/planets/` (JPL DE405), `https://www.astropro.com/features/tables/geo/ju-sa/ju000sa.html`, Wikipedia *Great conjunction* | the Jupiter–Saturn conjunction dates and the ecliptic longitude at each | no stated licence (astropixels, astropro) / CC BY-SA 4.0 (Wikipedia); computed event dates and positions (facts), transcribed |
+| Wikipedia *List of mutual planetary eclipses*, `https://www.projectpluto.com/mut_pln.htm`, `https://www.bogan.ca/astro/occultations/occltlst.htm` | the mutual occultation dates and the companion body | CC BY-SA 4.0 (Wikipedia) / no stated licence (projectpluto, bogan); computed event dates (facts), transcribed |
+| JPL Horizons (`https://ssd.jpl.nasa.gov/horizons/`) | the degree-valued `ra` fields, added through `data/reference-data.json` (`tools/pipeline/enrich-with-jpl.js`, `add-jpl-reference-points.js`) | US government work, public domain |
+
 ---
 
 ## Tracked — no explicit licence, retained on a documented basis

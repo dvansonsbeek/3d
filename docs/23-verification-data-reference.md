@@ -22,7 +22,7 @@ This document describes the astronomical verification data embedded in the simul
 
 The simulation includes 1,255 verification data points from authoritative astronomical sources. These allow users to compare the model's calculated positions against historically observed events such as planetary transits, oppositions, conjunctions, mutual occultations, and historical observations (notably Tycho Brahe's Mars observations).
 
-**Location:** `src/script.js` (`PLANET_TEST_DATES`)
+**Location:** `public/input/planet-test-dates.json` — its `_fields` block names every field, its `_sources` block every catalogue; `src/script.js` loads it on the first report (`loadPlanetTestDates`). The file's rights basis: `data/PROVENANCE.md`.
 
 ---
 
@@ -209,7 +209,7 @@ Each verification entry has the following structure:
 
 ### Planet Report Generation
 
-The `generatePlanetReport()` function iterates through `PLANET_TEST_DATES` for the selected planet:
+The `generatePlanetReport()` function iterates through the selected planet's rows of `public/input/planet-test-dates.json`:
 
 1. **Jump to date:** Simulation moves to the verification date (JD)
 2. **Calculate position:** Model computes RA/Dec or longitude
@@ -294,20 +294,15 @@ To add new verification entries:
 1. **Find authoritative source** (NASA, JPL, peer-reviewed tables)
 2. **Convert date to Julian Day** using astronomical tools
 3. **Record position data** (RA/Dec or ecliptic longitude)
-4. **Add to PLANET_TEST_DATES** in appropriate planet section
+4. **Add the row to `public/input/planet-test-dates.json`** under the planet's key, and the source to its `_sources` block
 5. **Set showOnScreen** based on significance
 
 ### Example Entry
 
-```javascript
-// Mars opposition on 2025-01-16
-{
-  jd: 2460691.6,           // Julian Day
-  dec: '25.12',            // Declination at opposition
-  type: 'position',
-  label: 'Opposition',
-  showOnScreen: true       // Recent event, show by default
-}
+A Mars opposition on 2025-01-16 (`jd` the Julian Day, `dec` the declination at opposition as a string, `showOnScreen` true for a recent event shown by default):
+
+```json
+{"jd":2460691.6,"dec":"25.12","type":"position","label":"Opposition","showOnScreen":true,"tier":"2","weight":1}
 ```
 
 ---

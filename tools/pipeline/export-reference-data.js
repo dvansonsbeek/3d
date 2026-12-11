@@ -1,134 +1,36 @@
 #!/usr/bin/env node
 // ═══════════════════════════════════════════════════════════════════════════
-// EXPORT REFERENCE DATA — Parse PLANET_TEST_DATES from script.js and
-//                          output data/reference-data.json with metadata
+// EXPORT REFERENCE DATA — Read the planet test dates (public/input/planet-test-dates.json)
+//                          and output data/reference-data.json with metadata
 // ═══════════════════════════════════════════════════════════════════════════
 
 const fs = require('fs');
 const path = require('path');
 
-const SCRIPT_PATH = path.join(__dirname, '..', '..', 'src', 'script.js');
+const INPUT_PATH = path.join(__dirname, '..', '..', 'public', 'input', 'planet-test-dates.json');
 const OUTPUT_PATH = path.join(__dirname, '..', '..', 'data', 'reference-data.json');
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 1. PARSE PLANET_TEST_DATES FROM script.js
+// 1. READ THE PLANET TEST DATES
 // ═══════════════════════════════════════════════════════════════════════════
 
-const scriptContent = fs.readFileSync(SCRIPT_PATH, 'utf-8');
-
-// Find the PLANET_TEST_DATES block
-const startMarker = 'const PLANET_TEST_DATES = {';
-const startIdx = scriptContent.indexOf(startMarker);
-if (startIdx === -1) {
-  console.error('ERROR: Could not find PLANET_TEST_DATES in script.js');
-  process.exit(1);
-}
-
-// Find the closing }; — scan for balanced braces
-let braceCount = 0;
-let endIdx = -1;
-for (let i = startIdx + startMarker.length - 1; i < scriptContent.length; i++) {
-  if (scriptContent[i] === '{') braceCount++;
-  else if (scriptContent[i] === '}') {
-    braceCount--;
-    if (braceCount === 0) {
-      endIdx = i + 1;
-      break;
-    }
-  }
-}
-
-if (endIdx === -1) {
-  console.error('ERROR: Could not find end of PLANET_TEST_DATES');
-  process.exit(1);
-}
-
-const block = scriptContent.substring(startIdx, endIdx);
-
-// Parse each planet's array
 const planetNames = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto', 'halleys', 'eros'];
-
-function parseEntries(planetBlock) {
-  const entries = [];
-  // Match each { ... } entry on a single line (or spanning simple multi-line)
-  const entryRegex = /\{\s*([^}]+)\s*\}/g;
-  let match;
-  while ((match = entryRegex.exec(planetBlock)) !== null) {
-    const inner = match[1];
-    // Skip if it looks like a comment line that leaked through
-    if (!inner.includes('jd:')) continue;
-
-    const entry = {};
-
-    // Parse jd
-    const jdMatch = inner.match(/jd:\s*([\d.]+)/);
-    if (jdMatch) entry.jd = parseFloat(jdMatch[1]);
-
-    // Parse ra (string)
-    const raMatch = inner.match(/ra:\s*'([^']*)'/);
-    if (raMatch) entry.ra = raMatch[1];
-
-    // Parse dec (string)
-    const decMatch = inner.match(/dec:\s*'([^']*)'/);
-    if (decMatch) entry.dec = decMatch[1];
-
-    // Parse longitude (string)
-    const lonMatch = inner.match(/longitude:\s*'([^']*)'/);
-    if (lonMatch) entry.longitude = lonMatch[1];
-
-    // Parse type
-    const typeMatch = inner.match(/type:\s*'([^']*)'/);
-    if (typeMatch) entry.type = typeMatch[1];
-
-    // Parse label
-    const labelMatch = inner.match(/label:\s*'([^']*)'/);
-    if (labelMatch) entry.label = labelMatch[1];
-
-    // Parse showOnScreen
-    const showMatch = inner.match(/showOnScreen:\s*(true|false)/);
-    if (showMatch) entry.showOnScreen = showMatch[1] === 'true';
-
-    // Parse comparePlanet
-    const cpMatch = inner.match(/comparePlanet:\s*'([^']*)'/);
-    if (cpMatch) entry.comparePlanet = cpMatch[1];
-
-    if (entry.jd) entries.push(entry);
-  }
-  return entries;
-}
+const planets = JSON.parse(fs.readFileSync(INPUT_PATH, 'utf-8')).planets;
 
 const parsedData = {};
 let totalEntries = 0;
 
 for (const planet of planetNames) {
-  // Find this planet's array within the block
-  const planetStart = block.indexOf(`${planet}: [`);
-  if (planetStart === -1) {
+  if (!planets[planet]) {
     console.log(`  WARNING: No entries found for ${planet}`);
     parsedData[planet] = [];
     continue;
   }
-
-  // Find the matching ]
-  let bracketCount = 0;
-  let planetEnd = -1;
-  for (let i = planetStart + planet.length + 2; i < block.length; i++) {
-    if (block[i] === '[') bracketCount++;
-    else if (block[i] === ']') {
-      bracketCount--;
-      if (bracketCount === 0) {
-        planetEnd = i + 1;
-        break;
-      }
-    }
-  }
-
-  const planetBlock = block.substring(planetStart, planetEnd);
-  parsedData[planet] = parseEntries(planetBlock);
+  parsedData[planet] = planets[planet].map((row) => ({ ...row }));
   totalEntries += parsedData[planet].length;
 }
 
-console.log(`Parsed ${totalEntries} entries from PLANET_TEST_DATES:`);
+console.log(`Read ${totalEntries} entries from ${path.relative(process.cwd(), INPUT_PATH)}:`);
 for (const [planet, entries] of Object.entries(parsedData)) {
   console.log(`  ${planet}: ${entries.length} entries`);
 }
@@ -245,7 +147,7 @@ const referenceData = {
     version: '1.0',
     generatedAt: new Date().toISOString(),
     generatedBy: 'tools/export-reference-data.js',
-    sourceFile: 'src/script.js PLANET_TEST_DATES (lines 6825-7556)',
+    sourceFile: 'public/input/planet-test-dates.json',
     totalEntries: totalEntries,
     tierDefinitions: {
       '1A': 'Modern direct observation: < 1 arcsec accuracy (LLR, modern eclipse timing, radar)',
@@ -264,7 +166,7 @@ const referenceData = {
       '10': 'Tier 1A: modern direct observations (highest precision)',
     },
     notes: [
-      'PLANET_TEST_DATES positions (dec, ra, longitude) are Tier 2 (computed from ephemeris)',
+      'The planet test dates\' positions (dec, ra, longitude) are Tier 2 (computed from ephemeris)',
       'Transit/opposition DATES may be Tier 1 (historically observed) but positions are still Tier 2',
       'Tier 1C data: Tycho Brahe Mars declinations (923 obs, 1582-1600) imported separately',
       'JPL enrichment adds RA values where only dec is available (still Tier 2)',

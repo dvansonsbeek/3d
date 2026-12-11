@@ -138,11 +138,10 @@ Scripts that fetch, enrich, and export reference data from JPL Horizons:
 | `enrich-planet-reference.js` | Generate enriched planet reference data |
 | `generate-moon-reference.js` | Generate moon reference data |
 | `add-jpl-reference-points.js` | Add JPL data points to reference dataset |
-| `export-reference-data.js` | Export reference data to config files |
+| `export-reference-data.js` | Export the planet test dates (`public/input/planet-test-dates.json`) to `data/reference-data.json` with tier metadata |
 | `import-tycho-mars.js` | Import Tycho Brahe Mars observations |
 | `import-vsop87.js` | Import the truncated VSOP87A series for the Standard-Model (K8) reference overlay |
 | `import-elp-mpp02.js` | Import the ELP/MPP02 lunar series (reference overlay + lunar cross-checks) |
-| `patch-planet-test-dates.js` | Patch test dates for planet verification |
 
 ### `tools/explore/` — Investigation Scripts
 

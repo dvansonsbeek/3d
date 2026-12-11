@@ -8,13 +8,15 @@
  * perihelion-rate stencil ran on FLOORED years, so sub-year steps divided by
  * zero and every rate cell read Infinity. Rows: each exporter completes without
  * a page error and yields at least one sheet; the RA test's rate cells are
- * finite at a sub-year step.
+ * finite at a sub-year step; the planet position report loads the planet test
+ * dates from their input file (plan 63 D) and reports every row of a planet.
  *
  * FAIL-PROVEN: ESSRT_REPORTS_PLANT=1 makes the stub record one Infinity cell in
  * every sheet, so the finite-cells row cannot hold on the same build.
  *
  *   node test/browser/reports-export.test.mjs
  */
+import { readFileSync } from 'node:fs';
 import { openSimulator } from './harness.mjs';
 
 const PLANT = process.env.ESSRT_REPORTS_PLANT === '1';
@@ -73,7 +75,28 @@ try {
     check('RA test: every cell finite (the perihelion-rate stencil on decimal years)',
       !r.threw && nonFinite === 0, `${nonFinite} non-finite cell(s)` + (peri && peri.length ? ` in ${peri.map((s) => s.name).join(', ')}` : ''));
   }
-  // 3. Solstices & Equinoxes — one year
+  // 3. The planet position report on the planet test dates (plan 63 D: the table is an input file
+  //    loaded on the first report, no longer bundled) — every Uranus row, the sheet rows counted
+  //    against the file: a row per position-type entry plus the header, a row per longitude entry
+  {
+    const file = JSON.parse(readFileSync(new URL('../../public/input/planet-test-dates.json', import.meta.url), 'utf8'));
+    const rows = file.planets.uranus;
+    const wantPos = rows.filter((e) => e.type === 'position' || e.type === 'both' || e.type === 'observation').length;
+    const wantLon = rows.filter((e) => e.type === 'longitude' || e.type === 'both').length;
+    const errorsBefore = sim.errors.length;
+    const r = await sim.page.evaluate(async () => {
+      try {
+        const res = await window.__test__.runPlanetReport('uranus', true);
+        return { ok: !!(res && res.excelData), pos: res && res.excelData ? res.excelData.positionRows.length - 1 : -1,
+          lon: res && res.excelData ? res.excelData.longitudeRows.length - 1 : -1, text: res ? String(res.screenReport).slice(0, 120) : '' };
+      } catch (e) { return { threw: String((e && e.stack) || e) }; }
+    });
+    const errs = sim.errors.slice(errorsBefore);
+    check('planet position report: the planet test dates load and every Uranus row is reported',
+      !r.threw && errs.length === 0 && r.ok && r.pos === wantPos && r.lon === wantLon && rows.length > 0,
+      r.threw || errs.slice(0, 2).join(' | ') || `${r.pos}/${wantPos} position rows, ${r.lon}/${wantLon} longitude rows; ${r.text}`);
+  }
+  // 4. Solstices & Equinoxes — one year
   {
     const { r, errs } = await run(`() => window.__test__.runSolsticeExport([2000])`);
     check('Solstices & Equinoxes export completes (one year) without a page error and yields sheets',
