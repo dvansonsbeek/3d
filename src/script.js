@@ -4181,12 +4181,8 @@ if (typeof window !== 'undefined') {
     // plan 27 step E: the Earth's surface tier for an age (Myr before J2000) from the loaded
     // manifest — null until the table has loaded
     earthTierAtAge: (ageMa) => (earth && earth._earthTierAtAge) ? earth._earthTierAtAge(ageMa) : null,
-    earthDayMapState: () => (earth && earth._earthDayMapState) ? earth._earthDayMapState() : null,
     // the umbra cap's state after a frame (doc 111 §1.33: no solar umbra at a full Moon)
     umbraDiscState: () => (earth && earth._umbraState) ? earth._umbraState() : null,
-    // plan 27 step F: the scene year → engine year map and the Orbit Analysis paper's cardinal dates (seam-aware)
-    engineYearOfSceneYear: (y) => _engineYearOfSceneYear(y),
-    hiCardinalDates: (y) => _hiCardinalDates(y),
     // plan 27 step F: a body's tier for an age ('moon' | 'mercury' | 'saturn'; null until its
     // table has loaded) and its live state (the active tier, whether its map has decoded)
     bodyTierAtAge: (name, ageMa) => { const pd = _surfaceTierBodies.find((b) => b.name.toLowerCase() === name); return pd ? pd._surfaceTiers.tierAtAge(ageMa) : null; },
@@ -4194,12 +4190,10 @@ if (typeof window !== 'undefined') {
     stepBy: (dir) => o['Step by'](dir),
     setStepYears: (years) => { const v = SYEAR_J2000 * years; o['1 second equals'] = v; o.speedFact = v; },
     edgeNoticeState: () => ({ side: _edgeNotice.side, count: _edgeNotice.count, visible: !!(_edgeNotice.el && _edgeNotice.el.classList.contains('visible')), text: _edgeNotice.el ? _edgeNotice.el.textContent : '' }),
-    bodySurfaceState: (name) => { const pd = _surfaceTierBodies.find((b) => b.name.toLowerCase() === name); return pd ? pd._surfaceTiers.state() : null; },
-    // plan 27 step B/C: the 'Domain' row's text for a position (and a JD → position read for the
-    // gate's rows); the genesis eclipse from the browser's own finder on the seated tier model,
-    // the genesis jump, the Solar Eclipses fields and the fundamental-plane radii text
+    // plan 27 step B/C: the 'Domain' row's text for a position; the genesis eclipse from the
+    // browser's own finder on the seated tier model, the genesis jump, the Solar Eclipses
+    // fields and the fundamental-plane radii text
     domainStatus: (pos) => domainStatusAt(pos),
-    posOfJD: (jd) => posFromJD(jd),
     genesisEclipse: () => genesisEclipseEvent(),
     jumpToGenesisEclipse: () => jumpToGenesisEclipse(),
     // PLAN 33 — the Moon panel's eclipse-formula rows at the current position (the tier model's formula)
@@ -4212,7 +4206,6 @@ if (typeof window !== 'undefined') {
     tourStart: () => startOriginTour(),
     tourNext: () => tourNext(),
     tourPause: () => tourPauseToggle(),
-    tourGoto: (i) => tourGoto(i),
     tourStop: () => tourStop(),
     tourState: () => ({ active: _tour.active, paused: _tour.paused, index: _tour.index, started: _tour.started, armed: !_tour.pendingArm && _tour.timer !== 0, visible: !!(_tour.el && _tour.el.classList.contains('visible')), landing: !!(_tour.el && _tour.el.querySelector('.origin-tour-landing')), title: _tour.el ? (_tour.el.querySelector('.origin-tour-title') || {}).textContent : null }),
     // plan 31 B+C: the origin chapter — its state (phase, scenario clock, the drawn objects), a skip to a phase, the card's clock text
@@ -4220,7 +4213,6 @@ if (typeof window !== 'undefined') {
     originChapterSkipTo: (key, atEnd) => { const ok = _originChapter && _originChapter.active ? _originChapter.skipTo(key, atEnd === true) : false; if (ok) { _originChapterRefreshCard(); needsLabelUpdate = true; } return ok; },
     originChapterPhases: () => ORIGIN_CHAPTER_PHASES.map((p) => ({ key: p.key, t0: p.t0, t1: p.t1, screenSeconds: p.screenSeconds })),
     originChapterCardClock: () => { const el = _tour.el && _tour.el.querySelector('.origin-tour-clock-label'); return el ? el.textContent : null; },
-    originChapterRows: () => _tourChapterRows().map((r) => `${r.label}: ${r.value} [${r.tag}]`),
     originChapterSceneMoon: () => ({ moon: !!(moon.planetObj && moon.planetObj.visible), orbit: !!(moon.orbitLineObj && moon.orbitLineObj.visible), hidden: _originHidden !== null }),
     // the approach parabola (Theia's centre at a time before contact, in R) and the stage (the action's NDC offset from the Earth)
     originChapterTheiaAt: (tSeconds) => (_originChapter ? _originChapter.theiaCentreAt(tSeconds) : null),
@@ -4292,9 +4284,6 @@ if (typeof window !== 'undefined') {
     // relativistic advance from the model constants — probed by the browser golden
     // so the panel can never drift from the registry / closure gate silently.
     perihelionFrameBreakdown, relativisticPerihelionAdvanceArcsecCy,
-    // WebGeoCalc explorer: the model curve (the chain's apsidal advance + equatorial
-    // projection) and the two renderers, so the overlay can be smoke-tested headlessly
-    wgcRenderChart, wgcPaperChartPanel,
     // f(Y) — the plan §5a "year lengths" row
     computeSolarYearDaysFromCardinals,
     siderealYearDaysOfDate,
@@ -37846,14 +37835,6 @@ function makeRealisticEarth(pd){
       U.u_atmColor.value.set(at.skyTint[0], at.skyTint[1], at.skyTint[2]);   // plan 27 step G3: the sky's colour by tier (the Archean haze)
       U.u_modernMix.value = ice !== null ? 1 - ice : at.modern;    // the modern relief, the ocean glint and the city lights only on the present-day map
     }
-    /** The day-map state for the headless probes: the active tier, the mix, whether the
-     *  active tier's map has decoded, and the surface label. */
-    function dayMapState() {
-      const T = dayTiers.table;
-      const tier = T && dayTiers.active >= 0 ? T[dayTiers.active] : null;
-      const e = tier ? dayTiers.entries.get(tier.file) : null;
-      return { loaded: !!T, active: dayTiers.active, id: tier ? tier.id : null, mapReady: !!(e && e.ready), mapApplied: !!(e && e.ready && U.u_dayTexA.value === e.tex), mix: U.u_dayMix.value, clouds: U.u_cloudEra.value, atmosphere: U.u_atmEra.value, modern: U.u_modernMix.value, lights: U.u_niteMix.value * U.u_modernMix.value, icePct: dayTiers.icePct, skyTint: U.u_atmColor.value.toArray(), surface: o.earthSurface, resident: dayTiers.entries.size };
-    }
 
     U.u_position.value.copy(core.position);
 
@@ -37864,7 +37845,6 @@ function makeRealisticEarth(pd){
         updateClouds,
         updateEra,
         tierAtAge,
-        dayMapState,
         updateUmbraDisc,
         // the cap's state (the golden's full-Moon rows) and — plan 31 A2, doc 111 §1.44 — the two points the cap is
         // built from, in the drawn Earth's own frame: the TIER's ground point (the painted footprint's centre) and the
@@ -38091,7 +38071,6 @@ function createPlanet(pd) {           // pd = Planet Data
   pd._updateCloudsFunc    = earthPack.updateClouds;
   pd._updateEraFunc       = earthPack.updateEra;
   pd._earthTierAtAge      = earthPack.tierAtAge;      // plan 27 step E: the surface tier by age (gate rows)
-  pd._earthDayMapState    = earthPack.dayMapState;    //   … and the day-map state (the headless probes)
   pd._updateUmbraDiscFunc = earthPack.updateUmbraDisc;
   pd._umbraState          = earthPack.umbraState;     //   … and the umbra cap's state (the golden's full-Moon rows)
 
