@@ -3541,6 +3541,16 @@ The `test:snapshot` chain also carries:
   test's perihelion-rate stencil ran on FLOORED years, so neighbours in one
   calendar year divided by zero and every rate cell read Infinity;
   fail-proven via `ESSRT_REPORTS_PLANT=1`).
+- **`dev-build-smoke`** (plan 59's audit, finding D; §1.48) — the bundle
+  built the way the dev server bundles it (`--no-scope-hoist --no-optimize`,
+  the HMR runtime the one difference) served through the harness: the page
+  comes up without a page or console error, the orbit worker is present and
+  has answered, the sky settled (born from the §1.48 incident: the dev build
+  split the worker's physics into a shared bundle the worker never loaded,
+  the worker died at its first line and every production gate stayed green;
+  the fix had no test for a month). The build's reference copies have ONE
+  home, `tools/copy-refdata.mjs`, for the three dist folders. Fail-proven
+  via `ESSRT_DEV_SMOKE_PLANT=1`, which deletes the built worker bundle.
 - **`controls-sweep`** (plan 60; plan 59's audit, finding A) — every live
   pane control, driven through its own row input as the owner drives it:
   perturbed (a checkbox toggled, a number ×1.1, a select advanced) and
@@ -3806,6 +3816,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_PERF_TIGHTEN=0.01` | `test/browser/perf-regression.test.mjs` | every limit × 0.01 — the ratio and time rows go red on the build they pass at 1.0 |
 | `ESSRT_TRANSPARENCY_PLANT=1` | `test/browser/transparency.test.mjs` | one probe's foreign-epoch value +1e-9 d — one violation where the invariant requires none |
 | `ESSRT_SWEEP_PLANT=1` | `test/browser/controls-sweep.test.mjs` | the Sun's read scale ×250 on the first perturbation — the invariant row goes red |
+| `ESSRT_DEV_SMOKE_PLANT=1` | `test/browser/dev-build-smoke.test.mjs` | the built worker bundle deleted before the page opens — the worker errors, the sky falls back to the main thread with a console error, both rows red |
 | `ESSRT_AUDIT_PLANT=1` | `tools/check-audit.mjs` (`check:audit`, a CI step: the shipped dependency set against `tools/audit-allowlist.json`) | one phantom high advisory on a shipped package — not on the allowlist, so the row fails |
 
 (`test:perf` is tightened with `ESSRT_PERF_TIGHTEN=0.01`, above; the

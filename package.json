@@ -5,12 +5,12 @@
     "packages/*"
   ],
   "scripts": {
-    "copy:refdata:dev": "mkdir -p dist-dev/data && cp data/nbody-secular-series.json data/earth-osculating-wobble.json data/spin-axis-checkpoints.json data/lunar-cumulative-checkpoints.json data/obliquity-beat-table.json dist-dev/data/ && rm -rf dist-dev/public && cp -r public dist-dev/public",
+    "copy:refdata:dev": "node tools/copy-refdata.mjs dist-dev",
     "prestart": "npm run copy:refdata:dev",
     "predev": "npm run copy:refdata:dev",
     "start": "parcel src/index.html --dist-dir dist-dev",
     "dev": "parcel src/index.html --dist-dir dist-dev",
-    "build": "rm -rf dist && parcel build src/index.html --dist-dir dist --public-url ./ --cache-dir .parcel-cache-build && mkdir -p dist/data && cp data/nbody-secular-series.json data/earth-osculating-wobble.json data/spin-axis-checkpoints.json data/lunar-cumulative-checkpoints.json data/obliquity-beat-table.json dist/data/ && cp -r public dist/public",
+    "build": "rm -rf dist && parcel build src/index.html --dist-dir dist --public-url ./ --cache-dir .parcel-cache-build && node tools/copy-refdata.mjs dist",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit -p jsconfig.json && node tools/types/emit-physics-types.mjs",
     "types:physics:write": "node tools/types/emit-physics-types.mjs --write",
@@ -52,7 +52,7 @@
     "shots:set": "node test/browser/screenshot-set.mjs --out screenshots",
     "test:package": "node test/package-install.test.mjs",
     "check:audit": "node tools/check-audit.mjs",
-    "test:browser": "npm run build && npm run test:snapshot && npm run test:perf && npm run test:transparency",
+    "test:browser": "npm run build && npm run test:snapshot && npm run test:perf && npm run test:transparency && node test/browser/dev-build-smoke.test.mjs",
     "check": "node tools/run-check.mjs check:steps",
     "check:steps": "npm run lint && npm run typecheck && npm run check:boundaries && npm run test:purity && npm run test:calendar && npm run test:layer0 && npm run test:cited-history && npm run test:laplace-regime && npm run test:solar-scales && npm run test:layer1 && npm run test:constants && npm run test:counterfactual && npm run test:planet-model && npm run test:model && npm run test:sampler-purity && npm run test:spin-channel && npm run test:api && npm run test:mcp && npm run test:fixtures && npm run test:literals && npm run test:artifact-inputs && npm run test:climate-forward && npm run test:vocabulary && npm run test:py-physics && npm run test:py-smoke && npm run test:docs-fresh && npm run check:artifacts && npm run check:csv-smoke:short && npm run check:data && npm run check:surface-tiers &&npm run docs:values && npm run docs:tables && npm run values:package && npm run test:verify && npm run test:pipeline",
     "regen:cascade": "node tools/regen-cascade.mjs",

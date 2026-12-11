@@ -36,6 +36,8 @@ export default [
       // bundled JS here continuously; unignored it swept 4.5k phantom
       // lint errors into the chain the moment npm start was restarted.
       'dist-dev/**', '.parcel-cache-build/**',
+      // the dev-build smoke's own build and cache (test/browser/dev-build-smoke.test.mjs)
+      'dist-dev-smoke/**', '.parcel-cache-dev-smoke/**',
       // (src/script.js is IN scope — see SCOPE; a directory pattern cannot be negated, so the other source file is named)
       'src/framework-images.js', 'tools/**', 'scripts/**', 'public/**',
       'data/**', 'docs/**', 'web-bundles/**',

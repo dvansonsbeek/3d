@@ -456,7 +456,10 @@ chip-click wake), `surface-rows` (every Planet Info row of every body and the
 Predictions panel's live fields at seven epochs to the genesis edge — value,
 unit and class), `sky-of-date` (the catalogue sky's referee, purity, fades,
 regime and counts, §1.48; the Galaxy from outside, its neighbours and its
-companions, §1.60–§1.62) and the Node `cross-engine` test. What each row
+companions, §1.60–§1.62), the Node `cross-engine` test and `dev-build-smoke`
+(the bundle as the dev server bundles it — no scope hoisting, no minification —
+comes up with its orbit worker alive, §1.48; the build's reference copies
+have ONE home, `tools/copy-refdata.mjs`). What each row
 guards and the owner report it was born from: doc 111 §2. Beside the gates,
 the browser job renders the SCREENSHOT SET (`npm run shots:set`,
 `test/browser/screenshot-set.mjs`: three views × seven epochs to the genesis

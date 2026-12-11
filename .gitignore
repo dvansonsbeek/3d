@@ -10,7 +10,9 @@ dist/
 # builds in dist/ (and the two racing corrupted the shared cache)
 .parcel-cache/
 .parcel-cache-build/
+.parcel-cache-dev-smoke/
 dist-dev/
+dist-dev-smoke/
 __pycache__/
 
 # excluded folders
