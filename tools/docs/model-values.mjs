@@ -92,20 +92,6 @@ const seriesERange = () => {
  *  deep-time Earth scalars (integrated-phase perihelion/ERD/obliquity,
  *  epoch-H ERD ω). Lazy singleton shared by every key family that evaluates
  *  fluctuations. */
-/** Law 2/5 weight machinery over the eight planets — √a/d² AMD shares and
- *  the √m·a^1.5/√d·e_base eccentricity weights (Earth from its own
- *  constants; anti-phase = Saturn). Shared by the balance/AMD key families. */
-let _balanceHelpersM = null;
-function balanceMachinery() {
-  if (_balanceHelpersM) return _balanceHelpersM;
-  let balM = null;
-  const bal = () => { if (!balM) balM = rd('data/balance-presets.json'); return balM; };
-  // What is left of the balance search is the recorded search artifact
-  // (data/balance-presets.json).
-  _balanceHelpersM = { bal };
-  return _balanceHelpersM;
-}
-
 let _predictHelpersM = null;
 function predictiveMachinery() {
   if (_predictHelpersM) return _predictHelpersM;
@@ -3491,31 +3477,18 @@ export const VALUES = {
 
   // The significance statistics and the balance rows left the registry (38
   // keys read by no surface); data/significance-results.json and
-  // data/balance-presets.json stay tracked as the archive of a closed campaign
-  // — balance-presets.json keeps live readers in packages/fitting and
-  // tools/verify.
+  // data/balance-presets.json stays tracked as the archive of a closed campaign
+  // (doc 109 §23) — a record under PROVENANCE, read by no key since plan 63 C:
+  // its search statistics reached no surface.
 
-  // ── Saturn prediction + Sci weights + Config #N + start inputs (11-2ak) ─
+  // ── Saturn prediction + Sci weights + start inputs (11-2ak) ─
   // Saturn's predicted eccentricity = in-phase total / Saturn's coefficient
   // (the Law 5 identity — derived, so it moves with the weights); the Sci
-  // variants render the same derived weights; Config #N and the
-  // deep-analysis funnel from the falsification-criterion artifact; the
-  // start-model inputs from the engine constants (startSolstice = 1 is the
-  // June-solstice start convention, the structural companion of JD
-  // 2,451,716.5).
+  // variants render the same derived weights; the start-model inputs from
+  // the engine constants (startSolstice = 1 is the June-solstice start
+  // convention, the structural companion of JD 2,451,716.5).
   ...(() => {
-    const { bal } = balanceMachinery();
-    // The `bal()` rows that remain are the recorded configuration search, not a
-    // live derivation.
     const out = {
-      configNumber: { get: () => bal().currentConfig.rank, render: (v) => String(v) },
-      configSearchSpace: { get: () => bal().searchSpace, render: (v) => thousands(v) },
-      configSearchPct: { get: () => 100 / bal().searchSpace, render: (v) => `${Number(v).toFixed(7)}%`, note: 'one configuration out of the exhaustive space' },
-      deepEccThreshold: { get: () => bal().deepAnalysis.eccThreshold, render: (v) => String(v), unit: '%' },
-      deepCandidateCount: { get: () => bal().deepAnalysis.candidateCount, render: (v) => String(v) },
-      deepLLValidCount: { get: () => bal().deepAnalysis.llValidCount, render: (v) => String(v) },
-      deepSurvivorCount: { get: () => bal().deepAnalysis.survivorCount, render: (v) => String(v) },
-      deepMaxRateError: { get: () => bal().deepAnalysis.maxRateError, render: (v) => String(v), unit: '″' },
       startModelJD: { get: () => C.startmodelJD, render: (v) => thousands(v, 1), unit: 'JD' },
       startModelYear: { get: () => C.startmodelYear, render: (v) => String(v) },
       startSolstice: { get: () => 1, render: (v) => String(v), note: 'June-solstice start convention (structural, pairs with startModelJD)' },
@@ -3920,12 +3893,10 @@ export const VALUES = {
   // the per-regime artifact (the +31 pp shift DERIVED from its own pre/post
   // values); the doc 97/98/103 campaign scalars from knownValues.
   ...(() => {
-    const { bal } = balanceMachinery();
     let ecsM = null, regM = null;
     const ecs = () => { if (!ecsM) ecsM = rd('data/climate-ecs-monte-carlo.json'); return ecsM; };
     const reg = () => { if (!regM) regM = rd('data/climate-ecs-per-regime.json'); return regM; };
     const share = (regime, band) => 100 * reg()[regime].by_band[band].ice_share_weighted;
-    const residual = (p) => bal().deepAnalysis.configs[11].bestAnchor.perPlanet[p].errArcsec;
     const kv = () => astro.knownValues;
     const out = {
       charneyECS:     { get: () => ecs().overall.median, render: (v) => Number(v).toFixed(2), unit: 'K' },
@@ -4072,9 +4043,6 @@ export const VALUES = {
       testCBalancePValue: { get: () => kv().testCBalancePValue, render: (v) => fmtSci(v, 0) },
       testC50Window: { get: () => kv().testC50WindowMyr, render: (v) => `−${Math.abs(v)}`, unit: 'Myr' },
     };
-    for (const p of ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']) {
-      out[`${p}AscNodeResidual`] = { get: () => residual(p), render: (v) => Number(v).toFixed(2), unit: '″/cy', note: 'live from the deep-analysis best anchor' };
-    }
     return out;
   })(),
 
