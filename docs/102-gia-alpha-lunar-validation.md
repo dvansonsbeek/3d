@@ -341,9 +341,14 @@ model's own instants — at maximum and at the canon's two umbral contacts aroun
 it, so a Moon rising eclipsed (Constantinople 1453: −1.7° at maximum, +11° at
 the last contact) counts at its contact. The record reads
 <!--v:lunarSitesVisibleDuringUmbra-->27<!--/v--> of <!--v:lunarSitesChecked-->28<!--/v-->; the one
-miss is the Almagest's −382 Dec 23 at Babylon, where the model and the canon
-put the whole umbral phase below the horizon (−2° at first contact, −10° at
-maximum, the canon's maximum at 09:15 TT, Babylon's midday) — a finding
+miss is the Almagest's <!--v:lunarSiteNotVisibleLabel-->−382 Dec 23 Partial<!--/v--> at
+<!--v:lunarSiteNotVisibleSite-->Babylon<!--/v-->, where the model and the canon
+put the whole umbral phase below the horizon
+(<!--v:lunarSiteNotVisibleAltFirstContactDeg-->−1.95<!--/v-->° at first contact,
+<!--v:lunarSiteNotVisibleAltMaximumDeg-->−10.33<!--/v-->° at maximum,
+<!--v:lunarSiteNotVisibleAltLastContactDeg-->−17.95<!--/v-->° at last contact; the canon's
+maximum at 09:15 TT, Babylon's midday; the event itself found
+<!--v:lunarSiteNotVisibleModelMinusCanonMinutes-->2.26<!--/v--> min after the canon's instant) — a finding
 recorded as such (doc 111 §1.56's rule), not a tolerance: Ptolemy's report of
 this first eclipse of his Babylonian triad is the one whose transmitted
 circumstances do not fit Babylon's sky, and the row now says so in minutes

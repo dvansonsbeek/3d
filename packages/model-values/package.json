@@ -1,6 +1,6 @@
 {
   "name": "@essrt/model-values",
-  "version": "27.1.0",
+  "version": "27.2.0",
   "engines": {
     "node": ">=20.10"
   },
