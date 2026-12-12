@@ -254,6 +254,13 @@ try {
     check(`perihelion date (${tag}): the certified Sun's longitude at the solved instant is ϖ + 180°`, Number.isFinite(d) && d < tol && Number.isFinite(pd.jd), pd ? `Δ ${d.toExponential(2)}° (tol ${tol.toExponential(1)}) · ${pd.dateStr} (civil year ${pd.year})` : 'probe returned null');
   }
   const sunLimit = PLANT === 1 ? 1e-9 : -1;
+  // The Earth locator: with the Sun in focus the yellow ring sits at the Earth's position, faces the
+  // camera and keeps its outer radius at 3 % of the view height; with the Earth in focus it is hidden
+  // (the ring began as the scaffold's halo around the focused Sun, sized in AU — the owner's 2026-12-12 screenshot).
+  const loc = await sim.page.evaluate(() => { const T = window.__test__; T.restoreFocus('Sun'); const sun = T.focusRingState(); T.restoreFocus('Earth'); const earth = T.focusRingState(); return { sun, earth }; });
+  check('the Earth locator: with the Sun in focus the ring is at the Earth, faces the camera, outer radius 3 % of the view height',
+    loc.sun.visible && loc.sun.offsetFromEarth < 1e-9 && loc.sun.facesCamera && Math.abs(loc.sun.outerRadiusOverViewHeight - 0.03) < 1e-9, JSON.stringify(loc.sun));
+  check('the Earth locator: with the Earth in focus the ring is hidden', loc.earth.visible === false, JSON.stringify(loc.earth));
   check('a synchronous jump with the Tracing button on poses the scene at the jump (not the trace\'s last sample)', deep.sunFill > 0 && Math.abs(deep.sunTraced.raDeg - deep.sunSettled.raDeg) < sunLimit && Math.abs(deep.sunTraced.decDeg - deep.sunSettled.decDeg) < sunLimit, `Sun RA ${deep.sunTraced.raDeg.toFixed(6)} vs settled ${deep.sunSettled.raDeg.toFixed(6)}° (${deep.sunFill} trace samples filled)`);
 
   check('page came up without errors', sim.errors.length === 0, sim.errors.slice(0, 3).join(' | '));

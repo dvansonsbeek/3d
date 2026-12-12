@@ -3613,7 +3613,12 @@ The `test:snapshot` chain also carries:
   panel's Sun-SSB sum) are placed as stated, and every group's chip list is
   exact — no device-wheel chips (born from the "Real Perihelion" wheel ~90°
   off the chain and three chips that showed nothing; fail-proven via
-  `ESSRT_PERI_SUN_PLANT=1`). Since plan 20 the gate also carries the
+  `ESSRT_PERI_SUN_PLANT=1`). The gate also reads the Earth locator: with the
+  Sun in focus the yellow ring sits at the Earth's position, faces the camera
+  and keeps its outer radius at 3 % of the view height; with the Earth in
+  focus it is hidden (the ring began as the scaffold's halo around the
+  focused Sun, sized in AU — a large ring beside the Sun when zoomed in, the
+  owner's 2026-12-12 screenshot). Since plan 20 the gate also carries the
   deep-epoch and jumped-state rows, each measured before its fix: at
   −100 Ma the Moon stack's geometry follows a(t) — the apsidal arm a(t)·e
   and the drawn ring's radius a(t) (createPlanet froze both at build and

@@ -4797,6 +4797,8 @@ if (typeof window !== 'undefined') {
         eyePresent: !!document.querySelector('.pl-handle-eye') };
     },
     restoreFocus: (name) => { switchToPlanet(name); forceSceneUpdate(); return o.Target; },
+    // the Earth locator (the ring shown while the Sun is the focus): placed and read after a frame
+    focusRingState: () => { updateFocusRing(); const e = earth.planetObj.getWorldPosition(new THREE.Vector3()); const c = camera.getWorldPosition(new THREE.Vector3()); return { visible: focusRing.visible, offsetFromEarth: focusRing.position.distanceTo(e), outerRadiusOverViewHeight: focusRing.scale.x * 1.2 / (2 * c.distanceTo(focusRing.position) * Math.tan(camera.fov * Math.PI / 360)), facesCamera: Math.abs(focusRing.quaternion.dot(camera.quaternion)) > 1 - 1e-9 }; },
     // A close-up for the headless screenshots (plan 27 step F: the umbra cap at the genesis):
     // the camera `distUnits` from the body, looking at it from the Sun's side (`side` 'sun'),
     // from 90° off the Sun line ('limb' — the shadow near the limb), or along the current direction.
@@ -9763,13 +9765,18 @@ loadTexture(starGlowURL, tex => {
 });
 
 //*************************************************************
-// Add a Visual Ring or Glow Around the Focused Planet
+// The Earth locator — a ring at the Earth's position while the Sun is the focus
 //*************************************************************
+// With the Sun in focus the Earth is a dot an AU away; the ring marks it. It faces the
+// camera and is sized in SCREEN terms (updateFocusRing: its outer radius is a fixed
+// fraction of the view height at every zoom), so it reads the same from the system-wide
+// view and from beside the Sun. (It began as the scaffold's halo around the focused body,
+// shown for the Sun alone — redundant beside the Sun's own glow — the owner, 2026-12-12.)
+const FOCUS_RING_VIEW_FRACTION = 0.03;   // the ring's outer radius as a fraction of the view height
 const focusRing = new THREE.Mesh(
   new THREE.RingGeometry(1.1, 1.2, 64),
   new THREE.MeshBasicMaterial({ color: 0xffff00, side: THREE.DoubleSide })
 );
-focusRing.rotation.x = Math.PI / 2;
 scene.add(focusRing);
 
 //*************************************************************
@@ -32271,24 +32278,21 @@ function updateFocusRing() {
     return;
   }
 
-  /* ── 2  Show the ring only when we are looking at the Sun ─────── */
-  const isSun = o.lookAtObj.name === 'Sun';
-
-  // The ring follows the rendered Sun (the scene object), not a stand-in:
-  // `o.sun` was a bare Object3D that was never added to the scene, so the
-  // ring sat at the world origin — beside Earth — whenever the Sun was focused.
-  if (isSun && sun?.pivotObj) {
-    sun.pivotObj.updateMatrixWorld();
-
-    focusRing.position.copy(
-      sun.pivotObj.getWorldPosition(tmpVec)
-    );
-    focusRing.scale.set(5, 5, 0);   // whatever size you need
+  /* ── 2  The Earth locator: with the Sun in focus, a ring at the Earth's position, facing
+   *       the camera, its outer radius FOCUS_RING_VIEW_FRACTION of the view height ─────── */
+  if (o.lookAtObj.name === 'Sun' && earth?.planetObj) {
+    earth.planetObj.getWorldPosition(tmpVec);
+    focusRing.position.copy(tmpVec);
+    focusRing.quaternion.copy(camera.quaternion);
+    const d = camera.getWorldPosition(_focusRingCam).distanceTo(tmpVec);
+    const s = FOCUS_RING_VIEW_FRACTION * d * 2 * Math.tan(camera.fov * Math.PI / 360) / 1.2;   // the geometry's outer radius is 1.2
+    focusRing.scale.set(s, s, 1);
     focusRing.visible = true;
-    } else {
+  } else {
     focusRing.visible = false;
   }
 }
+const _focusRingCam = new THREE.Vector3();
 
 function createFlare(color, scale) {
   const material = new THREE.SpriteMaterial({
