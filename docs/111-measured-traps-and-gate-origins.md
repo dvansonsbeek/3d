@@ -3835,7 +3835,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_DT_SLOPE_PLANT=1` | `tools/verify/deltat-slope-basis.js` | +0.43 ms/day on the implied ΔT slope (the historical two-bases split) |
 | `ESSRT_GMST_PLANT=1/2/3` | `tools/verify/gmst-of-date.js` | 2″ on the transported non-rotating origin (the IAU 2006 referee row) / 4,500″ on the shipped GMST (the anchor and the convention bound) / the measured rate × (1 + 1e-4) (the sidereal-day rows) (§1.51) |
 | `ESSRT_LAPLACE_PLANT=1` | `packages/physics/test/laplace-plane-regime.test.mjs` | an equatorial regime factor (0.5) planted at 1.4 Ga, where the Moon is at 53 R⊕ — the referee row fails (§1.42) |
-| `ESSRT_LITERALS_PLANT=1/2` | `tools/constants/check-literals.mjs` | a retired-input file re-entering / 1 R⊕ on the Genesis panel's 400 Ma Wu Moon row (the panel twin, §1.50) |
+| `ESSRT_LITERALS_PLANT=1/2/3` | `tools/constants/check-literals.mjs` | a retired-input file re-entering / 1 R⊕ on the Genesis panel's 400 Ma Wu Moon row (the panel twin, §1.50) / a day on the first curated lunar eclipse's embedded jd (the panel's twin of `lunar-eclipses-historical.json`) |
 | `ESSRT_OBLIQ_REALIZED_PLANT=1` | `tools/verify/obliquity-hybrid.js` | the predicted realized obliquity period × 1.005 |
 | `ESSRT_PERI_SUN_PLANT=1` | `test/browser/perihelion-at-sun.test.mjs` | the expected marker distance shifted by 1 % |
 | `ESSRT_WANDER_PLANT=1` | `tools/fixtures/record-wander-window-baseline.mjs` (the wander-window baseline, 1,042 values) | one fixture value by 1 ULP |

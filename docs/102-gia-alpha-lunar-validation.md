@@ -327,10 +327,27 @@ table, not a geometry error.
 
 ### L-2 — Historical catalog + tweakpane navigator
 
-14 NASA-Lunar-Canon-verified events (2020-2025) embedded as
-`LUNAR_ECLIPSE_PRESETS` with a tweakpane navigation UI (Solar & Lunar
-Eclipses → Lunar Eclipses subfolder). Prev/Next buttons jump the 3D
-scene to each event.
+40 curated umbral eclipses from −746 to 2029, every one a row of the NASA
+canon (`public/input/lunar-eclipses-historical.json`, the ONE home; its
+embedded twin `LUNAR_ECLIPSE_PRESETS` pinned by `test:literals`), with a
+tweakpane navigation UI (Solar & Lunar Eclipses → Lunar Eclipses subfolder).
+Prev/Next buttons jump the 3D scene to each event. The twelve modern entries
+carry their visibility regions; the twenty-eight historical ones — the
+Almagest's Babylonian and Alexandrian observations, Gaugamela, Herod's,
+Bede's, Constantinople's, Columbus's, Tycho's, Lewis and Clark's, Lawrence's —
+carry the documented observing site, which the lunar-alignment gate's `sites`
+section tests: the Moon above the site's horizon during the umbral phase at the
+model's own instants — at maximum and at the canon's two umbral contacts around
+it, so a Moon rising eclipsed (Constantinople 1453: −1.7° at maximum, +11° at
+the last contact) counts at its contact. The record reads
+<!--v:lunarSitesVisibleDuringUmbra-->27<!--/v--> of <!--v:lunarSitesChecked-->28<!--/v-->; the one
+miss is the Almagest's −382 Dec 23 at Babylon, where the model and the canon
+put the whole umbral phase below the horizon (−2° at first contact, −10° at
+maximum, the canon's maximum at 09:15 TT, Babylon's midday) — a finding
+recorded as such (doc 111 §1.56's rule), not a tolerance: Ptolemy's report of
+this first eclipse of his Babylonian triad is the one whose transmitted
+circumstances do not fit Babylon's sky, and the row now says so in minutes
+and degrees.
 
 *Note*: the predictive finders (`findLunarEclipsesInRange` and
 `findSolarEclipsesInRange`) discover events in arbitrary year ranges,

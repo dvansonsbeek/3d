@@ -20725,47 +20725,59 @@ const ECLIPSE_PRESETS = [
 // Current selected eclipse index (mutable across button clicks)
 const _eclipseState = { idx: 0 };
 
-// Curated historical lunar eclipses — canonical source is
-// public/input/lunar-eclipses-historical.json; embedded here for synchronous
-// access at setupGUI() time (same TDZ avoidance pattern as ECLIPSE_PRESETS).
-// 14 NASA-Lunar-Canon-verified events in the 2020-2025 window (matching the
-// JSON's seed set; the ancient timed records — Said & Stephenson 1996,
-// Stephenson 1997 — live in the doc-102 lunar timing corpus, not here).
-// The systematic canon coverage is the shipped L-3/L-4 pair (12,064-event
-// load + bidirectional scan); this preset list stays curated for the GUI.
-// Schema: { jd, label, type, magnitude_umbral, visibility, era, source }
-//   - jd:               Julian Date (UT) of greatest eclipse
-//   - type:             'Total' / 'Partial' / 'Penumbral' (NASA classification)
-//   - magnitude_umbral: Fraction of Moon diameter within umbra at maximum
-//   - visibility:       Continents/regions where Moon was above horizon
-//   - era:              'Modern' / 'Medieval' / 'Classical' / 'Ancient' (display tag)
-//   - source:           Documentary reference
-// NOTE: This seed catalog contains ONLY directly NASA-Lunar-Canon-verified events from
-// the 2020-2025 window (the lunar-alignment gate cross-checks the finder against them).
-//
-// To safely expand the catalog:
-//   1. List the model-predicted oppositions of the era with the finder
-//      (`__test__.eclFindLunar(jdStart, jdEnd)`).
-//   2. Cross-reference the model-predicted JDs against an authoritative source (NASA Lunar
-//      Canon, Stephenson 1997, Said & Stephenson 1996) to confirm the event was documented.
-//   3. Add the verified entry below.
-//   4. Run "Validate LUNAR_ECLIPSE_PRESETS catalog entries" to confirm JD↔label↔model match.
-// The shipped L-3 button (NASA Lunar Canon load) systematizes this for the -1999…+3000 range.
+// The curated lunar eclipses the Lunar Eclipses subfolder navigates — the ONE home is
+// public/input/lunar-eclipses-historical.json; this is its embedded twin for synchronous
+// access at setupGUI() time (the ECLIPSE_PRESETS pattern), pinned to the file field for
+// field by `test:literals`. Every entry is a row of the NASA 5-Millennium Canon in the same
+// folder (jd the canon's UT instant of greatest eclipse, type, umbral magnitude), umbral
+// eclipses only, most recent first: the modern entries with their visibility regions, the
+// historical ones — the Almagest's Babylonian and Alexandrian observations, Gaugamela,
+// Herod's, Bede's, Constantinople's, Columbus's, Tycho's, Lewis and Clark's, Lawrence's —
+// with the documented observing SITE the lunar-alignment gate tests (the Moon above the
+// site's horizon at the model's own instant). A label's date is the canon's (TD; the
+// Julian calendar before 1582; −720 is 721 BC — a record dated the evening before names
+// the same night). To add an entry: a canon row into the JSON, the same line here.
 const LUNAR_ECLIPSE_PRESETS = [
-  { jd: 2460926.2582, label: '2025 Sep 7 Total',    type: 'Total',     magnitude_umbral: 1.367, visibility: 'Europe, Africa, Asia, Australia',                era: 'Modern', source: 'NASA Lunar Canon' },
-  { jd: 2460748.7908, label: '2025 Mar 14 Total',   type: 'Total',     magnitude_umbral: 1.183, visibility: 'Americas, Western Europe, West Africa',          era: 'Modern', source: 'NASA Lunar Canon' },
-  { jd: 2460571.6140, label: '2024 Sep 18 Partial', type: 'Partial',   magnitude_umbral: 0.085, visibility: 'Americas, Europe, Africa',                       era: 'Modern', source: 'NASA Lunar Canon — shallow partial' },
-  { jd: 2460394.8006, label: '2024 Mar 25 Penumbral', type: 'Penumbral', magnitude_umbral: 0,   visibility: 'Americas, Europe, Africa',                       era: 'Modern', source: 'NASA Lunar Canon — Worm Moon penumbral' },
-  { jd: 2460246.3431, label: '2023 Oct 28 Partial', type: 'Partial',   magnitude_umbral: 0.122, visibility: 'Europe, Africa, Asia, Australia',                era: 'Modern', source: 'NASA Lunar Canon — shallow partial' },
-  { jd: 2460070.2246, label: '2023 May 5 Penumbral', type: 'Penumbral', magnitude_umbral: 0,    visibility: 'Africa, Asia, Australia',                        era: 'Modern', source: 'NASA Lunar Canon — deep penumbral' },
-  { jd: 2459891.9577, label: '2022 Nov 8 Total',    type: 'Total',     magnitude_umbral: 1.359, visibility: 'Asia, Australia, Pacific, Americas',             era: 'Modern', source: 'NASA Lunar Canon' },
-  { jd: 2459715.6747, label: '2022 May 16 Total',   type: 'Total',     magnitude_umbral: 1.414, visibility: 'Americas, Europe, Africa',                       era: 'Modern', source: 'NASA Lunar Canon' },
-  { jd: 2459537.8770, label: '2021 Nov 19 Partial', type: 'Partial',   magnitude_umbral: 0.974, visibility: 'Americas, Northern Europe, Eastern Asia, Pacific', era: 'Modern', source: 'NASA Lunar Canon — near-total Beaver Moon' },
-  { jd: 2459360.9713, label: '2021 May 26 Total',   type: 'Total',     magnitude_umbral: 1.009, visibility: 'Pacific, Americas, Eastern Asia, Australia',     era: 'Modern', source: 'NASA Lunar Canon — Super Flower Blood Moon (perigee, 14-min totality)' },
-  { jd: 2459183.9047, label: '2020 Nov 30 Penumbral', type: 'Penumbral', magnitude_umbral: 0,   visibility: 'Americas, Pacific, Eastern Asia, Australia',     era: 'Modern', source: 'NASA Lunar Canon — Beaver Moon penumbral' },
-  { jd: 2459035.6879, label: '2020 Jul 5 Penumbral', type: 'Penumbral', magnitude_umbral: 0,    visibility: 'Americas, Western Africa',                       era: 'Modern', source: 'NASA Lunar Canon' },
-  { jd: 2459006.3091, label: '2020 Jun 5 Penumbral', type: 'Penumbral', magnitude_umbral: 0,    visibility: 'Europe, Africa, Asia, Australia',                era: 'Modern', source: 'NASA Lunar Canon' },
-  { jd: 2458859.2987, label: '2020 Jan 10 Penumbral', type: 'Penumbral', magnitude_umbral: 0,   visibility: 'Europe, Africa, Asia, Australia',                era: 'Modern', source: 'NASA Lunar Canon — Wolf Moon penumbral' },
+  { jd: 2462313.6403, label: "2029 Jun 26 Total — the deepest totality of the decade", type: 'Total', magnitude_umbral: 1.8436, visibility: "Africa, Americas", era: 'Modern', source: "NASA Lunar Canon #9716", canon: 9716 },
+  { jd: 2462137.2028, label: "2028 Dec 31 Total — New Year's Eve totality", type: 'Total', magnitude_umbral: 1.2463, visibility: "Europe, Africa, Asia, Australia", era: 'Modern', source: "NASA Lunar Canon #9715", canon: 9715 },
+  { jd: 2461280.6756, label: "2026 Aug 28 Partial — 0.93 of the Moon in the umbra", type: 'Partial', magnitude_umbral: 0.9299, visibility: "Europe, Americas", era: 'Modern', source: "NASA Lunar Canon #9709", canon: 9709 },
+  { jd: 2461102.9817, label: "2026 Mar 3 Total", type: 'Total', magnitude_umbral: 1.1507, visibility: "Australia, Americas", era: 'Modern', source: "NASA Lunar Canon #9708", canon: 9708 },
+  { jd: 2460926.2581, label: "2025 Sep 7 Total", type: 'Total', magnitude_umbral: 1.3619, visibility: "Europe, Africa, Asia, Australia", era: 'Modern', source: "NASA Lunar Canon #9707", canon: 9707 },
+  { jd: 2460748.7908, label: "2025 Mar 14 Total", type: 'Total', magnitude_umbral: 1.1784, visibility: "Americas", era: 'Modern', source: "NASA Lunar Canon #9706", canon: 9706 },
+  { jd: 2459891.9577, label: "2022 Nov 8 Total", type: 'Total', magnitude_umbral: 1.3589, visibility: "Australia, Americas", era: 'Modern', source: "NASA Lunar Canon #9701", canon: 9701 },
+  { jd: 2459715.6746, label: "2022 May 16 Total", type: 'Total', magnitude_umbral: 1.4137, visibility: "Americas", era: 'Modern', source: "NASA Lunar Canon #9700", canon: 9700 },
+  { jd: 2459537.877, label: "2021 Nov 19 Partial — the longest partial eclipse in 580 years", type: 'Partial', magnitude_umbral: 0.9742, visibility: "Australia, Americas", era: 'Modern', source: "NASA Lunar Canon #9699", canon: 9699 },
+  { jd: 2458504.7169, label: "2019 Jan 21 Total", type: 'Total', magnitude_umbral: 1.1953, visibility: "Europe, Americas", era: 'Modern', source: "NASA Lunar Canon #9692", canon: 9692 },
+  { jd: 2458327.3484, label: "2018 Jul 27 Total — the longest totality of the century, 103 min", type: 'Total', magnitude_umbral: 1.6087, visibility: "Europe, Africa, Asia, Australia", era: 'Modern', source: "NASA Lunar Canon #9691", canon: 9691 },
+  { jd: 2445156.8131, label: "1982 Jul 6 Total — the deepest totality of the 20th century", type: 'Total', magnitude_umbral: 1.7179, visibility: "Australia, Americas", era: '20th c.', source: "NASA Lunar Canon #9609", canon: 9609 },
+  { jd: 2421414.4019, label: "1917 Jul 4 Total — Lawrence of Arabia's eclipse on the march to Aqaba", type: 'Total', magnitude_umbral: 1.6185, visibility: "Aqaba — the documented site", era: '20th c.', source: "NASA Lunar Eclipses of Historical Interest; T. E. Lawrence, Seven Pillars of Wisdom; NASA Lunar Canon #9460", canon: 9460, site: { name: "Aqaba", lat: 29.53, lon: 35.01 } },
+  { jd: 2380336.8616, label: "1805 Jan 15 Total — the Lewis and Clark eclipse at Fort Mandan", type: 'Total', magnitude_umbral: 1.742, visibility: "Fort Mandan — the documented site", era: 'Early modern', source: "NASA Lunar Eclipses of Historical Interest; the expedition journals; NASA Lunar Canon #9183", canon: 9183, site: { name: "Fort Mandan", lat: 47.3, lon: -101.08 } },
+  { jd: 2295938.3014, label: "1573 Dec 8 Total — Tycho Brahe's first observed eclipse, at Herrevad", type: 'Total', magnitude_umbral: 1.5597, visibility: "Herrevad Abbey — the documented site", era: 'Early modern', source: "NASA Lunar Eclipses of Historical Interest; Brahe 1573 De nova stella (appendix); NASA Lunar Canon #8602", canon: 8602, site: { name: "Herrevad Abbey", lat: 56.18, lon: 13.27 } },
+  { jd: 2270453.5289, label: "1504 Mar 1 Total — Columbus's eclipse at Jamaica, predicted from the Regiomontanus ephemeris", type: 'Total', magnitude_umbral: 1.0956, visibility: "Santa Gloria, Jamaica — the documented site", era: 'Early modern', source: "NASA Lunar Eclipses of Historical Interest; Columbus's fourth voyage; NASA Lunar Canon #8441", canon: 8441, site: { name: "Santa Gloria, Jamaica", lat: 18.43, lon: -77.2 } },
+  { jd: 2251908.2193, label: "1453 May 22 Partial — the omen of Constantinople, a week before the fall", type: 'Partial', magnitude_umbral: 0.7446, visibility: "Constantinople — the documented site", era: 'Medieval', source: "NASA Lunar Eclipses of Historical Interest; Barbaro, Diary of the Siege; NASA Lunar Canon #8328", canon: 8328, site: { name: "Constantinople", lat: 41.01, lon: 28.98 } },
+  { jd: 1989174.6317, label: "734 Jan 24 Total — Bede's eclipse — 'the Moon as if sprinkled with blood'", type: 'Total', magnitude_umbral: 1.5835, visibility: "Jarrow — the documented site", era: 'Medieval', source: "NASA Lunar Eclipses of Historical Interest; Bede, Continuatio; NASA Lunar Canon #6601", canon: 6601, site: { name: "Jarrow", lat: 54.98, lon: -1.47 } },
+  { jd: 1770796.5641, label: "136 Mar 6 Partial — Ptolemy's own observation at Alexandria", type: 'Partial', magnitude_umbral: 0.4367, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest IV 6 (Toomer 1984); NASA Lunar Canon #5160", canon: 5160, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1770294.3634, label: "134 Oct 20 Partial — Ptolemy's own observation at Alexandria", type: 'Partial', magnitude_umbral: 0.8281, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest IV 6 (Toomer 1984); NASA Lunar Canon #5156", canon: 5156, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1769762.3658, label: "133 May 6 Total — Ptolemy's own observation at Alexandria", type: 'Total', magnitude_umbral: 1.0679, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest IV 6 (Toomer 1984); NASA Lunar Canon #5153", canon: 5153, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1766809.2801, label: "125 Apr 5 Partial — Ptolemy's observation at Alexandria", type: 'Partial', magnitude_umbral: 0.145, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest IV 9 (Toomer 1984); NASA Lunar Canon #5133", canon: 5133, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1719679.2645, label: "−4 Mar 23 Total — Herod's death — Josephus's eclipse, the one lunar eclipse he records", type: 'Total', magnitude_umbral: 1.808, visibility: "Jericho — the documented site", era: 'Classical', source: "NASA Lunar Eclipses of Historical Interest; Josephus, Antiquities XVII 6; NASA Lunar Canon #4811", canon: 4811, site: { name: "Jericho", lat: 31.87, lon: 35.44 } },
+  { jd: 1669949.3338, label: "−140 Jan 27 Partial — Hipparchus's observation at Alexandria", type: 'Partial', magnitude_umbral: 0.2549, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest VI 5 (Toomer 1984); NASA Lunar Canon #4468", canon: 4468, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1657989.489, label: "−173 Apr 30 Partial — the Alexandrian record Ptolemy used for the lunar parallax", type: 'Partial', magnitude_umbral: 0.6128, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest VI 5 (Toomer 1984); NASA Lunar Canon #4391", canon: 4391, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1648627.5165, label: "−199 Sep 12 Total — Hipparchus's Alexandrian triad (3)", type: 'Total', magnitude_umbral: 1.5876, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest IV 11 (Toomer 1984); NASA Lunar Canon #4332", canon: 4332, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1648451.458, label: "−199 Mar 20 Total — Hipparchus's Alexandrian triad (2)", type: 'Total', magnitude_umbral: 1.3859, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest IV 11 (Toomer 1984); NASA Lunar Canon #4331", canon: 4331, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1648273.2013, label: "−200 Sep 22 Partial — Hipparchus's Alexandrian triad (1)", type: 'Partial', magnitude_umbral: 0.7242, visibility: "Alexandria — the documented site", era: 'Classical', source: "Almagest IV 11 (Toomer 1984); NASA Lunar Canon #4330", canon: 4330, site: { name: "Alexandria", lat: 31.2001, lon: 29.9187 } },
+  { jd: 1600788.2668, label: "−330 Sep 20 Total — the eclipse before Gaugamela — Alexander's army and the Babylonian diary", type: 'Total', magnitude_umbral: 1.2105, visibility: "Babylon — the documented site", era: 'Classical', source: "NASA Lunar Eclipses of Historical Interest; Sachs & Hunger, Astronomical Diaries −330; NASA Lunar Canon #4036", canon: 4036, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1582243.3357, label: "−381 Dec 13 Total — the Babylonian triad Ptolemy used for the lunar anomaly (3)", type: 'Total', magnitude_umbral: 1.4744, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 11 (Toomer 1984); NASA Lunar Canon #3917", canon: 3917, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1582066.2572, label: "−381 Jun 18 Partial — the Babylonian triad (2)", type: 'Partial', magnitude_umbral: 0.4839, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 11 (Toomer 1984); NASA Lunar Canon #3916", canon: 3916, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1581888.7102, label: "−382 Dec 23 Partial — the Babylonian triad (1) — not visible from Babylon in the model or the canon: the record's hour does not fit its sky", type: 'Partial', magnitude_umbral: 0.2064, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 11 (Toomer 1984); NASA Lunar Canon #3915", canon: 3915, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1542200.3189, label: "−490 Apr 26 Partial — Darius 31, Babylon", type: 'Partial', magnitude_umbral: 0.0897, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 9 (Toomer 1984); NASA Lunar Canon #3654", canon: 3654, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1538390.3723, label: "−501 Nov 20 Partial — Darius 20, Babylon", type: 'Partial', magnitude_umbral: 0.1918, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 9 (Toomer 1984); NASA Lunar Canon #3629", canon: 3629, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1530594.3559, label: "−522 Jul 17 Partial — Cambyses 7, Babylon", type: 'Partial', magnitude_umbral: 0.5315, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest V 14 (Toomer 1984); NASA Lunar Canon #3574", canon: 3574, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1494714.5858, label: "−620 Apr 22 Partial — Nabopolassar 5, Babylon", type: 'Partial', magnitude_umbral: 0.1492, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest V 14 (Toomer 1984); NASA Lunar Canon #3325", canon: 3325, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1458687.2093, label: "−719 Sep 1 Partial — the Mardokempad trio (3), Babylon", type: 'Partial', magnitude_umbral: 0.4886, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 6 (Toomer 1984); NASA Lunar Canon #3075", canon: 3075, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1458510.3683, label: "−719 Mar 9 Partial — the Mardokempad trio (2), Babylon", type: 'Partial', magnitude_umbral: 0.11, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 6 (Toomer 1984); NASA Lunar Canon #3074", canon: 3074, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1458156.2765, label: "−720 Mar 20 Total — the Mardokempad trio (1), the oldest eclipse in the Almagest", type: 'Total', magnitude_umbral: 1.5227, visibility: "Babylon — the documented site", era: 'Ancient', source: "Almagest IV 6 (Toomer 1984); NASA Lunar Canon #3072", canon: 3072, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
+  { jd: 1448617.5574, label: "−746 Feb 6 Partial — the oldest dated Babylonian lunar eclipse record", type: 'Partial', magnitude_umbral: 0.9199, visibility: "Babylon — the documented site", era: 'Ancient', source: "NASA Lunar Eclipses of Historical Interest; the lunar-alignment gate's Babylon case; NASA Lunar Canon #3009", canon: 3009, site: { name: "Babylon", lat: 32.5364, lon: 44.4209 } },
 ];
 const _lunarEclipseState = { idx: 0 };
 

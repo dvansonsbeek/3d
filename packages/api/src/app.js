@@ -90,6 +90,30 @@ const MAX_ECLIPSE_WINDOW_YEARS = 500;
 const MAX_SOLAR_LOCATION_WINDOW_YEARS = 20;
 
 /**
+ * The Moon's geometric altitude at an observer at JD(UT) — the observer tier's ONE function: the
+ * apparent chain's ecliptic lon/β rotated by the obliquity of date, the hour angle from GMST (Meeus
+ * 12.4; sub-minute in the supported era, ample for a visibility boolean against the Moon's 15°/hr
+ * motion). Geometric horizon: no refraction or topocentric parallax (~±1° band). Exported so the
+ * lunar-alignment gate's site rows read the same function the observer tier answers with.
+ * @param {ReturnType<typeof createModel>} model @param {number} jd @param {number} latDeg @param {number} lonDeg @returns {number}
+ */
+export function moonAltitudeDegAt(model, jd, latDeg, lonDeg) {
+  const D2R = Math.PI / 180;
+  const lon = model.moon.lonDegAtJD(jd) * D2R;
+  const bet = model.moon.betaDegAtJD(jd) * D2R;
+  // the ONE tilt (plan 31 A2): ≡ the hybrid inside its ±10-Myr domain, the drawn rule beyond it,
+  // where the hybrid's tail is not a prediction — the tier's ground mapping reads the same rule
+  const eps = model.earth.sceneObliquityDeg(model.time.yearFromJD(jd)) * D2R;
+  const dec = Math.asin(Math.sin(bet) * Math.cos(eps) + Math.cos(bet) * Math.sin(eps) * Math.sin(lon));
+  const ra = Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(bet) * Math.sin(eps), Math.cos(lon));
+  const gmstDeg = model.eclipse.gmstDegAtJD(jd);   // the ONE GMST (the cubic term it lacks is ≤ 93″ in this era; measured: no recorded value moves)
+  const hourAngle = ((gmstDeg + lonDeg) * D2R) - ra;
+  const lat = latDeg * D2R;
+  const sinAlt = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hourAngle);
+  return Math.asin(sinAlt) / D2R;
+}
+
+/**
  * @returns {{ handle: (req: {method: string, path: string, query?: Record<string, string>, body?: string}) => {status: number, headers: Record<string, string>, body: string}, model: ReturnType<typeof createModel> }}
  */
 export function createApi() {
@@ -531,27 +555,9 @@ export function createApi() {
     // path conventions navigate the scene scaffold, which never enters the
     // package (§2h).
     //
-    // Observer tier (lunar only): geometric Moon altitude at JD(UT) — the
-    // apparent chain's ecliptic lon/β rotated by obliquity of date, hour
-    // angle from GMST (Meeus 12.4; sub-minute in the supported era, ample
-    // for a visibility boolean against the Moon's 15°/hr motion). Geometric
-    // horizon: no refraction or topocentric parallax (~±1° band).
-    /** @param {number} jd @param {number} latDeg @param {number} lonDeg @returns {number} */
-    function moonAltitudeDegAt(jd, latDeg, lonDeg) {
-      const D2R = Math.PI / 180;
-      const lon = model.moon.lonDegAtJD(jd) * D2R;
-      const bet = model.moon.betaDegAtJD(jd) * D2R;
-      // the ONE tilt (plan 31 A2): ≡ the hybrid inside its ±10-Myr domain, the drawn rule beyond it,
-      // where the hybrid's tail is not a prediction — the tier's ground mapping reads the same rule
-      const eps = model.earth.sceneObliquityDeg(model.time.yearFromJD(jd)) * D2R;
-      const dec = Math.asin(Math.sin(bet) * Math.cos(eps) + Math.cos(bet) * Math.sin(eps) * Math.sin(lon));
-      const ra = Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(bet) * Math.sin(eps), Math.cos(lon));
-      const gmstDeg = model.eclipse.gmstDegAtJD(jd);   // the ONE GMST (the cubic term it lacks is ≤ 93″ in this era; measured: no recorded value moves)
-      const hourAngle = ((gmstDeg + lonDeg) * D2R) - ra;
-      const lat = latDeg * D2R;
-      const sinAlt = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hourAngle);
-      return Math.asin(sinAlt) / D2R;
-    }
+    // Observer tier (lunar only): the geometric Moon altitude at JD(UT) — the
+    // module's moonAltitudeDegAt (the ONE function; the lunar-alignment gate's
+    // site rows read it too).
     const eclipseMatch = path.match(new RegExp(`^/${API_VERSION}/eclipses/([a-z]+)$`));
     if (eclipseMatch) {
       if (!get()) return methodNotAllowed(method, path);
@@ -646,7 +652,7 @@ export function createApi() {
             };
           })
           : rows.map((e) => {
-            const alt = moonAltitudeDegAt(e.jd, obs.latDeg, obs.lonDeg);
+            const alt = moonAltitudeDegAt(model, e.jd, obs.latDeg, obs.lonDeg);
             return { ...e, moonAltitudeDeg: alt, visible: alt > 0 };
           });
         visibleCount = rows.filter((e) => /** @type {any} */ (e).visible).length;

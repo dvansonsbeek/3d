@@ -132,8 +132,12 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   (<!--v:lunarCanonMatched-->1,450<!--/v-->/<!--v:lunarCanonEvents-->1,450<!--/v-->
   matched 1600–2200, <!--v:lunarCanonTypeAgree-->1,446<!--/v--> types agree);
   documented visibility regions vs the api observer tier
-  (<!--v:lunarVisibilityInsideAgree-->14<!--/v-->/<!--v:lunarVisibilityChecked-->14<!--/v-->
-  both directions); the −746 Feb 6 Babylonian partial (magnitude
+  (<!--v:lunarVisibilityInsideAgree-->12<!--/v-->/<!--v:lunarVisibilityChecked-->12<!--/v-->
+  both directions); the historical entries' documented observing sites — the
+  Moon above the site's horizon during the umbral phase at the model's own
+  instants (<!--v:lunarSitesVisibleDuringUmbra-->27<!--/v-->/<!--v:lunarSitesChecked-->28<!--/v-->;
+  the miss is the Almagest's −382 Dec 23 at Babylon, whose transmitted
+  circumstances put the eclipse in Babylon's daytime — doc 102); the −746 Feb 6 Babylonian partial (magnitude
   <!--v:lunarBabylon746MagnitudeUmbral-->0.926<!--/v--> vs canon
   <!--v:lunarBabylon746CanonMagnitudeUmbral-->0.920<!--/v-->, visible from
   Babylon at <!--v:lunarBabylon746AltitudeDeg-->34.5<!--/v-->°); the

@@ -2121,6 +2121,9 @@ export const VALUES = {
     keys.lunarCanonTypeAgree = { get: () => la.canonGeometry.typeAgree, render: (v) => thousands(v) };
     keys.lunarVisibilityInsideAgree = { get: () => la.visibility.insideAgree, render: (v) => String(v) };
     keys.lunarVisibilityChecked = { get: () => la.visibility.entriesChecked, render: (v) => String(v) };
+    // the historical entries' documented sites: the Moon above the site's horizon during the umbral phase
+    keys.lunarSitesChecked = { get: () => la.sites.entriesChecked, render: (v) => String(v) };
+    keys.lunarSitesVisibleDuringUmbra = { get: () => la.sites.visibleDuringUmbra, render: (v) => String(v) };
     keys.lunarBabylon746MagnitudeUmbral = { get: () => la.babylon746.magnitudeUmbral, render: (v) => Number(v).toFixed(3) };
     keys.lunarBabylon746CanonMagnitudeUmbral = { get: () => la.babylon746.canonMagnitudeUmbral, render: (v) => Number(v).toFixed(3) };
     keys.lunarBabylon746AltitudeDeg = { get: () => la.babylon746.babylonMoonAltitudeDeg, render: (v) => Number(v).toFixed(1), unit: '°' };

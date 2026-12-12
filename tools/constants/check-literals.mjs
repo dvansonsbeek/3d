@@ -536,10 +536,32 @@ for (const h of wuHits) {
   console.log('    src/script.js WU_ANCHORS is the Genesis Analysis panel\'s copy of data/paleo-validation-anchors.json — set it to the row (doc 111 §1.50).');
 }
 
-const bad = divergent.length + missing.length + stillLiteral.length + masked.length + retiredHits.length + wuHits.length;
+// ── the panel's twin of the curated lunar eclipses ───────────────────────────
+// The Lunar Eclipses subfolder navigates LUNAR_ECLIPSE_PRESETS, embedded in
+// script.js for synchronous access at setupGUI(); the ONE home is
+// public/input/lunar-eclipses-historical.json (the lunar-alignment gate's
+// visibility and site rows read it). The embed must equal the file's entries,
+// field for field. Fail-proven: ESSRT_LITERALS_PLANT=3 plants a day on the first entry's jd.
+const lunarFile = JSON.parse(readFileSync(join(ROOT, 'public/input/lunar-eclipses-historical.json'), 'utf8')).entries;
+const lunarBlock = SCRIPT.match(/const LUNAR_ECLIPSE_PRESETS = \[([\s\S]*?)\n\];/)?.[1] ?? '';
+const lunarHits = [];
+let lunarEmbed = [];
+try { lunarEmbed = new Function(`return [${lunarBlock}];`)(); } catch (e) { lunarHits.push(`LUNAR_ECLIPSE_PRESETS did not parse: ${e.message}`); }
+if (process.env.ESSRT_LITERALS_PLANT === '3' && lunarEmbed[0]) lunarEmbed[0] = { ...lunarEmbed[0], jd: lunarEmbed[0].jd + 1 };
+if (lunarEmbed.length !== lunarFile.length) lunarHits.push(`LUNAR_ECLIPSE_PRESETS has ${lunarEmbed.length} entries, the file ${lunarFile.length}`);
+for (let i = 0; i < Math.min(lunarEmbed.length, lunarFile.length); i++) {
+  const a = JSON.stringify(lunarEmbed[i]), b = JSON.stringify(lunarFile[i]);
+  if (a !== b) lunarHits.push(`entry ${i} (${lunarFile[i].label.split(' — ')[0]}): embed ${a.slice(0, 90)}… ≠ file ${b.slice(0, 90)}…`);
+}
+for (const h of lunarHits) {
+  console.log(`\n  LUNAR PRESET TWIN DIVERGES  ${h}`);
+  console.log('    src/script.js LUNAR_ECLIPSE_PRESETS is the panel\'s copy of public/input/lunar-eclipses-historical.json — set it to the file\'s entries.');
+}
+
+const bad = divergent.length + missing.length + stillLiteral.length + masked.length + retiredHits.length + wuHits.length + lunarHits.length;
 console.log(`\n${'='.repeat(78)}`);
 if (bad) {
-  console.log(`FAIL — ${divergent.length} divergent, ${missing.length} missing, ${stillLiteral.length} falsely migrated, ${retiredHits.length} retired input(s) returned, ${wuHits.length} panel-twin row(s) diverging.`);
+  console.log(`FAIL — ${divergent.length} divergent, ${missing.length} missing, ${stillLiteral.length} falsely migrated, ${retiredHits.length} retired input(s) returned, ${wuHits.length} panel-twin row(s) diverging, ${lunarHits.length} lunar preset twin row(s) diverging.`);
   process.exit(1);
 }
 console.log('PASS — every duplicated JSON value agrees with script.js.');

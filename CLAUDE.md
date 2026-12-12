@@ -408,7 +408,8 @@ the shipped Node derivation, bit-exact), `test:sampler-purity` (values pure in
 `year`, visit-order independent), `test:spin-channel`, `test:api` and
 `test:mcp` (the published API and MCP server end to end), `test:fixtures` (the
 `tools/lib` golden masters + the plan-06 baseline), `test:literals` (script.js
-literals vs the JSON source of truth; the retired-input ratchet),
+literals vs the JSON source of truth; the retired-input ratchet; the panel
+twins of the paleo anchors and of the curated lunar eclipses),
 `test:artifact-inputs`, `test:climate-forward`, `test:vocabulary` (the
 retired-vocabulary RATCHET — the docs and READMEs, and since plan 16 the code's
 comments and label strings; counts may only fall), `test:py-physics` (no
