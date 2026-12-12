@@ -38,7 +38,10 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   CANON_WINDOW_YEARS,
   // the Galactic frame at J2000 (ONE home sky/galactic-frame): the Milky Way dome's rotation (plan 28 §A),
   // and the frame's turn with the Sun's Galactic orbit (plan 28 §E)
-  galacticTriadEquatorialJ2000, galacticTurnRadAtYear, SUN_GALACTIC_ORBIT, eclipticCrossings, constellationAtLongitude, setBoundaryTable, ECLIPTIC_J2000_EQUATORIAL } from '@essrt/physics';
+  galacticTriadEquatorialJ2000, galacticTurnRadAtYear, SUN_GALACTIC_ORBIT, eclipticCrossings, constellationAtLongitude, setBoundaryTable, ECLIPTIC_J2000_EQUATORIAL,
+  // the lunar shadow's cone at the Moon's distance (ONE home eclipse/formula, the finders' rule): the Moon's drawn
+  // darkening in the Earth's shadow rides it, not the directional light's parallel-ray cylinder (doc 111 §1.65)
+  lunarShadowGeometry } from '@essrt/physics';
 // K8 — the reference package: ONE-WAY imports (comparison only;
 // @essrt/reference is private-by-construction and nothing in the model
 // chain depends on it). publishedCurves migrated here from
@@ -156,6 +159,7 @@ const startmodelYear = K.timeReference.sceneEpochYear;     // the epoch's year l
 // twin on its DT_*_DISABLED environment variables.)
 const useVariableSpeed           = true;   // hard-wired in both twins — the equation of centre and the certified Moon override ARE the scene (the toggle's false branch was a 6.5°-of-Moon diagnostic nobody ran; measured by the reach audit). Mirror: tools/lib/constants.js.
 let   DEEP_TIME_MODE_ENABLED     = true;   // H/LOD/mSY evolve with age — see setEpochByAge
+let   _lunarShadeCylinder        = false;  // the lunar-eclipse-shade gate's plant (hook lunarShadeUseCylinder): the Moon's shade drawn with the shadow map's parallel-ray cylinder instead of the cone (doc 111 §1.65) — never on in the product
 let   MOON_ARGS_FRAMEWORK_NATIVE = true;       // Framework-native lunar argument skeleton (_moonArgsAt) feeding the _eclMoon* dispatchers: frame-decomposed rates + solar-eccentricity-channel T²/T³ (derivation record: docs/66 §1). OFF = pure Meeus Ch. 47 argument polynomials (A/B reference; flip via console for comparison runs)
 
 // ─── A2. The scene's world frame and its two display literals ──────────────
@@ -4566,6 +4570,10 @@ if (typeof window !== 'undefined') {
     eclFindSolar: (jdStart, jdEnd) => findSolarEclipsesInRange(jdStart, jdEnd),
     eclUmbraSceneAt: (jd) => umbraFromSceneAtJd(jd),
     eclUmbraNASAAt: (jd) => umbraNASAConventionAtJd(jd),
+    // the Moon's drawn darkening in the Earth's shadow (doc 111 §1.65): jump to jd, update the shell, read its
+    // inputs and the umbral magnitude they imply; the cylinder switch is the gate's plant (the shadow map's radius)
+    lunarShadeAt: (jd) => { jumpToJulianDay(jd); forceSceneUpdate('light'); if (moon._updateLunarShade) moon._updateLunarShade(); return moon._lunarShadeState ? moon._lunarShadeState() : null; },
+    lunarShadeUseCylinder: (on) => { _lunarShadeCylinder = on === true; },
     // ── published-reference-curve probe surface ──────────────────────────────
     // The external comparison curves (browser-only; published formulas +
     // datasets: Laskar 2004 analytic + La2004 N-body table, Berger 1978,
@@ -23312,6 +23320,7 @@ function render(now) {
     if (bc.element.title !== o.bodySurfacesHover || o._bodySurfacesShown !== o.bodySurfaces) { bc.element.title = o.bodySurfacesHover; o._bodySurfacesShown = o.bodySurfaces; bc.refresh(); }
   }
   if (earth._updateUmbraDiscFunc) earth._updateUmbraDiscFunc();
+  if (moon._updateLunarShade)     moon._updateLunarShade();     // the Moon in the Earth's shadow: the cone, not the shadow map's cylinder (§1.65)
   updateSunGlow();
 
   // 8d) Throttle astro-heavy updates (10 Hz)
@@ -36830,6 +36839,96 @@ function createPlanet(pd) {           // pd = Planet Data
 
     pd.planetMaterial = planetMat;             // keep reference for GUI
     pd.planetObj      = planetMesh;
+
+    /* ───────────────── The Moon in the Earth's shadow (doc 111 §1.65) ──────────────────
+     * The shadow map darkens the Moon with a DirectionalLight's shadow — parallel rays, so the
+     * Earth casts a cylinder of its own radius (6,371 km) where the umbra at the Moon's distance
+     * is a cone of ~4,700 km: the 2026-08-28 partial eclipse (umbral magnitude 0.93 in the canon
+     * and in the model's finder) drew as total (the owner, 2026-12-12). The Moon no longer receives
+     * the shadow map; a shell paints the darkening from the SAME cone the finder classifies with —
+     * lunarShadowGeometry (Danjon's 1/85 enlargement, the cone apex), the fragment's distance from
+     * the Sun → Earth axis against the umbra and penumbra radii at the Moon's distance, as ONE
+     * continuous transmission multiplied onto the Moon's colour (the copper floor brighter toward the
+     * umbra's rim, the direct light's share rising across the penumbra — see the shader). The geometry is
+     * read in PHYSICAL units: the Planets Size Boost scales the drawn Moon through the frame
+     * (doc 111 §1.63), so a fragment is mapped back to the physical sphere before the test; a
+     * boosted Moon shows the same covered fraction. The Moon ahead of the Earth on the axis (a new
+     * Moon, the solar-eclipse geometry) is never shaded. */
+    if (pd.name === 'Moon') {
+      planetMesh.receiveShadow = false;
+      const LUNAR_SHADOW_K = { rEarthMetres: R_EARTH_M, moonDiameterKm: diameters.moonDiameter, sunDiameterKm: diameters.sunDiameter };
+      const shadeU = {
+        u_center: { value: new THREE.Vector3() }, u_axisPoint: { value: new THREE.Vector3() }, u_axisDir: { value: new THREE.Vector3(0, 0, 1) },
+        u_umbraR: { value: 0 }, u_penumbraR: { value: 1 }, u_physRatio: { value: 1 },
+      };
+      const shade = new THREE.Mesh(
+        new THREE.SphereGeometry(pd.size * 1.003, segsSphere, segsSphere),
+        new THREE.ShaderMaterial({
+          uniforms: shadeU,
+          vertexShader: `
+            varying vec3 vWorld;
+            void main() { vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+          fragmentShader: `
+            precision highp float;
+            uniform vec3  u_center;      /* the Moon's centre (world) */
+            uniform vec3  u_axisPoint;   /* the Earth's centre (world) — a point of the shadow axis */
+            uniform vec3  u_axisDir;     /* Sun → Earth (unit) */
+            uniform float u_umbraR;      /* the umbra's radius at the Moon's distance (world units, physical) */
+            uniform float u_penumbraR;   /* the penumbra's */
+            uniform float u_physRatio;   /* physical Moon radius / drawn Moon radius (1 at no boost) */
+            varying vec3 vWorld;
+            void main() {
+              vec3 p = u_center + (vWorld - u_center) * u_physRatio;
+              float dist = length(cross(p - u_axisPoint, u_axisDir));
+              if (dist >= u_penumbraR) discard;
+              /* The shell MULTIPLIES the Moon's lit colour by a transmission (the maria stay visible):
+               *   the refracted copper floor, present inside the umbra and just beyond its edge,
+               *   brighter toward the umbra's rim (the atmosphere's refraction, as the photographs show);
+               *   plus the direct sunlight's share, zero at the umbra's edge and rising across the
+               *   penumbra with the uncovered fraction of the Sun's disc (linear in the chord), on the
+               *   eye's compressed scale (its square root). One continuous profile — a flat copper disc
+               *   against a black ramp met at a line (the owner, 2026-12-12). */
+              float r   = min(dist / max(u_umbraR, 1e-12), 1.0);                                  /* 0 at the axis … 1 at the umbra's edge */
+              float t   = clamp((dist - u_umbraR) / max(u_penumbraR - u_umbraR, 1e-12), 0.0, 1.0); /* 0 at the umbra's edge … 1 at the penumbra's */
+              vec3  umb = vec3(0.32, 0.09, 0.03) * (0.45 + 0.55 * r * r) * (1.0 - t);   /* the refracted floor fades out across the penumbra */
+              float pen = sqrt(t);
+              gl_FragColor = vec4(umb + (1.0 - umb) * pen, 1.0);
+            }`,
+          transparent: true, depthWrite: false, side: THREE.FrontSide, blending: THREE.MultiplyBlending, premultipliedAlpha: true,
+        }),
+      );
+      shade.visible = false; shade.renderOrder = 5; shade.castShadow = false; shade.receiveShadow = false;
+      planetMesh.add(shade);
+      const _lsSun = new THREE.Vector3(), _lsEarth = new THREE.Vector3(), _lsMoon = new THREE.Vector3(), _lsAxis = new THREE.Vector3(), _lsRel = new THREE.Vector3(), _lsScale = new THREE.Vector3();
+      let _lsState = null;
+      pd._updateLunarShade = () => {
+        if (!sun.planetObj || !earth.planetObj) { shade.visible = false; _lsState = null; return; }
+        sun.planetObj.getWorldPosition(_lsSun); earth.planetObj.getWorldPosition(_lsEarth); planetMesh.getWorldPosition(_lsMoon);
+        _lsAxis.copy(_lsEarth).sub(_lsSun).normalize();                 // the shadow axis, Sun → Earth
+        _lsRel.copy(_lsMoon).sub(_lsEarth);
+        const s = _lsRel.dot(_lsAxis);                                   // the Moon's place along the axis: > 0 behind the Earth
+        const kmPerUnit = currentAUDistance / 100;
+        const moonRKm = diameters.moonDiameter / 2;
+        const state = { behindEarth: s > 0, umbraRKm: 0, penumbraRKm: 0, offsetKm: 0, moonRKm, impliedMagnitude: 0, cylinder: _lunarShadeCylinder };
+        if (!(s > 0)) { shade.visible = false; _lsState = state; return; }
+        const sKm = s * kmPerUnit;
+        const G = lunarShadowGeometry(sKm, _lsEarth.distanceTo(_lsSun) * kmPerUnit, LUNAR_SHADOW_K);   // degrees at the Moon's distance
+        let umbraRKm = sKm * Math.tan(G.umbraR * Math.PI / 180), penumbraRKm = sKm * Math.tan(G.penumR * Math.PI / 180);
+        if (_lunarShadeCylinder) { umbraRKm = R_EARTH_M / 1000; penumbraRKm = umbraRKm * (1 + 1e-9); }   // the plant: the shadow map's cylinder
+        const offsetKm = _lsRel.addScaledVector(_lsAxis, -s).length() * kmPerUnit;   // the Moon's centre from the axis
+        state.umbraRKm = umbraRKm; state.penumbraRKm = penumbraRKm; state.offsetKm = offsetKm;
+        state.impliedMagnitude = Math.max(0, (umbraRKm + moonRKm - offsetKm) / (2 * moonRKm));   // the finders' umbral magnitude
+        shade.visible = offsetKm < penumbraRKm + moonRKm;
+        if (shade.visible) {
+          planetMesh.getWorldScale(_lsScale);
+          shadeU.u_center.value.copy(_lsMoon); shadeU.u_axisPoint.value.copy(_lsEarth); shadeU.u_axisDir.value.copy(_lsAxis);
+          shadeU.u_umbraR.value = umbraRKm / kmPerUnit; shadeU.u_penumbraR.value = penumbraRKm / kmPerUnit;
+          shadeU.u_physRatio.value = (moonRKm / kmPerUnit) / (pd.size * _lsScale.x);
+        }
+        _lsState = state;
+      };
+      pd._lunarShadeState = () => _lsState;
+    }
   }
 
   /*  ---------- rest of helpers (rings, helpers, etc.) --- */

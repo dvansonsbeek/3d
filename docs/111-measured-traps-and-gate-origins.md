@@ -99,6 +99,7 @@ below (`npm run docs:tables` checks it, `npm run docs:doc111:write` re-renders i
   - §1.62 — A map of measured positions is drawn where the photograph cannot show it — and said so
   - §1.63 — A scale on a frame scales everything mapped THROUGH that frame — a size is not a distance, and a skip rule names what it skips
   - §1.64 — A record field a registry parses is an interface, and a generator's stamp carries every flag that selects what it writes
+  - §1.65 — A parallel-ray shadow is a cylinder — a drawn eclipse rides the cone the model computes
 - **§2 The browser tier's gates and their origins**
 - **§3 The falsification criterion — the long form**
 <!-- /generated:doc111-toc -->
@@ -3406,6 +3407,36 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 **The rule.** A field of a record that another module parses (a registry key, a renderer, a gate) is an interface: change its text only together with its parser, and test the parser before the cascade (`values:package:write` is a 2-s check); a generator's stamp carries every flag that selects WHAT it writes, so the cascade can re-run the command it records; and before a record string is edited for wording, price it — a string is content for every declarer. Gated since plan 62 F: the order scan stamps `--window N` into its generator string (both records re-stamped from their caches in a second each — the sidecars of plan 62 B made the fix free), and `regen-cascade` flags a record whose `protocol.window_index` its generator string does not select in the dry run and REFUSES to start it under `--run`.
 
+### 1.65 A parallel-ray shadow is a cylinder — a drawn eclipse rides the cone the model computes
+
+**The case (the owner, 2026-12-12).** At the 2026-08-28 lunar eclipse (JD 2461280.68) the scene
+drew the Moon wholly inside the Earth's shadow; the NASA canon gives a partial eclipse of umbral
+magnitude 0.930 and the model's own finder 0.927 (the Moon's centre 0.4626° from the axis at
+390,410 km). The physics agreed with the record; the picture did not. The Moon received Three.js's
+shadow map, and the scene's Sun is a `DirectionalLight`: parallel rays, so the Earth cast a cylinder
+of its own radius onto the Moon. At the Moon's distance the two shadows differ by a third:
+
+| shadow | radius at 390,410 km | the Moon's limb (3,152 km off axis + 1,737 km) | implied magnitude |
+|---|---|---|---|
+| the umbral cone (Danjon's 1/85 enlargement, the finders' rule) | 4,718 km | 171 km outside | 0.95 |
+| the directional light's cylinder (the shadow map) | 6,371 km | 1,482 km inside | 1.43 — drawn as total |
+
+Every lunar eclipse above umbral magnitude ~0.5 drew as total, and the penumbra (8,312 km at that
+distance) did not exist. The solar umbra on the Earth had been given its analytic cap in plan 27
+for the same reason (its comment names "the parallel-ray approximation that Three.js renders");
+the Moon's darkening never was.
+
+**The rule.** A drawn eclipse rides the cone the model computes, from ONE home
+(`eclipse/formula.cjs` `lunarShadowGeometry`): the Moon no longer receives the shadow map; a shell
+on the Moon paints the darkening per fragment from the fragment's distance to the Sun → Earth axis
+against the umbra and penumbra radii at the Moon's distance, graded across the penumbra, only when
+the Moon is behind the Earth on the axis. The geometry is read in physical units — the Planets Size
+Boost scales the drawn Moon through the frame (§1.63), so a fragment is mapped back to the
+physical sphere first and a boosted Moon shows the same covered fraction. Gate
+`lunar-eclipse-shade` (§2): at the finder's own instant the shell's implied magnitude ≡ the
+finder's within 0.03, the drawn umbra radius ≡ the formula's within 2 %, and a new Moon is never
+shaded; plant `ESSRT_LUNAR_SHADE_PLANT=1` puts the cylinder back (magnitude 1.4, red).
+
 ## 2. The browser tier's gates and their origins
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless
@@ -3541,6 +3572,13 @@ The `test:snapshot` chain also carries:
   test's perihelion-rate stencil ran on FLOORED years, so neighbours in one
   calendar year divided by zero and every rate cell read Infinity;
   fail-proven via `ESSRT_REPORTS_PLANT=1`).
+- **`lunar-eclipse-shade`** (§1.65) — the Moon's drawn darkening in the Earth's
+  shadow at the Node finder's own 2026-08-28 instant: the Moon behind the Earth
+  on the axis, the drawn umbra radius the cone's (the one-home formula, within
+  2 %), the implied umbral magnitude the finder's within 0.03, the 2026-08-12
+  new Moon unshaded, no page error (born from the owner's look: a 0.93
+  partial eclipse drawn as total by the shadow map's parallel-ray cylinder;
+  fail-proven via `ESSRT_LUNAR_SHADE_PLANT=1`, the cylinder put back).
 - **`dev-build-smoke`** (plan 59's audit, finding D; §1.48) — the bundle
   built the way the dev server bundles it (`--no-scope-hoist --no-optimize`,
   the HMR runtime the one difference) served through the harness: the page
@@ -3817,6 +3855,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_TRANSPARENCY_PLANT=1` | `test/browser/transparency.test.mjs` | one probe's foreign-epoch value +1e-9 d — one violation where the invariant requires none |
 | `ESSRT_SWEEP_PLANT=1` | `test/browser/controls-sweep.test.mjs` | the Sun's read scale ×250 on the first perturbation — the invariant row goes red |
 | `ESSRT_DEV_SMOKE_PLANT=1` | `test/browser/dev-build-smoke.test.mjs` | the built worker bundle deleted before the page opens — the worker errors, the sky falls back to the main thread with a console error, both rows red |
+| `ESSRT_LUNAR_SHADE_PLANT=1` | `test/browser/lunar-eclipse-shade.test.mjs` | the scene's `lunarShadeUseCylinder` switch on — the shade drawn with the shadow map's 6,371-km cylinder, implied magnitude 1.4 against the finder's 0.93; the radius and magnitude rows red |
 | `ESSRT_AUDIT_PLANT=1` | `tools/check-audit.mjs` (`check:audit`, a CI step: the shipped dependency set against `tools/audit-allowlist.json`) | one phantom high advisory on a shipped package — not on the allowlist, so the row fails |
 
 (`test:perf` is tightened with `ESSRT_PERF_TIGHTEN=0.01`, above; the

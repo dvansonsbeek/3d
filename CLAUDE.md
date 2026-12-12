@@ -385,6 +385,11 @@ the gate it became.
   (`values:package:write`, 2 s); a stamp without its `--window 2` left a node
   stale through a 14-h pass; a string is CONTENT for every declarer (a wording
   change re-ran both banks, 4.5 h). (§1.64)
+- **A parallel-ray shadow is a CYLINDER — a drawn eclipse rides the cone the
+  model computes** — the directional light's shadow map drew a 0.93 partial
+  lunar eclipse as total (6,371 km against the umbra's 4,718 km at the Moon);
+  the Moon's shade reads ONE home `eclipse/formula` `lunarShadowGeometry` in
+  physical units, only behind the Earth on the axis; gate `lunar-eclipse-shade`. (§1.65)
 
 ---
 
@@ -446,7 +451,8 @@ Chromium — the only tier that guards Phase 8 — plus the epoch-consistency
 gate, `test:perf` (ratio thresholds, travel-speed, paused-idle and
 monitor-polling rows) and the `test:snapshot` chain: the goldens,
 `epoch-consistency`, `wobble-center` (the solstice marker and its trace),
-`size-boost` (§1.63), `controls-sweep` (every live pane control perturbed
+`lunar-eclipse-shade` (the Moon's darkening in the Earth's shadow rides the
+umbral cone, §1.65), `size-boost` (§1.63), `controls-sweep` (every live pane control perturbed
 and restored, every button clicked, the Sun unscaled and the Moon's placed
 distance ≡ the model's after each), `chart-export`, `tools-panels` (every Tools panel and
 every Framework Verification category), `reports-export` (the three Reports
