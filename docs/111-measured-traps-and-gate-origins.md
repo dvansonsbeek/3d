@@ -3844,6 +3844,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_OBLIQ_REALIZED_PLANT=1` | `tools/verify/obliquity-hybrid.js` | the predicted realized obliquity period × 1.005 |
 | `ESSRT_OBSERVER_PLANT=1` | `packages/physics/test/observer.test.mjs` | the observer tier handed a model whose GMST is 1° off (four minutes of clock) while the reference reads the true model — the moved Moon-altitude function's identity row and the transit rows fail (plan 66 A) |
 | `ESSRT_PERI_SUN_PLANT=1` | `test/browser/perihelion-at-sun.test.mjs` | the expected marker distance shifted by 1 % |
+| `ESSRT_RISE_SET_PLANT=1` | `tools/verify/rise-set.js` | the observer tier handed a model whose GMST is 0.25° off (one minute of clock) against the astropy referee record — every rise, set and transit fails its tolerance (plan 66 B) |
 | `ESSRT_WANDER_PLANT=1` | `tools/fixtures/record-wander-window-baseline.mjs` (the wander-window baseline, 1,042 values) | one fixture value by 1 ULP |
 | `ESSRT_PY_SMOKE_PLANT=1` | `tools/check-python-smoke.mjs` | one fake stage-C failure |
 | `ESSRT_REPORTS_PLANT=1` | `test/browser/reports-export.test.mjs` | one Infinity cell recorded in every exported sheet |

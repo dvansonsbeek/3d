@@ -481,7 +481,7 @@ Phase B, required in CI).
 
 `/gates` runs the standalone model checks. **Never run a generator as a
 test** — every script in `tools/verify/` either FAILS or WRITES (`npm run
-test:verify:list`: 22 generators, 12 gates, each with its header's one-line
+test:verify:list`: 22 generators, 13 gates, each with its header's one-line
 contract; `npm run regen:cascade` lists the stale generators in regeneration
 order WITH their measured price — the only home of a generator's cost is its
 record, plan 62 C). The generators: the campaign's seed record
@@ -508,7 +508,9 @@ cumulative bank (`lunar-cumulative-bank.js --write` — REFUSES if a
 segment prefix does not resume bit-exactly) and the obliquity beat table
 (`obliquity-beat-table.js --write`, §1.44). A plain run of any
 generator is its reproduction check, exit 1 on divergence. The gates, each
-named by what it reads: `galactic-companions.js` (§1.62), `gmst-of-date.js`
+named by what it reads: `rise-set.js` (the observer tier's rise, set and
+transit against the astropy referee record `data/rise-set-reference.json`,
+plan 66 B), `galactic-companions.js` (§1.62), `gmst-of-date.js`
 (§1.51), `star-catalogue.js` (§1.48), `eclipse-formula.js` (§1.46),
 `deep-clock-axes.js` (§1.37), `scene-year-lengths.js` (§1.14, §1.31), the
 paleo anchors and the rest per `test:verify:list`.
