@@ -2546,7 +2546,7 @@ details.wgc-chart-collapsible > .wgc-chart { margin-top:8px; }
   color:#ffe066; font-family:var(--pl-mono-font, monospace); letter-spacing:0;
   text-transform:none; font-weight:600;
 }
-/* Rise & set at a place (plan 66 C) — DOCKED at the left like the Planet Orbit Analysis (no overlay: the scene's
+/* Sunrise, Sunset, Moonrise, and Moonset at a place (plan 66 C) — DOCKED at the left like the Planet Orbit Analysis (no overlay: the scene's
    controls stay usable), the vfp header inside */
 #riseSetPanel {
   display: none; position: fixed; top: 0; left: 0; bottom: 0; z-index: 10000; width: min(600px, 94vw);

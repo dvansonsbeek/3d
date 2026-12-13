@@ -1,5 +1,5 @@
 /**
- * RISE-SET-PANEL GATE (plan 66 C) — the Tools › Analysis "Rise & set at a place" panel shows what the
+ * RISE-SET-PANEL GATE (plan 66 C) — the Tools › Analysis "Sunrise, Sunset, Moonrise, and Moonset" panel shows what the
  * observer tier answers: every field the panel formats is read back through the hook beside the JD it
  * came from and compared with the Node package's riseSetAtDay on the same seated model inputs, at the
  * same local mean day and place; the gazetteer's answers are recomputed from the catalogue in Node.

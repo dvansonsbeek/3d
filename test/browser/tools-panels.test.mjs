@@ -28,7 +28,7 @@ const PANELS = [
   ['Earth–Moon Genesis Analysis', 'essrtPanel', '#essrtPanel .cfm-close'],
   ['Earth Climate Analysis', PLANT ? 'climateFormulaPanelX' : 'climateFormulaPanel', '#climateFormulaPanel .cfm-close'],
   ['Earth dLOD/dt Analysis', 'lodClimateRhythmPanel', '#lodClimateRhythmPanel .cfm-close'],
-  ['Rise & set at a place', 'riseSetPanel', '#riseSetPanel .vfp-close'],
+  ['Sunrise, Sunset, Moonrise, and Moonset', 'riseSetPanel', '#riseSetPanel .vfp-close'],
 ];
 const sim = await openSimulator();
 let fail = 0;

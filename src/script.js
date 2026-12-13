@@ -43,7 +43,7 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   // darkening in the Earth's shadow rides it, not the directional light's parallel-ray cylinder (doc 111 §1.65)
   lunarShadowGeometry,
   // the observer tier (plan 66, ONE home observer/): the Sun's and the Moon's rise, set and transit at a place on a
-  // local mean day — the Tools › Analysis "Rise & set at a place" panel reads these on the seated tier model
+  // local mean day — the Tools › Analysis "Sunrise, Sunset, Moonrise, and Moonset" panel reads these on the seated tier model
   riseSetAtDay, localMeanDayStartJDUT, localMeanTimeHours, utHours, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE } from '@essrt/physics';
 // K8 — the reference package: ONE-WAY imports (comparison only;
 // @essrt/reference is private-by-construction and nothing in the model
@@ -4672,7 +4672,7 @@ if (typeof window !== 'undefined') {
     // Plan 17: the Framework images — each built figure's { svg, numbers, sources } at J2000
     frameworkImages: () => Object.fromEntries(FRAMEWORK_IMAGES.filter((c) => c.render).map((c) => [c.id, _fipRender(c)])),
     openFrameworkImagesPanel: (id) => { openFrameworkImagesPanel(); if (id) updateFrameworkImagesPanel(id); },
-    // plan 66 C: the Rise & set at a place panel — open/close, set the place (and the typed civil offset), read
+    // plan 66 C: the Sunrise, Sunset, Moonrise, and Moonset panel — open/close, set the place (and the typed civil offset), read
     // every shown field beside the JD it was formatted from (the rise-set-panel gate compares them with the Node tier)
     riseSetPanel: {
       open: () => openRiseSetPanel(),
@@ -20649,7 +20649,7 @@ function closeFrameworkImagesPanel() {
   if (frameworkImagesPanel) frameworkImagesPanel.classList.remove('visible');
 }
 
-// ═══ Rise & set at a place (plan 66 C) ═══════════════════════════════════════
+// ═══ Sunrise, Sunset, Moonrise, and Moonset at a place (plan 66 C) ═══════════
 // The Sun's and the Moon's rise, set and upper transit at a place on the LOCAL MEAN day that holds the
 // scene's instant — the observer tier of @essrt/physics (ONE home observer/: the geometric altitude on
 // the model's apparent places of date, Meeus's standard thresholds, the Moon's on its parallax of date),
@@ -20856,7 +20856,7 @@ function createRiseSetPanel() {
 
   const header = document.createElement('div');
   header.className = 'vfp-header';
-  header.innerHTML = '<h2>Rise &amp; set at a place <span class="vfp-subtitle">— the Sun and the Moon on the local mean day of the scene’s instant</span></h2>';
+  header.innerHTML = '<h2>Sunrise, Sunset, Moonrise, and Moonset at a place <span class="vfp-subtitle">— the Sun and the Moon on the local mean day of the scene’s instant</span></h2>';
   const close = document.createElement('div');
   close.className = 'vfp-close';
   close.addEventListener('click', closeRiseSetPanel);
@@ -20877,8 +20877,8 @@ function createRiseSetPanel() {
     <label class="rsp-city-label">City <input class="rsp-city" type="text" placeholder="type a name — or click the map" autocomplete="off" spellcheck="false"><div class="rsp-results" style="display:none"></div></label>
     <label>Latitude <input class="rsp-lat" type="number" step="0.0001" min="-90" max="90"> °N</label>
     <label>Longitude <input class="rsp-lon" type="number" step="0.0001" min="-180" max="180"> °E</label>
-    <label>Clock <select class="rsp-clock"><option value="civil">Local clock (zone of date, or a typed offset)</option><option value="lmt">Local mean time (UT + λ/15)</option><option value="ut">UT</option></select></label>
-    <label class="rsp-off-label">UTC offset <input class="rsp-off" type="number" step="0.25" min="-14" max="14"> h <span class="rsp-hint">(only when no city’s zone is known)</span></label>`;
+    <label>Clock <select class="rsp-clock"><option value="civil">Local clock (time zone of date)</option><option value="lmt">Local mean time (UT + λ/15)</option><option value="ut">UT</option></select></label>
+    <label class="rsp-off-label">UTC offset <input class="rsp-off" type="number" step="0.25" min="-14" max="14"> h <span class="rsp-hint">(no time zone is known for this point — type your own; daylight saving is yours)</span></label>`;
   body.appendChild(controls);
   const dateLine = document.createElement('div');
   dateLine.className = 'rsp-date';
@@ -23427,8 +23427,8 @@ function setupGUI() {
   addTooltip(analysisFolder.addButton({ title: 'Framework images' }).on('click', () => openFrameworkImagesPanel()),
     'The website\u2019s twelve explanatory figures, drawn from the model: every number and date on them is the model\u2019s own, so a changed model changes the figure. Export downloads the figure on screen (PNG or SVG).');
   // plan 66 C: the observer tier's rise and set at a place, on the scene's local mean day
-  addTooltip(analysisFolder.addButton({ title: 'Rise & set at a place' }).on('click', () => openRiseSetPanel()),
-    'Sunrise, sunset, moonrise, moonset and the two transits at a place \u2014 one of the referee\u2019s twelve sites or typed coordinates \u2014 on the local mean day that holds the scene\u2019s instant, in UT and local mean time (a typed civil offset beside them; zones and daylight saving are not modelled). The observer tier of the physics package, held to seconds against astropy.');
+  addTooltip(analysisFolder.addButton({ title: 'Sunrise, Sunset, Moonrise, and Moonset' }).on('click', () => openRiseSetPanel()),
+    'Sunrise, sunset, moonrise, moonset and the two transits at a place \u2014 a city searched by name, a click on the map, or typed coordinates \u2014 on the local mean day that holds the scene\u2019s instant, in the place\u2019s own clock of date, in local mean time or in UT; the night chart for the sixteen days either side. The observer tier of the physics package, held to seconds against astropy. The panel sits at the left: the date stays usable.');
 
   // ── K8: the Standard-Model overlay — a comparison INSTRUMENT (toggles and
   // readouts, not a panel), so it is a folder under the tabs (owner: too

@@ -636,7 +636,7 @@ The renderers live in `src/framework-images.js` (no THREE; each `render(ctx) →
 
 ---
 
-## Rise & set at a place
+## Sunrise, Sunset, Moonrise, and Moonset
 
 ### Purpose
 
@@ -645,7 +645,7 @@ Sunrise, sunset, moonrise, moonset and the two upper transits at a place, on the
 ### Accessing the Panel
 
 1. Open the Tweakpane Tools folder, Analysis tab
-2. Click "Rise & set at a place"
+2. Click "Sunrise, Sunset, Moonrise, and Moonset"
 3. Pick the place one of three ways: type a city name (the list under the field names every place of 15,000 people or more, largest first; Enter or a click chooses), click the map (the present-day Earth map centred on Greenwich: a click's x is the longitude, its y the latitude; the click is named after the nearest city within 100 km and takes its time zone — in the open ocean it is a place of its own), or type a latitude and an east longitude
 4. Choose the clock: the **local clock** (the place's zone of date, daylight saving included; a typed UTC offset where no zone is known), **local mean time** or **UT**. The panel is docked at the left and leaves the scene's controls usable: change the date in Simulation Controls and the rows follow
 
