@@ -41,7 +41,10 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   galacticTriadEquatorialJ2000, galacticTurnRadAtYear, SUN_GALACTIC_ORBIT, eclipticCrossings, constellationAtLongitude, setBoundaryTable, ECLIPTIC_J2000_EQUATORIAL,
   // the lunar shadow's cone at the Moon's distance (ONE home eclipse/formula, the finders' rule): the Moon's drawn
   // darkening in the Earth's shadow rides it, not the directional light's parallel-ray cylinder (doc 111 §1.65)
-  lunarShadowGeometry } from '@essrt/physics';
+  lunarShadowGeometry,
+  // the observer tier (plan 66, ONE home observer/): the Sun's and the Moon's rise, set and transit at a place on a
+  // local mean day — the Tools › Analysis "Rise & set at a place" panel reads these on the seated tier model
+  riseSetAtDay, localMeanDayStartJDUT, localMeanTimeHours, utHours, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE } from '@essrt/physics';
 // K8 — the reference package: ONE-WAY imports (comparison only;
 // @essrt/reference is private-by-construction and nothing in the model
 // chain depends on it). publishedCurves migrated here from
@@ -4669,6 +4672,20 @@ if (typeof window !== 'undefined') {
     // Plan 17: the Framework images — each built figure's { svg, numbers, sources } at J2000
     frameworkImages: () => Object.fromEntries(FRAMEWORK_IMAGES.filter((c) => c.render).map((c) => [c.id, _fipRender(c)])),
     openFrameworkImagesPanel: (id) => { openFrameworkImagesPanel(); if (id) updateFrameworkImagesPanel(id); },
+    // plan 66 C: the Rise & set at a place panel — open/close, set the place (and the typed civil offset), read
+    // every shown field beside the JD it was formatted from (the rise-set-panel gate compares them with the Node tier)
+    riseSetPanel: {
+      open: () => openRiseSetPanel(),
+      close: () => closeRiseSetPanel(),
+      set: (latDeg, lonDeg, civilOffsetHours = 0, siteName = null) => {
+        Object.assign(_riseSetPlace, { latDeg, lonDeg, civilOffsetHours, siteName });
+        if (riseSetPanel) { riseSetPanel._latIn.value = String(latDeg); riseSetPanel._lonIn.value = String(lonDeg); riseSetPanel._offIn.value = String(civilOffsetHours); riseSetPanel._siteSel.value = siteName ?? ''; }
+        updateRiseSetPanel(true);
+      },
+      state: () => _riseSetState(),
+      sites: () => _riseSetSites,
+      tableText: () => (riseSetPanel ? riseSetPanel._table.textContent : null),
+    },
     // the chart-export gate reads the model surfaces through the figures' own reader object (J2000)
     frameworkImagesContext: () => createFrameworkImagesContext(2000),
     // the chart-export gate's rasterizer subject (the planet-inclination paper form)
@@ -20618,6 +20635,204 @@ function closeFrameworkImagesPanel() {
   if (frameworkImagesPanel) frameworkImagesPanel.classList.remove('visible');
 }
 
+// ═══ Rise & set at a place (plan 66 C) ═══════════════════════════════════════
+// The Sun's and the Moon's rise, set and upper transit at a place on the LOCAL MEAN day that holds the
+// scene's instant — the observer tier of @essrt/physics (ONE home observer/: the geometric altitude on
+// the model's apparent places of date, Meeus's standard thresholds, the Moon's on its parallax of date),
+// read on the browser's seated tier model (_tierModelB), held to seconds against astropy by the
+// rise-set gate. No physics here: the panel formats what riseSetAtDay answers. Times in UT and in local
+// mean time (UT + λ/15); the civil column adds a TYPED offset — zones and daylight saving are politics,
+// not physics, and are not modelled. The place: one of the referee record's twelve sites (the record
+// data/rise-set-reference.json is the ONE home of that list, shipped with the build) or typed
+// coordinates. Recomputed from the render loop only when the local day, the place or the body changed.
+let riseSetPanel = null;
+let _riseSetSites = null;          // the referee record's sites, fetched once on first open
+const _riseSetMemo = { key: '', rows: null };
+const RISE_SET_DEFAULT_SITE = { name: 'Greenwich', latDeg: 51.4778, lonDeg: 0 };
+
+/** The panel's place and offset — the typed values (the dropdown writes them). */
+const _riseSetPlace = { latDeg: RISE_SET_DEFAULT_SITE.latDeg, lonDeg: RISE_SET_DEFAULT_SITE.lonDeg, civilOffsetHours: 0, siteName: RISE_SET_DEFAULT_SITE.name };
+
+/** hours in [0, 24) → HH:MM:SS */
+function _riseSetHMS(h) {
+  const s = ((Math.round(h * 3600) % 86400) + 86400) % 86400;
+  return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+/** a JD → the civil date string of its day (astronomical year, 0 = 1 BC) */
+function _riseSetDateString(jd) {
+  const c = jdToCalendar(jd);
+  const y = c.year < 0 ? `−${String(-c.year).padStart(4, '0')}` : String(c.year).padStart(4, '0');
+  return `${y}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`;
+}
+
+/** The local mean day (its UT start) that holds the scene's instant at the place. */
+function _riseSetDayStart(jdUT, lonDeg) {
+  const localMidnight = Math.floor(jdUT + 0.5 + lonDeg / 360) - 0.5;   // the local mean midnight before the instant, as a calendar-midnight JD
+  return localMeanDayStartJDUT(localMidnight, lonDeg);
+}
+
+/**
+ * The panel's rows for the scene's instant at the place: both bodies through riseSetAtDay on the tier
+ * model, or the era refusal. Pure in (jdUT day, lat, lon) — memoized on that key.
+ */
+function _riseSetCompute() {
+  const jdUT = jdFromPos(o.pos);
+  if (!Number.isFinite(jdUT)) return null;
+  const { latDeg, lonDeg } = _riseSetPlace;
+  const jdUTStart = _riseSetDayStart(jdUT, lonDeg);
+  const key = `${jdUTStart}|${latDeg}|${lonDeg}`;
+  if (_riseSetMemo.key === key) return _riseSetMemo.rows;
+  const model = _tierModelB();
+  /** @type {any} */
+  const out = { jdUT, jdUTStart, latDeg, lonDeg, localDate: _riseSetDateString(jdUTStart + lonDeg / 360 + 1e-9), sceneDate: _riseSetDateString(jdUT), refused: null, bodies: {} };
+  try {
+    for (const body of ['sun', 'moon']) out.bodies[body] = riseSetAtDay(model, jdUTStart, latDeg, lonDeg, body);
+  } catch (err) {
+    if (err && err.code === OBSERVER_ERA_CODE) { out.refused = err.message; out.bodies = {}; }
+    else throw err;
+  }
+  _riseSetMemo.key = key;
+  _riseSetMemo.rows = out;
+  return out;
+}
+
+/** The hook's view: every field the panel shows, as strings, beside the JDs they were formatted from. */
+function _riseSetState() {
+  const r = _riseSetCompute();
+  if (!r) return null;
+  const inst = (jd) => (jd === null ? null : { jdUT: jd, ut: _riseSetHMS(utHours(jd)), localMeanTime: _riseSetHMS(localMeanTimeHours(jd, r.lonDeg)), civil: _riseSetHMS(utHours(jd) + _riseSetPlace.civilOffsetHours) });
+  const bodies = {};
+  for (const b of Object.keys(r.bodies)) {
+    const x = r.bodies[b];
+    bodies[b] = { state: x.state, rise: inst(x.rise), set: inst(x.set), transit: inst(x.transit), transitAltitudeDeg: x.transitAltitudeDeg, thresholdDeg: x.thresholdDeg };
+  }
+  return { jdUT: r.jdUT, jdUTStart: r.jdUTStart, latDeg: r.latDeg, lonDeg: r.lonDeg, civilOffsetHours: _riseSetPlace.civilOffsetHours, siteName: _riseSetPlace.siteName, localDate: r.localDate, sceneDate: r.sceneDate, refused: r.refused, bodies };
+}
+
+function createRiseSetPanel() {
+  const panel = document.createElement('div');
+  panel.id = 'riseSetPanel';
+  const overlay = document.createElement('div');
+  overlay.className = 'vfp-overlay';
+  overlay.addEventListener('click', closeRiseSetPanel);
+  panel.appendChild(overlay);
+  const dialog = document.createElement('div');
+  dialog.className = 'vfp-dialog rsp-dialog';
+  panel.appendChild(dialog);
+
+  const header = document.createElement('div');
+  header.className = 'vfp-header';
+  header.innerHTML = '<h2>Rise &amp; set at a place <span class="vfp-subtitle">— the Sun and the Moon on the local mean day of the scene’s instant</span></h2>';
+  const close = document.createElement('div');
+  close.className = 'vfp-close';
+  close.addEventListener('click', closeRiseSetPanel);
+  header.appendChild(close);
+  dialog.appendChild(header);
+
+  const body = document.createElement('div');
+  body.className = 'vfp-body';
+  const controls = document.createElement('div');
+  controls.className = 'rsp-controls';
+  controls.innerHTML = `
+    <label>Place <select class="rsp-site"><option value="">Typed coordinates</option></select></label>
+    <label>Latitude <input class="rsp-lat" type="number" step="0.0001" min="-90" max="90"> °N</label>
+    <label>Longitude <input class="rsp-lon" type="number" step="0.0001" min="-180" max="180"> °E</label>
+    <label>Civil offset <input class="rsp-off" type="number" step="0.25" min="-14" max="14"> h</label>`;
+  body.appendChild(controls);
+  const dateLine = document.createElement('div');
+  dateLine.className = 'rsp-date';
+  body.appendChild(dateLine);
+  const table = document.createElement('table');
+  table.className = 'cfm-r2-table rsp-table';
+  body.appendChild(table);
+  const note = document.createElement('div');
+  note.className = 'vfp-model-note rsp-note';
+  note.innerHTML = 'Geometric altitude on the model’s apparent places of date with the standard rise/set thresholds (Meeus ch. 15: the Sun’s upper limb at the refracted horizon, −0°50′; the Moon’s 0.7275 π − 34′ on its parallax of date); the transit is the meridian passage. '
+    + 'Local mean time = UT + λ/15; the civil column adds the typed offset — time zones and daylight saving are not modelled. '
+    + `The scene’s date is UT; the day shown is the LOCAL mean day that holds the scene’s instant at the place. Answered inside the observer tier’s era (${OBSERVER_ERA_YEARS.min}…${OBSERVER_ERA_YEARS.max}); `
+    + 'held to seconds against astropy by the rise-set gate (<code>tools/verify/rise-set.js</code>).';
+  body.appendChild(note);
+  dialog.appendChild(body);
+
+  const siteSel = controls.querySelector('.rsp-site'), latIn = controls.querySelector('.rsp-lat'), lonIn = controls.querySelector('.rsp-lon'), offIn = controls.querySelector('.rsp-off');
+  latIn.value = String(_riseSetPlace.latDeg); lonIn.value = String(_riseSetPlace.lonDeg); offIn.value = String(_riseSetPlace.civilOffsetHours);
+  const applyTyped = () => {
+    const lat = Number(latIn.value), lon = Number(lonIn.value), off = Number(offIn.value);
+    if (Number.isFinite(lat) && Math.abs(lat) <= 90) _riseSetPlace.latDeg = lat;
+    if (Number.isFinite(lon) && Math.abs(lon) <= 180) _riseSetPlace.lonDeg = lon;
+    if (Number.isFinite(off) && Math.abs(off) <= 14) _riseSetPlace.civilOffsetHours = off;
+    updateRiseSetPanel(true);
+  };
+  latIn.addEventListener('change', () => { siteSel.value = ''; _riseSetPlace.siteName = null; applyTyped(); });
+  lonIn.addEventListener('change', () => { siteSel.value = ''; _riseSetPlace.siteName = null; applyTyped(); });
+  offIn.addEventListener('change', applyTyped);
+  siteSel.addEventListener('change', () => {
+    const s = (_riseSetSites || []).find((x) => x.name === siteSel.value);
+    if (s) { latIn.value = String(s.latDeg); lonIn.value = String(s.lonDeg); offIn.value = String(Math.round(s.lonDeg / 15)); _riseSetPlace.siteName = s.name; applyTyped(); }
+  });
+  Object.assign(panel, { _table: table, _dateLine: dateLine, _siteSel: siteSel, _latIn: latIn, _lonIn: lonIn, _offIn: offIn, _lastKey: '' });
+  document.body.appendChild(panel);
+  return panel;
+}
+
+/** Fill the site dropdown from the referee record (once). */
+function _riseSetFillSites() {
+  const P = riseSetPanel;
+  if (!P || !_riseSetSites) return;
+  const sel = P._siteSel;
+  if (sel.options.length > 1) return;
+  for (const s of [RISE_SET_DEFAULT_SITE, ..._riseSetSites.filter((x) => x.name !== RISE_SET_DEFAULT_SITE.name)]) {
+    const opt = document.createElement('option');
+    opt.value = s.name; opt.textContent = `${s.name} (${s.latDeg.toFixed(2)}°, ${s.lonDeg.toFixed(2)}°)`;
+    sel.appendChild(opt);
+  }
+  if (_riseSetPlace.siteName) sel.value = _riseSetPlace.siteName;
+}
+
+/** Rewrite the panel when the local day, the place or the offset changed (called from the render loop; cheap when nothing moved). */
+function updateRiseSetPanel(force = false) {
+  const P = riseSetPanel;
+  if (!P || !P.classList.contains('visible')) return;
+  const s = _riseSetState();
+  if (!s) return;
+  const key = `${s.jdUTStart}|${s.latDeg}|${s.lonDeg}|${s.civilOffsetHours}`;
+  if (!force && P._lastKey === key) return;
+  P._lastKey = key;
+  const esc = escapeXml;
+  P._dateLine.innerHTML = `Scene instant <b>${esc(s.sceneDate)} ${esc(_riseSetHMS(utHours(s.jdUT)))} UT</b> · local mean day at the place <b>${esc(s.localDate)}</b> (starts JD ${s.jdUTStart.toFixed(5)} UT; λ/15 = ${(s.lonDeg / 15 >= 0 ? '+' : '−') + _riseSetHMS(Math.abs(s.lonDeg) / 15)})`;
+  if (s.refused) {
+    P._table.innerHTML = `<tr><td class="rsp-refused">${esc(s.refused)}</td></tr>`;
+    return;
+  }
+  const cell = (x) => (x ? `<td>${x.ut}</td><td>${x.localMeanTime}</td><td>${x.civil}</td>` : '<td>—</td><td>—</td><td>—</td>');
+  const stateText = { normal: '', 'no-rise': 'no rise on this day', 'no-set': 'no set on this day', 'always-up': 'always above the horizon', 'always-down': 'always below the horizon' };
+  let html = '<tr><th>Body</th><th>Event</th><th>UT</th><th>Local mean time</th><th>Civil (typed offset)</th><th>Altitude</th></tr>';
+  for (const [b, label] of [['sun', 'Sun'], ['moon', 'Moon']]) {
+    const x = s.bodies[b];
+    if (!x) continue;
+    const st = stateText[x.state] ? ` <span class="rsp-state">${esc(stateText[x.state])}</span>` : '';
+    html += `<tr><td rowspan="3"><b>${label}</b>${st}</td><td>rise</td>${cell(x.rise)}<td>${x.thresholdDeg.toFixed(3)}° (threshold)</td></tr>`;
+    html += `<tr><td>transit</td>${cell(x.transit)}<td>${x.transitAltitudeDeg === null ? '—' : x.transitAltitudeDeg.toFixed(2) + '°'}</td></tr>`;
+    html += `<tr><td>set</td>${cell(x.set)}<td>${x.thresholdDeg.toFixed(3)}° (threshold)</td></tr>`;
+  }
+  P._table.innerHTML = html;
+}
+
+function openRiseSetPanel() {
+  if (!riseSetPanel) riseSetPanel = createRiseSetPanel();
+  riseSetPanel.classList.add('visible');
+  if (!_riseSetSites) {
+    fetchRepoJson('data/rise-set-reference.json').then((d) => {
+      if (d && Array.isArray(d.sites)) { _riseSetSites = d.sites; _riseSetFillSites(); }
+    }).catch((err) => console.warn('[RiseSet] the referee record’s site list did not load:', err));
+  } else _riseSetFillSites();
+  updateRiseSetPanel(true);
+}
+
+function closeRiseSetPanel() {
+  if (riseSetPanel) riseSetPanel.classList.remove('visible');
+}
+
 // Update live data in hierarchy inspector (called from render loop)
 /**
  * Planet Orbit Analysis — per-frame update (called from the animation loop): the
@@ -22913,7 +23128,7 @@ function setupGUI() {
   {
     const tabItems = toolTabs.element.querySelectorAll('.tp-tbiv');
     if (tabItems[0]) tabItems[0].title = 'The model against references: published formulas and the JPL WebGeoCalc observations.';
-    if (tabItems[1]) tabItems[1].title = 'The model’s own predictions: one planet’s orbit of date, the deep-time evolution from Earth–Moon genesis, Earth’s climate formula, the day-length rate.';
+    if (tabItems[1]) tabItems[1].title = 'The model’s own predictions: one planet’s orbit of date, the deep-time evolution from Earth–Moon genesis, Earth’s climate formula, the day-length rate, the Sun’s and the Moon’s rise and set at a place.';
   }
   addTooltip(verifyFolder.addButton({ title: 'Framework Verification' }).on('click', () => openVerificationPanel()),
     'The model against published formulas (Laskar, Meeus, Capitaine, Vondr\u00e1k, Berger, \u2026) for eccentricity, obliquity, year lengths, precession, \u0394T and the Moon, on four windows from \u00b123,000 years to \u00b11 Myr; plus the all-planet inclination and eccentricity charts, the precession periods, the Milankovitch overview and the analemma.');
@@ -22933,6 +23148,9 @@ function setupGUI() {
     'The day-length rate dLOD/dt decomposed into its drivers (tidal + GIA + the cycle stack + the core\u2013mantle swing) against named historical climate periods (MWP / LIA / Bond events / 8.2 ka / 4.2 ka / LBA / Iron Age cold / modern warming) and the GISP2 / LR04 temperature proxies.');
   addTooltip(analysisFolder.addButton({ title: 'Framework images' }).on('click', () => openFrameworkImagesPanel()),
     'The website\u2019s twelve explanatory figures, drawn from the model: every number and date on them is the model\u2019s own, so a changed model changes the figure. Export downloads the figure on screen (PNG or SVG).');
+  // plan 66 C: the observer tier's rise and set at a place, on the scene's local mean day
+  addTooltip(analysisFolder.addButton({ title: 'Rise & set at a place' }).on('click', () => openRiseSetPanel()),
+    'Sunrise, sunset, moonrise, moonset and the two transits at a place \u2014 one of the referee\u2019s twelve sites or typed coordinates \u2014 on the local mean day that holds the scene\u2019s instant, in UT and local mean time (a typed civil offset beside them; zones and daylight saving are not modelled). The observer tier of the physics package, held to seconds against astropy.');
 
   // ── K8: the Standard-Model overlay — a comparison INSTRUMENT (toggles and
   // readouts, not a panel), so it is a folder under the tabs (owner: too
@@ -23314,6 +23532,7 @@ function render(now) {
     updateBalanceMinMax();
     calculateInvariablePlaneFromAngularMomentum();
     updateHierarchyLiveData();
+    updateRiseSetPanel();
     updateInclinationPathMarker();
     updateEccentricityPathMarker();
     updateInvariablePlanePosition();

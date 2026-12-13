@@ -259,6 +259,15 @@ The keys the open Planet Orbit Analysis panel takes are listed in [doc 51 §8](5
 3. Watch for 8 years (simulation time)
 4. Venus traces a 5-pointed star pattern relative to Earth
 
+### Find sunrise and moonrise at a place
+
+1. Set the scene's date (Simulation Controls) — the clock is UT
+2. Open **Tools › Analysis › Rise & set at a place**
+3. Pick a place from the dropdown (twelve sites, Greenwich first) or type a latitude and an east longitude; type your civil offset in hours if you want a civil column (time zones and daylight saving are not modelled)
+4. Read sunrise, sunset, moonrise, moonset and the two transits for the local mean day that holds the scene's instant, in UT and in local mean time (UT + λ/15); a polar day or night, or the Moon's one skipped event a month, is named in the Body column
+
+The times are the physics package's own (held to seconds against astropy by the rise-set gate); the same functions answer the API's `/v1/observer/rise-set`. Details: [doc 50](50-ui-panels-reference.md#rise--set-at-a-place).
+
 ### Track Perihelion-Solstice Alignment
 
 1. Enter Julian Day **<!--v:periAlignJD-->2,176,153<!--/v-->** (early 1246 AD — the perihelion–solstice alignment of the IAU mean elements; the model's own orbital series crosses at <!--v:periAlignYearSeries-->1246.1<!--/v--> AD)

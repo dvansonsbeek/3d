@@ -456,7 +456,9 @@ gate, `test:perf` (ratio thresholds, travel-speed, paused-idle and
 monitor-polling rows) and the `test:snapshot` chain: the goldens,
 `epoch-consistency`, `wobble-center` (the solstice marker and its trace),
 `lunar-eclipse-shade` (the Moon's darkening in the Earth's shadow rides the
-umbral cone, §1.65), `size-boost` (§1.63), `controls-sweep` (every live pane control perturbed
+umbral cone, §1.65), `rise-set-panel` (the Rise & set at a place panel's every
+field ≡ the Node observer tier at the same local mean day and place, plan 66 C),
+`size-boost` (§1.63), `controls-sweep` (every live pane control perturbed
 and restored, every button clicked, the Sun unscaled and the Moon's placed
 distance ≡ the model's after each), `chart-export`, `tools-panels` (every Tools panel and
 every Framework Verification category), `reports-export` (the three Reports

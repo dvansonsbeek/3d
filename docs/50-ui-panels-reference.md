@@ -636,6 +636,34 @@ The renderers live in `src/framework-images.js` (no THREE; each `render(ctx) →
 
 ---
 
+## Rise & set at a place
+
+### Purpose
+
+Sunrise, sunset, moonrise, moonset and the two upper transits at a place, on the local mean day that holds the scene's instant — the observer tier of the physics package (`packages/physics/src/observer/`, plan 66): the geometric altitude on the model's apparent places of date with the standard rise/set thresholds (Meeus ch. 15: the Sun's upper limb at the refracted horizon, −0°50′; the Moon's 0.7275 π − 34′ on its parallax of date), the transit the meridian passage. The same functions answer the API's `/v1/observer/rise-set` and the MCP tool `essrt_rise_set`; the gate `tools/verify/rise-set.js` holds them to seconds against astropy's topocentric computation at twelve places through 2026.
+
+### Accessing the Panel
+
+1. Open the Tweakpane Tools folder, Analysis tab
+2. Click "Rise & set at a place"
+3. Pick a place from the dropdown (the referee record's twelve sites: the lunar list's ten documented places, Tromsø and Quito; Greenwich first) or type a latitude and an east longitude; type a civil offset in hours if you want a civil column — time zones and daylight saving are not modelled, so the offset is yours
+
+### What it shows
+
+| Element | Meaning |
+|---|---|
+| **Scene instant** | the scene's clock in UT, and the LOCAL mean day at the place that holds it (its start as a UT Julian Day; the place's λ/15) — the day the rows describe. A place east of the scene's date line can be a calendar day ahead of the scene's UT date |
+| **UT / Local mean time / Civil** | each instant three ways: UT; local mean time = UT + λ/15 (the Sun on the meridian near 12:00); civil = UT + the typed offset |
+| **Altitude** | the transit row's altitude (the meridian passage; for the Moon up to 0.02° below its true maximum, its declination moving 5° a day); the rise and set rows show the body's threshold of date |
+| **State** | *no rise on this day* / *no set on this day* (the Moon skips one event about once a month; the Sun at a polar circle's edge), *always above* / *always below the horizon* (the polar day and night); the Moon's transit row reads — on its one transit-less day a month |
+| **Era** | the tier answers inside −8000…12000; outside it the table reads the refusal (the hour angle rides the accumulated length-of-day drift) |
+
+The rows are recomputed only when the local day, the place or the offset changes; a playing scene redraws them once per day crossing.
+
+### Code locations
+
+`createRiseSetPanel` / `updateRiseSetPanel` / `openRiseSetPanel` in `src/script.js` (the `.rsp-` styles in `style.css`); the hook `window.__test__.riseSetPanel` (open, close, set, state, sites, tableText); the browser gate `test/browser/rise-set-panel.test.mjs` compares every shown field with the Node tier at the same day and place; the site list is read from `data/rise-set-reference.json` (the referee record, shipped by `tools/copy-refdata.mjs`).
+
 ## Validation: Angular Momentum Calculation
 
 The Plane Verification rows (Positions (Invariable Plane) › Plane Verification) — the plane's tilt and node from the summed angular momenta against the published Souami & Souchay (2012) values, with each planet's share — are described in [doc 05 § Angular Momentum Validation (Option A vs B)](05-invariable-plane-overview.md#angular-momentum-validation-option-a-vs-b).

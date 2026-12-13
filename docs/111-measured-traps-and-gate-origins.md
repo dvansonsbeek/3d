@@ -3579,6 +3579,20 @@ The `test:snapshot` chain also carries:
   new Moon unshaded, no page error (born from the owner's look: a 0.93
   partial eclipse drawn as total by the shadow map's parallel-ray cylinder;
   fail-proven via `ESSRT_LUNAR_SHADE_PLANT=1`, the cylinder put back).
+- **`rise-set-panel`** (plan 66 C) — the Tools › Analysis "Rise & set at a
+  place" panel shows what the observer tier answers: with the clock jumped to
+  2026-06-21 12:00 UT, every field the panel formats (UT, local mean time,
+  civil) is read back through the hook beside the JD it came from and compared
+  with the Node package's `riseSetAtDay` on the same seated inputs at the same
+  local mean day and place — Greenwich (λ = 0: local mean time ≡ UT), Babylon
+  with a typed offset of 3 h (local mean time = UT + 2:57:44, civil = UT + 3 h),
+  Tromsø (the Sun always-up, the table says so), the −382 Dec 23 day at Babylon
+  (the Moon sets before the Sun rises, doc 102's record), a day at −9000 (the
+  era refusal, not a table), the DOM's text carrying the state's strings, no
+  page error. Measured: the browser's seated tier model and the Node seated
+  model agree to 0.00 s on every instant (the same bisection on the same banked
+  tables); the row's tolerance is 2 s. Fail-proven via
+  `ESSRT_RISE_SET_PANEL_PLANT=1` (the Node tier read one minute later).
 - **`dev-build-smoke`** (plan 59's audit, finding D; §1.48) — the bundle
   built the way the dev server bundles it (`--no-scope-hoist --no-optimize`,
   the HMR runtime the one difference) served through the harness: the page
@@ -3844,6 +3858,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_OBLIQ_REALIZED_PLANT=1` | `tools/verify/obliquity-hybrid.js` | the predicted realized obliquity period × 1.005 |
 | `ESSRT_OBSERVER_PLANT=1` | `packages/physics/test/observer.test.mjs` | the observer tier handed a model whose GMST is 1° off (four minutes of clock) while the reference reads the true model — the moved Moon-altitude function's identity row and the transit rows fail (plan 66 A) |
 | `ESSRT_PERI_SUN_PLANT=1` | `test/browser/perihelion-at-sun.test.mjs` | the expected marker distance shifted by 1 % |
+| `ESSRT_RISE_SET_PANEL_PLANT=1` | `test/browser/rise-set-panel.test.mjs` | the panel's instants compared with the Node tier read one minute later — every instant row fails (plan 66 C) |
 | `ESSRT_RISE_SET_PLANT=1` | `tools/verify/rise-set.js` | the observer tier handed a model whose GMST is 0.25° off (one minute of clock) against the astropy referee record — every rise, set and transit fails its tolerance (plan 66 B) |
 | `ESSRT_WANDER_PLANT=1` | `tools/fixtures/record-wander-window-baseline.mjs` (the wander-window baseline, 1,042 values) | one fixture value by 1 ULP |
 | `ESSRT_PY_SMOKE_PLANT=1` | `tools/check-python-smoke.mjs` | one fake stage-C failure |
