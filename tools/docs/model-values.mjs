@@ -2124,27 +2124,6 @@ export const VALUES = {
     // the historical entries' documented sites: the Moon above the site's horizon during the umbral phase
     keys.lunarSitesChecked = { get: () => la.sites.entriesChecked, render: (v) => String(v) };
     keys.lunarSitesVisibleDuringUmbra = { get: () => la.sites.visibleDuringUmbra, render: (v) => String(v) };
-    // The ONE historical site the Moon is below during the umbral phase, keyed by
-    // what it IS rather than by the record's name: a `lunarBabylon382…` key would
-    // keep resolving after the result moved, leaving the Lunar Eclipse page's "the
-    // one exception is …" sentence stale and nothing to catch it (which is how a
-    // typed "14" survived on that page for days). These keys exist only while the
-    // count is exactly one, so a change in the result stops the build instead.
-    const sitesNotVisible = la.sites.entries.filter((e) => !e.visibleDuringUmbra);
-    const siteNotVisible = () => {
-      if (sitesNotVisible.length !== 1) {
-        throw new Error(`lunar-alignment: ${sitesNotVisible.length} historical sites have the Moon below the horizon during umbra, not 1 — these lunarSiteNotVisible* keys and the prose that reads them (hu's Lunar Eclipse Validation §10) describe a single exception and must be revisited`);
-      }
-      return sitesNotVisible[0];
-    };
-    /** Signed degrees, U+2212 for the minus, at the record's own two decimals. */
-    const siteAltDeg = (v) => (v < 0 ? '−' : '') + Math.abs(Number(v)).toFixed(2);
-    keys.lunarSiteNotVisibleLabel = { get: () => siteNotVisible().label, render: (v) => String(v), note: 'the one historical entry whose documented site cannot see the umbral phase' };
-    keys.lunarSiteNotVisibleSite = { get: () => siteNotVisible().site, render: (v) => String(v) };
-    keys.lunarSiteNotVisibleAltFirstContactDeg = { get: () => siteNotVisible().moonAltitudeAtFirstUmbralContactDeg, render: siteAltDeg, unit: '°' };
-    keys.lunarSiteNotVisibleAltMaximumDeg = { get: () => siteNotVisible().moonAltitudeAtMaximumDeg, render: siteAltDeg, unit: '°' };
-    keys.lunarSiteNotVisibleAltLastContactDeg = { get: () => siteNotVisible().moonAltitudeAtLastUmbralContactDeg, render: siteAltDeg, unit: '°' };
-    keys.lunarSiteNotVisibleModelMinusCanonMinutes = { get: () => siteNotVisible().modelMinusCanonMinutes, render: (v) => Number(v).toFixed(2), unit: 'min', note: 'the event itself is found: this is the model-minus-canon time for it' };
     keys.lunarBabylon746MagnitudeUmbral = { get: () => la.babylon746.magnitudeUmbral, render: (v) => Number(v).toFixed(3) };
     keys.lunarBabylon746CanonMagnitudeUmbral = { get: () => la.babylon746.canonMagnitudeUmbral, render: (v) => Number(v).toFixed(3) };
     keys.lunarBabylon746AltitudeDeg = { get: () => la.babylon746.babylonMoonAltitudeDeg, render: (v) => Number(v).toFixed(1), unit: '°' };

@@ -123,7 +123,7 @@
   },
   "sites": {
     "entriesChecked": 28,
-    "visibleDuringUmbra": 27,
+    "visibleDuringUmbra": 28,
     "entries": [
       {
         "label": "1917 Jul 4 Total",
@@ -317,13 +317,13 @@
       },
       {
         "label": "−382 Dec 23 Partial",
-        "site": "Babylon",
+        "site": "Athens",
         "found": true,
         "modelMinusCanonMinutes": 2.26,
-        "moonAltitudeAtMaximumDeg": -10.33,
-        "moonAltitudeAtFirstUmbralContactDeg": -1.95,
-        "moonAltitudeAtLastUmbralContactDeg": -17.95,
-        "visibleDuringUmbra": false
+        "moonAltitudeAtMaximumDeg": 6.99,
+        "moonAltitudeAtFirstUmbralContactDeg": 15.68,
+        "moonAltitudeAtLastUmbralContactDeg": -1.25,
+        "visibleDuringUmbra": true
       },
       {
         "label": "−490 Apr 26 Partial",
@@ -837,7 +837,7 @@
       "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
       "public/input/climate-formula-coefficients.json": "sha256-content:3f38ec61c9ed682d89cf756036fd57b91e605e98a2cdf0dc1dbec8c93a9bb8a9",
       "public/input/lunar-eclipses-documented.json": "sha256-content:654d094072390dd74992d45c7cfb1134f9f1dc15e9f8f19820622d304ca35eb0",
-      "public/input/lunar-eclipses-historical.json": "sha256-content:1cd7aac7933a4f1bbce17e67d9b115f757721899aa54a94f7cdcf00d16749b73",
+      "public/input/lunar-eclipses-historical.json": "sha256-content:32901da9bb1478748eaabd70d81a6d9e2bf567f7a2ac82fe8d68c9cf645981b4",
       "public/input/lunar-eclipses-nasa.json": "sha256-content:3a734f6e8f06628f2135f09160c0a2a2ea6441528815ccbed048a61e0118b986",
       "public/input/lunar-eclipses-stephenson-2016.json": "sha256-content:c082918aaa96aed902b7222c1171003493bab3acad37c4f78adacbae3e69ba84",
       "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",

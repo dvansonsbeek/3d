@@ -340,19 +340,22 @@ section tests: the Moon above the site's horizon during the umbral phase at the
 model's own instants — at maximum and at the canon's two umbral contacts around
 it, so a Moon rising eclipsed (Constantinople 1453: −1.7° at maximum, +11° at
 the last contact) counts at its contact. The record reads
-<!--v:lunarSitesVisibleDuringUmbra-->27<!--/v--> of <!--v:lunarSitesChecked-->28<!--/v-->; the one
-miss is the Almagest's <!--v:lunarSiteNotVisibleLabel-->−382 Dec 23 Partial<!--/v--> at
-<!--v:lunarSiteNotVisibleSite-->Babylon<!--/v-->, where the model and the canon
-put the whole umbral phase below the horizon
-(<!--v:lunarSiteNotVisibleAltFirstContactDeg-->−1.95<!--/v-->° at first contact,
-<!--v:lunarSiteNotVisibleAltMaximumDeg-->−10.33<!--/v-->° at maximum,
-<!--v:lunarSiteNotVisibleAltLastContactDeg-->−17.95<!--/v-->° at last contact; the canon's
-maximum at 09:15 TT, Babylon's midday; the event itself found
-<!--v:lunarSiteNotVisibleModelMinusCanonMinutes-->2.26<!--/v--> min after the canon's instant) — a finding
-recorded as such (doc 111 §1.56's rule), not a tolerance: Ptolemy's report of
-this first eclipse of his Babylonian triad is the one whose transmitted
-circumstances do not fit Babylon's sky, and the row now says so in minutes
-and degrees.
+<!--v:lunarSitesVisibleDuringUmbra-->28<!--/v--> of <!--v:lunarSitesChecked-->28<!--/v-->.
+
+The −382 Dec 23 eclipse, the first of the triad Hipparchus used for the lunar
+anomaly (Almagest IV 11), is the one entry whose site is not Babylon. The
+record dates it by the Athenian archon and describes a small section of the
+disc eclipsed from the north-east with half an hour of night remaining, the
+Moon setting still eclipsed; the owner's reading of the tablet text and
+"Ptolemy, Babylon and the Rotation of the Earth" (academia.edu/2360680)
+settle the discussion: the observation was made at Athens. The model's sky
+agrees to the minute — at Athens the first umbral contact at 05:51 local mean
+time with the Moon 15.7° up, maximum (magnitude 0.22) at 06:40 at 7°, moonset
+at 07:21 with the last contact eight minutes later; at Babylon the Moon had set
+at 07:02 local, eleven minutes before first contact. The entry's site is
+Athens, and the row holds. (A first reading of this entry with Babylon as its
+site had the whole umbral phase below the horizon, and had quoted the canon's
+09:15 TT maximum as if it were a Babylonian clock reading: it is 05:03 UT.)
 
 *Note*: the predictive finders (`findLunarEclipsesInRange` and
 `findSolarEclipsesInRange`) discover events in arbitrary year ranges,

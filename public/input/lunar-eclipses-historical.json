@@ -427,17 +427,17 @@
     },
     {
       "jd": 1581888.7102,
-      "label": "−382 Dec 23 Partial — the Babylonian triad (1) — not visible from Babylon in the model or the canon: the record's hour does not fit its sky",
+      "label": "−382 Dec 23 Partial — the first of Hipparchus's triad, observed from Athens before dawn, the Moon setting still eclipsed (the record's archon dating and its sky; not visible from Babylon)",
       "type": "Partial",
       "magnitude_umbral": 0.2064,
-      "visibility": "Babylon — the documented site",
+      "visibility": "Athens — the documented site",
       "era": "Ancient",
-      "source": "Almagest IV 11 (Toomer 1984); NASA Lunar Canon #3915",
+      "source": "Almagest IV 11 (Toomer 1984); 'Ptolemy, Babylon and the Rotation of the Earth' (academia.edu/2360680); NASA Lunar Canon #3915",
       "canon": 3915,
       "site": {
-        "name": "Babylon",
-        "lat": 32.5364,
-        "lon": 44.4209
+        "name": "Athens",
+        "lat": 37.97,
+        "lon": 23.73
       }
     },
     {
