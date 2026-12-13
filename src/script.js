@@ -4670,6 +4670,8 @@ if (typeof window !== 'undefined') {
         'moon arguments':             _vfpMAPaperSvg(_vfpCurrentTabFor('moon-arguments').range),
         'moon months':                _vfpMLPaperSvg(_vfpCurrentTabFor('moon-months').range),
         'planet orbit analysis (orbit of date)': inspectorRenderPaperSVG('jupiter'),
+        // plan 66 C: the Sunrise, Sunset, Moonrise, and Moonset panel's one picture (the scene's instant, the panel's place)
+        'sunrise, sunset, moonrise, and moonset': _riseSetRenderPaperSVG(),
       };
     },
     // Plan 17: the Framework images — each built figure's { svg, numbers, sources } at J2000
@@ -4701,6 +4703,8 @@ if (typeof window !== 'undefined') {
       markerPercent: () => (riseSetPanel ? { left: riseSetPanel._marker.style.left, top: riseSetPanel._marker.style.top } : null),
       tableText: () => (riseSetPanel ? riseSetPanel._table.textContent : null),
       placeText: () => (riseSetPanel ? riseSetPanel._dateLine.textContent : null),
+      // the one Export's picture (the chart-export gate reads it through chartExportForms too)
+      paperSvg: () => _riseSetRenderPaperSVG(),
       chartText: () => (riseSetPanel ? riseSetPanel._chart.textContent : null),
     },
     // the chart-export gate reads the model surfaces through the figures' own reader object (J2000)
@@ -20875,6 +20879,17 @@ function createRiseSetPanel() {
   const header = document.createElement('div');
   header.className = 'vfp-header';
   header.innerHTML = '<h2>Sunrise, Sunset, Moonrise, and Moonset at a place<span class="vfp-subtitle rsp-subtitle">The Sun and the Moon on the day of the scene’s instant, at the place</span></h2>';
+  // the ONE Export (the house standard): the day's table and the night chart as one picture on white
+  const exportBtn = document.createElement('button');
+  exportBtn.className = 'vfp-export-btn';
+  exportBtn.textContent = 'Export';
+  exportBtn.title = 'The day’s table and the night chart as one picture (PNG or SVG), in the clock shown';
+  exportBtn.addEventListener('click', () => {
+    const s = _riseSetState();
+    const place = s && s.place.name ? `${s.place.name}, ${s.place.cc}` : 'a place';
+    openChartExportModal(_riseSetRenderPaperSVG(), `Sunrise, Sunset, Moonrise, and Moonset — ${place}${s ? ` — ${s.localDate}` : ''}`);
+  });
+  header.appendChild(exportBtn);
   const close = document.createElement('div');
   close.className = 'vfp-close';
   close.addEventListener('click', closeRiseSetPanel);
@@ -21109,6 +21124,117 @@ function updateRiseSetPanel(force = false) {
     html += `<tr><td>set</td>${cell(x.set)}<td>${x.thresholdDeg.toFixed(3)}° (threshold)</td></tr>`;
   }
   P._table.innerHTML = html;
+}
+
+/** The night chart's rows for the current (day, place), solved NOW in one pass when the chunked job has not finished
+ *  (the export's path; ~0.5 s) — the same rows the chart shows, left in the memo for it. */
+function _riseSetChartRowsSync(s) {
+  const C = _riseSetChart;
+  const key = `${s.jdUTStart}|${s.latDeg}|${s.lonDeg}`;
+  if (!(C.key === key && C.complete)) {
+    if (C.raf) cancelAnimationFrame(C.raf);
+    const model = _tierModelB();
+    const days = [];
+    for (let i = -RISE_SET_CHART_HALF_DAYS; i <= RISE_SET_CHART_HALF_DAYS + 1; i++) {
+      const jd0 = s.jdUTStart + i;
+      let r;
+      try { r = riseSetAtDay(model, jd0, s.latDeg, s.lonDeg, 'sun'); } catch (err) { if (err && err.code === OBSERVER_ERA_CODE) r = null; else throw err; }
+      days.push({ offset: i, jdUTStart: jd0, state: r ? r.state : 'refused', rise: r ? r.rise : null, set: r ? r.set : null });
+    }
+    Object.assign(C, { key, jdUTStart: s.jdUTStart, days, next: RISE_SET_CHART_HALF_DAYS + 2, complete: true, raf: 0 });
+  }
+  return _riseSetChartState();
+}
+
+/**
+ * The paper form of the panel (the one Export, the house standard: a root width/height, the 16-px title at y = 18,
+ * the credit once in the bottom-right strip, no text below it, no text over 110 characters): the day's table and
+ * the night chart as one picture on white — the owner's reference picture, the day's rows above it.
+ * @returns {string} the SVG document
+ */
+function _riseSetRenderPaperSVG() {
+  const s = _riseSetState();
+  const esc = escapeXml;
+  const W = 960, M = 40;
+  // single quotes inside the double-quoted attribute: a double quote there is valid HTML but not XML, and the raster
+  // path (Image → canvas) parses the SVG as XML — the owner's "the SVG failed to decode"
+  const F = 'Inter,Helvetica,Arial,sans-serif', MONO = "'IBM Plex Mono',Menlo,Consolas,monospace";
+  const placeName = s && s.place.name ? `${s.place.name}, ${s.place.cc}` : (s ? `${Math.abs(s.latDeg).toFixed(2)}°${s.latDeg < 0 ? 'S' : 'N'} ${Math.abs(s.lonDeg).toFixed(2)}°${s.lonDeg < 0 ? 'W' : 'E'}` : 'no place');
+  const title = `Sunrise, Sunset, Moonrise, and Moonset — ${placeName}${s ? ` — ${s.localDate}` : ''}`;
+  const head = chartExportHeader(title, [], W);
+  let y = head.bottom + 8;
+  const parts = [];
+  const text = (x, yy, str, opts = {}) => { parts.push(`<text x="${x}" y="${yy}" font-size="${opts.size || 12}" fill="${opts.fill || '#222'}" font-family="${opts.mono ? MONO : F}"${opts.anchor ? ` text-anchor="${opts.anchor}"` : ''}${opts.weight ? ` font-weight="${opts.weight}"` : ''}>${esc(str)}</text>`); };
+  if (!s || s.refused) {
+    text(M, y + 14, s ? s.refused.slice(0, 110) : 'The scene has no instant.', { size: 12, fill: '#a33' });
+    y += 30;
+  } else {
+    const coords = `${Math.abs(s.latDeg).toFixed(4)}°${s.latDeg < 0 ? 'S' : 'N'}, ${Math.abs(s.lonDeg).toFixed(4)}°${s.lonDeg < 0 ? 'W' : 'E'}${s.place.zone ? ` · ${s.place.zone}` : ''}`;
+    text(M, y + 12, coords, { size: 12, fill: '#444' });
+    y += 18;
+    text(M, y + 12, `The scene’s clock reads ${s.sceneLocal} on the clock shown · ${s.sceneDate} ${s.sceneTimeUT} UT`.slice(0, 110), { size: 12, fill: '#444' });
+    y += 26;
+    // the day's table
+    const cols = [M, M + 70, M + 150, M + 290, M + 430];
+    const clockHead = s.clock === 'ut' ? 'UT' : s.clock === 'lmt' ? 'Local mean time' : 'Local clock';
+    for (const [i, h] of ['Body', 'Event', clockHead, 'Altitude', ''].entries()) if (h) text(cols[i], y + 12, h, { size: 11, fill: '#777', weight: 600 });
+    y += 18;
+    parts.push(`<line x1="${M}" y1="${y}" x2="${W - M}" y2="${y}" stroke="#ccc" stroke-width="1"/>`);
+    const stateText = { normal: '', 'no-rise': 'no rise on this day', 'no-set': 'no set on this day', 'always-up': 'always above the horizon', 'always-down': 'always below the horizon' };
+    for (const [b, label] of [['sun', 'Sun'], ['moon', 'Moon']]) {
+      const x = s.bodies[b];
+      if (!x) continue;
+      const rows = [['rise', x.rise ? x.rise.clock : '—', `${x.thresholdDeg.toFixed(3)}° (threshold)`],
+        ['transit', x.transit ? x.transit.clock : 'none on this day', x.transit ? `${x.transitAltitudeDeg === null ? '—' : x.transitAltitudeDeg.toFixed(2) + '°'}` : (x.transitNeighbours ? `previous ${x.transitNeighbours.prev ? x.transitNeighbours.prev.date + ' ' + x.transitNeighbours.prev.clock : '—'}, next ${x.transitNeighbours.next ? x.transitNeighbours.next.date + ' ' + x.transitNeighbours.next.clock : '—'}` : '—')],
+        ['set', x.set ? x.set.clock : '—', `${x.thresholdDeg.toFixed(3)}° (threshold)`]];
+      for (const [k, [ev, t, alt]] of rows.entries()) {
+        y += 17;
+        if (k === 0) { text(cols[0], y, label, { size: 12, weight: 600 }); if (stateText[x.state]) text(cols[0], y + 12, stateText[x.state], { size: 9, fill: '#b8860b' }); }
+        text(cols[1], y, ev, { size: 12, fill: '#444' });
+        text(cols[2], y, t, { size: 12, mono: true });
+        text(cols[3], y, alt, { size: 11, fill: '#444' });
+      }
+      y += 6;
+      parts.push(`<line x1="${M}" y1="${y}" x2="${W - M}" y2="${y}" stroke="#e5e5e5" stroke-width="1"/>`);
+    }
+    // the night chart
+    const st = _riseSetChartRowsSync(s);
+    y += 22;
+    text(M, y, `Night length around the date — sunset, the night (its length in the bar), the next morning’s sunrise`, { size: 12, weight: 600 });
+    y += 14;
+    text(M, y, st.clockLabel.slice(0, 110), { size: 10, fill: '#666' });
+    y += 8;
+    const rowH = 15, cx = [M, M + 46, M + 112, W - M - 112, W - M - 46];
+    const barX0 = cx[2] + 4, barX1 = cx[3] - 8, barW = barX1 - barX0;
+    const RED = new Set(['earliest-sunset', 'longest-night', 'latest-sunrise']);
+    const civ = (jd) => _riseSetClockHours(jd);
+    for (const r of st.rows) {
+      y += rowH;
+      const sel = r.offset === 0;
+      if (sel) parts.push(`<rect x="${M - 4}" y="${y - 11}" width="${W - 2 * M + 8}" height="${rowH}" fill="#f1f1f1"/>`);
+      const colorOf = (names) => { const m = r.marks.filter((v) => names.includes(v)); return m.length ? (m.some((v) => RED.has(v)) ? '#c62838' : '#1a72c9') : (sel ? '#000' : '#222'); };
+      const dateL = _riseSetMonthDay(r.jdUTStart + _riseSetClockShiftDays(r.jdUTStart + 0.5) + 1e-9);
+      const dateR = _riseSetMonthDay(r.jdUTStart + 1 + _riseSetClockShiftDays(r.jdUTStart + 1.5) + 1e-9);
+      text(cx[0], y, dateL, { size: 10, fill: '#666' });
+      text(cx[1], y, r.set === null ? '—' : _riseSetHMS(civ(r.set)), { size: 10, mono: true, fill: colorOf(['earliest-sunset', 'latest-sunset']), weight: sel ? 600 : undefined });
+      const left = r.set === null ? (r.state === 'always-down' ? 0 : null) : ((civ(r.set) + 12) % 24) / 24;
+      const right = r.nextRise === null ? (r.nextState === 'always-down' || r.state === 'always-down' ? 1 : null) : ((civ(r.nextRise) + 12) % 24) / 24;
+      parts.push(`<rect x="${barX0}" y="${y - 10}" width="${barW}" height="${rowH - 3}" fill="#e8e2c8"/>`);
+      if (left !== null && right !== null && right > left) {
+        const nightFill = colorOf(['longest-night', 'shortest-night']) === '#222' || colorOf(['longest-night', 'shortest-night']) === '#000' ? '#1a1a1a' : colorOf(['longest-night', 'shortest-night']);
+        parts.push(`<rect x="${(barX0 + left * barW).toFixed(1)}" y="${y - 10}" width="${((right - left) * barW).toFixed(1)}" height="${rowH - 3}" fill="${nightFill}"/>`);
+        if (r.nightDays !== null) text(barX0 + (left + right) / 2 * barW, y - 1, _riseSetHMS(r.nightDays * 24), { size: 9, mono: true, fill: '#fff', anchor: 'middle' });
+      } else if (r.state === 'always-up') text(barX0 + barW / 2, y - 1, 'always above the horizon', { size: 9, fill: '#8a6d00', anchor: 'middle' });
+      text(cx[3] + 50, y, r.nextRise === null ? '—' : _riseSetHMS(civ(r.nextRise)), { size: 10, mono: true, fill: colorOf(['latest-sunrise', 'earliest-sunrise']), anchor: 'end', weight: sel ? 600 : undefined });
+      text(cx[4] + 46, y, dateR, { size: 10, fill: '#666', anchor: 'end' });
+    }
+    y += 10;
+    text(M, y + 10, 'Red: the earliest sunset, the longest night, the latest sunrise; blue their opposites, inside the window only.', { size: 9, fill: '#666' });
+    y += 14;
+  }
+  const H = y + 30;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`
+    + `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"/>` + head.svg + parts.join('') + chartExportCredit(W, H) + '</svg>';
 }
 
 function openRiseSetPanel() {

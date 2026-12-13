@@ -664,6 +664,8 @@ Sunrise, sunset, moonrise, moonset and the two upper transits at a place, on the
 
 The rows are recomputed only when the local day, the place or the offset changes; a playing scene redraws them once per day crossing.
 
+**Export** (the house's one button): the day's table and the night chart as one picture on white, in the clock shown — the standard export modal (PNG / SVG / Share / Copy), the form `sunrise, sunset, moonrise, and moonset` of the chart-export gate's sixteen.
+
 ### Code locations
 
 `createRiseSetPanel` / `updateRiseSetPanel` / `openRiseSetPanel` and the chart's `_riseSetChartEnsure` / `_riseSetChartState` / `_riseSetRenderChart` in `src/script.js` (the `.rsp-` styles in `style.css`); the hook `window.__test__.riseSetPanel` (open, close, set, state, clickMap, markerPercent, chart, tableText, chartText); the browser gate `test/browser/rise-set-panel.test.mjs` compares every shown field and every chart row with the Node tier at the same day and place, the map click's coordinates with the equirectangular rule, the nearest city with its own haversine on the same catalogue, and the zone's offsets of date. The gazetteer: `public/input/cities.json` (GeoNames cities15000, CC BY 4.0; `npm run import:cities`, the dump pinned by sha256; `data/PROVENANCE.md`), fetched when the panel first opens.

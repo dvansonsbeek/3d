@@ -16,8 +16,9 @@
  *  3. the PNG bytes decode (createImageBitmap) to those same dimensions and
  *     the file is not a blank canvas (byte floor).
  *
- * THE EXPORT STANDARD (owner: "only the picture"): every one of the fifteen
- * paper forms (fourteen renderers, the Planet Orbit Analysis' orbit picture among
+ * THE EXPORT STANDARD (owner: "only the picture"): every one of the sixteen
+ * paper forms (fifteen renderers, the Planet Orbit Analysis' orbit picture and
+ * the Sunrise, Sunset, Moonrise, and Moonset panel's day-and-night picture among
  * them; the perihelion panel prints one or three charts) is
  * rendered through the `chartExportForms` hook, data loaded, and checked for
  *  4. a root width/height, a 16-px title at y = 18 and the credit
@@ -34,6 +35,12 @@
  *     formats it as the figure does, and requires that string in the figure's
  *     text (e.g. figure 1's e_min ≡ the scene's eccentricity scan, figure 11's
  *     ϖ ≡ the chain at the solstice instant, figure 8's days ≡ the length family).
+ *
+ *  7. every form DECODES through the raster path (Image → canvas, which parses
+ *     the SVG as XML): a double quote inside a double-quoted attribute passes
+ *     the DOM's lenient parser and the standard above, and fails the user's
+ *     Export with "the SVG failed to decode" (the rise/set picture's font
+ *     stack, 2026-12-13) — each form is rasterised at scale 1 and must decode.
  *
  * FAIL-PROVEN: ESSRT_CHART_EXPORT_PLANT=1 shifts the expected width by one
  * pixel — the suite must go red on the same build it passes clean.
@@ -111,12 +118,26 @@ try {
   // 4–5. the export standard on every form
   const forms = await sim.page.evaluate(() => window.__test__.chartExportForms());
   const names = Object.keys(forms);
-  check('every paper form renders', names.length === 15 && names.every((n) => typeof forms[n] === 'string' && forms[n].length > 500), names.map((n) => `${n}: ${(forms[n] || '').length}`).join(', '));
+  check('every paper form renders', names.length === 16 && names.every((n) => typeof forms[n] === 'string' && forms[n].length > 500), names.map((n) => `${n}: ${(forms[n] || '').length}`).join(', '));
   for (const name of names) {
     let svg = forms[name];
     if (PLANT_CAPTION && name === 'analemma') svg = svg.replace('</svg>', `<text x="24" y="99999" fill="#444" font-size="11">Frame: ${'x '.repeat(80)}</text></svg>`);
     checkStandard(name, svg);
   }
+  // 7. every form DECODES through the raster path (Image → canvas parses the SVG as XML; the DOM's lenient parser
+  //    does not — a double quote inside a double-quoted attribute passed the standard above and failed the user's
+  //    Export: "the SVG failed to decode", the rise/set picture's font stack, 2026-12-13)
+  const decodes = await sim.page.evaluate(async (names) => {
+    const T = window.__test__;
+    const forms = await T.chartExportForms();
+    const out = {};
+    for (const n of names) {
+      try { const r = await T.chartExportPngProbe(forms[n], 1); out[n] = r.type === 'image/png' && r.bytes > 1000 && r.decoded.width > 0 ? 'ok' : `bad: ${r.type} ${r.bytes} bytes`; }
+      catch (e) { out[n] = `threw: ${String((e && e.message) || e).slice(0, 100)}`; }
+    }
+    return out;
+  }, names);
+  for (const name of names) check(`${name}: decodes through the raster path`, decodes[name] === 'ok', decodes[name]);
 
   // 4–6. the framework images: open the panel so it loads its records (LR04, the ice cores, EPICA CO₂, the star catalogue)
   await sim.page.waitForFunction(() => { try { return window.__test__.hybridSpinProbe(2451545).active === true; } catch { return false; } }, null, { timeout: 120000 });

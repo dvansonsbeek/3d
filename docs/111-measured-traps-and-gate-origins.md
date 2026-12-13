@@ -3521,8 +3521,13 @@ The `test:snapshot` chain also carries:
 - **`chart-export`** — the Tools panels' paper-SVG → PNG rasterizer behind
   every Export button (exact pixel size, independent decode, byte floor;
   fail-proven via `ESSRT_CHART_EXPORT_PLANT=1`) and the export STANDARD on
-  all fourteen forms (title + legend row above, the plot, one credit strip
-  below, no caption text — doc 57; fail-proven via `=2`). The twelve
+  all sixteen forms (title + legend row above, the plot, one credit strip
+  below, no caption text — doc 57; fail-proven via `=2`), and since plan 66 C
+  EVERY form rasterised once through the same path (Image → canvas parses the
+  SVG as XML): the Sunrise, Sunset, Moonrise, and Moonset picture's font stack
+  carried a double quote inside a double-quoted attribute — the DOM's lenient
+  parser and the standard let it through, the user's Export said "the SVG
+  failed to decode" — a gate that names "every form" must decode every form. The twelve
   Framework Images pass the same standard with their records loaded, and a
   numbers row per figure re-reads each printed value from the model surface,
   formats it as the figure does and requires that string on the page
