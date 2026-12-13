@@ -85,6 +85,9 @@ const toolCall = (name, args) => {
     ['essrt_eclipses', { kind: 'solar', startYear: 2024, stopYear: 2025 }, (d) => (d.count === 2 && d.events[0].type === 'Total' && Math.abs(d.events[0].jd - 2460409.263) < 0.01 ? null : `2024 solar: ${JSON.stringify(d.events?.map((/** @type {any} */ e) => e.type))}`)],
     // the observer tier through the MCP mirror: Rio's two visible lunar eclipses of 2024–2025 (the API gate's semantic anchor), every event carrying its altitude
     ['essrt_eclipses', { kind: 'lunar', startYear: 2024, stopYear: 2025, lat: -22.9, lon: -43.2 }, (d) => (d.visibleCount === 2 && d.events.length >= 2 && d.events.every((/** @type {any} */ e) => typeof e.moonAltitudeDeg === 'number' && typeof e.visible === 'boolean') ? null : `lunar observer: visibleCount ${d.visibleCount} of ${d.events?.length}`)],
+    // the observer tier's rise and set (plan 66 D): Greenwich on the 2026 June solstice — sunrise 03:42:45 UT on the plan-66 build, held to a minute here (the seconds are tools/verify/rise-set.js's)
+    ['essrt_rise_set', { lat: 51.4778, lon: 0, date: '2026-06-21' }, (d) => (d.bodies && d.bodies.sun && d.bodies.sun.state === 'normal' && d.bodies.moon
+      && Math.abs((d.bodies.sun.rise.jdUT - d.localMeanDayStartJdUT) * 24 - (3 + 42 / 60 + 45 / 3600)) < 1 / 60 ? null : `rise-set: ${JSON.stringify(d.bodies && d.bodies.sun).slice(0, 160)}`)],
     // the injected constant is the obliquity anchor
     ['essrt_counterfactual', { overrides: { 'earthOrbital.obliquityJ2000_deg': 23.5 }, year: 2000 }, (d) => (Math.abs(d.earth.obliquityDeg - 23.5) < 1e-6 ? null : `cf obliquity: ${d.earth.obliquityDeg}`)],
   ];

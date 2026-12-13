@@ -14,7 +14,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
-import { createModel, DEFAULT_CONSTANTS, FITTED_COEFFICIENTS, CANON_WINDOW_YEARS, RECURRENCE_DEFAULTS, moonAltitudeDegAt, OBSERVER_ERA_YEARS, OBSERVER_ERA_REASON } from '../../physics/src/index.js';
+import { createModel, DEFAULT_CONSTANTS, FITTED_COEFFICIENTS, CANON_WINDOW_YEARS, RECURRENCE_DEFAULTS, moonAltitudeDegAt, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE, OBSERVER_ERA_REASON,
+  riseSetAtDay, localMeanDayStartJDUT, localMeanTimeHours, utHours, calendarToJD } from '../../physics/src/index.js';
 // Comparison curves from @essrt/reference (one-way: the api's
 // cross-validation endpoints COMPARE against them, nothing more;
 // migrated from @essrt/physics at its 4.0.0 major).
@@ -46,6 +47,7 @@ export const ROUTE_TEMPLATES = Object.freeze([
   '/v1/cross-validation/{curve}',
   '/v1/counterfactual',
   '/v1/eclipses/{kind}',
+  '/v1/observer/rise-set',
 ]);
 
 /** Cross-validation curves: model quantity vs the published reference. */
@@ -650,6 +652,58 @@ export function createApi() {
               ? 'Geocentric elements at greatest eclipse plus observer LOCAL CIRCUMSTANCES (the 20.3g location tier): local.kind none/partial/annular/total, Besselian magnitude (>1 inside totality), max/contact JDs on the UT axis (C1/C4 penumbral, C2/C3 central), central duration in seconds. Shadow geometry on the full shared series at the model absolute deltaT; measured 6.3 arcsec mean / 9.1 arcsec max shadow-plane against 15 NASA path-table centerline points (12-20 km ground, within every NASA path half-width). Sea-level geometric contacts: no refraction, no lunar-limb profile.'
               : 'Geocentric elements at greatest eclipse (opposition for lunar). jd is on the UT axis; jdTT adds the model deltaT. moonAltitudeDeg/visible are GEOMETRIC horizon visibility at maximum eclipse (no refraction or topocentric parallax, ~±1° band near the horizon).')
             : 'Geocentric elements at greatest eclipse (minimum-gamma for solar, opposition for lunar). jd is on the UT axis; jdTT adds the model deltaT. Geocentric-only rows carry no ground track; pass lat/lon for solar local circumstances (the 20.3g tier) or lunar horizon visibility.',
+        },
+      });
+    }
+
+    // ── /observer/rise-set (plan 66 D) ──────────────────────────────────────
+    // The Sun's and the Moon's rise, set and upper transit at a place on a civil
+    // date's LOCAL MEAN day (midnight − λ/360 in UT): the observer tier of
+    // @essrt/physics (packages/physics/src/observer/ — the geometric altitude on
+    // the model's apparent places of date, Meeus's standard thresholds, the
+    // Moon's on its parallax of date), held to seconds against astropy by
+    // tools/verify/rise-set.js. Times as JD(UT), UT and local mean time
+    // (UT + λ/15 — civil zones and daylight saving are not modelled).
+    if (path === `/${API_VERSION}/observer/rise-set`) {
+      if (!get()) return methodNotAllowed(method, path);
+      const lat = Number(query.lat), lon = Number(query.lon);
+      if (query.lat === undefined || query.lon === undefined || !Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lon) || Math.abs(lon) > 180) {
+        return problem(400, 'invalid-observer', 'Invalid observer', 'Provide lat in [-90, 90] and lon in [-180, 180] (degrees, lon east-positive).');
+      }
+      const dm = typeof query.date === 'string' ? query.date.match(/^(-?\d{1,7})-(\d{1,2})-(\d{1,2})$/) : null;
+      const yy = dm ? Number(dm[1]) : NaN, mm = dm ? Number(dm[2]) : NaN, dd = dm ? Number(dm[3]) : NaN;
+      if (!dm || mm < 1 || mm > 12 || dd < 1 || dd > 31) {
+        return problem(400, 'invalid-date', 'Invalid date', 'Provide date as YYYY-MM-DD in the civil calendar (Julian before 1582-10-15, Gregorian from it; an astronomical year: 0 = 1 BC, -1 = 2 BC).');
+      }
+      const body = query.body ?? 'both';
+      if (body !== 'sun' && body !== 'moon' && body !== 'both') {
+        return problem(400, 'invalid-body', 'Invalid body', 'body is sun, moon or both (the default).');
+      }
+      const jdUTStart = localMeanDayStartJDUT(calendarToJD(yy, mm, dd), lon);
+      if (model.time.engineYearFromJDUT(jdUTStart) < OBSERVER_ERA_YEARS.min || model.time.engineYearFromJDUT(jdUTStart + 1) > OBSERVER_ERA_YEARS.max) {
+        return problem(422, OBSERVER_ERA_CODE, 'Observer tier outside supported era', OBSERVER_ERA_REASON, { minYear: OBSERVER_ERA_YEARS.min, maxYear: OBSERVER_ERA_YEARS.max });
+      }
+      /** @param {number} h @returns {string} */
+      const hms = (h) => { const s = Math.round(h * 3600) % 86400; return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
+      /** @param {number|null} jd */
+      const instant = (jd) => (jd === null ? null : { jdUT: jd, ut: hms(utHours(jd)), localMeanTime: hms(localMeanTimeHours(jd, lon)) });
+      /** @type {Record<string, unknown>} */
+      const bodies = {};
+      /** @type {('sun'|'moon')[]} */
+      const bodyList = body === 'both' ? ['sun', 'moon'] : [/** @type {'sun'|'moon'} */ (body)];
+      for (const b of bodyList) {
+        const r = riseSetAtDay(model, jdUTStart, lat, lon, b);
+        bodies[b] = { state: r.state, rise: instant(r.rise), set: instant(r.set), transit: instant(r.transit), transitAltitudeDeg: r.transitAltitudeDeg, thresholdDeg: r.thresholdDeg, rises: r.rises, sets: r.sets };
+      }
+      return envelope({
+        identity: id,
+        inputEcho: { path, lat, lon, date: query.date, body },
+        timescale: 'UT',
+        data: {
+          date: query.date, latDeg: lat, lonDeg: lon,
+          localMeanDayStartJdUT: jdUTStart, localMeanOffsetHours: lon / 15,
+          bodies,
+          note: 'The civil date\'s LOCAL MEAN day (midnight − λ/360 in UT). Geometric altitude on the model\'s apparent places of date with the standard rise/set thresholds (Meeus ch. 15: the Sun\'s upper limb at the refracted horizon, −0°50′; the Moon\'s 0.7275 π − 34′ on its parallax of date); the transit is the meridian passage. localMeanTime = UT + λ/15 — no civil zone, no daylight saving. state: normal / no-rise / no-set (the Moon skips one event about once a month) / always-up / always-down; the Moon\'s transit is null on its transit-less day. Held to seconds against astropy (tools/verify/rise-set.js); era −8000..12000.',
         },
       });
     }

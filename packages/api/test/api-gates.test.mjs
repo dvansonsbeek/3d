@@ -95,6 +95,7 @@ const SAMPLE_REQUESTS = [
   '/v1/cross-validation/deltat-stephenson2016?year=1000',
   '/v1/eclipses/solar?startYear=2024&stopYear=2025',
   '/v1/eclipses/lunar?startJd=2460310.5&stopJd=2460676.5',
+  '/v1/observer/rise-set?lat=51.4778&lon=0&date=2026-06-21',
 ];
 /** @param {string} url @returns {{path: string, query: Record<string, string>}} */
 const parseUrl = (url) => {
@@ -285,6 +286,52 @@ for (const url of SAMPLE_REQUESTS) {
     const r = handle({ method: 'GET', path, query });
     if (r.status !== want) failures.push(`eclipses refusal ${url}: status ${r.status}, want ${want}`);
     if (!/problem\+json/.test(r.headers['content-type'] ?? '')) failures.push(`eclipses refusal ${url}: not problem+json`);
+  }
+}
+
+// ── /observer/rise-set (plan 66 D): the observer tier through the HTTP surface ──
+{
+  // Greenwich on the 2026 June solstice: the Sun rises 03:42:45 UT and sets 20:20:53 UT on the plan-66
+  // build (the astropy referee within 3 s there, tools/verify/rise-set.js); held to a minute here — the
+  // seconds are the verify gate's business, the semantics (state, order, both bodies, local mean time =
+  // UT at λ = 0) are this gate's.
+  const r = handle({ method: 'GET', path: '/v1/observer/rise-set', query: { lat: '51.4778', lon: '0', date: '2026-06-21' } });
+  if (r.status !== 200) failures.push(`rise-set: status ${r.status} — ${r.body.slice(0, 160)}`);
+  else {
+    const doc = JSON.parse(r.body);
+    if (doc.meta.timescale !== 'UT') failures.push(`rise-set timescale: ${doc.meta.timescale}, want UT`);
+    const sun = doc.data.bodies.sun, moon = doc.data.bodies.moon;
+    const day0 = doc.data.localMeanDayStartJdUT;
+    const hoursOf = (/** @type {{jdUT: number}|null} */ x) => (x ? (x.jdUT - day0) * 24 : NaN);
+    if (!sun || sun.state !== 'normal' || !sun.rise || !sun.set || !sun.transit) failures.push(`rise-set: Greenwich Sun not a normal day: ${JSON.stringify(sun).slice(0, 200)}`);
+    else {
+      if (Math.abs(hoursOf(sun.rise) - (3 + 42 / 60 + 45 / 3600)) > 1 / 60) failures.push(`rise-set: Greenwich sunrise ${sun.rise.ut}, want 03:42:45 ± 1 min`);
+      if (Math.abs(hoursOf(sun.set) - (20 + 20 / 60 + 53 / 3600)) > 1 / 60) failures.push(`rise-set: Greenwich sunset ${sun.set.ut}, want 20:20:53 ± 1 min`);
+      if (!(sun.rise.jdUT < sun.transit.jdUT && sun.transit.jdUT < sun.set.jdUT)) failures.push('rise-set: Greenwich Sun rise < transit < set violated');
+      if (sun.rise.ut !== sun.rise.localMeanTime) failures.push(`rise-set: at λ = 0 local mean time must equal UT (${sun.rise.ut} vs ${sun.rise.localMeanTime})`);
+      if (!(sun.transitAltitudeDeg > 61 && sun.transitAltitudeDeg < 63)) failures.push(`rise-set: Greenwich solstice noon altitude ${sun.transitAltitudeDeg}, want 61–63°`);
+    }
+    if (!moon || !['normal', 'no-rise', 'no-set'].includes(moon.state)) failures.push(`rise-set: Greenwich Moon state ${moon && moon.state}`);
+    if (doc.data.localMeanOffsetHours !== 0) failures.push(`rise-set: λ = 0 offset ${doc.data.localMeanOffsetHours}`);
+  }
+  // body=sun alone; Tromsø's polar day; the local mean offset east
+  const one = JSON.parse(handle({ method: 'GET', path: '/v1/observer/rise-set', query: { lat: '69.6492', lon: '18.9553', date: '2026-06-21', body: 'sun' } }).body);
+  if (!one.data || one.data.bodies.moon !== undefined || !one.data.bodies.sun || one.data.bodies.sun.state !== 'always-up') failures.push(`rise-set: Tromsø body=sun: ${JSON.stringify(one.data && one.data.bodies).slice(0, 160)}`);
+  if (one.data && Math.abs(one.data.localMeanOffsetHours - 18.9553 / 15) > 1e-12) failures.push(`rise-set: Tromsø local mean offset ${one.data.localMeanOffsetHours}`);
+  // Refusals: no lat/lon or a bad one → 400; a bad date → 400; a bad body → 400; outside the era → 422.
+  const cases = [
+    ['/v1/observer/rise-set?date=2026-06-21', 400],
+    ['/v1/observer/rise-set?lat=91&lon=0&date=2026-06-21', 400],
+    ['/v1/observer/rise-set?lat=0&lon=0', 400],
+    ['/v1/observer/rise-set?lat=0&lon=0&date=2026-13-01', 400],
+    ['/v1/observer/rise-set?lat=0&lon=0&date=2026-06-21&body=mars', 400],
+    ['/v1/observer/rise-set?lat=0&lon=0&date=-9000-01-01', 422],
+  ];
+  for (const [url, want] of cases) {
+    const { path, query } = parseUrl(String(url));
+    const rr = handle({ method: 'GET', path, query });
+    if (rr.status !== want) failures.push(`rise-set refusal ${url}: status ${rr.status}, want ${want}`);
+    if (!/problem\+json/.test(rr.headers['content-type'] ?? '')) failures.push(`rise-set refusal ${url}: not problem+json`);
   }
 }
 

@@ -118,6 +118,22 @@
         }
       }
     },
+    "/v1/observer/rise-set": {
+      "get": {
+        "summary": "Sunrise, sunset, moonrise, moonset and the two upper transits at a place on a civil date's LOCAL MEAN day (midnight − λ/360 in UT): the observer tier of @essrt/physics (geometric altitude on the model's apparent places of date, the standard Meeus thresholds, the Moon's on its parallax of date), held to seconds against astropy. Each instant as JD(UT), UT and local mean time (UT + λ/15 — no civil zone, no daylight saving); state normal / no-rise / no-set / always-up / always-down. Era −8000..12000.",
+        "parameters": [
+          { "name": "lat", "in": "query", "required": true, "schema": { "type": "number", "minimum": -90, "maximum": 90 }, "description": "latitude in degrees north" },
+          { "name": "lon", "in": "query", "required": true, "schema": { "type": "number", "minimum": -180, "maximum": 180 }, "description": "longitude in degrees, east-positive" },
+          { "name": "date", "in": "query", "required": true, "schema": { "type": "string" }, "description": "YYYY-MM-DD in the civil calendar (Julian before 1582-10-15, Gregorian from it; astronomical year: 0 = 1 BC)" },
+          { "name": "body", "in": "query", "schema": { "type": "string", "enum": ["sun", "moon", "both"] }, "description": "sun, moon or both (default both)" }
+        ],
+        "responses": {
+          "200": { "description": "Envelope (meta.timescale = UT; data.bodies.sun / .moon with rise, set, transit, state)", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "400": { "$ref": "#/components/responses/Problem" },
+          "422": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
     "/v1/counterfactual": {
       "post": { "summary": "Inject overridden constants (§2d) — outputs carry the counterfactual's OWN constants hash; validation targets are refused", "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["overrides"], "properties": { "overrides": { "type": "object", "additionalProperties": { "type": "number" }, "maxProperties": 20 }, "year": { "type": "number", "default": 2000 } } } } } }, "responses": { "200": { "description": "Envelope (meta.constantsHash is the counterfactual's own; Cache-Control: no-store)" }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
     }

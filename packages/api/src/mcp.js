@@ -80,6 +80,12 @@ const TOOLS = Object.freeze({
     request: (/** @type {any} */ a) => ({ method: 'GET', path: `/${API_VERSION}/moon`, query: queryOf(a) }),
     covers: ['/v1/moon'],
   },
+  essrt_rise_set: {
+    description: 'Sunrise, sunset, moonrise, moonset and the two upper transits at a place on a civil date — the LOCAL MEAN day (midnight − λ/360 in UT), each instant as JD(UT), UT and local mean time (UT + λ/15; no civil zone, no daylight saving); the states normal / no-rise / no-set / always-up / always-down. The observer tier of @essrt/physics, held to seconds against astropy (tools/verify/rise-set.js). Era −8000..12000.',
+    inputSchema: { type: 'object', properties: { lat: { type: 'number', description: 'latitude, degrees north' }, lon: { type: 'number', description: 'longitude, degrees east' }, date: { type: 'string', description: 'YYYY-MM-DD in the civil calendar (astronomical year: 0 = 1 BC)' }, body: { type: 'string', description: 'sun | moon | both (default both)' } }, required: ['lat', 'lon', 'date'] },
+    request: (/** @type {any} */ a) => ({ method: 'GET', path: `/${API_VERSION}/observer/rise-set`, query: queryOf(a, ['lat', 'lon', 'date', 'body']) }),
+    covers: ['/v1/observer/rise-set'],
+  },
   essrt_bodies: {
     description: 'List the bodies (the seven planets of the model\'s N-body chain), or one body\'s structural record + elements at epoch(s) from that chain. Every payload carries the accuracy statement.',
     inputSchema: { type: 'object', properties: { body: { type: 'string', description: 'mercury..neptune; omit for the list' }, year: TIME_PROPS.year, jd: TIME_PROPS.jd } },
