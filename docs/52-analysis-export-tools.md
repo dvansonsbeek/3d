@@ -415,7 +415,7 @@ moves:
 | the −135 Babylonian case study, the 26-preset audit, the centerlines | `eclipse-audit` (babylon135 / audit26 / centerlines) |
 | the lunar finder against the canon (L-1, the 1600–2200 geometry) | `lunar-alignment` canonGeometry |
 | the full-canon recall −1999…+3000 (L-4) | `lunar-canon-recall` |
-| the Stephenson 2016 primary observations (L-5b, L-7) and the documented visibility (L-5) | `eclipse-audit` lunar / solar, `lunar-alignment` visibility |
+| the Stephenson 2016 primary observations (L-5b, L-7) and the documented visibility (L-5) | `eclipse-audit` lunar / solar, `lunar-alignment` visibility (the modern entries' regions) and sites (the historical entries' documented observing places — the Moon above the site's horizon during the umbral phase, doc 102) |
 | the Framework-Moon arguments against Meeus | `test:model` (bit-exact), the cross-engine mirror, `lunar-alignment` theoryDrift |
 | the cycle stack against climate transitions | `lod-climate-correlation` |
 | the planet integrators and the scene-graph composition audit | `test:planet-model`, the chain-vs-JPL record (`data/chain-vs-jpl-rms.json`), the snapshot chain |

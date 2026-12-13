@@ -39,7 +39,7 @@ When you first load the simulation, you'll see:
 
 ### Reset View
 
-Click any planet to focus the camera on it; **Tools › Camera** sets the viewpoint by RA, Dec and distance; reloading the page restores the default bird's-eye view of Earth.
+Click any planet to focus the camera on it; **Tools › Camera** sets the viewpoint by RA, Dec and distance; reloading the page restores the default bird's-eye view of Earth. With the Sun in focus a small yellow ring marks where the Earth is (the Earth locator: it faces the camera and keeps the same size on screen at every zoom).
 
 ### Touch Controls (Mobile/Tablet)
 
