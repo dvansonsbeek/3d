@@ -3615,7 +3615,14 @@ The `test:snapshot` chain also carries:
   that locked the date): the gazetteer (GeoNames cities15000, CC BY 4.0 —
   `tools/pipeline/import-cities.js`) names the place and gives its zone, the
   map is drawn recentred on Greenwich, the table shows ONE clock column by a
-  selector, and the panel is docked at the left with no overlay. Fail-proven
+  selector, and the panel is docked at the left with no overlay; and at the
+  third (the chart's day labels at a negative year wrapped — the month-day was
+  sliced off the year string, whose sign is a character; and the −382 Dec 23
+  day's Moon showed a bare dash for its transit): the labels are built from
+  the calendar fields, and a transit-less day — the full Moon's meridian
+  passage straddles local midnight, Dec 22 23:42 and Dec 24 00:44 there —
+  names the previous and the next passage from the neighbouring days' solves,
+  the gate holding both to the Node tier. Fail-proven
   via `ESSRT_RISE_SET_PANEL_PLANT=1` (the Node tier read one minute later).
 - **`dev-build-smoke`** (plan 59's audit, finding D; §1.48) — the bundle
   built the way the dev server bundles it (`--no-scope-hoist --no-optimize`,

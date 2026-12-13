@@ -2584,6 +2584,7 @@ details.wgc-chart-collapsible > .wgc-chart { margin-top:8px; }
 .rsp-table td:nth-child(2) { font-family:inherit; color:rgba(255,255,255,.78); }
 .rsp-table td[rowspan] { vertical-align:top; padding-top:6px; }
 .rsp-state { display:block; font-size:10px; color:#e3b25a; font-weight:500; }
+.rsp-table td.rsp-no-transit { font-family:inherit; color:#e3b25a; font-size:10.5px; }
 .rsp-refused { color:#e3b25a; padding:10px 8px; }
 .rsp-hint { color:rgba(255,255,255,.45); font-size:11px; }
 .rsp-note { margin-top:10px; }

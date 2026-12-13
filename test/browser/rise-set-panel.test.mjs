@@ -135,6 +135,20 @@ try {
   check(`Babylon −382 Dec 23: the Moon sets (${am && am.set && am.set.ut} UT) before the Sun rises (${as && as.rise && as.rise.ut} UT) — doc 102's record`,
     !!am && !!as && am.set !== null && as.rise !== null && am.set.jdUT < as.rise.jdUT && ancient.state.localDate === '−0382-12-23', ancient.state && ancient.state.localDate);
   compareWithNode('Babylon −382 Dec 23', ancient.state);
+  {
+    // the full Moon of the eclipse morning crosses the meridian near local midnight: the local day of Dec 23 holds
+    // no transit; the panel names the previous (Dec 22) and the next (Dec 24) from the neighbouring days' own solves
+    const nb = am && am.transitNeighbours;
+    const prevNode = P.riseSetAtDay(model, ancient.state.jdUTStart - 1, 32.5364, 44.4209, 'moon').transit;
+    const nextNode = P.riseSetAtDay(model, ancient.state.jdUTStart + 1, 32.5364, 44.4209, 'moon').transit;
+    check(`Babylon −382 Dec 23: the Moon has no transit on this day; the panel names the previous (${nb && nb.prev && nb.prev.date + ' ' + nb.prev.clock}) and the next (${nb && nb.next && nb.next.date + ' ' + nb.next.clock}) ≡ the Node tier's neighbouring days'`,
+      !!am && am.transit === null && !!nb && !!nb.prev && !!nb.next && Math.abs(nb.prev.jdUT - prevNode) * 86400 <= TOL_S && Math.abs(nb.next.jdUT - nextNode) * 86400 <= TOL_S
+      && nb.prev.date === '12-22' && nb.next.date === '12-24' && /none on this day/.test(ancient.text || '') && /straddles local midnight/.test(ancient.text || ''));
+    // the chart's day labels carry no sign at a negative year (the first label is the day 16 days back, "MM-DD")
+    await sim.page.waitForFunction(() => window.__test__.riseSetPanel.chart().complete, null, { timeout: 30000 });
+    const ctext = await sim.page.evaluate(() => window.__test__.riseSetPanel.chartText());
+    check('Babylon −382: the chart\'s day labels read "12-07" … "01-08", never "-12-07" (the year\'s sign is not sliced in)', /12-07/.test(ctext || '') && !/[-−]12-07/.test(ctext || '') && /01-08/.test(ctext || ''), (ctext || '').slice(0, 40));
+  }
   const deep = await run(P.calendarToJD(-9000, 6, 1, 0.5), 32.5364, 44.4209, 3);
   check('a day at −9000 reads the era refusal, not a table', !!deep.state && typeof deep.state.refused === 'string' && /-8000\.\.12000/.test(deep.state.refused) && /8000/.test(deep.text || ''), deep.state && String(deep.state.refused).slice(0, 80));
 

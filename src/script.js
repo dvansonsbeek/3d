@@ -20781,6 +20781,12 @@ function _riseSetDateString(jd) {
   return `${y}-${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`;
 }
 
+/** a JD → "MM-DD" of its day (the chart's labels; never sliced off the year string, whose sign is a character) */
+function _riseSetMonthDay(jd) {
+  const c = jdToCalendar(jd);
+  return `${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`;
+}
+
 /** The local mean day (its UT start) that holds the scene's instant at the place. */
 function _riseSetDayStart(jdUT, lonDeg) {
   const localMidnight = Math.floor(jdUT + 0.5 + lonDeg / 360) - 0.5;   // the local mean midnight before the instant, as a calendar-midnight JD
@@ -20802,7 +20808,15 @@ function _riseSetCompute() {
   /** @type {any} */
   const out = { jdUT, jdUTStart, latDeg, lonDeg, localDate: _riseSetDateString(jdUTStart + lonDeg / 360 + 1e-9), sceneDate: _riseSetDateString(jdUT), refused: null, bodies: {} };
   try {
-    for (const body of ['sun', 'moon']) out.bodies[body] = riseSetAtDay(model, jdUTStart, latDeg, lonDeg, body);
+    for (const body of ['sun', 'moon']) {
+      const r = riseSetAtDay(model, jdUTStart, latDeg, lonDeg, body);
+      // a day without a meridian passage (the Moon's, about once a month, when its transit straddles local
+      // midnight): name the previous and the next, from the neighbouring days' own solves
+      const transitNeighbours = r.transit === null
+        ? { prev: riseSetAtDay(model, jdUTStart - 1, latDeg, lonDeg, body).transit, next: riseSetAtDay(model, jdUTStart + 1, latDeg, lonDeg, body).transit }
+        : null;
+      out.bodies[body] = { ...r, transitNeighbours };
+    }
   } catch (err) {
     if (err && err.code === OBSERVER_ERA_CODE) { out.refused = err.message; out.bodies = {}; }
     else throw err;
@@ -20821,7 +20835,10 @@ function _riseSetState() {
   const bodies = {};
   for (const b of Object.keys(r.bodies)) {
     const x = r.bodies[b];
-    bodies[b] = { state: x.state, rise: inst(x.rise), set: inst(x.set), transit: inst(x.transit), transitAltitudeDeg: x.transitAltitudeDeg, thresholdDeg: x.thresholdDeg };
+    const n = x.transitNeighbours;
+    const dated = (jd) => (jd === null ? null : { ...inst(jd), date: _riseSetMonthDay(jd + r.lonDeg / 360) });
+    bodies[b] = { state: x.state, rise: inst(x.rise), set: inst(x.set), transit: inst(x.transit), transitAltitudeDeg: x.transitAltitudeDeg, thresholdDeg: x.thresholdDeg,
+      transitNeighbours: n ? { prev: dated(n.prev), next: dated(n.next) } : null };
   }
   return { jdUT: r.jdUT, jdUTStart: r.jdUTStart, latDeg: r.latDeg, lonDeg: r.lonDeg,
     place: { name: P.name, cc: P.cc, zone: P.zone, nearestKm: P.nearestKm }, clock: P.clock, clockLabel: _riseSetClockLabel(r.jdUTStart + 0.5),
@@ -21012,8 +21029,8 @@ function _riseSetRenderChart() {
   let html = '';
   for (const r of st.rows) {
     const sel = r.offset === 0 ? ' rsp-crow-sel' : '';
-    const dateL = _riseSetDateString(r.jdUTStart + _riseSetPlace.lonDeg / 360 + 1e-9).slice(5);
-    const dateR = _riseSetDateString(r.jdUTStart + 1 + _riseSetPlace.lonDeg / 360 + 1e-9).slice(5);
+    const dateL = _riseSetMonthDay(r.jdUTStart + _riseSetPlace.lonDeg / 360 + 1e-9);
+    const dateR = _riseSetMonthDay(r.jdUTStart + 1 + _riseSetPlace.lonDeg / 360 + 1e-9);
     const cls = (names) => { const m = r.marks.filter((x) => names.includes(x)); return m.length ? (m.some((x) => RED.has(x)) ? ' rsp-mark-red' : ' rsp-mark-blue') : ''; };
     const left = r.set === null ? (r.state === 'always-down' ? 0 : null) : ((civ(r.set) + 12) % 24) / 24;
     const right = r.nextRise === null ? (r.nextState === 'always-down' || r.state === 'always-down' ? 1 : null) : ((civ(r.nextRise) + 12) % 24) / 24;
@@ -21061,7 +21078,13 @@ function updateRiseSetPanel(force = false) {
     if (!x) continue;
     const st = stateText[x.state] ? ` <span class="rsp-state">${esc(stateText[x.state])}</span>` : '';
     html += `<tr><td rowspan="3"><b>${label}</b>${st}</td><td>rise</td>${cell(x.rise)}<td>${x.thresholdDeg.toFixed(3)}° (threshold)</td></tr>`;
-    html += `<tr><td>transit</td>${cell(x.transit)}<td>${x.transitAltitudeDeg === null ? '—' : x.transitAltitudeDeg.toFixed(2) + '°'}</td></tr>`;
+    if (x.transit === null && x.transitNeighbours) {
+      const nb = x.transitNeighbours;
+      const when = (t) => (t ? `${esc(t.date)} ${t.clock}` : '—');
+      html += `<tr><td>transit</td><td class="rsp-no-transit">none on this day</td><td class="rsp-no-transit">the previous ${when(nb.prev)}, the next ${when(nb.next)} — the meridian passage straddles local midnight${b === 'moon' ? ' (about once a month)' : ''}</td></tr>`;
+    } else {
+      html += `<tr><td>transit</td>${cell(x.transit)}<td>${x.transitAltitudeDeg === null ? '—' : x.transitAltitudeDeg.toFixed(2) + '°'}</td></tr>`;
+    }
     html += `<tr><td>set</td>${cell(x.set)}<td>${x.thresholdDeg.toFixed(3)}° (threshold)</td></tr>`;
   }
   P._table.innerHTML = html;
