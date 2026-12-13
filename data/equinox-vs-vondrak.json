@@ -481,7 +481,7 @@
    "packages/physics/src/earth/frame-of-date.cjs": "sha256-tokens:f91c739fe07bb2466cb7e56b76d05909f6c0a61e66aa7723eafbb01aa0eec8f4",
    "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
    "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
-   "packages/reference/src/published-curves.cjs": "sha256-tokens:87a28055e8af39c7b375ab12f1bb81c8789997a18f4ca8e962b3b1162d1d1d0a",
+   "packages/reference/src/published-curves.cjs": "sha256-tokens:02f1184f6f39c239568f7fd57826e3593a4c842cf7d1f79aa253a59baca95451",
    "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
    "public/input/climate-formula-coefficients.json": "sha256-content:3f38ec61c9ed682d89cf756036fd57b91e605e98a2cdf0dc1dbec8c93a9bb8a9",
    "tools/lib/deep-orbital-history.js": "sha256-tokens:5c987766502aac219c1e167484056257c79a9a1690d5011e48cb4207ce515cb9",

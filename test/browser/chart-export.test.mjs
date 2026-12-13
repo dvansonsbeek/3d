@@ -118,7 +118,7 @@ try {
   // 4–5. the export standard on every form
   const forms = await sim.page.evaluate(() => window.__test__.chartExportForms());
   const names = Object.keys(forms);
-  check('every paper form renders', names.length === 16 && names.every((n) => typeof forms[n] === 'string' && forms[n].length > 500), names.map((n) => `${n}: ${(forms[n] || '').length}`).join(', '));
+  check('every paper form renders', names.length === 17 && names.every((n) => typeof forms[n] === 'string' && forms[n].length > 500), names.map((n) => `${n}: ${(forms[n] || '').length}`).join(', '));
   for (const name of names) {
     let svg = forms[name];
     if (PLANT_CAPTION && name === 'analemma') svg = svg.replace('</svg>', `<text x="24" y="99999" fill="#444" font-size="11">Frame: ${'x '.repeat(80)}</text></svg>`);

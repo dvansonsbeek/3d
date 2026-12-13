@@ -134,6 +134,31 @@ try {
   check(`every Framework Verification category renders (${vfp.length} categories, none throws)`,
     vfp.length >= 20 && vfpBad.length === 0 && vfpErrs.length === 0,
     (vfpBad.map((r) => `${r.id}: ${r.err}`).concat(vfpErrs.slice(0, 2)).join(' | ')) || `${vfp.length} rendered`);
+  // ── The GIA row (doc 111 §1.59): a referee of POINTS, not a curve ─────────
+  // On the 250-kyr window the row draws Farhat 2022's two stage points with
+  // their bands and the conclusion's three statements over the past 3 Myr
+  // (the mean band, the maximal-reduction band, the upper-limit line), and its stage table reads the
+  // published value over the model's at each stage: the sign the same, the
+  // channel 13× below the referee at the LGM and 6× at the Eemian (the
+  // recorded finding, TODO B) — a row that drew no point or read a ratio of
+  // the other sign would be a broken comparison, not a passing panel.
+  const gia = await sim.page.evaluate(async () => {
+    const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+    window.__test__.openVerificationPanel(); await wait(300);
+    window.__test__.updateVerificationPanel('gia-channel'); await wait(60);
+    const tabBtn = document.querySelector('#verificationPanel button[data-vfp-tab="quaternary"]');
+    if (tabBtn) { tabBtn.click(); await wait(120); }
+    const points = document.querySelectorAll('#verificationPanel [data-vfp-ref-point]').length;
+    const bands = document.querySelectorAll('#verificationPanel [data-vfp-ref-band]').length;
+    const ratios = [...document.querySelectorAll('#verificationPanel [data-vfp-stage-ratio]')].map((td) => Number(td.textContent.replace('×', '')));
+    const era = document.querySelector('#verificationPanel button[data-vfp-tab="era"]');
+    if (era) { era.click(); await wait(60); }
+    const c = document.querySelector('.vfp-close'); if (c) c.click();
+    return { points, bands, ratios };
+  });
+  check('the GIA row draws Farhat 2022\'s two stage points and its three 3-Myr bounds on the 250-kyr window, its stage table reading the referee 10–16× the model at the LGM and 4–8× at the Eemian, both of the same sign',
+    gia.points === 2 && gia.bands === 3 && gia.ratios.length === 2 && gia.ratios[0] > 10 && gia.ratios[0] < 16 && gia.ratios[1] > 4 && gia.ratios[1] < 8,
+    `points ${gia.points} · bands ${gia.bands} · ratios ${gia.ratios.join(', ')}`);
   // ── The Framework-Verification panel ORDER invariant ──────────────────────
   // VFP_CATEGORIES is SORTED by VFP_ORDER, so a category id missing from the
   // order array scores indexOf = −1 and silently sorts FIRST — and the first

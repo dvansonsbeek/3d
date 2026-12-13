@@ -4661,6 +4661,8 @@ if (typeof window !== 'undefined') {
         'earth-moon genesis analysis': essrtRenderPaperChart('lod', 'phanero'),
         'earth dlod/dt analysis':     lcrRenderPaperSVG('historical'),
         'framework verification (generic)': renderVFPPaperChartAlt(generic, { range: gTab.range, title: generic.label + ' — ' + gTab.label }),
+        // the referee-of-points form (the GIA row on its 250-kyr window): the points, their bands and the bounds must decode too
+        'framework verification (gia channel, 250-kyr window)': (() => { const c = VFP_CATEGORIES.find((x) => x.id === 'gia-channel'), t = _vfpTabsFor(c).find((x) => x.key === 'quaternary'); return renderVFPPaperChartAlt(c, { range: t.range, title: c.label + ' — ' + t.label }); })(),
         'planet inclinations':        _vfpPIPaperSvg(_VFPPI_SCREEN_RANGE),
         'planet eccentricities':      _vfpPEPaperSvg(_VFPPI_SCREEN_RANGE),
         'planet perihelion':          _vfpPPPaperSvg(_VFPPI_SCREEN_RANGE),
@@ -16550,6 +16552,53 @@ const VFP_CATEGORIES = [
     reading: 'The model’s calibrated long-term trend: the J2000 anchor (the joint fit’s deltaTStart) plus the integrated day-length history with the ecliptic-precession term and the harmonic cycle stack, fitted against the Espenak history 1650–2017. The anchor sits several seconds below the IERS instantaneous 63.6 s by design — the industrial-era rotation acceleration no cyclic model captures. Espenak & Meeus is the NASA canon’s eclipse-timing polynomial; Stephenson, Morrison & Hohenkerk (2016) is the observational spline from −720 to 2016 the stack was fit against; the ~15 s gap at the 1900 dip is the ~50-year structure the stack’s ≥ 700-yr cycles cannot resolve. On the two deep windows the trend is read in years: the parabola of the secular spin-down, with no observational reference beyond the canon.',
   },
   {
+    // ── The GIA channel's second observable, J₂(t)/J₂₀ − 1 in ‰ — the LAST
+    // Earth-clock row (doc 111 §1.59). The channel is the α(t) law's J₂ twin
+    // (`climate/l1-orbital.cjs` createAlphaGiaChannel: α = α₀ − k·(V − V₂₀₀₀)
+    // with α₀ the J2000 moment-of-inertia factor, J₂/J₂₀ = 1 − k_J·(V − V₂₀₀₀),
+    // both gains set by the OBSERVED J̇₂). The referee publishes STAGE values
+    // and bounds, not a curve — Farhat, Laskar & Boué 2022's full-GIA
+    // δJ₂/J₂, the one published computation of the same observable through
+    // the ice ages — drawn as points with their bands and its three 3-Myr bounds
+    // (ONE home `@essrt/reference` GIA_FARHAT_2022); the J2000 line is the
+    // observed J̇₂ the channel is pinned to, so the agreement THERE is by
+    // construction and the stage table carries the finding: the sign agrees,
+    // the amplitude is 13× below the referee at the LGM and 6× at the Eemian
+    // (TODO B).
+    id: 'gia-channel', group: 'Earth clock', label: 'GIA channel (J₂ of date)', unit: ' ‰', precision: 4,
+    frame: 'δJ₂/J₂ = J₂(t)/J₂₀ − 1 in ‰ — the glacial-isostatic channel’s oblateness of date; its α(t) twin (α₀ = ' + EARTH_MOI_FACTOR + ' at J2000) scales the precession rate and the day',
+    yLabel: '‰ of J₂ (J₂(t)/J₂₀ − 1)',
+    residualLabel: '‰', residualScale: 1,
+    paperTitle: 'GIA channel — J₂ of date against the full-GIA computation',
+    fmtValue: v => Number.isFinite(v) ? v.toFixed(4) : 'N/A',
+    model: { name: 'This model', color: '#f0b040',
+      fn: year => (_tierModelB().lunisolar.ellipticityRatioOfDateAtYear(year) - 1) * 1000 },
+    references: [
+      // the anchor line: the observed secular J̇₂ (Cox & Chao 2002, the SLR
+      // series 1979–2001) through J2000 — the channel's gain is derived from
+      // it, so model and line share the J2000 value and slope by construction
+      { name: 'Observed J̇₂ (Cox & Chao 2002) — the J2000 anchor line', color: '#4fc3f7', dash: true, validYears: [1979, 2001],
+        fn: year => (year - 2000) * K.deepTime.j2RateJ2000PerYr / K.physicalConstants.earthJ2 * 1000,
+        sourceUrl: 'https://doi.org/10.1126/science.1072188' },
+    ],
+    referencePoints: [
+      { name: 'Farhat, Laskar & Boué 2022 — full-GIA δJ₂/J₂ at the stages', color: '#c084fc', paperColor: '#7e22ce', sourceUrl: _PC.GIA_FARHAT_2022.sourceUrl,
+        points: _PC.GIA_FARHAT_2022.stages.map((s) => ({ year: 2000 - s.ageKyr * 1000, value: s.permil, band: s.bandPermil, name: s.name, label: s.name + ' — ' + s.note })) },
+    ],
+    referenceBands: [
+      // the conclusion's three statements over the past 3 Myr, shown on the two deep windows only (on a window of centuries a band is the whole plot)
+      { name: 'Farhat 2022 — the mean over the last 3 Myr', color: '#c084fc', paperColor: '#7e22ce', range: _PC.GIA_FARHAT_2022.meanLast3MyrPermil, years: _PC.GIA_FARHAT_2022.spanYears, minWindowYears: 100000 },
+      { name: 'Farhat 2022 — the maximal reduction', color: '#f472b6', paperColor: '#be185d', range: _PC.GIA_FARHAT_2022.maximalReductionPermil, years: _PC.GIA_FARHAT_2022.spanYears, minWindowYears: 100000 },
+      { name: 'Farhat 2022 — the upper limit', color: '#f472b6', paperColor: '#be185d', range: [_PC.GIA_FARHAT_2022.upperLimitPermil, _PC.GIA_FARHAT_2022.upperLimitPermil], years: _PC.GIA_FARHAT_2022.spanYears, minWindowYears: 100000 },
+    ],
+    referencesText: 'Observed J̇₂ (Cox & Chao 2002, satellite laser ranging 1979–2001; the line through J2000 at the observed rate, valid 1979 → 2001, dotted beyond) · Farhat, Laskar & Boué 2022 (<a href="' + _PC.GIA_FARHAT_2022.sourceUrl + '" target="_blank" rel="noopener">JGR Solid Earth 127, e2021JB023323</a>): the full glacial-isostatic computation of δJ₂/J₂ through the ice ages (SELEN4 on ICE-6G scaled to the Miller 2020 ice history), published as stage values and bounds — the points with their bands, drawn at the Last Glacial Maximum (21 ka) and the last interglacial (125 ka), and the conclusion’s three statements over the past 3 Myr (the mean, the maximal reduction, the upper limit — the paper’s own +0.1 % interglacial exceeds its +0.07 % upper limit); the referee has no curve to difference, so the residual pane carries the anchor line only.',
+    // the Reading quotes the stage table's own ratios (read live, never typed)
+    get reading() {
+      const r = _PC.GIA_FARHAT_2022.stages.map((s) => { const mv = (_tierModelB().lunisolar.ellipticityRatioOfDateAtYear(2000 - s.ageKyr * 1000) - 1) * 1000; return Number.isFinite(mv) && mv !== 0 ? (s.permil / mv).toFixed(1) : '—'; });
+      return 'The sign agrees with the referee: J₂ falls at the glacial maxima (mass moved to the poles reduces the flattening) and rises at the interglacials, so the day is shorter at the glacial maxima. The amplitude does not: the stage table reads the channel ' + r[0] + '× below the full-GIA computation at the Last Glacial Maximum and ' + r[1] + '× at the last interglacial. Both are anchored on the same observed J̇₂, but the referee reaches its amplitude through a viscoelastic relaxation whose present rate is the post-deglacial transient, while the channel reaches the same J̇₂ as the slope of a lagged orbital ice proxy — a single-lag proxy with one sign cannot carry both the loading response and the post-unloading relaxation, so its gain fixes the slope at J2000 and the cycle’s amplitude follows. The channel’s amplitude is an open item; the J2000 agreement is by construction and not a test.';
+    },
+  },
+  {
     // ── Inclination of all planets (owner spec 2026-09-15) — the LAST
     // panel: a STATIC multi-planet chart over the cycles convention
     // [−248,000, +102,000] on the smooth series-tier chart evaluator
@@ -16816,7 +16865,7 @@ const VFP_ORDER = [
   'eccentricity', 'perihelion', 'perihelion-wobble', 'eccentricity-wobble', 'inclination', 'ascending-node',   // Earth orbit (the two exhibits beside the elements they explain — plan 22)
   'obliquity', 'axial-precession',                                  // Earth axis
   'all-precession', 'climatic-precession', 'insolation-65n', 'milankovitch-overview', 'analemma',   // Earth cycles
-  'tropical-year', 'sidereal-year', 'anomalistic-year', 'cardinal-year-lengths', 'season-durations', 'solar-day', 'sidereal-stellar-day', 'delta-t',   // Earth clock
+  'tropical-year', 'sidereal-year', 'anomalistic-year', 'cardinal-year-lengths', 'season-durations', 'solar-day', 'sidereal-stellar-day', 'delta-t', 'gia-channel',   // Earth clock
   'moon-arguments', 'moon-months', 'moon-perigee', 'moon-node',     // Moon
   'planet-inclinations', 'planet-eccentricities', 'planet-perihelion',   // All planets
 ];
@@ -19504,6 +19553,62 @@ function _vfpSamplesForSpan(y0, y1) {
 }
 /** A reference is drawn solid inside its declared validity window
  *  (`validYears: [a, b]`, absent = everywhere) and dotted beyond it. */
+// ── Point and band references (plan 66's GIA row): a referee that publishes
+// stage values and an envelope rather than a curve. `category.referencePoints`
+// = [{ name, color, sourceUrl, points: [{ year, value, band?: [lo, hi], label }] }],
+// `category.referenceBands` = [{ name, color, range: [lo, hi], years: [from, to] }].
+// They enter the y range, are drawn on both the screen chart and the paper
+// form, sit in the legend, and get their own stage table (the referee's value
+// beside the model's at the same year, and their ratio) — never the residual
+// pane, which is the curves'.
+/** The extrema the points and bands bring into a window, in the category's unit. @param {any} category @param {number} yearMin @param {number} yearMax @param {number} scale */
+function _vfpRefExtrema(category, yearMin, yearMax, scale) {
+  let lo = Infinity, hi = -Infinity;
+  for (const grp of category.referencePoints || []) for (const p of grp.points) {
+    if (p.year < yearMin || p.year > yearMax) continue;
+    const vs = [p.value, ...(p.band || [])].map((v) => v * scale);
+    for (const v of vs) if (Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  }
+  for (const b of category.referenceBands || []) {
+    if (b.minWindowYears && yearMax - yearMin < b.minWindowYears) continue;
+    if (b.years && (b.years[1] < yearMin || b.years[0] > yearMax)) continue;
+    for (const v of b.range) { lo = Math.min(lo, v * scale); hi = Math.max(hi, v * scale); }
+  }
+  return { lo, hi };
+}
+/** The SVG of the bands (behind) and the points with their error bars (in front), on either renderer's scales.
+ *  @param {any} category @param {(yr: number) => number} xScale @param {(v: number) => number} yScale
+ *  @param {{yearMin: number, yearMax: number, yMin: number, yMax: number, scale: number, plotLeft: number, plotRight: number, paper?: boolean}} o */
+function _vfpRefPointsSVG(category, xScale, yScale, o) {
+  const esc = escapeXml;
+  let bands = '', points = '';
+  for (const b of category.referenceBands || []) {
+    if (b.minWindowYears && o.yearMax - o.yearMin < b.minWindowYears) continue;   // an envelope over Myr is not drawn on a window of centuries
+    const col = o.paper && b.paperColor ? b.paperColor : b.color;
+    const from = b.years ? Math.max(b.years[0], o.yearMin) : o.yearMin, to = b.years ? Math.min(b.years[1], o.yearMax) : o.yearMax;
+    if (to <= from) continue;
+    const y0 = yScale(Math.min(o.yMax, Math.max(o.yMin, b.range[1] * o.scale))), y1 = yScale(Math.min(o.yMax, Math.max(o.yMin, b.range[0] * o.scale)));
+    if (b.range[0] === b.range[1]) {   // a limit: one dashed line
+      if (b.range[0] * o.scale < o.yMin || b.range[0] * o.scale > o.yMax) continue;
+      bands += `<line data-vfp-ref-band="1" x1="${xScale(from).toFixed(1)}" y1="${y0.toFixed(1)}" x2="${xScale(to).toFixed(1)}" y2="${y0.toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="6,4"><title>${esc(b.name)}</title></line>`;
+      continue;
+    }
+    bands += `<rect data-vfp-ref-band="1" x="${xScale(from).toFixed(1)}" y="${y0.toFixed(1)}" width="${(xScale(to) - xScale(from)).toFixed(1)}" height="${(y1 - y0).toFixed(1)}" fill="${col}" fill-opacity="${o.paper ? 0.16 : 0.13}"><title>${esc(b.name)}</title></rect>`;
+  }
+  for (const grp of category.referencePoints || []) for (const p of grp.points) {
+    const col = o.paper && grp.paperColor ? grp.paperColor : grp.color;
+    if (p.year < o.yearMin || p.year > o.yearMax) continue;
+    const x = xScale(p.year).toFixed(1), v = p.value * o.scale;
+    if (!Number.isFinite(v) || v < o.yMin || v > o.yMax) continue;
+    const y = yScale(v).toFixed(1);
+    if (p.band) {
+      const yb0 = yScale(Math.min(o.yMax, Math.max(o.yMin, p.band[1] * o.scale))).toFixed(1), yb1 = yScale(Math.min(o.yMax, Math.max(o.yMin, p.band[0] * o.scale))).toFixed(1);
+      points += `<line x1="${x}" y1="${yb0}" x2="${x}" y2="${yb1}" stroke="${col}" stroke-width="1.2"/><line x1="${Number(x) - 4}" y1="${yb0}" x2="${Number(x) + 4}" y2="${yb0}" stroke="${col}" stroke-width="1.2"/><line x1="${Number(x) - 4}" y1="${yb1}" x2="${Number(x) + 4}" y2="${yb1}" stroke="${col}" stroke-width="1.2"/>`;
+    }
+    points += `<circle data-vfp-ref-point="1" cx="${x}" cy="${y}" r="${o.paper ? 4 : 3.5}" fill="${col}" stroke="${o.paper ? 'white' : '#151a22'}" stroke-width="1.2"><title>${esc(grp.name)}: ${esc(p.label)}</title></circle>`;
+  }
+  return bands + points;
+}
 function _vfpRefValid(curve, yr) {
   return !curve.validYears || (yr >= curve.validYears[0] && yr <= curve.validYears[1]);
 }
@@ -19721,6 +19826,9 @@ function renderVFPChart(category, currentYear) {
     for (const s of samples) for (const { v, valid } of s) {
       if (valid && Number.isFinite(v)) { yMin = Math.min(yMin, v); yMax = Math.max(yMax, v); }
     }
+    // a referee's points and bands enter the range too (the GIA row's Farhat stages)
+    const ext = _vfpRefExtrema(category, yearMin, yearMax, tab.valueScale || 1);
+    if (Number.isFinite(ext.lo)) { yMin = Math.min(yMin, ext.lo); yMax = Math.max(yMax, ext.hi); }
     if (!Number.isFinite(yMin)) { yMin = 0; yMax = 1; }
     const yMargin = (yMax - yMin) * 0.08 || 0.001;
     yMin -= yMargin; yMax += yMargin;
@@ -19850,6 +19958,9 @@ function renderVFPChart(category, currentYear) {
     }
   }
 
+  // a referee's stage points (with their bands) and envelope bands
+  const refPointsSVG = _vfpRefPointsSVG(category, xScale, yScale, { yearMin, yearMax, yMin, yMax, scale: tab.valueScale || 1 });
+
   // Y-axis label
   const yAxisLabel = `<text x="12" y="${PAD.t + plotH_main / 2}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90,12,${PAD.t + plotH_main / 2})" fill="rgba(255,255,255,0.45)" font-size="9" font-family="Inter,system-ui,sans-serif">${V.yLabel}</text>`;
 
@@ -19857,7 +19968,7 @@ function renderVFPChart(category, currentYear) {
   // wired by _vfpGenericAfterRender — the all-planets panels' logic, once
   // for every generic category; owner-requested)
   const mainSVG = `<svg data-vfp-main viewBox="0 0 ${W} ${H_MAIN}" style="width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
-    ${mainClip}${mainGrid}${yAxisLabel}${marker}${curvePaths}${extraMarkers}
+    ${mainClip}${mainGrid}${yAxisLabel}${marker}${refPointsSVG}${curvePaths}${extraMarkers}
     <line data-vfp-cursor x1="-10" x2="-10" y1="${PAD.t}" y2="${H_MAIN - PAD.b}" stroke="#8a93a5" stroke-width="0.8" visibility="hidden"/>
   </svg>`;
 
@@ -19929,6 +20040,8 @@ function renderVFPChart(category, currentYear) {
       ? `<button type="button" class="vfp-legend-item vfp-legend-toggle" data-vfp-ref="${ref.name}" aria-pressed="${on}" title="${on ? 'Hide' : 'Show'} ${ref.name}">${sw}</button>`
       : `<div class="vfp-legend-item">${sw}</div>`;
   }
+  for (const grp of category.referencePoints || []) legend += `<div class="vfp-legend-item"><span class="vfp-legend-swatch" style="background:${grp.color};border-radius:50%;width:9px;height:9px"></span>${grp.name}</div>`;
+  for (const b of category.referenceBands || []) legend += `<div class="vfp-legend-item"><span class="vfp-legend-swatch" style="background:${b.color};opacity:${b.range[0] === b.range[1] ? 1 : 0.35}"></span>${b.name}</div>`;
 
   // J2000 values table
   let j2000Table = '<div class="vfp-j2000"><table><colgroup><col><col><col></colgroup><tr><th>Formula</th><th>Value at J2000</th><th>\u0394 vs Model</th></tr>';
@@ -19963,6 +20076,21 @@ function renderVFPChart(category, currentYear) {
     }
   }
   j2000Table += '</table></div>';
+  // The stage table \u2014 a referee that publishes point values: its value with
+  // its band, the model's at the same year, and their ratio (the GIA row:
+  // Farhat 2022's stages against the channel, \u00a71.59's 13\u00d7 and 6\u00d7 on the screen)
+  for (const grp of category.referencePoints || []) {
+    const fmtV = category.fmtValue || (v => Number.isFinite(v) ? v.toFixed(category.precision) : 'N/A');
+    const srcLink = grp.sourceUrl ? ` <a href="${grp.sourceUrl}" target="_blank" class="vfp-source-link" title="Source">\u2197</a>` : '';
+    j2000Table += `<div class="vfp-j2000 vfp-stages"><table><colgroup><col><col><col><col><col></colgroup><tr><th><span class="vfp-legend-swatch" style="background:${grp.color};display:inline-block;vertical-align:middle;margin-right:6px;border-radius:50%"></span>${grp.name}${srcLink}</th><th>Year</th><th>Published</th><th>Model</th><th>Published / Model</th></tr>`;
+    for (const p of grp.points) {
+      const mv = category.model.fn(p.year);
+      const band = p.band ? ` (${fmtV(p.band[0])} \u2026 ${fmtV(p.band[1])})` : '';
+      const ratio = Number.isFinite(mv) && mv !== 0 && Number.isFinite(p.value) ? '\u00d7' + (p.value / mv).toFixed(1) : '';
+      j2000Table += `<tr><td title="${escapeXml(p.label)}">${escapeXml(p.name || p.label)}</td><td>${_vfpFmtYearBcAd(p.year)}</td><td>${fmtV(p.value)}${category.unit}${band}</td><td>${fmtV(mv)}${category.unit}</td><td data-vfp-stage-ratio>${ratio}</td></tr>`;
+    }
+    j2000Table += '</table></div>';
+  }
 
   // The tab strip \u2014 the four standard windows (the all-planets panels' strip)
   const tabs = _vfpTabsFor(category);
@@ -20128,7 +20256,11 @@ function renderVFPPaperChartAlt(category, altConfig) {
   ];
   // the standard export page: title + legend rows (they wrap; a single row
   // clipped at both page edges with five long names), the plot under them
-  const head = chartExportHeader(alt.title, allCurves.map((c, ci) => ({ name: c.name, color: c.color, dash: !!c.dash, bold: ci === 0 })), W);
+  const head = chartExportHeader(alt.title, [
+    ...allCurves.map((c, ci) => ({ name: c.name, color: c.color, dash: !!c.dash, bold: ci === 0 })),
+    ...(category.referencePoints || []).map((g) => ({ name: g.name, color: g.paperColor || g.color })),
+    ...(category.referenceBands || []).map((b) => ({ name: b.name, color: b.paperColor || b.color })),
+  ], W);
   PAD.t = head.bottom + 12;
   const H = PAD.t + 405 + PAD.b;   // a 405-px plot whatever the legend's height
   const plotH = H - PAD.t - PAD.b;
@@ -20148,6 +20280,8 @@ function renderVFPPaperChartAlt(category, altConfig) {
   else {
     yMin = Infinity; yMax = -Infinity;
     for (const s of samples) for (const { v } of s) if (Number.isFinite(v)) { yMin = Math.min(yMin, v); yMax = Math.max(yMax, v); }
+    const ext = _vfpRefExtrema(category, yearMin, yearMax, (tabFor && tabFor.valueScale) || 1);   // the referee's points and bands
+    if (Number.isFinite(ext.lo)) { yMin = Math.min(yMin, ext.lo); yMax = Math.max(yMax, ext.hi); }
     if (!Number.isFinite(yMin)) { yMin = 0; yMax = 1; }
     const m = (yMax - yMin) * 0.08 || 0.001;
     yMin -= m; yMax += m;
@@ -20261,11 +20395,13 @@ function renderVFPPaperChartAlt(category, altConfig) {
   const yAxisLabel = `<text x="16" y="${PAD.t + plotH / 2}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90,16,${PAD.t + plotH / 2})" fill="#444" font-size="12" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">${V.yLabel}</text>`;
   const xAxisLabel = `<text x="${PAD.l + plotW / 2}" y="${H - 5}" text-anchor="middle" fill="#444" font-size="12" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">Years (BC / AD)</text>`;
   const Hp = H + CHART_EXPORT_CREDIT_H;
+  // the referee's stage points and bands, in their print colours
+  const pointsSVG = _vfpRefPointsSVG(category, xScale, yScale, { yearMin, yearMax, yMin, yMax, scale: (tabFor && tabFor.valueScale) || 1, paper: true });
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 ${W} ${Hp}" width="${W}" height="${Hp}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Helvetica,Arial,sans-serif">
   <rect width="${W}" height="${Hp}" fill="white"/>
-  ${clipDef}${grid}${refLinesSVG}${eventsSVG}${yAxisLabel}${xAxisLabel}${head.svg}${curvePaths}${j2000marker}${chartExportCredit(W, Hp)}
+  ${clipDef}${grid}${refLinesSVG}${eventsSVG}${yAxisLabel}${xAxisLabel}${head.svg}${pointsSVG}${curvePaths}${j2000marker}${chartExportCredit(W, Hp)}
 </svg>`;
 }
 

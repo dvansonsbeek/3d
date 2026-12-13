@@ -433,8 +433,37 @@ function createPublishedCurves(deps) {
   };
 }
 
+/**
+ * Farhat, Laskar & Boué (2022), JGR Solid Earth 127, e2021JB023323 (doi 10.1029/2021JB023323; arXiv 2103.14682) —
+ * "Constraining the Earth's Dynamical Ellipticity From Ice Age Dynamics": the one published full-GIA computation
+ * of the dynamical-ellipticity perturbation δH/H ≈ δJ₂/J₂ through the Cenozoic ice ages (SELEN4 on the Miller
+ * et al. 2020 sea-level splice, the Lau et al. 2016 viscosity, the lower-mantle viscosity constrained by the
+ * observed present-day J̇₂ — the SAME anchor the model's GIA channel pins to). The paper gives BOUNDS and STAGE
+ * VALUES, not a downloadable series (no data statement found, 2026-12-13), so this is a point referee: values in
+ * ‰ of J₂ (the paper's per cent × 10). The reading these numbers come from is doc 111 §1.59 (plans 48/49).
+ * A comparison reference, never a model input.
+ */
+const GIA_FARHAT_2022 = Object.freeze({
+  citation: 'Farhat, M., Laskar, J. & Boué, G. (2022), JGR Solid Earth 127, e2021JB023323',
+  sourceUrl: 'https://doi.org/10.1029/2021JB023323',
+  /** The conclusion's three statements over the past 3 Myr (the preprint's p. 11–12, read at the source 2026-12-13 — a first
+   *  transcription had conflated the maximal reduction's lower edge and the upper limit into one envelope): "constraining the
+   *  average relative perturbation in the dynamical ellipticity over the past 3 Myr to [−0.031 %, −0.055 %], with a maximal
+   *  reduction inside [−0.07 %, −0.13 %], and a less sensitive upper limit around +0.07 %". ‰ of J₂; each drawn over the last 3 Myr. */
+  spanYears: Object.freeze([-3e6 + 2000, 2000]),
+  meanLast3MyrPermil: Object.freeze([-0.55, -0.31]),
+  maximalReductionPermil: Object.freeze([-1.3, -0.7]),
+  upperLimitPermil: 0.7,
+  /** the stage values, ‰ of J₂, each drawn at the stage's conventional age (the paper quotes the stage, not the instant) */
+  stages: Object.freeze([
+    { name: 'glacial peaks, mean (drawn at the LGM, 21 ka)', ageKyr: 21, permil: -1.1, bandPermil: Object.freeze([-1.7, -1.1]), note: 'glacial peaks average −0.11 %, −0.17 % at 2σ' },
+    { name: 'last interglacial (drawn at 125 ka)', ageKyr: 125, permil: 1.0, bandPermil: null, note: 'the last interglacial a maximum of about +0.1 %' },
+  ]),
+});
+
 module.exports = {
   createPublishedCurves,
+  GIA_FARHAT_2022,
   eccBerger1978, obliquityBerger1978, axialPrecessionVondrak2011, vondrakFrameOfDate2011, iau2006FrameOfDate,
   eccLa2004, obliquityLa2004, perihelionLa2004,
   stephensonDeltaT, stephensonDeltaTExtended, meeusMeanObliquityRad,
