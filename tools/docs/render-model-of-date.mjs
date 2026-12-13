@@ -115,6 +115,7 @@ const TIERS = [
   { id: 'planets', title: 'The planets of date', dir: 'planets/' },
   { id: 'eclipse', title: 'The eclipses of date', dir: 'eclipse/' },
   { id: 'sky', title: 'The sky of date', dir: 'sky/' },
+  { id: 'observer', title: 'The observer of date — the Sun and the Moon at a place', dir: 'observer/' },
 ];
 // model/* slices are their own chapter, in the composer's order; each slice a sub-table.
 

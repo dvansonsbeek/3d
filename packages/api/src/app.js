@@ -14,7 +14,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
-import { createModel, DEFAULT_CONSTANTS, FITTED_COEFFICIENTS, CANON_WINDOW_YEARS, RECURRENCE_DEFAULTS } from '../../physics/src/index.js';
+import { createModel, DEFAULT_CONSTANTS, FITTED_COEFFICIENTS, CANON_WINDOW_YEARS, RECURRENCE_DEFAULTS, moonAltitudeDegAt, OBSERVER_ERA_YEARS, OBSERVER_ERA_REASON } from '../../physics/src/index.js';
 // Comparison curves from @essrt/reference (one-way: the api's
 // cross-validation endpoints COMPARE against them, nothing more;
 // migrated from @essrt/physics at its 4.0.0 major).
@@ -88,30 +88,6 @@ const MAX_ECLIPSE_WINDOW_YEARS = 500;
 // Solar OBSERVER requests run a per-event contact solver (±4 h scan +
 // bisection on the full series) — bounded so one request stays interactive.
 const MAX_SOLAR_LOCATION_WINDOW_YEARS = 20;
-
-/**
- * The Moon's geometric altitude at an observer at JD(UT) — the observer tier's ONE function: the
- * apparent chain's ecliptic lon/β rotated by the obliquity of date, the hour angle from GMST (Meeus
- * 12.4; sub-minute in the supported era, ample for a visibility boolean against the Moon's 15°/hr
- * motion). Geometric horizon: no refraction or topocentric parallax (~±1° band). Exported so the
- * lunar-alignment gate's site rows read the same function the observer tier answers with.
- * @param {ReturnType<typeof createModel>} model @param {number} jd @param {number} latDeg @param {number} lonDeg @returns {number}
- */
-export function moonAltitudeDegAt(model, jd, latDeg, lonDeg) {
-  const D2R = Math.PI / 180;
-  const lon = model.moon.lonDegAtJD(jd) * D2R;
-  const bet = model.moon.betaDegAtJD(jd) * D2R;
-  // the ONE tilt (plan 31 A2): ≡ the hybrid inside its ±10-Myr domain, the drawn rule beyond it,
-  // where the hybrid's tail is not a prediction — the tier's ground mapping reads the same rule
-  const eps = model.earth.sceneObliquityDeg(model.time.yearFromJD(jd)) * D2R;
-  const dec = Math.asin(Math.sin(bet) * Math.cos(eps) + Math.cos(bet) * Math.sin(eps) * Math.sin(lon));
-  const ra = Math.atan2(Math.sin(lon) * Math.cos(eps) - Math.tan(bet) * Math.sin(eps), Math.cos(lon));
-  const gmstDeg = model.eclipse.gmstDegAtJD(jd);   // the ONE GMST (the cubic term it lacks is ≤ 93″ in this era; measured: no recorded value moves)
-  const hourAngle = ((gmstDeg + lonDeg) * D2R) - ra;
-  const lat = latDeg * D2R;
-  const sinAlt = Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(hourAngle);
-  return Math.asin(sinAlt) / D2R;
-}
 
 /**
  * @returns {{ handle: (req: {method: string, path: string, query?: Record<string, string>, body?: string}) => {status: number, headers: Record<string, string>, body: string}, model: ReturnType<typeof createModel> }}
@@ -613,8 +589,8 @@ export function createApi() {
         if (!Number.isFinite(lat) || Math.abs(lat) > 90 || !Number.isFinite(lon) || Math.abs(lon) > 180) {
           return problem(400, 'invalid-observer', 'Invalid observer', 'lat must be in [-90, 90] and lon in [-180, 180] (degrees, lon east-positive).');
         }
-        if (model.time.yearFromJD(jdStart) < -8000 || model.time.yearFromJD(jdEnd) > 12000) {
-          return problem(422, 'observer-outside-era', 'Observer tier outside supported era', 'Horizon visibility depends on the hour angle, which accumulated length-of-day drift invalidates at deep time. Observer queries are limited to years -8000..12000.', { minYear: -8000, maxYear: 12000 });
+        if (model.time.yearFromJD(jdStart) < OBSERVER_ERA_YEARS.min || model.time.yearFromJD(jdEnd) > OBSERVER_ERA_YEARS.max) {
+          return problem(422, 'observer-outside-era', 'Observer tier outside supported era', OBSERVER_ERA_REASON, { minYear: OBSERVER_ERA_YEARS.min, maxYear: OBSERVER_ERA_YEARS.max });
         }
         if (kind === 'solar' && windowYears > MAX_SOLAR_LOCATION_WINDOW_YEARS) {
           return problem(422, 'location-window-too-large', 'Location window too large', `Solar local circumstances run a per-event contact solver; maximum ${MAX_SOLAR_LOCATION_WINDOW_YEARS} years per observer request.`, { maxYears: MAX_SOLAR_LOCATION_WINDOW_YEARS });

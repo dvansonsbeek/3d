@@ -197,6 +197,12 @@ export { CLIMATE_FORWARD_MARKER_RULE, evalClimateFormulaProxyUnits, findExtrema,
 export { createEclipseFinders } from './eclipse/finders.cjs';
 // Plan 33 — the eclipse formula of date and the ONE home of the shadow geometry the finders classify with.
 export { createEclipseFormula, recurrencesOfDate, lunarShadowGeometry, lunarTypeAt, solarShadowGeometry, solarTypeAt, axisDistanceDeg, gammaEarthRadii, DANJON_EARTH_RADIUS_FACTOR, CANON_WINDOW_YEARS, RECURRENCE_DEFAULTS, TODAYS_RECURRENCE_NAMES } from './eclipse/formula.cjs';
+// Plan 66 A — the observer tier (ONE home): the Sun's and the Moon's geometric altitude at a place, the Moon's
+// horizontal parallax of date, rise / set / transit on a UT day with the Meeus thresholds, the local-mean-time
+// helpers and the tier's era bound — the API's observer branch, the lunar-alignment gate's site rows and the
+// browser's rise-and-set panel read these.
+export { OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE, OBSERVER_ERA_REASON, assertObserverEra, moonAltitudeDegAt, sunAltitudeDegAt, moonHorizontalParallaxDegAt } from './observer/altitude.cjs';
+export { SUN_RISE_SET_ALTITUDE_DEG, HORIZON_REFRACTION_DEG, MOON_PARALLAX_THRESHOLD_FACTOR, riseSetThresholdDeg, riseSetAtDay, localMeanDayStartJDUT, localMeanTimeHours, utHours } from './observer/rise-set.cjs';
 // PLAN 28 §A — the Galactic frame at J2000 (ONE home): the Milky Way dome's frame, the catalogue stars' later
 export { GALACTIC_NORTH_POLE_J2000_DEG, GALACTIC_CENTRE_J2000_DEG, SUN_GALACTIC_ORBIT, equatorialUnitVector, galacticTriadEquatorialJ2000, equatorialToGalacticDeg, galacticTurnRadAtYear } from './sky/galactic-frame.cjs';
 // plan 28 §F2 — the constellations the ecliptic of date crosses (Roman 1987's B1875 box lookup on the IAU boundaries)

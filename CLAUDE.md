@@ -400,7 +400,10 @@ the gate it became.
 calendar/angle helpers against the legacy bodies), the layer gates
 (`test:layer0`, `test:cited-history`, `test:laplace-regime` — the
 Laplace-plane regime's anchor, era, limits, referees and edge rows —,
-`test:solar-scales` — the lunar inequalities' m-family of date —, `test:layer1`),
+`test:solar-scales` — the lunar inequalities' m-family of date —, `test:layer1`,
+`test:observer` — the rise/set tier: the Meeus thresholds, the polar and
+skipped-event states, the era refusal, the moved Moon-altitude function ≡
+its former API body —),
 `test:constants` (the embed ≡ its sources), `test:counterfactual` (a changed
 input gives a changed, reproducible result with its own hash),
 `test:planet-model` and `test:model` (the planet model and `createModel()` ≡

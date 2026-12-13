@@ -796,7 +796,7 @@
       "data/rspa20160404supp2/Table-S12.txt": "sha256:f8f24b020db4af857c184cc164212e07d5109efda2a9c6da7551130022f1abc6",
       "data/rspa20160404supp2/Table-S13.txt": "sha256:515a56e47aeec316f35f509ab699187a3ed8f0b220ad131c34133ec34dddc7ce",
       "data/rspa20160404supp2/Table-S14.txt": "sha256:67485e0c349f5c2e7ec3aa4f7952e93832fc1d6728f4bd8f4bfbcd26f7c6a6e6",
-      "packages/api/src/app.js": "sha256-tokens:9c8606c54c1dbb84f13c0719a684693e7f1766e3d0468fdc3079209d0017a14b",
+      "packages/api/src/app.js": "sha256-tokens:b91d9a7b6414fc12801efb493a11447541f11e8725230af10a03e6bed620818b",
       "packages/physics/src/chain-cycles/index.cjs": "sha256-tokens:be6f1ddec40154c86c1e8f2f71b9462a927b992e3cb60a214511f5ffd8d709ea",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:f9be612fad167385eaa61ab77ba6d6ce571f8015d7302efb67346aa2330f85a3",
@@ -833,6 +833,7 @@
       "packages/physics/src/moon/plane-of-date.cjs": "sha256-tokens:25741cf0405897c5c9bcab9fb3ada5c91306e4aa726cf2237401774ef7e4c8b7",
       "packages/physics/src/moon/series-extension.cjs": "sha256-tokens:2a46f71d48d25bed9180cb03b052e91a3fd210c1f4ea0776bf421177673b1e31",
       "packages/physics/src/moon/series.cjs": "sha256-tokens:b041b823733cde00acc23bb9529c64b9d3cb0a9a8c61aed5f02c18c05522e7b6",
+      "packages/physics/src/observer/altitude.cjs": "sha256-tokens:8ae41f33078b429a5586cdbbb85655bd6338e0b66d9ef71afda2355f9bcf6a32",
       "packages/physics/src/phase/deep-calendar.cjs": "sha256-tokens:4bc28e3ea899ec4f70f568db3ebd167697b795b9740db3e2fb767d1b87f03259",
       "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
       "public/input/climate-formula-coefficients.json": "sha256-content:3f38ec61c9ed682d89cf756036fd57b91e605e98a2cdf0dc1dbec8c93a9bb8a9",
@@ -842,7 +843,7 @@
       "public/input/lunar-eclipses-stephenson-2016.json": "sha256-content:c082918aaa96aed902b7222c1171003493bab3acad37c4f78adacbae3e69ba84",
       "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
       "tools/lib/deep-time.js": "sha256-tokens:a706aa893d538d1a7735a1f075807fbd3cfde36355931a5abebb2bd6b8f49a52",
-      "tools/verify/lunar-alignment.js": "sha256-tokens:7d69026bc049ddb4fc307db3ef1e6408b3e65a609001fc79c31bb0f6102d3e5a"
+      "tools/verify/lunar-alignment.js": "sha256-tokens:29ee4f327d9abcaa5ce21003e34fb6bfd311de02b7444b0489bf12ef7c2d0251"
     }
   }
 }

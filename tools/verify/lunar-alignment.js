@@ -70,6 +70,8 @@ const INPUT_FILES = [
   // the ONE eccentricity law body (Sun EoC + E-factor flow through it;
   // Stage A′ of the engine-switch record):
   'packages/physics/src/moon/apparent.cjs',
+  // the observer tier the site rows read (plan 66 A): the Moon's altitude at a place
+  'packages/physics/src/observer/altitude.cjs',
   'packages/api/src/app.js',
   // the clock every instant here crosses (plan 27 §8 J; doc 111 §1.16): the raw ΔT integrand and the UT↔TT bridge
   'packages/physics/src/deltat/deep-time.cjs',
@@ -176,8 +178,8 @@ function flatten(obj, prefix, out) {
 }
 
 async function main() {
-  const { createModel } = await import('@essrt/physics');
-  const { createApi, moonAltitudeDegAt } = await import(pathToFileURL(path.join(ROOT, 'packages/api/src/app.js')).href);
+  const { createModel, moonAltitudeDegAt } = await import('@essrt/physics');
+  const { createApi } = await import(pathToFileURL(path.join(ROOT, 'packages/api/src/app.js')).href);
   // The SHIPPED configuration: the governed secular-series artifact, as the
   // API and both scene engines load it — without it the package's hybrid ε
   // (which the lunar arguments' obliquity carrier reads since layer A / 3c)

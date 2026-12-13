@@ -27,7 +27,7 @@ Every read runs on one of three axes, and a label is not an age (doc 111 §1.36�
 | `jdAtYear(year)` | `phase/deep-calendar.cjs:304` | year | — | the Julian Day of a year of date | null outside its span | *not exposed by name* |
 | `yearAtJD(jd)` | `phase/deep-calendar.cjs:322` | JD | — | the year of date — the exact inverse of jdAtYear | null outside its span | *not exposed by name* |
 
-The bridges: 19 year- or JD-functions read an age-function through the one converter (`yearToTMa` / `tMaToYear`, the age in Myr before J2000 = 2000.0 — §1.53); each is marked "→ age (bridged)" in its tier's table. Crossings WITHOUT the converter: 0.
+The bridges: 20 year- or JD-functions read an age-function through the one converter (`yearToTMa` / `tMaToYear`, the age in Myr before J2000 = 2000.0 — §1.53); each is marked "→ age (bridged)" in its tier's table. Crossings WITHOUT the converter: 0.
 <!-- /generated:doc113-time-axis -->
 
 ## 2. The deep-time chain — the solar-mass law and the Earth–Moon history
@@ -214,7 +214,21 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 6 functions in 2 modules: `sky/galactic-frame.cjs`, `sky/galactic-orbits.cjs`.
 <!-- /generated:doc113-tier-sky -->
 
-## 9. The composed model — the slices in composition order
+## 9. The observer of date — the Sun and the Moon at a place
+
+The observer tier (plan 66) turns the model's apparent places of date into what a place sees: the Sun's and the Moon's equatorial place on the scene's one tilt at the engine year of the instant, the hour angle from the one GMST (doc 111 §1.51), the geometric altitude, the Moon's horizontal parallax on the lunar theory's distance of date, and from these the rise, set and transit on a UT day with Meeus's standard thresholds. The tier answers inside −8000…12000 and refuses outside it: the hour angle rides the accumulated length-of-day drift (doc 111 §1.36).
+
+<!-- generated:doc113-tier-observer -->
+| function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
+|---|---|---|---|---|---|---|
+| `equatorialOfDate(model, jdUT, lonDeg, betaDeg)` | `observer/altitude.cjs:56` | of date → age (bridged) | — | Ecliptic of date → equatorial of date on the scene's one tilt at the instant's engine year. | — | *needs (model, jdUT, lonDeg, betaDeg)* |
+| `moonEquatorialOfDate(model, jdUT)` | `observer/altitude.cjs:71` | of date | `betaDegAtJD`, `equatorialOfDate`, `lonDegAtJD` | The Moon's equatorial place of date (right ascension, declination; radians) from the truncated lunar theory's longitude and latitude at JD(UT), on the scene's o | — | *needs (model, jdUT)* |
+| `sunEquatorialOfDate(model, jdUT)` | `observer/altitude.cjs:82` | of date | `equatorialOfDate`, `sunApparentLonDegAtJD` | The Sun's equatorial place of date (right ascension, declination; radians) from the apparent longitude at JD(UT), latitude 0, on the scene's one tilt. | — | *needs (model, jdUT)* |
+
+3 functions in 1 module: `observer/altitude.cjs`.
+<!-- /generated:doc113-tier-observer -->
+
+## 10. The composed model — the slices in composition order
 
 `createModel()` runs these slices in dependency order on one shared context (plan 15); a quantity is found by its slice's file name. Each sub-table lists the slice's own of-date functions; a slice with none exposes J2000 constants or reads the earlier slices. One name below is defined twice on purpose and for now: the delta-t slice's `meanDeltaTSecondsAtAge` re-sums the chain's ΔT (the raw integral and the five fitted terms, always on) under the cardinal Newton solve's exact-argument memo — measured bit-identical to the chain's function at the default flags from 500 years to 2,460 Ma; the published `deltaTSecondsAtYear` is this value plus the anchor. It is one quantity in two homes, and the slice folds into the chain's function at the next cascade (the slice is a hashed input of every generator that runs on the model).
 
@@ -337,7 +351,7 @@ The named stars are integrated on their Galactic orbits (Reid et al. 2019's fram
 Aliases (one name standing for another, no computation): `siderealYearSecondsAtYear` = `yearLengthsM.siderealYearSecondsAtYear` (`model/surface.js:108`)
 <!-- /generated:doc113-model-slices -->
 
-## 10. The forward bindings
+## 11. The forward bindings
 
 <!-- generated:doc113-bindings -->
 | binding | owner | read by |
@@ -352,29 +366,29 @@ Aliases (one name standing for another, no computation): `siderealYearSecondsAtY
 6 forward bindings: what an early slice reads at call time from a later one; the composer fills each as its owner returns, so the slice order above is the dependency order and these are its only exceptions.
 <!-- /generated:doc113-bindings -->
 
-## 11. The measures this map is built on
+## 12. The measures this map is built on
 
 <!-- generated:doc113-measures -->
 | measure | value |
 |---|---|
-| of-date function definitions (distinct names) | 150 (148) |
-| by axis | age 87 · year 45 · of date 6 · JD 12 |
-| by form | const 33 · property 43 · function 73 · const (conditional) 1 |
+| of-date function definitions (distinct names) | 153 (151) |
+| by axis | age 87 · year 45 · of date 9 · JD 12 |
+| by form | const 33 · property 43 · function 76 · const (conditional) 1 |
 | aliases | 2 |
-| edges (an of-date body reading an of-date name) | 153 |
+| edges (an of-date body reading an of-date name) | 158 |
 | names read from a deps parameter, resolved through their wiring | 10 |
 | names read and wired nowhere | 0 |
 | one name defined in two files | 1 — `meanDeltaTSecondsAtAge` (deltat/deep-time-chain.js, model/delta-t.js) |
 | year/JD-functions reading an age-function | 19 (bridged 19, unbridged 0) |
-| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 150 |
+| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 153 |
 | functions declaring a window | 46 |
-| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 49 of 150 |
+| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 49 of 153 |
 | the epochs | engine years 2000 · −10,000 · −1,000,000; ages 0 · 100 · 400 · 2,460 Ma; JD 2451545.0 (J2000) · 1356182.5 (−1000 CE) |
 | modules with of-date functions and no tier | 0 |
 | parse failures | 0 |
 <!-- /generated:doc113-measures -->
 
-## 12. The walk-throughs
+## 13. The walk-throughs
 
 Eight headline quantities, each rendered as the derivation graph's own path: the root function, then every of-date function it reads, down to the leaves (a J2000 input or a function that reads no other epoch-dependent one). Each step carries its home, the law in the code's words, its window and its live values at the fixed epochs. An injected read continues through the function that fills it. These are the "how is this determined" answers; the tables above are the whole graph they are cut from.
 
