@@ -44,7 +44,7 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   lunarShadowGeometry,
   // the observer tier (plan 66, ONE home observer/): the Sun's and the Moon's rise, set and transit at a place on a
   // local mean day — the Tools › Analysis "Sunrise, Sunset, Moonrise, and Moonset" panel reads these on the seated tier model
-  riseSetAtDay, localMeanDayStartJDUT, localMeanTimeHours, utHours, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE } from '@essrt/physics';
+  riseSetAtDay, localMeanTimeHours, utHours, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE } from '@essrt/physics';
 // K8 — the reference package: ONE-WAY imports (comparison only;
 // @essrt/reference is private-by-construction and nothing in the model
 // chain depends on it). publishedCurves migrated here from
@@ -587,6 +587,9 @@ const MOON_R = FIT.MEEUS_DISTANCE_TERMS;
 // the JSON keys are bare body names under bodyDiametersKm, which carries the
 // unit. Not presentation data — earthDiameter yields R_EARTH_M and the sun/moon
 // pair gives the eclipse-geometry radii.
+/** The Unix epoch (1970-01-01 00:00 UT) as a Julian Day, DERIVED from the one-home calendar — the bridge between a
+ *  JD and JavaScript's Date / the browser's zone database; one definition for every panel that reads a Date. */
+const UNIX_EPOCH_JD = calendarToJD(1970, 1, 1);
 const diameters = {
   sunDiameter      : K.bodyDiametersKm.sun,
   moonDiameter     : K.bodyDiametersKm.moon,
@@ -1702,7 +1705,7 @@ function _earlyRecession() {
   if (_earlyRecessionM === null) {
     const P = _dtc().EPOCH_PARAMS;
     _earlyRecessionM = createEarlyRecession({
-      constants: { earthRadiusMetres: P.earthRadiusM, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: P.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: _dtc().iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor },
+      constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: diameters.moonDiameter / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: P.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: _dtc().iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor },
       fns: { moonDistanceMetresAtAge: meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: _dtc().iEarthAtAge },
     });
   }
@@ -3121,7 +3124,7 @@ function tourStationValues(i) {
   // fails near the formation edge, where the precession clock collapses to years
   const lodS = m.epoch.lodRealSecondsAtYear(year), tropS = m.epoch.siderealYearSecondsAtYear(year);
   const moonKm = m.epoch.moonDistanceKmAtYear(year);
-  const moonDiamDeg = 2 * Math.asin(1737.4 / moonKm) * 180 / Math.PI;
+  const moonDiamDeg = 2 * Math.asin((diameters.moonDiameter / 2) / moonKm) * 180 / Math.PI;   // the ONE lunar diameter (bodyDiametersKm.moon)
   const precYears = m.epoch.axialPrecessionYearsAtYear(year);
   const dom = m.earth.obliquityHybridDomainYears;
   const inHybrid = Array.isArray(dom) && year >= dom[0] && year <= dom[1];
@@ -20732,7 +20735,7 @@ function _riseSetNearestCity(latDeg, lonDeg) {
 function _riseSetCivilOffsetHours(jdUT) {
   const P = _riseSetPlace;
   if (P.zone) {
-    const ms = Math.round((jdUT - 2440587.5) * 86400) * 1000;   // whole seconds: the formatted parts carry none, so a fraction would read as an offset
+    const ms = Math.round((jdUT - UNIX_EPOCH_JD) * 86400) * 1000;   // whole seconds: the formatted parts carry none, so a fraction would read as an offset
     if (jdToCalendar(jdUT).year >= RISE_SET_ZONE_FROM_YEAR && Number.isFinite(ms) && Math.abs(ms) < 8.64e15) {
       try {
         const f = new Intl.DateTimeFormat('en-US', { timeZone: P.zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -20756,11 +20759,11 @@ function _riseSetClockHours(jdUT) {
 function _riseSetClockLabel(jdUT) {
   const P = _riseSetPlace;
   const signed = (h) => `UTC${h >= 0 ? '+' : '−'}${_riseSetHMS(Math.abs(h)).replace(/:00$/, '')}`;
-  if (P.clock === 'ut') return 'UT';
-  if (P.clock === 'lmt') return `Local mean time (UT ${P.lonDeg >= 0 ? '+' : '−'} ${_riseSetHMS(Math.abs(P.lonDeg) / 15)})`;
+  if (P.clock === 'ut') return 'times in UT';
+  if (P.clock === 'lmt') return `times in local mean time (UT ${P.lonDeg >= 0 ? '+' : '−'} ${_riseSetHMS(Math.abs(P.lonDeg) / 15)})`;
   const off = _riseSetCivilOffsetHours(jdUT);
-  if (P.zone) return jdToCalendar(jdUT).year >= RISE_SET_ZONE_FROM_YEAR ? `Local clock · ${P.zone} (${signed(off)})` : `Local clock · before standard time: the place’s mean time (${signed(off)})`;
-  return `Local clock · typed offset (${signed(off)})`;
+  if (P.zone) return jdToCalendar(jdUT).year >= RISE_SET_ZONE_FROM_YEAR ? `times in the local clock of ${P.zone} (${signed(off)})` : `times in the place’s mean time, before standard time (${signed(off)})`;
+  return `times in the typed UTC offset (${signed(off)})`;
 }
 /** Adopt a gazetteer place (a search hit or the nearest city of a click). */
 function _riseSetChoosePlace(city, nearestKm = 0) {
@@ -20787,10 +20790,19 @@ function _riseSetMonthDay(jd) {
   return `${String(c.month).padStart(2, '0')}-${String(c.day).padStart(2, '0')}`;
 }
 
-/** The local mean day (its UT start) that holds the scene's instant at the place. */
-function _riseSetDayStart(jdUT, lonDeg) {
-  const localMidnight = Math.floor(jdUT + 0.5 + lonDeg / 360) - 0.5;   // the local mean midnight before the instant, as a calendar-midnight JD
-  return localMeanDayStartJDUT(localMidnight, lonDeg);
+/** The chosen clock's offset from UT at an instant, in days: the civil offset of date, λ/360 for local mean time, 0 for UT. */
+function _riseSetClockShiftDays(jdUT) {
+  const P = _riseSetPlace;
+  if (P.clock === 'ut') return 0;
+  if (P.clock === 'lmt') return P.lonDeg / 360;
+  return _riseSetCivilOffsetHours(jdUT) / 24;
+}
+
+/** The day the rows describe: the chosen clock's day that holds the scene's instant — its start (the clock's
+ *  midnight before the instant) as a UT Julian Day. The clock's date of the instant IS the table's day. */
+function _riseSetDayStartForClock(jdUT) {
+  const shift = _riseSetClockShiftDays(jdUT);
+  return Math.floor(jdUT + shift + 0.5) - 0.5 - shift;
 }
 
 /**
@@ -20798,15 +20810,17 @@ function _riseSetDayStart(jdUT, lonDeg) {
  * model, or the era refusal. Pure in (jdUT day, lat, lon) — memoized on that key.
  */
 function _riseSetCompute() {
-  const jdUT = jdFromPos(o.pos);
-  if (!Number.isFinite(jdUT)) return null;
+  const jdRaw = jdFromPos(o.pos);
+  if (!Number.isFinite(jdRaw)) return null;
+  const jdUT = Math.round(jdRaw * 86400) / 86400;   // ONE instant rounded to the second — every label reads off it (§1.40)
   const { latDeg, lonDeg } = _riseSetPlace;
-  const jdUTStart = _riseSetDayStart(jdUT, lonDeg);
+  const shiftDays = _riseSetClockShiftDays(jdUT);
+  const jdUTStart = _riseSetDayStartForClock(jdUT);
   const key = `${jdUTStart}|${latDeg}|${lonDeg}`;
-  if (_riseSetMemo.key === key) return _riseSetMemo.rows;
+  if (_riseSetMemo.key === key) return { ..._riseSetMemo.rows, jdUT, shiftDays };
   const model = _tierModelB();
   /** @type {any} */
-  const out = { jdUT, jdUTStart, latDeg, lonDeg, localDate: _riseSetDateString(jdUTStart + lonDeg / 360 + 1e-9), sceneDate: _riseSetDateString(jdUT), refused: null, bodies: {} };
+  const out = { jdUT, jdUTStart, latDeg, lonDeg, shiftDays, refused: null, bodies: {} };
   try {
     for (const body of ['sun', 'moon']) {
       const r = riseSetAtDay(model, jdUTStart, latDeg, lonDeg, body);
@@ -20836,14 +20850,18 @@ function _riseSetState() {
   for (const b of Object.keys(r.bodies)) {
     const x = r.bodies[b];
     const n = x.transitNeighbours;
-    const dated = (jd) => (jd === null ? null : { ...inst(jd), date: _riseSetMonthDay(jd + r.lonDeg / 360) });
+    const dated = (jd) => (jd === null ? null : { ...inst(jd), date: _riseSetMonthDay(jd + _riseSetClockShiftDays(jd) + 1e-9) });
     bodies[b] = { state: x.state, rise: inst(x.rise), set: inst(x.set), transit: inst(x.transit), transitAltitudeDeg: x.transitAltitudeDeg, thresholdDeg: x.thresholdDeg,
       transitNeighbours: n ? { prev: dated(n.prev), next: dated(n.next) } : null };
   }
   return { jdUT: r.jdUT, jdUTStart: r.jdUTStart, latDeg: r.latDeg, lonDeg: r.lonDeg,
-    place: { name: P.name, cc: P.cc, zone: P.zone, nearestKm: P.nearestKm }, clock: P.clock, clockLabel: _riseSetClockLabel(r.jdUTStart + 0.5),
-    civilOffsetHours: _riseSetCivilOffsetHours(r.jdUTStart + 0.5), typedOffsetHours: P.typedOffsetHours,
-    localDate: r.localDate, sceneDate: r.sceneDate, refused: r.refused, bodies };
+    place: { name: P.name, cc: P.cc, zone: P.zone, nearestKm: P.nearestKm }, clock: P.clock, clockLabel: _riseSetClockLabel(r.jdUT),
+    civilOffsetHours: _riseSetCivilOffsetHours(r.jdUT), typedOffsetHours: P.typedOffsetHours,
+    // the table's day: the chosen clock's date of the instant; the instant on that clock and in UT
+    localDate: _riseSetDateString(r.jdUTStart + r.shiftDays + 1e-9),
+    sceneLocal: `${_riseSetDateString(r.jdUT + r.shiftDays + 1e-9)} ${_riseSetHMS(utHours(r.jdUT + r.shiftDays))}`,
+    sceneDate: _riseSetDateString(r.jdUT + 1e-9), sceneTimeUT: _riseSetHMS(utHours(r.jdUT)),
+    refused: r.refused, bodies };
 }
 
 function createRiseSetPanel() {
@@ -20856,7 +20874,7 @@ function createRiseSetPanel() {
 
   const header = document.createElement('div');
   header.className = 'vfp-header';
-  header.innerHTML = '<h2>Sunrise, Sunset, Moonrise, and Moonset at a place <span class="vfp-subtitle">— the Sun and the Moon on the local mean day of the scene’s instant</span></h2>';
+  header.innerHTML = '<h2>Sunrise, Sunset, Moonrise, and Moonset at a place<span class="vfp-subtitle rsp-subtitle">The Sun and the Moon on the day of the scene’s instant, at the place</span></h2>';
   const close = document.createElement('div');
   close.className = 'vfp-close';
   close.addEventListener('click', closeRiseSetPanel);
@@ -20875,9 +20893,10 @@ function createRiseSetPanel() {
   controls.className = 'rsp-controls';
   controls.innerHTML = `
     <label class="rsp-city-label">City <input class="rsp-city" type="text" placeholder="type a name — or click the map" autocomplete="off" spellcheck="false"><div class="rsp-results" style="display:none"></div></label>
+    <label>Clock <select class="rsp-clock"><option value="civil">Local clock (time zone of date)</option><option value="lmt">Local mean time (UT + λ/15)</option><option value="ut">UT</option></select></label>
+    <span class="rsp-break"></span>
     <label>Latitude <input class="rsp-lat" type="number" step="0.0001" min="-90" max="90"> °N</label>
     <label>Longitude <input class="rsp-lon" type="number" step="0.0001" min="-180" max="180"> °E</label>
-    <label>Clock <select class="rsp-clock"><option value="civil">Local clock (time zone of date)</option><option value="lmt">Local mean time (UT + λ/15)</option><option value="ut">UT</option></select></label>
     <label class="rsp-off-label">UTC offset <input class="rsp-off" type="number" step="0.25" min="-14" max="14"> h <span class="rsp-hint">(no time zone is known for this point — type your own; daylight saving is yours)</span></label>`;
   body.appendChild(controls);
   const dateLine = document.createElement('div');
@@ -21029,8 +21048,8 @@ function _riseSetRenderChart() {
   let html = '';
   for (const r of st.rows) {
     const sel = r.offset === 0 ? ' rsp-crow-sel' : '';
-    const dateL = _riseSetMonthDay(r.jdUTStart + _riseSetPlace.lonDeg / 360 + 1e-9);
-    const dateR = _riseSetMonthDay(r.jdUTStart + 1 + _riseSetPlace.lonDeg / 360 + 1e-9);
+    const dateL = _riseSetMonthDay(r.jdUTStart + _riseSetClockShiftDays(r.jdUTStart + 0.5) + 1e-9);
+    const dateR = _riseSetMonthDay(r.jdUTStart + 1 + _riseSetClockShiftDays(r.jdUTStart + 1.5) + 1e-9);
     const cls = (names) => { const m = r.marks.filter((x) => names.includes(x)); return m.length ? (m.some((x) => RED.has(x)) ? ' rsp-mark-red' : ' rsp-mark-blue') : ''; };
     const left = r.set === null ? (r.state === 'always-down' ? 0 : null) : ((civ(r.set) + 12) % 24) / 24;
     const right = r.nextRise === null ? (r.nextState === 'always-down' || r.state === 'always-down' ? 1 : null) : ((civ(r.nextRise) + 12) % 24) / 24;
@@ -21060,7 +21079,9 @@ function updateRiseSetPanel(force = false) {
   const placeText = s.place.name
     ? `<b>${esc(s.place.name)}, ${esc(s.place.cc)}</b>${s.place.nearestKm > 0.5 ? ` (${s.place.nearestKm.toFixed(0)} km from the point)` : ''} · ${coords} · ${esc(s.place.zone)}`
     : `<b>${coords}</b>${s.place.nearestKm !== null ? ` (no city of 15,000 within ${RISE_SET_NEAREST_KM} km)` : ''}`;
-  P._dateLine.innerHTML = `Place ${placeText}<br>Scene instant <b>${esc(s.sceneDate)} ${esc(_riseSetHMS(utHours(s.jdUT)))} UT</b> · local mean day at the place <b>${esc(s.localDate)}</b> (starts JD ${s.jdUTStart.toFixed(5)} UT) · ${esc(s.clockLabel)}`;
+  // the table's day is the chosen clock's date of the instant: the sentence reads the scene's clock on that clock
+  // (the owner's wording), with the UT reading beside it; the day's start as a JD stays in the hover
+  P._dateLine.innerHTML = `Place ${placeText}<br>The scene’s clock reads <b title="the rows describe this day on the chosen clock, midnight to midnight: it starts at JD ${s.jdUTStart.toFixed(5)} UT">${esc(s.sceneLocal)}</b> — ${esc(s.clockLabel).replace(/^times in /, 'in ')} · ${esc(s.sceneDate)} ${esc(s.sceneTimeUT)} UT`;
   if (s.refused) {
     P._table.innerHTML = `<tr><td class="rsp-refused">${esc(s.refused)}</td></tr>`;
     P._chartTitle.textContent = '';
@@ -23406,12 +23427,16 @@ function setupGUI() {
   {
     const tabItems = toolTabs.element.querySelectorAll('.tp-tbiv');
     if (tabItems[0]) tabItems[0].title = 'The model against references: published formulas and the JPL WebGeoCalc observations.';
-    if (tabItems[1]) tabItems[1].title = 'The model’s own predictions: one planet’s orbit of date, the deep-time evolution from Earth–Moon genesis, Earth’s climate formula, the day-length rate, the Sun’s and the Moon’s rise and set at a place.';
+    if (tabItems[1]) tabItems[1].title = 'The model’s own predictions: sunrise, sunset, moonrise and moonset at a place, one planet’s orbit of date, the deep-time evolution from Earth–Moon genesis, Earth’s climate formula, the day-length rate.';
   }
   addTooltip(verifyFolder.addButton({ title: 'Framework Verification' }).on('click', () => openVerificationPanel()),
     'The model against published formulas (Laskar, Meeus, Capitaine, Vondr\u00e1k, Berger, \u2026) for eccentricity, obliquity, year lengths, precession, \u0394T and the Moon, on four windows from \u00b123,000 years to \u00b11 Myr; plus the all-planet inclination and eccentricity charts, the precession periods, the Milankovitch overview and the analemma.');
   addTooltip(verifyFolder.addButton({ title: 'Perihelion of Planets Verification' }).on('click', () => openWGCPanel()),
     'The model against JPL WebGeoCalc observations: the observed perihelion precession of the seven planets over 1900\u20132026 (longitude of perihelion, with the ascending node and the argument of periapsis on request) next to the model\u2019s own rate.');
+  // plan 66 C: the observer tier's rise and set at a place, on the chosen clock's day of the scene's instant — first
+  // on the tab (the owner's order)
+  addTooltip(analysisFolder.addButton({ title: 'Sunrise, Sunset, Moonrise, and Moonset' }).on('click', () => openRiseSetPanel()),
+    'Sunrise, sunset, moonrise, moonset and the two transits at a place — a city searched by name, a click on the map, or typed coordinates — on the day that holds the scene’s instant in the chosen clock — the place’s own clock of date, local mean time or UT; the night chart for the sixteen days either side. The observer tier of the physics package, held to seconds against astropy. The panel sits at the left: the date stays usable.');
   addTooltip(analysisFolder.addButton({ title: 'Planet Orbit Analysis' }).on('click', () => openHierarchyInspector()),
     'Inspect the orbit of date of one planet from the N-body chain: its elements, the orbit geometry drawn in the 3D scene (plane, nodes, extremes, perihelion, anomalies), the orbit picture export, and the position report against the NASA/JPL test dates.');
   // plan 27 step D: the Origin tour \u2014 the stations from the Earth\u2013Moon genesis to the edge of the
@@ -23426,10 +23451,6 @@ function setupGUI() {
     'The day-length rate dLOD/dt decomposed into its drivers (tidal + GIA + the cycle stack + the core\u2013mantle swing) against named historical climate periods (MWP / LIA / Bond events / 8.2 ka / 4.2 ka / LBA / Iron Age cold / modern warming) and the GISP2 / LR04 temperature proxies.');
   addTooltip(analysisFolder.addButton({ title: 'Framework images' }).on('click', () => openFrameworkImagesPanel()),
     'The website\u2019s twelve explanatory figures, drawn from the model: every number and date on them is the model\u2019s own, so a changed model changes the figure. Export downloads the figure on screen (PNG or SVG).');
-  // plan 66 C: the observer tier's rise and set at a place, on the scene's local mean day
-  addTooltip(analysisFolder.addButton({ title: 'Sunrise, Sunset, Moonrise, and Moonset' }).on('click', () => openRiseSetPanel()),
-    'Sunrise, sunset, moonrise, moonset and the two transits at a place \u2014 a city searched by name, a click on the map, or typed coordinates \u2014 on the local mean day that holds the scene\u2019s instant, in the place\u2019s own clock of date, in local mean time or in UT; the night chart for the sixteen days either side. The observer tier of the physics package, held to seconds against astropy. The panel sits at the left: the date stays usable.');
-
   // ── K8: the Standard-Model overlay — a comparison INSTRUMENT (toggles and
   // readouts, not a panel), so it is a folder under the tabs (owner: too
   // prominent as a top-level menu item; not a button, so not on the
@@ -24398,7 +24419,7 @@ function perihelionForYear(year, debug = false, prevPerihelionJD = null) {
     const windowDays = (searchRange * step).toFixed(1);
     // Convert JD to calendar date for readability
     const jdToDate = (jd) => {
-      const date = new Date((jd - 2440587.5) * 86400000);
+      const date = new Date((jd - UNIX_EPOCH_JD) * 86400000);
       return date.toISOString().replace('T', ' ').replace('Z', ' UTC');
     };
     console.log(`perihelionForYear(${year}): ${jdToDate(refinedJD)} | JD=${refinedJD.toFixed(6)}`);
@@ -24529,7 +24550,7 @@ function perihelionForYearMethodB(year, debug = false, prevPerihelionJD = null) 
 
   if (debug) {
     const jdToDate = (jd) => {
-      const date = new Date((jd - 2440587.5) * 86400000);
+      const date = new Date((jd - UNIX_EPOCH_JD) * 86400000);
       return date.toISOString().replace('T', ' ').replace('Z', ' UTC');
     };
     console.log(`perihelionForYearMethodB(${year}): ${jdToDate(refinedJD)} | JD=${refinedJD.toFixed(6)}`);
@@ -24630,7 +24651,7 @@ function aphelionForYearMethodB(year, debug = false, prevAphelionJD = null) {
 
   if (debug) {
     const jdToDate = (jd) => {
-      const date = new Date((jd - 2440587.5) * 86400000);
+      const date = new Date((jd - UNIX_EPOCH_JD) * 86400000);
       return date.toISOString().replace('T', ' ').replace('Z', ' UTC');
     };
     console.log(`aphelionForYearMethodB(${year}): ${jdToDate(refinedJD)} | JD=${refinedJD.toFixed(6)}`);
@@ -24748,7 +24769,7 @@ function aphelionForYear(year, debug = false, prevAphelionJD = null) {
   if (debug) {
     const windowDays = (searchRange * step).toFixed(1);
     const jdToDate = (jd) => {
-      const date = new Date((jd - 2440587.5) * 86400000);
+      const date = new Date((jd - UNIX_EPOCH_JD) * 86400000);
       return date.toISOString().replace('T', ' ').replace('Z', ' UTC');
     };
     console.log(`aphelionForYear(${year}): ${jdToDate(refinedJD)} | JD=${refinedJD.toFixed(6)}`);

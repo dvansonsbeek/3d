@@ -11,6 +11,14 @@ on a fine grid; the upper transit is the zero of the apparent hour angle (TETE r
 against the apparent local sidereal time). Written as a RECORD the gate reads
 (tools/verify/rise-set.js): the model's geocentric instrument against an independent topocentric one.
 
+ONE HOME. The ten historical sites are READ from public/input/lunar-eclipses-historical.json (the
+lunar list, the sites' one home), Tromsø and Quito are the referee's own two; the Moon's radius for
+the semidiameter is READ from public/input/astro-reference.json (bodyDiametersKm.moon / 2 — the
+IAU value the model carries). The record's `inputs` block pins both files' sha256 beside this
+script's own, so a site or a diameter changed there without a regenerated record fails the gate.
+The thresholds are the referee's own copy of Meeus's convention — a referee applies it
+independently — recorded as numbers; the gate holds them to the package's constants.
+
 MEASURED on the plan-66 build (288 site-days, 843 events): the model's rise and set within 6 s rms
 of this referee below 60° latitude (the Moon ~2–3 s early on average — the truncated series and no
 nutation), the transit within 3 s; at Tromsø (69.6° N) a shallow horizon crossing turns an
@@ -22,8 +30,7 @@ below the record's grain), the age check off; every instant on the UTC scale, re
 Run with the user-site astropy visible (plain python3, not -I). ~5 min.
 
 Usage: python3 scripts/rise_set_reference.py [--write]
-  Prints the record; --write records it to data/rise-set-reference.json with this script's own
-  sha256 as its input.
+  Prints the record; --write records it to data/rise-set-reference.json.
 """
 import hashlib
 import json
@@ -33,22 +40,23 @@ import warnings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'data', 'rise-set-reference.json')
+LUNAR_LIST = 'public/input/lunar-eclipses-historical.json'
+ASTRO_REFERENCE = 'public/input/astro-reference.json'
 
-# The twelve places: the lunar list's ten documented sites (public/input/lunar-eclipses-historical.json),
-# plus a polar-circle site and an equatorial one.
-SITES = [
-    ('Babylon', 32.5364, 44.4209), ('Alexandria', 31.2001, 29.9187), ('Athens', 37.97, 23.73),
-    ('Jericho', 31.87, 35.44), ('Jarrow', 54.98, -1.47), ('Constantinople', 41.01, 28.98),
-    ('Herrevad Abbey', 56.18, 13.27), ('Santa Gloria, Jamaica', 18.43, -77.2),
-    ('Fort Mandan', 47.3, -101.08), ('Aqaba', 29.53, 35.01),
-    ('Tromsø', 69.6492, 18.9553), ('Quito', -0.1807, -78.4678),
-]
+# The referee's own two places beside the lunar list's ten: a polar-circle site and an equatorial one.
+EXTRA_SITES = [('Tromsø', 69.6492, 18.9553), ('Quito', -0.1807, -78.4678)]
 DATES = [(2026, m, 15) for m in range(1, 13)]
-SUN_H0_DEG = -0.8333          # Meeus ch. 15: −0°50′
-HORIZON_REFRACTION_DEG = 0.5667   # 34′
-MOON_RADIUS_KM = 1737.4       # the referee's own semidiameter radius (IAU; the model carries the same diameter)
+SUN_H0_DEG = -0.8333              # Meeus ch. 15: −0°50′ (the package's SUN_RISE_SET_ALTITUDE_DEG; the gate holds them equal)
+HORIZON_REFRACTION_DEG = 0.5667   # 34′ (the package's HORIZON_REFRACTION_DEG)
 COARSE_STEP_MIN = 2.0
-FINE_POINTS = 241             # the 2-min bracket at 0.5-s spacing
+FINE_POINTS = 241                 # the 2-min bracket at 0.5-s spacing
+
+
+def read_input(rel):
+    """A repo JSON and its sha256 (the record pins it)."""
+    with open(os.path.join(ROOT, rel), 'rb') as fh:
+        raw = fh.read()
+    return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
 def jd_of_calendar_midnight(y, m, d):
@@ -74,6 +82,18 @@ def main(write):
     iers.conf.iers_degraded_accuracy = 'ignore'
     warnings.simplefilter('ignore')
 
+    lunar, lunar_sha = read_input(LUNAR_LIST)
+    astro, astro_sha = read_input(ASTRO_REFERENCE)
+    moon_radius_km = astro['bodyDiametersKm']['moon'] / 2
+    # the lunar list's documented sites, each once, in the list's order
+    sites, seen = [], set()
+    for e in lunar['entries']:
+        s = e.get('site')
+        if s and s['name'] not in seen:
+            seen.add(s['name'])
+            sites.append((s['name'], s['lat'], s['lon']))
+    sites += EXTRA_SITES
+
     def altitudes(body, times, loc):
         """Topocentric geometric altitude (deg) of the body's centre, its apparent hour angle (deg, (−180, 180]) and distance (km)."""
         c = get_body(body, times, loc)
@@ -86,7 +106,7 @@ def main(write):
     def threshold(body, dist_km):
         if body == 'sun':
             return np.full_like(dist_km, SUN_H0_DEG)
-        s = np.degrees(np.arcsin(MOON_RADIUS_KM / dist_km))
+        s = np.degrees(np.arcsin(moon_radius_km / dist_km))
         return -HORIZON_REFRACTION_DEG - s
 
     def refine(body, loc, jd_a, jd_b, kind):
@@ -105,7 +125,7 @@ def main(write):
         return None if jd is None else Time(jd, format='jd', scale='utc').isot
 
     rows = []
-    for name, lat, lon in SITES:
+    for name, lat, lon in sites:
         loc = EarthLocation(lat=lat * u.deg, lon=lon * u.deg, height=0 * u.m)
         for (y, m, d) in DATES:
             jd0 = jd_of_calendar_midnight(y, m, d) - lon / 360.0        # the local mean day
@@ -143,13 +163,18 @@ def main(write):
     with open(os.path.abspath(__file__), 'rb') as fh:
         self_sha = hashlib.sha256(fh.read()).hexdigest()
     rec = {
-        '_description': 'The external referee of the observer tier\'s rise and set (plan 66 B) — GENERATED by scripts/rise_set_reference.py --write: astropy\'s topocentric geometric altitude (ERFA\'s built-in Sun and Moon, no refraction) of each body\'s centre at twelve places through the local mean day of the 15th of every month of 2026, with the standard thresholds (Meeus ch. 15: the Sun −0°50′; the Moon −34′ − its topocentric semidiameter) and the apparent hour angle\'s zero for the transit; every instant UTC, as JD and ISO. The gate tools/verify/rise-set.js holds the model\'s geocentric instrument (packages/physics/src/observer/) to these rows within the tolerances it records.',
+        '_description': 'The external referee of the observer tier\'s rise and set (plan 66 B) — GENERATED by scripts/rise_set_reference.py --write: astropy\'s topocentric geometric altitude (ERFA\'s built-in Sun and Moon, no refraction) of each body\'s centre at twelve places — the lunar list\'s ten documented sites (public/input/lunar-eclipses-historical.json, their one home) plus Tromsø and Quito — through the local mean day of the 15th of every month of 2026, with the standard thresholds (Meeus ch. 15: the Sun −0°50′; the Moon −34′ − its topocentric semidiameter on the model\'s lunar diameter) and the apparent hour angle\'s zero for the transit; every instant UTC, as JD and ISO. The gate tools/verify/rise-set.js holds the model\'s geocentric instrument (packages/physics/src/observer/) to these rows within the tolerances it records, and the thresholds here to the package\'s constants.',
         'generated_by': 'python3 scripts/rise_set_reference.py --write',
-        'inputs': {'scripts/rise_set_reference.py': {'sha256': self_sha}},
+        'inputs': {
+            'scripts/rise_set_reference.py': {'sha256': self_sha},
+            LUNAR_LIST: {'sha256': lunar_sha, 'sites': len(sites) - len(EXTRA_SITES)},
+            ASTRO_REFERENCE: {'sha256': astro_sha, 'moonDiameterKm': astro['bodyDiametersKm']['moon']},
+        },
         'referee': {'astropy': astropy.__version__, 'erfa': erfa.__version__, 'ephemeris': 'builtin (ERFA)', 'iersAutoDownload': False,
-                    'thresholds': {'sunDeg': SUN_H0_DEG, 'moon': '-0.5667 - asin(1737.4 km / topocentric distance), degrees'},
+                    'thresholds': {'sunDeg': SUN_H0_DEG, 'horizonRefractionDeg': HORIZON_REFRACTION_DEG, 'moonRadiusKm': moon_radius_km,
+                                   'moon': 'topocentric: -horizonRefractionDeg - asin(moonRadiusKm / topocentric distance), degrees'},
                     'coarseStepMinutes': COARSE_STEP_MIN, 'finePoints': FINE_POINTS},
-        'sites': [{'name': n, 'latDeg': la, 'lonDeg': lo} for n, la, lo in SITES],
+        'sites': [{'name': n, 'latDeg': la, 'lonDeg': lo} for n, la, lo in sites],
         'dates': [f'{y:04d}-{m:02d}-{d:02d}' for y, m, d in DATES],
         'rows': rows,
     }

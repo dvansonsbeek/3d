@@ -285,7 +285,8 @@ check('free inclination at the edge 9–17° with its band ordered', iBand > 8 &
 {
   const { createEarlyRecession } = require(join(ROOT, 'packages/physics/src/moon/early-recession.cjs'));
   const P = DT.EPOCH_PARAMS;
-  const er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: P.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: DT.iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DT.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: DT.iEarthAtAge } });
+  const moonRadiusMetres = require('@essrt/physics').DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000;   // the ONE lunar diameter, injected as the module's caller does
+  const er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: P.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: DT.iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DT.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: DT.iEarthAtAge } });
   const h = er.handover();
   check('early recession: the hand-over is the domain\'s edge distance (6.1–6.3 R⊕) reached in 5e4–2e5 yr on the 3-sample window, the band ordered (10-sample shortest, 1-sample longest)', !!h && h.aOverEarthRadii > 6.1 && h.aOverEarthRadii < 6.3 && h.years > 5e4 && h.years < 2e5 && h.bandYears[1] < h.years && h.years < h.bandYears[0] && h.bandYears[1] > 1e4 && h.bandYears[0] < 5e5, JSON.stringify(h));
   const s3 = er.stateAt(er.scenario.firstStationEarthRadii), s6 = er.stateAt(h ? h.aOverEarthRadii : 6.18);

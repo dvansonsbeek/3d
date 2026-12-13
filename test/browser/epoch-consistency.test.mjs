@@ -41,7 +41,7 @@ import { createRequire } from 'node:module';
 import { openSimulator } from './harness.mjs';
 import { registryNumber } from '../../tools/docs/model-values.mjs';   // the ONE parser of a rendered registry value (U+2212 sign, thousands separators; doc 111 §1.58)
 import { meanYearInDaysAtAge, meanMoonDistanceAtAge, meanAuAtAge, posFromJD, jdFromPos, navigablePosRange, meanLunarFreeInclinationDegAtAge, meanLaplaceTiltFromEclipticDegAtAge } from '../../tools/lib/deep-time.js';
-import { createModel, ONE_FAMILY_WINDOW_YEARS, createLunarPlaneScales, LUNAR_PLANE_TILT_ANCHOR_DEG, createCassiniState, createEarlyRecession } from '@essrt/physics';
+import { createModel, DEFAULT_CONSTANTS, ONE_FAMILY_WINDOW_YEARS, createLunarPlaneScales, LUNAR_PLANE_TILT_ANCHOR_DEG, createCassiniState, createEarlyRecession } from '@essrt/physics';
 const require = createRequire(import.meta.url);
 const DTn = require('../../tools/lib/deep-time.js');   // the Node twin's readers for the Cassini state (plan 31 B)
 const { jdToDecimalYear } = require('@essrt/physics/time/calendar');
@@ -556,7 +556,7 @@ for (const jd of DOMAIN_EDGE_JDS) {
     }
     {
       // plan 31 B+C: the chapter's hand-off ≡ the Node twin of the early recession scenario (one home, two runtimes)
-      const erNode = createEarlyRecession({ constants: { earthRadiusMetres: DTn.EPOCH_PARAMS.earthRadiusM, gmEarthMoonM3S2: DTn.EPOCH_PARAMS.gmEarthMoonM3S2, moonMassKg: DTn.EPOCH_PARAMS.moonMassKg, earthMassKg: DTn.EPOCH_PARAMS.earthMassKg, totalAngularMomentumKgM2S: DTn.EPOCH_PARAMS.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: DTn.iEarthAtAge(0), moonEccentricityFactor: DTn.EPOCH_PARAMS.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DTn.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: DTn.iEarthAtAge } });
+      const erNode = createEarlyRecession({ constants: { earthRadiusMetres: DTn.EPOCH_PARAMS.earthRadiusM, moonRadiusMetres: DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000, gmEarthMoonM3S2: DTn.EPOCH_PARAMS.gmEarthMoonM3S2, moonMassKg: DTn.EPOCH_PARAMS.moonMassKg, earthMassKg: DTn.EPOCH_PARAMS.earthMassKg, totalAngularMomentumKgM2S: DTn.EPOCH_PARAMS.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: DTn.iEarthAtAge(0), moonEccentricityFactor: DTn.EPOCH_PARAMS.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DTn.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: DTn.iEarthAtAge } });
       const hN = erNode.handover(), s3N = erNode.stateAt(erNode.scenario.firstStationEarthRadii), hB = domainRows.chapterHandover;
       const rel = (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) / Math.abs(b);
       const ds = hB && hN ? [rel(hB.aOverEarthRadii, hN.aOverEarthRadii), rel(hB.years, hN.years), rel(hB.bandYears[0], hN.bandYears[0]), rel(hB.bandYears[1], hN.bandYears[1]), rel(hB.dayHoursAt3, s3N.dayHours), rel(hB.monthHoursAt3, s3N.monthHours)] : [NaN];

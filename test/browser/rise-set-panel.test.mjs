@@ -96,7 +96,8 @@ try {
   await sim.page.waitForFunction(() => window.__test__ && window.__test__.riseSetPanel && window.__test__.enterJulianDay, null, { timeout: 60000 });
   const JD_2026_06_21_NOON = P.calendarToJD(2026, 6, 21, 0.5);
   const JD_2026_12_21_NOON = P.calendarToJD(2026, 12, 21, 0.5);
-  const JD_382 = 1581888.7102;   // −382 Dec 23 05:02 UT, the canon's instant as UT
+  // −382 Dec 23 05:02 UT, the canon's instant as UT — read from the lunar list (its one home), never typed here
+  const JD_382 = rd('public/input/lunar-eclipses-historical.json').entries.find((e) => e.site && e.site.name === 'Athens' && /382/.test(e.label)).jd;
   const run = (jd, lat, lon, off) => sim.page.evaluate(async ({ jd, lat, lon, off }) => {
     const T = window.__test__;
     T.enterJulianDay(jd);
@@ -202,12 +203,15 @@ try {
   check(`the search "amsterd" finds Amsterdam, NL first (${city.hits.slice(0, 3).join(' · ')}), zone Europe/Amsterdam`, city.hits[0] === 'Amsterdam, NL' && city.chosen && city.chosen.zone === 'Europe/Amsterdam' && city.chosen.latDeg === AMS[2] && city.chosen.lonDeg === AMS[3]);
   check(`choosing it: the civil clock reads the zone's offset of date — +2 h in June, +1 h in December (${city.june && city.june.civilOffsetHours} / ${city.dec && city.dec.civilOffsetHours}), the place's mean time on the −382 day (${city.ancient && city.ancient.civilOffsetHours && city.ancient.civilOffsetHours.toFixed(4)} h = λ/15)`,
     city.june && city.june.place.name === 'Amsterdam' && city.june.civilOffsetHours === 2 && city.dec.civilOffsetHours === 1 && city.ancient && Math.abs(city.ancient.civilOffsetHours - AMS[3] / 15) < 1e-9);
-  const r6 = city.civ && city.civ.bodies.sun.rise;
-  check('the clock selector: the shown column is the local clock / local mean time / UT in turn, each string consistent with its JD',
-    !!r6 && city.civ.clock === 'civil' && r6.clock === hms(P.utHours(r6.jdUT) + 2) && /Local clock/.test(city.civHead || '')
-    && city.lmt.clock === 'lmt' && city.lmt.bodies.sun.rise.clock === hms(P.localMeanTimeHours(r6.jdUT, AMS[3])) && /Local mean time/.test(city.lmtHead || '')
-    && city.ut.clock === 'ut' && city.ut.bodies.sun.rise.clock === hms(P.utHours(r6.jdUT)) && /UT/.test(city.utHead || ''),
-    `${r6 && r6.clock} / ${city.lmt && city.lmt.bodies.sun.rise.clock} / ${city.ut && city.ut.bodies.sun.rise.clock}`);
+  // each clock defines its own day (its midnight to midnight), so each state re-solves the sunrise on its own
+  // grid: the three instants agree to a second, and each string is its OWN instant on its clock
+  const r6 = city.civ && city.civ.bodies.sun.rise, r6l = city.lmt && city.lmt.bodies.sun.rise, r6u = city.ut && city.ut.bodies.sun.rise;
+  check('the clock selector: the shown column is the local clock / local mean time / UT in turn, each string its own instant on that clock, the three instants within a second',
+    !!r6 && !!r6l && !!r6u && city.civ.clock === 'civil' && r6.clock === hms(P.utHours(r6.jdUT) + 2) && /Local clock/.test(city.civHead || '')
+    && city.lmt.clock === 'lmt' && r6l.clock === hms(P.localMeanTimeHours(r6l.jdUT, AMS[3])) && /Local mean time/.test(city.lmtHead || '')
+    && city.ut.clock === 'ut' && r6u.clock === hms(P.utHours(r6u.jdUT)) && /UT/.test(city.utHead || '')
+    && Math.abs(r6.jdUT - r6l.jdUT) * 86400 <= 1 && Math.abs(r6.jdUT - r6u.jdUT) * 86400 <= 1,
+    `${r6 && r6.clock} / ${r6l && r6l.clock} / ${r6u && r6u.clock}`);
 
   // 7. the night chart at Greenwich around both solstices
   const chartAt = async (jd, label) => {
