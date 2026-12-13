@@ -646,13 +646,15 @@ Sunrise, sunset, moonrise, moonset and the two upper transits at a place, on the
 
 1. Open the Tweakpane Tools folder, Analysis tab
 2. Click "Rise & set at a place"
-3. Pick a place from the dropdown (the referee record's twelve sites: the lunar list's ten documented places, Tromsø and Quito; Greenwich first) or type a latitude and an east longitude; type a civil offset in hours if you want a civil column — time zones and daylight saving are not modelled, so the offset is yours
+3. Click the place on the map (the present-day Earth map, equirectangular: a click's x is the longitude, its y the latitude; a marker shows the place) or type a latitude and an east longitude; a map click proposes the whole hour nearest λ/15 as the civil offset — time zones and daylight saving are not modelled, so the offset (and any daylight-saving hour) is yours to type
 
 ### What it shows
 
 | Element | Meaning |
 |---|---|
-| **Scene instant** | the scene's clock in UT, and the LOCAL mean day at the place that holds it (its start as a UT Julian Day; the place's λ/15) — the day the rows describe. A place east of the scene's date line can be a calendar day ahead of the scene's UT date |
+| **The map** | the manifest's `modern` tier (`public/Earth.jpg`, the satellite map the scene draws at the present day — Pacific-centred, Greenwich at the left edge, as the umbra tier's UV convention says), with the marker at the chosen place; Greenwich until the first click |
+| **Night length around the date** | one row per day for 16 days either side of the chosen day: that day's sunset, the night as a black bar on a pale noon-to-noon day axis with its length written in it, the next morning's sunrise and date — the civil clock; the chosen day's row highlighted; red marks the earliest sunset, the longest night and the latest sunrise, blue their opposites, each only when it falls strictly inside the window (an extreme at the window's edge is the window's, not the curve's). The 34 exact solves run three per frame, so the rows fill in about half a second; a polar day's rows say so instead of a bar |
+| **Place · Scene instant** | the chosen coordinates; the scene's clock in UT, and the LOCAL mean day at the place that holds it (its start as a UT Julian Day; the place's λ/15) — the day the rows describe. A place east of the scene's date line can be a calendar day ahead of the scene's UT date |
 | **UT / Local mean time / Civil** | each instant three ways: UT; local mean time = UT + λ/15 (the Sun on the meridian near 12:00); civil = UT + the typed offset |
 | **Altitude** | the transit row's altitude (the meridian passage; for the Moon up to 0.02° below its true maximum, its declination moving 5° a day); the rise and set rows show the body's threshold of date |
 | **State** | *no rise on this day* / *no set on this day* (the Moon skips one event about once a month; the Sun at a polar circle's edge), *always above* / *always below the horizon* (the polar day and night); the Moon's transit row reads — on its one transit-less day a month |
@@ -662,7 +664,7 @@ The rows are recomputed only when the local day, the place or the offset changes
 
 ### Code locations
 
-`createRiseSetPanel` / `updateRiseSetPanel` / `openRiseSetPanel` in `src/script.js` (the `.rsp-` styles in `style.css`); the hook `window.__test__.riseSetPanel` (open, close, set, state, sites, tableText); the browser gate `test/browser/rise-set-panel.test.mjs` compares every shown field with the Node tier at the same day and place; the site list is read from `data/rise-set-reference.json` (the referee record, shipped by `tools/copy-refdata.mjs`).
+`createRiseSetPanel` / `updateRiseSetPanel` / `openRiseSetPanel` and the chart's `_riseSetChartEnsure` / `_riseSetChartState` / `_riseSetRenderChart` in `src/script.js` (the `.rsp-` styles in `style.css`); the hook `window.__test__.riseSetPanel` (open, close, set, state, clickMap, markerPercent, chart, tableText, chartText); the browser gate `test/browser/rise-set-panel.test.mjs` compares every shown field and every chart row with the Node tier at the same day and place, and the map click's coordinates with the equirectangular rule.
 
 ## Validation: Angular Momentum Calculation
 

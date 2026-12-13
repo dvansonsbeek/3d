@@ -2565,10 +2565,34 @@ details.wgc-chart-collapsible > .wgc-chart { margin-top:8px; }
 .rsp-date b { color:#fff; font-weight:600; }
 .rsp-table td:nth-child(3), .rsp-table td:nth-child(4), .rsp-table td:nth-child(5) { font-family:var(--pl-mono-font, monospace); color:#fff; }
 .rsp-table td:nth-child(2) { font-family:inherit; color:rgba(255,255,255,.78); }
+.rsp-table td[rowspan] { vertical-align:top; padding-top:6px; }
 .rsp-state { display:block; font-size:10px; color:#e3b25a; font-weight:500; }
 .rsp-refused { color:#e3b25a; padding:10px 8px; }
+.rsp-hint { color:rgba(255,255,255,.45); font-size:11px; }
 .rsp-note { margin-top:10px; }
 .rsp-note code { font-family:var(--pl-mono-font, monospace); font-size:10.5px; }
+/* the map picker: the present-day equirectangular map, a marker at the place */
+.rsp-map-wrap { position:relative; width:100%; aspect-ratio:2 / 1; margin:6px 0 4px; border-radius:6px; overflow:hidden; cursor:crosshair; border:1px solid rgba(255,255,255,.12); background:#000; }
+.rsp-map { display:block; width:100%; height:100%; object-fit:fill; user-select:none; -webkit-user-drag:none; }
+.rsp-marker { position:absolute; left:50%; top:50%; width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; border:2px solid #ffe066; box-shadow:0 0 0 2px rgba(0,0,0,.6), 0 0 8px rgba(255,224,102,.8); pointer-events:none; }
+.rsp-marker::after { content:''; position:absolute; left:3px; top:3px; width:2px; height:2px; border-radius:50%; background:#ffe066; }
+/* the night chart: one row per day — date · sunset · the night bar on a noon-to-noon axis · sunrise · the next date */
+.rsp-chart-title { margin:14px 0 4px; font:600 11px/1.4 Inter,system-ui,sans-serif; color:rgba(255,255,255,.55); letter-spacing:.04em; }
+.rsp-chart { font:400 11px/1.3 Inter,system-ui,sans-serif; color:rgba(255,255,255,.78); }
+.rsp-crow { display:grid; grid-template-columns:3.2em 5.6em 1fr 5.6em 3.2em; align-items:center; gap:0 8px; height:17px; }
+.rsp-crow-sel { background:rgba(255,255,255,.06); color:#fff; font-weight:600; }
+.rsp-cdate { color:rgba(255,255,255,.55); }
+.rsp-cset, .rsp-crise { font-family:var(--pl-mono-font, monospace); color:#fff; }
+.rsp-crise { text-align:right; }
+.rsp-cdate:last-child { text-align:right; }
+.rsp-cbar { position:relative; height:15px; background:#d9d3bd; border-radius:2px; }   /* the day, pale; the night black on it */
+.rsp-cnight { position:absolute; top:0; height:100%; background:#07080c; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.rsp-clen { font-family:var(--pl-mono-font, monospace); font-size:10px; color:rgba(255,255,255,.8); white-space:nowrap; }
+.rsp-cstate { display:block; text-align:center; font-size:10px; color:#e3b25a; line-height:15px; }
+.rsp-mark-red, .rsp-mark-red .rsp-clen { color:#ff5a4a !important; font-weight:600; }
+.rsp-cnight.rsp-mark-red { background:#5a1410; }
+.rsp-mark-blue, .rsp-mark-blue .rsp-clen { color:#5aa8ff !important; font-weight:600; }
+.rsp-cnight.rsp-mark-blue { background:#0f2a4a; }
 
 .cfm-r2-table {
   width:100%; border-collapse:collapse;

@@ -4677,14 +4677,19 @@ if (typeof window !== 'undefined') {
     riseSetPanel: {
       open: () => openRiseSetPanel(),
       close: () => closeRiseSetPanel(),
-      set: (latDeg, lonDeg, civilOffsetHours = 0, siteName = null) => {
-        Object.assign(_riseSetPlace, { latDeg, lonDeg, civilOffsetHours, siteName });
-        if (riseSetPanel) { riseSetPanel._latIn.value = String(latDeg); riseSetPanel._lonIn.value = String(lonDeg); riseSetPanel._offIn.value = String(civilOffsetHours); riseSetPanel._siteSel.value = siteName ?? ''; }
+      set: (latDeg, lonDeg, civilOffsetHours = 0) => {
+        Object.assign(_riseSetPlace, { latDeg, lonDeg, civilOffsetHours });
+        if (riseSetPanel) { riseSetPanel._latIn.value = String(latDeg); riseSetPanel._lonIn.value = String(lonDeg); riseSetPanel._offIn.value = String(civilOffsetHours); }
         updateRiseSetPanel(true);
       },
       state: () => _riseSetState(),
-      sites: () => _riseSetSites,
+      // a map click at the fractions (x, y) of the map's box — what the pointer handler does
+      clickMap: (xFrac, yFrac) => _riseSetPick(xFrac, yFrac),
+      // the night chart's rows (complete once every day of the window is solved) and the marker's place on the map
+      chart: () => _riseSetChartState(),
+      markerPercent: () => (riseSetPanel ? { left: riseSetPanel._marker.style.left, top: riseSetPanel._marker.style.top } : null),
       tableText: () => (riseSetPanel ? riseSetPanel._table.textContent : null),
+      chartText: () => (riseSetPanel ? riseSetPanel._chart.textContent : null),
     },
     // the chart-export gate reads the model surfaces through the figures' own reader object (J2000)
     frameworkImagesContext: () => createFrameworkImagesContext(2000),
@@ -20642,16 +20647,26 @@ function closeFrameworkImagesPanel() {
 // read on the browser's seated tier model (_tierModelB), held to seconds against astropy by the
 // rise-set gate. No physics here: the panel formats what riseSetAtDay answers. Times in UT and in local
 // mean time (UT + λ/15); the civil column adds a TYPED offset — zones and daylight saving are politics,
-// not physics, and are not modelled. The place: one of the referee record's twelve sites (the record
-// data/rise-set-reference.json is the ONE home of that list, shipped with the build) or typed
-// coordinates. Recomputed from the render loop only when the local day, the place or the body changed.
+// not physics, and are not modelled. The place is picked on the present-day map (the manifest's `modern`
+// tier, public/Earth.jpg — equirectangular and PACIFIC-centred, u = 0 at Greenwich as the umbra tier's UV
+// convention says, so a click's x is the longitude and its y the latitude) or typed; a map click proposes
+// the whole hour nearest λ/15 as the civil offset. Below the table the night
+// chart: one row per day for RISE_SET_CHART_HALF_DAYS days either side of the chosen day — sunset, the
+// night as a bar on a noon-to-noon axis with its length written in it, the next morning's sunrise — in
+// the civil clock, the extremes marked when they fall inside the window; its 34 exact solves run
+// chunked over frames. Recomputed from the render loop only when the local day, the place or the
+// offset changed.
 let riseSetPanel = null;
-let _riseSetSites = null;          // the referee record's sites, fetched once on first open
 const _riseSetMemo = { key: '', rows: null };
-const RISE_SET_DEFAULT_SITE = { name: 'Greenwich', latDeg: 51.4778, lonDeg: 0 };
+const RISE_SET_DEFAULT_PLACE = { latDeg: 51.4778, lonDeg: 0 };    // Greenwich until the map is clicked
+const RISE_SET_MAP_FILE = 'public/Earth.jpg';                       // the present-day tier's map (public/textures/earth/manifest.json `modern`)
+const RISE_SET_CHART_HALF_DAYS = 16;
+const RISE_SET_CHART_DAYS_PER_FRAME = 3;
 
-/** The panel's place and offset — the typed values (the dropdown writes them). */
-const _riseSetPlace = { latDeg: RISE_SET_DEFAULT_SITE.latDeg, lonDeg: RISE_SET_DEFAULT_SITE.lonDeg, civilOffsetHours: 0, siteName: RISE_SET_DEFAULT_SITE.name };
+/** The panel's place and offset — the typed values (a map click writes them). */
+const _riseSetPlace = { latDeg: RISE_SET_DEFAULT_PLACE.latDeg, lonDeg: RISE_SET_DEFAULT_PLACE.lonDeg, civilOffsetHours: 0 };
+/** The night chart's solved days for the current (day, place) key, filled chunked over frames. */
+const _riseSetChart = { key: '', jdUTStart: NaN, days: /** @type {any[]} */ ([]), next: 0, complete: false, raf: 0 };
 
 /** hours in [0, 24) → HH:MM:SS */
 function _riseSetHMS(h) {
@@ -20706,7 +20721,7 @@ function _riseSetState() {
     const x = r.bodies[b];
     bodies[b] = { state: x.state, rise: inst(x.rise), set: inst(x.set), transit: inst(x.transit), transitAltitudeDeg: x.transitAltitudeDeg, thresholdDeg: x.thresholdDeg };
   }
-  return { jdUT: r.jdUT, jdUTStart: r.jdUTStart, latDeg: r.latDeg, lonDeg: r.lonDeg, civilOffsetHours: _riseSetPlace.civilOffsetHours, siteName: _riseSetPlace.siteName, localDate: r.localDate, sceneDate: r.sceneDate, refused: r.refused, bodies };
+  return { jdUT: r.jdUT, jdUTStart: r.jdUTStart, latDeg: r.latDeg, lonDeg: r.lonDeg, civilOffsetHours: _riseSetPlace.civilOffsetHours, localDate: r.localDate, sceneDate: r.sceneDate, refused: r.refused, bodies };
 }
 
 function createRiseSetPanel() {
@@ -20731,13 +20746,17 @@ function createRiseSetPanel() {
 
   const body = document.createElement('div');
   body.className = 'vfp-body';
+  const mapWrap = document.createElement('div');
+  mapWrap.className = 'rsp-map-wrap';
+  mapWrap.title = 'Click a place: the map is equirectangular, so x is the longitude and y the latitude';
+  mapWrap.innerHTML = `<img class="rsp-map" src="${RISE_SET_MAP_FILE}" alt="the present-day Earth map (equirectangular)" draggable="false"><div class="rsp-marker"></div>`;
+  body.appendChild(mapWrap);
   const controls = document.createElement('div');
   controls.className = 'rsp-controls';
   controls.innerHTML = `
-    <label>Place <select class="rsp-site"><option value="">Typed coordinates</option></select></label>
     <label>Latitude <input class="rsp-lat" type="number" step="0.0001" min="-90" max="90"> °N</label>
     <label>Longitude <input class="rsp-lon" type="number" step="0.0001" min="-180" max="180"> °E</label>
-    <label>Civil offset <input class="rsp-off" type="number" step="0.25" min="-14" max="14"> h</label>`;
+    <label>Civil offset <input class="rsp-off" type="number" step="0.25" min="-14" max="14"> h <span class="rsp-hint">(a map click proposes the whole hour nearest λ/15; daylight saving is yours)</span></label>`;
   body.appendChild(controls);
   const dateLine = document.createElement('div');
   dateLine.className = 'rsp-date';
@@ -20745,16 +20764,22 @@ function createRiseSetPanel() {
   const table = document.createElement('table');
   table.className = 'cfm-r2-table rsp-table';
   body.appendChild(table);
+  const chartTitle = document.createElement('div');
+  chartTitle.className = 'rsp-chart-title';
+  body.appendChild(chartTitle);
+  const chart = document.createElement('div');
+  chart.className = 'rsp-chart';
+  body.appendChild(chart);
   const note = document.createElement('div');
   note.className = 'vfp-model-note rsp-note';
   note.innerHTML = 'Geometric altitude on the model’s apparent places of date with the standard rise/set thresholds (Meeus ch. 15: the Sun’s upper limb at the refracted horizon, −0°50′; the Moon’s 0.7275 π − 34′ on its parallax of date); the transit is the meridian passage. '
-    + 'Local mean time = UT + λ/15; the civil column adds the typed offset — time zones and daylight saving are not modelled. '
-    + `The scene’s date is UT; the day shown is the LOCAL mean day that holds the scene’s instant at the place. Answered inside the observer tier’s era (${OBSERVER_ERA_YEARS.min}…${OBSERVER_ERA_YEARS.max}); `
+    + 'Local mean time = UT + λ/15; the civil clock adds the typed offset — time zones and daylight saving are not modelled. '
+    + `The scene’s date is UT; the day shown is the LOCAL mean day that holds the scene’s instant at the place. The night chart: each row’s night runs from that day’s sunset to the next morning’s sunrise on a noon-to-noon axis in the civil clock; red marks the earliest sunset, the longest night and the latest sunrise, blue their opposites, each only when it falls inside the window. Answered inside the observer tier’s era (${OBSERVER_ERA_YEARS.min}…${OBSERVER_ERA_YEARS.max}); `
     + 'held to seconds against astropy by the rise-set gate (<code>tools/verify/rise-set.js</code>).';
   body.appendChild(note);
   dialog.appendChild(body);
 
-  const siteSel = controls.querySelector('.rsp-site'), latIn = controls.querySelector('.rsp-lat'), lonIn = controls.querySelector('.rsp-lon'), offIn = controls.querySelector('.rsp-off');
+  const latIn = controls.querySelector('.rsp-lat'), lonIn = controls.querySelector('.rsp-lon'), offIn = controls.querySelector('.rsp-off');
   latIn.value = String(_riseSetPlace.latDeg); lonIn.value = String(_riseSetPlace.lonDeg); offIn.value = String(_riseSetPlace.civilOffsetHours);
   const applyTyped = () => {
     const lat = Number(latIn.value), lon = Number(lonIn.value), off = Number(offIn.value);
@@ -20763,30 +20788,111 @@ function createRiseSetPanel() {
     if (Number.isFinite(off) && Math.abs(off) <= 14) _riseSetPlace.civilOffsetHours = off;
     updateRiseSetPanel(true);
   };
-  latIn.addEventListener('change', () => { siteSel.value = ''; _riseSetPlace.siteName = null; applyTyped(); });
-  lonIn.addEventListener('change', () => { siteSel.value = ''; _riseSetPlace.siteName = null; applyTyped(); });
+  latIn.addEventListener('change', applyTyped);
+  lonIn.addEventListener('change', applyTyped);
   offIn.addEventListener('change', applyTyped);
-  siteSel.addEventListener('change', () => {
-    const s = (_riseSetSites || []).find((x) => x.name === siteSel.value);
-    if (s) { latIn.value = String(s.latDeg); lonIn.value = String(s.lonDeg); offIn.value = String(Math.round(s.lonDeg / 15)); _riseSetPlace.siteName = s.name; applyTyped(); }
+  mapWrap.addEventListener('click', (ev) => {
+    const r = mapWrap.getBoundingClientRect();
+    if (!(r.width > 0 && r.height > 0)) return;
+    _riseSetPick((ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height);
   });
-  Object.assign(panel, { _table: table, _dateLine: dateLine, _siteSel: siteSel, _latIn: latIn, _lonIn: lonIn, _offIn: offIn, _lastKey: '' });
+  Object.assign(panel, { _table: table, _dateLine: dateLine, _chart: chart, _chartTitle: chartTitle, _marker: mapWrap.querySelector('.rsp-marker'), _latIn: latIn, _lonIn: lonIn, _offIn: offIn, _lastKey: '' });
   document.body.appendChild(panel);
   return panel;
 }
 
-/** Fill the site dropdown from the referee record (once). */
-function _riseSetFillSites() {
-  const P = riseSetPanel;
-  if (!P || !_riseSetSites) return;
-  const sel = P._siteSel;
-  if (sel.options.length > 1) return;
-  for (const s of [RISE_SET_DEFAULT_SITE, ..._riseSetSites.filter((x) => x.name !== RISE_SET_DEFAULT_SITE.name)]) {
-    const opt = document.createElement('option');
-    opt.value = s.name; opt.textContent = `${s.name} (${s.latDeg.toFixed(2)}°, ${s.lonDeg.toFixed(2)}°)`;
-    sel.appendChild(opt);
+/** A click on the map at the fractions (x, y) of its box: x → longitude, y → latitude (equirectangular); the
+ *  civil offset proposed as the whole hour nearest λ/15. The hook's clickMap takes the same fractions. */
+function _riseSetPick(xFrac, yFrac) {
+  // public/Earth.jpg is PACIFIC-centred (the umbra tier's UV convention: u = 0 at Greenwich, u = 0.5 at 180°)
+  const lonRaw = 360 * Math.min(1, Math.max(0, xFrac));
+  const lon = Math.round((lonRaw > 180 ? lonRaw - 360 : lonRaw) * 1e4) / 1e4;
+  const lat = Math.round((90 - 180 * Math.min(1, Math.max(0, yFrac))) * 1e4) / 1e4;
+  Object.assign(_riseSetPlace, { latDeg: lat, lonDeg: lon, civilOffsetHours: Math.round(lon / 15) });
+  if (riseSetPanel) { riseSetPanel._latIn.value = String(lat); riseSetPanel._lonIn.value = String(lon); riseSetPanel._offIn.value = String(_riseSetPlace.civilOffsetHours); }
+  updateRiseSetPanel(true);
+  return { latDeg: lat, lonDeg: lon, civilOffsetHours: _riseSetPlace.civilOffsetHours };
+}
+
+/** The night chart's rows for the current key, solved RISE_SET_CHART_DAYS_PER_FRAME days per frame (the Sun's
+ *  riseSetAtDay for the days d − H … d + H + 1 — each row's night ends at the NEXT day's sunrise). */
+function _riseSetChartEnsure(s) {
+  const C = _riseSetChart;
+  const key = `${s.jdUTStart}|${s.latDeg}|${s.lonDeg}`;
+  if (C.key === key) return;
+  if (C.raf) cancelAnimationFrame(C.raf);
+  Object.assign(C, { key, jdUTStart: s.jdUTStart, days: [], next: -RISE_SET_CHART_HALF_DAYS, complete: false, raf: 0 });
+  const { latDeg, lonDeg } = s;
+  const step = () => {
+    if (C.key !== key) return;
+    const model = _tierModelB();
+    for (let n = 0; n < RISE_SET_CHART_DAYS_PER_FRAME && C.next <= RISE_SET_CHART_HALF_DAYS + 1; n++, C.next++) {
+      const jd0 = s.jdUTStart + C.next;
+      let r;
+      try { r = riseSetAtDay(model, jd0, latDeg, lonDeg, 'sun'); } catch (err) { if (err && err.code === OBSERVER_ERA_CODE) r = null; else throw err; }
+      C.days.push({ offset: C.next, jdUTStart: jd0, state: r ? r.state : 'refused', rise: r ? r.rise : null, set: r ? r.set : null });
+    }
+    if (C.next > RISE_SET_CHART_HALF_DAYS + 1) { C.complete = true; C.raf = 0; }
+    else C.raf = requestAnimationFrame(step);
+    _riseSetRenderChart();
+  };
+  C.raf = requestAnimationFrame(step);
+}
+
+/** The chart's rows as the hook reads them: each day's sunset, the next morning's sunrise, the night's length and its marks. */
+function _riseSetChartState() {
+  const C = _riseSetChart;
+  const rows = [];
+  const byOffset = new Map(C.days.map((d) => [d.offset, d]));
+  for (let i = -RISE_SET_CHART_HALF_DAYS; i <= RISE_SET_CHART_HALF_DAYS; i++) {
+    const d = byOffset.get(i), n = byOffset.get(i + 1);
+    if (!d || !n) break;
+    const nightDays = d.set !== null && n.rise !== null ? n.rise - d.set : (d.state === 'always-down' ? 1 : d.state === 'always-up' ? 0 : null);
+    rows.push({ offset: i, jdUTStart: d.jdUTStart, state: d.state, set: d.set, nextRise: n.rise, nextState: n.state, nightDays, marks: /** @type {string[]} */ ([]) });
   }
-  if (_riseSetPlace.siteName) sel.value = _riseSetPlace.siteName;
+  // the extremes, marked only strictly inside the window (an extreme at the edge is the window's edge, not the curve's)
+  const inside = (k) => k > 0 && k < rows.length - 1;
+  const mark = (pick, name) => {
+    let best = -1;
+    for (let k = 0; k < rows.length; k++) { const v = pick(rows[k]); if (v === null || v === undefined) continue; if (best < 0 || v > pick(rows[best])) best = k; }
+    if (best >= 0 && inside(best)) rows[best].marks.push(name);
+  };
+  const civ = (jd) => (jd === null ? null : (utHours(jd) + _riseSetPlace.civilOffsetHours + 24) % 24);
+  const setH = (r) => (r.set === null ? null : (civ(r.set) + 12) % 24);          // afternoon-first clock: 12:00 → 0
+  const riseH = (r) => (r.nextRise === null ? null : (civ(r.nextRise) + 12) % 24);
+  mark((r) => (setH(r) === null ? null : -setH(r)), 'earliest-sunset');
+  mark((r) => setH(r), 'latest-sunset');
+  mark((r) => (r.nightDays === null ? null : r.nightDays), 'longest-night');
+  mark((r) => (r.nightDays === null ? null : -r.nightDays), 'shortest-night');
+  mark((r) => riseH(r), 'latest-sunrise');
+  mark((r) => (riseH(r) === null ? null : -riseH(r)), 'earliest-sunrise');
+  return { key: C.key, complete: C.complete, civilOffsetHours: _riseSetPlace.civilOffsetHours, rows };
+}
+
+function _riseSetRenderChart() {
+  const P = riseSetPanel;
+  if (!P) return;
+  const st = _riseSetChartState();
+  const off = st.civilOffsetHours;
+  const civ = (jd) => (utHours(jd) + off + 24) % 24;
+  const esc = escapeXml;
+  P._chartTitle.textContent = `Night length around the date — sunset, the night (its length written in the bar), the next morning’s sunrise; civil clock (UT ${off >= 0 ? '+' : '−'} ${Math.abs(off)} h)${st.complete ? '' : ' — solving…'}`;
+  const RED = new Set(['earliest-sunset', 'longest-night', 'latest-sunrise']);
+  let html = '';
+  for (const r of st.rows) {
+    const sel = r.offset === 0 ? ' rsp-crow-sel' : '';
+    const dateL = _riseSetDateString(r.jdUTStart + _riseSetPlace.lonDeg / 360 + 1e-9).slice(5);
+    const dateR = _riseSetDateString(r.jdUTStart + 1 + _riseSetPlace.lonDeg / 360 + 1e-9).slice(5);
+    const cls = (names) => { const m = r.marks.filter((x) => names.includes(x)); return m.length ? (m.some((x) => RED.has(x)) ? ' rsp-mark-red' : ' rsp-mark-blue') : ''; };
+    const left = r.set === null ? (r.state === 'always-down' ? 0 : null) : ((civ(r.set) + 12) % 24) / 24;
+    const right = r.nextRise === null ? (r.nextState === 'always-down' || r.state === 'always-down' ? 1 : null) : ((civ(r.nextRise) + 12) % 24) / 24;
+    const bar = left !== null && right !== null && right > left
+      ? `<span class="rsp-cnight${cls(['longest-night', 'shortest-night'])}" style="left:${(left * 100).toFixed(2)}%;width:${((right - left) * 100).toFixed(2)}%"><span class="rsp-clen">${r.nightDays === null ? '' : _riseSetHMS(r.nightDays * 24)}</span></span>`
+      : (r.state === 'always-up' ? '<span class="rsp-cstate">always above the horizon</span>' : r.state === 'refused' ? '<span class="rsp-cstate">outside the era</span>' : '');
+    html += `<div class="rsp-crow${sel}"><span class="rsp-cdate">${esc(dateL)}</span><span class="rsp-cset${cls(['earliest-sunset', 'latest-sunset'])}">${r.set === null ? '—' : _riseSetHMS(civ(r.set))}</span>`
+      + `<span class="rsp-cbar">${bar}</span><span class="rsp-crise${cls(['latest-sunrise', 'earliest-sunrise'])}">${r.nextRise === null ? '—' : _riseSetHMS(civ(r.nextRise))}</span><span class="rsp-cdate">${esc(dateR)}</span></div>`;
+  }
+  P._chart.innerHTML = html;
 }
 
 /** Rewrite the panel when the local day, the place or the offset changed (called from the render loop; cheap when nothing moved). */
@@ -20799,11 +20905,17 @@ function updateRiseSetPanel(force = false) {
   if (!force && P._lastKey === key) return;
   P._lastKey = key;
   const esc = escapeXml;
-  P._dateLine.innerHTML = `Scene instant <b>${esc(s.sceneDate)} ${esc(_riseSetHMS(utHours(s.jdUT)))} UT</b> · local mean day at the place <b>${esc(s.localDate)}</b> (starts JD ${s.jdUTStart.toFixed(5)} UT; λ/15 = ${(s.lonDeg / 15 >= 0 ? '+' : '−') + _riseSetHMS(Math.abs(s.lonDeg) / 15)})`;
+  P._marker.style.left = `${(((s.lonDeg + 360) % 360) / 360 * 100).toFixed(3)}%`;   // Pacific-centred map: u = 0 at Greenwich
+  P._marker.style.top = `${((90 - s.latDeg) / 180 * 100).toFixed(3)}%`;
+  P._dateLine.innerHTML = `Place <b>${s.latDeg.toFixed(4)}°${s.latDeg < 0 ? 'S' : 'N'}, ${Math.abs(s.lonDeg).toFixed(4)}°${s.lonDeg < 0 ? 'W' : 'E'}</b> · scene instant <b>${esc(s.sceneDate)} ${esc(_riseSetHMS(utHours(s.jdUT)))} UT</b> · local mean day at the place <b>${esc(s.localDate)}</b> (starts JD ${s.jdUTStart.toFixed(5)} UT; λ/15 = ${(s.lonDeg / 15 >= 0 ? '+' : '−') + _riseSetHMS(Math.abs(s.lonDeg) / 15)})`;
   if (s.refused) {
     P._table.innerHTML = `<tr><td class="rsp-refused">${esc(s.refused)}</td></tr>`;
+    P._chartTitle.textContent = '';
+    P._chart.innerHTML = '';
     return;
   }
+  _riseSetChartEnsure(s);
+  _riseSetRenderChart();
   const cell = (x) => (x ? `<td>${x.ut}</td><td>${x.localMeanTime}</td><td>${x.civil}</td>` : '<td>—</td><td>—</td><td>—</td>');
   const stateText = { normal: '', 'no-rise': 'no rise on this day', 'no-set': 'no set on this day', 'always-up': 'always above the horizon', 'always-down': 'always below the horizon' };
   let html = '<tr><th>Body</th><th>Event</th><th>UT</th><th>Local mean time</th><th>Civil (typed offset)</th><th>Altitude</th></tr>';
@@ -20821,11 +20933,6 @@ function updateRiseSetPanel(force = false) {
 function openRiseSetPanel() {
   if (!riseSetPanel) riseSetPanel = createRiseSetPanel();
   riseSetPanel.classList.add('visible');
-  if (!_riseSetSites) {
-    fetchRepoJson('data/rise-set-reference.json').then((d) => {
-      if (d && Array.isArray(d.sites)) { _riseSetSites = d.sites; _riseSetFillSites(); }
-    }).catch((err) => console.warn('[RiseSet] the referee record’s site list did not load:', err));
-  } else _riseSetFillSites();
   updateRiseSetPanel(true);
 }
 

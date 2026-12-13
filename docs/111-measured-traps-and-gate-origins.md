@@ -3588,11 +3588,21 @@ The `test:snapshot` chain also carries:
   with a typed offset of 3 h (local mean time = UT + 2:57:44, civil = UT + 3 h),
   Tromsø (the Sun always-up, the table says so), the −382 Dec 23 day at Babylon
   (the Moon sets before the Sun rises, doc 102's record), a day at −9000 (the
-  era refusal, not a table), the DOM's text carrying the state's strings, no
-  page error. Measured: the browser's seated tier model and the Node seated
-  model agree to 0.00 s on every instant (the same bisection on the same banked
-  tables); the row's tolerance is 2 s. Fail-proven via
-  `ESSRT_RISE_SET_PANEL_PLANT=1` (the Node tier read one minute later).
+  era refusal, not a table), the map picker (a click at the fractions (0.75,
+  0.25) of the Pacific-centred `public/Earth.jpg` is 45° N, 90° W with the
+  proposed civil offset −6 h, the marker at 75 % / 25 %; the left edge is
+  Greenwich), the night chart around both 2026 solstices at Greenwich (33 rows,
+  every sunset and next-morning sunrise ≡ the Node tier's, the night their
+  difference, the longest and the shortest night marked on the row the Node
+  values make so, no mark at the window's edges), the DOM's text carrying the
+  state's strings, no page error. Measured: the browser's seated tier model and
+  the Node seated model agree to 0.00 s on every instant (the same bisection on
+  the same banked tables); the row's tolerance is 2 s. Born from the owner's
+  look at the first build (a dropdown of twelve sites nobody lives at, its
+  options white on white; a three-row label centred so "Sun" sat beside
+  "transit"; the wish for the night-length picture): the dropdown became the
+  map, the label moved to the top of its rows, the chart was added. Fail-proven
+  via `ESSRT_RISE_SET_PANEL_PLANT=1` (the Node tier read one minute later).
 - **`dev-build-smoke`** (plan 59's audit, finding D; §1.48) — the bundle
   built the way the dev server bundles it (`--no-scope-hoist --no-optimize`,
   the HMR runtime the one difference) served through the harness: the page

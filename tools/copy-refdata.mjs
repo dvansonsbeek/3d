@@ -21,7 +21,6 @@ const REF_DATA = [
   'spin-axis-checkpoints.json',
   'lunar-cumulative-checkpoints.json',
   'obliquity-beat-table.json',
-  'rise-set-reference.json',   // plan 66 C: the Rise & set panel's site list (the referee record is the ONE home of the twelve places)
 ];
 
 const dist = process.argv[2];

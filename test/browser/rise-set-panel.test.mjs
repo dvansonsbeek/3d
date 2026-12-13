@@ -13,6 +13,12 @@
  *   3. Tromsø on the same day: the Sun always-up (no rise, no set, a transit); the table says so;
  *   4. the −382 Dec 23 day at Babylon (the clock jumped there): the Moon sets before the Sun rises,
  *      as doc 102's eclipse record requires; a day at −9000 reads the era refusal, not a table;
+ *   4b. the map picker: a click at the fractions (0.75, 0.25) of the equirectangular map is 45° N, 90° E
+ *      with the proposed civil offset +6 h, the marker at 75 % / 25 %; the centre is 0°, 0°;
+ *   4c. the night chart at Greenwich around both 2026 solstices: 33 rows, every sunset and next-morning
+ *      sunrise within TOL_S of the Node tier's, the night their difference, the longest (December) and the
+ *      shortest (June) night marked on the row the Node values make so, no mark at the window's edges,
+ *      the chart's text carrying the selected day's sunset;
  *   5. the panel's table text carries the rows the state carries (the DOM is what the state says);
  *   6. the page came up without errors.
  *
@@ -112,6 +118,56 @@ try {
   compareWithNode('Babylon −382 Dec 23', ancient.state);
   const deep = await run(P.calendarToJD(-9000, 6, 1, 0.5), 32.5364, 44.4209, 3, 'Babylon');
   check('a day at −9000 reads the era refusal, not a table', !!deep.state && typeof deep.state.refused === 'string' && /-8000\.\.12000/.test(deep.state.refused) && /8000/.test(deep.text || ''), deep.state && String(deep.state.refused).slice(0, 80));
+
+  // 4b. the map picker: a click at the fractions (x, y) of the map is the place (equirectangular), the marker sits there,
+  //     the proposed civil offset is the whole hour nearest λ/15
+  const pick = await sim.page.evaluate(() => {
+    const T = window.__test__;
+    const a = T.riseSetPanel.clickMap(0.75, 0.25);
+    const m = T.riseSetPanel.markerPercent();
+    const s = T.riseSetPanel.state();
+    const b = T.riseSetPanel.clickMap(0.25, 0.5);
+    const c = T.riseSetPanel.clickMap(0, 0.5);
+    return { a, m, s: s && { lat: s.latDeg, lon: s.lonDeg, off: s.civilOffsetHours }, b, c };
+  });
+  // public/Earth.jpg is Pacific-centred (u = 0 at Greenwich, the umbra tier's UV convention)
+  check('a map click at (0.75, 0.25) is 45° N, 90° W with the offset −6 h; the marker at 75 % / 25 %; the state follows',
+    pick.a.latDeg === 45 && pick.a.lonDeg === -90 && pick.a.civilOffsetHours === -6 && pick.m && /^75(\.0+)?%$/.test(pick.m.left) && /^25(\.0+)?%$/.test(pick.m.top)
+    && pick.s && pick.s.lat === 45 && pick.s.lon === -90 && pick.s.off === -6, JSON.stringify(pick));
+  check('a map click at (0.25, 0.5) is 0°, 90° E (+6 h); at the left edge 0°, 0° (Greenwich)', pick.b.latDeg === 0 && pick.b.lonDeg === 90 && pick.b.civilOffsetHours === 6 && pick.c.latDeg === 0 && pick.c.lonDeg === 0 && pick.c.civilOffsetHours === 0, JSON.stringify([pick.b, pick.c]));
+
+  // 4c. the night chart at Greenwich around the 2026 December solstice: every row's sunset and next-morning sunrise ≡ the
+  //     Node tier's, the night = their difference, the longest night marked on the row the Node values make longest, the
+  //     extremes never at the window's edge; around the June solstice the shortest night marked (blue family)
+  const chartAt = async (jd, label) => {
+    const r = await run(jd, 51.4778, 0, 0);
+    await sim.page.waitForFunction(() => window.__test__.riseSetPanel.chart().complete, null, { timeout: 30000 });
+    const c = await sim.page.evaluate(() => ({ chart: window.__test__.riseSetPanel.chart(), text: window.__test__.riseSetPanel.chartText() }));
+    const rows = c.chart.rows;
+    let worst = 0, bad = 0, bestNight = -1, bestVal = -1, shortest = -1, shortVal = 9;
+    for (let k = 0; k < rows.length; k++) {
+      const row = rows[k];
+      const d = P.riseSetAtDay(model, row.jdUTStart, 51.4778, 0, 'sun'), n = P.riseSetAtDay(model, row.jdUTStart + 1, 51.4778, 0, 'sun');
+      if (d.set === null || n.rise === null || row.set === null || row.nextRise === null) { bad++; continue; }
+      worst = Math.max(worst, Math.abs(row.set - (d.set + PLANT_SHIFT_DAYS)) * 86400, Math.abs(row.nextRise - (n.rise + PLANT_SHIFT_DAYS)) * 86400);
+      if (Math.abs(row.nightDays - (row.nextRise - row.set)) > 1e-12) bad++;
+      const night = n.rise - d.set;
+      if (night > bestVal) { bestVal = night; bestNight = k; }
+      if (night < shortVal) { shortVal = night; shortest = k; }
+    }
+    check(`${label}: ${rows.length} chart rows (the window ±16 days), every sunset and next-morning sunrise within ${TOL_S} s of the Node tier, the night their difference`, rows.length === 33 && bad === 0 && worst <= TOL_S, `worst ${worst.toFixed(2)} s, ${bad} bad`);
+    check(`${label}: no mark at the window's edges`, rows.length === 33 && rows[0].marks.length === 0 && rows[32].marks.length === 0, `${rows[0].marks} / ${rows[32].marks}`);
+    check(`${label}: the chart text carries the selected day's sunset string`, !!r.state && !!r.state.bodies.sun.set && (c.text || '').includes(r.state.bodies.sun.set.civil));
+    return { rows, bestNight, shortest };
+  };
+  const dec = await chartAt(P.calendarToJD(2026, 12, 21, 0.5), 'Greenwich 2026-12-21');
+  check('Greenwich December: the longest night marked (red family) on the row the Node values make longest, which is the selected day',
+    dec.bestNight >= 0 && dec.rows[dec.bestNight].marks.includes('longest-night') && dec.rows[dec.bestNight].offset === 0, `row ${dec.bestNight} marks ${dec.rows[dec.bestNight] && dec.rows[dec.bestNight].marks}`);
+  check('Greenwich December: earliest sunset and latest sunrise marked, apart (the equation of time parts them around the solstice)',
+    dec.rows.some((r) => r.marks.includes('earliest-sunset')) && dec.rows.some((r) => r.marks.includes('latest-sunrise'))
+    && dec.rows.findIndex((r) => r.marks.includes('earliest-sunset')) < dec.rows.findIndex((r) => r.marks.includes('latest-sunrise')));
+  const jun = await chartAt(JD_2026_06_21_NOON, 'Greenwich 2026-06-21');
+  check('Greenwich June: the shortest night marked (blue family) on the row the Node values make shortest', jun.shortest >= 0 && jun.rows[jun.shortest].marks.includes('shortest-night'), `row ${jun.shortest} marks ${jun.rows[jun.shortest] && jun.rows[jun.shortest].marks}`);
 
   // 5. the DOM carries the state's rows (back at Greenwich)
   const again = await run(JD_2026_06_21_NOON, 51.4778, 0, 0, 'Greenwich');
