@@ -263,8 +263,8 @@ The keys the open Planet Orbit Analysis panel takes are listed in [doc 51 §8](5
 
 1. Set the scene's date (Simulation Controls) — the clock is UT
 2. Open **Tools › Analysis › Rise & set at a place**
-3. Click your place on the world map (or type a latitude and an east longitude); the click proposes the whole hour nearest λ/15 as the civil offset — type your own, including a daylight-saving hour, since time zones are not modelled
-4. Read sunrise, sunset, moonrise, moonset and the two transits for the local mean day that holds the scene's instant, in UT, local mean time (UT + λ/15) and your civil clock; a polar day or night, or the Moon's one skipped event a month, is named in the Body column
+3. Type your city's name and pick it from the list (every place of 15,000 people or more), or click your place on the world map (it is named after the nearest city), or type a latitude and an east longitude
+4. Choose the clock: the local clock (your place's time zone of date, daylight saving included), local mean time or UT; read sunrise, sunset, moonrise, moonset and the two transits for the local mean day that holds the scene's instant — a polar day or night, or the Moon's one skipped event a month, is named in the Body column. The panel sits at the left: change the date in Simulation Controls and the rows follow
 5. Below the table, the night chart: one row per day for 16 days either side, each night a black bar from that day's sunset to the next morning's sunrise on a pale noon-to-noon axis with its length written in it; the earliest sunset, longest night and latest sunrise in red, their opposites in blue, when they fall inside the window
 
 The times are the physics package's own (held to seconds against astropy by the rise-set gate); the same functions answer the API's `/v1/observer/rise-set`. Details: [doc 50](50-ui-panels-reference.md#rise--set-at-a-place).

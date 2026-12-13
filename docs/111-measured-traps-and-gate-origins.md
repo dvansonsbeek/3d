@@ -3588,10 +3588,18 @@ The `test:snapshot` chain also carries:
   with a typed offset of 3 h (local mean time = UT + 2:57:44, civil = UT + 3 h),
   Tromsø (the Sun always-up, the table says so), the −382 Dec 23 day at Babylon
   (the Moon sets before the Sun rises, doc 102's record), a day at −9000 (the
-  era refusal, not a table), the map picker (a click at the fractions (0.75,
-  0.25) of the Pacific-centred `public/Earth.jpg` is 45° N, 90° W with the
-  proposed civil offset −6 h, the marker at 75 % / 25 %; the left edge is
-  Greenwich), the night chart around both 2026 solstices at Greenwich (33 rows,
+  era refusal, not a table), the map picker (the Pacific-centred
+  `public/Earth.jpg` drawn recentred on Greenwich: a click at the fractions
+  (0.75, 0.25) is 45° N, 90° E, the marker at 75 % / 25 %, the centre 0°, 0°;
+  a click on Amsterdam's pixel is named after the gazetteer's nearest city —
+  the Node haversine on the same rows agrees — and takes its zone; a click in
+  the South Pacific is a place of its own with the whole hour nearest λ/15
+  proposed), the city search ("amsterd" finds Amsterdam, NL first, zone
+  Europe/Amsterdam; the civil clock then reads the zone's offset of date — +2 h
+  on the June day, +1 h in December, the place's own mean time on the −382 day
+  — and the clock selector switches the one shown column between the local
+  clock, local mean time and UT, every string consistent with its JD), the
+  night chart around both 2026 solstices at Greenwich (33 rows,
   every sunset and next-morning sunrise ≡ the Node tier's, the night their
   difference, the longest and the shortest night marked on the row the Node
   values make so, no mark at the window's edges), the DOM's text carrying the
@@ -3601,7 +3609,13 @@ The `test:snapshot` chain also carries:
   look at the first build (a dropdown of twelve sites nobody lives at, its
   options white on white; a three-row label centred so "Sun" sat beside
   "transit"; the wish for the night-length picture): the dropdown became the
-  map, the label moved to the top of its rows, the chart was added. Fail-proven
+  map, the label moved to the top of its rows, the chart was added; and at the
+  second (a picked point gave no feedback on WHERE it is; the map was centred
+  on 180°; two time columns with no word on which is right; a modal overlay
+  that locked the date): the gazetteer (GeoNames cities15000, CC BY 4.0 —
+  `tools/pipeline/import-cities.js`) names the place and gives its zone, the
+  map is drawn recentred on Greenwich, the table shows ONE clock column by a
+  selector, and the panel is docked at the left with no overlay. Fail-proven
   via `ESSRT_RISE_SET_PANEL_PLANT=1` (the Node tier read one minute later).
 - **`dev-build-smoke`** (plan 59's audit, finding D; §1.48) — the bundle
   built the way the dev server bundles it (`--no-scope-hoist --no-optimize`,
