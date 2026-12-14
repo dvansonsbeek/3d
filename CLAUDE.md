@@ -391,6 +391,12 @@ the gate it became.
   lunar eclipse as total (6,371 km against the umbra's 4,718 km at the Moon);
   the Moon's shade reads ONE home `eclipse/formula` `lunarShadowGeometry` in
   physical units, only behind the Earth on the axis; gate `lunar-eclipse-shade`. (§1.65)
+- **A reference curve carries its own model — a residual against a smoothed
+  record is judged in the record's σ, never in the curve's** — the ΔT spline is a
+  parabola with knots; a physical GIA decay read 158 s against it at uniform
+  weight and χ²_red 0.92 in the record's published standard errors (ONE home
+  `morrison-stephenson-2004-deltaT-uncertainty.json`); a selection guard is
+  written in σ units; the raw eclipse instruments judge the era. (§1.66)
 
 ---
 

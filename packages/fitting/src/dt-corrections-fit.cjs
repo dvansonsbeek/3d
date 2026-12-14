@@ -158,7 +158,7 @@ const C = require(path.join(TOOLS_LIB, 'constants.js'));
 // The artifact's own description — ONE string for the legacy and the joint
 // writers (the joint ship refreshes `_meta` and `config` from the code, so the
 // record follows the fitter and no fossil field survives a re-close).
-const META_DESCRIPTION = 'Sub-Milankovitch millennial ΔT correction stack (periods stated in years) fit against the Stephenson 2016 residual. Four cycles — Bond 1,466 yr, Hallstatt 2,430 yr, 5×Jose 897 yr, 4×Jose 716 yr — plus the core-mantle resonator episode, fitted JOINTLY (--joint: one design matrix, the USNO/deltaTStart anchors re-optimised with the coefficients, hard closure at J2000, amplitude caps). The legacy single-shot cascade (Bond solo → +Hallstatt → +Jose5 → +Jose4) survives as a stage-wise diagnostic only (fit_metrics). The periods were selected on a retired divisor set (the records are in each cycle\'s `structural` string and docs/102); the Eddy (999 yr) and Emp862 (862 yr) candidates were tested as 5th/6th flags and rolled back — see the rollback notes in CONFIG.cycles. Narrative: docs/104; the flag audit: docs/105.';
+const META_DESCRIPTION = 'Sub-Milankovitch millennial ΔT correction stack (periods stated in years) fit against the Stephenson 2016 residual, every sample weighted by the record\'s own standard error (Morrison & Stephenson 2004 Table 1 — public/input/morrison-stephenson-2004-deltaT-uncertainty.json — with the model\'s telescopic-era residual class in quadrature; plan 69 D). Four cycles — Bond 1,466 yr, Hallstatt 2,430 yr, 5×Jose 897 yr, 4×Jose 716 yr — plus the core-mantle resonator episode, fitted JOINTLY (--joint: one design matrix, the USNO/deltaTStart anchors re-optimised with the coefficients, hard closure at J2000, amplitude caps). The legacy single-shot cascade (Bond solo → +Hallstatt → +Jose5 → +Jose4) survives as a stage-wise diagnostic only (fit_metrics). The periods were selected on a retired divisor set (the records are in each cycle\'s `structural` string and docs/102); the Eddy (999 yr) and Emp862 (862 yr) candidates were tested as 5th/6th flags and rolled back — see the rollback notes in CONFIG.cycles. Narrative: docs/104; the flag audit: docs/105.';
 
 const CONFIG = {
   cycles: [
@@ -216,6 +216,19 @@ const CONFIG = {
     step_yr:    10,
   },
   stephenson_source: 'public/input/stephenson-2016-deltaT-polynomial.json',
+  // The record's own precision (plan 69 D, 2026-12-15): the joint fit weights every sample of the
+  // spline by 1/σ(year)², σ the published standard error of the historical ΔT (Morrison &
+  // Stephenson 2004 Table 1 — the cited input file) with the model's telescopic-era residual
+  // class added in quadrature. A uniform fit judged any term with era curvature at the second
+  // level by a spline whose long-term shape is a parabola (a constant acceleration); the
+  // σ-weighted fit lets the ancient window carry the uncertainty it has (hundreds of seconds)
+  // and the telescopic window the precision it has (seconds). The Espenak scoring is unchanged.
+  record_uncertainty_source: 'public/input/morrison-stephenson-2004-deltaT-uncertainty.json',
+  // The ancient-window guard of the USNO sweep, in σ units: a solution is eligible when its
+  // reduced χ² over the whole window is at most this (the uniform fit's guard was 40 s of RMS —
+  // a number in seconds that could not tell a 400-s collapse of the ancient window from a
+  // physical cubic inside the record's own band).
+  joint_guard_chi2_reduced: 2.0,
 
   // Per-sample weighting knob: bias the fit toward the modern era (well-observed).
   // Samples with year ≥ modern_start_year get `modern_weight`; older samples get 1×.
@@ -416,6 +429,27 @@ function loadStephenson() {
   const p = path.join(ROOT, CONFIG.stephenson_source);
   const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
   return raw.segments;
+}
+
+// ─── The record's standard error by epoch (Morrison & Stephenson 2004 Table 1, the cited input) ───
+// σ(year): linear between the table's rows, held at the first row before it and at the last row
+// after it, the model's telescopic-era residual class added in quadrature (the file states both).
+function loadRecordUncertainty() {
+  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, CONFIG.record_uncertainty_source), 'utf8'));
+  const rows = raw.sigmaSecondsByYear, floor = raw.modelFloorSeconds;
+  const sigmaAt = (year) => {
+    let s;
+    if (year <= rows[0][0]) s = rows[0][1];
+    else if (year >= rows[rows.length - 1][0]) s = rows[rows.length - 1][1];
+    else {
+      let i = 0;
+      while (rows[i + 1][0] < year) i++;
+      const [y0, s0] = rows[i], [y1, s1] = rows[i + 1];
+      s = s0 + (s1 - s0) * (year - y0) / (y1 - y0);
+    }
+    return Math.sqrt(s * s + floor * floor);
+  };
+  return { sigmaAt, floor, rows, source: raw.source };
 }
 
 function stephensonDeltaT(year, segments) {
@@ -1568,7 +1602,10 @@ function runJointMode() {
     return a.map((row, i) => row[n] / a[i][i]);
   }
 
-  function jointSolveOnce(years, residual, target) {
+  // `weights` (plan 69 D): one per sample, the row and its residual scaled by w_i (weighted least
+  // squares: the normal equations Σ w_i² X_iᵀX_i); the weights are NORMALISED to a mean square of 1
+  // by the caller, so the closure row's relative dominance below is unchanged.
+  function jointSolveOnce(years, residual, target, weights = null) {
     const n = years.length;
     const X = years.map(y => {
       const row = new Array(N);
@@ -1591,9 +1628,10 @@ function runJointMode() {
       for (let i = 0; i < n; i++) {
         let bi = residual[i];
         for (const [j, val] of fixed) bi -= val * X[i][j];
+        const w2 = weights ? weights[i] * weights[i] : 1;
         for (let a2 = 0; a2 < free.length; a2++) {
-          v[a2] += X[i][free[a2]] * bi;
-          for (let b2 = 0; b2 <= a2; b2++) M[a2][b2] += X[i][free[a2]] * X[i][free[b2]];
+          v[a2] += w2 * X[i][free[a2]] * bi;
+          for (let b2 = 0; b2 <= a2; b2++) M[a2][b2] += w2 * X[i][free[a2]] * X[i][free[b2]];
         }
       }
       let tEff = target;
@@ -1632,7 +1670,14 @@ function runJointMode() {
   }
   const segments = loadStephenson();
   const { years, residual } = sampleResidual(segments);
-  console.log('══ JOINT MODE — 4 flags + Core-mantle swing, hard USNO closure, caps ══');
+  // the record's precision per sample (plan 69 D): σ from the cited table + the model floor;
+  // the weights 1/σ normalised to a mean square of 1 (the closure row's dominance is relative)
+  const unc = loadRecordUncertainty();
+  const sigma = years.map((y) => unc.sigmaAt(y));
+  const meanInvVar = sigma.reduce((a, s) => a + 1 / (s * s), 0) / sigma.length;
+  const weights = sigma.map((s) => (1 / s) / Math.sqrt(meanInvVar));
+  console.log('══ JOINT MODE — 4 flags + Core-mantle swing, hard USNO closure, caps — σ-WEIGHTED (Morrison & Stephenson 2004) ══');
+  console.log(`  weights 1/σ(year): σ ${unc.sigmaAt(years[0]).toFixed(0)} s at ${years[0]}, ${unc.sigmaAt(0).toFixed(0)} s at 0, ${unc.sigmaAt(1000).toFixed(0)} s at 1000, ${unc.sigmaAt(1700).toFixed(1)} s at 1700, ${unc.sigmaAt(1900).toFixed(1)} s at 1900 (the model floor ${unc.floor} s in quadrature); guard χ²_red ≤ ${CONFIG.joint_guard_chi2_reduced}`);
   // Window read from CONFIG so DT_FIT_WINDOW overrides are reported honestly.
   // U+2212 minus preserved so the unset-override output stays byte-identical.
   const _fw = (y) => String(y).replace('-', '−');
@@ -1646,35 +1691,36 @@ function runJointMode() {
 
   let best = null;
   const rows = [];
-  console.log('\n   USNO          deltaTStart  EspenakRMS  fullRMS   Bond    kick2   tone');
+  console.log('\n   USNO          deltaTStart  EspenakRMS  fullRMS   χ²red   Bond    kick2   tone');
   for (let u = 86400.0008; u <= 86400.0030 + 1e-9; u += 0.0001) {
     const usno = Math.round(u * 1e7) / 1e7;
     const target = computeUsnoTargetOffset(usno).targetOffset;
-    const x = jointSolveOnce(years, residual, target);
+    const x = jointSolveOnce(years, residual, target, weights);
     const diffs = espenakYears.map(y => ESPENAK_REFERENCE[y] - (physicsByYear.get(y) + corrAt(y, x, true)));
     const dts = diffs.reduce((a, b) => a + b, 0) / diffs.length;
     const rmsEsp = Math.sqrt(diffs.reduce((a, d) => a + (d - dts) ** 2, 0) / diffs.length);
     const resid = years.map((y, i) => residual[i] - corrAt(y, x, false));
     const rmsFull = Math.sqrt(resid.reduce((a, r) => a + r * r, 0) / resid.length);
+    const chi2Red = resid.reduce((a, r, i) => a + (r / sigma[i]) ** 2, 0) / resid.length;
     // Indices derived from COMP so a reduced DT_FLAGS set still reports correctly.
     const bondAmp = COMP.bond ? Math.hypot(x[COMP.bond[0]], x[COMP.bond[1]]) : 0;
-    const row = { usno, dts, rmsEsp, rmsFull, bondAmp, x };
+    const row = { usno, dts, rmsEsp, rmsFull, chi2Red, bondAmp, x };
     rows.push(row);
     console.log(`   ${usno.toFixed(4)}   ${dts.toFixed(2).padStart(8)}   `
-              + `${rmsEsp.toFixed(2).padStart(8)}  ${rmsFull.toFixed(2).padStart(7)}  `
+              + `${rmsEsp.toFixed(2).padStart(8)}  ${rmsFull.toFixed(2).padStart(7)}  ${chi2Red.toFixed(3).padStart(6)}  `
               + `${bondAmp.toFixed(1).padStart(6)}  ${(COMP.res_kick2 ? Math.abs(x[COMP.res_kick2[0]]) : 0).toFixed(1).padStart(6)} `
               + `${(COMP.res_tone ? Math.abs(x[COMP.res_tone[0]]) : 0).toFixed(1).padStart(6)}`);
-    // Composite selection: best Espenak SUBJECT TO ancient-window quality.
-    // Espenak-only selection degenerates (prototype lesson: it accepts
-    // solutions whose ancient window collapses to ~400 s).
-    if (rmsFull <= 40.0 && (!best || rmsEsp < best.rmsEsp)) best = row;
+    // Composite selection: best Espenak SUBJECT TO ancient-window quality, read in the record's
+    // own σ units (the reduced χ² over the whole window). Espenak-only selection degenerates
+    // (prototype lesson: it accepts solutions whose ancient window collapses to ~400 s).
+    if (chi2Red <= CONFIG.joint_guard_chi2_reduced && (!best || rmsEsp < best.rmsEsp)) best = row;
   }
-  if (!best) best = rows.reduce((a, r) => (!a || r.rmsFull < a.rmsFull ? r : a), null);
+  if (!best) best = rows.reduce((a, r) => (!a || r.chi2Red < a.chi2Red ? r : a), null);
 
   const x = best.x;
   const closure = lodRow.reduce((a, w, j) => a + w * x[j], 0);
   console.log(`\n  BEST: USNO ${best.usno.toFixed(4)}  deltaTStart ${best.dts.toFixed(2)} s  `
-            + `Espenak RMS ${best.rmsEsp.toFixed(2)} s  full ${best.rmsFull.toFixed(2)} s`);
+            + `Espenak RMS ${best.rmsEsp.toFixed(2)} s  full ${best.rmsFull.toFixed(2)} s  χ²red ${best.chi2Red.toFixed(3)}`);
   console.log(`  closure Σ δLOD(2000) = ${(closure * 1000).toFixed(4)} ms `
             + `(target ${(computeUsnoTargetOffset(best.usno).targetOffset * 1000).toFixed(4)} — hard row, weight 1e10)`);
   console.log('  amplitudes:');
@@ -1747,6 +1793,7 @@ function runJointMode() {
       deltaTStart: best.dts,
       rms_espenak_train: best.rmsEsp,
       rms_full_train: best.rmsFull,
+      chi2_reduced_train: best.chi2Red,
       x: Array.from(x),
       comp_index: COMP,
       intercept_index: INTERCEPT,
@@ -1812,7 +1859,10 @@ function runJointMode() {
     usno_target_lod_s: best.usno,
     deltaTStart: best.dts,
     espenak_rms_s: best.rmsEsp,
-    selected_by: 'joint mode (--joint --write; flags + resonator, hard closure, caps)',
+    full_window_rms_s: best.rmsFull,
+    chi2_reduced: best.chi2Red,
+    selected_by: `joint mode (--joint --write; flags + resonator, hard closure, caps; σ-weighted on ${CONFIG.record_uncertainty_source}, the guard χ²_red ≤ ${CONFIG.joint_guard_chi2_reduced})`,
+    weighting: { source: unc.source, model_floor_s: unc.floor, sigma_s_at: Object.fromEntries([-720, -500, 0, 500, 1000, 1500, 1700, 1900, 2000].map((y) => [String(y), Number(unc.sigmaAt(y).toFixed(2))])) },
   };
   fitJson.usno_anchor.usno_target_lod_s = best.usno;
   // Refresh the WHOLE derivation record, not just the offset: patching
@@ -1892,6 +1942,7 @@ function runJointMode() {
     'packages/fitting/src/dt-corrections-fit.cjs',
     'tools/fit/dt-corrections-fit.js',
     CONFIG.stephenson_source,
+    CONFIG.record_uncertainty_source,
     'public/input/climate-formula-coefficients.json',
     'data/astrogeo22-earth-moon.json',
     'tools/lib/deep-time.js',

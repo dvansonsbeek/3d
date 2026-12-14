@@ -338,6 +338,17 @@ export const VALUES = {
     unit: 's',
     note: 'joint-fit RMS over the Espenak window. NOT the validate-resonator sweep figure (different window) — the two differ and have been confused before',
   },
+  deltaTStackChi2Reduced: {
+    get: () => dtFit.optimum.chi2_reduced,
+    render: (v) => Number(v).toFixed(2),
+    note: 'the joint fit\'s reduced χ² over the whole −720…2017 window in the record\'s own standard errors (Morrison & Stephenson 2004 Table 1, the 10-s model floor in quadrature) — the ancient window inside its σ at ≤ 1 (doc 111 §1.66)',
+  },
+  deltaTStackFullWindowRmsSeconds: {
+    get: () => dtFit.optimum.full_window_rms_s,
+    render: (v) => Number(v).toFixed(0),
+    unit: 's',
+    note: 'the same residual as a plain RMS in seconds — dominated by the ancient window, where the record\'s σ is hundreds of seconds; reported, never the judge',
+  },
   stephensonFullWindowRmsSeconds: {
     get: () => rd('data/core-mantle-resonator-stage3-validation.json').on.steph_rms_demeaned,
     render: (v) => Number(v).toFixed(2),
