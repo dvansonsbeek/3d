@@ -1,6 +1,6 @@
 ---
 name: fitting-pipeline
-description: Use when running, modifying or reviewing any fitter in tools/fit or packages/fitting — or when a fit result is about to be written to a governed fit artifact (data/deltaT-4flag-fit.json, core-mantle-resonator-stage1.json, public/input/climate-formula-coefficients.json) or embedded into shipped code. Covers the greedy-write trap that was present in all three fitters, the shipped-vs-search distinction, and why coefficients and runtime form are a matched pair.
+description: Use when running, modifying or reviewing any fitter in tools/fit or packages/fitting — or when a fit result is about to be written to a governed fit artifact (data/deltaT-4flag-fit.json, core-mantle-resonator-stage1.json, public/input/climate-formula-coefficients.json, data/ice-response-fit.json) or embedded into shipped code. Covers the greedy-write trap that was present in all three fitters, the shipped-vs-search distinction, and why coefficients and runtime form are a matched pair.
 ---
 
 # Fitting pipeline — the traps that ship silently
