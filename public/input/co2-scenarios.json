@@ -1,0 +1,28 @@
+{
+  "_description": "Atmospheric CO2 SCENARIOS for the forward ice channel (plan 68 §2) — MODEL INPUTS, cited, read at the source 2026-12-14. The past is the measured record (public/input/epica-co2-data.json, Bereiter et al. 2015 at 2-kyr bins over 2–800 ka; public/input/cenco2pip-data.json beyond); the future is a labelled scenario, and every published forward value names the scenario it reads. The NATURAL scenario holds the pre-industrial 280 ppm (the inception relation's CO2_0; Archer 2005's silicate-thermostat target is 278 ppm — the 2-ppm difference is below any use here). The ANTHROPOGENIC scenarios are a cumulative fossil-fuel release E (Gt C) whose airborne fraction follows Archer (2005, Journal of Geophysical Research 110, C09S05, doi 10.1029/2004JC002625, read in the author's reprint): Table 1's full-process rows (air/seawater equilibrium, the ocean temperature feedback, CaCO3 compensation and silicate weathering all ON — the 'yes yes yes' rows) give the atmospheric fraction at 1, 10 and 100 kyr after the release and its mean lifetime; the summary (§4 [19]): 'we expect that 17–33% of the fossil fuel carbon will still reside in the atmosphere 1 kyr from now, decreasing to 10–15% at 10 kyr, and 7% at 100 kyr. The mean lifetime of fossil fuel CO2 is about 30–35 kyr.'; the tail (§2): 'I assumed a typical e-folding time for CO2 relaxation of 400 kyr [Berner and Kothavala, 2001; Sundquist, 1991], toward a target value of preanthropogenic 278 ppm pCO2.' The airborne-fraction CURVE between the published points is this file's convention, said so: log-linear in time between the 1-, 10- and 100-kyr fractions, the 400-kyr e-fold of the 100-kyr fraction beyond, and the release itself taken as instantaneous at the scenario's release year (a century of emissions is below the channel's lags). ppm per Gt C: the atmospheric conversion 1 ppm = 2.12 Gt C (the molar mass of carbon over the atmosphere's moles, the standard figure; the airborne fraction is what Archer's table measures, so this constant scales E only). The DRAWN scenario (the owner's decision 2026-12-14) is the anthropogenic 1000 Gt C case — Ganopolski et al. 2016's 'moderate anthropogenic cumulative CO2 emissions of 1,000 to 1,500 gigatonnes of carbon'; the natural case is the band's far edge, the 5000 Gt C case its other edge. The referees these scenarios are compared against live in @essrt/reference glacialInception (never an input). ANCHOR class.",
+  "co2RefPpm": 280,
+  "gtCPerPpm": 2.124,
+  "_gtCPerPpmNote": "the Global Carbon Budget's atmospheric conversion, 1 ppm = 2.124 Gt C (Friedlingstein et al., Earth System Science Data, the Global Carbon Budget series) — NOT yet read at the source in this session (flagged 2026-12-14; piece C reads it before the fitter runs); it scales the release E into ppm and nothing else",
+  "releaseYear": 2000,
+  "drawn": "anthropogenic-1000GtC",
+  "bandEdges": ["natural", "anthropogenic-5000GtC"],
+  "airborneFraction": {
+    "source": "Archer 2005 Table 1, the rows with the temperature feedback, CaCO3 weathering and silicate weathering all on",
+    "pointsKyr": [1, 10, 100],
+    "byReleaseGtC": {
+      "300": { "fractionPct": [16.8, 9.8, 6.7], "meanLifetimeKyr": 34.7 },
+      "1000": { "fractionPct": [19.2, 9.9, 6.5], "meanLifetimeKyr": 33.7 },
+      "2000": { "fractionPct": [23.8, 10.7, 6.5], "meanLifetimeKyr": 34.1 },
+      "5000": { "fractionPct": [32.9, 15.1, 6.7], "meanLifetimeKyr": 36.1 }
+    },
+    "tailEfoldKyr": 400,
+    "betweenPoints": "log-linear in time (this file's convention)"
+  },
+  "scenarios": [
+    { "id": "natural", "label": "natural — pre-industrial 280 ppm held", "releaseGtC": 0 },
+    { "id": "anthropogenic-300GtC", "label": "anthropogenic — 300 Gt C released", "releaseGtC": 300 },
+    { "id": "anthropogenic-1000GtC", "label": "anthropogenic — 1,000 Gt C released (drawn)", "releaseGtC": 1000 },
+    { "id": "anthropogenic-2000GtC", "label": "anthropogenic — 2,000 Gt C released", "releaseGtC": 2000 },
+    { "id": "anthropogenic-5000GtC", "label": "anthropogenic — 5,000 Gt C released", "releaseGtC": 5000 }
+  ]
+}

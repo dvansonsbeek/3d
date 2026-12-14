@@ -44,6 +44,9 @@ import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const OUT_REL = 'data/t7-model-orbital-histories.json';
+// plan 68 A — the SAME columns AHEAD of J2000 (0 … +1 Myr) as a second governed artifact: the forward forcing the
+// predictive ice channel's fitter and its scenarios read (the past artifact's consumers stay on theirs)
+const OUT_FWD_REL = 'data/model-orbital-histories-forward.json';
 const SELF_REL = 'tools/explore/t7-export-orbital-histories.mjs';
 // what the one-source tier RUNS ON (CLAUDE.md trap §1.16): the series and the
 // mode tables, the factory, the Node shim and its two input modules, the chain
@@ -53,7 +56,9 @@ const INPUTS = ['data/nbody-secular-series.json', 'data/nbody-deep-secular-modes
   'tools/lib/deep-orbital-history.js', 'tools/lib/deep-time.js', 'tools/lib/constants.js', SELF_REL];
 
 const T_MIN_YR = -5400000, STEP_YR = 1000;
+const T_MAX_FWD_YR = 1000000;   // plan 68 A: the forward artifact's reach (inside the banked ±10-Myr series)
 const LAT_DEG = 65, SOLAR_LON_DEG = 90, S0_WM2 = 1361;
+const SMX_SCAN_STEP_DEG = 0.5;  // the summer-maximum scan over the solar longitude (plan 68: Ganopolski 2016's smx65 metric)
 
 // ── the one-source movement's construction, one grid ───────────────────────
 const { createOneSourceTier } = require(path.join(ROOT, 'tools/lib/deep-orbital-history.js'));
@@ -63,7 +68,7 @@ const hist = createOneSourceTier();
 if (!hist) { console.error('data/nbody-secular-series.json is absent — the one-source tier cannot be built'); process.exit(1); }
 const axial0 = DT.certifiedAxialPrecessionJ2000Years();   // the tier's J2000 anchor (plan 09: the IAU p_A), reported in the conventions
 const t0 = Date.now();
-const hist_build = hist.build(0, T_MIN_YR, STEP_YR);
+const hist_build = hist.build(T_MAX_FWD_YR, T_MIN_YR, STEP_YR);   // one build, the forward reach included (plan 68 A)
 const buildMs = Date.now() - t0;
 
 /** Berger daily-mean insolation (W/m²) — the simulator's computeDailyInsolationWm2, same conventions. */
@@ -77,22 +82,38 @@ function dailyInsolationWm2(e, epsDeg, periDeg, latDeg, lamDeg) {
   return (S0_WM2 / Math.PI) * rho2 * (H0h * Math.sin(phi) * Math.sin(delta) + Math.cos(phi) * Math.cos(delta) * Math.sin(H0h));
 }
 
-const rows = { t_yr_from_j2000: [], e: [], eps_deg: [], peri_of_date_deg: [], e_sin_peri: [], q65n_june_wm2: [] };
-for (let t = 0; t >= T_MIN_YR; t -= STEP_YR) {
-  const s = hist_build.at(t);
-  rows.t_yr_from_j2000.push(t);
-  rows.e.push(s.e);
-  rows.eps_deg.push(s.epsDeg);
-  rows.peri_of_date_deg.push(s.periOfDateDeg);
-  rows.e_sin_peri.push(s.eSinPeri);
-  rows.q65n_june_wm2.push(dailyInsolationWm2(s.e, s.epsDeg, s.periOfDateDeg, LAT_DEG, SOLAR_LON_DEG));
+/** The summer MAXIMUM of the daily-mean insolation at 65°N — the maximum over the solar longitude of the same
+ *  Berger form (Ganopolski, Winkelmann & Schellnhuber 2016's smx65, the inception relation's metric; plan 68). */
+function summerMaxInsolationWm2(e, epsDeg, periDeg) {
+  let best = -Infinity;
+  for (let lam = 0; lam < 360; lam += SMX_SCAN_STEP_DEG) { const q = dailyInsolationWm2(e, epsDeg, periDeg, LAT_DEG, lam); if (q > best) best = q; }
+  return best;
 }
+/** The columns over [tFrom … tTo] (years from J2000, descending by STEP_YR). */
+function buildRows(tFrom, tTo) {
+  const rows = { t_yr_from_j2000: [], e: [], eps_deg: [], peri_of_date_deg: [], e_sin_peri: [], q65n_june_wm2: [], smx65_wm2: [] };
+  for (let t = tFrom; t >= tTo; t -= STEP_YR) {
+    const s = hist_build.at(t);
+    rows.t_yr_from_j2000.push(t);
+    rows.e.push(s.e);
+    rows.eps_deg.push(s.epsDeg);
+    rows.peri_of_date_deg.push(s.periOfDateDeg);
+    rows.e_sin_peri.push(s.eSinPeri);
+    rows.q65n_june_wm2.push(dailyInsolationWm2(s.e, s.epsDeg, s.periOfDateDeg, LAT_DEG, SOLAR_LON_DEG));
+    rows.smx65_wm2.push(summerMaxInsolationWm2(s.e, s.epsDeg, s.periOfDateDeg));
+  }
+  return rows;
+}
+const rows = buildRows(0, T_MIN_YR);
+const rowsFwd = buildRows(T_MAX_FWD_YR, 0);   // 0 … +1 Myr, J2000 included (the continuity row)
 const j2000 = hist_build.at(0);
 const n = rows.e.length;
 const stats = (a) => ({ min: Math.min(...a), max: Math.max(...a), mean: a.reduce((x, y) => x + y, 0) / a.length });
 console.log(`T7 histories: ${n} rows, ${STEP_YR}-yr grid, 0 … ${T_MIN_YR} yr (build ${buildMs} ms)`);
-console.log(`  J2000: e ${j2000.e.toFixed(7)} · ε ${j2000.epsDeg.toFixed(5)}° · ϖ ${j2000.periOfDateDeg.toFixed(4)}° · e·sin ϖ ${j2000.eSinPeri.toFixed(6)} · Q65N ${rows.q65n_june_wm2[0].toFixed(2)} W/m²`);
-for (const k of ['e', 'eps_deg', 'e_sin_peri', 'q65n_june_wm2']) { const s = stats(rows[k]); console.log(`  ${k.padEnd(14)} min ${s.min.toFixed(5)}  max ${s.max.toFixed(5)}  mean ${s.mean.toFixed(5)}`); }
+console.log(`  J2000: e ${j2000.e.toFixed(7)} · ε ${j2000.epsDeg.toFixed(5)}° · ϖ ${j2000.periOfDateDeg.toFixed(4)}° · e·sin ϖ ${j2000.eSinPeri.toFixed(6)} · Q65N ${rows.q65n_june_wm2[0].toFixed(2)} W/m² · smx65 ${rows.smx65_wm2[0].toFixed(2)} W/m²`);
+for (const k of ['e', 'eps_deg', 'e_sin_peri', 'q65n_june_wm2', 'smx65_wm2']) { const s = stats(rows[k]); console.log(`  ${k.padEnd(14)} min ${s.min.toFixed(5)}  max ${s.max.toFixed(5)}  mean ${s.mean.toFixed(5)}`); }
+console.log(`Forward (plan 68 A): ${rowsFwd.e.length} rows, 0 … +${T_MAX_FWD_YR} yr`);
+for (const k of ['e', 'eps_deg', 'e_sin_peri', 'q65n_june_wm2', 'smx65_wm2']) { const s = stats(rowsFwd[k]); console.log(`  ${k.padEnd(14)} min ${s.min.toFixed(5)}  max ${s.max.toFixed(5)}  mean ${s.mean.toFixed(5)}`); }
 
 if (process.argv.includes('--write')) {
   const out = {
@@ -104,6 +125,7 @@ if (process.argv.includes('--write')) {
         peri_of_date_deg: 'Earth\'s perihelion longitude of date from the moving equinox (the physical angle ŝ×n̂ → perihelion in the orbit plane)',
         e_sin_peri: 'e · sin(peri_of_date_deg) — the climatic precession index (Earth\'s perihelion; the Sun\'s is +180°, a sign flip)',
         q65n_june_wm2: `daily-mean insolation at ${LAT_DEG}°N for solar longitude ${SOLAR_LON_DEG}° (June solstice), Berger's form as the simulator's computeDailyInsolationWm2 (perigee = ϖ + 180°), S₀ = ${S0_WM2} W/m²`,
+        smx65_wm2: `the summer MAXIMUM of the same daily-mean insolation at ${LAT_DEG}°N — the maximum over the solar longitude in ${SMX_SCAN_STEP_DEG}° steps (Ganopolski, Winkelmann & Schellnhuber 2016's smx65, the glacial-inception relation's metric; plan 68)`,
         axial_precession_j2000_yr: axial0,
       },
     },
@@ -113,4 +135,14 @@ if (process.argv.includes('--write')) {
   };
   writeFileSync(path.join(ROOT, OUT_REL), JSON.stringify(out) + '\n');
   console.log(`wrote ${OUT_REL} (${(JSON.stringify(out).length / 1024).toFixed(0)} kB)`);
+  // plan 68 A — the forward artifact: the same construction and columns, 0 … +1 Myr
+  const outFwd = {
+    _description: `The MODEL'S OWN orbital histories AHEAD of J2000 on a 1-kyr grid over 0 … +${T_MAX_FWD_YR / 1e6} Myr — the forward FORCING of the predictive ice channel (holisticuniverse plan 68): the same one-source movement construction and columns as ${OUT_REL} (built by the same run), with the summer-maximum insolation column the inception relation reads. Consumers: the ice-response fitter (packages/fitting) and the CO₂ scenarios' forward evaluation. Regenerate: node ${SELF_REL} --write`,
+    meta: { ...out.meta, grid: { t_min_yr: 0, t_max_yr: T_MAX_FWD_YR, step_yr: STEP_YR, rows: rowsFwd.e.length, t_axis: 'years from J2000 (positive = future); the J2000 row is shared with the past artifact (the continuity row)' } },
+    columns: Object.keys(rowsFwd),
+    ...rowsFwd,
+    inputs: buildInputsBlock(`node ${SELF_REL} --write`, INPUTS),
+  };
+  writeFileSync(path.join(ROOT, OUT_FWD_REL), JSON.stringify(outFwd) + '\n');
+  console.log(`wrote ${OUT_FWD_REL} (${(JSON.stringify(outFwd).length / 1024).toFixed(0)} kB)`);
 }

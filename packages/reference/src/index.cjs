@@ -24,4 +24,6 @@ module.exports = {
   // overlay — the snapshot probe added with this fix closes that hole.
   ...require('./elp-mpp02.cjs'),
   publishedCurves: require('./published-curves.cjs'),
+  // plan 68 — the glacial-inception referees (comparison data for the forward ice channel; never a model input)
+  glacialInception: require('./glacial-inception.cjs'),
 };
