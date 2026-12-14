@@ -126,6 +126,11 @@ const EXTRA_COEFFICIENT_SOURCES = [
       return { ...rest, drive_tones: (drive_tones || []).map(({ dn: _dn, phase_convention: _pc, ...t }) => t) };
     },
   },
+
+  // The ice-response fit (plan 68 C): the GIA channel's forecast driver — the shipped set ONLY (seven numbers
+  // and the form's conventions); the scores, the forward table and the inception band stay in the record
+  // (the registry reads them there). climate/ice-response.cjs evaluates it, climate/gia-channel.cjs reads it.
+  { dir: 'data', file: 'ice-response-fit.json', as: 'ICE_RESPONSE', pick: (j) => j.shipped },
 ];
 
 /**
@@ -181,13 +186,10 @@ const CLASSIFICATION = {
     // counterfactual over them is legitimate ("what if Saturn's moment of
     // inertia were the Ward–Hamilton band") — anchor, like planetOrbitalElements.
     planetSpinPhysical: 'anchor',
-    // Cox & Chao dJ2/dt + Peltier factor — ANCHOR: the
-    // GIA channel's two J2000 rates (deepTime.j2RateJ2000PerYr and
-    // .alphaGiaRateJ2000PerYr) are DERIVED from them (assembleDeepTime), so
-    // "what if dJ2/dt were otherwise" is a legitimate counterfactual. They
-    // were a registry-only citation block while model-parameters deepTime
-    // carried copies of the derived values.
-    giaCoxChaoPeltier: 'anchor',
+    // Cox & Chao dJ2/dt + the Peltier factor — a CITATION since plan 69: the GIA
+    // channel runs on the load physics (gia-load-physics.json) and derives its own
+    // J2000 rate; the registry quotes the observed satellite rate beside it.
+    giaCoxChaoPeltier: 'target',
     // The ice-volume inventory (plan 26): the GIA channel's deep-time BASELINE
     // (deepTime.iceInventory, assembled below) — cited sea-level equivalents and
     // glaciation ages; a counterfactual over them is legitimate — anchor.
@@ -215,6 +217,15 @@ const CLASSIFICATION = {
     // Self-described "visualization only"; zero consumers in tools/lib/constants.js.
     galaxyMotion: 'presentation',
   },
+  // The GIA channel's load physics (plan 69): the cited Love numbers, the geometry
+  // with its band, the Holocene plateau, the two referee quantities the slow mode is
+  // SOLVED on, the solar tide's share of the braking torque — measured reality the
+  // channel derives from (a counterfactual over them is legitimate: "what if the
+  // glacial peaks were Mitrovica & Forte's −0.3 %"). The modern melt is a citation.
+  'gia-load-physics.json': {
+    giaLoadPhysics: 'anchor',
+    giaModernMelt: 'target',
+  },
 };
 
 const read = (f) => JSON.parse(readFileSync(join(IN, f), 'utf8'));
@@ -227,21 +238,12 @@ const readData = (f) => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'));
  * home. The leaves now come from where each belongs, and this is the ONE
  * assembly every runtime reads (the browser and the package through the
  * generated module, the Node twin tools/lib/constants.js through the same
- * module; `test:constants` pins the embed to these sources):
+ * module; `test:constants` pins the embed to these sources). The GIA
+ * channel's load physics is its own block, DEFAULT_CONSTANTS.giaLoadPhysics
+ * (public/input/gia-load-physics.json, plan 69; the retired leaves: doc 109 §23.3):
  *
  *   alpha1PerMa              astro-reference moonReference.moonRecessionAlpha1PerMa
  *                            (the LLR-anchored INPUT — an observation, anchor class)
- *   j2RateJ2000PerYr         ≡ astro-reference giaCoxChaoPeltier.dJ2DtPerYr
- *                            (the OBSERVED dJ2/dt; the J2(t)/J2_0 scale of the
- *                            precession of date)
- *   alphaGiaRateJ2000PerYr   = dJ2DtPerYr / j2ToAlphaFactor (exact in binary —
- *                            the factor is 2; the channel's coupling k is derived
- *                            from this rate at runtime)
- *   alphaGiaRelaxationKyr    data/deep-time-fitted.json — the one banked
- *                            GIA relaxation constant (plan 12 option A deleted
- *                            the quartic α₃/α₄ and the regime block: the Moon
- *                            distance history is the cited AstroGeo22 input,
- *                            moon-distance-artifact.cjs)
  *   dtStackTaper*HalfwidthYr data/deltaT-4flag-fit.json shipped_taper — the
  *                            ΔT stack's application window rides the stack's
  *                            own artifact (its fitter writes it)
@@ -255,13 +257,9 @@ const readData = (f) => JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8'));
  * @param {Record<string, any>} astro @returns {Record<string, unknown>}
  */
 function assembleDeepTime(astro) {
-  const fitted = readData('deep-time-fitted.json');
   const dtFit = readData('deltaT-4flag-fit.json');
-  const gia = astro.giaCoxChaoPeltier;
   const need = (ok, what) => { if (!ok) throw new Error(`assembleDeepTime: ${what}`); };
   need(typeof astro.moonReference?.moonRecessionAlpha1PerMa === 'number', 'astro-reference moonReference.moonRecessionAlpha1PerMa is missing');
-  need(typeof gia?.dJ2DtPerYr === 'number' && typeof gia?.j2ToAlphaFactor === 'number', 'astro-reference giaCoxChaoPeltier is incomplete');
-  need(typeof fitted.alphaGiaRelaxationKyr === 'number', 'data/deep-time-fitted.json alphaGiaRelaxationKyr is missing');
   need(dtFit.shipped_taper && typeof dtFit.shipped_taper.full_halfwidth_yr === 'number' && typeof dtFit.shipped_taper.total_halfwidth_yr === 'number',
     'data/deltaT-4flag-fit.json carries no shipped_taper — re-run the Step-7c fitter (DT_CORRECTIONS_DISABLED=1 node tools/fit/dt-corrections-fit.js --joint --write)');
   const ice = astro.giaIceInventory;
@@ -270,9 +268,6 @@ function assembleDeepTime(astro) {
   }
   return {
     alpha1PerMa: astro.moonReference.moonRecessionAlpha1PerMa,
-    alphaGiaRateJ2000PerYr: gia.dJ2DtPerYr / gia.j2ToAlphaFactor,
-    alphaGiaRelaxationKyr: fitted.alphaGiaRelaxationKyr,
-    j2RateJ2000PerYr: gia.dJ2DtPerYr,
     dtStackTaperFullHalfwidthYr: dtFit.shipped_taper.full_halfwidth_yr,
     dtStackTaperTotalHalfwidthYr: dtFit.shipped_taper.total_halfwidth_yr,
     iceInventory: {
@@ -351,6 +346,126 @@ const MOON_DISTANCE_ARTIFACT_HASH = ${JSON.stringify(hash)};
 const MOON_DISTANCE_ARTIFACT = Object.freeze(${JSON.stringify(payload)});
 
 module.exports = { MOON_DISTANCE_ARTIFACT, MOON_DISTANCE_ARTIFACT_HASH };
+`;
+}
+
+// ── The GIA channel's ice-load records and its forecast forcing — CITED and MODEL-OWN INPUTS (plan 69) ──
+// The load the channel responds to: the sea-level stack (Spratt & Lisiecki 2016, data/spratt-lisiecki-2016-sea-level.txt,
+// the long PC1 column, 0–800 ka) and the LR04 benthic stack (Lisiecki & Raymo 2005, data/lr04-stack.txt, 0–5.32 Ma) —
+// embedded VERBATIM so the package, the browser and the Node twin read ONE table (climate/gia-channel.cjs maps LR04 onto
+// the stack's metres by its own least-squares line at construction). The forecast's forcing: the model's own orbital
+// histories ahead of J2000 (data/model-orbital-histories-forward.json, +1 Myr) with the last 10 kyr of the past export
+// (data/t7-model-orbital-histories.json — the fitted lag reads them), the measured CO₂ (public/input/epica-co2-data.json
+// whole; public/input/cenco2pip-data.json to 1 Ma, the relaxation's warm-up) and the cited scenarios
+// (public/input/co2-scenarios.json) — the fit's own evaluator (climate/ice-response.cjs) runs on exactly these, so the
+// channel's forward ≡ the fit artifact's forward table. check:artifacts pins the governed JSON sources; this module's
+// check mode pins the embeds ↔ their sources.
+const ICE_LOAD_SEA_LEVEL_PATH = join(ROOT, 'data/spratt-lisiecki-2016-sea-level.txt');
+const ICE_LOAD_LR04_PATH = join(ROOT, 'data/lr04-stack.txt');
+const OUT_ICE_LOAD = join(ROOT, 'packages/physics/src/climate/ice-load-artifact.cjs');
+const OUT_FORECAST = join(ROOT, 'packages/physics/src/climate/forecast-artifact.cjs');
+const FORECAST_PAST_REACH_YR = -10000;   // the past rows the forecast's lagged orbital terms read (the lag's reach is 20 kyr at most... the fit's is 4)
+const FORECAST_CO2_COARSE_REACH_KYR = 1000;
+
+function buildIceLoadArtifact() {
+  const seaLevel = { ageKyr: [], metres: [] };
+  for (const line of readFileSync(ICE_LOAD_SEA_LEVEL_PATH, 'utf8').split('\n')) {
+    if (line.startsWith('#') || line.startsWith('age_')) continue;
+    const p = line.trim().split(/\s+/);
+    if (p.length < 6) continue;
+    const a = Number(p[0]), v = Number(p[5]);
+    if (Number.isFinite(a) && Number.isFinite(v)) { seaLevel.ageKyr.push(a); seaLevel.metres.push(v); }
+  }
+  const lr04 = { ageKyr: [], permil: [] };
+  for (const line of readFileSync(ICE_LOAD_LR04_PATH, 'utf8').split('\n')) {
+    const p = line.trim().split(/\s+/);
+    if (p.length < 2) continue;
+    const a = Number(p[0]), v = Number(p[1]);
+    if (Number.isFinite(a) && Number.isFinite(v)) { lr04.ageKyr.push(a); lr04.permil.push(v); }
+  }
+  const payload = {
+    source: {
+      seaLevel: 'Spratt, R.M. & Lisiecki, L.E. (2016), A Late Pleistocene sea level stack, Climate of the Past 12, 1079–1092 — the long PC1 column (SeaLev_longPC1), metres relative to present, 0–800 ka at 1 kyr',
+      lr04: 'Lisiecki, L.E. & Raymo, M.E. (2005), A Pliocene–Pleistocene stack of 57 globally distributed benthic δ¹⁸O records, Paleoceanography 20, PA1003 — the stack, ‰, 0–5320 ka',
+    },
+    seaLevel, lr04,
+  };
+  const hash = createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0, 16);
+  return { hash, payload };
+}
+
+function emitIceLoadArtifact({ hash, payload }) {
+  return `/**
+ * GENERATED — do not edit. Regenerate:
+ *   node tools/constants/generate.mjs --write
+ *
+ * The GIA channel's ICE-LOAD records (plan 69): the sea-level stack (Spratt &
+ * Lisiecki 2016, long PC1, 0–800 ka, metres relative to present) and the LR04
+ * benthic stack (Lisiecki & Raymo 2005, ‰, 0–5320 ka), VERBATIM from
+ * data/spratt-lisiecki-2016-sea-level.txt and data/lr04-stack.txt.
+ * climate/gia-channel.cjs reads the stack as the ice above present (−SL) and
+ * maps LR04 onto its metres by its own least-squares line. generate.mjs check
+ * mode pins this embed ↔ the two records. CJS for the .cjs consumers.
+ */
+'use strict';
+
+const ICE_LOAD_ARTIFACT_HASH = ${JSON.stringify(hash)};
+
+const ICE_LOAD_ARTIFACT = Object.freeze(${JSON.stringify(payload)});
+
+module.exports = { ICE_LOAD_ARTIFACT, ICE_LOAD_ARTIFACT_HASH };
+`;
+}
+
+function buildForecastArtifact() {
+  const past = readData('t7-model-orbital-histories.json');
+  const fwd = readData('model-orbital-histories-forward.json');
+  const forcing = { t_yr_from_j2000: [], e: [], eps_deg: [], e_sin_peri: [] };
+  const push = (src, i) => { forcing.t_yr_from_j2000.push(src.t_yr_from_j2000[i]); forcing.e.push(src.e[i]); forcing.eps_deg.push(src.eps_deg[i]); forcing.e_sin_peri.push(src.e_sin_peri[i]); };
+  for (let i = 0; i < past.t_yr_from_j2000.length; i++) if (past.t_yr_from_j2000[i] >= FORECAST_PAST_REACH_YR) push(past, i);
+  for (let i = 0; i < fwd.t_yr_from_j2000.length; i++) if (fwd.t_yr_from_j2000[i] > 0) push(fwd, i);
+  const epicaRaw = read('epica-co2-data.json'), cenRaw = read('cenco2pip-data.json'), scenRaw = read('co2-scenarios.json');
+  const cenco2pip = { age_kyr_BP: [], co2_ppm: [] };
+  for (let i = 0; i < cenRaw.age_kyr_BP.length; i++) if (cenRaw.age_kyr_BP[i] <= FORECAST_CO2_COARSE_REACH_KYR) { cenco2pip.age_kyr_BP.push(cenRaw.age_kyr_BP[i]); cenco2pip.co2_ppm.push(cenRaw.co2_ppm[i]); }
+  const payload = {
+    source: {
+      forcing: `the model's own orbital histories: data/t7-model-orbital-histories.json (the rows from ${FORECAST_PAST_REACH_YR} yr) and data/model-orbital-histories-forward.json (0 … +1 Myr at 1 kyr) — e, the obliquity of date and e·sin ϖ of date`,
+      epica: `${epicaRaw.source} (${epicaRaw.doi})`,
+      cenco2pip: `${cenRaw.source} (${cenRaw.doi}) — the bins to ${FORECAST_CO2_COARSE_REACH_KYR} ka`,
+      scenarios: 'public/input/co2-scenarios.json — the cited CO₂ scenarios ahead of J2000',
+    },
+    forcing,
+    co2: {
+      epica: { age_kyr_BP: epicaRaw.age_kyr_BP, co2_ppm: epicaRaw.co2_ppm },
+      cenco2pip,
+      scenarios: strip(scenRaw),
+    },
+  };
+  const hash = createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0, 16);
+  return { hash, payload };
+}
+
+function emitForecastArtifact({ hash, payload }) {
+  return `/**
+ * GENERATED — do not edit. Regenerate:
+ *   node tools/constants/generate.mjs --write
+ *
+ * The GIA channel's FORECAST forcing (plan 69 C; plan 68's driver): the
+ * model's own orbital histories ahead of J2000 with the last 10 kyr of the
+ * past export (the fitted lag reads them), the measured CO₂ (EPICA whole,
+ * CenCO2PIP to 1 Ma — the relaxation's warm-up) and the cited CO₂ scenarios,
+ * VERBATIM from their records. climate/ice-response.cjs evaluates the fitted
+ * form on exactly these (FITTED_COEFFICIENTS.ICE_RESPONSE), so the channel's
+ * forward ≡ the fit artifact's forward table. generate.mjs check mode pins
+ * this embed ↔ its sources; check:artifacts pins the governed JSON sources.
+ */
+'use strict';
+
+const FORECAST_ARTIFACT_HASH = ${JSON.stringify(hash)};
+
+const FORECAST_ARTIFACT = Object.freeze(${JSON.stringify(payload)});
+
+module.exports = { FORECAST_ARTIFACT, FORECAST_ARTIFACT_HASH };
 `;
 }
 
@@ -455,7 +570,8 @@ ${refBlocks.map((b) => `  ${b}: ${JSON.stringify(reference[b], null, 2).split('\
  * Source of truth: public/input/astro-reference.json (the retired input file:
  * doc 109 §23); the deepTime block is ASSEMBLED from astro-reference.json
  * (moonReference.moonRecessionAlpha1PerMa, giaCoxChaoPeltier),
- * data/deep-time-fitted.json and data/deltaT-4flag-fit.json shipped_taper.
+ * and data/deltaT-4flag-fit.json shipped_taper; the GIA channel's load physics
+ * is its own file, public/input/gia-load-physics.json (plan 69).
  * Classification and rationale: tools/constants/generate.mjs
  *
  * Two exports, deliberately separate (§2d):
@@ -935,6 +1051,10 @@ const sunCompletion = buildSunCompletionArtifact();
 const sunCompletionJs = emitSunCompletionArtifact(sunCompletion);
 const moonDistance = buildMoonDistanceArtifact();
 const moonDistanceJs = emitMoonDistanceArtifact(moonDistance);
+const iceLoad = buildIceLoadArtifact();
+const iceLoadJs = emitIceLoadArtifact(iceLoad);
+const forecast = buildForecastArtifact();
+const forecastJs = emitForecastArtifact(forecast);
 
 if (write) {
   mkdirSync(dirname(OUT_JS), { recursive: true });
@@ -947,7 +1067,11 @@ if (write) {
   writeFileSync(OUT_SIDEREAL, siderealJs);
   writeFileSync(OUT_SUN_COMPLETION, sunCompletionJs);
   writeFileSync(OUT_MOON_DISTANCE, moonDistanceJs);
+  writeFileSync(OUT_ICE_LOAD, iceLoadJs);
+  writeFileSync(OUT_FORECAST, forecastJs);
   console.log(`  moon-distance     ${moonDistance.hash}  (AstroGeo22 cited history, ${moonDistance.payload.ageMa.length} samples @ ${moonDistance.payload.ageStepMa} Myr)`);
+  console.log(`  ice-load          ${iceLoad.hash}  (the sea-level stack ${iceLoad.payload.seaLevel.ageKyr.length} rows, LR04 ${iceLoad.payload.lr04.ageKyr.length} rows)`);
+  console.log(`  forecast          ${forecast.hash}  (the forcing ${forecast.payload.forcing.t_yr_from_j2000.length} rows, EPICA ${forecast.payload.co2.epica.age_kyr_BP.length} bins, ${forecast.payload.co2.scenarios.scenarios.length} scenarios)`);
   console.log(`generated ${countLeaves(result.included)} values in ${Object.keys(result.included).length} blocks`);
   console.log(`  constants hash    ${result.hash}`);
   console.log(`  coefficients hash ${coeffs.hash}  (${Object.keys(coeffs.out).length} arrays, full precision)`);
@@ -956,7 +1080,7 @@ if (write) {
   console.log(`  sidereal embed    ${siderealChan.hash}  (D6 λ̇ channel, ${siderealChan.payload.lamDotRel.length} samples @ ${siderealChan.payload.stepYr} yr)`);
   console.log(`  sun-completion    ${sunCompletion.hash}  (planet λ̇ carriers + ${SUN_COMPLETION_ECC_BODIES.length} e-vector series @ ${SUN_COMPLETION_ECC_STEP_YR} yr over ±${SUN_COMPLETION_ECC_HALF_YR} yr)`);
   console.log(`  excluded: ${Object.entries(result.excluded).map(([b, c]) => `${b} (${c})`).join(', ')}`);
-  console.log('  -> packages/physics/src/constants/{generated.js,generated.d.ts,coefficients.js,coefficients.d.ts} + planets/chain-artifact.js + moon/deep-modes-artifact.cjs + earth/sidereal-channel-artifact.cjs + eclipse/sun-completion-artifact.cjs');
+  console.log('  -> packages/physics/src/constants/{generated.js,generated.d.ts,coefficients.js,coefficients.d.ts} + planets/chain-artifact.js + moon/deep-modes-artifact.cjs + earth/sidereal-channel-artifact.cjs + eclipse/sun-completion-artifact.cjs + deltat/moon-distance-artifact.cjs + climate/{ice-load,forecast}-artifact.cjs');
   process.exit(0);
 }
 
@@ -969,6 +1093,8 @@ let currentDeep = null;
 let currentSidereal = null;
 let currentSunCompletion = null;
 let currentMoonDistance = null;
+let currentIceLoad = null;
+let currentForecast = null;
 try {
   current = readFileSync(OUT_JS, 'utf8');
   currentDts = readFileSync(OUT_DTS, 'utf8');
@@ -979,6 +1105,8 @@ try {
   currentSidereal = readFileSync(OUT_SIDEREAL, 'utf8');
   currentSunCompletion = readFileSync(OUT_SUN_COMPLETION, 'utf8');
   currentMoonDistance = readFileSync(OUT_MOON_DISTANCE, 'utf8');
+  currentIceLoad = readFileSync(OUT_ICE_LOAD, 'utf8');
+  currentForecast = readFileSync(OUT_FORECAST, 'utf8');
 } catch { /* handled below */ }
 
 console.log('GENERATED CONSTANTS — check');
@@ -987,11 +1115,11 @@ console.log(`  ${countLeaves(result.included)} values · ${Object.keys(result.in
 console.log(`  excluded (never injectable): ${Object.keys(result.excluded).join(', ')}`);
 console.log(`  coefficients: ${Object.keys(coeffs.out).length} arrays · hash ${coeffs.hash}`);
 
-if (current === null || currentCoeffs === null || currentCoeffsDts === null || currentChain === null || currentDeep === null || currentSidereal === null || currentSunCompletion === null || currentMoonDistance === null) {
+if (current === null || currentCoeffs === null || currentCoeffsDts === null || currentChain === null || currentDeep === null || currentSidereal === null || currentSunCompletion === null || currentMoonDistance === null || currentIceLoad === null || currentForecast === null) {
   console.log('\nFAIL — a generated module is missing. Run with --write.');
   process.exit(1);
 }
-if (current !== js || currentDts !== dts || currentCoeffs !== coeffJs || currentCoeffsDts !== coeffDts || currentChain !== chainJs || currentDeep !== deepJs || currentSidereal !== siderealJs || currentSunCompletion !== sunCompletionJs || currentMoonDistance !== moonDistanceJs) {
+if (current !== js || currentDts !== dts || currentCoeffs !== coeffJs || currentCoeffsDts !== coeffDts || currentChain !== chainJs || currentDeep !== deepJs || currentSidereal !== siderealJs || currentSunCompletion !== sunCompletionJs || currentMoonDistance !== moonDistanceJs || currentIceLoad !== iceLoadJs || currentForecast !== forecastJs) {
   console.log('\nFAIL — a generated module is STALE relative to the JSON source of truth.');
   console.log('Run: node tools/constants/generate.mjs --write');
   process.exit(1);

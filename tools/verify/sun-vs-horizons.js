@@ -75,7 +75,12 @@ const INPUT_FILES = [
   'packages/physics/src/deltat/cycles.cjs',
   'packages/physics/src/deltat/moon-distance-history.cjs',
   'packages/physics/src/deltat/moon-distance-artifact.cjs',
-  'packages/physics/src/climate/l1-orbital.cjs',
+  'packages/physics/src/climate/gia-channel.cjs',
+  'packages/physics/src/climate/ice-response.cjs',
+  'packages/physics/src/climate/ice-load-artifact.cjs',
+  'packages/physics/src/climate/forecast-artifact.cjs',
+  'data/ice-response-fit.json',
+  'public/input/gia-load-physics.json',
   'tools/lib/horizons-crossing.js',   // the crossing finder (de-wobbled cubic) — one home with the sweep
   'tools/verify/sun-vs-horizons.js',
 ];

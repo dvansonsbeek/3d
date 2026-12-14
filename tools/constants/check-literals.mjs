@@ -172,14 +172,12 @@ const MIGRATED = [
   // appear in the file, just under the other name. Importing removes the class
   // of error entirely.
   'astro.physicalConstants.massRatioDE440',
-  // (the model.deepTime.* rows: its fitted leaves are the banked record
-  // data/deep-time-fitted.json, walked below as `fitted.*`; the taper rides
-  // data/deltaT-4flag-fit.json shipped_taper, the GIA rates derive from
-  // astro.giaCoxChaoPeltier; the distance history is the cited AstroGeo22 table,
-  // embedded as deltat/moon-distance-artifact.cjs; the record keeps the GIA τ.)
-  // Prefix: every leaf under the banked record is imported through the
-  // assembled block, none exists as a literal.
-  'fitted',
+  // (the model.deepTime.* rows: the taper rides data/deltaT-4flag-fit.json
+  // shipped_taper; the distance history is the cited AstroGeo22 table, embedded
+  // as deltat/moon-distance-artifact.cjs; the GIA channel's load physics is
+  // public/input/gia-load-physics.json, walked below as `gia.*` — read through
+  // DEFAULT_CONSTANTS.giaLoadPhysics, never as a literal.)
+  'gia',
   'astro.earthOrbital.earthEccentricityJ2000',
   'astro.earthOrbital.earthEccentricityDotJ2000',
 
@@ -253,10 +251,10 @@ const NOT_IN_SCRIPT = {
     + 'moontilt labs (tools/explore, which carry local copies) and the model-values '
     + 'registry; the browser never quotes them.',
   'astro.giaCoxChaoPeltier':
-    'GIA observation anchors (Cox & Chao dJ2/dt, Peltier factor) — the '
-    + 'GIA channel\'s two J2000 rates are DERIVED from them into the assembled deepTime '
-    + 'block (generate.mjs assembleDeepTime); script.js reads K.deepTime.j2RateJ2000PerYr / '
-    + '.alphaGiaRateJ2000PerYr, never the literals. The registry quotes them as citations.',
+    'GIA observation citations (Cox & Chao dJ2/dt, the Peltier factor) — REFERENCE_DATA '
+    + 'since plan 69: the channel runs on the load physics (gia-load-physics.json); '
+    + 'script.js draws the satellite line through R.giaCoxChaoPeltier, never the literals. '
+    + 'The registry quotes them as citations.',
   'astro.obliquityChapront2002':
     'Chapront (2002) obliquity citation values — consumed only by the model-values '
     + 'registry (obliqChapront* keys) for the Model-vs-literature tables; the browser '
@@ -311,9 +309,8 @@ const walk = (o, p) => {
   }
 };
 walk(read('astro-reference.json'), 'astro');
-// the banked fitted deep-time record — its knots are distinctive doubles that
-// script.js must carry ONLY through K.deepTime.
-walk(readData('deep-time-fitted.json'), 'fitted');
+// the GIA channel's load physics (plan 69) — its cited numbers reach script.js ONLY through K.giaLoadPhysics.
+walk(read('gia-load-physics.json'), 'gia');
 
 // Short numbers (23, 0.5, 7) collide with unrelated code constantly.
 const sig = (n) => String(n).replace(/[-.]/g, '').replace(/e[+-]?\d+$/, '').length;

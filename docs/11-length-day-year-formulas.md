@@ -470,7 +470,7 @@ The sidereal and anomalistic years take the same form (`siderealYearDaysOfDate`,
 |------|------|
 | `src/script.js` | Runtime formulas |
 | `tools/lib/constants.js` | Pipeline constants (reads from JSON) |
-| `data/*.json` fit artifacts | The shipped fitted artifacts (the ΔT stack, the core-mantle resonator, the climate formula, the banked deep-time record `deep-time-fitted.json`) — embedded by `tools/constants/generate.mjs` |
+| `data/*.json` fit artifacts | The shipped fitted artifacts (the ΔT stack, the core-mantle resonator, the climate formula, the ice-response fit) — embedded by `tools/constants/generate.mjs` |
 | `public/input/astro-reference.json` | IAU reference values — the J2000 year lengths, the SI day, the general precession |
 
 

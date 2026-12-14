@@ -465,19 +465,17 @@ module.exports = {
 
   // Deep-time physics anchors (astro-reference.json physicalConstants, and the
   // deepTime block of the GENERATED constants module — the block is ASSEMBLED
-  // by tools/constants/generate.mjs from its three homes (astro-reference
-  // moonReference.moonRecessionAlpha1PerMa + giaCoxChaoPeltier,
-  // data/deep-time-fitted.json, data/deltaT-4flag-fit.json shipped_taper); this
-  // twin reads the SAME embed the browser and the package read, so there is one
-  // assembly, and `test:constants` pins the embed to its sources)
+  // by tools/constants/generate.mjs from its homes (astro-reference
+  // moonReference.moonRecessionAlpha1PerMa, data/deltaT-4flag-fit.json
+  // shipped_taper, the ice inventory); this twin reads the SAME embed the
+  // browser and the package read, so there is one assembly, and
+  // `test:constants` pins the embed to its sources. The GIA channel's load
+  // physics is its own block, DEFAULT_CONSTANTS.giaLoadPhysics (plan 69).)
   EARTH_MOI_FACTOR: astroRef.physicalConstants.earthMoiFactorJ2000,
   EARTH_DIAMETER_KM: astroRef.bodyDiametersKm.earth,
   SOLAR_LUMINOSITY_W: astroRef.physicalConstants.solarLuminosityW,
   SOLAR_WIND_KG_PER_S: astroRef.physicalConstants.solarWindMassLossKgPerS,
   ALPHA_1: GENERATED_DEEP_TIME.alpha1PerMa,
-  ALPHA_GIA_RATE_J2000_PER_YR: GENERATED_DEEP_TIME.alphaGiaRateJ2000PerYr,
-  ALPHA_GIA_RELAXATION_KYR: GENERATED_DEEP_TIME.alphaGiaRelaxationKyr,
-  J2_RATE_J2000_PER_YR: GENERATED_DEEP_TIME.j2RateJ2000PerYr,   // the OBSERVED dJ2/dt (Cox & Chao 2002) — the GIA channel's J2 scale (the precession of date)
   DT_STACK_TAPER_FULL_HALFWIDTH_YR: GENERATED_DEEP_TIME.dtStackTaperFullHalfwidthYr,
   DT_STACK_TAPER_TOTAL_HALFWIDTH_YR: GENERATED_DEEP_TIME.dtStackTaperTotalHalfwidthYr,
 

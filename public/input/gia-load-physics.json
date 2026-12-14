@@ -1,0 +1,36 @@
+{
+  "_description": "The GIA channel's LOAD-PHYSICS inputs (holisticuniverse plan 69): the cited numbers the two-mode degree-2 response of the solid Earth to the ice load runs on. Every value is read at its source and named; nothing here is fitted. The channel (@essrt/physics climate/gia-channel.cjs) is δJ₂(t)/J₂₀ = c·[(1 + k_e)·L(t) + (k_f − k_e)·((1 − f)·(L ∗ h_τ₁)(t) + f·(L ∗ h_τ₂)(t))] with L the ice above present in metres of sea-level equivalent (the sea-level stack 0–800 ka, LR04 beyond it, the forecast ahead of J2000), c the rigid-Earth response per metre from the geometry below, k_e / k_f the cited load Love numbers, τ₁ the fast mode, and the slow mode's share f and time τ₂ SOLVED at construction on the two referee bands below (the glacial-peak amplitude and the GIA-only present rate) — a derivation, not a fit. α follows from J₂ by the degree-2 identity Δα = (2/3)·ΔJ₂. Blocks: giaLoadPhysics (anchor — DEFAULT_CONSTANTS.giaLoadPhysics: loadResponse, referees, solarTide), giaModernMelt (target — a registry citation, never a model input).",
+  "giaLoadPhysics": {
+    "_description": "The channel's inputs, three groups. loadResponse — the solid Earth's degree-2 load response and the load's geometry and conventions. referees — the two published quantities the slow mode is solved on, with their bands. solarTide — the modern budget's solar share of the braking torque (ONE home; tools/lib/solar-tide-paleo.js reads it from here).",
+    "loadResponse": {
+      "_description": "k_e / k_f: the elastic and fluid degree-2 load Love numbers, Farhat, Laskar & Boué (2022, JGR Solid Earth 127, e2021JB023323; plan 49 §1). The geometry: ρ_w the density of sea water as a round 1000 kg m⁻³ (the channel's own scale is the metre of sea-level equivalent); the ocean area 3.619 × 10¹⁴ m² (Eakins & Sharman 2010, NOAA NGDC); ⟨P₂⟩ice the ice sheets' mean degree-2 Legendre weight — 0.70 with the band [0.60, 0.80] carried from the plan-67 band table because NO open regional LGM split was obtainable (Lambeck et al. 2014's text gives the total, −134 m, not the split) — FLAGGED uncited, the band published with every derived number; ⟨P₂⟩ocean the ocean's mean weight, −0.036 from the same table. τ₁: the fast relaxation mode, 1 kyr — a MODEL CHOICE (plan 67 A's one-mode root), not a citation; the slow mode's (f, τ₂) are solved. holoceneLoadPlateauStartKyr: the ice load is held at its record value from this age to J2000 — Lambeck, Rouby, Purcell, Sun & Sambridge (2014, PNAS 111, 15296; PMC4217469, read at the source 2026-12-14): 'a progressive decrease in the rate of rise from 8.2 ka to ∼2.5 ka BP, after which ocean volumes remained nearly constant until the renewed sea-level rise at 100–150 y ago'; 'The total global rise for the past 6.7 ka was ∼4 m (∼3 m from 6.7–4.2 ka BP with a further rise of ≤1 m up to the time of onset of recent sea-level rise ∼100–150 y ago)'. The sea-level stack's 1-kyr bins read +7 m across that interval (its PCA offset at the present), so the record is held from 4.2 ka; the cited ≤ 1 m tail is below the stack's grain and is not carried. lgmWindowKyr: the window the glacial-peak amplitude is read in (the LGM 26–19 ka of Clark et al. 2009 inside it, the stack's own peak at 21 ka).",
+      "loveNumberElasticK2": -0.24,
+      "loveNumberFluidK2": -0.98,
+      "seaWaterDensityKgM3": 1000,
+      "oceanAreaM2": 3.619e14,
+      "iceMeanP2": 0.70,
+      "iceMeanP2Band": [0.60, 0.80],
+      "oceanMeanP2": -0.036,
+      "fastModeTau1Kyr": 1.0,
+      "holoceneLoadPlateauStartKyr": 4.2,
+      "lgmWindowKyr": [15, 30]
+    },
+    "referees": {
+      "_description": "The two published quantities the slow mode (f, τ₂) is solved on, each with its band — read at the source 2026-12-13/14. glacialPeakAmplitudeRel: δJ₂/J₂ at the glacial maxima relative to present, Farhat, Laskar & Boué 2022 ('glacial peaks average −0.11 %, −0.17 % at 2σ'), the central value; the band's far edge Mitrovica & Forte (1995, −0.3 % at the same viscosity profile, as Farhat 2022 cites it) with Ghelichkhan, Murböck, Colli, Pail & Bunge (2020, EarthArXiv) at about twice Farhat's between them. giaOnlyJ2RateJ2000PerYr: the present J̇₂ from the glacial-isostatic adjustment ALONE (no present-day melt) — the band from the observed pre-1990 total of Mitrovica, Hay, Morrow, Kopp, Dumberry & Stanley (2015, Science Advances 1, e1500679: −3.4 … −4.0 × 10⁻¹¹ yr⁻¹, satellite laser ranging 1976–1990, taken as the GIA-only lower edge) to Ghelichkhan et al. 2020's ice-age calculation (−5.1 × 10⁻⁸ yr⁻¹ in δH/H ≈ −5.5 × 10⁻¹¹ yr⁻¹ in J₂); the central value the band's middle. The solve's rate equation is GIA-ONLY by construction: the viscous modes' rate at J2000 with the load on its Holocene plateau — the referees' definition (an ice model constant after the deglaciation).",
+      "glacialPeakAmplitudeRel": -0.0011,
+      "glacialPeakAmplitudeRelBand": [-0.0030, -0.0011],
+      "giaOnlyJ2RateJ2000PerYr": -4.5e-11,
+      "giaOnlyJ2RateJ2000PerYrBand": [-5.5e-11, -3.4e-11]
+    },
+    "solarTide": {
+      "_description": "The solar tide's share of today's tidal braking torque — the solar constituents' ~0.5–0.6 TW of ~3.7 TW of dissipation (the J2000 dissipation budget; doc 99 §'The J₂ → α conversion factor'; formerly tools/lib/solar-tide-paleo.js dissipationBudget, read from here since plan 69). The chain carries the solar transfer of spin angular momentum to the heliocentric orbit at this share of the lunar torque's J2000 value, constant over the channel's record domain (the Sun's tidal forcing moves by < 10⁻⁴ over 5 Myr), and switches the torque off beyond it: the deep chain's net non-lunar braking is bounded by the paleo record to a few per cent (tools/explore/solar-tide-paleo-test.mjs), its compensation an open item (section C of the TODO). The transferred momentum stays transferred.",
+      "shareOfBrakingTorque": 0.17
+    }
+  },
+  "giaModernMelt": {
+    "_description": "CITATION ONLY (target class — never a model input): the 20th-century glacier-melt contribution to J̇₂, +2.0 ± 0.3 × 10⁻¹¹ yr⁻¹ for 0.7 ± 0.1 mm yr⁻¹ of glacier melt 1900–2000 (Mitrovica et al. 2015, as Ghelichkhan et al. 2020 read it), and its day-length share through the identity. The registry quotes it beside the pre-industrial budget; the channel's J2000 rates are pre-industrial by construction (the plateau), so the melt is NOT added to them — adding it over-counts against IERS +1.75 ms/cy (plan 69 §10 A).",
+    "j2RateJ2000PerYr": 2.0e-11,
+    "j2RateJ2000PerYrSigma": 0.3e-11,
+    "glacierMeltMmPerYr": 0.7
+  }
+}

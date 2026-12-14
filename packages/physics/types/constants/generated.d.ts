@@ -2,14 +2,14 @@
 // Gives the TypeScript website full type safety at the boundary (§2g) while
 // packages/physics stays JavaScript.
 
-export declare const CONSTANTS_HASH: "d775d3f4937f4b9c";
+export declare const CONSTANTS_HASH: "31543c09dd5bfd43";
 
 export declare const MODEL_VERSION: string;
 
 export declare const PREPRINT_DOI: string;
 
 export declare const DEFAULT_CONSTANTS: {
-  readonly hash: "d775d3f4937f4b9c";
+  readonly hash: "31543c09dd5bfd43";
   readonly additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": number;
@@ -83,9 +83,6 @@ export declare const DEFAULT_CONSTANTS: {
   };
   readonly deepTime: {
     "alpha1PerMa": number;
-    "alphaGiaRateJ2000PerYr": number;
-    "alphaGiaRelaxationKyr": number;
-    "j2RateJ2000PerYr": number;
     "dtStackTaperFullHalfwidthYr": number;
     "dtStackTaperTotalHalfwidthYr": number;
     "iceInventory": {
@@ -116,10 +113,6 @@ export declare const DEFAULT_CONSTANTS: {
     "earthInclinationRate_arcsecPerCentury": number;
     "sunTilt": number;
   };
-  readonly giaCoxChaoPeltier: {
-    "dJ2DtPerYr": number;
-    "j2ToAlphaFactor": number;
-  };
   readonly giaIceInventory: {
     "lgmSeaLevelDropM": number;
     "presentIceSeaLevelM": number;
@@ -128,6 +121,29 @@ export declare const DEFAULT_CONSTANTS: {
     "nhGlaciationWidthMyr": number;
     "eotMa": number;
     "eotWidthMyr": number;
+  };
+  readonly giaLoadPhysics: {
+    "loadResponse": {
+      "loveNumberElasticK2": number;
+      "loveNumberFluidK2": number;
+      "seaWaterDensityKgM3": number;
+      "oceanAreaM2": number;
+      "iceMeanP2": number;
+      "iceMeanP2Band": [number, number];
+      "oceanMeanP2": number;
+      "fastModeTau1Kyr": number;
+      "holoceneLoadPlateauStartKyr": number;
+      "lgmWindowKyr": [number, number];
+    };
+    "referees": {
+      "glacialPeakAmplitudeRel": number;
+      "glacialPeakAmplitudeRelBand": [number, number];
+      "giaOnlyJ2RateJ2000PerYr": number;
+      "giaOnlyJ2RateJ2000PerYrBand": [number, number];
+    };
+    "solarTide": {
+      "shareOfBrakingTorque": number;
+    };
   };
   readonly moonMeeus: {
     "elpW1T2Decomposition_arcsecPerCy2": {
@@ -473,6 +489,15 @@ export declare const REFERENCE_DATA: {
     "sunSpeed": number;
     "greatattractorDistance": number;
     "milkywaySpeed": number;
+  };
+  readonly giaCoxChaoPeltier: {
+    "dJ2DtPerYr": number;
+    "j2ToAlphaFactor": number;
+  };
+  readonly giaModernMelt: {
+    "j2RateJ2000PerYr": number;
+    "j2RateJ2000PerYrSigma": number;
+    "glacierMeltMmPerYr": number;
   };
   readonly jplEclipticInclinationTrends: {
     "mercury": number;

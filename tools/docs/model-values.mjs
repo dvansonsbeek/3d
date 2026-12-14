@@ -1315,11 +1315,13 @@ export const VALUES = {
     const dl = () => { if (!dlod) dlod = dtl().dLodDtDecompositionAtAge(-5e-7); return dlod; };
     const signed2 = (v) => fmtSignedPct(v, 2);
     return {
-      dLodDtTidalJ2000:      { get: () => dl().tidal, render: signed2, unit: 'ms/cy', note: 'Moon-recession tidal baseline (Farhat 2022 / LLR α₁)' },
-      dLodDtGiaJ2000:        { get: () => dl().gia, render: signed2, unit: 'ms/cy', note: 'GIA channel (L1-orbital α(t))' },
+      dLodDtTidalJ2000:      { get: () => dl().tidal, render: signed2, unit: 'ms/cy', note: 'Moon-recession tidal baseline (Farhat 2022 / LLR α₁) — the lunar tide alone' },
+      dLodDtSolarJ2000:      { get: () => dl().solar, render: signed2, unit: 'ms/cy', note: 'the solar tide\'s angular-momentum transfer — the cited share of the braking torque on the lunar torque\'s J2000 value (plan 69)' },
+      dLodDtGiaJ2000:        { get: () => dl().gia, render: signed2, unit: 'ms/cy', note: 'the GIA channel from load physics: the solid Earth\'s relaxation after the last deglaciation, the slow mode solved on the GIA-only present rate (plan 69)' },
+      dLodDtMeltJ2000:       { get: () => 86400e3 * (2 / 3) * phys.REFERENCE_DATA.giaModernMelt.j2RateJ2000PerYr / astro.physicalConstants.earthMoiFactorJ2000 * 100, render: signed2, unit: 'ms/cy', note: 'CITATION, not in the model\'s budget: the 20th-century glacier melt\'s J̇₂ (Mitrovica et al. 2015, +2.0 × 10⁻¹¹ /yr) through the degree-2 identity — the channel\'s J2000 rates are pre-industrial' },
       dLodDtAllCyclesJ2000:  { get: () => dl().stack, render: signed2, unit: 'ms/cy', note: 'Σ d/dt of the 4-flag stack' },
       dLodDtResonatorJ2000:  { get: () => dl().resonator, render: signed2, unit: 'ms/cy', note: 'Core-mantle swing (analytic rate)' },
-      dLodDtNetSecularJ2000: { get: () => dl().net_L2, render: signed2, unit: 'ms/cy', note: 'tidal + GIA ≈ IERS +1.75' },
+      dLodDtNetSecularJ2000: { get: () => dl().net_L2, render: signed2, unit: 'ms/cy', note: 'lunar + solar + GIA — the pre-industrial secular rate, against the eclipse era\'s +1.78 ± 0.03 (Stephenson, Morrison & Hohenkerk 2016) and IERS +1.75' },
       dLodDtNetL3J2000:      { get: () => dl().net_L3, render: signed2, unit: 'ms/cy' },
       dLodDtNetFullJ2000:    { get: () => dl().net_L4, render: signed2, unit: 'ms/cy', note: 'the shipped Layer-4 observable rate' },
       iersObservedDLodDt: {
@@ -1490,29 +1492,44 @@ export const VALUES = {
     };
   })(),
 
-  // ── GIA α(t) constants + audit-26 + Babylon −135 (11-2s) ────────────────
-  // alphaJ2000 from astro physicalConstants; the calibrated scale LIVE from
-  // the engine (deep-time.js ALPHA_CLIMATE_SCALE — reaching the website
-  // through @essrt/model-values); Cox & Chao dJ2/dt and the
-  // Peltier factor from the new giaCoxChaoPeltier citation block, with
-  // dAlphaDtJ2000 DERIVED (= dJ2Dt / factor) so the calibration identity
-  // auto-holds. The audit-26 verdict counts and the Babylon −135 case study
-  // are campaign measurements — recorded in eclipse-audit-summary.json's
-  // audit26/babylon135 sections (same maintenance note + planned generator),
-  // with the alignment/scan-reach/total rollups derived.
+  // ── The GIA channel from load physics (plan 69) + audit-26 + Babylon −135 (11-2s) ────────────────
+  // alphaJ2000 from astro physicalConstants; the channel's solved slow mode, its scales
+  // and its readings LIVE from the engine (deep-time.js alphaGia — reaching the website
+  // through @essrt/model-values); the inputs from public/input/gia-load-physics.json
+  // through DEFAULT_CONSTANTS.giaLoadPhysics; Cox & Chao's observed dJ2/dt stays a
+  // citation (the channel's own J2000 rate is a prediction beside it). The audit-26
+  // verdict counts and the Babylon −135 case study are campaign measurements —
+  // recorded in eclipse-audit-summary.json's audit26/babylon135 sections (same
+  // maintenance note + planned generator), with the alignment/scan-reach/total rollups derived.
   ...(() => {
     const ecl = rd('data/eclipse-audit-summary.json');
     const a26 = ecl.audit26, b135 = ecl.babylon135;
     const alignment = () => a26.confirmed + a26.offPeak;
     const scanReach = () => alignment() + a26.regional + a26.dtRegional;
+    const gia = () => dtl().alphaGia;
+    const lp = () => phys.DEFAULT_CONSTANTS.giaLoadPhysics;
+    const alpha0 = astro.physicalConstants.earthMoiFactorJ2000;
+    const dayMsPerRel = () => 86400e3 * gia().alphaPerDeltaJ2Rel / alpha0;   // ms of day per unit of δJ₂/J₂₀
     return {
-      alphaJ2000:         { get: () => astro.physicalConstants.earthMoiFactorJ2000, render: (v) => String(v), note: 'IERS Conventions 2010 Earth moment-of-inertia factor' },
-      alphaClimateScale:  { get: () => dtl().ALPHA_CLIMATE_SCALE, render: (v) => fmtSci(v, 2), unit: 'per ‰', note: 'the GIA channel coupling k — DERIVED at runtime so dα/dt(J2000) matches Cox & Chao on the lagged L1; live from the engine' },
-      alphaGiaRelaxationKyr: { get: () => phys.DEFAULT_CONSTANTS.deepTime.alphaGiaRelaxationKyr, render: (v) => String(v), unit: 'kyr', note: 'the mantle relaxation time τ of the GIA channel — MEASURED against the historical ΔT record through the joint fitter (optimum 5–6 kyr; the degree-2 Maxwell estimate 4–6 kyr)' },
-      alphaGiaRateJ2000:  { get: () => phys.DEFAULT_CONSTANTS.deepTime.alphaGiaRateJ2000PerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the dα/dt(J2000) the channel is anchored on — Cox & Chao dJ₂/dt ÷ the Peltier factor, DERIVED into the assembled deepTime block' },
-      dAlphaDtJ2000:      { get: () => astro.giaCoxChaoPeltier.dJ2DtPerYr / astro.giaCoxChaoPeltier.j2ToAlphaFactor, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'DERIVED: dJ₂/dt ÷ Peltier factor, so the identity auto-holds' },
-      coxChaoDJ2Dt:       { get: () => astro.giaCoxChaoPeltier.dJ2DtPerYr, render: (v) => fmtSci(v, 1), unit: '/yr', note: 'Cox & Chao 2002 satellite gravimetry — citation' },
-      giaJ2ToAlphaFactor: { get: () => astro.giaCoxChaoPeltier.j2ToAlphaFactor, render: (v) => Number(v).toFixed(1), note: 'Peltier ICE-6G LOD-coupling axisymmetric-GIA factor — citation' },
+      alphaJ2000:         { get: () => alpha0, render: (v) => String(v), note: 'IERS Conventions 2010 Earth moment-of-inertia factor' },
+      giaLoveNumberElasticK2: { get: () => lp().loadResponse.loveNumberElasticK2, render: (v) => String(v), note: 'the degree-2 elastic load Love number — Farhat, Laskar & Boué 2022 (the channel\'s input)' },
+      giaLoveNumberFluidK2:   { get: () => lp().loadResponse.loveNumberFluidK2, render: (v) => String(v), note: 'the degree-2 fluid load Love number — Farhat, Laskar & Boué 2022 (the channel\'s input)' },
+      giaIceMeanP2:           { get: () => lp().loadResponse.iceMeanP2, render: (v) => Number(v).toFixed(2), note: 'the ice sheets\' mean degree-2 weight, the band [0.60, 0.80] — the band table\'s, no open regional LGM split (flagged)' },
+      giaFastModeTau1Kyr:     { get: () => lp().loadResponse.fastModeTau1Kyr, render: (v) => String(v), unit: 'kyr', note: 'the fast relaxation mode — a model choice (plan 67 A\'s one-mode root)' },
+      giaSlowModeTau2Kyr:     { get: () => gia().solved.tau2Kyr, render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the slow relaxation mode\'s time — SOLVED at construction on the glacial-peak amplitude (Farhat 2022) and the GIA-only present rate; live from the engine' },
+      giaSlowModeShare:       { get: () => gia().solved.f, render: (v) => Number(v).toFixed(3), note: 'the slow mode\'s share of the viscous compensation — solved with τ₂; live from the engine' },
+      giaRigidResponsePerMetre: { get: () => gia().solved.cPerMetre, render: (v) => fmtSci(v, 3), unit: 'per m', note: 'δJ₂/J₂₀ per metre of sea-level equivalent on the rigid Earth, from the cited geometry' },
+      giaMetresPerPermil:     { get: () => gia().solved.metresPerPermil, render: (v) => Number(v).toFixed(1), unit: 'm/‰', note: 'the sea-level stack on LR04 over 0–800 ka — the record\'s own line (plan 26 measured ~67), fitted at construction' },
+      giaHolocenePlateauKyr:  { get: () => lp().loadResponse.holoceneLoadPlateauStartKyr, render: (v) => String(v), unit: 'ka', note: 'the ice load held from this age to J2000 — Lambeck et al. 2014 (≤ 1 m since 4.2 ka)' },
+      giaGlacialPeakInputPct: { get: () => lp().referees.glacialPeakAmplitudeRel * 100, render: (v) => Number(v).toFixed(2), unit: '%', note: 'δJ₂/J₂ at the glacial maxima relative to present — Farhat 2022, the amplitude the slow mode is solved on (band −0.30 … −0.11 %)' },
+      giaOnlyJ2RateInputPerYr: { get: () => lp().referees.giaOnlyJ2RateJ2000PerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the GIA-only present J̇₂ the slow mode is solved on — the middle of Mitrovica 2015 … Ghelichkhan 2020 (band −3.4 … −5.5 × 10⁻¹¹)' },
+      giaJ2RateJ2000PerYr:    { get: () => gia().budget.j2RateJ2000PerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the channel\'s own J̇₂ at J2000 — the record\'s side (the plateau): the solved viscous rate, a prediction against the observed satellite rate' },
+      giaLastInterglacialPct: { get: () => gia().readings.lastInterglacialRel * 100, render: (v) => Number(v).toFixed(3), unit: '%', note: 'δJ₂/J₂ at the last interglacial (123 ka) relative to present — against Farhat 2022\'s +0.10 %: the RECORDED FINDING (the form under-reads the Eemian, ~0.35×)' },
+      giaMean3MyrPct:         { get: () => gia().readings.mean3MyrRel * 100, render: (v) => Number(v).toFixed(4), unit: '%', note: 'the mean δJ₂/J₂ over the last 3 Myr — inside Farhat 2022\'s [−0.031, −0.055] %, Lourens 2001\'s sign' },
+      giaDaySwingLast800KyrMs: { get: () => dayMsPerRel() * (gia().readings.last800KyrMaxRel - gia().readings.last800KyrMinRel), render: (v) => Number(v).toFixed(0), unit: 'ms', note: 'the peak-to-peak swing of the day length from the GIA channel over the last 800 kyr (the glacial cycle in the day), on the degree-2 identity' },
+      giaForecastScenario:    { get: () => gia().forecastScenarioId, render: (v) => String(v), note: 'the CO₂ scenario the channel\'s forecast runs on (public/input/co2-scenarios.json drawn)' },
+      solarTideTorqueShare:   { get: () => dtl().solarTorque.shareOfBrakingTorque, render: (v) => Number(v).toFixed(2), note: 'the solar tide\'s share of the braking torque the chain carries over the record domain (gia-load-physics.json solarTide)' },
+      coxChaoDJ2Dt:       { get: () => astro.giaCoxChaoPeltier.dJ2DtPerYr, render: (v) => fmtSci(v, 1), unit: '/yr', note: 'Cox & Chao 2002 satellite gravimetry — citation (the observed total, melt included)' },
       solarAudit26Confirmed:  { get: () => a26.confirmed, render: (v) => thousands(v) },
       solarAudit26OffPeak:    { get: () => a26.offPeak, render: (v) => thousands(v) },
       solarAudit26Regional:   { get: () => a26.regional, render: (v) => thousands(v) },
@@ -3612,7 +3629,7 @@ export const VALUES = {
     /** The node family's recurrence the formula names Saros today (ONE home: TODAYS_RECURRENCE_NAMES). @returns {any} */
     const eclipseSaros = (() => { /** @type {any} */ let r; return () => { if (!r) { const m = physModel(); const rec = m.eclipse.formula.recurrencesAt(/** @type {number} */ (m.time.positionYearToJDTT(2000))); r = rec && rec.node.find((/** @type {any} */ x) => /saros/i.test(String(x.name || ''))); if (!r) throw new Error('the Saros is not among the node recurrences at J2000'); } return r; }; })();
     /** The early recession scenario on tools/lib's readers (the Node gates' instrument; the browser builds the same on the chain's). @returns {any} */
-    const earlyRecession = (() => { /** @type {any} */ let er; return () => { if (!er) { const d = dtl(), P = d.EPOCH_PARAMS; const { createEarlyRecession } = require(join(ROOT, 'packages', 'physics', 'src', 'moon', 'early-recession.cjs')); er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: phys.DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: P.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: d.iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: d.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: d.iEarthAtAge } }); } return er; }; })();
+    const earlyRecession = (() => { /** @type {any} */ let er; return () => { if (!er) { const d = dtl(), P = d.EPOCH_PARAMS; const { createEarlyRecession } = require(join(ROOT, 'packages', 'physics', 'src', 'moon', 'early-recession.cjs')); er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: phys.DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: d.solarTorque.lEmDeepPastKgm2S, earthMomentOfInertiaKgM2: d.iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: d.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: d.iEarthAtAge } }); } return er; }; })();
     const lockLodSeconds = () => {
       const p = P();
       return 2 * Math.PI * Math.sqrt(p.moonLockDistanceM ** 3 / p.gmEarthMoonM3S2);
@@ -4002,16 +4019,8 @@ export const VALUES = {
         o.t7LagHalfHeightHiPostMpt = { get: () => t7().results['post-mpt'].robustness.lag_profile_a.half_height_range_kyr[1], render: (v) => Number(v).toFixed(0), unit: 'kyr', note: 'T7: upper end of the lag profile\'s half-height range, post-MPT' };
         o.t7Local30kR2Free = { get: () => t7().results['post-mpt'].robustness.local_fidelity_normalised['0_30'].r2_free, render: f2, note: 'T7: free-phase fit\'s local R² over 0–30 kyr (inside its window) — the hindcast α(t) feels' };
         o.t7Local30kR2Fixed = { get: () => t7().results['post-mpt'].robustness.local_fidelity_normalised['0_30'].r2_fixed_a, render: f2, note: 'T7: fixed-phase model\'s local R² over 0–30 kyr' };
-        o.t7DeltaTShift2700 = { get: () => t7().alpha_consequence.delta_t_shift_seconds_fixed_minus_shipped['2700'], render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(0), unit: 's', note: 'T7: historical ΔT shift at 2700 BP if α(t) rode the fixed-phase forcing instead of the shipped L1 (before any stack refit)' };
-        o.t7AlphaPeakKyrShipped = { get: () => t7().alpha_consequence.alpha_peak_kyr_bp.shipped, render: (v) => Number(v).toFixed(1), unit: 'kyr BP', note: 'T7: α(t) peak on the shipped lagged L1' };
-        o.t7AlphaPeakKyrFixed = { get: () => t7().alpha_consequence.alpha_peak_kyr_bp.fixed, render: (v) => Number(v).toFixed(1), unit: 'kyr BP', note: 'T7: α(t) peak on the fixed-phase forcing' };
-        // T7 / WP2 — the ΔT joint fitter (report mode) with α(t) on three ice-history proxies (data/t7-alpha-proxy-dt-fit.json)
-        const t7p = () => rd('data/t7-alpha-proxy-dt-fit.json');
-        for (const [key, p] of [['Shipped', 'shipped'], ['Fixed', 'fixed'], ['Lr04', 'lr04']]) {
-          o[`t7AlphaProxy${key}EspenakRms`] = { get: () => t7p().results[p].espenakRmsS, render: f2, unit: 's', note: `T7/WP2: ΔT stack refit with α(t) on the ${p} ice proxy — Espenak RMS (1650–2010 canon)` };
-          o[`t7AlphaProxy${key}FullRms`] = { get: () => t7p().results[p].fullRmsS, render: f2, unit: 's', note: `T7/WP2: ΔT stack refit with α(t) on the ${p} ice proxy — full-window RMS (Stephenson −720..2017)` };
-        }
-        o.t7AlphaProxyHookParityFull = { get: () => t7p().verdict.hook_parity_shipped_minus_baseline_s.full, render: f2, unit: 's', note: 'T7/WP2: the table hook\'s parity — shipped proxy through the hook minus the unpatched fitter, full-window RMS' };
+        // (the T7/WP2 proxy comparison through the ΔT joint fitter and the α-consequence rows measured the retired
+        // lagged-proxy channel and left with it — plan 69, doc 109 §23.3)
         return o;
       })(),
       // The ECS family (scripts/climate_ecs_*.py on the shipped physical lines; doc 97 is archived).

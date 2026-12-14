@@ -120,32 +120,28 @@ resolution cannot.
 ### The load-bearing addition: α(t) as a time-varying quantity
 
 Earth's polar moment coefficient α (= C / (M · R²)) is no longer
-treated as a strict constant. It evolves as the LAGGED response of the
-solid Earth to the ice history the climate formula's L1 layer proxies
-(Milankovitch orbital forcing → ice sheets → mantle relaxation → J₂/α →
-LOD): α(t) = α₀ − k·[L1(t) − ⟨L1⟩_τ(t)], with the coupling k DERIVED at
-runtime from independent satellite gravimetry (Cox & Chao 2002 dJ₂/dt =
-−2.7e-11/yr, J₂→α factor 2.0, so dα/dt at J2000 = −1.35e-11/yr) and the
-relaxation time τ = <!--v:alphaGiaRelaxationKyr-->6<!--/v--> kyr measured
-against the historical ΔT record (plan 06 D7; the rheology estimate below
-gives 4–6 kyr). No parameters are fitted to the eclipse data. Detailed in
-[§ The α(t) physics](#the-αt-physics) below.
+treated as a strict constant. It evolves as the solid Earth's two-mode
+degree-2 response to the ice LOAD (plan 69; Milankovitch orbital forcing →
+ice sheets → the viscoelastic relaxation of the mantle → J₂ → α → LOD): the
+oblateness δJ₂(t)/J₂₀ = c·[(1 + k_e)·L(t) + (k_f − k_e)·((1 − f)·(L ∗ h_τ₁) +
+f·(L ∗ h_τ₂))] on the cited load Love numbers, L the ice above present in
+metres of sea-level equivalent from the records (and the fitted ice response
+ahead of J2000), the fast mode τ₁ = 1 kyr, the slow mode's share f =
+<!--v:giaSlowModeShare-->0.396<!--/v--> and time τ₂ =
+<!--v:giaSlowModeTau2Kyr-->12.2<!--/v--> kyr SOLVED at construction on
+the cited glacial-peak amplitude (Farhat 2022) and the GIA-only present
+rate; α = α₀ + (2/3)·ΔJ₂ by the degree-2 identity. No parameters are
+fitted to the eclipse data. Detailed in [§ The α(t) physics](#the-αt-physics)
+below (the retired lagged-proxy form: doc 109 §23.3).
 
-The ice-history proxy is the climate formula's in-window DESCRIPTION of
-LR04 — deliberately, and measured (doc 92 §2 T7 and its WP2 follow-up,
-`tools/explore/t7-alpha-proxy-dt-fit.cjs`, report mode): the ΔT joint
-fitter refit with α(t) on the shipped L1 reads Espenak RMS
-<!--v:t7AlphaProxyShippedEspenakRms-->13.46<!--/v--> s / full-window
-<!--v:t7AlphaProxyShippedFullRms-->28.87<!--/v--> s, on the T7
-fixed-phase forcing (the model's own e, ε, e·sin ϖ with a climate lag —
-the model's PREDICTION of the record) <!--v:t7AlphaProxyFixedEspenakRms-->14.47<!--/v--> /
-<!--v:t7AlphaProxyFixedFullRms-->38.77<!--/v--> s, and on the LR04 record
-itself <!--v:t7AlphaProxyLr04EspenakRms-->37.46<!--/v--> /
-<!--v:t7AlphaProxyLr04FullRms-->64.38<!--/v--> s (its J2000 slope is
-unresolved at 1-kyr sampling). What α(t) with a 6-kyr memory needs is the
-closest hindcast of the ACTUAL recent ice history, and inside the record
-window that is the description, not the prediction; the pre-registered
-rule (best eclipse-era ΔT after refit; tie → shipped) keeps it here.
+The ice history the channel responds to is the RECORD itself (plan 69): the
+sea-level stack to 800 ka and LR04 beyond it, in metres of sea-level
+equivalent, held at the Holocene plateau to J2000; ahead of J2000 the fitted
+ice response on the model's own forcing with the CO₂ state (plan 68; the
+form's one home `climate/ice-response.cjs`). The earlier comparison of
+three ice proxies through the ΔT joint fitter (plan 06 §9 item 12's WP2)
+measured the retired lagged-proxy channel and left with it (doc 109 §23.3;
+doc 111 §1.59).
 
 ---
 

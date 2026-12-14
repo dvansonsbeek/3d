@@ -85,7 +85,7 @@ behind fail-proven gates. None is a free parameter:
 | Precession anchor p₀ | cited input | <!--v:axialPrecExact-->25,771.58<!--/v--> yr | 1,296,000 / p_A with p_A the IAU 2006 general precession in longitude, 50.28796195 ″/yr (`generalPrecessionJ2000_arcsecPerYr`; plan 09). The deep-time rate composes ψ̇(t) = [ω(t)/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M(t))³·R(t)] × cos ε̄(t)/cos ε̄(0), R(t) the Laplace-plane regime factor (1 at J2000; ONE home `earth/precession-composed`) |
 | Solar torque share f_S | derived at runtime | <!--v:earthPrecSolarShareJ2000Pct-->31.6<!--/v--> % | GM☉, the lunar constants and the J2000 obliquity (`precession-composed` `computeSolarTorqueShare`) |
 | Lunar recession history | CITED INPUT + the LLR slope, paleo-TESTED | `data/astrogeo22-earth-moon.json` (the shape), `alpha1PerMa` (the J2000 slope) | plan 12 option A: the Earth–Moon distance history is Farhat, Auclair-Desrotour, Boué & Laskar 2022's published solution (the AstroGeo22 ephemeris, 0–4,429 Ma), read as the ratio a(t)/a(0) on the model's observed J2000 distance; the J2000 slope is the LLR rate <!--v:modernLLRRecessionCmYr-->3.82<!--/v--> cm/yr (Dickey 1994 / Chapront 2002, cited). Nothing is fitted to the rock record: the 45-anchor paleo gate tests the derived day length, distance and precession on it, every band naming its cause |
-| GIA channel | k derived, τ measured | τ = <!--v:alphaGiaRelaxationKyr-->6<!--/v--> kyr | the polar moment's lagged response to the climate formula's L1 ice proxy: k derived at runtime from the Cox & Chao 2002 dJ₂/dt; τ measured against the historical ΔT record through the joint fitter (plan 06 D7) |
+| GIA channel | the load response, the slow mode solved | τ₂ = <!--v:giaSlowModeTau2Kyr-->12.2<!--/v--> kyr, f = <!--v:giaSlowModeShare-->0.396<!--/v--> | the solid Earth's two-mode response to the ice load (plan 69; `public/input/gia-load-physics.json`): the fast mode 1 kyr, the slow mode's share and time SOLVED at construction on the cited glacial-peak amplitude (Farhat 2022) and the GIA-only present rate; α from J₂ by the degree-2 identity |
 | Oblateness of date | cited + derived | dJ₂/dt = <!--v:j2RateJ2000Per1e11Yr-->−2.7<!--/v--> ×10⁻¹¹ /yr (`j2RateJ2000PerYr`), J₂ = `earthJ2` | the OBSERVED satellite rate (Cox & Chao 2002) scales the GIA channel's second observable, J₂(t)/J₂₀ (`climate/l1-orbital` `j2RatioAt`) — the precession rate is proportional to the dynamical ellipticity, so the spin integration multiplies it into the rate of date. Stored as its own input: the precession side is anchored on the observation, independent of the J₂→α conversion of the length-of-day side |
 | Solar torque of date | derived at runtime | 1 + f_S·([(1 − e²)/(1 − e₀²)]^(−3/2) − 1) | the solar share's own (1 − e²)^(−3/2) evaluated at the one-source eccentricity of date (`earth/deep-orbital-history`); +<!--v:precOfDateSolarTorqueMeanLastMyrPct-->0.032<!--/v--> % on the million-year mean |
 | Solar mass loss | cited | luminosity/c² + wind | published constants (`deriveEpochParams`) — the Driver-2 stretch of every heliocentric period; the μ(t) the two-expansions consistency leg tests |
@@ -130,10 +130,12 @@ About → Model Identity) are the shipped `data/` fits that
 `tools/constants/generate.mjs` embeds: the ΔT stack (`DT_STACK`), the
 core-mantle resonator (`DT_RESONATOR`) and the climate formula
 (`CLIMATE_FORMULA_COEFFS`); beside them sit the literature Meeus lunar term
-tables. The GIA τ is
-the banked fitted record `data/deep-time-fitted.json` (the distance history
+tables. The GIA channel's load physics is its own cited input file,
+`public/input/gia-load-physics.json` (plan 69: the Love numbers, the
+geometry, the two referee quantities the slow mode is solved on, the solar
+share); the distance history
 is the cited input above; the deep-time block of the constants is ASSEMBLED
-from it, from astro-reference's LLR α₁ and Cox & Chao block, and from the ΔT
+from astro-reference's LLR α₁, the ice inventory and the ΔT
 stack's own `shipped_taper` — one home per leaf, under the constants hash).
 Every fit is fitter-owned, provenance-tracked, and behind fail-proven gates
 (the ΔT pair carries an inputs block and a re-close is a by-hand decision;

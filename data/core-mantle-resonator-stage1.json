@@ -186,11 +186,11 @@
       "kick_coefficients_s": [
         {
           "cos": 0,
-          "sin": 621.8495416597686
+          "sin": 773.3350000000002
         },
         {
           "cos": 0,
-          "sin": 1.0180471275966858
+          "sin": -179.324
         }
       ],
       "T0_lattice_n": 685,
@@ -207,9 +207,9 @@
           "retired": "RETIRED (2026-09): shipped at amplitude 0 — measured to buy nothing once the GIA channel became the lagged response (kicks-only 11.89 / 21.04 s vs all three 12.04 / 21.34 s); dn/phase kept as the convention for the diagnostic column (DT_RESONATOR_COMPONENTS)."
         }
       ],
-      "rms_s": 21.427063090028014,
-      "raw_at_j2000_s": -83.27896534937486,
-      "lod_raw_at_j2000_s_per_day": 0.0004960177776274252,
+      "rms_s": 158.11232613531467,
+      "raw_at_j2000_s": -190.93356760096663,
+      "lod_raw_at_j2000_s_per_day": 0.0002032077033054968,
       "deep_time_checks_s": {
         "900": -245.8439379884609,
         "2000": -82.32559425279462,
@@ -309,13 +309,16 @@
     "generator": "DT_CORRECTIONS_DISABLED=1 node tools/fit/dt-corrections-fit.js --joint --write <a FIT — re-close by hand, then npm run regen:cascade --run>",
     "files": {
       "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
-      "data/deep-time-fitted.json": "sha256-content:d9c63d5a23375762aa38543e47cd0ef47cc740da984c3996a536341c8e5d3dc1",
-      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:27825227379bc913960fc1423ad4cc2b647253e864a4860674edbfa21cd8d0d1",
-      "packages/physics/src/climate/l1-orbital.cjs": "sha256-tokens:9245ff9cd9b2ace3c93fd1750a64157752056ec4a9a3085316da525c6894b344",
+      "data/ice-response-fit.json": "sha256-content:95eb5c0480670d8efbf2b8eab8b805c83f9661865a496d0778875ff78c6a6828",
+      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:af1138ef10146512f584c8fbd318a3a2e1a2c6c894d64daa1118ff7310e95b75",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:377e72770229b55c77ad6a2b8112ebefd8629dc2f6ba822a157dd2814c1829c4",
+      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:e0b49a054c9e0b70672c6cae9788d2e0e80aa97c4611dbb6700899fbd2e36c8f",
+      "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
+      "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:e517e320c0a2f1afc3ccbde0f84241f1454a0a0abff7ee0284292f1baf988628",
       "packages/physics/src/constants/units.cjs": "sha256-tokens:9c637ce8369837337da7789b612edd2d3bed575b3c7b61377c4a46b8128c20f7",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
-      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:033526137cef1ab229d85514cd82e01134164b33c5451c42eeaf7c01317ca537",
-      "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:f9be612fad167385eaa61ab77ba6d6ce571f8015d7302efb67346aa2330f85a3",
+      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:21d2952207de1eaeed8a4cf5373e508cf839f203d3f0089539e6699a56c86c5b",
+      "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
       "packages/physics/src/deltat/moon-distance-history.cjs": "sha256-tokens:33140f38ca9ba15ff1a28b4f5d30a714d419c050ae1cc07034b847ef24a5399b",
       "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
       "packages/physics/src/earth/mean-obliquity-history.cjs": "sha256-tokens:3f953f52855b3a555bbd8503b49f6c4c1f0e01b9289c7798eac9534e0d38ba74",
@@ -323,10 +326,11 @@
       "packages/physics/src/time/calendar.cjs": "sha256-tokens:1ae31eee4223f8523edde0916a820a969e591cbbccd1b9e7ec13c69e5b6d4d36",
       "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
       "public/input/climate-formula-coefficients.json": "sha256-content:3f38ec61c9ed682d89cf756036fd57b91e605e98a2cdf0dc1dbec8c93a9bb8a9",
+      "public/input/gia-load-physics.json": "sha256-content:b2683672d07839c159bcb50b990ee08bc5980fa14fb4502a809c2809fafaf1d8",
       "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
       "tools/fit/dt-corrections-fit.js": "sha256-tokens:49330ba4c80f78e3bd2bc922b598f2a9cea0b597b80dda04085e98a7568c44a0",
-      "tools/lib/constants.js": "sha256-tokens:6945c3ced8f2a1de08796399ab77cc9bdc83ee828c0390dad7617dde3336a3f6",
-      "tools/lib/deep-time.js": "sha256-tokens:a706aa893d538d1a7735a1f075807fbd3cfde36355931a5abebb2bd6b8f49a52"
+      "tools/lib/constants.js": "sha256-tokens:a1d4f988e31096b24c8cb58d9946bf389bec9535a2bb47b5e5685395713f4df0",
+      "tools/lib/deep-time.js": "sha256-tokens:219152b7c3a6c836bbadd29f4c19681e6f6a5d889b0e91d03d528d2cc7f26d40"
     }
   }
 }

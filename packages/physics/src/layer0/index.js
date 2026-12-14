@@ -61,17 +61,21 @@
  * @param {{params: EpochParams, alphaAtAgeMa: (tMa: number) => number,
  *   moonDistanceMetresAtAge: (tMa: number) => number|null,
  *   meanObliquityCosRatioAtAge?: (tMa: number) => number|null,
- *   lunarRegimeFactorAtAge?: (tMa: number) => number|null}} deps —
+ *   lunarRegimeFactorAtAge?: (tMa: number) => number|null,
+ *   lEmAtAgeKgm2S?: (tMa: number) => number}} deps —
  *   moonDistanceMetresAtAge is the engine's cited distance history
  *   (deltat/moon-distance-history: Farhat et al. 2022 as a shape on the
  *   J2000 anchor — the cited input);
  *   meanObliquityCosRatioAtAge the cited mean obliquity's cos ε̄(t)/cos ε̄(0)
  *   (earth/mean-obliquity-history) — OPTIONAL, absent → 1;
  *   lunarRegimeFactorAtAge the Laplace-plane regime factor R(t) on the
- *   composed law's lunar term (earth/laplace-plane) — OPTIONAL, absent → 1.
+ *   composed law's lunar term (earth/laplace-plane) — OPTIONAL, absent → 1;
+ *   lEmAtAgeKgm2S the Earth–Moon angular momentum OF DATE (the chain's solar
+ *   tide transfer, plan 69) — OPTIONAL, absent → the J2000 constant
+ *   (conservation), bit-identical.
  * @returns {EpochPrimitives}
  */
-export const createEpochPrimitives = ({ params: p, alphaAtAgeMa, moonDistanceMetresAtAge, meanObliquityCosRatioAtAge, lunarRegimeFactorAtAge }) => {
+export const createEpochPrimitives = ({ params: p, alphaAtAgeMa, moonDistanceMetresAtAge, meanObliquityCosRatioAtAge, lunarRegimeFactorAtAge, lEmAtAgeKgm2S }) => {
   /**
    * Years before the epoch, in Ma. The ONE place this conversion lives.
    * @param {number} year
@@ -103,8 +107,11 @@ export const createEpochPrimitives = ({ params: p, alphaAtAgeMa, moonDistanceMet
   const lunarRegimeFactorCore = (t) => (lunarRegimeFactorAtAge ? lunarRegimeFactorAtAge(t) : 1);
 
   /**
-   * Length of day from angular-momentum conservation: as the Moon recedes it
-   * takes orbital angular momentum and Earth's spin slows to compensate.
+   * Length of day from the angular-momentum budget: as the Moon recedes it
+   * takes orbital angular momentum and Earth's spin slows to compensate; the
+   * system's own momentum is the one of date when the chain supplies it (the
+   * solar tide's transfer over the record domain, plan 69), else the J2000
+   * constant (conservation).
    * @param {number} t age in Ma
    * @returns {number|null} seconds; null past the tidal-lock asymptote or the history's span
    */
@@ -113,7 +120,7 @@ export const createEpochPrimitives = ({ params: p, alphaAtAgeMa, moonDistanceMet
     if (a === null || a <= 0 || a >= p.moonLockDistanceM) return null;
     const iEarth = alphaAtAgeMa(t) * p.earthMassKg * p.earthRadiusM * p.earthRadiusM;
     return (2 * Math.PI * iEarth)
-      / (p.totalAngularMomentumKgM2S
+      / ((lEmAtAgeKgm2S ? lEmAtAgeKgm2S(t) : p.totalAngularMomentumKgM2S)
          - p.moonMassKg * Math.sqrt(p.gmEarthMoonM3S2 * a) * p.moonEccentricityFactor);
   };
 

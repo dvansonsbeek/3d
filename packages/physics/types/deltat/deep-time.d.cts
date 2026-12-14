@@ -81,9 +81,22 @@ export type DeepTimeLodDeps = {
      * - OPTIONAL time-dependent
      * Earth-Moon angular momentum. Absent → the J2000 constant: conservation
      * (measured: conservation on the cited history reproduces Farhat's own LOD
-     * to 0.01 h at 100 Ma, 0.14 h at 2.46 Ga).
+     * to 0.01 h at 100 Ma, 0.14 h at 2.46 Ga). The chain passes the solar tide's
+     * transfer (plan 69): the budget's cited solar share over the record domain.
      */
     lEmAtAgeKgm2S?: ((tMa: number) => number) | undefined;
+    /**
+     * - OPTIONAL the
+     * same momentum's rate in FORWARD time, kg m²/s per year — the LOD rate
+     * decomposition's solar row; absent → 0.
+     */
+    lEmRateKgm2SPerYrAtAge?: ((tMa: number) => number) | undefined;
+    /**
+     * - OPTIONAL dα/dyear of
+     * date, analytic on the channel's own table (at J2000 the record's side);
+     * absent → a ±100-yr central difference on moiFactorAtAge.
+     */
+    moiFactorRateAtAge?: ((tMa: number) => number) | undefined;
     /**
      * -
      * OPTIONAL analytic slope of the distance history (metres per Ma, positive
@@ -144,7 +157,14 @@ export type DeepTimeLodDeps = {
  * @property {(tMa: number) => number} [lEmAtAgeKgm2S] - OPTIONAL time-dependent
  *   Earth-Moon angular momentum. Absent → the J2000 constant: conservation
  *   (measured: conservation on the cited history reproduces Farhat's own LOD
- *   to 0.01 h at 100 Ma, 0.14 h at 2.46 Ga).
+ *   to 0.01 h at 100 Ma, 0.14 h at 2.46 Ga). The chain passes the solar tide's
+ *   transfer (plan 69): the budget's cited solar share over the record domain.
+ * @property {(tMa: number) => number} [lEmRateKgm2SPerYrAtAge] - OPTIONAL the
+ *   same momentum's rate in FORWARD time, kg m²/s per year — the LOD rate
+ *   decomposition's solar row; absent → 0.
+ * @property {(tMa: number) => number} [moiFactorRateAtAge] - OPTIONAL dα/dyear of
+ *   date, analytic on the channel's own table (at J2000 the record's side);
+ *   absent → a ±100-yr central difference on moiFactorAtAge.
  * @property {(tMa: number) => number|null} [moonDistanceSlopeMetresPerMaAtAge] -
  *   OPTIONAL analytic slope of the distance history (metres per Ma, positive
  *   into the past means a growing a... sign as da/dt_Ma); absent → a central
@@ -180,6 +200,7 @@ export function createDeepTimeLod(deps: DeepTimeLodDeps): {
     lodSecondsWithCorrectionsAtAge: (t_Ma: number) => number | null;
     dLodDtDecompositionAtAge: (t_Ma: number) => {
         tidal: number | null;
+        solar: number | null;
         gia: number | null;
         stack: number | null;
         resonator: number | null;

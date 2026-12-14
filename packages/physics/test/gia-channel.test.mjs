@@ -1,0 +1,130 @@
+/**
+ * The GIA channel from load physics (holisticuniverse plan 69; doc 111 §1.59) — contract pins:
+ *   - the anchor is exact: α(2000) ≡ α₀, J₂/J₂₀ ≡ 1, the load at J2000 ≡ 0 (the plateau);
+ *   - the inputs (R-G): the geometry inside its published band, the solve's amplitude input ≡ the referee's
+ *     glacial-peak stage (one number, two homes: the input and the comparison record);
+ *   - the solve: a root, 0 ≤ f ≤ 1, τ₂ inside the scan and not at an edge, the glacial-peak amplitude and the
+ *     GIA-only present rate reproduce their inputs (the two equations the slow mode is solved on);
+ *   - R-amp: the 3-Myr mean inside ×2 of Farhat 2022's band and with Lourens 2001's sign; the last interglacial
+ *     against the referee's +0.10 % is a RECORDED FINDING (0.3× — the form under-reads the Eemian), pinned to its
+ *     recorded band so a move is noticed, never a pass;
+ *   - R-rate: the GIA day-length share at J2000 inside the literature's −1.10 … −0.50 ms/cy;
+ *   - R-budget: lunar + solar + GIA at J2000 within 0.10 ms/cy of the eclipse era's +1.78 ± 0.03;
+ *   - R-fore: the channel's forecast ≡ the fit artifact's forward table (the one-home evaluator, bit-exact), the
+ *     forecast attached to the plateau with zero slope (the J2000 rates stay the record's), the band edges'
+ *     scenarios construct and bracket the drawn one;
+ *   - R-deep: beyond the table the quasi-static response of the cited baseline, in closed form; the solar transfer
+ *     is zero at J2000, grows through the record domain and is HELD beyond it (the torque off, the momentum kept);
+ *     the J2000 day is untouched;
+ *   - the joins are continuous at the record hand-over, the record's end and the forecast's reach; the reads are
+ *     pure in the year.
+ *
+ * ESSRT_GIA_PLANT=1 — the fail-proof: the fluid Love number's sign flipped (+0.98: a load the Earth does not
+ * compensate) — the solve has no physical root and R-budget fails.
+ *
+ *   node packages/physics/test/gia-channel.test.mjs   (exit 1 on fail)
+ */
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+const require = createRequire(join(ROOT, 'package.json'));
+const DT = require(join(ROOT, 'tools/lib/deep-time.js'));
+const { createGiaChannel, DEFAULT_CONSTANTS: C, FITTED_COEFFICIENTS: F, ICE_LOAD_ARTIFACT, FORECAST_ARTIFACT } = await import(join(ROOT, 'packages/physics/src/index.js'));
+const { publishedCurves, lodBudget } = require(join(ROOT, 'packages/reference/src/index.cjs'));
+const FIT = JSON.parse((await import('node:fs')).readFileSync(join(ROOT, 'data/ice-response-fit.json'), 'utf8'));
+const PLANT = process.env.ESSRT_GIA_PLANT === '1';
+
+const LP = C.giaLoadPhysics, REF = lodBudget.LOD_BUDGET_REFEREES, FARHAT = publishedCurves.GIA_FARHAT_2022;
+const ALPHA0 = C.physicalConstants.earthMoiFactorJ2000, J2 = C.physicalConstants.earthJ2;
+const lodMsPerCyFromJ2dot = (/** @type {number} */ j2dotPerYr) => 86400e3 * (2 / 3) * j2dotPerYr / ALPHA0 * 100;
+/** a channel on the shipped inputs with overrides (the band edges, the plant) */
+const build = (/** @type {Record<string, any>} */ over = {}) => createGiaChannel({
+  loadResponse: { ...LP.loadResponse, ...(over.loadResponse || {}) }, referees: LP.referees, iceInventory: C.deepTime.iceInventory,
+  iceLoad: ICE_LOAD_ARTIFACT, forecast: FORECAST_ARTIFACT, iceResponse: F.ICE_RESPONSE,
+  j2J2000: J2, alphaJ2000: ALPHA0, earthMassKg: DT.EPOCH_PARAMS.earthMassKg, iceMeanP2: over.iceMeanP2, forecastScenarioId: over.forecastScenarioId,
+});
+const g = PLANT ? build({ loadResponse: { loveNumberFluidK2: -LP.loadResponse.loveNumberFluidK2 } }) : DT.alphaGia;
+const S = DT.solarTorque;
+
+/** @type {string[]} */
+const failures = [];
+/** @param {string} name @param {boolean} ok @param {string} detail */
+const check = (name, ok, detail) => { console.log(`${ok ? 'PASS' : 'FAIL'} — ${name}${detail ? ' — ' + detail : ''}`); if (!ok) failures.push(`${name}: ${detail}`); };
+const pct = (/** @type {number} */ x) => (x * 100).toFixed(4) + ' %';
+
+// ── the anchor ──
+check('α(2000) ≡ α₀', g.alphaAt(2000) === ALPHA0, `${g.alphaAt(2000)}`);
+check('J₂/J₂₀ ≡ 1 at J2000', g.j2RatioAt(2000) === 1, `${g.j2RatioAt(2000)}`);
+check('the load at J2000 ≡ 0 (the Holocene plateau)', g.loadMetresAt(2000) === 0 && g.loadMetresAt(2000 - LP.loadResponse.holoceneLoadPlateauStartKyr * 1000 + 1) === 0, `${g.loadMetresAt(2000)}`);
+check('the J2000 day untouched by the solar term', S.lEmAtAgeKgm2S(0) === DT.EPOCH_PARAMS.totalAngularMomentumKgM2S && Math.abs(DT.meanLodSecondsAtAge(0) - DT.LOD_NOW_H13_S) < 1e-10, `L_EM(0) ≡ L_EM,0; the day ${DT.meanLodSecondsAtAge(0)} (the Layer-0 round trip's ulp)`);
+
+// ── R-G: the inputs ──
+const [p2lo, p2hi] = LP.loadResponse.iceMeanP2Band;
+check('R-G: ⟨P₂⟩ice inside its band', g.solved.iceMeanP2 >= p2lo && g.solved.iceMeanP2 <= p2hi, `${g.solved.iceMeanP2} in [${p2lo}, ${p2hi}] (the band table's — no open regional LGM split, said so)`);
+check('R-G: the solve\'s amplitude input ≡ the referee stage', Math.abs(LP.referees.glacialPeakAmplitudeRel - FARHAT.stages[0].permil / 1000) < 1e-15, `${LP.referees.glacialPeakAmplitudeRel} vs ${FARHAT.stages[0].permil} ‰`);
+check('R-G: the referee bands bracket the inputs', LP.referees.glacialPeakAmplitudeRelBand[0] <= LP.referees.glacialPeakAmplitudeRel && LP.referees.glacialPeakAmplitudeRel <= LP.referees.glacialPeakAmplitudeRelBand[1] && LP.referees.giaOnlyJ2RateJ2000PerYrBand[0] <= LP.referees.giaOnlyJ2RateJ2000PerYr && LP.referees.giaOnlyJ2RateJ2000PerYr <= LP.referees.giaOnlyJ2RateJ2000PerYrBand[1], '');
+check('the m/‰ line is the record\'s (plan 26 measured ~67)', g.solved.metresPerPermil > 50 && g.solved.metresPerPermil < 85, `${g.solved.metresPerPermil.toFixed(2)} m/‰`);
+
+// ── the solve ──
+const sv = g.solved;
+check('the solve found a root with a physical share', sv.root && sv.f >= 0 && sv.f <= 1, `f ${sv.f.toFixed(4)}, root ${sv.root}`);
+check('τ₂ inside the scan, not at an edge', sv.tau2Kyr > 2.2 && sv.tau2Kyr < 450, `τ₂ ${sv.tau2Kyr.toFixed(2)} kyr`);
+check('the glacial-peak amplitude reproduces its input', Math.abs(sv.glacialPeakRel - LP.referees.glacialPeakAmplitudeRel) < 1e-9, `${pct(sv.glacialPeakRel)} vs ${pct(LP.referees.glacialPeakAmplitudeRel)}`);
+check('the GIA-only present rate reproduces its input', Math.abs(g.budget.giaOnlyJ2RateJ2000PerYr / LP.referees.giaOnlyJ2RateJ2000PerYr - 1) < 1e-6, `${g.budget.giaOnlyJ2RateJ2000PerYr.toExponential(4)} vs ${LP.referees.giaOnlyJ2RateJ2000PerYr}`);
+check('the J2000 rate is the record\'s: the elastic term on the plateau ≈ 0', Math.abs(g.budget.elasticJ2RateJ2000PerYr) < 1e-12, `${g.budget.elasticJ2RateJ2000PerYr.toExponential(3)} /yr`);
+
+// ── R-amp ──
+const r = g.readings;
+const [fLo, fHi] = FARHAT.meanLast3MyrPermil.map((/** @type {number} */ v) => v / 1000);
+check('R-amp: the 3-Myr mean inside ×2 of Farhat 2022\'s band', r.mean3MyrRel <= fHi / 2 && r.mean3MyrRel >= fLo * 2, `${pct(r.mean3MyrRel)} vs [${pct(fLo)}, ${pct(fHi)}]`);
+check('R-amp: the secular mean has Lourens 2001\'s sign', Math.sign(r.mean3MyrRel) === REF.lourens2001.meanLast3MyrSign, `${pct(r.mean3MyrRel)}`);
+const eemianRatio = r.lastInterglacialRel / (FARHAT.stages[1].permil / 1000);
+check('R-amp: the last interglacial — the RECORDED FINDING (0.3× the referee), inside its recorded band', eemianRatio >= 0.25 && eemianRatio <= 0.5, `${pct(r.lastInterglacialRel)} vs ${FARHAT.stages[1].permil} ‰: ${eemianRatio.toFixed(3)}× (outside ×2 of the referee — the form under-reads the Eemian; plan 69 §10)`);
+check('the last-800-kyr extremes carry the referees\' class of amplitude', r.last800KyrMinRel < -0.0009 && r.last800KyrMaxRel > 0, `${pct(r.last800KyrMinRel)} … ${pct(r.last800KyrMaxRel)} — the day swing ${(86400e3 * g.alphaPerDeltaJ2Rel * (r.last800KyrMaxRel - r.last800KyrMinRel) / ALPHA0).toFixed(0)} ms`);
+
+// ── R-rate and R-budget at J2000 (the record's side) ──
+const d = DT.dLodDtDecompositionAtAge(0);
+const [bLo, bHi] = REF.kianiShahvandi2024.giaLodRateLiteratureBandMsPerCy;
+check('R-rate: the GIA share inside the literature band', d.gia >= bLo && d.gia <= bHi, `${d.gia.toFixed(3)} ms/cy in [${bLo}, ${bHi}] (the models' ${REF.kianiShahvandi2024.giaLodRateModelsMsPerCy} ± ${REF.kianiShahvandi2024.giaLodRateModelsSigmaMsPerCy}, the eclipse budget's ${REF.kianiShahvandi2024.giaLodRateEclipseBudgetMsPerCy} ± ${REF.kianiShahvandi2024.giaLodRateEclipseBudgetSigmaMsPerCy})`);
+check('the GIA row IS the channel\'s solved rate through the identity', Math.abs(d.gia - lodMsPerCyFromJ2dot(g.budget.j2RateJ2000PerYr)) < 1e-6, `${d.gia.toFixed(6)} vs ${lodMsPerCyFromJ2dot(g.budget.j2RateJ2000PerYr).toFixed(6)}`);
+const smh = REF.stephensonMorrisonHohenkerk2016;
+check('R-budget: lunar + solar + GIA within 0.10 ms/cy of the eclipse era\'s secular rate', Math.abs(d.net_L2 - smh.secularLodRateMsPerCy) <= 0.10, `${d.tidal.toFixed(3)} + ${d.solar.toFixed(3)} + ${d.gia.toFixed(3)} = ${d.net_L2.toFixed(3)} vs ${smh.secularLodRateMsPerCy} ± ${smh.secularLodRateSigmaMsPerCy} (SMH 2016); IERS ${DT.EPOCH_PARAMS ? '' : ''}`);
+check('the solar row is the cited share of the lunar one', Math.abs(d.solar / d.tidal - S.shareOfBrakingTorque / (1 - S.shareOfBrakingTorque)) < 1e-6, `${d.solar.toFixed(4)} / ${d.tidal.toFixed(4)} = ${(d.solar / d.tidal).toFixed(4)}`);
+
+// ── R-fore ──
+const fw = FIT.forward[g.forecastScenarioId];
+let maxd = 0; for (let i = 0; i < fw.kyrAhead.length; i++) maxd = Math.max(maxd, Math.abs(g.forecastPermilAt(2000 + fw.kyrAhead[i] * 1000) - fw.permil[i]));
+check('R-fore: the channel\'s forecast ≡ the fit artifact\'s forward table', maxd === 0, `max |Δ| ${maxd} ‰ over ${fw.kyrAhead.length} rows (${g.forecastScenarioId})`);
+check('R-fore: the drawn scenario is the input file\'s', g.forecastScenarioId === FORECAST_ARTIFACT.co2.scenarios.drawn, g.forecastScenarioId);
+check('R-fore: the forecast attaches to the plateau with zero slope', Math.abs(g.loadMetresAt(2001)) < 1e-4 && Math.abs(g.alphaRateAt(2000.5) - g.alphaRateAt(2000)) < 0.05 * Math.abs(g.alphaRateAt(2000)), `load(2001) ${g.loadMetresAt(2001).toExponential(2)} m; dα/dyr 2000 → 2000.5: ${g.alphaRateAt(2000).toExponential(4)} → ${g.alphaRateAt(2000.5).toExponential(4)}`);
+const edges = g.bandEdgeScenarioIds.map((/** @type {string} */ id) => ({ id, ch: build({ forecastScenarioId: id }) }));
+const swingMs = (/** @type {any} */ ch, /** @type {number} */ y0, /** @type {number} */ y1) => { let lo = Infinity, hi = -Infinity; for (let y = y0; y <= y1; y += 1000) { const v = ch.j2RatioAt(y) - 1; lo = Math.min(lo, v); hi = Math.max(hi, v); } return 86400e3 * ch.alphaPerDeltaJ2Rel * (hi - lo) / ALPHA0; };
+check('R-fore: the band edges\' scenarios construct on the same solve', edges.every((/** @type {{id: string, ch: any}} */ e) => e.ch.solved.f === g.solved.f && e.ch.solved.tau2Kyr === g.solved.tau2Kyr), edges.map((/** @type {{id: string, ch: any}} */ e) => `${e.id}: the next 300 kyr's day swing ${swingMs(e.ch, 2000, 302000).toFixed(0)} ms`).join('; ') + `; drawn ${swingMs(g, 2000, 302000).toFixed(0)} ms`);
+
+// ── R-deep and the solar transfer ──
+const D = g.domain;
+const deepY = 2000 - (D.tableStartKyrBP + 500) * 1000;
+check('R-deep: beyond the table the response is the quasi-static baseline', Math.abs(g.alphaRateAt(deepY)) === 0 && Math.abs(g.j2RatioAt(deepY) - g.j2RatioAt(deepY - 1e6)) < 1e-9, `J₂/J₂₀ − 1 at ${deepY}: ${pct(g.j2RatioAt(deepY) - 1)} (today's un-relaxed rebound seen from a relaxed Earth)`);
+const iceFree = g.j2RatioAt(2000 - 100e6) - g.j2RatioAt(2000 - 10e6);
+check('R-deep: the ice-free Earth sits above the Greenland-free one (the compensated baseline)', iceFree > 0 && iceFree < 2e-4, `${pct(iceFree)}`);
+const tPast = D.recordEndKyrBP / 1000, tHeld = tPast + D.joinKyr / 1000;
+const EP = DT.EPOCH_PARAMS, lSpin0 = EP.totalAngularMomentumKgM2S - EP.moonMassKg * Math.sqrt(EP.gmEarthMoonM3S2 * EP.moonDistanceNowM) * EP.moonEccentricityFactor;
+check('the solar transfer: zero at J2000, grows inside the record domain, held beyond it', S.lEmAtAgeKgm2S(tPast) > S.lEmAtAgeKgm2S(0) && S.lEmAtAgeKgm2S(tHeld + 50) === S.lEmAtAgeKgm2S(tHeld) && S.lEmRateKgm2SPerYrAtAge(tHeld + 1) === 0 && S.lEmRateKgm2SPerYrAtAge(1) === -S.torqueKgM2PerS2 * 365.25 * 86400, `ΔL_EM at the record's end ${(S.lEmAtAgeKgm2S(tPast) - S.lEmAtAgeKgm2S(0)).toExponential(3)} kg m²/s (${((S.lEmAtAgeKgm2S(tPast) - S.lEmAtAgeKgm2S(0)) / lSpin0 * 86400).toFixed(1)} s of the J2000 day's spin)`);
+check('the solar transfer is symmetric ahead of J2000 and off beyond the forecast', S.lEmAtAgeKgm2S(-0.5) < S.lEmAtAgeKgm2S(0) && S.lEmRateKgm2SPerYrAtAge(-(1 - D.forecastEndKyrBP / 1000 + D.joinKyr / 1000)) === 0, '');
+
+// ── the joins and purity ──
+const yAt = (/** @type {number} */ kyr) => 2000 - kyr * 1000;
+for (const [name, kyr] of [['the stack → LR04 hand-over (−50 kyr)', 750], ['the stack → LR04 hand-over (+50 kyr)', 850], ['the record\'s end', D.recordEndKyrBP], ['the record\'s end + the join', D.recordEndKyrBP + D.joinKyr], ['the forecast\'s reach', D.forecastEndKyrBP], ['the forecast\'s reach + the join', D.forecastEndKyrBP - D.joinKyr]]) {
+  const a = g.loadMetresAt(yAt(kyr - 1e-9)), b = g.loadMetresAt(yAt(kyr + 1e-9));   // ±1 yr: the load's own slope is below 1e-6 m across it
+  check(`the load is continuous at ${name}`, Math.abs(a - b) < 1e-6, `${a.toFixed(4)} | ${b.toFixed(4)} m`);
+}
+check('the response is continuous at the table\'s ends', Math.abs(g.j2RatioAt(yAt(D.tableStartKyrBP) + 1) - g.j2RatioAt(yAt(D.tableStartKyrBP) - 1)) < 1e-7 && Math.abs(g.j2RatioAt(yAt(D.tableEndKyrBP) + 1) - g.j2RatioAt(yAt(D.tableEndKyrBP) - 1)) < 1e-7, `${(g.j2RatioAt(yAt(D.tableStartKyrBP) + 1) - g.j2RatioAt(yAt(D.tableStartKyrBP) - 1)).toExponential(2)} / ${(g.j2RatioAt(yAt(D.tableEndKyrBP) + 1) - g.j2RatioAt(yAt(D.tableEndKyrBP) - 1)).toExponential(2)}`);
+const ys = [-1234567.5, 1999.5, 2024.25, -5000000.5, 123456.75];
+const a1 = ys.map((y) => g.alphaAt(y)), a2 = [...ys].reverse().map((y) => g.alphaAt(y)).reverse();
+check('pure in the year (visit order)', a1.every((v, i) => v === a2[i]), '');
+
+console.log(`\nthe solved slow mode: f ${sv.f.toFixed(4)}, τ₂ ${sv.tau2Kyr.toFixed(2)} kyr (τ₁ ${LP.loadResponse.fastModeTau1Kyr} kyr); c ${sv.cPerMetre.toExponential(4)} per m; the last interglacial ${pct(r.lastInterglacialRel)}; the 3-Myr mean ${pct(r.mean3MyrRel)}; GIA ${d.gia.toFixed(3)} ms/cy; the budget ${d.net_L2.toFixed(3)} ms/cy`);
+if (failures.length) { console.log(`\nFAIL — ${failures.length} row(s):\n  ${failures.join('\n  ')}`); process.exit(1); }
+console.log(`\nPASS — the GIA channel from load physics holds its ${PLANT ? 'planted ' : ''}contract.`);

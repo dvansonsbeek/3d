@@ -19,15 +19,15 @@
  *   node tools/explore/gia-load-response.cjs
  */
 'use strict';
-const { createModel, DEFAULT_CONSTANTS: K, FITTED_COEFFICIENTS: F } = require('@essrt/physics');
+const { createModel, DEFAULT_CONSTANTS: K, FITTED_COEFFICIENTS: F, REFERENCE_DATA } = require('@essrt/physics');
 const { GIA_FARHAT_2022 } = require('@essrt/reference').publishedCurves;
 const { evalClimateL1OrbitalPermil } = require('../../packages/physics/src/climate/l1-orbital.cjs');
 
 // ── constants (cited) ──
 const RHO_W = 1000, A_OCEAN_M2 = 3.619e14;      // Eakins & Sharman 2010 (NOAA): 361.9 × 10⁶ km²
 const M_EARTH_KG = 5.9722e24;                   // IAU 2015 nominal GM⊕ / CODATA G
-const J2 = K.physicalConstants.earthJ2, J2DOT = K.deepTime.j2RateJ2000PerYr;   // 1.0826e-3; −2.7e-11 /yr (Cox & Chao 2002)
-const ALPHA0 = K.physicalConstants.earthMoiFactorJ2000, J2_TO_ALPHA = 2;        // dα/dt = J̇₂ / 2 (the registry's giaJ2ToAlphaFactor)
+const J2 = K.physicalConstants.earthJ2, J2DOT = REFERENCE_DATA.giaCoxChaoPeltier.dJ2DtPerYr;   // 1.0826e-3; −2.7e-11 /yr (Cox & Chao 2002 — a citation since plan 69)
+const ALPHA0 = K.physicalConstants.earthMoiFactorJ2000, J2_TO_ALPHA = REFERENCE_DATA.giaCoxChaoPeltier.j2ToAlphaFactor;   // dα/dt = J̇₂ / 2 — the RETIRED channel's factor this instrument measured against (plan 69; doc 109 §23.3)
 const K_E = -0.24, K_F = -0.98;                 // degree-2 load Love numbers, elastic and fluid (Farhat 2022)
 const INV = K.deepTime.iceInventory;
 const dJ2relPerDAlphaRel = J2 / (J2_TO_ALPHA * ALPHA0);   // Δα/α₀ = (δJ₂/J₂) · J₂/(2α₀)

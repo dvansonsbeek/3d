@@ -81,7 +81,12 @@ const INPUT_FILES = [
   // age axis moved every era residual here at the 0.01-min class, unseen by check:artifacts
   'packages/physics/src/chain-cycles/index.cjs',
   // the banked fitted deep-time record (τ_GIA) the ΔT stack's GIA channel rides
-  'data/deep-time-fitted.json',
+  'packages/physics/src/climate/gia-channel.cjs',
+  'packages/physics/src/climate/ice-response.cjs',
+  'packages/physics/src/climate/ice-load-artifact.cjs',
+  'packages/physics/src/climate/forecast-artifact.cjs',
+  'data/ice-response-fit.json',
+  'public/input/gia-load-physics.json',
   // THE REST OF WHAT THIS CAMPAIGN ACTUALLY RUNS ON (measured, 2026-09-30):
   // the deep-eccentricity slope anchor (e338d1bd) moved the per-century
   // medians by 100–500 s, the identified events 228 → 244 and the full-stack

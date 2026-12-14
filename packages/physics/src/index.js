@@ -190,7 +190,13 @@ export { createDeepTimeLod } from './deltat/deep-time.cjs';
 export { createMoonDistanceHistory } from './deltat/moon-distance-history.cjs';
 export { MOON_DISTANCE_ARTIFACT, MOON_DISTANCE_ARTIFACT_HASH } from './deltat/moon-distance-artifact.cjs';
 export { deltaTEspenakMeeusCanonSeconds } from './deltat/historical.cjs';
-export { evalClimateL1OrbitalPermil, laggedL1Terms, createAlphaGiaChannel } from './climate/l1-orbital.cjs';
+export { evalClimateL1OrbitalPermil } from './climate/l1-orbital.cjs';
+// Plan 69 — the GIA channel from load physics (ONE home), its ice-load records and its forecast forcing (generated embeds),
+// and the fitted ice response's form (ONE home: the fitter and the channel evaluate it).
+export { createGiaChannel, GIA_TABLE } from './climate/gia-channel.cjs';
+export { ICE_LOAD_ARTIFACT, ICE_LOAD_ARTIFACT_HASH } from './climate/ice-load-artifact.cjs';
+export { FORECAST_ARTIFACT, FORECAST_ARTIFACT_HASH } from './climate/forecast-artifact.cjs';
+export { ICE_RESPONSE_CO2_START_KYR_BP, mergeOrbitalHistories, orbitalDesignRow, createCo2OfDate, relaxSeries, relaxedLogCo2Series, createIceResponseEvaluator } from './climate/ice-response.cjs';
 // The forward figure's markers — ONE home of the formula evaluator, the extrema finder and the marker rule (doc 111 §1.52).
 export { CLIMATE_FORWARD_MARKER_RULE, evalClimateFormulaProxyUnits, findExtrema, computeClimateForwardExtrema } from './climate/forward-extrema.cjs';
 // Phase 8.5 — eclipse geometry (single-copy: the browser had no Node twin).

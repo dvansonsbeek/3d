@@ -51,8 +51,8 @@ const chain = P.createDeepTimeChain({
 });
 
 const {
-  EPOCH_PARAMS, earthMoiFactorAtAge, iEarthAtAge, withLatticeAlpha: _withLatticeAlpha, withShippedAlpha: _withShippedAlpha,
-  certifiedAxialPrecessionJ2000Years, precessionRateJ2000ArcsecPerYr, j2RatioAtYear,
+  EPOCH_PARAMS, earthMoiFactorAtAge, earthMoiFactorRateAtAge, iEarthAtAge, withLatticeAlpha: _withLatticeAlpha, withShippedAlpha: _withShippedAlpha,
+  certifiedAxialPrecessionJ2000Years, precessionRateJ2000ArcsecPerYr, j2RatioAtYear, alphaGia, solarTorque,
   meanMoonDistanceMetresAtAge, meanMoonDistanceAtAge, meanLodSecondsAtAge, meanLodHoursAtAge,
   meanLunisolarPrecessionRateArcsecPerYrAtAge, meanLunisolarPrecessionPeriodYearsAtAge,
   meanLunisolarTorqueRateArcsecPerYrAtAge, meanLunisolarTorquePeriodYearsAtAge, precessionObliquityFactorAtAge, meanObliquityCitedDegAtAge,
@@ -100,7 +100,6 @@ const MOON_SIDEREAL_MONTH_J2000_S = chain.moonSiderealMonthJ2000Seconds;
 const SOLAR_MASS_LOSS_FRAC_PER_YR = EPOCH_PARAMS.solarMassLossFracPerYear;
 const PRECESSION_SOLAR_SHARE_J2000 = EPOCH_PARAMS.precessionSolarShareJ2000;
 const ALPHA_1 = EPOCH_PARAMS.alpha1PerMa;
-const ALPHA_CLIMATE_SCALE = chain.alphaGia.kPerPermille;
 const _deepEcc = () => chain.deepEcc;
 
 const meanMercurySemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('mercury', t);
@@ -253,7 +252,8 @@ module.exports = {
   DT_RESONATOR_ENABLED,
   meanLodSecondsWithCorrectionsAtAge,
   dLodDtDecompositionAtAge,
-  ALPHA_CLIMATE_SCALE,
+  // the GIA channel from load physics and the solar tide's transfer (plan 69) — the gate and the records read them
+  alphaGia, solarTorque, earthMoiFactorRateAtAge,
   ALPHA_1,
   meanSolarDeltaAAtAge, meanMoonDistanceCorrectedAtAge,
   meanMoonSiderealMonthAtAge, meanSynodicMonthAtAge, meanTropicalMonthAtAge,

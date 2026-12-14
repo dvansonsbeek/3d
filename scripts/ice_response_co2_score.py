@@ -13,7 +13,12 @@ grid, linearly detrended per window; the model's own histories from data/t7-mode
 ahead of J2000, data/model-orbital-histories-forward.json; the forcing leads the proxy by a scanned lag):
 
   L    y = a + Σ bᵢ·fᵢ(t − τ),  fᵢ ∈ {e, ε, e·sin ϖ}                        (plan 35's linear fixed-phase response)
-  LC   y = a + Σ bᵢ·fᵢ(t − τ) + c · ln(C(t − τ_c) / 280)                      (form (a): L plus the CO₂ state)
+  LC   y = a + Σ bᵢ·fᵢ(t − τ) + c · R_τc[ln(C/280)](t)                        (form (a): L plus the CO₂ state)
+
+with R_τc the critically damped relaxation of the one-home form (@essrt/physics climate/ice-response.cjs: two cascaded
+first-order stages of τ_c/2, each exact on a piecewise-linear input over the 1-kyr grid, the series started at the
+steady state 100 kyr before the window's old edge — mirrored below in relax_series; plan 69 C replaced the CO₂ LEAD by
+this relaxation because a scenario steps at its release and ice volume cannot; on the record the two have one phase)
 
 on the window where CO₂ is measured at ice-core resolution (0–800 ka, Bereiter et al. 2015, public/input/
 epica-co2-data.json). The TWO WAYS: (i) with the measured CO₂; (ii) the SAME fitted coefficients with CO₂ held at
@@ -52,7 +57,8 @@ CENCO2_REL = 'public/input/cenco2pip-data.json'
 SCEN_REL = 'public/input/co2-scenarios.json'
 RULE_REL = 'public/input/glacial-inception-relation.json'
 LAGS_KYR = np.arange(0.0, 20.01, 0.5)        # the forcing lead (plan 35's scan)
-CO2_LAGS_KYR = np.arange(0.0, 20.01, 1.0)    # the CO₂ state's lead
+CO2_TAUS_KYR = np.arange(0.0, 20.01, 1.0)    # the CO₂ forcing's relaxation time τ_c (the one-home form's operator)
+CO2_WARMUP_KYR = 100.0                       # the relaxation series starts this far before a window's old edge, at the steady state
 CO2_REF = 280.0
 WINDOWS = {'co2': (0, 800), 'inhg-mpt': mcf.REGIME_WINDOWS['inhg-mpt'], 'pre-inhg': mcf.REGIME_WINDOWS['pre-inhg']}
 
@@ -77,14 +83,45 @@ RULE = json.loads((ROOT / RULE_REL).read_text())
 
 
 def co2_measured(t_kyr):
-    """EPICA inside its span (NaN outside), CenCO2PIP's coarse bins beyond 800 ka."""
+    """EPICA inside its span (the youngest bin held to J2000), CenCO2PIP's coarse bins beyond 800 ka — the one-home form's measuredAt."""
     t = np.asarray(t_kyr, float)
-    out = np.full_like(t, np.nan)
-    inside = (t >= EPICA_T.min()) & (t <= EPICA_T.max())
-    out[inside] = np.interp(t[inside], EPICA_T, EPICA_C)
+    out = np.interp(t, EPICA_T, EPICA_C)
     beyond = t > EPICA_T.max()
     out[beyond] = np.interp(t[beyond], CENCO2_T, CENCO2_C)
     return out
+
+
+def relax_series(x, step_kyr, tau_kyr):
+    """The one-home form's relaxSeries: two cascaded first-order stages of τ/2, each exact for an input linear between
+    the grid's nodes; the first node at the steady state; τ ≤ 0 the identity. Time ascends with the index."""
+    u = np.array(x, dtype=float)
+    if not tau_kyr > 0:
+        return u
+    ts = tau_kyr / 2.0
+    a = np.exp(-step_kyr / ts)
+    g = 1.0 - (ts / step_kyr) * (1.0 - a)
+    for _stage in range(2):
+        y = np.empty_like(u)
+        y[0] = u[0]
+        for i in range(1, len(u)):
+            y[i] = a * y[i - 1] + (1.0 - a) * u[i - 1] + (u[i] - u[i - 1]) * g
+        u = y
+    return u
+
+
+def co2_forcing_series(co2_fn, lo_kyr, hi_kyr, tau_kyr, step_kyr=1.0, warmup_kyr=CO2_WARMUP_KYR):
+    """ln(C/280) through the relaxation on the kyr-BP grid from hi + warmup DOWN to lo (time ascending); returns (grid, values)."""
+    start = hi_kyr + warmup_kyr
+    n = int(round((start - lo_kyr) / step_kyr)) + 1
+    grid = start - step_kyr * np.arange(n)
+    x = np.log(co2_fn(grid) / CO2_REF)
+    return grid, relax_series(x, step_kyr, tau_kyr)
+
+
+def forcing_at(series, t):
+    """the relaxed series read at ages t (linear between nodes, the end values outside); series = (grid descending in BP, values)"""
+    grid, values = series
+    return np.interp(-np.asarray(t, float), -grid, values)
 
 
 def co2_coarse(t_kyr):
@@ -106,12 +143,15 @@ def airborne_fraction(t_since_kyr, release_gtc):
 
 
 def co2_scenario(scen, t_kyr):
-    """C(t) ahead of J2000 (t kyr BP ≤ 0): 280 for the natural case, 280 + E/(Gt C per ppm) · f(t) for a release."""
+    """C(t): the measured record up to and AT J2000 (t kyr BP ≥ 0, the record's last node); ahead of it 280 for the natural
+    case, 280 + E/(Gt C per ppm) · f(t) for a release (the one-home form's scenarioAt)."""
     t = np.asarray(t_kyr, float)
     c = np.full_like(t, CO2_REF)
     if scen['releaseGtC'] > 0:
         ahead = -t                                   # kyr since the release at J2000
         c = CO2_REF + (scen['releaseGtC'] / SCEN['gtCPerPpm']) * airborne_fraction(np.maximum(ahead, 0.0), scen['releaseGtC'])
+    past = t >= 0
+    c[past] = co2_measured(t[past])
     return c
 
 
@@ -152,8 +192,8 @@ def design_L(t, lag):
     return np.column_stack([np.ones_like(t), at(MODEL['e'], t + lag), at(MODEL['eps_deg'], t + lag), at(MODEL['e_sin_peri'], t + lag)])
 
 
-def design_LC(t, lag, lagc, co2_fn):
-    return np.column_stack([design_L(t, lag), np.log(co2_fn(t + lagc) / CO2_REF)])
+def design_LC(t, lag, series):
+    return np.column_stack([design_L(t, lag), forcing_at(series, t)])
 
 
 def fit_L(t, y):
@@ -169,15 +209,15 @@ def fit_L(t, y):
 
 def fit_LC(t, y, co2_fn):
     best = None
-    for lag in LAGS_KYR:
-        for lagc in CO2_LAGS_KYR:
-            X = design_LC(t, lag, lagc, co2_fn)
-            if not np.all(np.isfinite(X)):
-                continue
+    lo, hi = float(t.min()), float(t.max())
+    for tauc in CO2_TAUS_KYR:
+        series = co2_forcing_series(co2_fn, lo, hi, float(tauc))
+        for lag in LAGS_KYR:
+            X = design_LC(t, lag, series)
             beta = ols(X, y)
             rr = r2(y, X @ beta)
             if best is None or rr > best['r2']:
-                best = dict(r2=rr, lag=float(lag), lagc=float(lagc), beta=beta)
+                best = dict(r2=rr, lag=float(lag), tauc=float(tauc), beta=beta, series=series)
     return best
 
 
@@ -193,7 +233,7 @@ def main():
     pL = fit_L(t, y)
     pLC = fit_LC(t, y, co2_measured)
     yL = design_L(t, pL['lag']) @ pL['beta']
-    yLC = design_LC(t, pLC['lag'], pLC['lagc'], co2_measured) @ pLC['beta']
+    yLC = design_LC(t, pLC['lag'], pLC['series']) @ pLC['beta']
     yLC_280 = design_L(t, pLC['lag']) @ pLC['beta'][:4]            # the same coefficients, the CO₂ term at 280 (ln = 0)
     lo_L, hi_L = extremes(y, yL)
     lo_LC, hi_LC = extremes(y, yLC)
@@ -202,13 +242,13 @@ def main():
     r2_280_refit = cross_score(yLC_280, y)                         # offset and amplitude refitted, the forward-natural reading
     print('── form (a) on the CO₂-measured window, 0–800 ka (LR04 detrended; the model\'s own forcing; EPICA CO₂) ──')
     print(f"  L   (no CO₂):            R² {pL['r2']:.3f}   lag {pL['lag']:.1f} kyr                 floor/max residual {lo_L:+.3f} / {hi_L:+.3f} ‰")
-    print(f"  LC  (measured CO₂):      R² {pLC['r2']:.3f}   lag {pLC['lag']:.1f} kyr, CO₂ lead {pLC['lagc']:.0f} kyr   floor/max residual {lo_LC:+.3f} / {hi_LC:+.3f} ‰   c = {pLC['beta'][4]:+.3f} ‰ per ln(CO₂/280)")
+    print(f"  LC  (measured CO₂):      R² {pLC['r2']:.3f}   lag {pLC['lag']:.1f} kyr, CO₂ relaxation τ_c {pLC['tauc']:.0f} kyr   floor/max residual {lo_LC:+.3f} / {hi_LC:+.3f} ‰   c = {pLC['beta'][4]:+.3f} ‰ per ln(CO₂/280)")
     print(f"  LC  with CO₂ held at 280: R² {r2_280:.3f} as fitted ({r2_280_refit:.3f} with offset and amplitude refitted)   floor/max residual {lo_280:+.3f} / {hi_280:+.3f} ‰")
     print(f"  → R1 (LC − L ≥ 0.10): {'PASS' if pLC['r2'] - pL['r2'] >= 0.10 else 'FAIL'} (Δ {pLC['r2'] - pL['r2']:+.3f});  the state's share of LC's R²: {pLC['r2'] - r2_280:+.3f} (the circular share — lost when CO₂ is held)")
     print(f"  → R2 (the extremes halved against L's {lo_L:+.3f} / {hi_L:+.3f}): {'PASS' if abs(lo_LC) <= 0.5 * abs(lo_L) and abs(hi_LC) <= 0.5 * abs(hi_L) else 'FAIL'}")
     sd_resid_L = float(np.std(y - yL)); sd_resid_LC = float(np.std(y - yLC))
     print(f"  residual sd: L {sd_resid_L:.3f} ‰, LC {sd_resid_LC:.3f} ‰ (the record's sd {float(np.std(y)):.3f} ‰; the post-MPT line set's in-window R² is 0.780 for comparison)")
-    out['co2_window'] = dict(L=dict(r2=pL['r2'], lag=pL['lag'], extremes=[lo_L, hi_L]), LC=dict(r2=pLC['r2'], lag=pLC['lag'], lagc=pLC['lagc'], c=float(pLC['beta'][4]), extremes=[lo_LC, hi_LC]),
+    out['co2_window'] = dict(L=dict(r2=pL['r2'], lag=pL['lag'], extremes=[lo_L, hi_L]), LC=dict(r2=pLC['r2'], lag=pLC['lag'], tauc=pLC['tauc'], c=float(pLC['beta'][4]), extremes=[lo_LC, hi_LC]),
                              LC_co2_held=dict(r2=r2_280, r2_refit=r2_280_refit, extremes=[lo_280, hi_280]))
 
     print('\n── cross-window: the 0–800-ka fits frozen, scored on the older regimes (offset and amplitude refitted) ──')
@@ -216,7 +256,8 @@ def main():
     for rg in ('inhg-mpt', 'pre-inhg'):
         to, yo = WIN[rg]
         sL = cross_score(design_L(to, pL['lag']) @ pL['beta'], yo)
-        sLCc = cross_score(design_LC(to, pLC['lag'], pLC['lagc'], co2_coarse) @ pLC['beta'], yo)
+        coarse = co2_forcing_series(co2_coarse, float(to.min()), float(to.max()), pLC['tauc'])
+        sLCc = cross_score(design_LC(to, pLC['lag'], coarse) @ pLC['beta'], yo)
         sLC280 = cross_score(design_L(to, pLC['lag']) @ pLC['beta'][:4], yo)
         out['cross'][rg] = dict(L=sL, LC_coarse_co2=sLCc, LC_co2_held=sLC280)
         print(f"  → {rg:9s}  L {sL:.3f}   LC with CenCO2PIP's coarse CO₂ {sLCc:.3f}   LC with CO₂ held at 280 {sLC280:.3f}")
@@ -228,7 +269,7 @@ def main():
     out['forward'] = {'L': dict(d10=float(yLf[10] - yLf[0]), d20=float(yLf[20] - yLf[0]), d50=float(yLf[50] - yLf[0]), d100=float(yLf[100] - yLf[0]))}
     for scen in SCEN['scenarios']:
         cfn = lambda tt, s=scen: co2_scenario(s, tt)
-        yf = design_LC(tf, pLC['lag'], pLC['lagc'], cfn) @ pLC['beta']
+        yf = design_LC(tf, pLC['lag'], co2_forcing_series(cfn, float(tf.min()), 800.0, pLC['tauc'])) @ pLC['beta']
         c0, c10, c50, c100 = cfn(np.array([0.0, -10.0, -50.0, -100.0]))
         print(f"  LC {scen['id']:24s} CO₂ {c0:5.0f} → {c10:5.0f} / {c50:5.0f} / {c100:5.0f} ppm at +0/10/50/100 kyr:  Δ(+10) {yf[10] - yf[0]:+.2f}  Δ(+20) {yf[20] - yf[0]:+.2f}  Δ(+50) {yf[50] - yf[0]:+.2f}  Δ(+100) {yf[100] - yf[0]:+.2f}   iciest at +{int(np.argmax(yf))} kyr")
         out['forward'][scen['id']] = dict(d10=float(yf[10] - yf[0]), d20=float(yf[20] - yf[0]), d50=float(yf[50] - yf[0]), d100=float(yf[100] - yf[0]), iciest_kyr_ahead=int(np.argmax(yf)))

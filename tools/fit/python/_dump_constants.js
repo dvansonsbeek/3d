@@ -40,16 +40,13 @@ const output = {
 
   // Deep-time physics anchors (astro-reference.json physicalConstants + the
   // generated module's assembled deepTime block — astro-reference
-  // moonRecessionAlpha1PerMa / giaCoxChaoPeltier, data/deep-time-fitted.json,
-  // the ΔT fit artifact's shipped_taper — read through tools/lib/constants.js)
+  // moonRecessionAlpha1PerMa, the ΔT fit artifact's shipped_taper — read
+  // through tools/lib/constants.js; the GIA channel's load physics is the
+  // package's own block, plan 69, and no Python reads it)
   EARTH_MOI_FACTOR: C.EARTH_MOI_FACTOR,
   SOLAR_LUMINOSITY_W: C.SOLAR_LUMINOSITY_W,
   SOLAR_WIND_KG_PER_S: C.SOLAR_WIND_KG_PER_S,
   ALPHA_1: C.ALPHA_1,   // the LLR rate — the cited distance history's J2000 slope (the cited input)
-  ALPHA_CLIMATE_SCALE: C.ALPHA_CLIMATE_SCALE,
-  ALPHA_GIA_RATE_J2000_PER_YR: C.ALPHA_GIA_RATE_J2000_PER_YR,
-  ALPHA_GIA_RELAXATION_KYR: C.ALPHA_GIA_RELAXATION_KYR,
-  J2_RATE_J2000_PER_YR: C.J2_RATE_J2000_PER_YR,
   DT_STACK_TAPER_FULL_HALFWIDTH_YR: C.DT_STACK_TAPER_FULL_HALFWIDTH_YR,
   DT_STACK_TAPER_TOTAL_HALFWIDTH_YR: C.DT_STACK_TAPER_TOTAL_HALFWIDTH_YR,
 

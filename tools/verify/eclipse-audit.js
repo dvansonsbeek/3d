@@ -161,7 +161,12 @@ const INPUT_FILES = [
   'public/input/solar-eclipse-centerlines-nasa.json',
   'public/input/astro-reference.json',
   // the banked fitted deep-time record (τ_GIA) the ΔT stack's GIA channel rides
-  'data/deep-time-fitted.json',
+  'packages/physics/src/climate/gia-channel.cjs',
+  'packages/physics/src/climate/ice-response.cjs',
+  'packages/physics/src/climate/ice-load-artifact.cjs',
+  'packages/physics/src/climate/forecast-artifact.cjs',
+  'data/ice-response-fit.json',
+  'public/input/gia-load-physics.json',
   // v23.0 (measured): the tiers run on the SERIES-driven model (createModel with
   // data/nbody-secular-series.json) and the ΔT stack reads the climate
   // formula's post-MPT layer (tools/lib/deep-time.js → the GIA α(t) channel);

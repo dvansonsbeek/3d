@@ -132,11 +132,12 @@ check('edge: the perigee of date under 3 yr', perEdge < 3, `${perEdge}`);
   const regime = shipped;   // the gate's own instance on the chain's histories, table-less (no extent given)
   void regime;
   // by era: inside 2.5 Ga (the referees' and the arguments' certified reach) the table — built with α at its
-  // J2000 reference (rule R2) — must be the shipped-α solve to 1e-6 of R (the GIA channel's 41-kyr ice wobble
-  // reaches R at 2e-7 in the era and is the table's stated omission) and 1e-7 of the periods (the solar
-  // modulation is live); in the transition (beyond) the A/B ratio's own wobble is interpolated — 1e-4 is the
-  // measured class, where the band is 3 %
-  const rows = [[0.013, 1e-6, 1e-7], [1.7, 1e-6, 1e-7], [37.31, 1e-6, 1e-7], [380.123, 1e-6, 1e-7], [1400.5, 1e-6, 1e-7], [2460.77, 1e-6, 1e-7],
+  // J2000 reference (rule R2) — must be the shipped-α solve to 3e-6 of R (the GIA channel's glacial-cycle
+  // wobble reaches R at 1.3e-6 inside the Quaternary on the load-physics channel, plan 69 — 2e-7 on the retired
+  // lagged proxy — and is the table's stated omission) and 1e-7 of the periods (the solar modulation is live);
+  // in the transition (beyond) the A/B ratio's own wobble is interpolated — 1e-4 is the measured class, where
+  // the band is 3 %
+  const rows = [[0.013, 3e-6, 1e-7], [1.7, 3e-6, 1e-7], [37.31, 3e-6, 1e-7], [380.123, 3e-6, 1e-7], [1400.5, 3e-6, 1e-7], [2460.77, 3e-6, 1e-7],
     [3583.3, 1e-4, 1e-4], [4000.01, 1e-4, 1e-4], [4300.9, 1e-4, 1e-4], [4400.37, 1e-4, 1e-4], [4420.11, 1e-4, 1e-4], [4425.5, 1e-4, 1e-4], [4428.9, 1e-4, 1e-4]];
   let worstEraR = 0, worstEraP = 0, worstDeepR = 0, worstDeepP = 0;
   for (const [t, tolR, tolP] of rows) {
@@ -286,7 +287,7 @@ check('free inclination at the edge 9–17° with its band ordered', iBand > 8 &
   const { createEarlyRecession } = require(join(ROOT, 'packages/physics/src/moon/early-recession.cjs'));
   const P = DT.EPOCH_PARAMS;
   const moonRadiusMetres = require('@essrt/physics').DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000;   // the ONE lunar diameter, injected as the module's caller does
-  const er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: P.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: DT.iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DT.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: DT.iEarthAtAge } });
+  const er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: DT.solarTorque.lEmDeepPastKgm2S, earthMomentOfInertiaKgM2: DT.iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DT.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: DT.iEarthAtAge } });
   const h = er.handover();
   check('early recession: the hand-over is the domain\'s edge distance (6.1–6.3 R⊕) reached in 5e4–2e5 yr on the 3-sample window, the band ordered (10-sample shortest, 1-sample longest)', !!h && h.aOverEarthRadii > 6.1 && h.aOverEarthRadii < 6.3 && h.years > 5e4 && h.years < 2e5 && h.bandYears[1] < h.years && h.years < h.bandYears[0] && h.bandYears[1] > 1e4 && h.bandYears[0] < 5e5, JSON.stringify(h));
   const s3 = er.stateAt(er.scenario.firstStationEarthRadii), s6 = er.stateAt(h ? h.aOverEarthRadii : 6.18);

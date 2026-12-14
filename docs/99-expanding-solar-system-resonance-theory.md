@@ -626,13 +626,14 @@ GIA:    dLOD/dt(GIA) = LOD × (dα/dt) / α  (L_E fixed for GIA-only decompositi
                      = −3.53×10⁻⁶ s/yr                → the GIA row above
 ```
 
-**The J₂ → α conversion factor is an effective pair, and is kept as one.** The
-GIA channel turns the observed secular dJ₂/dt (Cox & Chao 2002, the
-`giaCoxChaoPeltier` anchors in astro-reference) into dα/dt by dividing by
-`giaJ2ToAlphaFactor` = <!--v:giaJ2ToAlphaFactor-->2.0<!--/v-->. The degree-2
-identity for a pure polar-moment change gives 1.5; the difference is the solar
-tide's share of the angular-momentum transfer, which the channel does not carry
-as its own term. The LOD-budget scan measured the alternatives against
+**The J₂ → α conversion is the degree-2 identity, and the solar tide is its own
+term.** The GIA channel (plan 69) carries α = α₀ + (2/3)·ΔJ₂ for a surface
+redistribution, and the day-length budget carries the solar tide's
+angular-momentum transfer as its own row (<!--v:dLodDtSolarJ2000-->+0.43<!--/v--> ms/cy,
+the cited <!--v:solarTideTorqueShare-->0.17<!--/v--> share of the braking
+torque). The retired channel divided the observed satellite dJ₂/dt by an
+effective factor 2.0 where the identity gives 1.5; the difference was the solar
+tide's share, which that channel did not carry as a term (doc 109 §23.3). The LOD-budget scan measured the alternatives against
 the eclipse-validated ΔT record: 1.5 alone is rejected outright, and the
 physical pair — 1.5 with a net solar tide of a few per cent of the lunar
 transfer — fits the record as well as the shipped factor, because the record
@@ -1636,11 +1637,14 @@ layer proxies:
 
 with ⟨L1⟩_τ the causal exponential average over the past (mantle
 relaxation time τ), k > 0 the direct-load sign (an uncompensated ice load
-lowers α), k DERIVED at runtime so that dα/dt(J2000) equals the Cox & Chao
-rate (no stored scale), and τ = <!--v:alphaGiaRelaxationKyr-->6<!--/v--> kyr
-MEASURED against the historical ΔT record through the joint fitter
-(optimum 5–6 kyr; the degree-2 Maxwell estimate below is 4–6 kyr). One
-home: `@essrt/physics/climate/l1-orbital` `createAlphaGiaChannel`. The
+lowers α), k derived at runtime so that dα/dt(J2000) equalled the Cox & Chao
+rate, and τ = 6 kyr measured against the historical ΔT record through the
+joint fitter — THE RETIRED FORM (doc 109 §23.3). Since plan 69 the channel is
+the solid Earth's two-mode response to the ice load itself, the slow mode
+(share <!--v:giaSlowModeShare-->0.396<!--/v-->, τ₂ =
+<!--v:giaSlowModeTau2Kyr-->12.2<!--/v--> kyr) solved on the cited glacial-peak
+amplitude and the GIA-only present rate, α by the degree-2 identity — one
+home `@essrt/physics/climate/gia-channel` (doc 111 §1.59). The
 instantaneous law α ∝ L1 that this section was written for is retired:
 it placed the α maxima at the glacial maxima and had the deglacial
 transient's sign backwards — the physical sequence is spin-DOWN while the

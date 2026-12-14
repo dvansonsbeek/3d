@@ -14,6 +14,8 @@
  */
 'use strict';
 
+const { DEFAULT_CONSTANTS } = require('@essrt/physics');
+
 /** the equal-lag solar/lunar tidal torque ratio (M_S/M_M)²·(a_M/a_S)⁶ on the given masses and distances
  *  @param {{sunMassKg: number, moonMassKg: number, moonDistanceM: number, auM: number}} c */
 function equalLagSolarShare(c) {
@@ -24,8 +26,9 @@ function equalLagSolarShare(c) {
 const SOLAR_TIDE_SHARES = Object.freeze({
   /** the J2000 LOD budget's physical pair: the degree-2 identity's 1.5 plus a net solar tide of 5.6 % (doc 99) */
   j2000Pair: 0.056,
-  /** today's tidal dissipation budget: the solar constituents' share of the braking torque, ~0.5–0.6 TW of ~3.7 TW */
-  dissipationBudget: 0.17,
+  /** today's tidal dissipation budget: the solar constituents' share of the braking torque, ~0.5–0.6 TW of ~3.7 TW — the
+   *  chain's own share since plan 69 (public/input/gia-load-physics.json solarTide, ONE home: the LOD of date carries it) */
+  dissipationBudget: DEFAULT_CONSTANTS.giaLoadPhysics.solarTide.shareOfBrakingTorque,
   /** equal lags: (M_S/M_M)²·(a_M/a_S)⁶ on the DE440-class masses (1.98892e30 / 7.34767e22 kg), the J2000 mean distance 384,399 km and the AU */
   equalLags: equalLagSolarShare({ sunMassKg: 1.98892e30, moonMassKg: 7.34767e22, moonDistanceM: 384399e3, auM: 1.495979e11 }),
   /** La2004's spin history as measured over the last 10 Myr (tools/explore/la2004-precession-attribution.mjs) */

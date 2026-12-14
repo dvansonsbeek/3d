@@ -318,7 +318,6 @@ const G_CONSTANT = K.physicalConstants.G_CONSTANT;               // km³/(kg·s�
 const EARTH_MOI_FACTOR = K.physicalConstants.earthMoiFactorJ2000; // IERS Conventions 2010 — α at J2000
 const L_SUN_W = K.physicalConstants.solarLuminosityW;            // IAU 2015 nominal solar luminosity (W)
 const SOLAR_WIND_KG_PER_S = K.physicalConstants.solarWindMassLossKgPerS;  // Ulysses/ACE/Wind measurements
-const ALPHA_GIA_RELAXATION_KYR   = K.deepTime.alphaGiaRelaxationKyr;    // τ, measured against the historical ΔT record
 
 // ─── A4. Planet input constants ──────────────────────────────────────────
 // Per-planet J2000 orbital elements and the chain's perihelion precession
@@ -1545,29 +1544,27 @@ const R_EARTH_M        = (diameters.earthDiameter / 2) * 1000;        // km → 
 //     ⇒ ΔJ₂ = −1.5·m/M  while  Δα = ΔC/(M·R²) = −m/M
 //     ⇒ dα/dt = dJ₂/dt / 1.5 = −1.8 × 10⁻¹¹ /yr at J2000
 //
-// The framework's implementation couples α(t) directly to the same L1
-// orbital layer that drives the Climate Formula (itself fit against LR04
-// δ¹⁸O):
+// The framework's implementation is the solid Earth's two-mode degree-2
+// response to the ice LOAD itself (plan 69; ONE home
+// @essrt/physics/climate/gia-channel, read through the chain):
 //
-//     α(t) = α_J2000 − k · [ L1(t) − ⟨L1⟩_τ(t) ]
+//     δJ₂(t)/J₂₀ = c · [ (1 + k_e)·L(t) + (k_f − k_e)·( (1 − f)·(L ∗ h_τ₁) + f·(L ∗ h_τ₂) ) ],   α = α₀ + (2/3)·ΔJ₂
 //
-// One ice history, one response function: the L1 layer is the ice-volume
-// proxy, and the solid Earth answers it through the mantle's viscoelastic
-// relaxation (⟨L1⟩_τ = the causal exponential average over the past).
-// An uncompensated ice load lowers α (k > 0); after a rapid deglaciation
-// α sits ABOVE equilibrium and relaxes for ~τ — today's −0.35 ms/cy is
-// that tail. Home: @essrt/physics/climate/l1-orbital createAlphaGiaChannel
-// (measured against the historical ΔT record).
+// L the ice above present in metres of sea-level equivalent — the sea-level
+// stack and LR04 behind J2000 (held at the Holocene plateau), the fitted ice
+// response under the drawn CO₂ scenario ahead — on the cited load Love
+// numbers; the fast mode τ₁ = 1 kyr, the slow mode's share f and time τ₂
+// SOLVED at construction on the cited glacial-peak amplitude and the GIA-only
+// present rate; α by the degree-2 identity. After a deglaciation the slow
+// mode's un-relaxed oblateness decays for ~τ₂ — today's −0.79 ms/cy is that
+// tail. Nothing is fitted to the eclipse data (the retired lagged-proxy form:
+// doc 109 §23.3).
 //
-// Named physical constants — no fitting to eclipse data:
-//   • EARTH_MOI_FACTOR            — IERS Conventions 2010 anchor at J2000
-//   • ALPHA_GIA_RATE_J2000_PER_YR — Cox & Chao 2002 ÷ Peltier factor; k is DERIVED from it at runtime
-//   • ALPHA_GIA_RELAXATION_KYR    — τ, measured by the ΔT joint fitter (optimum 5–6 kyr; Maxwell degree-2 estimate 4–6 kyr)
-//
-// CRITICAL: α(t) is purely an Earth-INTERNAL mass redistribution. It does
-// NOT transfer angular momentum to the Moon, so the Moon distance evolution
-// (Farhat 2022) and Kepler's 3rd law for the Moon are UNAFFECTED. Only the
-// L_Earth ↔ ω partition shifts at each epoch; L_Total_EM remains conserved.
+// α(t) is an Earth-INTERNAL mass redistribution: it does NOT transfer angular
+// momentum to the Moon, so the Moon distance evolution (Farhat 2022) and
+// Kepler's 3rd law for the Moon are UNAFFECTED. The Earth–Moon total changes
+// only through the SOLAR tide's transfer to the heliocentric orbit, which the
+// chain carries over the channel's record domain (plan 69; the cited share).
 //
 // Historical note: an earlier implementation used a multi-mode viscoelastic
 // GIA form (Peltier 2004 ICE-5G(VM2), 3 exponential modes with τ derived
@@ -1639,7 +1636,7 @@ function _dtc() {
   }
   return _dtcM;
 }
-/** The GIA channel (createAlphaGiaChannel on the 'lr04-post-mpt' regime) — the chain's. */
+/** The GIA channel from load physics (climate/gia-channel, plan 69) — the chain's. */
 function _alphaGia() { return _dtc().alphaGia; }
 /** PLAN 31 A2 — the lunar plane of date's shapes on the chain's regime readers, built once (the
  *  package slice's own wiring, model/lunar-theory.js: the browser and the Node model read ONE form). */
@@ -1705,7 +1702,7 @@ function _earlyRecession() {
   if (_earlyRecessionM === null) {
     const P = _dtc().EPOCH_PARAMS;
     _earlyRecessionM = createEarlyRecession({
-      constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: diameters.moonDiameter / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: P.totalAngularMomentumKgM2S, earthMomentOfInertiaKgM2: _dtc().iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor },
+      constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: diameters.moonDiameter / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: _dtc().solarTorque.lEmDeepPastKgm2S, earthMomentOfInertiaKgM2: _dtc().iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor },
       fns: { moonDistanceMetresAtAge: meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: _dtc().iEarthAtAge },
     });
   }
@@ -1825,17 +1822,16 @@ function _deepLod() { return _dtc().deepLod; }   // B2: the chain's LOD/ΔT core
 function meanLodSecondsAtAge(t_Ma) { return _deepLod().lodSecondsAtAge(t_Ma); }
 
 /** Same as meanLodSecondsAtAge but with α held at its LONG-TERM (climate) MEAN
- *  value. The lagged L1 term L′ = L1 − ⟨L1⟩_τ averages to zero over orbital
- *  cycles, so the mean α is
- *      ⟨α⟩ = EARTH_MOI_FACTOR + k × L′(2000)
- *  (the J2000 snapshot sits k·L′(2000) below the climate mean). This curve
+ *  value: the channel's own mean over the last 3 Myr of glacial cycles,
+ *      ⟨α⟩ = EARTH_MOI_FACTOR + (2/3)·J₂₀·⟨δJ₂/J₂₀⟩₃ₘᵧᵣ
+ *  (the J2000 snapshot sits above it: today's un-relaxed rebound). This curve
  *  traces the "climate-detrended" LOD trajectory — the wavy full model curve
  *  oscillates around this line instead of around the J2000-snapshot line.
  *  Used by the Solar Day chart's "α at climate mean" reference curve. */
 function meanLodSecondsAtAgeMeanAlpha(t_Ma) {
   // 8.4-3: α computed here (engine climate machinery), the LOD shape shared.
   const g = _alphaGia();
-  const alpha_mean = EARTH_MOI_FACTOR + g.kPerPermille * g.laggedL1PermilAt(2000);
+  const alpha_mean = EARTH_MOI_FACTOR + g.alphaPerDeltaJ2Rel * g.readings.mean3MyrRel;
   return _deepLod().lodSecondsAtAgeWithAlpha(t_Ma, alpha_mean);
 }
 
@@ -16345,10 +16341,10 @@ const VFP_CATEGORIES = [
     references: [
       { name: 'Bills & Ray (1999)', color: '#4fc3f7', fn: solarDayPeters, sourceUrl: 'https://doi.org/10.1029/1999GL008348' },
       // Layer 1 (Tidal Mean) + the ecliptic term: α held at LONG-TERM (glacial-cycle)
-      // MEAN value. Since ⟨L1⟩ over orbital cycles → 0 (harmonic average), the mean α
-      // is ⟨α⟩ = EARTH_MOI_FACTOR + ALPHA_CLIMATE_SCALE × L1(2000). At J2000 this line
-      // sits above the blue curve because J2000 is a warm interglacial (L1(2000) near
-      // the L1 minimum). Dashed to signal the climate-averaged trajectory.
+      // MEAN value — the GIA channel's mean over the last 3 Myr (its 3-Myr mean is
+      // below today's: the Earth is on average less oblate than at J2000, where the
+      // last deglaciation's rebound is still un-relaxed). Dashed to signal the
+      // climate-averaged trajectory.
       { name: 'This model — long-term mean', color: '#d946ef', dash: true, preserveColor: true,
         fn: _vfpSolarDayLongTermMeanSeconds },
     ],
@@ -16561,10 +16557,10 @@ const VFP_CATEGORIES = [
     // δJ₂/J₂, the one published computation of the same observable through
     // the ice ages — drawn as points with their bands and its three 3-Myr bounds
     // (ONE home `@essrt/reference` GIA_FARHAT_2022); the J2000 line is the
-    // observed J̇₂ the channel is pinned to, so the agreement THERE is by
-    // construction and the stage table carries the finding: the sign agrees,
-    // the amplitude is 13× below the referee at the LGM and 6× at the Eemian
-    // (TODO B).
+    // observed satellite J̇₂ (melt included), a comparison the channel's own
+    // GIA-only rate sits beside — the stage table carries the reading: the
+    // sign agrees, the LGM amplitude is the referee's by the solve, the last
+    // interglacial under-reads it (the recorded finding, plan 69).
     id: 'gia-channel', group: 'Earth clock', label: 'GIA channel (J₂ of date)', unit: ' ‰', precision: 4,
     frame: 'δJ₂/J₂ = J₂(t)/J₂₀ − 1 in ‰ — the glacial-isostatic channel’s oblateness of date; its α(t) twin (α₀ = ' + EARTH_MOI_FACTOR + ' at J2000) scales the precession rate and the day',
     yLabel: '‰ of J₂ (J₂(t)/J₂₀ − 1)',
@@ -16574,11 +16570,12 @@ const VFP_CATEGORIES = [
     model: { name: 'This model', color: '#f0b040',
       fn: year => (_tierModelB().lunisolar.ellipticityRatioOfDateAtYear(year) - 1) * 1000 },
     references: [
-      // the anchor line: the observed secular J̇₂ (Cox & Chao 2002, the SLR
-      // series 1979–2001) through J2000 — the channel's gain is derived from
-      // it, so model and line share the J2000 value and slope by construction
-      { name: 'Observed J̇₂ (Cox & Chao 2002) — the J2000 anchor line', color: '#4fc3f7', dash: true, validYears: [1979, 2001],
-        fn: year => (year - 2000) * K.deepTime.j2RateJ2000PerYr / K.physicalConstants.earthJ2 * 1000,
+      // the observed secular J̇₂ (Cox & Chao 2002, the SLR series 1979–2001)
+      // through J2000 — a CITATION (the observed total, the modern melt
+      // included); the channel's own J2000 rate is the GIA-only prediction
+      // beside it, not an anchor
+      { name: 'Observed J̇₂ (Cox & Chao 2002) — the satellite line through J2000', color: '#4fc3f7', dash: true, validYears: [1979, 2001],
+        fn: year => (year - 2000) * R.giaCoxChaoPeltier.dJ2DtPerYr / K.physicalConstants.earthJ2 * 1000,
         sourceUrl: 'https://doi.org/10.1126/science.1072188' },
     ],
     referencePoints: [
@@ -16595,7 +16592,8 @@ const VFP_CATEGORIES = [
     // the Reading quotes the stage table's own ratios (read live, never typed)
     get reading() {
       const r = _PC.GIA_FARHAT_2022.stages.map((s) => { const mv = (_tierModelB().lunisolar.ellipticityRatioOfDateAtYear(2000 - s.ageKyr * 1000) - 1) * 1000; return Number.isFinite(mv) && mv !== 0 ? (s.permil / mv).toFixed(1) : '—'; });
-      return 'The sign agrees with the referee: J₂ falls at the glacial maxima (mass moved to the poles reduces the flattening) and rises at the interglacials, so the day is shorter at the glacial maxima. The amplitude does not: the stage table reads the channel ' + r[0] + '× below the full-GIA computation at the Last Glacial Maximum and ' + r[1] + '× at the last interglacial. Both are anchored on the same observed J̇₂, but the referee reaches its amplitude through a viscoelastic relaxation whose present rate is the post-deglacial transient, while the channel reaches the same J̇₂ as the slope of a lagged orbital ice proxy — a single-lag proxy with one sign cannot carry both the loading response and the post-unloading relaxation, so its gain fixes the slope at J2000 and the cycle’s amplitude follows. The channel’s amplitude is an open item; the J2000 agreement is by construction and not a test.';
+      const g = _alphaGia();
+      return 'The sign agrees with the referee: J₂ falls at the glacial maxima (mass moved to the poles reduces the flattening) and rises at the interglacials, so the day is shorter at the glacial maxima. The channel is the solid Earth’s two-mode response to the ice load on the cited load Love numbers; its slow mode (share ' + g.solved.f.toFixed(2) + ', ' + g.solved.tau2Kyr.toFixed(1) + ' kyr) is solved on the referee’s own glacial-peak amplitude and the GIA-only present rate, so the stage table reads the referee ' + r[0] + '× the channel at the Last Glacial Maximum by construction and ' + r[1] + '× at the last interglacial — the Eemian under-read is the recorded finding (the form holds less un-relaxed rebound 5 kyr after the MIS 6 deglaciation than the referee). The satellite line is the observed total with the modern melt; the channel’s J2000 rate is the pre-industrial GIA-only prediction beside it, ' + (86400e3 * (2 / 3) * g.budget.j2RateJ2000PerYr / EARTH_MOI_FACTOR * 100).toFixed(2) + ' ms/cy of the day.';
     },
   },
   {
@@ -21810,8 +21808,8 @@ function setupGUI() {
       'Not a fit: 1,296,000 / p_A with p_A the IAU 2006 general precession in longitude, 50.28796195 \u2033/yr; the J2000 tropical year is derived from it and the sidereal year. The deep-time rate composes \u03C9(t)/\u03C9\u2080 \u00B7 p\u2080 \u00B7 [f_S + (1 \u2212 f_S)(a\u2080/a_M)\u00B3 \u00B7 R(t)] \u00B7 cos \u03B5\u0304(t)/cos \u03B5\u0304(0), with R(t) the Laplace-plane regime factor (1 at J2000; inside the Laplace radius the lunar term shuts off) and \u03B5\u0304(t) the cited mean obliquity of date; f_S, the solar share of the J2000 torque, is derived from GM\u2609, the lunar constants and the J2000 obliquity.');
     row('Lunar recession history \u00B7 cited input, paleo-tested',
       'The Earth\u2013Moon distance history is a cited input (Farhat et al. 2022, AstroGeo22) with the LLR rate 3.82 cm/yr as its J2000 slope; nothing in it is fitted here. It is tested, not fitted, against the 45-anchor paleo gate (day counts, Moon distances, precession rates; an unexplained improvement fails too); the three Zhou 2024 Mesoproterozoic rows sit 0.9\u20132.7\u03C3 off and are the stated open discrepancy.');
-    row('GIA channel \u00B7 k derived, \u03C4 = ' + ALPHA_GIA_RELAXATION_KYR + ' kyr measured',
-      'The polar moment\u2019s lagged response to the climate formula\u2019s ice proxy: the coupling k is derived at runtime from the Cox & Chao 2002 dJ\u2082/dt; the relaxation time is measured against the historical \u0394T record.');
+    row('GIA channel \u00B7 the load response, the slow mode solved (\u03C4\u2082 = ' + _alphaGia().solved.tau2Kyr.toFixed(1) + ' kyr)',
+      'The solid Earth\u2019s two-mode response to the ice load \u2014 the records behind J2000, the fitted ice response under the drawn CO\u2082 scenario ahead \u2014 on the cited load Love numbers; the slow mode\u2019s share and time are solved at construction on the cited glacial-peak amplitude and the GIA-only present rate; \u03B1 follows J\u2082 by the degree-2 identity. The solar tide\u2019s share of the braking torque is its own term of the day-length budget. Nothing is fitted to the eclipse record.');
     row('Solar mass loss \u00B7 cited',
       'Luminosity/c\u00B2 plus wind, from published constants \u2014 the Driver-2 stretch of every heliocentric period, and the \u03BC(t) the two-expansions consistency leg tests.');
     head('The scene\u2019s world frame \u2014 the J2000 ecliptic, one view literal');
@@ -36314,10 +36312,11 @@ function updatePredictions() {
     predictions.solarDayLayer3 = o.lodKinematic + _h5 + (_cycleSum - _resLod);
     predictions.lodReal = computeLodRealSecondsAtEpoch(engineYear);
 
-    // dLOD/dt decomposition (tidal + GIA + stack), in ms/century, live per-frame.
-    // At J2000: tidal +2.12, GIA −0.35, stack ≈ 0, net L2 +1.77 ≈ IERS +1.75.
+    // dLOD/dt decomposition (tidal + solar + GIA + stack), in ms/century, live per-frame.
+    // At J2000: lunar tidal +2.12, solar +0.43, GIA −0.79, stack ≈ 0, net L2 +1.77 ≈ IERS +1.75.
     const _dLod = dLodDtDecompositionAtAge(_tMa);
     predictions.dLodDtTidal_msCy  = _dLod.tidal  !== null ? _dLod.tidal  : 0;
+    predictions.dLodDtSolar_msCy  = _dLod.solar  !== null ? _dLod.solar  : 0;
     predictions.dLodDtGia_msCy    = _dLod.gia    !== null ? _dLod.gia    : 0;
     predictions.dLodDtStack_msCy  = _dLod.stack  !== null ? _dLod.stack  : 0;
     predictions.dLodDtResonator_msCy = _dLod.resonator !== null ? _dLod.resonator : 0;

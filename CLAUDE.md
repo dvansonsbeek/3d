@@ -352,10 +352,11 @@ the gate it became.
   `gh run list`, never off the push. (§1.58)
 - **A channel's SIGN is read against a published computation of the same
   observable, never off the prose that names its mechanism — and an anchor at
-  one instant does not fix a cycle's amplitude** — the GIA channel makes the
-  day SHORTER at the glacial maxima (Farhat, Laskar & Boué 2022's full-GIA
-  δJ₂/J₂ carries the shipped sign and ~13× the shipped amplitude: the
-  amplitude is an open item, TODO B). (§1.59)
+  one instant does not fix a cycle's amplitude** — the GIA channel is the solid
+  Earth's two-mode response to the ice LOAD (ONE home `climate/gia-channel`,
+  the records behind J2000, the fitted ice response ahead), its slow mode
+  SOLVED on the cited amplitude AND the GIA-only present rate, the solar tide
+  its own term of the budget; gate `test:gia-channel`. (§1.59)
 - **A drawn object has the unit of its OWN scene, a scene centred on a body
   has that body at its origin, and a cap is computed on the field the camera
   has** — the Galaxy from outside (`build-galaxy-disk.js`, an illustration)
@@ -400,7 +401,9 @@ the gate it became.
 calendar/angle helpers against the legacy bodies), the layer gates
 (`test:layer0`, `test:cited-history`, `test:laplace-regime` — the
 Laplace-plane regime's anchor, era, limits, referees and edge rows —,
-`test:solar-scales` — the lunar inequalities' m-family of date —, `test:layer1`,
+`test:solar-scales` — the lunar inequalities' m-family of date —,
+`test:gia-channel` — the GIA channel from load physics: the solve, the
+amplitude, rate and budget rules, the forecast ≡ the fit, the joins —, `test:layer1`,
 `test:observer` — the rise/set tier: the Meeus thresholds, the polar and
 skipped-event states, the era refusal, the moved Moon-altitude function ≡
 its former API body —),
@@ -590,7 +593,7 @@ what actually made corrections stick here.
 | `packages/physics`, `packages/model-values`, `packages/api` | the published npm packages (@essrt scope) and the API/MCP server — the website and world consume these; refits reach them via `values:package:write` + republish. One-home helpers (plan 13 B1–B3): `time/calendar`, `math/angles`, `earth/mass-chain`, `constants/units`, `deltat/deep-time-chain`. `packages/physics/src/model.js` is a COMPOSER: `createModel()`'s assembly runs the named slices of `packages/physics/src/model/` in dependency order on one shared context (plan 15 — a quantity is found by its slice's filename: `one-source-movement`, `lunar-theory`, `sun-mean-longitude`, `sun-and-eclipses`, `surface`, …; the seven forward bindings are the typed `late` set in `model/context.js`). The generators that run on the model hash the composer AND every slice (`modelSourceFiles()` in `tools/lib/artifact-inputs.js`) — except the lunar cumulative bank, which hashes the slices MINUS the eclipse tier, the cardinal instants and the surface (`modelSourceFilesExcluding`), so an eclipse edit no longer costs the 2-hour bank |
 | `tools/explore/` | frozen research one-offs (and the print-only scripts that left `tools/verify/`) — findings live in `docs/`; a script stays only while something names it (its README states the rule) |
 | `tools/docs/export-figures.mjs` | every script-drawn figure of the website and the paper, from ONE manifest (the website repo's `docs/figures.json`) — the simulator's own Export buttons driven headlessly on the built bundle; a figure that is not script-generated goes stale unseen |
-| `data/deltaT-4flag-fit.json`, `data/core-mantle-resonator-stage1.json`, `public/input/climate-formula-coefficients.json`, `data/deep-time-fitted.json` | the shipped fitted artifacts, each its fitter's (the last holds the GIA τ only since plan 12) — embedded by `generate.mjs`. The ΔT pair is GOVERNED: the joint `--write` stamps an `inputs` block, `check:artifacts` fails when the physics it was fitted on moves, and `regen:cascade` lists the stale fit as a by-hand step — a re-close is a decision, never an automatic regeneration. The anchor `deltaTStart` ships INSIDE the fit artifact (`FIT.DT_ANCHOR`) |
+| `data/deltaT-4flag-fit.json`, `data/core-mantle-resonator-stage1.json`, `public/input/climate-formula-coefficients.json`, `data/ice-response-fit.json` | the shipped fitted artifacts, each its fitter's (the last the GIA channel's forecast driver, plan 68 C) — embedded by `generate.mjs`. The ΔT pair is GOVERNED: the joint `--write` stamps an `inputs` block, `check:artifacts` fails when the physics it was fitted on moves, and `regen:cascade` lists the stale fit as a by-hand step — a re-close is a decision, never an automatic regeneration. The anchor `deltaTStart` ships INSIDE the fit artifact (`FIT.DT_ANCHOR`) |
 | `data/astrogeo22-earth-moon.json` | the CITED Earth–Moon distance history (Farhat et al. 2022, AstroGeo22; `npm run import:astrogeo22`) — embedded as `deltat/moon-distance-artifact.cjs`, read by `deltat/moon-distance-history.cjs` (plan 12 option A) |
 | `public/textures/earth/` and `public/textures/<body>/` | the Earth's day maps by age (Scotese's PaleoAtlas v3, CC BY 4.0, `npm run import:paleoatlas`; the Pleistocene ice blended by the model's OWN ice history; the derived future tiers) and the Moon's, Mercury's, Mars's and Saturn's surface tiers (`npm run build:body-tiers`) — ONE `manifest.json` per body read by the scene's `updateEra` / `makeSurfaceTiers` and the About folder, gated by `check:surface-tiers` |
 | `public/textures/sky/`, `public/textures/galaxy/`, `public/textures/galaxies/`, `public/input/galactic-companions.json` | the Milky Way dome (ESO/S. Brunier's panorama, stars removed, `npm run build:sky-dome`, the Galactic frame through ONE home `sky/galactic-frame`), the Galaxy from outside (a GENERATED face-on map from cited fits, `npm run build:galaxy-disk`, an illustration drawn in the scene's own parsec-unit scene, the zoom-out capped at `CAMERA_MAX_DISTANCE_UNITS`), the nearest galaxies cut from the panorama at their MEASURED place and placed at their cited distances (`npm run build:local-galaxies`), and the Local Volume Database companions (Pace 2025, CC0; `npm run import:galactic-companions`) — each with a STATIC manifest and licence record under `check:surface-tiers`, gated by the browser `sky-of-date` rows and `galactic-companions.js` (§1.47, §1.60–§1.62) |

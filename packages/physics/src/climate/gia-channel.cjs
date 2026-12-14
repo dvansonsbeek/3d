@@ -1,0 +1,259 @@
+/**
+ * THE GIA CHANNEL FROM LOAD PHYSICS — ONE home (holisticuniverse plan 69; doc 111 §1.59). The oblateness and the
+ * polar moment of date as the solid Earth's degree-2 response to the ICE LOAD, in place of the retired lagged-proxy
+ * channel (doc 109 §23: the Cox & Chao anchor, the factor 2.0 and the fitted τ).
+ *
+ * THE FORM. A two-mode viscoelastic Earth under the load L(t), the ice above present in metres of sea-level equivalent:
+ *
+ *   δJ₂(t)/J₂₀ = c · [ (1 + k_e)·L(t) + (k_f − k_e)·( (1 − f)·(L ∗ h_τ₁)(t) + f·(L ∗ h_τ₂)(t) ) ],   h_τ = (1/τ)·e^(−t/τ)
+ *
+ * c = −(ρ_w·A_ocean / M⊕)·(⟨P₂⟩ice − ⟨P₂⟩ocean)/J₂₀ the rigid-Earth response per metre, k_e / k_f the cited elastic and
+ * fluid degree-2 load Love numbers, τ₁ the fast mode (1 kyr); the slow mode's share f and time τ₂ are SOLVED at
+ * construction on two published quantities with their bands (public/input/gia-load-physics.json referees): the
+ * glacial-peak amplitude relative to present (Farhat, Laskar & Boué 2022) and the GIA-ONLY present rate J̇₂ (the
+ * viscous modes' rate at J2000 with the load on its Holocene plateau — the referees' definition, an ice model at
+ * rest after the deglaciation; the rate equation is linear in f, the amplitude fixes τ₂ by bisection). Everything
+ * else is a PREDICTION of the solved form: the last interglacial, the 3-Myr mean, the day swing, the Holocene
+ * history the eclipse era sees, the J2000 budget's GIA share. α follows by the degree-2 identity for a surface
+ * redistribution, Δα = (2/3)·ΔJ₂ (doc 99), so one table carries both observables.
+ *
+ * THE LOAD, from the records, relative to the present plateau: the sea-level stack (Spratt & Lisiecki 2016, long PC1,
+ * 0–800 ka — ice volume directly) held at its 4.2-ka value to J2000 (Lambeck et al. 2014: ≤ 1 m since 4.2 ka, below
+ * the stack's grain); LR04 (Lisiecki & Raymo 2005) mapped to the stack's metres by an ordinary least-squares line on
+ * their overlap (the record's own m/‰ — plan 26's 67, measured here, never typed) from 800 ka to the record's end,
+ * 5.32 Ma; the cited ice inventory beyond it (Greenland absent before the NH glaciation, all ice before the Antarctic
+ * one — the same baseline as before, now FULLY COMPENSATED at depth, (1 + k_f)·L, as a load of Myr age is); and
+ * AHEAD of J2000 the fitted ice response on the model's own forward forcing under the DRAWN CO₂ scenario
+ * (climate/ice-response.cjs, the fit's own evaluator: the same V the fit artifact's forward table carries), in the
+ * record's metres per ‰, to the forcing's reach (+1 Myr); today's ice beyond. Every join is the regimes' C¹ smoothstep
+ * over ±50 kyr (one-sided over 100 kyr at the record's ends). The response is tabulated ONCE at construction on a
+ * 0.1-kyr grid over the table's domain by the exact recursion of each mode for a load linear between nodes, and read
+ * by linear interpolation — PURE in the year, visit-order independent (the sampler-purity gate). Beyond the table the
+ * response is the quasi-static (1 + k_f)·c·L of a load that moves on Myr scales (the baseline), and zero beyond the
+ * forecast: the ice state is today's where no record and no forecast applies — no claim, said so.
+ *
+ * THE J2000 RATES are the record's: at J2000 the derivative is read on the past side of the node (the plateau — the
+ * pre-industrial state the referees and the eclipse budget describe); ahead of it the forecast's. The modern melt
+ * is a cited registry row, never added here (doc 111 §1.59).
+ */
+'use strict';
+
+const { mergeOrbitalHistories, createCo2OfDate, createIceResponseEvaluator, interpAscending } = require('./ice-response.cjs');
+
+/** C¹ smoothstep 0 → 1 over [0, 1]. @param {number} x @returns {number} */
+const smoothstep = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+
+/** the table's conventions — ONE home (the chain's solar term reads the domain from the channel) */
+const GIA_TABLE = Object.freeze({
+  stepKyr: 0.1,
+  /** the regimes' join half-width (plan 26): ±50 kyr at a shared boundary, 100 kyr one-sided at a record's end */
+  joinHalfKyr: 50,
+  /** the sea-level stack ↔ LR04 hand-over, kyr BP, and the overlap the m/‰ line is fitted on */
+  stackToLr04Kyr: 800,
+  overlapKyr: /** @type {[number, number]} */ ([0, 800]),
+  /** the table reaches 180 kyr past the record's old end (the baseline's join, then the modes' relaxation) and 100 kyr past the forecast's */
+  pastMarginKyr: 180,
+  futureMarginKyr: 100,
+  /** the solve's grid: the stack's span at the table's step */
+  solveSpanKyr: 800,
+  /** the stage ages the gate reads (the referees quote the stage, not the instant) */
+  lastInterglacialKyr: 123,
+  mean3MyrKyr: 3000,
+  /** the slow mode's time is scanned on a log grid between these bounds (kyr), the root refined by bisection */
+  tau2ScanKyr: /** @type {[number, number]} */ ([2, 500]),
+});
+
+/**
+ * @param {{
+ *   loadResponse: { loveNumberElasticK2: number, loveNumberFluidK2: number, seaWaterDensityKgM3: number, oceanAreaM2: number, iceMeanP2: number, oceanMeanP2: number, fastModeTau1Kyr: number, holoceneLoadPlateauStartKyr: number, lgmWindowKyr: number[] },
+ *   referees: { glacialPeakAmplitudeRel: number, giaOnlyJ2RateJ2000PerYr: number },
+ *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
+ *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
+ *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any } },
+ *   iceResponse: { lagKyr: number, co2RelaxationKyr: number, intercept: number, b_e: number, b_epsDeg: number, b_eSinPeri: number, c_lnCo2: number, co2RefPpm: number },
+ *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
+ *   iceMeanP2?: number, forecastScenarioId?: string,
+ * }} cfg — iceMeanP2 overrides the input's central geometry (the band's edges, for the gate); forecastScenarioId the drawn one by default
+ */
+function createGiaChannel(cfg) {
+  const LR = cfg.loadResponse, REF = cfg.referees, INV = cfg.iceInventory;
+  const kE = LR.loveNumberElasticK2, kF = LR.loveNumberFluidK2, tau1 = LR.fastModeTau1Kyr;
+  const p2Ice = cfg.iceMeanP2 ?? LR.iceMeanP2;
+  /** δJ₂/J₂₀ per metre of sea-level equivalent on the rigid Earth */
+  const cPerMetre = -(LR.seaWaterDensityKgM3 * LR.oceanAreaM2 / cfg.earthMassKg) * (p2Ice - LR.oceanMeanP2) / cfg.j2J2000;
+  const STEP = GIA_TABLE.stepKyr, JOIN = GIA_TABLE.joinHalfKyr;
+
+  // ── the records: the stack (metres, present-relative sea level → ice above present = −SL) and LR04 mapped onto it ──
+  const SL = cfg.iceLoad.seaLevel, L4 = cfg.iceLoad.lr04;
+  const stackIceAt = (/** @type {number} */ kyr) => -interpAscending(kyr, SL.ageKyr, SL.metres);
+  const lr04At = (/** @type {number} */ kyr) => interpAscending(kyr, L4.ageKyr, L4.permil);
+  // the m/‰ line: ordinary least squares of the stack's ice on LR04 over their overlap, on the stack's own grid
+  let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+  for (let i = 0; i < SL.ageKyr.length; i++) {
+    const a = SL.ageKyr[i];
+    if (a < GIA_TABLE.overlapKyr[0] || a > GIA_TABLE.overlapKyr[1]) continue;
+    const x = lr04At(a), y = -SL.metres[i];
+    n++; sx += x; sy += y; sxx += x * x; sxy += x * y;
+  }
+  const metresPerPermil = (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  const lineIntercept = (sy - metresPerPermil * sx) / n;
+  const lr04IceAt = (/** @type {number} */ kyr) => metresPerPermil * lr04At(kyr) + lineIntercept;
+  const recordEndKyr = L4.ageKyr[L4.ageKyr.length - 1];
+  const plateauKyr = LR.holoceneLoadPlateauStartKyr;
+  /** the present level: the stack at the plateau's start — every load below is relative to it */
+  const presentMetres = stackIceAt(plateauKyr);
+  /** the ice baseline beyond the record, metres relative to today (less ice → negative), the cited inventory's ages. @param {number} kyr */
+  const baselineAt = (kyr) => {
+    const ageMa = kyr / 1000;
+    const sNh = smoothstep((ageMa - INV.nhGlaciationOnsetMa) / INV.nhGlaciationWidthMyr), sEot = smoothstep((ageMa - INV.eotMa) / INV.eotWidthMyr);
+    return -(INV.greenlandSeaLevelM * sNh + (INV.presentIceSeaLevelM - INV.greenlandSeaLevelM) * sEot);
+  };
+  /** the PAST load relative to the present plateau, metres, at an age in kyr BP ≥ 0. @param {number} kyr */
+  const pastLoadAt = (kyr) => {
+    if (kyr <= plateauKyr) return 0;
+    const H = GIA_TABLE.stackToLr04Kyr;
+    if (kyr <= H - JOIN) return stackIceAt(kyr) - presentMetres;
+    if (kyr < H + JOIN) { const w = smoothstep((kyr - H + JOIN) / (2 * JOIN)); return (1 - w) * (stackIceAt(kyr) - presentMetres) + w * (lr04IceAt(kyr) - presentMetres); }
+    if (kyr <= recordEndKyr) return lr04IceAt(kyr) - presentMetres;
+    const w = smoothstep((kyr - recordEndKyr) / (2 * JOIN));   // the record's end: a one-sided join to the baseline over 100 kyr
+    return (1 - w) * (lr04IceAt(recordEndKyr) - presentMetres) + w * baselineAt(kyr);
+  };
+
+  // ── the forecast: the fitted response under the drawn scenario, in the record's metres, relative to its J2000 value ──
+  const FC = cfg.forecast;
+  const histories = mergeOrbitalHistories(FC.forcing, null);
+  const co2 = createCo2OfDate({ epica: FC.co2.epica, cenco2pip: FC.co2.cenco2pip, scenarios: FC.co2.scenarios });
+  const scenarioId = cfg.forecastScenarioId ?? co2.drawnScenarioId;
+  const forecastEndKyrAhead = -histories.tKyrBP[0];   // the forcing's reach (its oldest row is the furthest ahead)
+  const evaluator = createIceResponseEvaluator({ shipped: cfg.iceResponse, histories, co2, endKyrBP: -forecastEndKyrAhead });
+  const vJ2000 = evaluator.vPermilAt(scenarioId, 0);
+  /** the forecast's own grain, kyr — the forcing's grid step; the forecast attaches to the plateau over its first step */
+  const forecastStepKyr = histories.tKyrBP[1] - histories.tKyrBP[0];
+  /** the FUTURE load relative to the present, metres, at kyr BP < 0: the response's change since J2000 — joined to the
+   *  plateau C¹ over the forecast's first grain (a 1-kyr-grain forecast says nothing about the first century: the J2000 rates
+   *  stay the record's) — and zero beyond the forecast's reach. @param {number} kyr */
+  const futureLoadAt = (kyr) => {
+    const ahead = -kyr;
+    if (ahead <= forecastEndKyrAhead) return smoothstep(ahead / forecastStepKyr) * (evaluator.vPermilAt(scenarioId, kyr) - vJ2000) * metresPerPermil;
+    const w = smoothstep((ahead - forecastEndKyrAhead) / (2 * JOIN));
+    return (1 - w) * (evaluator.vPermilAt(scenarioId, -forecastEndKyrAhead) - vJ2000) * metresPerPermil;
+  };
+  /** the load relative to the present, metres, at an age in kyr BP (negative ahead). @param {number} kyr */
+  const loadAt = (kyr) => (kyr >= 0 ? pastLoadAt(kyr) : futureLoadAt(kyr));
+
+  // ── the response on a grid: time ascending, each mode by the exact recursion for a load linear between nodes ──
+  /** @param {(kyr: number) => number} L @param {number} startKyrBP @param {number} endKyrBP @param {number} f @param {number} tau2 */
+  const responseOnGrid = (L, startKyrBP, endKyrBP, f, tau2) => {
+    const count = Math.round((startKyrBP - endKyrBP) / STEP) + 1;
+    const J = new Float64Array(count), I1 = new Float64Array(count), I2 = new Float64Array(count), Lv = new Float64Array(count);
+    const a1 = Math.exp(-STEP / tau1), g1 = 1 - (tau1 / STEP) * (1 - a1);
+    const a2 = Math.exp(-STEP / tau2), g2 = 1 - (tau2 / STEP) * (1 - a2);
+    let l0 = L(startKyrBP), i1 = l0, i2 = l0;   // start relaxed
+    for (let k = 0; k < count; k++) {
+      const l = k === 0 ? l0 : L(startKyrBP - k * STEP);
+      if (k > 0) { i1 = a1 * i1 + (1 - a1) * l0 + (l - l0) * g1; i2 = a2 * i2 + (1 - a2) * l0 + (l - l0) * g2; }
+      Lv[k] = l; I1[k] = i1; I2[k] = i2;
+      J[k] = cPerMetre * ((1 + kE) * l + (kF - kE) * ((1 - f) * i1 + f * i2));
+      l0 = l;
+    }
+    return { startKyrBP, endKyrBP, count, J, I1, I2, L: Lv, idx: (/** @type {number} */ kyr) => Math.round((startKyrBP - kyr) / STEP) };
+  };
+  /** the viscous modes' rate at a node, δJ₂/J₂₀ per YEAR (the GIA-only rate the referees define). @param {ReturnType<typeof responseOnGrid>} g @param {number} k @param {number} f @param {number} tau2 */
+  const viscousRatePerYrAt = (g, k, f, tau2) => cPerMetre * (kF - kE) * ((1 - f) * (g.L[k] - g.I1[k]) / tau1 + f * (g.L[k] - g.I2[k]) / tau2) / 1000;
+
+  // ── the solve: f from the GIA-only present rate (linear in f) at a trial τ₂, τ₂ from the glacial-peak amplitude ──
+  const SOLVE_START = GIA_TABLE.solveSpanKyr;
+  const [lgmLo, lgmHi] = LR.lgmWindowKyr;
+  const rateRefRel = REF.giaOnlyJ2RateJ2000PerYr / cfg.j2J2000;
+  const solveAt = (/** @type {number} */ tau2) => {
+    const g0 = responseOnGrid(pastLoadAt, SOLVE_START, 0, 0, tau2), g1 = responseOnGrid(pastLoadAt, SOLVE_START, 0, 1, tau2);
+    const k0 = g0.count - 1;
+    const r0 = viscousRatePerYrAt(g0, k0, 0, tau2), r1 = viscousRatePerYrAt(g1, k0, 1, tau2);
+    const f = (rateRefRel - r0) / (r1 - r0);
+    const g = responseOnGrid(pastLoadAt, SOLVE_START, 0, f, tau2);
+    let peak = Infinity;
+    for (let k = g.idx(lgmHi); k <= g.idx(lgmLo); k++) peak = Math.min(peak, g.J[k] - g.J[k0]);
+    return { f, tau2, peak, residual: peak - REF.glacialPeakAmplitudeRel, g };
+  };
+  const solve = () => {
+    const [lo, hi] = GIA_TABLE.tau2ScanKyr;
+    const taus = []; for (let x = Math.log10(lo); x <= Math.log10(hi) + 1e-9; x += 0.05) taus.push(10 ** x);
+    const res = taus.map(solveAt);
+    let best = null;
+    for (let i = 1; i < taus.length; i++) {
+      if (Math.sign(res[i].residual) === Math.sign(res[i - 1].residual)) continue;
+      let a = taus[i - 1], b = taus[i], ra = res[i - 1].residual;
+      for (let it = 0; it < 40; it++) { const m = Math.sqrt(a * b), rm = solveAt(m).residual; if (Math.sign(rm) === Math.sign(ra)) { a = m; ra = rm; } else b = m; }
+      const sol = solveAt(Math.sqrt(a * b));
+      const physical = sol.f >= 0 && sol.f <= 1;
+      if (!best || (physical && !(best.f >= 0 && best.f <= 1))) best = { ...sol, root: true };
+    }
+    if (!best) { const i = res.reduce((m, r, k) => (Math.abs(r.residual) < Math.abs(res[m].residual) ? k : m), 0); best = { ...res[i], root: false }; }
+    return best;
+  };
+  const sol = solve();
+  const f = sol.f, tau2 = sol.tau2;
+
+  // ── the table over the channel's domain ──
+  const tableStartKyrBP = recordEndKyr + GIA_TABLE.pastMarginKyr;
+  const tableEndKyrBP = -(forecastEndKyrAhead + GIA_TABLE.futureMarginKyr);
+  const T = responseOnGrid(loadAt, tableStartKyrBP, tableEndKyrBP, f, tau2);
+  const kJ2000 = T.idx(0);
+  const jJ2000 = T.J[kJ2000];
+  /** δJ₂/J₂₀ relative to J2000 at an age in kyr BP: the table inside its domain, the quasi-static baseline before it, zero beyond the forecast. @param {number} kyr */
+  const deltaJ2RelAt = (kyr) => {
+    const p = (tableStartKyrBP - kyr) / STEP;
+    if (p <= 0) return cPerMetre * (1 + kF) * baselineAt(kyr) - jJ2000;
+    if (p >= T.count - 1) return T.J[T.count - 1] - jJ2000;
+    const i = Math.floor(p), w = p - i;
+    return T.J[i] + w * (T.J[i + 1] - T.J[i]) - jJ2000;
+  };
+  /** d(δJ₂/J₂₀)/dyear at an age: the table segment's slope — at a node the segment on the PAST side (J2000: the record's), per year. @param {number} kyr */
+  const deltaJ2RelRateAt = (kyr) => {
+    const p = (tableStartKyrBP - kyr) / STEP;
+    if (p <= 0 || p >= T.count - 1) return 0;
+    const i = Math.ceil(p) - 1;   // the segment [i, i+1] with p in (i, i+1]; a node belongs to the segment before it in time
+    return (T.J[i + 1] - T.J[i]) / (STEP * 1000);
+  };
+  const yearToKyrBP = (/** @type {number} */ year) => (2000 - year) / 1000;
+  const alphaPerDeltaJ2Rel = (2 / 3) * cfg.j2J2000;   // Δα = (2/3)·ΔJ₂ = (2/3)·J₂₀·(δJ₂/J₂₀)
+
+  // ── the readings the gate and the registry quote (the central solution's predictions) ──
+  const relAt = (/** @type {number} */ kyr) => deltaJ2RelAt(kyr);
+  let mn = Infinity, mx = -Infinity;
+  for (let k = T.idx(GIA_TABLE.solveSpanKyr); k <= kJ2000; k++) { const v = T.J[k] - jJ2000; if (v < mn) mn = v; if (v > mx) mx = v; }
+  let mean3 = 0, n3 = 0;
+  for (let k = T.idx(GIA_TABLE.mean3MyrKyr); k <= kJ2000; k++) { mean3 += T.J[k] - jJ2000; n3++; }
+  const giaOnlyJ2RateJ2000PerYr = viscousRatePerYrAt(T, kJ2000, f, tau2) * cfg.j2J2000;
+  const j2RateJ2000PerYr = deltaJ2RelRateAt(0) * cfg.j2J2000;
+
+  return Object.freeze({
+    /** α(t) of date — PURE in the year. @param {number} year */
+    alphaAt: (year) => cfg.alphaJ2000 + alphaPerDeltaJ2Rel * deltaJ2RelAt(yearToKyrBP(year)),
+    /** J₂(t)/J₂₀ — PURE in the year. @param {number} year */
+    j2RatioAt: (year) => 1 + deltaJ2RelAt(yearToKyrBP(year)),
+    /** dα/dyear at a year (the record's side at J2000). @param {number} year */
+    alphaRateAt: (year) => alphaPerDeltaJ2Rel * deltaJ2RelRateAt(yearToKyrBP(year)),
+    /** d(J₂/J₂₀)/dyear at a year. @param {number} year */
+    j2RatioRateAt: (year) => deltaJ2RelRateAt(yearToKyrBP(year)),
+    /** the ice load relative to the present plateau, metres of sea-level equivalent. @param {number} year */
+    loadMetresAt: (year) => loadAt(yearToKyrBP(year)),
+    /** the fitted ice response under the drawn scenario, ‰ (the fit artifact's forward, the same evaluator). @param {number} year */
+    forecastPermilAt: (year) => evaluator.vPermilAt(scenarioId, yearToKyrBP(year)),
+    forecastScenarioId: scenarioId,
+    scenarioIds: co2.scenarioIds,
+    bandEdgeScenarioIds: co2.bandEdgeScenarioIds,
+    /** the solved slow mode and the derived scales */
+    solved: Object.freeze({ f, tau2Kyr: tau2, root: sol.root, cPerMetre, metresPerPermil, lineInterceptMetres: lineIntercept, presentMetres, iceMeanP2: p2Ice, glacialPeakRel: sol.peak }),
+    /** the J2000 rates, per year in J₂: the GIA-only (viscous) rate the slow mode is solved to, and the whole channel's on the record side */
+    budget: Object.freeze({ giaOnlyJ2RateJ2000PerYr, j2RateJ2000PerYr, elasticJ2RateJ2000PerYr: j2RateJ2000PerYr - giaOnlyJ2RateJ2000PerYr }),
+    /** the stage readings relative to J2000 (δJ₂/J₂₀): the last interglacial, the last-800-kyr extremes, the 3-Myr mean */
+    readings: Object.freeze({ lastInterglacialRel: relAt(GIA_TABLE.lastInterglacialKyr), last800KyrMinRel: mn, last800KyrMaxRel: mx, mean3MyrRel: mean3 / n3 }),
+    /** the table's domain, kyr BP (negative ahead): the record's end and the forecast's reach, each with its one-sided join */
+    domain: Object.freeze({ recordEndKyrBP: recordEndKyr, forecastEndKyrBP: -forecastEndKyrAhead, joinKyr: 2 * JOIN, tableStartKyrBP, tableEndKyrBP, stepKyr: STEP, plateauStartKyr: plateauKyr }),
+    /** the degree-2 identity's factor, Δα per unit of δJ₂/J₂₀ */
+    alphaPerDeltaJ2Rel,
+  });
+}
+
+module.exports = { createGiaChannel, GIA_TABLE, smoothstep };

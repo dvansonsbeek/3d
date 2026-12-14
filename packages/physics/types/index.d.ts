@@ -22,6 +22,7 @@ export { createDeltaTCycles } from "./deltat/cycles.cjs";
 export { createDeepTimeLod } from "./deltat/deep-time.cjs";
 export { createMoonDistanceHistory } from "./deltat/moon-distance-history.cjs";
 export { deltaTEspenakMeeusCanonSeconds } from "./deltat/historical.cjs";
+export { evalClimateL1OrbitalPermil } from "./climate/l1-orbital.cjs";
 export { createEclipseFinders } from "./eclipse/finders.cjs";
 export function createModel(constants?: Constants, opts?: {
     laws?: {
@@ -83,7 +84,10 @@ export { composeEclipticOfDate, createLunarPlaneScales, composeEclipticInclinati
 export { solarCharacteristicPower, createSolarPerturbationScales } from "./moon/solar-perturbation-scales.cjs";
 export { SCENE_OBLIQUITY_HANDOVER_YEARS, HYBRID_BEAT_TABLE_NODE_YEARS, sceneObliquityHandoverWeight, hybridBeatMeanDeg, hybridBeatBandDeg, createHybridBeatTable, composeSceneObliquityDeg, composeSceneObliquityBand } from "./earth/scene-obliquity.cjs";
 export { MOON_DISTANCE_ARTIFACT, MOON_DISTANCE_ARTIFACT_HASH } from "./deltat/moon-distance-artifact.cjs";
-export { evalClimateL1OrbitalPermil, laggedL1Terms, createAlphaGiaChannel } from "./climate/l1-orbital.cjs";
+export { createGiaChannel, GIA_TABLE } from "./climate/gia-channel.cjs";
+export { ICE_LOAD_ARTIFACT, ICE_LOAD_ARTIFACT_HASH } from "./climate/ice-load-artifact.cjs";
+export { FORECAST_ARTIFACT, FORECAST_ARTIFACT_HASH } from "./climate/forecast-artifact.cjs";
+export { ICE_RESPONSE_CO2_START_KYR_BP, mergeOrbitalHistories, orbitalDesignRow, createCo2OfDate, relaxSeries, relaxedLogCo2Series, createIceResponseEvaluator } from "./climate/ice-response.cjs";
 export { CLIMATE_FORWARD_MARKER_RULE, evalClimateFormulaProxyUnits, findExtrema, computeClimateForwardExtrema } from "./climate/forward-extrema.cjs";
 export { createEclipseFormula, recurrencesOfDate, lunarShadowGeometry, lunarTypeAt, solarShadowGeometry, solarTypeAt, axisDistanceDeg, gammaEarthRadii, DANJON_EARTH_RADIUS_FACTOR, CANON_WINDOW_YEARS, RECURRENCE_DEFAULTS, TODAYS_RECURRENCE_NAMES } from "./eclipse/formula.cjs";
 export { OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE, OBSERVER_ERA_REASON, assertObserverEra, moonAltitudeDegAt, sunAltitudeDegAt, moonHorizontalParallaxDegAt } from "./observer/altitude.cjs";

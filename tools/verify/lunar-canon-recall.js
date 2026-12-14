@@ -72,7 +72,12 @@ const INPUT_FILES = [
   // the lunar arguments' cumulative month counts (plan 30 item J; doc 111 §1.39): the integrator's
   // age axis moved the matched-tight count and two era medians, unseen by check:artifacts
   'packages/physics/src/chain-cycles/index.cjs',
-  'data/deep-time-fitted.json',
+  'packages/physics/src/climate/gia-channel.cjs',
+  'packages/physics/src/climate/ice-response.cjs',
+  'packages/physics/src/climate/ice-load-artifact.cjs',
+  'packages/physics/src/climate/forecast-artifact.cjs',
+  'data/ice-response-fit.json',
+  'public/input/gia-load-physics.json',
   'data/deltaT-4flag-fit.json',
   'data/core-mantle-resonator-stage1.json',
   'data/nbody-secular-series.json',

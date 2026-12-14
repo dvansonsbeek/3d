@@ -35,7 +35,12 @@
 import { deriveEpochParams } from '../layer0/derive-params.js';
 import { createEpochPrimitives } from '../layer0/index.js';
 import { computeMeanTropicalYearJ2000Days } from '../earth/year-lengths.cjs';
-import { createAlphaGiaChannel } from '../climate/l1-orbital.cjs';
+// The GIA channel from load physics — ONE home climate/gia-channel.cjs (plan 69): the two-mode degree-2
+// response to the ice load (the records behind J2000, the fitted ice response ahead), α by the degree-2
+// identity; its records and its forecast forcing are generated embeds (tools/constants/generate.mjs).
+import { createGiaChannel } from '../climate/gia-channel.cjs';
+import { ICE_LOAD_ARTIFACT } from '../climate/ice-load-artifact.cjs';
+import { FORECAST_ARTIFACT } from '../climate/forecast-artifact.cjs';
 import { createMoonDistanceHistory } from './moon-distance-history.cjs';
 import { createMeanObliquityHistory } from '../earth/mean-obliquity-history.cjs';
 // The Laplace-plane regime of the lunar orbit — ONE home earth/laplace-plane.cjs (plan 31 A):
@@ -143,26 +148,46 @@ export function createDeepTimeChain(deps) {
     generalPrecessionArcsecPerYr: C.earthOrbital.generalPrecessionJ2000_arcsecPerYr,
   });
 
-  // ── α(t): the GIA channel (lagged L1 response), the memo and the α pin ──
-  // PLAN 26 — the ice-volume history: the three LR04 regimes each inside its own fit window
-  // (nothing extrapolated), the 405-kyr line out of the ice proxy, the cited inventory's
-  // baseline beyond the record (Greenland absent before the NH glaciation, all ice before the
-  // Antarctic one). ONE home: climate/l1-orbital.cjs; every twin reads this chain.
-  const CLIMATE_REGIMES = F.CLIMATE_FORMULA_COEFFS.regimes;
-  const iceRegimes = ['lr04-post-mpt', 'lr04-inhg-mpt', 'lr04-pre-inhg'].map((k) => {
-    const r = CLIMATE_REGIMES[k];
-    return { l1Terms: r.L1, yStdDenormalization: r.denormalization.y_std, windowKyr: /** @type {[number, number]} */ ([r.window_kyr[0], r.window_kyr[1]]) };
+  // ── Layer 0 bundle ────────────────────────────────────────────────────────
+  const EPOCH_PARAMS = deriveEpochParams({
+    solarLuminosityW: C.physicalConstants.solarLuminosityW,
+    solarWindKgPerS: C.physicalConstants.solarWindMassLossKgPerS,
+    speedOfLightKmPerS: C.physicalConstants.speedOfLight,
+    alpha1PerMa: C.deepTime.alpha1PerMa,
+    meanSiderealYearSeconds,
+    lodJ2000Seconds: meanLengthOfDay,
+    sunMassKg: M_SUN,
+    gmEarthAloneKm3S2: GM_EARTH_ALONE,
+    gmMoonAloneKm3S2: GM_MOON_ALONE,
+    gravitationalConstantKm3KgS2: G_CONSTANT,
+    earthMoiFactorJ2000,
+    earthDiameterKm: C.bodyDiametersKm.earth,
+    moonDistanceKm,
+    moonOrbitalEccentricity: C.moonReference.moonOrbitalEccentricityBase,
+    gmEarthMoonSystemKm3S2: GM_EARTH_MOON_SYSTEM,
+    gmSunKm3S2: GM_SUN,
+    astronomicalUnitKm: currentAUDistance,
+    earthOrbitalEccentricityJ2000: C.earthOrbital.earthEccentricityJ2000,
+    moonEclipticInclinationJ2000Deg: C.moonReference.moonEclipticInclinationJ2000,
+    axialPrecessionJ2000Years: certifiedAxialPrecessionJ2000Years(),
   });
-  const alphaGia = createAlphaGiaChannel({
-    regimes: iceRegimes,
-    joinHalfKyr: 50,
-    excludePeriodsAboveKyr: 400,   // the 405-kyr line is not ice (plan 26 §2M.2: 24 m/‰ against ~67 everywhere else)
+
+  // ── α(t) and J₂(t): the GIA channel from LOAD PHYSICS (plan 69), the memo and the α pin ──
+  // ONE home climate/gia-channel.cjs: the two-mode degree-2 response of the solid Earth to the ice load — the
+  // sea-level stack and LR04 behind J2000 (the cited inventory's baseline beyond the record), the fitted ice
+  // response on the model's own forward forcing under the DRAWN CO₂ scenario ahead — on the cited Love numbers
+  // and geometry (gia-load-physics.json), the slow mode SOLVED at construction on the cited glacial-peak
+  // amplitude and the GIA-only present rate, α from J₂ by the degree-2 identity. Every twin reads this chain.
+  const alphaGia = createGiaChannel({
+    loadResponse: C.giaLoadPhysics.loadResponse,
+    referees: C.giaLoadPhysics.referees,
     iceInventory: C.deepTime.iceInventory,
-    relaxationKyr: C.deepTime.alphaGiaRelaxationKyr,
-    alphaGiaRateJ2000PerYr: C.deepTime.alphaGiaRateJ2000PerYr,
-    alphaJ2000: earthMoiFactorJ2000,
-    j2RateJ2000PerYr: C.deepTime.j2RateJ2000PerYr,
+    iceLoad: ICE_LOAD_ARTIFACT,
+    forecast: FORECAST_ARTIFACT,
+    iceResponse: F.ICE_RESPONSE,
     j2J2000: C.physicalConstants.earthJ2,
+    alphaJ2000: earthMoiFactorJ2000,
+    earthMassKg: EPOCH_PARAMS.earthMassKg,
   });
   // The α reference: while a table is being BUILT α is held at its J2000
   // reference, or the table defines itself in terms of its own output.
@@ -189,32 +214,10 @@ export function createDeepTimeChain(deps) {
     }
     return v;
   };
+  /** dα/dyear of date (0 under the pin) — the LOD rate decomposition's GIA row, analytic on the channel's table. @param {number} tMa @returns {number} */
+  const earthMoiFactorRateAtAge = (tMa) => (latticeAlphaRef ? 0 : alphaGia.alphaRateAt(2000 - tMa * 1e6));
   /** J₂(t)/J₂₀ of the GIA channel at a calendar year — PURE in year. @param {number} year @returns {number} */
   const j2RatioAtYear = (year) => alphaGia.j2RatioAt(year);
-
-  // ── Layer 0 bundle ────────────────────────────────────────────────────────
-  const EPOCH_PARAMS = deriveEpochParams({
-    solarLuminosityW: C.physicalConstants.solarLuminosityW,
-    solarWindKgPerS: C.physicalConstants.solarWindMassLossKgPerS,
-    speedOfLightKmPerS: C.physicalConstants.speedOfLight,
-    alpha1PerMa: C.deepTime.alpha1PerMa,
-    meanSiderealYearSeconds,
-    lodJ2000Seconds: meanLengthOfDay,
-    sunMassKg: M_SUN,
-    gmEarthAloneKm3S2: GM_EARTH_ALONE,
-    gmMoonAloneKm3S2: GM_MOON_ALONE,
-    gravitationalConstantKm3KgS2: G_CONSTANT,
-    earthMoiFactorJ2000,
-    earthDiameterKm: C.bodyDiametersKm.earth,
-    moonDistanceKm,
-    moonOrbitalEccentricity: C.moonReference.moonOrbitalEccentricityBase,
-    gmEarthMoonSystemKm3S2: GM_EARTH_MOON_SYSTEM,
-    gmSunKm3S2: GM_SUN,
-    astronomicalUnitKm: currentAUDistance,
-    earthOrbitalEccentricityJ2000: C.earthOrbital.earthEccentricityJ2000,
-    moonEclipticInclinationJ2000Deg: C.moonReference.moonEclipticInclinationJ2000,
-    axialPrecessionJ2000Years: certifiedAxialPrecessionJ2000Years(),
-  });
   /** The Earth's moment of inertia of date, kg·m²: I(t) = α(t)·M_E·R_E² on the ice/GIA factor of date — what the LOD budget divides the angular momentum by. @param {number} tMa @returns {number} */
   const iEarthAtAge = (tMa) => earthMoiFactorAtAge(tMa) * EPOCH_PARAMS.earthMassKg * EPOCH_PARAMS.earthRadiusM * EPOCH_PARAMS.earthRadiusM;
 
@@ -228,6 +231,54 @@ export function createDeepTimeChain(deps) {
   // the precession RATE of date is the constant's
   // scaling × cos ε̄(t)/cos ε̄(0); the hybrid keeps integrating on the constant.
   const meanObliquity = createMeanObliquityHistory({ table: deps.moonDistanceArtifact });
+
+  // ── The solar tide's angular-momentum transfer (plan 69) ──
+  // The modern budget's SOLAR share of the braking torque (gia-load-physics.json solarTide, the cited dissipation
+  // budget) applied to the lunar torque's J2000 value from the cited recession's own slope: the Earth–Moon system
+  // loses spin angular momentum to the heliocentric orbit at T_solar, constant over the channel's record domain
+  // (the Sun's tidal forcing moves by < 10⁻⁴ over 5 Myr) and switched off C¹ beyond it through the channel's own
+  // joins — the deep chain's net non-lunar braking is bounded by the paleo record to a few per cent (the
+  // compensation an open item), and the momentum once transferred stays transferred: L_EM(age) = L_EM,0 +
+  // T_solar·τ_eff(age), τ_eff the torque's weight integrated from J2000 (exact: the smoothstep's integral in
+  // closed form). The J2000 day is untouched (τ_eff(0) = 0); the tidal row of the LOD budget gains a solar twin.
+  const solarTorque = (() => {
+    const share = C.giaLoadPhysics.solarTide.shareOfBrakingTorque;
+    const SEC_PER_YR = 365.25 * 86400;
+    const a0 = EPOCH_PARAMS.moonDistanceNowM;
+    const daDtMPerS = -(/** @type {number} */ (recession.slopeMetresPerMaAtAge(0))) / 1e6 / SEC_PER_YR;   // forward time, the LLR rate
+    const lunarKgM2PerS2 = EPOCH_PARAMS.moonMassKg * 0.5 * Math.sqrt(EPOCH_PARAMS.gmEarthMoonM3S2 / a0) * daDtMPerS * EPOCH_PARAMS.moonEccentricityFactor;
+    const torqueKgM2PerS2 = lunarKgM2PerS2 * share / (1 - share);
+    const torqueKgM2PerSPerYr = torqueKgM2PerS2 * SEC_PER_YR;
+    const D = alphaGia.domain;
+    const pastEdgeYr = D.recordEndKyrBP * 1000, futureEdgeYr = -D.forecastEndKyrBP * 1000, joinYr = D.joinKyr * 1000;
+    const smooth = (/** @type {number} */ x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+    /** the torque's weight at an age (yr, positive past): 1 inside the record domain, a smoothstep to 0 over the join beyond either edge */
+    const weightAtAgeYr = (/** @type {number} */ ageYr) => {
+      const edge = ageYr >= 0 ? pastEdgeYr : futureEdgeYr, d = Math.abs(ageYr) - edge;
+      return d <= 0 ? 1 : 1 - smooth(d / joinYr);
+    };
+    /** ∫₀^age weight, yr — signed with the age (the past positive) */
+    const effectiveYrAtAgeYr = (/** @type {number} */ ageYr) => {
+      const edge = ageYr >= 0 ? pastEdgeYr : futureEdgeYr, m = Math.abs(ageYr);
+      let v;
+      if (m <= edge) v = m;
+      else { const x = Math.min((m - edge) / joinYr, 1); v = edge + joinYr * (x - x * x * x + 0.5 * x * x * x * x); }   // ∫₀ˣ (1 − s(u)) du = x − x³ + x⁴/2
+      return ageYr >= 0 ? v : -v;
+    };
+    const lEm0 = EPOCH_PARAMS.totalAngularMomentumKgM2S;
+    return Object.freeze({
+      shareOfBrakingTorque: share,
+      lunarTorqueJ2000KgM2PerS2: lunarKgM2PerS2,
+      torqueKgM2PerS2,
+      /** the deep past's constant: the momentum beyond the record domain, the transfer held (the genesis edge's budget) */
+      lEmDeepPastKgm2S: lEm0 + torqueKgM2PerSPerYr * effectiveYrAtAgeYr(pastEdgeYr + joinYr),
+      /** the Earth–Moon angular momentum of date, kg m²/s. @param {number} tMa */
+      lEmAtAgeKgm2S: (tMa) => lEm0 + torqueKgM2PerSPerYr * effectiveYrAtAgeYr(tMa * 1e6),
+      /** its rate in FORWARD time, kg m²/s per year (negative: the system loses spin to the orbit). @param {number} tMa */
+      lEmRateKgm2SPerYrAtAge: (tMa) => -torqueKgM2PerSPerYr * weightAtAgeYr(tMa * 1e6),
+      weightAtAgeYr, effectiveYrAtAgeYr,
+    });
+  })();
 
   // ── The ΔT cycle stack (the fitted terms, periods stated in years) ────────
   const DT = F.DT_STACK, RES = F.DT_RESONATOR;
@@ -300,6 +351,10 @@ export function createDeepTimeChain(deps) {
     // whose SOLAR node form it reads — a lazy read; every rate is evaluated after assembly)
     lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa),
     moiFactorAtAge: earthMoiFactorAtAge,
+    moiFactorRateAtAge: earthMoiFactorRateAtAge,
+    // the solar tide's transfer (plan 69): the angular momentum of date and its forward rate
+    lEmAtAgeKgm2S: solarTorque.lEmAtAgeKgm2S,
+    lEmRateKgm2SPerYrAtAge: solarTorque.lEmRateKgm2SPerYrAtAge,
     precessionPeriodJ2000YearsFn: certifiedAxialPrecessionJ2000Years,
     nodalPeriodYearsFn: () => 1296000 / s3ArcsecPerYr,
     cycleLodSumAt: dtCycleLodCorrectionSum,
@@ -309,7 +364,7 @@ export function createDeepTimeChain(deps) {
   });
 
   // ── Layer 0 primitives ────────────────────────────────────────────────────
-  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, alphaAtAgeMa: earthMoiFactorAtAge, moonDistanceMetresAtAge: recession.distanceMetresAtAge, meanObliquityCosRatioAtAge: meanObliquity.cosRatioAtAge, /** The Laplace-plane regime factor R(t) of the lunar torque term — the coupled spin–orbit precession inside the Laplace radius, 1 at J2000 (ONE home earth/laplace-plane). */ lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa) });
+  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, alphaAtAgeMa: earthMoiFactorAtAge, moonDistanceMetresAtAge: recession.distanceMetresAtAge, meanObliquityCosRatioAtAge: meanObliquity.cosRatioAtAge, lEmAtAgeKgm2S: solarTorque.lEmAtAgeKgm2S, /** The Laplace-plane regime factor R(t) of the lunar torque term — the coupled spin–orbit precession inside the Laplace radius, 1 at J2000 (ONE home earth/laplace-plane). */ lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa) });
 
   // ── The ONE deep e and the lunar month chain ──────────────────────────────
   const deepEcc = createDeepEccChannel(deps.deepModes);
@@ -490,7 +545,7 @@ export function createDeepTimeChain(deps) {
     certifiedAxialPrecessionJ2000Years, precessionRateJ2000ArcsecPerYr,
     EPOCH_PARAMS, ageAnchorYear,
     // the pieces
-    alphaGia, earthMoiFactorAtAge, withLatticeAlpha, withShippedAlpha, j2RatioAtYear, iEarthAtAge,
+    alphaGia, earthMoiFactorAtAge, earthMoiFactorRateAtAge, withLatticeAlpha, withShippedAlpha, j2RatioAtYear, iEarthAtAge, solarTorque,
     recession, meanObliquity, dtCycles, s3ArcsecPerYr, deepLod, l0, deepEcc, eCompModulation, moonChain, moonEccSensitivities, laplaceRegime,
     // the family
     meanMoonDistanceMetresAtAge: recession.distanceMetresAtAge,

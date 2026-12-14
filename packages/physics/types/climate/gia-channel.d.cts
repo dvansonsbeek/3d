@@ -1,0 +1,155 @@
+/**
+ * @param {{
+ *   loadResponse: { loveNumberElasticK2: number, loveNumberFluidK2: number, seaWaterDensityKgM3: number, oceanAreaM2: number, iceMeanP2: number, oceanMeanP2: number, fastModeTau1Kyr: number, holoceneLoadPlateauStartKyr: number, lgmWindowKyr: number[] },
+ *   referees: { glacialPeakAmplitudeRel: number, giaOnlyJ2RateJ2000PerYr: number },
+ *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
+ *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
+ *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any } },
+ *   iceResponse: { lagKyr: number, co2RelaxationKyr: number, intercept: number, b_e: number, b_epsDeg: number, b_eSinPeri: number, c_lnCo2: number, co2RefPpm: number },
+ *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
+ *   iceMeanP2?: number, forecastScenarioId?: string,
+ * }} cfg — iceMeanP2 overrides the input's central geometry (the band's edges, for the gate); forecastScenarioId the drawn one by default
+ */
+export function createGiaChannel(cfg: {
+    loadResponse: {
+        loveNumberElasticK2: number;
+        loveNumberFluidK2: number;
+        seaWaterDensityKgM3: number;
+        oceanAreaM2: number;
+        iceMeanP2: number;
+        oceanMeanP2: number;
+        fastModeTau1Kyr: number;
+        holoceneLoadPlateauStartKyr: number;
+        lgmWindowKyr: number[];
+    };
+    referees: {
+        glacialPeakAmplitudeRel: number;
+        giaOnlyJ2RateJ2000PerYr: number;
+    };
+    iceInventory: {
+        presentIceSeaLevelM: number;
+        greenlandSeaLevelM: number;
+        nhGlaciationOnsetMa: number;
+        nhGlaciationWidthMyr: number;
+        eotMa: number;
+        eotWidthMyr: number;
+    };
+    iceLoad: {
+        seaLevel: {
+            ageKyr: number[];
+            metres: number[];
+        };
+        lr04: {
+            ageKyr: number[];
+            permil: number[];
+        };
+    };
+    forecast: {
+        forcing: {
+            t_yr_from_j2000: number[];
+            e: number[];
+            eps_deg: number[];
+            e_sin_peri: number[];
+        };
+        co2: {
+            epica: {
+                age_kyr_BP: number[];
+                co2_ppm: number[];
+            };
+            cenco2pip: {
+                age_kyr_BP: number[];
+                co2_ppm: number[];
+            };
+            scenarios: any;
+        };
+    };
+    iceResponse: {
+        lagKyr: number;
+        co2RelaxationKyr: number;
+        intercept: number;
+        b_e: number;
+        b_epsDeg: number;
+        b_eSinPeri: number;
+        c_lnCo2: number;
+        co2RefPpm: number;
+    };
+    j2J2000: number;
+    alphaJ2000: number;
+    earthMassKg: number;
+    iceMeanP2?: number;
+    forecastScenarioId?: string;
+}): Readonly<{
+    /** α(t) of date — PURE in the year. @param {number} year */
+    alphaAt: (year: number) => number;
+    /** J₂(t)/J₂₀ — PURE in the year. @param {number} year */
+    j2RatioAt: (year: number) => number;
+    /** dα/dyear at a year (the record's side at J2000). @param {number} year */
+    alphaRateAt: (year: number) => number;
+    /** d(J₂/J₂₀)/dyear at a year. @param {number} year */
+    j2RatioRateAt: (year: number) => number;
+    /** the ice load relative to the present plateau, metres of sea-level equivalent. @param {number} year */
+    loadMetresAt: (year: number) => number;
+    /** the fitted ice response under the drawn scenario, ‰ (the fit artifact's forward, the same evaluator). @param {number} year */
+    forecastPermilAt: (year: number) => number;
+    forecastScenarioId: string;
+    scenarioIds: string[];
+    bandEdgeScenarioIds: string[];
+    /** the solved slow mode and the derived scales */
+    solved: Readonly<{
+        f: number;
+        tau2Kyr: number;
+        root: boolean;
+        cPerMetre: number;
+        metresPerPermil: number;
+        lineInterceptMetres: number;
+        presentMetres: number;
+        iceMeanP2: number;
+        glacialPeakRel: number;
+    }>;
+    /** the J2000 rates, per year in J₂: the GIA-only (viscous) rate the slow mode is solved to, and the whole channel's on the record side */
+    budget: Readonly<{
+        giaOnlyJ2RateJ2000PerYr: number;
+        j2RateJ2000PerYr: number;
+        elasticJ2RateJ2000PerYr: number;
+    }>;
+    /** the stage readings relative to J2000 (δJ₂/J₂₀): the last interglacial, the last-800-kyr extremes, the 3-Myr mean */
+    readings: Readonly<{
+        lastInterglacialRel: number;
+        last800KyrMinRel: number;
+        last800KyrMaxRel: number;
+        mean3MyrRel: number;
+    }>;
+    /** the table's domain, kyr BP (negative ahead): the record's end and the forecast's reach, each with its one-sided join */
+    domain: Readonly<{
+        recordEndKyrBP: number;
+        forecastEndKyrBP: number;
+        joinKyr: number;
+        tableStartKyrBP: number;
+        tableEndKyrBP: number;
+        stepKyr: 0.1;
+        plateauStartKyr: number;
+    }>;
+    /** the degree-2 identity's factor, Δα per unit of δJ₂/J₂₀ */
+    alphaPerDeltaJ2Rel: number;
+}>;
+/** the table's conventions — ONE home (the chain's solar term reads the domain from the channel) */
+export const GIA_TABLE: Readonly<{
+    stepKyr: 0.1;
+    /** the regimes' join half-width (plan 26): ±50 kyr at a shared boundary, 100 kyr one-sided at a record's end */
+    joinHalfKyr: 50;
+    /** the sea-level stack ↔ LR04 hand-over, kyr BP, and the overlap the m/‰ line is fitted on */
+    stackToLr04Kyr: 800;
+    overlapKyr: [number, number];
+    /** the table reaches 180 kyr past the record's old end (the baseline's join, then the modes' relaxation) and 100 kyr past the forecast's */
+    pastMarginKyr: 180;
+    futureMarginKyr: 100;
+    /** the solve's grid: the stack's span at the table's step */
+    solveSpanKyr: 800;
+    /** the stage ages the gate reads (the referees quote the stage, not the instant) */
+    lastInterglacialKyr: 123;
+    mean3MyrKyr: 3000;
+    /** the slow mode's time is scanned on a log grid between these bounds (kyr), the root refined by bisection */
+    tau2ScanKyr: [number, number];
+}>;
+/** C¹ smoothstep 0 → 1 over [0, 1]. @param {number} x @returns {number} */
+export function smoothstep(x: number): number;

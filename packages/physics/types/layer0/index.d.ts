@@ -1,9 +1,10 @@
-export function createEpochPrimitives({ params: p, alphaAtAgeMa, moonDistanceMetresAtAge, meanObliquityCosRatioAtAge, lunarRegimeFactorAtAge }: {
+export function createEpochPrimitives({ params: p, alphaAtAgeMa, moonDistanceMetresAtAge, meanObliquityCosRatioAtAge, lunarRegimeFactorAtAge, lEmAtAgeKgm2S }: {
     params: EpochParams;
     alphaAtAgeMa: (tMa: number) => number;
     moonDistanceMetresAtAge: (tMa: number) => number | null;
     meanObliquityCosRatioAtAge?: (tMa: number) => number | null;
     lunarRegimeFactorAtAge?: (tMa: number) => number | null;
+    lEmAtAgeKgm2S?: (tMa: number) => number;
 }): EpochPrimitives;
 export type EpochParams = {
     /**

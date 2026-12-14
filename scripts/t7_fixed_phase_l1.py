@@ -58,17 +58,15 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'tools' / 'fit' / 'python'))
 import milankovitch_climate_formula as mcf  # noqa: E402
 from artifact_inputs import build_inputs_block  # noqa: E402
-from load_constants import C as _C  # noqa: E402  (the Node bridge — the GIA channel's τ and J2000 rate)
 
 HIST_REL = 'data/t7-model-orbital-histories.json'
 LA2004_REL = 'data/la2004-earth-51myr-back.asc'
 OUT_REL = 'data/t7-fixed-phase-l1.json'
 SELF_REL = 'scripts/t7_fixed_phase_l1.py'
 CFC_REL = 'public/input/climate-formula-coefficients.json'
-# plan 11 step 1: τ_GIA is the banked record data/deep-time-fitted.json and the J2000 rate derives
-# from astro-reference giaCoxChaoPeltier; both reach this script through the constants bridge
+# the α-consequence block that read the retired lagged-proxy channel's τ and J2000 rate left with that channel (plan 69; doc 109 §23.3)
 INPUT_FILES = [HIST_REL, LA2004_REL, 'data/lr04-stack.txt', 'data/l1-physical-lines.json', CFC_REL,
-               'data/deep-time-fitted.json', 'public/input/astro-reference.json',
+               'public/input/astro-reference.json',
                'scripts/milankovitch_climate_formula.py', 'tools/explore/t7-export-orbital-histories.mjs', SELF_REL]
 BANDS_KYR = {'precession_18_24': (18.0, 24.0), 'obliquity_38_44': (38.0, 44.0), 'hundred_kyr_85_135': (85.0, 135.0), 'long_ecc_350_450': (350.0, 450.0)}
 BLOCK_CV_N = 4
@@ -363,50 +361,11 @@ def robustness(rg):
     return out
 
 
-def alpha_consequence(results):
-    """α(t) on the two forcings (post-MPT), τ from the registry, k from the J2000 Cox–Chao rate — and the historical ΔT it implies."""
-    cfc = json.loads((ROOT / CFC_REL).read_text()); reg = cfc['regimes']['lr04-post-mpt']; ystd = reg['denormalization']['y_std']
-    alpha0 = json.loads((ROOT / 'public/input/astro-reference.json').read_text())['physicalConstants']['earthMoiFactorJ2000']
-    rate, tau = _C['ALPHA_GIA_RATE_J2000_PER_YR'], float(_C['ALPHA_GIA_RELAXATION_KYR'])
-    dt = 0.01; tk = np.arange(0.0, 200.0, dt)
-    # shipped: the per-line causal filter (createAlphaGiaChannel's laggedL1Terms)
-    Lsh = np.zeros_like(tk)
-    for c in reg['L1']:
-        wt = 2 * np.pi / c['period_kyr'] * tau; d = 1 + wt * wt; Hre, Him = wt * wt / d, wt / d
-        a, b = c['a'] * Hre - c['b'] * Him, c['a'] * Him + c['b'] * Hre
-        w = 2 * np.pi / c['period_kyr']; Lsh += a * np.cos(w * tk) + b * np.sin(w * tk)
-    Lsh *= ystd
-    # fixed-phase: F(t + lag) minus its causal exponential mean over the past (same τ), numerically
-    fa = results['post-mpt']['fixed_a_e_eps_esinw']['in_window']; co, lag = fa['coefficients'], fa['lag_kyr']
-    tt = tk + lag
-    F = co[1] * np.interp(tt, T_HIST, MODEL['e']) + co[2] * np.interp(tt, T_HIST, MODEL['eps_deg']) + co[3] * np.interp(tt, T_HIST, MODEL['e_sin_peri'])
-    a_ = np.exp(-dt / tau); m = np.zeros_like(F); m[-1] = F[-1]
-    for i in range(len(F) - 2, -1, -1):
-        m[i] = a_ * m[i + 1] + (1 - a_) * F[i + 1]
-    Lfx = F - m
-    def alpha_of(L):
-        slope = -(L[1] - L[0]) / (dt * 1000)      # per year (t is kyr BP)
-        k = -rate / slope
-        return alpha0 - k * (L - L[0]), k
-    ash, ksh = alpha_of(Lsh); afx, kfx = alpha_of(Lfx)
-    n30 = int(30 / dt)
-    out = dict(tau_kyr=tau, alpha_j2000=alpha0, rate_per_yr=rate, k_shipped=float(ksh), k_fixed=float(kfx),
-               alpha_peak_kyr_bp=dict(shipped=float(tk[int(ash[:n30].argmax())]), fixed=float(tk[int(afx[:n30].argmax())])),
-               delta_lod_ms_from_alpha={str(T): dict(shipped=float(86400e3 * (ash[int(T / dt)] - alpha0) / alpha0), fixed=float(86400e3 * (afx[int(T / dt)] - alpha0) / alpha0)) for T in (5, 10, 15, 21, 30, 50)},
-               delta_t_shift_seconds_fixed_minus_shipped={})
-    for T_yr in (1000, 2000, 2700, 4000):
-        i = int(round(T_yr / (dt * 1000)))
-        dl = 86400 * (afx[:i + 1] - ash[:i + 1]) / alpha0
-        out['delta_t_shift_seconds_fixed_minus_shipped'][str(T_yr)] = float(np.trapezoid(dl, dx=dt * 1000 * 365.25))
-    return out
-
-
 def main():
     t0 = time.time()
     results = {rg: run_regime(rg) for rg in REGIMES}
     for rg in REGIMES:
         results[rg]['robustness'] = robustness(rg)
-    alpha = alpha_consequence(results)
 
     def v(rg, *keys):
         x = results[rg]
@@ -469,8 +428,6 @@ def main():
             print(f"     {k:20s} record {b['record']:.3f} · left by free {b['left_by_free']:.3f} · left by fixed {b['left_by_fixed_a']:.3f}")
     lf = results['post-mpt']['robustness']['local_fidelity_normalised']
     print('  post-mpt local fidelity: ' + ' · '.join(f"{k} free {v['r2_free']:.3f} / fixed {v['r2_fixed_a']:.3f}" for k, v in lf.items() if k != 'lgm_max_kyr') + f" · LGM max {lf['lgm_max_kyr']}")
-    print(f"  α(t): k shipped {alpha['k_shipped']:.3e} fixed {alpha['k_fixed']:.3e} · peak {alpha['alpha_peak_kyr_bp']} · δLOD(ms) " + ' · '.join(f"{T}k {v['shipped']:+.1f}/{v['fixed']:+.1f}" for T, v in alpha['delta_lod_ms_from_alpha'].items())
-          + ' · ΔT shift (s) ' + ' · '.join(f"{T}BP {v:+.0f}" for T, v in alpha['delta_t_shift_seconds_fixed_minus_shipped'].items()))
     print('\nchecks:', json.dumps(checks, indent=None))
     print('prediction (2) holds in post-MPT and pre-iNHG:', prediction_holds, '· block-CV skill above null:', block_cv_skill)
     print(f'elapsed {time.time() - t0:.1f} s')
@@ -483,8 +440,8 @@ def main():
                         l1_lines=len(mcf.L1_PERIODS_KYR), lr04_dt_kyr=1.0, detrend='linear per window (the fitter\'s preprocess)',
                         holdout='each regime window split at its midpoint; fit one half (lag and coefficients chosen on it), score the other; both orders; mean reported',
                         robustness=dict(block_cv_blocks=BLOCK_CV_N, ridge_lambdas_cv=list(RIDGE_CV), bands_kyr=BANDS_KYR,
-                                        note='added after the first run (not pre-registered): lag profile, band powers, block CV, local fidelity, alpha consequence')),
-            results=results, alpha_consequence=alpha, verdict=verdict,
+                                        note='added after the first run (not pre-registered): lag profile, band powers, block CV, local fidelity')),
+            results=results, verdict=verdict,
             meta=dict(script=SELF_REL, plan='holisticuniverse plan 06 §4 T7', doc='docs/92-climate-formula.md', runtime_sec=time.time() - t0,
                       environment=dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__)),
             inputs=build_inputs_block(f'python3 {SELF_REL} --write', INPUT_FILES),

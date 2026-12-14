@@ -2,7 +2,7 @@
 // The fitted coefficients' shapes for TypeScript consumers (§2g); values live
 // in coefficients.js, emitted VERBATIM from the fit artifacts under data/.
 
-export declare const COEFFICIENTS_HASH: "2f3adeea10c60a99";
+export declare const COEFFICIENTS_HASH: "4f81f76895efcf4a";
 
 export declare const FITTED_COEFFICIENTS: {
   readonly CLIMATE_FORMULA_COEFFS: {
@@ -561,6 +561,19 @@ export declare const FITTED_COEFFICIENTS: {
       "target_amp_source": string;
       "joint_mode": boolean;
     };
+  };
+  readonly ICE_RESPONSE: {
+    "form": string;
+    "window_kyr": [number, number];
+    "proxy": string;
+    "co2RefPpm": number;
+    "lagKyr": number;
+    "co2RelaxationKyr": number;
+    "intercept": number;
+    "b_e": number;
+    "b_epsDeg": number;
+    "b_eSinPeri": number;
+    "c_lnCo2": number;
   };
   readonly MEEUS_DISTANCE_TERMS: {
     "meanKm": number;

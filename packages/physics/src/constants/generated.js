@@ -5,7 +5,8 @@
  * Source of truth: public/input/astro-reference.json (the retired input file:
  * doc 109 §23); the deepTime block is ASSEMBLED from astro-reference.json
  * (moonReference.moonRecessionAlpha1PerMa, giaCoxChaoPeltier),
- * data/deep-time-fitted.json and data/deltaT-4flag-fit.json shipped_taper.
+ * and data/deltaT-4flag-fit.json shipped_taper; the GIA channel's load physics
+ * is its own file, public/input/gia-load-physics.json (plan 69).
  * Classification and rationale: tools/constants/generate.mjs
  *
  * Two exports, deliberately separate (§2d):
@@ -15,6 +16,7 @@
  *   REFERENCE_DATA     validation targets + presentation. Single-sourced so
  *                      nothing duplicates them, but NOT injectable:
  *   moonGrailWilliams2014            target
+ *   giaCoxChaoPeltier                target
  *   obliquityChapront2002            target
  *   planetSpinObserved               target
  *   ascendingNodesSouamiSouchay      target
@@ -26,6 +28,7 @@
  *   galaxyMotion                     presentation
  *   perihelionPrecessionRatesJPL     target
  *   juneSolsticeReference            target
+ *   giaModernMelt                    target
  *
  * @typedef {typeof DEFAULT_CONSTANTS} GeneratedConstants
  */
@@ -35,17 +38,17 @@
  * carry it so a counterfactual is reproducible (§2d).
  * @type {string}
  */
-export const CONSTANTS_HASH = "d775d3f4937f4b9c";
+export const CONSTANTS_HASH = "31543c09dd5bfd43";
 
 /** Model version label — single source: public/input/model-version.json (§10 two-axis scheme). */
-export const MODEL_VERSION = "v27.21";
+export const MODEL_VERSION = "v28.0";
 
 /** Canonical preprint DOI — single source: public/input/model-version.json. */
 export const PREPRINT_DOI = "10.21203/rs.3.rs-8758810/v4";
 
 /** @type {Readonly<Record<string, unknown>>} */
 export const DEFAULT_CONSTANTS = Object.freeze({
-  hash: "d775d3f4937f4b9c",
+  hash: "31543c09dd5bfd43",
   additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": 90465,
@@ -119,9 +122,6 @@ export const DEFAULT_CONSTANTS = Object.freeze({
   },
   deepTime: {
     "alpha1PerMa": -0.000099375895103,
-    "alphaGiaRateJ2000PerYr": -1.35e-11,
-    "alphaGiaRelaxationKyr": 6,
-    "j2RateJ2000PerYr": -2.7e-11,
     "dtStackTaperFullHalfwidthYr": 300000,
     "dtStackTaperTotalHalfwidthYr": 400000,
     "iceInventory": {
@@ -152,10 +152,6 @@ export const DEFAULT_CONSTANTS = Object.freeze({
     "earthInclinationRate_arcsecPerCentury": -18,
     "sunTilt": 7.155
   },
-  giaCoxChaoPeltier: {
-    "dJ2DtPerYr": -2.7e-11,
-    "j2ToAlphaFactor": 2
-  },
   giaIceInventory: {
     "lgmSeaLevelDropM": 120,
     "presentIceSeaLevelM": 65,
@@ -164,6 +160,41 @@ export const DEFAULT_CONSTANTS = Object.freeze({
     "nhGlaciationWidthMyr": 0.32,
     "eotMa": 33.5,
     "eotWidthMyr": 0.5
+  },
+  giaLoadPhysics: {
+    "loadResponse": {
+      "loveNumberElasticK2": -0.24,
+      "loveNumberFluidK2": -0.98,
+      "seaWaterDensityKgM3": 1000,
+      "oceanAreaM2": 361900000000000,
+      "iceMeanP2": 0.7,
+      "iceMeanP2Band": [
+        0.6,
+        0.8
+      ],
+      "oceanMeanP2": -0.036,
+      "fastModeTau1Kyr": 1,
+      "holoceneLoadPlateauStartKyr": 4.2,
+      "lgmWindowKyr": [
+        15,
+        30
+      ]
+    },
+    "referees": {
+      "glacialPeakAmplitudeRel": -0.0011,
+      "glacialPeakAmplitudeRelBand": [
+        -0.003,
+        -0.0011
+      ],
+      "giaOnlyJ2RateJ2000PerYr": -4.5e-11,
+      "giaOnlyJ2RateJ2000PerYrBand": [
+        -5.5e-11,
+        -3.4e-11
+      ]
+    },
+    "solarTide": {
+      "shareOfBrakingTorque": 0.17
+    }
   },
   moonMeeus: {
     "elpW1T2Decomposition_arcsecPerCy2": {
@@ -625,6 +656,15 @@ export const REFERENCE_DATA = Object.freeze({
     "sunSpeed": 828000,
     "greatattractorDistance": 200000000,
     "milkywaySpeed": 2160000
+  },
+  giaCoxChaoPeltier: {
+    "dJ2DtPerYr": -2.7e-11,
+    "j2ToAlphaFactor": 2
+  },
+  giaModernMelt: {
+    "j2RateJ2000PerYr": 2e-11,
+    "j2RateJ2000PerYrSigma": 3e-12,
+    "glacierMeltMmPerYr": 0.7
   },
   jplEclipticInclinationTrends: {
     "mercury": -0.00595,

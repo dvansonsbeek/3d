@@ -73,7 +73,14 @@ const { SECONDS_PER_JULIAN_YEAR } = require('../constants/units.cjs');
  * @property {(tMa: number) => number} [lEmAtAgeKgm2S] - OPTIONAL time-dependent
  *   Earth-Moon angular momentum. Absent → the J2000 constant: conservation
  *   (measured: conservation on the cited history reproduces Farhat's own LOD
- *   to 0.01 h at 100 Ma, 0.14 h at 2.46 Ga).
+ *   to 0.01 h at 100 Ma, 0.14 h at 2.46 Ga). The chain passes the solar tide's
+ *   transfer (plan 69): the budget's cited solar share over the record domain.
+ * @property {(tMa: number) => number} [lEmRateKgm2SPerYrAtAge] - OPTIONAL the
+ *   same momentum's rate in FORWARD time, kg m²/s per year — the LOD rate
+ *   decomposition's solar row; absent → 0.
+ * @property {(tMa: number) => number} [moiFactorRateAtAge] - OPTIONAL dα/dyear of
+ *   date, analytic on the channel's own table (at J2000 the record's side);
+ *   absent → a ±100-yr central difference on moiFactorAtAge.
  * @property {(tMa: number) => number|null} [moonDistanceSlopeMetresPerMaAtAge] -
  *   OPTIONAL analytic slope of the distance history (metres per Ma, positive
  *   into the past means a growing a... sign as da/dt_Ma); absent → a central
@@ -354,17 +361,19 @@ function createDeepTimeLod(deps) {
 
   /**
    * dLOD/dt driver decomposition, ms/century per channel.
-   * tidal: Moon-recession (Farhat da/dt, LLR-anchored) · gia: α(t) numeric
-   * derivative · stack: 50-yr central difference on the FLAGS-ONLY δLOD sum
-   * (smooth; shortest harmonic 716 yr) · resonator: the ANALYTIC rate (the
-   * episode's δLOD steps at the kicks — a central difference smears them).
+   * tidal: Moon-recession (Farhat da/dt, LLR-anchored) · solar: the solar tide's
+   * angular-momentum transfer (the chain's cited share, plan 69) · gia: α(t)'s
+   * rate (the channel's analytic rate when given, else a numeric derivative) ·
+   * stack: 50-yr central difference on the FLAGS-ONLY δLOD sum (smooth;
+   * shortest harmonic 716 yr) · resonator: the ANALYTIC rate (the episode's
+   * δLOD steps at the kicks — a central difference smears them).
    * @param {number} t_Ma
-   * @returns {{ tidal: number|null, gia: number|null, stack: number|null,
+   * @returns {{ tidal: number|null, solar: number|null, gia: number|null, stack: number|null,
    *   resonator: number|null, net_L2: number|null, net_L3: number|null,
    *   net_L4: number|null }}
    */
   function dLodDtDecompositionAtAge(t_Ma) {
-    const nullResult = { tidal: null, gia: null, stack: null, resonator: null,
+    const nullResult = { tidal: null, solar: null, gia: null, stack: null, resonator: null,
                          net_L2: null, net_L3: null, net_L4: null };
     const a = deps.moonDistanceMetresAtAge(t_Ma);
     if (a === null || a <= 0 || a >= K.aLockMetres) return nullResult;
@@ -396,12 +405,22 @@ function createDeepTimeLod(deps) {
     const dLod_dt_tidal_s_per_s = -(lod_s * lod_s) / (2 * Math.PI) * domega_dt_tidal;
     const dLod_dt_tidal_ms_per_cy = dLod_dt_tidal_s_per_s * SEC_PER_YR * 100 * 1000;
 
-    // GIA channel: dLOD/dt = LOD·(dα/dt)/α, α differentiated numerically
-    // (100-yr step — well below any L1 harmonic period).
-    const EPS_MA = 1e-4;
-    const alpha_plus = deps.moiFactorAtAge(t_Ma - EPS_MA);
-    const alpha_minus = deps.moiFactorAtAge(t_Ma + EPS_MA);
-    const dalpha_dyr = (alpha_plus - alpha_minus) / (2 * EPS_MA * 1e6);
+    // Solar channel (plan 69): the spin takes the system's loss, dω/dt = (dL_EM/dt)/I_E
+    // with dL_EM/dt < 0 in forward time; absent → 0 (conservation).
+    const dLem_dt_per_yr = deps.lEmRateKgm2SPerYrAtAge ? deps.lEmRateKgm2SPerYrAtAge(t_Ma) : 0;
+    const dLod_dt_solar_ms_per_cy = -(lod_s * lod_s) / (2 * Math.PI) * (dLem_dt_per_yr / I_E) * 100 * 1000;
+
+    // GIA channel: dLOD/dt = LOD·(dα/dt)/α — the channel's analytic rate of date when
+    // the chain provides it (at J2000 the record's side, plan 69), else α differentiated
+    // numerically (100-yr step).
+    let dalpha_dyr;
+    if (deps.moiFactorRateAtAge) dalpha_dyr = deps.moiFactorRateAtAge(t_Ma);
+    else {
+      const EPS_MA = 1e-4;
+      const alpha_plus = deps.moiFactorAtAge(t_Ma - EPS_MA);
+      const alpha_minus = deps.moiFactorAtAge(t_Ma + EPS_MA);
+      dalpha_dyr = (alpha_plus - alpha_minus) / (2 * EPS_MA * 1e6);
+    }
     const dLod_dt_gia_s_per_yr = lod_s * dalpha_dyr / alpha;
     const dLod_dt_gia_ms_per_cy = dLod_dt_gia_s_per_yr * 100 * 1000;
 
@@ -413,12 +432,13 @@ function createDeepTimeLod(deps) {
     const dLod_dt_stack_only_ms_per_cy = dFlags_dyr * 100 * 1000;
     const dLod_dt_resonator_ms_per_cy = deps.swingLodRateAt(year) * 100 * 1000;
 
-    const net_L2 = dLod_dt_tidal_ms_per_cy + dLod_dt_gia_ms_per_cy;
+    const net_L2 = dLod_dt_tidal_ms_per_cy + dLod_dt_solar_ms_per_cy + dLod_dt_gia_ms_per_cy;
     const net_L3 = net_L2 + dLod_dt_stack_only_ms_per_cy;
     const net_L4 = net_L3 + dLod_dt_resonator_ms_per_cy;
 
     return {
       tidal: dLod_dt_tidal_ms_per_cy,
+      solar: dLod_dt_solar_ms_per_cy,
       gia: dLod_dt_gia_ms_per_cy,
       stack: dLod_dt_stack_only_ms_per_cy,
       resonator: dLod_dt_resonator_ms_per_cy,

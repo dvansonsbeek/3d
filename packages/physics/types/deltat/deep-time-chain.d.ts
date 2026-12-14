@@ -84,25 +84,68 @@ export function createDeepTimeChain(deps: {
     precessionRateJ2000ArcsecPerYr: () => number;
     EPOCH_PARAMS: import("../layer0/index.js").EpochParams;
     ageAnchorYear: number;
-    alphaGia: {
+    alphaGia: Readonly<{
         alphaAt: (year: number) => number;
         j2RatioAt: (year: number) => number;
-        laggedL1PermilAt: (year: number) => number;
-        iceBaselinePermilAt: (year: number) => number;
-        kPerPermille: number;
-        relaxationKyr: number;
-        laggedL1Terms: Array<{
-            period_kyr: number;
-            a: number;
-            b: number;
+        alphaRateAt: (year: number) => number;
+        j2RatioRateAt: (year: number) => number;
+        loadMetresAt: (year: number) => number;
+        forecastPermilAt: (year: number) => number;
+        forecastScenarioId: string;
+        scenarioIds: string[];
+        bandEdgeScenarioIds: string[];
+        solved: Readonly<{
+            f: number;
+            tau2Kyr: number;
+            root: boolean;
+            cPerMetre: number;
+            metresPerPermil: number;
+            lineInterceptMetres: number;
+            presentMetres: number;
+            iceMeanP2: number;
+            glacialPeakRel: number;
         }>;
-        glacialSwingPermil: number;
-    };
+        budget: Readonly<{
+            giaOnlyJ2RateJ2000PerYr: number;
+            j2RateJ2000PerYr: number;
+            elasticJ2RateJ2000PerYr: number;
+        }>;
+        readings: Readonly<{
+            lastInterglacialRel: number;
+            last800KyrMinRel: number;
+            last800KyrMaxRel: number;
+            mean3MyrRel: number;
+        }>;
+        domain: Readonly<{
+            recordEndKyrBP: number;
+            forecastEndKyrBP: number;
+            joinKyr: number;
+            tableStartKyrBP: number;
+            tableEndKyrBP: number;
+            stepKyr: 0.1;
+            plateauStartKyr: number;
+        }>;
+        alphaPerDeltaJ2Rel: number;
+    }>;
     earthMoiFactorAtAge: (tMa: number) => number;
+    earthMoiFactorRateAtAge: (tMa: number) => number;
     withLatticeAlpha: (build: () => void) => void;
     withShippedAlpha: (build: () => void) => void;
     j2RatioAtYear: (year: number) => number;
     iEarthAtAge: (tMa: number) => number;
+    solarTorque: Readonly<{
+        shareOfBrakingTorque: any;
+        lunarTorqueJ2000KgM2PerS2: number;
+        torqueKgM2PerS2: number;
+        /** the deep past's constant: the momentum beyond the record domain, the transfer held (the genesis edge's budget) */
+        lEmDeepPastKgm2S: number;
+        /** the Earth–Moon angular momentum of date, kg m²/s. @param {number} tMa */
+        lEmAtAgeKgm2S: (tMa: number) => number;
+        /** its rate in FORWARD time, kg m²/s per year (negative: the system loses spin to the orbit). @param {number} tMa */
+        lEmRateKgm2SPerYrAtAge: (tMa: number) => number;
+        weightAtAgeYr: (ageYr: number) => number;
+        effectiveYrAtAgeYr: (ageYr: number) => number;
+    }>;
     recession: {
         distanceMetresAtAge: (tMa: number) => number | null;
         slopeMetresPerMaAtAge: (tMa: number) => number | null;
@@ -147,6 +190,7 @@ export function createDeepTimeChain(deps: {
         lodSecondsWithCorrectionsAtAge: (t_Ma: number) => number | null;
         dLodDtDecompositionAtAge: (t_Ma: number) => {
             tidal: number | null;
+            solar: number | null;
             gia: number | null;
             stack: number | null;
             resonator: number | null;
@@ -303,6 +347,7 @@ export function createDeepTimeChain(deps: {
     meanLodSecondsWithCorrectionsAtAge: (t_Ma: number) => number | null;
     dLodDtDecompositionAtAge: (t_Ma: number) => {
         tidal: number | null;
+        solar: number | null;
         gia: number | null;
         stack: number | null;
         resonator: number | null;

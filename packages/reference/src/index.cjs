@@ -26,4 +26,6 @@ module.exports = {
   publishedCurves: require('./published-curves.cjs'),
   // plan 68 — the glacial-inception referees (comparison data for the forward ice channel; never a model input)
   glacialInception: require('./glacial-inception.cjs'),
+  // plan 69 — the day-length budget referees (the published secular shares and GIA amplitudes the channel's gate reads; never a model input)
+  lodBudget: require('./lod-budget-referees.cjs'),
 };
