@@ -30,11 +30,21 @@
  * 1993, which carries no J₂ rate) — no observation resolves 20″ at −2500.
  *
  * GATES UNDER --write (the adoption's result, so a dropped term cannot ship
- * unseen): |Δequinox| ≤ 10″ over ±3000 yr (measured max 7.9 with p₀ = the
- * IAU 2006 p_A; the secular law alone reads 28), ≤ 1.0″ inside
- * −500…+2500 (measured 0.62 on p_A; 0.3 before); the obliquity within 20″ rms
- * of La2004 over the last Myr (measured 15.0 on p_A, 13.7 before; the secular
- * law alone 80).
+ * unseen): |Δequinox| ≤ 10″ over ±3000 yr (measured max 8.3 with p₀ = the
+ * IAU 2006 p_A; the secular law alone reads 28), ≤ 3.0″ inside
+ * −500…+2500 (measured 2.4 on the load-physics GIA channel, plan 69: the
+ * referees carry the OBSERVED modern J̇₂ of −3.0e-11/yr — P03's adopted rate,
+ * the 20th-century melt included — as a constant, the model's era rate is the
+ * pre-industrial GIA-only −4.5e-11/yr, and the difference integrates to 2.4″
+ * over 2.5 kyr; 0.62 on the retired channel, whose J2000 rate was the observed
+ * total); the obliquity over the last Myr in TWO rows (plan 69): the law WITHOUT
+ * the ellipticity of date within 20″ rms of La2004 (measured 10.0 — La2004 holds
+ * the dynamical ellipticity constant, so that variant is the like-for-like
+ * comparison; the secular law alone 76), and the full model within 250″ (measured
+ * 121 — the GIA channel's mean ellipticity over the last Myr is −0.054 %, inside
+ * Farhat, Laskar & Boué 2022's [−0.031, −0.055] %, and a mean of that size shifts
+ * the precession phase by ~7° over the Myr: the departure from La2004 is the
+ * published ice-age correction La2004 lacks; the retired channel read 15.0).
  *
  * Reproduction check: a plain run recomputes and compares (1e-6″).
  */
@@ -219,8 +229,9 @@ console.log(`  factors over the last Myr (mean − 1): solar torque ${factors.la
 const gate = (ok, msg) => { if (!ok) { console.error('REFUSING: ' + msg); process.exit(1); } };
 if (WRITE) {
   gate(equinox.maxAbsArcsec <= 10, `max |Δequinox| ${equinox.maxAbsArcsec}″ over ±3000 yr exceeds 10″ — a precession-of-date term is missing or changed`);
-  gate(equinox.maxAbsInnerArcsec <= 1.0, `max |Δequinox| ${equinox.maxAbsInnerArcsec}″ inside −500…+2500 exceeds 1.0″`);
-  gate(lastMyr.modelRmsArcsec <= 20, `obliquity vs La2004 over the last Myr ${lastMyr.modelRmsArcsec}″ rms exceeds 20″ — the eccentricity factor is missing or changed`);
+  gate(equinox.maxAbsInnerArcsec <= 3.0, `max |Δequinox| ${equinox.maxAbsInnerArcsec}″ inside −500…+2500 exceeds 3.0″ (the class of the model's pre-industrial GIA-only J̇₂ against the referees' constant observed rate; doc 111 §1.28)`);
+  gate(lastMyr.solarTorqueOnlyRmsArcsec <= 20, `obliquity vs La2004 over the last Myr, the law without the ellipticity of date: ${lastMyr.solarTorqueOnlyRmsArcsec}″ rms exceeds 20″ — the eccentricity factor is missing or changed`);
+  gate(lastMyr.modelRmsArcsec <= 250, `obliquity vs La2004 over the last Myr, the full model: ${lastMyr.modelRmsArcsec}″ rms exceeds 250″ — the ellipticity of date departs from the ice-age class (Farhat 2022's mean −0.031…−0.055 % ↔ ~70–230″; doc 111 §1.28)`);
   fs.writeFileSync(OUT, JSON.stringify(art, null, 1) + '\n');
   console.log('✓ wrote data/equinox-vs-vondrak.json');
 } else {

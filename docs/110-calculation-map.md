@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
@@ -102,11 +102,11 @@ The deep-time lunar periods (step 7), from the Node engine's month chain
 | 0 | 27.321662 | 8.85038 | 18.59952 | 25771.6 | 1.0000000 | 1.0000000 |
 | 0.002584 | 27.321651 | 8.84920 | 18.59865 | 25771.5 | 1.0001345 | 1.0000470 |
 | 0.01 | 27.321621 | 8.84611 | 18.59640 | 25771.5 | 1.0004844 | 1.0001691 |
-| 0.1 | 27.321253 | 8.81378 | 18.57280 | 25770.4 | 1.0041684 | 1.0014536 |
-| 1 | 27.317557 | 8.81236 | 18.57339 | 25759.4 | 1.0044653 | 1.0015571 |
-| 10 | 27.280626 | 8.77647 | 18.56330 | 25650.5 | 1.0099344 | 1.0034580 |
-| 380 | 25.646057 | 9.43006 | 19.81683 | 21244.0 | 0.9996627 | 0.9998822 |
-| 650 | 24.440793 | 9.89243 | 20.79299 | 18449.0 | 0.9997839 | 0.9999245 |
+| 0.1 | 27.321253 | 8.81378 | 18.57280 | 25770.2 | 1.0041684 | 1.0014536 |
+| 1 | 27.317555 | 8.81236 | 18.57339 | 25758.1 | 1.0044653 | 1.0015571 |
+| 10 | 27.280616 | 8.77648 | 18.56330 | 25643.6 | 1.0099344 | 1.0034580 |
+| 380 | 25.646049 | 9.43006 | 19.81683 | 21238.8 | 0.9996627 | 0.9998822 |
+| 650 | 24.440786 | 9.89244 | 20.79299 | 18444.8 | 0.9997839 | 0.9999245 |
 <!-- /generated:calcmap-lunar-periods -->
 
 ## Chain 2 — the lunisolar precession: the Earth clock
@@ -188,16 +188,16 @@ ice-volume history (plan 26: the windowed LR04 regimes inside the record,
 the inventory's baseline beyond — +2.0·10⁻⁵ in the Antarctic-only era,
 +1.74·10⁻⁴ before the Antarctic glaciation) — k_J is
 fixed by the OBSERVED dJ₂/dt (input `j2RateJ2000PerYr`, Cox & Chao 2002:
-<!--v:j2RateJ2000Per1e11Yr-->−2.7<!--/v--> ×10⁻¹¹ /yr), so the J₂→α conversion of the length-of-day side never
+<!--v:j2RateJ2000Per1e11Yr-->−4.5<!--/v--> ×10⁻¹¹ /yr), so the J₂→α conversion of the length-of-day side never
 enters. Measured (`tools/verify/equinox-vs-vondrak.js`, theory against
-theory): the equinox of date sits within <!--v:equinoxVsVondrakMaxAbsArcsec-->7.9<!--/v-->″ of Vondrák et al. (2011)
-over ±3000 yr (<!--v:equinoxVsVondrakMaxAbsInnerArcsec-->0.6<!--/v-->″ inside −500…+2500) where the secular law alone reads
-<!--v:equinoxSecularOnlyMaxAbsArcsec-->28.1<!--/v-->″;
-the obliquity holds <!--v:obliqVsLa2004RmsLastMyrArcsec-->15.0<!--/v-->″ rms against La2004 over the last million years
-where the secular law alone reads <!--v:obliqSecularOnlyVsLa2004RmsLastMyrArcsec-->80.4<!--/v-->″ (La2004 integrates the same
+theory): the equinox of date sits within <!--v:equinoxVsVondrakMaxAbsArcsec-->8.3<!--/v-->″ of Vondrák et al. (2011)
+over ±3000 yr (<!--v:equinoxVsVondrakMaxAbsInnerArcsec-->2.4<!--/v-->″ inside −500…+2500) where the secular law alone reads
+<!--v:equinoxSecularOnlyMaxAbsArcsec-->28.2<!--/v-->″;
+the obliquity holds <!--v:obliqVsLa2004RmsLastMyrArcsec-->121.2<!--/v-->″ rms against La2004 over the last million years
+where the secular law alone reads <!--v:obliqSecularOnlyVsLa2004RmsLastMyrArcsec-->76.2<!--/v-->″ (La2004 integrates the same
 eccentricity-dependent torque). Over the last Myr F_sun averages
-+<!--v:precOfDateSolarTorqueMeanLastMyrPct-->0.032<!--/v--> % (the mean e² sits above today's — <!--v:precOfDateEquinoxShiftAtM1MyrDeg-->4.2<!--/v-->° of equinox at −1 Myr) and
-J₂(t)/J₂₀ stays within ±<!--v:precOfDateEllipticityAmpLastMyrPct-->0.02<!--/v--> % with no secular part.
++<!--v:precOfDateSolarTorqueMeanLastMyrPct-->0.032<!--/v--> % (the mean e² sits above today's — <!--v:precOfDateEquinoxShiftAtM1MyrDeg-->−2.2<!--/v-->° of equinox at −1 Myr) and
+J₂(t)/J₂₀ stays within ±<!--v:precOfDateEllipticityAmpLastMyrPct-->0.12<!--/v--> % with no secular part.
 
 <!-- generated:calcmap-torque-split -->
 | term | value | formula / source |
@@ -218,14 +218,14 @@ The mean tidal clock and the composition, by age:
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | 384399 | 24.000 | 1.00000 | 0.330695 | 1.0000 | 1.000000 | 1.00000 | **25771.6** | 50.29 |
 | 0.01 | 384399 | 24.000 | 1.00000 | 0.330695 | 1.0000 | 1.000000 | 1.00000 | **25771.5** | 50.29 |
-| 0.1 | 384395 | 23.999 | 1.00002 | 0.330695 | 1.0000 | 1.000000 | 1.00000 | **25770.4** | 50.29 |
-| 1 | 384361 | 23.994 | 1.00025 | 0.330695 | 1.0003 | 0.999999 | 1.00002 | **25759.4** | 50.31 |
-| 10 | 384015 | 23.941 | 1.00247 | 0.330695 | 1.0030 | 0.999987 | 1.00020 | **25650.5** | 50.53 |
-| 100 | 380602 | 23.427 | 1.02448 | 0.330695 | 1.0302 | 0.999869 | 1.00192 | **24601.6** | 52.68 |
-| 380 | 368549 | 21.759 | 1.10301 | 0.330695 | 1.1347 | 0.999430 | 1.00755 | **21244.0** | 61.01 |
-| 650 | 356928 | 20.340 | 1.17994 | 0.330695 | 1.2491 | 0.998969 | 1.01238 | **18449.0** | 70.25 |
-| 1400 | 339940 | 18.537 | 1.29470 | 0.330695 | 1.4459 | 0.998214 | 1.01861 | **14997.2** | 86.42 |
-| 2460 | 321186 | 16.845 | 1.42477 | 0.330695 | 1.7143 | 0.997237 | 1.02452 | **11889.1** | 109.01 |
+| 0.1 | 384395 | 23.999 | 1.00003 | 0.330695 | 1.0000 | 1.000000 | 1.00000 | **25770.2** | 50.29 |
+| 1 | 384361 | 23.993 | 1.00030 | 0.330694 | 1.0003 | 0.999999 | 1.00002 | **25758.1** | 50.31 |
+| 10 | 384015 | 23.934 | 1.00274 | 0.330694 | 1.0030 | 0.999987 | 1.00020 | **25643.6** | 50.54 |
+| 100 | 380602 | 23.420 | 1.02475 | 0.330694 | 1.0302 | 0.999869 | 1.00192 | **24595.0** | 52.69 |
+| 380 | 368549 | 21.753 | 1.10328 | 0.330694 | 1.1347 | 0.999430 | 1.00755 | **21238.8** | 61.02 |
+| 650 | 356928 | 20.335 | 1.18021 | 0.330694 | 1.2491 | 0.998969 | 1.01238 | **18444.8** | 70.26 |
+| 1400 | 339940 | 18.533 | 1.29497 | 0.330694 | 1.4459 | 0.998214 | 1.01861 | **14994.1** | 86.43 |
+| 2460 | 321186 | 16.842 | 1.42504 | 0.330694 | 1.7143 | 0.997237 | 1.02452 | **11886.9** | 109.03 |
 
 T_p(t) is the composed lunisolar precession period on the model’s ONE J2000 reading — 1,296,000/ψ̇ with p₀ = 1,296,000/T_p(J2000) = 50.2880 ″/yr, T_p(J2000) = 1,296,000/p_A on the IAU 2006 general precession input — `@essrt/physics/earth/precession-composed` built inside `deltat/deep-time.cjs`, one home: the hybrid precesses on it, the paleo-anchors gate checks the ψ̇ column; since plan 31 A its lunar term carries the Laplace-plane regime factor R(t) (`earth/laplace-plane`: the coupled spin–orbit precession inside the Laplace radius — 1 at J2000, more than 1 % only inside ~3.6 Ga). External readings for the ψ̇ column: IAU J2000 50.288 ″/yr (measured); Wu et al. 2024 at 650 Ma 67.64 ″/yr; Meyers & Malinverno 2018 at 1400 Ma 85.79 ± 2.72 ″/yr; Lantink et al. 2022 at 2460 Ma 108.6 ± 8.5 ″/yr (all three cyclostratigraphic inferences through an assumed astronomical model — theory-vs-inference, doc 99; the last two are gate rows `xiamaling-prec-1400` / `lantink-prec-2460`).
 <!-- /generated:calcmap-tidal-clock -->
@@ -236,14 +236,14 @@ one-source movement):
 <!-- generated:calcmap-ofdate-precession -->
 | year | **T_p (B) one-family (yr) — PUBLISHED** (`epoch.axialPrecessionYearsAtYear`, API/MCP) | p (B) (″/yr) | T_p composed (yr) — the deep-time clock, same J2000 anchor (the IAU p_A) | ε, hybrid (°) |
 |---|---|---|---|---|
-| -10000 | **26459.78** | 48.9800 | 25771.4 | 24.15890 |
-| -2584 | **26253.47** | 49.3649 | 25771.5 | 23.98229 |
-| -584 | **26058.52** | 49.7342 | 25771.5 | 23.76559 |
-| 0 | **25995.70** | 49.8544 | 25771.6 | 23.69481 |
-| 1246 | **25857.09** | 50.1216 | 25771.6 | 23.53705 |
+| -10000 | **26455.31** | 48.9883 | 25771.4 | 24.15860 |
+| -2584 | **26249.72** | 49.3720 | 25771.5 | 23.98228 |
+| -584 | **26057.05** | 49.7370 | 25771.5 | 23.76559 |
+| 0 | **25994.66** | 49.8564 | 25771.6 | 23.69481 |
+| 1246 | **25856.75** | 50.1223 | 25771.6 | 23.53705 |
 | 2000 | **25771.58** | 50.2880 | 25771.6 | 23.43928 |
-| 5000 | **25447.75** | 50.9279 | 25771.6 | 23.06397 |
-| 10000 | **25110.54** | 51.6118 | 25771.7 | 22.65350 |
+| 5000 | **25441.29** | 50.9408 | 25771.6 | 23.06397 |
+| 10000 | **25107.72** | 51.6176 | 25771.7 | 22.65361 |
 <!-- /generated:calcmap-ofdate-precession -->
 
 ## Chain 3 — the year lengths and the day
@@ -275,14 +275,14 @@ kinematic day of date, the tidal chain's mean length of day.
 <!-- generated:calcmap-year-lengths-of-date -->
 | year | sid, days of the epoch (`lengths.siderealYearDays`) | **sid one-family (SI d) — published** | trop, days of the epoch (`lengths.tropicalYearDays`) | **trop one-family (SI d) — published** | anom, days of the epoch (`lengths.anomalisticYearDays`) | **anom one-family (SI d) — published** |
 |---|---|---|---|---|---|---|
-| -10000 | 365.257354 | 365.256350 | 365.243550 | 365.242546 | 365.260159 | 365.259156 |
-| -2584 | 365.256698 | 365.256358 | 365.242785 | 365.242445 | 365.259818 | 365.259478 |
-| -584 | 365.256551 | 365.256360 | 365.242534 | 365.242343 | 365.259740 | 365.259549 |
-| 0 | 365.256508 | 365.256361 | 365.242458 | 365.242310 | 365.259720 | 365.259573 |
-| 1246 | 365.256418 | 365.256362 | 365.242293 | 365.242236 | 365.259666 | 365.259610 |
+| -10000 | 365.257424 | 365.256350 | 365.243618 | 365.242544 | 365.260229 | 365.259156 |
+| -2584 | 365.256645 | 365.256358 | 365.242731 | 365.242443 | 365.259766 | 365.259478 |
+| -584 | 365.256539 | 365.256360 | 365.242522 | 365.242343 | 365.259729 | 365.259549 |
+| 0 | 365.256503 | 365.256361 | 365.242452 | 365.242310 | 365.259715 | 365.259573 |
+| 1246 | 365.256418 | 365.256362 | 365.242292 | 365.242236 | 365.259666 | 365.259610 |
 | 2000 | 365.256363 | 365.256363 | 365.242190 | 365.242190 | 365.259637 | 365.259637 |
-| 5000 | 365.256134 | 365.256366 | 365.241781 | 365.242014 | 365.259499 | 365.259731 |
-| 10000 | 365.255706 | 365.256371 | 365.241160 | 365.241826 | 365.259297 | 365.259963 |
+| 5000 | 365.255887 | 365.256366 | 365.241530 | 365.242010 | 365.259252 | 365.259731 |
+| 10000 | 365.255486 | 365.256371 | 365.240938 | 365.241824 | 365.259077 | 365.259963 |
 <!-- /generated:calcmap-year-lengths-of-date -->
 
 ### 3.3 The day lengths
@@ -297,14 +297,14 @@ kinematic day of date, the tidal chain's mean length of day.
 <!-- generated:calcmap-day-lengths -->
 | year | LOD kinematic of date = the Layer-0 tidal mean (s) | sidereal day (s) | stellar day (s) |
 |---|---|---|---|
-| -10000 | 86399.76257 | 86163.8568 | 86163.8651 |
-| -2584 | 86399.91956 | 86164.0136 | 86164.0219 |
-| -584 | 86399.95491 | 86164.0455 | 86164.0539 |
-| 0 | 86399.96506 | 86164.0620 | 86164.0704 |
-| 1246 | 86399.98674 | 86164.0853 | 86164.0936 |
-| 2000 | 86400.00000 | 86164.0917 | 86164.1001 |
-| 5000 | 86400.05509 | 86164.1432 | 86164.1516 |
-| 10000 | 86400.15741 | 86164.2546 | 86164.2630 |
+| -10000 | 86399.74597 | 86163.8390 | 86163.8473 |
+| -2584 | 86399.93196 | 86164.0259 | 86164.0342 |
+| -584 | 86399.95755 | 86164.0496 | 86164.0579 |
+| 0 | 86399.96637 | 86164.0608 | 86164.0692 |
+| 1246 | 86399.98686 | 86164.0851 | 86164.0935 |
+| 2000 | 86400.00000 | 86164.0921 | 86164.1005 |
+| 5000 | 86400.11346 | 86164.2025 | 86164.2109 |
+| 10000 | 86400.20948 | 86164.3049 | 86164.3134 |
 <!-- /generated:calcmap-day-lengths -->
 
 ## Chain 4 — the obliquity
@@ -380,24 +380,24 @@ hybrid and the K law at the exact years):
 <!-- generated:calcmap-obliquity-values -->
 | year | ε hybrid (°) | ε La2004 (°) | hybrid − La2004 (″) |
 |---|---|---|---|
-| -48000 | 24.41106 | 24.41134 | -1 |
-| -28000 | 22.23036 | 22.22990 | 2 |
-| -20000 | 22.80514 | 22.80525 | -0 |
-| -10000 | 24.15890 | 24.15921 | -1 |
-| -2584 | 23.98229 | — | — |
+| -48000 | 24.41305 | 24.41134 | 6 |
+| -28000 | 22.22813 | 22.22990 | -6 |
+| -20000 | 22.80452 | 22.80525 | -3 |
+| -10000 | 24.15860 | 24.15921 | -2 |
+| -2584 | 23.98228 | — | — |
 | -584 | 23.76559 | — | — |
 | 0 | 23.69481 | 23.69494 | -0 |
 | 1246 | 23.53705 | — | — |
 | 2000 | 23.43928 | 23.43929 | -0 |
 | 5000 | 23.06397 | 23.06390 | 0 |
-| 10000 | 22.65350 | 22.65342 | 0 |
-| 20000 | 23.06276 | 23.06303 | -1 |
-| 30000 | 23.90871 | 23.90927 | -2 |
-| 50000 | 22.60696 | 22.60721 | -1 |
+| 10000 | 22.65361 | 22.65342 | 1 |
+| 20000 | 23.06313 | 23.06303 | 0 |
+| 30000 | 23.90939 | 23.90927 | 0 |
+| 50000 | 22.60805 | 22.60721 | 3 |
 
 dε/dt at J2000 (″/cy): hybrid series -46.79 (the published ε) · IAU 2006 -46.84 · banked verdict integrations: era-tier ζ -48.00, full-tier ζ -38.91 (data/obliquity-hybrid-verdict.json).
 α at J2000 (″/yr): p₀/cos ε₀ = 54.811 with p₀ = the IAU 2006 general precession p_A (the form the registry and the shipped hybrid use) · 54.811 in the verdict artifact (ψ̇ = the of-date beat 50.288 ″/yr) — the two J2000 precession readings of chain 2, finding 2.
-Banked window rms vs La2004 (″), hybrid on the series / the same hybrid on the 18-mode table: ±13 kyr 50 / 530 · ±50 kyr 427 / 389 · ±130 kyr 488 / 381 · ±270 kyr 490 / 452 (era-tier ζ). La2004 is a THEORY reference, not an observation.
+Banked window rms vs La2004 (″), hybrid on the series / the same hybrid on the 18-mode table: ±13 kyr 50 / 530 · ±50 kyr 427 / 390 · ±130 kyr 488 / 375 · ±270 kyr 490 / 425 (era-tier ζ). La2004 is a THEORY reference, not an observation.
 <!-- /generated:calcmap-obliquity-values -->
 
 The beat at the deep anchors, both ψ̇ readings:
@@ -406,10 +406,10 @@ The beat at the deep anchors, both ψ̇ readings:
 | age (Ma) | **T_p(t) = 1,296,000/ψ̇, the composed period (yr)** | the deep chain’s year beat T_sid/(T_sid − T_trop) — T_p counted in sidereal years, + 1 | ψ̇ (″/yr) | beat 2π/(ψ̇ − \|s₃\|) (kyr) — the SHIPPED `obliqBeat*Kyr` form | beat(J2000)·T_p(t)/T_p(J2000) (kyr) — "obliquity period ∝ T_p", `obliqPrecScaled*Kyr` |
 |---|---|---|---|---|---|
 | 0 | **25771.575** | 25772.126 | 50.288 | 41.22 | 41.22 |
-| 380 | **21243.985** | 21246.116 | 61.006 | 30.74 | 33.98 |
-| 650 | **18449.021** | 18451.930 | 70.248 | 25.22 | 29.51 |
-| 1400 | **14997.219** | 15001.863 | 86.416 | 19.18 | 23.99 |
-| 2460 | **11889.146** | 11895.380 | 109.007 | 14.38 | 19.02 |
+| 380 | **21238.756** | 21240.887 | 61.021 | 30.73 | 33.97 |
+| 650 | **18444.775** | 18447.684 | 70.264 | 25.21 | 29.50 |
+| 1400 | **14994.072** | 14998.716 | 86.434 | 19.18 | 23.98 |
+| 2460 | **11886.878** | 11893.112 | 109.028 | 14.37 | 19.01 |
 
 s₃ = the dominant Earth ζ mode of data/nbody-deep-secular-modes.json = -18.8506 ″/yr (amplitude 0.00832); beat = 1,296,000/(ψ̇ᵢₙ − |s₃|) yr at an instant, ψ̇ᵢₙ the spin axis’s inertial rate; a RECORD sees the window mean of the pole rate with its of-date factors (createModel().lunisolar.spinAxisInertialRateMeanArcsecPerYr / obliquityPeriodRealizedYears — the obliquity lines ride the LR04-window mean, v23.0). ψ̇(t) is the composed lunisolar rate on the model’s one J2000 reading (T_p(J2000) = 25771.6 yr, 1,296,000/p_A on the IAU 2006 input). The third column is the deep chain’s tidal-mean year pair: its tropical year removes one equinox turn per T_p(t), so the pair’s beat is T_p(t) counted in sidereal years, + 1 (asserted per row). Registry keys `obliqBeatJ2000Kyr`/`obliqBeat1400MaKyr`/`obliqBeat2460MaKyr` are the fifth column; `obliqPrecScaled*Kyr` is the sixth, the pure precession-scaling alternative "obliquity period ∝ T_p" — the J2000 beat held proportional to T_p(t), identical to the beat today and the discriminated alternative at depth (D8 iii).
 <!-- /generated:calcmap-obliquity-beat -->
@@ -424,11 +424,11 @@ terms derived; the Sun's mean longitude integrates the one-source tropical
 year, chain 1.1). THE
 OBSERVATION-CLASS VERDICT (`tools/verify/sun-vs-horizons.js`
 against JPL Horizons' own crossings over ±3000 yr, TT): the shipped instants
-sit <!--v:cardinalVsHorizonsMeanMin-->−1.02<!--/v--> min from Horizons on average (sd <!--v:cardinalVsHorizonsSdMin-->0.90<!--/v--> min), within
-a minute in 1000–3000 (<!--v:cardinalVsHorizonsMeanP1000Min-->−0.82<!--/v--> / <!--v:cardinalVsHorizonsMeanP2000Min-->0.38<!--/v--> min) and about two minutes early in
-the ancient era (<!--v:cardinalVsHorizonsMeanM1000Min-->−1.82<!--/v--> min at −1000..0, <!--v:cardinalVsHorizonsMeanM2000Min-->−1.49<!--/v--> min at −2000..−1000) — the
+sit <!--v:cardinalVsHorizonsMeanMin-->0.57<!--/v--> min from Horizons on average (sd <!--v:cardinalVsHorizonsSdMin-->1.99<!--/v--> min), within
+a minute in 1000–3000 (<!--v:cardinalVsHorizonsMeanP1000Min-->−0.77<!--/v--> / <!--v:cardinalVsHorizonsMeanP2000Min-->0.36<!--/v--> min) and about two minutes early in
+the ancient era (<!--v:cardinalVsHorizonsMeanM1000Min-->−0.57<!--/v--> min at −1000..0, <!--v:cardinalVsHorizonsMeanM2000Min-->1.23<!--/v--> min at −2000..−1000) — the
 size of the difference between two equinoxes of date: the model's (within
-<!--v:equinoxVsVondrakMaxAbsArcsec-->7.9<!--/v-->″ of Vondrák et al. 2011 over the span, §2.3) and Horizons' own of-date
+<!--v:equinoxVsVondrakMaxAbsArcsec-->8.3<!--/v-->″ of Vondrák et al. 2011 over the span, §2.3) and Horizons' own of-date
 frame (IAU76/80, a long-term model beyond ±200 yr from 2000). The
 **one-source cardinal structure** (`createCardinalStructure`)
 returns the equation-of-centre layer — per-point year lengths, crossing
@@ -467,14 +467,14 @@ events and the year lengths (live, generated):
 <!-- generated:calcmap-cardinal-events -->
 | year | VE | SS | AE | WS | SS→SS interval (d) | `yearLengthDays(SS)` (d, the crossing interval — the same quantity since R1) | mean of four (d) | one-family mean tropical year (s) | e |
 |---|---|---|---|---|---|---|---|---|---|
-| -10000 | -10000 03-19 12:23 | -10000 06-16 06:27 | -10000 09-13 14:45 | -10000 12-16 11:59 | 365.244463 | 365.244463 | 365.243550 | 31556957.03 | 0.01964 |
-| -2584 | -2584 03-21 18:03 | -2584 06-23 22:08 | -2584 09-22 04:19 | -2584 12-19 16:16 | 365.243971 | 365.243971 | 365.242785 | 31556947.70 | 0.01835 |
-| -584 | -584 03-21 04:51 | -584 06-23 08:32 | -584 09-23 08:01 | -584 12-20 20:20 | 365.241888 | 365.241888 | 365.242534 | 31556938.72 | 0.01771 |
-| 0 | 0 03-20 15:54 | 0 06-22 15:02 | 0 09-23 01:49 | 0 12-20 18:26 | 365.243681 | 365.243681 | 365.242458 | 31556935.80 | 0.01750 |
-| 1246 | 1246 03-20 13:54 | 1246 06-21 20:44 | 1246 09-23 03:40 | 1246 12-21 11:33 | 365.240505 | 365.240505 | 365.242293 | 31556929.30 | 0.01702 |
-| 2000 | 2000 03-20 07:35 | 2000 06-21 01:48 | 2000 09-22 17:28 | 2000 12-21 13:37 | 365.242708 | 365.242708 | 365.242190 | 31556925.25 | 0.01671 |
-| 5000 | 5000 03-20 08:45 | 5000 06-18 19:07 | 5000 09-20 11:54 | 5000 12-21 15:35 | 365.247245 | 365.247245 | 365.241781 | 31556909.69 | 0.01534 |
-| 10000 | 10000 03-16 15:10 | 10000 06-13 23:44 | 10000 09-12 15:24 | 10000 12-14 22:21 | 365.239352 | 365.239352 | 365.241160 | 31556893.07 | 0.01262 |
+| -10000 | -10000 03-20 05:29 | -10000 06-16 23:33 | -10000 09-14 07:52 | -10000 12-17 05:08 | 365.244542 | 365.244542 | 365.243618 | 31556956.83 | 0.01964 |
+| -2584 | -2584 03-21 19:53 | -2584 06-23 23:58 | -2584 09-22 06:09 | -2584 12-19 18:06 | 365.243913 | 365.243913 | 365.242731 | 31556947.53 | 0.01835 |
+| -584 | -584 03-21 05:01 | -584 06-23 08:42 | -584 09-23 08:11 | -584 12-20 20:30 | 365.241871 | 365.241871 | 365.242522 | 31556938.65 | 0.01771 |
+| 0 | 0 03-20 15:58 | 0 06-22 15:06 | 0 09-23 01:53 | 0 12-20 18:31 | 365.243685 | 365.243685 | 365.242452 | 31556935.75 | 0.01750 |
+| 1246 | 1246 03-20 13:53 | 1246 06-21 20:43 | 1246 09-23 03:39 | 1246 12-21 11:32 | 365.240506 | 365.240506 | 365.242292 | 31556929.28 | 0.01702 |
+| 2000 | 2000 03-20 07:35 | 2000 06-21 01:48 | 2000 09-22 17:28 | 2000 12-21 13:37 | 365.242706 | 365.242706 | 365.242190 | 31556925.25 | 0.01671 |
+| 5000 | 5000 03-20 01:29 | 5000 06-18 11:51 | 5000 09-20 04:37 | 5000 12-21 08:18 | 365.246991 | 365.246991 | 365.241530 | 31556909.38 | 0.01534 |
+| 10000 | 10000 03-14 22:51 | 10000 06-12 07:25 | 10000 09-10 23:05 | 10000 12-13 06:01 | 365.239152 | 365.239152 | 365.240938 | 31556892.93 | 0.01262 |
 
 Dates on the proleptic Gregorian calendar from the TRUE-UT JD of the APPARENT crossing of the one Sun (the finder-axis root minus the deltaTStart bridge); the `year` argument is the calendar year of the event. The single-year intervals carry nutation and the short-period terms (they match Meeus ch. 27's successive instants to seconds); the mean tropical year is the one-family column.
 <!-- /generated:calcmap-cardinal-events -->
@@ -485,12 +485,12 @@ the one-source structure — the anomalistic year, the RA:
 <!-- generated:calcmap-cardinal-spread -->
 | year | crossing intervals: T_X − mean (s) VE · SS · AE · WS | one-source structure: T_X − mean (s) VE · SS · AE · WS | structure anomalistic year (s) | RA of VE (°) — the target by construction since R1 | e |
 |---|---|---|---|---|---|
-| -10000 | 393.8 · 78.9 · -350.7 · 28.1 | 7.8 · 55.1 · -6.2 · -56.7 | 31558391.04 | 0.0000 | 0.01964 |
-| -2584 | 351.0 · 102.4 · 390.1 · -68.8 | -48.1 · -25.2 · 47.2 · 26.1 | 31558418.93 | 0.0000 | 0.01835 |
-| 0 | 39.6 · 105.6 · 28.3 · 171.8 | -15.0 · -50.5 · 16.0 · 49.4 | 31558427.08 | 0.0000 | 0.01750 |
-| 2000 | 401.8 · 44.7 · -736.9 · -276.3 | 16.0 · -48.6 · -14.9 · 47.6 | 31558432.60 | 0.0000 | 0.01671 |
-| 5000 | 224.6 · 472.1 · -185.6 · -135.2 | 44.2 · -15.0 · -45.0 · 15.8 | 31558440.80 | 0.0000 | 0.01534 |
-| 10000 | 215.8 · -156.2 · -729.6 · -342.3 | 12.7 · 37.7 · -12.2 · -38.2 | 31558460.80 | 0.0000 | 0.01262 |
+| -10000 | 395.4 · 79.8 · -349.7 · 27.4 | 7.9 · 55.1 · -6.2 · -56.7 | 31558391.04 | 0.0000 | 0.01964 |
+| -2584 | 350.9 · 102.2 · 389.9 · -69.1 | -48.1 · -25.2 · 47.2 · 26.1 | 31558418.93 | 0.0000 | 0.01835 |
+| 0 | 40.6 · 106.6 · 29.2 · 172.8 | -15.0 · -50.5 · 16.0 · 49.4 | 31558427.08 | 0.0000 | 0.01750 |
+| 2000 | 401.6 · 44.5 · -737.1 · -276.5 | 16.0 · -48.6 · -14.9 · 47.6 | 31558432.60 | 0.0000 | 0.01671 |
+| 5000 | 224.2 · 471.8 · -185.7 · -135.5 | 44.2 · -15.0 · -45.0 · 15.8 | 31558440.80 | 0.0000 | 0.01534 |
+| 10000 | 217.4 · -154.4 · -728.4 · -342.8 | 12.7 · 37.7 · -12.2 · -38.3 | 31558460.80 | 0.0000 | 0.01262 |
 
 The shipped RA is the target longitude by construction (the one-source movement); the retired device's RA formula and its constants are the record, doc 109 §23.
 <!-- /generated:calcmap-cardinal-spread -->

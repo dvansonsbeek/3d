@@ -72,7 +72,7 @@
     "fetch:gaia": "node tools/pipeline/fetch-gaia-neighbours.js --set bright && node tools/pipeline/fetch-gaia-neighbours.js --set faint",
     "import:gaia": "node tools/pipeline/import-gaia-neighbours.js --write",
     "import:boundaries": "node tools/pipeline/import-constellation-boundaries.js --write",
-    "record:zodiac": "node tools/pipeline/record-zodiac-boundaries.mjs --write && python3 scripts/zodiac_boundary_reference.py --write",
+    "record:zodiac": "npm run build && node tools/pipeline/record-zodiac-boundaries.mjs --write && python3 scripts/zodiac_boundary_reference.py --write",
     "check:artifacts": "node tools/verify/artifact-freshness.js",
     "check:data": "node tools/verify/data-provenance.js",
     "check:surface-tiers": "node tools/verify/surface-tiers.js",

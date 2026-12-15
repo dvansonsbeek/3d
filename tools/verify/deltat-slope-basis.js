@@ -16,6 +16,11 @@
  * Checks, 1700 → 2100 every 25 yr:
  *   1. |(LOD_real − 86400) − dΔT/dt ÷ 365.25| ≤ 2 µs/day   (the display vs the integrand)
  *   2. |physics-base twin − LOD_real| ≤ 0.1 µs/day            (the two bases are one)
+ * The derivative is a central difference over ±H_YR; its truncation error falls as H² on the cycle
+ * stack's curvature and is the instrument's resolution, measured at 2100 on the σ-weighted re-close
+ * (plan 69 D): 2.11 µs/day at H = 5 yr, 0.79 at 2, 0.41 at 1, 0.23 at 0.5, 0.08 at 0.1, the round-off
+ * floor ~0.1 below 0.05 — the two bases agreed at 0.1 µs/day throughout. H = 0.5 yr keeps the stencil
+ * an order below the tolerance at every sample; the tolerance is not the knob.
  * Fail-proven: ESSRT_DT_SLOPE_PLANT=1 adds 0.43 ms/day to the implied slope (the historical split).
  */
 'use strict';
@@ -26,7 +31,7 @@ const dtl = require(path.resolve(__dirname, '..', 'lib', 'deep-time.js'));
 const PLANT = process.env.ESSRT_DT_SLOPE_PLANT === '1' ? 0.43e-3 : 0;
 const TOL_DISPLAY_VS_INTEGRAND_S = 2e-6;
 const TOL_BASES_S = 1e-7;
-const H_YR = 5;
+const H_YR = 0.5;
 
 const failures = [];
 const rows = [];

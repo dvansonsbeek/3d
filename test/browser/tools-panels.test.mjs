@@ -18,7 +18,12 @@
  * FAIL-PROVEN: ESSRT_TOOLS_PLANT=1 renames one expected panel id so the
  * visibility assertion cannot hold on the same build.
  */
+import { createRequire } from 'node:module';
+import { createModel } from '@essrt/physics';
 import { openSimulator } from './harness.mjs';
+
+const require = createRequire(import.meta.url);
+const { GIA_FARHAT_2022 } = require('../../packages/reference/src/published-curves.cjs');   // the referee's stage points, ONE home (the API imports the same file)
 
 const PLANT = process.env.ESSRT_TOOLS_PLANT === '1';
 const PANELS = [
@@ -137,11 +142,19 @@ try {
   // ── The GIA row (doc 111 §1.59): a referee of POINTS, not a curve ─────────
   // On the 250-kyr window the row draws Farhat 2022's two stage points with
   // their bands and the conclusion's three statements over the past 3 Myr
-  // (the mean band, the maximal-reduction band, the upper-limit line), and its stage table reads the
-  // published value over the model's at each stage: the sign the same, the
-  // channel 13× below the referee at the LGM and 6× at the Eemian (the
-  // recorded finding, TODO B) — a row that drew no point or read a ratio of
-  // the other sign would be a broken comparison, not a passing panel.
+  // (the mean band, the maximal-reduction band, the upper-limit line), and its stage table divides the
+  // published value by the channel's at each stage AGE. The expected ratios are the Node channel's own
+  // at the same ages, to the table's one decimal (the panel ≡ the model, never a typed band — the
+  // retired channel's 13× and 6× sat here): the channel's extremum is the referee's glacial-peak
+  // amplitude by the solve but sits at 24 ka where the referee's stage point is 21 ka, so the table
+  // reads 1.6× there, and 2.1× at the Eemian (the recorded finding, plan 69). A row that drew no point
+  // or read a ratio of the other sign would be a broken comparison, not a passing panel.
+  const mGia = createModel(undefined, {
+    secularSeriesArtifact: require('../../data/nbody-secular-series.json'),
+    spinCheckpointsArtifact: require('../../data/spin-axis-checkpoints.json'),
+    lunarCheckpointsArtifact: require('../../data/lunar-cumulative-checkpoints.json'),
+  });
+  const wantRatios = GIA_FARHAT_2022.stages.map((/** @type {{ageKyr: number, permil: number}} */ s) => (s.permil / ((mGia.lunisolar.ellipticityRatioOfDateAtYear(2000 - s.ageKyr * 1000) - 1) * 1000)).toFixed(1));
   const gia = await sim.page.evaluate(async () => {
     const wait = (ms) => new Promise((res) => setTimeout(res, ms));
     window.__test__.openVerificationPanel(); await wait(300);
@@ -156,9 +169,9 @@ try {
     const c = document.querySelector('.vfp-close'); if (c) c.click();
     return { points, bands, ratios };
   });
-  check('the GIA row draws Farhat 2022\'s two stage points and its three 3-Myr bounds on the 250-kyr window, its stage table reading the referee 10–16× the model at the LGM and 4–8× at the Eemian, both of the same sign',
-    gia.points === 2 && gia.bands === 3 && gia.ratios.length === 2 && gia.ratios[0] > 10 && gia.ratios[0] < 16 && gia.ratios[1] > 4 && gia.ratios[1] < 8,
-    `points ${gia.points} · bands ${gia.bands} · ratios ${gia.ratios.join(', ')}`);
+  check(`the GIA row draws Farhat 2022's two stage points and its three 3-Myr bounds on the 250-kyr window, its stage table reading the referee over the channel at each stage age as the Node channel reads it (${wantRatios.join('×, ')}×), both of the same sign`,
+    gia.points === 2 && gia.bands === 3 && gia.ratios.length === wantRatios.length && gia.ratios.every((r, i) => r > 0 && r.toFixed(1) === wantRatios[i]),
+    `points ${gia.points} · bands ${gia.bands} · ratios ${gia.ratios.join(', ')} vs the Node channel's ${wantRatios.join(', ')}`);
   // ── The Framework-Verification panel ORDER invariant ──────────────────────
   // VFP_CATEGORIES is SORTED by VFP_ORDER, so a category id missing from the
   // order array scores indexOf = −1 and silently sorts FIRST — and the first

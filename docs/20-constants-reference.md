@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
@@ -37,7 +37,7 @@ The constants have ONE home: the generated module of `@essrt/physics` (`DEFAULT_
 | Planet orbital periods (Part 4 `orbitalPeriodInputDays`) | `meanPlanetOrbitalPeriodAtAge(t_Ma, T_p_J2000_s)` |
 | α(t) GIA correction → ΔT | `meanDeltaTSecondsAtAge(t_Ma)` |
 
-At Devonian (380 Ma) T_p ≈ <!--v:axialPrecAtDevonian-->21,244<!--/v--> yr; at +200 Myr T_p ≈ <!--v:axialPrecAt200MyrFuture-->28,310<!--/v--> yr.
+At Devonian (380 Ma) T_p ≈ <!--v:axialPrecAtDevonian-->21,239<!--/v--> yr; at +200 Myr T_p ≈ <!--v:axialPrecAt200MyrFuture-->28,311<!--/v--> yr.
 
 ---
 
@@ -86,7 +86,7 @@ behind fail-proven gates. None is a free parameter:
 | Solar torque share f_S | derived at runtime | <!--v:earthPrecSolarShareJ2000Pct-->31.6<!--/v--> % | GM☉, the lunar constants and the J2000 obliquity (`precession-composed` `computeSolarTorqueShare`) |
 | Lunar recession history | CITED INPUT + the LLR slope, paleo-TESTED | `data/astrogeo22-earth-moon.json` (the shape), `alpha1PerMa` (the J2000 slope) | plan 12 option A: the Earth–Moon distance history is Farhat, Auclair-Desrotour, Boué & Laskar 2022's published solution (the AstroGeo22 ephemeris, 0–4,429 Ma), read as the ratio a(t)/a(0) on the model's observed J2000 distance; the J2000 slope is the LLR rate <!--v:modernLLRRecessionCmYr-->3.82<!--/v--> cm/yr (Dickey 1994 / Chapront 2002, cited). Nothing is fitted to the rock record: the 45-anchor paleo gate tests the derived day length, distance and precession on it, every band naming its cause |
 | GIA channel | the load response, the slow mode solved | τ₂ = <!--v:giaSlowModeTau2Kyr-->12.2<!--/v--> kyr, f = <!--v:giaSlowModeShare-->0.396<!--/v--> | the solid Earth's two-mode response to the ice load (plan 69; `public/input/gia-load-physics.json`): the fast mode 1 kyr, the slow mode's share and time SOLVED at construction on the cited glacial-peak amplitude (Farhat 2022) and the GIA-only present rate; α from J₂ by the degree-2 identity |
-| Oblateness of date | cited + derived | dJ₂/dt = <!--v:j2RateJ2000Per1e11Yr-->−2.7<!--/v--> ×10⁻¹¹ /yr (`j2RateJ2000PerYr`), J₂ = `earthJ2` | the OBSERVED satellite rate (Cox & Chao 2002) scales the GIA channel's second observable, J₂(t)/J₂₀ (`climate/l1-orbital` `j2RatioAt`) — the precession rate is proportional to the dynamical ellipticity, so the spin integration multiplies it into the rate of date. Stored as its own input: the precession side is anchored on the observation, independent of the J₂→α conversion of the length-of-day side |
+| Oblateness of date | cited + derived | dJ₂/dt = <!--v:j2RateJ2000Per1e11Yr-->−4.5<!--/v--> ×10⁻¹¹ /yr (`j2RateJ2000PerYr`), J₂ = `earthJ2` | the OBSERVED satellite rate (Cox & Chao 2002) scales the GIA channel's second observable, J₂(t)/J₂₀ (`climate/l1-orbital` `j2RatioAt`) — the precession rate is proportional to the dynamical ellipticity, so the spin integration multiplies it into the rate of date. Stored as its own input: the precession side is anchored on the observation, independent of the J₂→α conversion of the length-of-day side |
 | Solar torque of date | derived at runtime | 1 + f_S·([(1 − e²)/(1 − e₀²)]^(−3/2) − 1) | the solar share's own (1 − e²)^(−3/2) evaluated at the one-source eccentricity of date (`earth/deep-orbital-history`); +<!--v:precOfDateSolarTorqueMeanLastMyrPct-->0.032<!--/v--> % on the million-year mean |
 | Solar mass loss | cited | luminosity/c² + wind | published constants (`deriveEpochParams`) — the Driver-2 stretch of every heliocentric period; the μ(t) the two-expansions consistency leg tests |
 
@@ -457,7 +457,7 @@ Earth's perihelion of date is the series' ϖ in every runtime (doc 110 chain 1.1
 
 | Constant | Variable | Value | Description |
 |----------|----------|-------|-------------|
-| Initial Delta-T | `deltaTStart` | <!--v:deltaTStart-->56.07<!--/v--> s | The joint fit's OUTPUT, shipped in its own artifact `data/deltaT-4flag-fit.json` (`optimum.deltaTStart`, embedded as `FIT.DT_ANCHOR.deltaTStartSeconds` — not an astro-reference input). Long-term ΔT trend value at J2000 (paired with `usno_target_lod_s` = <!--v:usnoLodJ2000-->86,400.0012<!--/v--> at the joint optimum against Espenak). Not the IERS instantaneous observation (63.63 s at J2000) — the trend value passing through J2000, which excludes industrial-era Earth-rotation acceleration our cyclic model doesn't capture. |
+| Initial Delta-T | `deltaTStart` | <!--v:deltaTStart-->59.24<!--/v--> s | The joint fit's OUTPUT, shipped in its own artifact `data/deltaT-4flag-fit.json` (`optimum.deltaTStart`, embedded as `FIT.DT_ANCHOR.deltaTStartSeconds` — not an astro-reference input). Long-term ΔT trend value at J2000 (paired with `usno_target_lod_s` = <!--v:usnoLodJ2000-->86,400.0016<!--/v--> at the joint optimum against Espenak). Not the IERS instantaneous observation (63.63 s at J2000) — the trend value passing through J2000, which excludes industrial-era Earth-rotation acceleration our cyclic model doesn't capture. |
 
 ---
 

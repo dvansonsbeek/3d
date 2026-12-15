@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
@@ -898,9 +898,9 @@ era-local/deep-global tension the eccentricity story showed, resolved
 the same way. Fourth, **the realized period is gated**: the
 shipped model's own ε(t) over the LR04 record, fitted with the full line
 set p + sᵢ and one free p, reads
-<!--v:obliqCycleRealizedFitLr04Years-->~40,916<!--/v--> yr against the
+<!--v:obliqCycleRealizedFitLr04Years-->~40,934<!--/v--> yr against the
 one-home prediction from the window mean of the pole rate with its
-of-date factors, <!--v:obliqCycleRealizedLr04Years-->~40,925<!--/v--> yr
+of-date factors, <!--v:obliqCycleRealizedLr04Years-->~40,941<!--/v--> yr
 (`createModel().lunisolar.obliquityPeriodRealizedYears`; the generator
 REFUSES beyond 0.1 %, fail-proven), with La2004's series on the same fit
 at <!--v:obliqCycleLa2004FitLr04Years-->~40,900<!--/v--> yr — the J2000
@@ -934,9 +934,9 @@ band therefore follows the BEAT, **2π/(ψ̇(t) − |s₃|)**. The composed
 period T_p(t) is the model's one deep-time clock, and the rock reads it
 directly: the composed rate matches the
 Precambrian precession constants
-(<!--v:anchorXiamalingPrec1400Pred-->86.42<!--/v--> vs Meyers &
+(<!--v:anchorXiamalingPrec1400Pred-->86.43<!--/v--> vs Meyers &
 Malinverno 2018's 85.79 ± 2.72 ″/yr at 1.4 Ga,
-<!--v:anchorLantinkPrec2460Pred-->109.01<!--/v--> vs Lantink et al.
+<!--v:anchorLantinkPrec2460Pred-->109.03<!--/v--> vs Lantink et al.
 2022's 108.6 ± 8.5 ″/yr at 2.46 Ga — both paleo-anchors gate rows). The
 registry keys `obliqBeat*Kyr` (the
 beat) / `obliqPrecScaled*Kyr` (the pure precession-scaling
@@ -1716,7 +1716,7 @@ keys `<planet>ObliqCycle` were retired with the spin channel's second commit
 motions by H·mSY, mixing the recession driver (an Earth-spin quantity) into
 an orbital one; the driver-separation rule replaced it.
 
-### 23.3 The lagged-proxy GIA channel — the record (plan 69)
+### 23.7 The lagged-proxy GIA channel — the record (plan 69)
 
 The GIA channel ran, from plan 06 D7 to plan 69, on the climate formula's fitted L1 line sets as its ice proxy: α(t) = α₀ − k·[V_τ(t) − V_τ(2000)] with V_τ the three LR04 regimes' line sums lagged by a relaxation time τ (each line Ĉ′ = Ĉ·iωτ/(1 + iωτ)), the gain k derived at construction so that dα/dt at J2000 equalled the observed satellite J̇₂ (Cox & Chao 2002, −2.7 × 10⁻¹¹ /yr) divided by an effective J₂→α factor 2.0 (Peltier's ICE-6G coupling), τ = 6 kyr measured once against the historical ΔT record through the joint fitter and banked in `data/deep-time-fitted.json`; the J₂ of date scaled the same proxy on the observed rate directly. Four defects, each measured (plan 69 §0; doc 111 §1.59): the gain device fixed a slope at one instant, not a cycle's amplitude (49 ms of day against the referees' ~300); the anchor conflated the glacial-isostatic rate with the modern melt; the factor 2.0 stood in for the solar tide the budget lacked, the shares compensating (tidal +2.12 and GIA −0.35 summing to the observed +1.77 where the literature reads +2.40 and −0.70 … −0.80); and the proxy's slope at J2000 was ill-defined on any driver but the line sets. The channel is the solid Earth's two-mode response to the ice load since plan 69 (`climate/gia-channel.cjs`): the Cox & Chao rate is a registry citation (`coxChaoDJ2Dt`), the factor and the fitted τ are gone with the file, and the T7 instruments that measured α on the retired construction (`tools/explore/t7-alpha-proxy-tables.py`, `tools/explore/t7-alpha-proxy-dt-fit.cjs`, the `alpha_consequence` block of `scripts/t7_fixed_phase_l1.py`) left with it.
 

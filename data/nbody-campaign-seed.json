@@ -151,10 +151,11 @@
   },
   "inputs": {
     "generator": "node tools/verify/nbody-campaign-seed.js --write",
+    "runtime_sec": 0,
     "files": {
       "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
       "tools/explore/j2000-state.mjs": "sha256-tokens:e81bfcb5d4748762160e2724c9a6092ab92437c08b9f0f90bf75ce9200bace77",
-      "tools/lib/constants.js": "sha256-tokens:6945c3ced8f2a1de08796399ab77cc9bdc83ee828c0390dad7617dde3336a3f6",
+      "tools/lib/constants.js": "sha256-tokens:a1d4f988e31096b24c8cb58d9946bf389bec9535a2bb47b5e5685395713f4df0",
       "tools/verify/nbody-campaign-seed.js": "sha256-tokens:a6e46b19cd472e88eae71c0f1b6b5a31ed149de3536aa3e3c77d1554c715bbfa"
     }
   }

@@ -7,9 +7,9 @@
    300.0
   ],
   "dedupeFrac": 0.005,
-  "pArcsecPerYr": 50.28795976713892,
-  "pInertialArcsecPerYr": 50.38455190302931,
-  "pObliquityArcsecPerYr": 50.518949187,
+  "pArcsecPerYr": 50.28795981778056,
+  "pInertialArcsecPerYr": 50.38455189238822,
+  "pObliquityArcsecPerYr": 50.525433964,
   "obliquityRateWindowKyr": [
    0,
    5320
@@ -21,106 +21,106 @@
   {
    "family": "climatic precession",
    "label": "p+g4",
-   "arcsecPerYr": 68.20497787152276,
-   "periodKyr": 19.001545641452537,
+   "arcsecPerYr": 68.2049779221644,
+   "periodKyr": 19.001545627344044,
    "relAmp": 0.6717464199951804
   },
   {
    "family": "climatic precession",
    "label": "p+g3",
-   "arcsecPerYr": 67.65690623723043,
-   "periodKyr": 19.15547239857139,
+   "arcsecPerYr": 67.65690628787206,
+   "periodKyr": 19.155472384233395,
    "relAmp": 0.460782442830978
   },
   {
    "family": "climatic precession",
    "label": "p+g2",
-   "arcsecPerYr": 57.7403835908232,
-   "periodKyr": 22.44529598528639,
+   "arcsecPerYr": 57.74038364146484,
+   "periodKyr": 22.44529596560057,
    "relAmp": 0.8620464713605362
   },
   {
    "family": "climatic precession",
    "label": "p+g1",
-   "arcsecPerYr": 55.878226162522175,
-   "periodKyr": 23.19329171671584,
+   "arcsecPerYr": 55.87822621316381,
+   "periodKyr": 23.193291695696093,
    "relAmp": 0.19921489972571554
   },
   {
    "family": "climatic precession",
    "label": "p+g5",
-   "arcsecPerYr": 54.545319108164605,
-   "periodKyr": 23.76005899662999,
+   "arcsecPerYr": 54.54531915880624,
+   "periodKyr": 23.760058974570384,
    "relAmp": 1.0
   },
   {
    "family": "obliquity",
    "label": "p+s7",
-   "arcsecPerYr": 47.52654250348314,
-   "periodKyr": 27.26897290929628,
+   "arcsecPerYr": 47.53302728048315,
+   "periodKyr": 27.26525269161916,
    "relAmp": 0.10427252954025028
   },
   {
    "family": "obliquity",
    "label": "p+s1",
-   "arcsecPerYr": 44.93370631638557,
-   "periodKyr": 28.84249055429909,
+   "arcsecPerYr": 44.94019109338557,
+   "periodKyr": 28.838328642326335,
    "relAmp": 0.5416339451073867
   },
   {
    "family": "obliquity",
    "label": "p+\u03b614",
-   "arcsecPerYr": 44.68215574402819,
-   "periodKyr": 29.004867344011522,
+   "arcsecPerYr": 44.68864052102819,
+   "periodKyr": 29.000658442276144,
    "relAmp": 0.14236226024182447
   },
   {
    "family": "obliquity",
    "label": "p+\u03b69",
-   "arcsecPerYr": 43.75820137331288,
-   "periodKyr": 29.617305083988224,
+   "arcsecPerYr": 43.76468615031288,
+   "periodKyr": 29.612916577278703,
    "relAmp": 0.1009465170347195
   },
   {
    "family": "obliquity",
    "label": "p+s2",
-   "arcsecPerYr": 43.47643865369007,
-   "periodKyr": 29.80924933440936,
+   "arcsecPerYr": 43.48292343069007,
+   "periodKyr": 29.804803765454476,
    "relAmp": 0.47895780932341964
   },
   {
    "family": "obliquity",
    "label": "p+s4",
-   "arcsecPerYr": 32.76349603275886,
-   "periodKyr": 39.55621825900946,
+   "arcsecPerYr": 32.76998080975886,
+   "periodKyr": 39.54839056890911,
    "relAmp": 0.4849220480959469
   },
   {
    "family": "obliquity",
    "label": "p+\u03b64",
-   "arcsecPerYr": 32.21521742460581,
-   "periodKyr": 40.22943514297446,
+   "arcsecPerYr": 32.22170220160582,
+   "periodKyr": 40.22133877009799,
    "relAmp": 0.3238058217329259
   },
   {
    "family": "obliquity",
    "label": "p+s3",
-   "arcsecPerYr": 31.66836617274709,
-   "periodKyr": 40.924119448741926,
+   "arcsecPerYr": 31.674850949747093,
+   "periodKyr": 40.915741073450825,
    "relAmp": 1.0
   },
   {
    "family": "obliquity",
    "label": "p+\u03b67",
-   "arcsecPerYr": 31.120373551129752,
-   "periodKyr": 41.644744330292646,
+   "arcsecPerYr": 31.126858328129757,
+   "periodKyr": 41.63606832202489,
    "relAmp": 0.17878079100604266
   },
   {
    "family": "obliquity",
    "label": "p+s6",
-   "arcsecPerYr": 24.171083453876783,
-   "periodKyr": 53.617786826685894,
+   "arcsecPerYr": 24.177568230876787,
+   "periodKyr": 53.60340575297805,
    "relAmp": 0.16050040214935987
   },
   {
@@ -214,21 +214,21 @@
   }
  ],
  "periodsKyr": [
-  19.001545641452537,
-  19.15547239857139,
-  22.44529598528639,
-  23.19329171671584,
-  23.76005899662999,
-  27.26897290929628,
-  28.84249055429909,
-  29.004867344011522,
-  29.617305083988224,
-  29.80924933440936,
-  39.55621825900946,
-  40.22943514297446,
-  40.924119448741926,
-  41.644744330292646,
-  53.617786826685894,
+  19.001545627344044,
+  19.155472384233395,
+  22.44529596560057,
+  23.193291695696093,
+  23.760058974570384,
+  27.26525269161916,
+  28.838328642326335,
+  29.000658442276144,
+  29.612916577278703,
+  29.804803765454476,
+  39.54839056890911,
+  40.22133877009799,
+  40.915741073450825,
+  41.63606832202489,
+  53.60340575297805,
   94.8779191670953,
   96.84902648762181,
   98.8438689567201,
@@ -253,7 +253,7 @@
  "inputs": {
   "generator": "python3 scripts/l1_physical_lines.py --write",
   "files": {
-   "data/t1-engine-frequencies.json": "sha256-content:e80770fc99c3748330c5094f8ee125d48b0f4551a1eacf993b984b6ff88cc3ed",
+   "data/t1-engine-frequencies.json": "sha256-content:8b050075375ce1e90b5a7500a3495898dc35ca36c0b9e3d678831261c1d51558",
    "scripts/l1_physical_lines.py": "sha256:deaa9a381bf57c5b8431bd1b0adc6f9aaef0e0fa9adbab26e30793631f60d7a2"
   }
  }

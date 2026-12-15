@@ -27,6 +27,11 @@
  * GOVERNED: the artifact carries a top-level `inputs` block (the freshness
  * gate and regen:cascade see it) and no run stamp — a reproduced history is
  * byte-identical, so its consumer (scripts/t7_fixed_phase_l1.py) stays fresh.
+ * The columns are RECORDED at their physical precision (RECORDED_DIGITS
+ * below): ahead of J2000 the rows run on the GIA channel's forecast, which is
+ * the ice-response fit on the forward forcing these rows ARE, so a raw double
+ * never settles (doc 111 §1.32); the embed is not declared — the loop is cut
+ * here.
  * Before the third maintenance round this generator assembled the factory's
  * inputs itself and had broken against the current deep-time surface
  * unnoticed, while its artifact (generated at the earlier anchor sid/(sid−sol)
@@ -59,6 +64,27 @@ const T_MIN_YR = -5400000, STEP_YR = 1000;
 const T_MAX_FWD_YR = 1000000;   // plan 68 A: the forward artifact's reach (inside the banked ±10-Myr series)
 const LAT_DEG = 65, SOLAR_LON_DEG = 90, S0_WM2 = 1361;
 const SMX_SCAN_STEP_DEG = 0.5;  // the summer-maximum scan over the solar longitude (plan 68: Ganopolski 2016's smx65 metric)
+// The columns are RECORDED at their physical precision (CLAUDE.md §1.32, doc 111 §1.32). Ahead of J2000 the rows
+// run on the GIA channel's forecast — the ice-response fit on the forward forcing these rows ARE, through the
+// embed's forecast artifact — so a raw double never settles. Measured 2026-12-15 (plan 69 C), the per-pass change
+// of the forward rows on identical declared inputs: ε 1.4e-11° → 1.5e-13°, ϖ 9.8e-10° → 1.4e-12°, e·sin ϖ
+// 6.6e-13 → 5.9e-16, the insolations 6.4e-10 → 2.9e-12 W/m² (gain 0.001–0.01 per pass; e does not move), each
+// pass re-staling the two banks (3.5 h). The grains sit four to six orders below the model's own accuracy (the
+// obliquity vs La2004 over the last Myr 0.034° RMS; the precession phase at +1 Myr a few degrees) and five orders
+// above the loop's jitter, so one export reaches the fixed point by construction; each column's distance to its
+// nearest rounding boundary is printed and flagged when within ten times the jitter (the T1 export's precedent).
+const RECORDED_DIGITS = { e: 9, eps_deg: 6, peri_of_date_deg: 5, e_sin_peri: 8, q65n_june_wm2: 5, smx65_wm2: 5 };
+const LOOP_JITTER = { e: 0, eps_deg: 1.5e-13, peri_of_date_deg: 1.4e-12, e_sin_peri: 5.9e-16, q65n_june_wm2: 2.9e-12, smx65_wm2: 2.9e-12 };
+/** @type {Record<string, number>} the smallest distance of any raw value to a rounding boundary, per column */
+const boundaryDistance = Object.fromEntries(Object.keys(RECORDED_DIGITS).map((k) => [k, Infinity]));
+/** The recorded value of column k: the raw double at the column's grain (the shortest decimal), the boundary tracked. */
+function rec(k, v) {
+  const grain = 10 ** -RECORDED_DIGITS[k];
+  const q = v / grain;
+  const d = Math.abs((q - Math.floor(q)) - 0.5) * grain;
+  if (d < boundaryDistance[k]) boundaryDistance[k] = d;
+  return Number(v.toFixed(RECORDED_DIGITS[k]));
+}
 
 // ── the one-source movement's construction, one grid ───────────────────────
 const { createOneSourceTier } = require(path.join(ROOT, 'tools/lib/deep-orbital-history.js'));
@@ -95,12 +121,12 @@ function buildRows(tFrom, tTo) {
   for (let t = tFrom; t >= tTo; t -= STEP_YR) {
     const s = hist_build.at(t);
     rows.t_yr_from_j2000.push(t);
-    rows.e.push(s.e);
-    rows.eps_deg.push(s.epsDeg);
-    rows.peri_of_date_deg.push(s.periOfDateDeg);
-    rows.e_sin_peri.push(s.eSinPeri);
-    rows.q65n_june_wm2.push(dailyInsolationWm2(s.e, s.epsDeg, s.periOfDateDeg, LAT_DEG, SOLAR_LON_DEG));
-    rows.smx65_wm2.push(summerMaxInsolationWm2(s.e, s.epsDeg, s.periOfDateDeg));
+    rows.e.push(rec('e', s.e));
+    rows.eps_deg.push(rec('eps_deg', s.epsDeg));
+    rows.peri_of_date_deg.push(rec('peri_of_date_deg', s.periOfDateDeg));
+    rows.e_sin_peri.push(rec('e_sin_peri', s.eSinPeri));
+    rows.q65n_june_wm2.push(rec('q65n_june_wm2', dailyInsolationWm2(s.e, s.epsDeg, s.periOfDateDeg, LAT_DEG, SOLAR_LON_DEG)));
+    rows.smx65_wm2.push(rec('smx65_wm2', summerMaxInsolationWm2(s.e, s.epsDeg, s.periOfDateDeg)));
   }
   return rows;
 }
@@ -114,6 +140,11 @@ console.log(`  J2000: e ${j2000.e.toFixed(7)} · ε ${j2000.epsDeg.toFixed(5)}°
 for (const k of ['e', 'eps_deg', 'e_sin_peri', 'q65n_june_wm2', 'smx65_wm2']) { const s = stats(rows[k]); console.log(`  ${k.padEnd(14)} min ${s.min.toFixed(5)}  max ${s.max.toFixed(5)}  mean ${s.mean.toFixed(5)}`); }
 console.log(`Forward (plan 68 A): ${rowsFwd.e.length} rows, 0 … +${T_MAX_FWD_YR} yr`);
 for (const k of ['e', 'eps_deg', 'e_sin_peri', 'q65n_june_wm2', 'smx65_wm2']) { const s = stats(rowsFwd[k]); console.log(`  ${k.padEnd(14)} min ${s.min.toFixed(5)}  max ${s.max.toFixed(5)}  mean ${s.mean.toFixed(5)}`); }
+console.log('Recorded grain per column (both artifacts) and the nearest rounding boundary over every row:');
+for (const [k, d] of Object.entries(RECORDED_DIGITS)) {
+  const dist = boundaryDistance[k];
+  console.log(`  ${k.padEnd(18)} 1e-${d}  boundary ${dist.toExponential(2)} away${dist < 10 * LOOP_JITTER[k] ? ' — WITHIN THE LOOP JITTER: the next cascade may flip the last digit' : ''}`);
+}
 
 if (process.argv.includes('--write')) {
   const out = {
@@ -127,6 +158,7 @@ if (process.argv.includes('--write')) {
         q65n_june_wm2: `daily-mean insolation at ${LAT_DEG}°N for solar longitude ${SOLAR_LON_DEG}° (June solstice), Berger's form as the simulator's computeDailyInsolationWm2 (perigee = ϖ + 180°), S₀ = ${S0_WM2} W/m²`,
         smx65_wm2: `the summer MAXIMUM of the same daily-mean insolation at ${LAT_DEG}°N — the maximum over the solar longitude in ${SMX_SCAN_STEP_DEG}° steps (Ganopolski, Winkelmann & Schellnhuber 2016's smx65, the glacial-inception relation's metric; plan 68)`,
         axial_precession_j2000_yr: axial0,
+        recorded_digits: { ...RECORDED_DIGITS, note: 'every column is recorded at its physical precision (decimal digits) — the forward rows run on the GIA channel\'s forecast, which is fitted on these rows, so a raw double never settles (doc 111 §1.32)' },
       },
     },
     columns: Object.keys(rows),

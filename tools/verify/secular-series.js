@@ -50,6 +50,21 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { ROOT, buildInputsBlock, modelSourceFiles } = require('../lib/artifact-inputs');
+
+/** The hybrid walk's verdict rows RECORDED at ten significant digits (every finite number, at any depth; strings and
+ *  integers as they are). The walk runs on the embed — the torque period of date, the solar share, the GIA channel's
+ *  J₂ ratio — so its rows move at the ulp whenever the embed's fit coefficients move: measured 2026-12-15 (plan 69 C),
+ *  the ΔT re-close at 1e-7 and the ice-response fit at 1e-7 moved the rows below their print precision (the two runs
+ *  print identically), the content hash moved, and every declarer of this file — the 2.2-h REBOUND cross-check first —
+ *  re-staled on nothing physical. Ten digits sit seven orders below any gate class on these rows and three above
+ *  the jitter (CLAUDE.md §1.32, doc 111 §1.32). The dump-derived blocks (z, siderealYear, planetLamDot,
+ *  planetHandover) are pure in the bodies and stay as computed. */
+function recordedWalkRows(v) {
+  if (typeof v === 'number') return Number.isFinite(v) && !Number.isInteger(v) ? Number(v.toPrecision(10)) : v;
+  if (Array.isArray(v)) return v.map(recordedWalkRows);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, recordedWalkRows(x)]));
+  return v;
+}
 const C = require('../lib/constants.js');
 
 const WRITE = process.argv.includes('--write');
@@ -805,18 +820,21 @@ const artifact = {
     ...planetBodies,
   },
   verdict: {
-    eraRms19002100Arcsec: eraA.rms, eraMax19002100Arcsec: eraA.max,
-    eraRms16002400Arcsec: eraB.rms,
-    rateJ2000ArcsecPerCy: rateJ2000, iauRateArcsecPerCy: iauRate,
-    deep200KyrRmsDeg: d200.rms, deep1000KyrRmsDeg: d1000.rms, deep1000KyrMaxDeg: d1000.max,
-    spanEdgeSeamInclDeg: seamDeg,
-    alphaHt: {
-      eraMaxAbsDiffArcsec: maxEraAlphaDiff,
-      myrMaxAbsDiffDeg: maxMyrAlphaDiff,
-      deepDeepBandDeg: [ddMin, ddMax],
-      forkRows,
-      note: 'D1-revised: α(t) = ψ̇(t)/cos ε₀ (the model\'s own composed precession). In-era it is a numerical no-op (gate ≤0.01″); the forkRows are the RENDERED falsification leg 1 — the hybrid beat vs the retired spin-only curve at deep time',
-    },
+    // the walk's rows at ten significant digits (recordedWalkRows above); the dump-derived blocks below as computed
+    ...recordedWalkRows({
+      eraRms19002100Arcsec: eraA.rms, eraMax19002100Arcsec: eraA.max,
+      eraRms16002400Arcsec: eraB.rms,
+      rateJ2000ArcsecPerCy: rateJ2000, iauRateArcsecPerCy: iauRate,
+      deep200KyrRmsDeg: d200.rms, deep1000KyrRmsDeg: d1000.rms, deep1000KyrMaxDeg: d1000.max,
+      spanEdgeSeamInclDeg: seamDeg,
+      alphaHt: {
+        eraMaxAbsDiffArcsec: maxEraAlphaDiff,
+        myrMaxAbsDiffDeg: maxMyrAlphaDiff,
+        deepDeepBandDeg: [ddMin, ddMax],
+        forkRows,
+        note: 'D1-revised: α(t) = ψ̇(t)/cos ε₀ (the model\'s own composed precession). In-era it is a numerical no-op (gate ≤0.01″); the forkRows are the RENDERED falsification leg 1 — the hybrid beat vs the retired spin-only curve at deep time',
+      },
+    }),
     z: {
       eVsLa2004Rms200Kyr: e200.rms, eVsLa2004Rms1000Kyr: e1000.rms, eVsLa2004Max1000Kyr: e1000.max,
       eVsEraChainRms16002400: eraES.rms, eVsEraChainMax16002400: eraES.max,

@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
@@ -276,7 +276,7 @@ linear Milankovitch features (ε, e, e·sin ϖ, e·cos ϖ) because:
    review of Milankovitch theory.
 2. Higher-order terms are products and harmonics of the same primitives —
    if the linear quartet adds < 0.5% R², no realistic higher-order
-   expansion will close the gap to the <!--v:canonPostMptL1Only-->0.780<!--/v--> set by L1 on the post-MPT window.
+   expansion will close the gap to the <!--v:canonPostMptL1Only-->0.781<!--/v--> set by L1 on the post-MPT window.
 
 ### 6.3 Window/regime dependence
 
@@ -476,10 +476,10 @@ two halves* — the regime thesis — not as "spurious".
 
 | Regime | R² | lines CV-positive | best CV line (ΔR²) | largest leave-one-out loss (ΔR²) |
 |---|---:|---:|---|---|
-| post-MPT | <!--v:l1AuditR2PostMpt-->0.7804<!--/v--> | <!--v:l1AuditCvPositivePostMpt-->4<!--/v--> | <!--v:l1AuditBestCvLinePostMpt-->climatic precession p+g5<!--/v--> (<!--v:l1AuditBestCvDeltaR2PostMpt-->+0.0141<!--/v-->) | <!--v:l1AuditLargestLooLinePostMpt-->eccentricity g4−g5<!--/v--> (<!--v:l1AuditLargestLooDeltaR2PostMpt-->+0.0275<!--/v-->) |
-| iNHG-MPT | <!--v:l1AuditR2InhgMpt-->0.6090<!--/v--> | <!--v:l1AuditCvPositiveInhgMpt-->8<!--/v--> | <!--v:l1AuditBestCvLineInhgMpt-->obliquity p+s3<!--/v--> (<!--v:l1AuditBestCvDeltaR2InhgMpt-->+0.0747<!--/v-->) | <!--v:l1AuditLargestLooLineInhgMpt-->obliquity p+s3<!--/v--> (<!--v:l1AuditLargestLooDeltaR2InhgMpt-->+0.1529<!--/v-->) |
-| pre-iNHG | <!--v:l1AuditR2PreInhg-->0.4546<!--/v--> | <!--v:l1AuditCvPositivePreInhg-->7<!--/v--> | <!--v:l1AuditBestCvLinePreInhg-->obliquity p+s3<!--/v--> (<!--v:l1AuditBestCvDeltaR2PreInhg-->+0.1258<!--/v-->) | <!--v:l1AuditLargestLooLinePreInhg-->obliquity p+s3<!--/v--> (<!--v:l1AuditLargestLooDeltaR2PreInhg-->+0.1374<!--/v-->) |
-| lr04-full | <!--v:l1AuditR2Lr04Full-->0.3330<!--/v--> | <!--v:l1AuditCvPositiveLr04Full-->3<!--/v--> | <!--v:l1AuditBestCvLineLr04Full-->obliquity p+s6<!--/v--> (<!--v:l1AuditBestCvDeltaR2Lr04Full-->+0.0171<!--/v-->) | <!--v:l1AuditLargestLooLineLr04Full-->obliquity p+s3<!--/v--> (<!--v:l1AuditLargestLooDeltaR2Lr04Full-->+0.1305<!--/v-->) |
+| post-MPT | <!--v:l1AuditR2PostMpt-->0.7805<!--/v--> | <!--v:l1AuditCvPositivePostMpt-->4<!--/v--> | <!--v:l1AuditBestCvLinePostMpt-->climatic precession p+g5<!--/v--> (<!--v:l1AuditBestCvDeltaR2PostMpt-->+0.0141<!--/v-->) | <!--v:l1AuditLargestLooLinePostMpt-->eccentricity g4−g5<!--/v--> (<!--v:l1AuditLargestLooDeltaR2PostMpt-->+0.0275<!--/v-->) |
+| iNHG-MPT | <!--v:l1AuditR2InhgMpt-->0.6091<!--/v--> | <!--v:l1AuditCvPositiveInhgMpt-->8<!--/v--> | <!--v:l1AuditBestCvLineInhgMpt-->obliquity p+s3<!--/v--> (<!--v:l1AuditBestCvDeltaR2InhgMpt-->+0.0743<!--/v-->) | <!--v:l1AuditLargestLooLineInhgMpt-->obliquity p+s3<!--/v--> (<!--v:l1AuditLargestLooDeltaR2InhgMpt-->+0.1521<!--/v-->) |
+| pre-iNHG | <!--v:l1AuditR2PreInhg-->0.4561<!--/v--> | <!--v:l1AuditCvPositivePreInhg-->7<!--/v--> | <!--v:l1AuditBestCvLinePreInhg-->obliquity p+s3<!--/v--> (<!--v:l1AuditBestCvDeltaR2PreInhg-->+0.1259<!--/v-->) | <!--v:l1AuditLargestLooLinePreInhg-->obliquity p+s3<!--/v--> (<!--v:l1AuditLargestLooDeltaR2PreInhg-->+0.1365<!--/v-->) |
+| lr04-full | <!--v:l1AuditR2Lr04Full-->0.3304<!--/v--> | <!--v:l1AuditCvPositiveLr04Full-->3<!--/v--> | <!--v:l1AuditBestCvLineLr04Full-->obliquity p+s6<!--/v--> (<!--v:l1AuditBestCvDeltaR2Lr04Full-->+0.0182<!--/v-->) | <!--v:l1AuditLargestLooLineLr04Full-->obliquity p+s3<!--/v--> (<!--v:l1AuditLargestLooDeltaR2Lr04Full-->+0.1271<!--/v-->) |
 
 Reading: the 41-kyr obliquity line carries both older regimes out of sample
 and is the largest single loss on the full record — where its cross-validated
@@ -511,10 +511,10 @@ argmax follows the power.
   2.5 % period offset is 0.6 cycle of phase, enough to decorrelate. No shipped
   band line reads positive out of sample there (the best,
   <!--v:eccScanPreInhgBestCvShippedLineLabel-->eccentricity g4−g2<!--/v-->, is
-  <!--v:eccScanPreInhgBestCvShippedLineCv-->−0.0068<!--/v-->). The in-sample
+  <!--v:eccScanPreInhgBestCvShippedLineCv-->−0.0069<!--/v-->). The in-sample
   power peak sits at <!--v:eccScanPreInhgInBestKyr-->98.5<!--/v--> kyr (the
   classical ~100k) and does not cross-validate
-  (<!--v:eccScanPreInhgInBestCv-->−0.0136<!--/v-->).
+  (<!--v:eccScanPreInhgInBestCv-->−0.0137<!--/v-->).
 - **Post-MPT, band open:** the stationary line is at
   <!--v:eccScanPostMptCvBestKyr-->93.5<!--/v--> kyr,
   <!--v:eccScanPostMptOffsetFromNearestLinePct-->−1.5<!--/v--> % from

@@ -12,9 +12,12 @@
  *
  *  1. THE FRAME REFEREE. Guinot's non-rotating origin transported along the MODEL's moving equator (the
  *     one-source frames of date: the spin walk's pole, the N-body ecliptic) gives GMST − ERA; the IAU 2006
- *     polynomial (Capitaine 2003 eq. 42, ERA-based) is that quantity. Measured 0.03–0.12″ over −135…2026,
- *     0.3″ at −1000, 8.3″ at −3000 with nothing fitted: the model's second-order precession (ψ̈, χ̈, ε̇).
- *     Bound: ≤ 1″ at the audit-window rows, ≤ 15″ at −3000. (ζ_A + z_A is NOT this quantity beyond T²: its
+ *     polynomial (Capitaine 2003 eq. 42, ERA-based) is that quantity. Measured 0.01–2.06″ over −135…2026,
+ *     growing as the square of the span — the model's J₂ of date is the GIA channel's pre-industrial
+ *     GIA-only rate (−4.5e-11/yr from load physics, plan 69), the referee carries P03's constant observed
+ *     J̇₂ (−3.0e-11/yr): the same seam the equinox gate's inner class names (doc 111 §1.28), seen in right
+ *     ascension — and −6.4″ at −3000 with nothing fitted: the model's second-order precession (ψ̈, χ̈, ε̇).
+ *     Bound: ≤ 3″ at the audit-window rows, ≤ 15″ at −3000. (ζ_A + z_A is NOT this quantity beyond T²: its
  *     0.036″·T³ is the CIO locator; the origin drifts ~30° per precession cycle, the holonomy.)
  *  2. THE SHIPPED ANGLE against the polynomial it replaced (astro-reference's gmstMeanSidereal* — the
  *     referee inputs now, never read by the model). Exact at J2000 (T₀, the one anchor); within 1″ at the
@@ -31,7 +34,7 @@
  *     10,000-day span (the J2000-frozen rate is 90°+ off there). The drawn spin, the umbra's longitude and
  *     the published day are one quantity.
  *
- * Fail-proven: ESSRT_GMST_PLANT=1 adds 2″ to the transported origin (row 1); =2 adds 300″ of time-equivalent
+ * Fail-proven: ESSRT_GMST_PLANT=1 adds 5″ to the transported origin (row 1); =2 adds 300″ of time-equivalent
  * (4,500″ of angle) to the shipped GMST (row 2); =3 scales the measured rate by 1 + 1e-4 (row 3).
  */
 'use strict';
@@ -72,7 +75,7 @@ const check = (ok, line) => { console.log(`${ok ? '  ok  ' : 'FAIL  '}${line}`);
   const frameAt = (year) => { const f = P.computeEarthFrameOfDate(M.sampleAt(year)); return { g: f.g, z: f.s }; };
   // Capitaine 2003 eq. 42: GMST − ERA, arcsec, T in Julian centuries TT from J2000 (the secular polynomial)
   const gmst2006 = (T) => 0.014506 + 4612.156534 * T + 1.3915817 * T * T - 0.00000044 * T ** 3 - 0.000029956 * T ** 4;
-  const rows = new Map([[2026, 1], [1500, 1], [1000, 1], [500, 1], [0, 1], [-135, 1], [-3000, 15]]);
+  const rows = new Map([[2026, 3], [1500, 3], [1000, 3], [500, 3], [0, 3], [-135, 3], [-3000, 15]]);
   const walk = (yearEnd, stepYr) => {
     const out = new Map();
     let { g: sigma, z } = frameAt(2000);   // the origin starts at the J2000 equinox
@@ -91,7 +94,7 @@ const check = (ok, line) => { console.log(`${ok ? '  ok  ' : 'FAIL  '}${line}`);
   console.log('1. the non-rotating origin on the model\'s frames vs the IAU 2006 GMST − ERA polynomial');
   for (const [y, tol] of rows) {
     const T = (y - 2000) / 100, ref = gmst2006(T) - gmst2006(0);
-    let v = (y > 2000 ? fut : past).get(y) + (PLANT === '1' ? 2 : 0);
+    let v = (y > 2000 ? fut : past).get(y) + (PLANT === '1' ? 5 : 0);
     v += 1296000 * Math.round((ref - v) / 1296000);
     check(Math.abs(v - ref) <= tol, `${String(y).padStart(6)}  model ${v.toFixed(3).padStart(13)}″  IAU 2006 ${ref.toFixed(3).padStart(13)}″  diff ${(v - ref).toFixed(3).padStart(8)}″  (≤ ${tol}″)`);
   }

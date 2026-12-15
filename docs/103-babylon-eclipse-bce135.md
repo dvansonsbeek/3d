@@ -1,15 +1,15 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
 # -135 Babylonian solar eclipse — case study
 
-**Status**: the model places -135 Apr 15 Babylon at **BestGap <!--v:babylon135BestGapKm-->111<!--/v--> km at ΔUT <!--v:babylon135BestDeltaUT-->−0h50<!--/v-->** within the ±4h scan window; verdict **off-peak** — inside the regional class and consistent with the diary's totality report at the identification-cascade level. The ΔT-free matcher places the traditional date as the unique survivor with required-ΔT inside Stephenson's published totality window, and the local-circumstance instrument reads magnitude **0.988** at the site on the traditional date. The model's own predicted UT (<!--v:babylon135FrameworkUT-->06:07<!--/v-->) sits within 9 min of the documented UT (<!--v:babylon135DocumentedUT-->06:14<!--/v-->) — not a ΔT-signal event.
+**Status**: the model places -135 Apr 15 Babylon at **BestGap <!--v:babylon135BestGapKm-->63<!--/v--> km at ΔUT <!--v:babylon135BestDeltaUT-->−0h47<!--/v-->** within the ±4h scan window; verdict **off-peak** — inside the regional class and consistent with the diary's totality report at the identification-cascade level. The ΔT-free matcher places the traditional date as the unique survivor with required-ΔT inside Stephenson's published totality window, and the local-circumstance instrument reads magnitude **0.988** at the site on the traditional date. The model's own predicted UT (<!--v:babylon135FrameworkUT-->06:10<!--/v-->) sits within 9 min of the documented UT (<!--v:babylon135DocumentedUT-->06:14<!--/v-->) — not a ΔT-signal event.
 
-Values are generated (`tools/verify/eclipse-audit.js --write`) through the umbra tier: the package besselian is the single umbra implementation — the same `@essrt/physics` chain the api centerline gate certifies. Its basis: the framework-native certified Sun (a mean longitude that integrates the one-source tropical year of date in SI/TT; Kepler's equation of centre on the banked N-body series' e(t) and ϖ(t) — the same eccentricity of date the Moon's E-factor reads; zero fitted sun constants end to end — [doc 99 §the framework-native Sun](99-expanding-solar-system-resonance-theory.md#the-framework-native-sun-e4e5--the-certified-apparent-solar-longitude)), the derived 70-term planetary completion on framework-native carriers, the full-series Moon with the derived Delaunay + planetary tails and the doc-66 §1 secular completions in the arguments, the elliptical Sun distance, the exact axis∩ellipsoid ground mapping, and the WGS84 geodetic output convention. Against JPL over the modern window 1970–2049 this Sun reads <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ RMS (the Meeus Ch. 25 basis on the same completion: <!--v:meeusCh25SunVsJplRms-->1.02<!--/v-->″) and it sits <!--v:sunVsHorizonsMeanArcsec-->2.50<!--/v-->″ from Horizons on average over ±3000 yr; the Meeus polynomial remains only as the finders' un-injected default.
+Values are generated (`tools/verify/eclipse-audit.js --write`) through the umbra tier: the package besselian is the single umbra implementation — the same `@essrt/physics` chain the api centerline gate certifies. Its basis: the framework-native certified Sun (a mean longitude that integrates the one-source tropical year of date in SI/TT; Kepler's equation of centre on the banked N-body series' e(t) and ϖ(t) — the same eccentricity of date the Moon's E-factor reads; zero fitted sun constants end to end — [doc 99 §the framework-native Sun](99-expanding-solar-system-resonance-theory.md#the-framework-native-sun-e4e5--the-certified-apparent-solar-longitude)), the derived 70-term planetary completion on framework-native carriers, the full-series Moon with the derived Delaunay + planetary tails and the doc-66 §1 secular completions in the arguments, the elliptical Sun distance, the exact axis∩ellipsoid ground mapping, and the WGS84 geodetic output convention. Against JPL over the modern window 1970–2049 this Sun reads <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ RMS (the Meeus Ch. 25 basis on the same completion: <!--v:meeusCh25SunVsJplRms-->1.02<!--/v-->″) and it sits <!--v:sunVsHorizonsMeanArcsec-->−1.42<!--/v-->″ from Horizons on average over ±3000 yr; the Meeus polynomial remains only as the finders' un-injected default.
 
 The residual decomposes into quantifiable physics contributors (the linear-rate Sun's along-track drift at antiquity, ΔT- and GMST-convention gaps vs Stephenson/IAU) plus the piercing-point-vs-radial-projection greatest-eclipse convention difference. The Meeus Ch. 47 Moon polynomial is exonerated (all modern lunar theories converge within 0.001° at year -135), and α(t) tuning across the full Peltier ICE-6G literature uncertainty range shifts the umbra by only ~3.3 km per 100 s of ΔT change — the α(t) constants are not load-bearing here.
 
@@ -37,10 +37,10 @@ Audit-26 result for -135 Apr 15 (documented UT 06:14):
 
 | Quantity | Value |
 |---|---:|
-| Model's own eclipse UT (MdlUT) | <!--v:babylon135FrameworkUT-->06:07<!--/v--> |
+| Model's own eclipse UT (MdlUT) | <!--v:babylon135FrameworkUT-->06:10<!--/v--> |
 | Documented UT | <!--v:babylon135DocumentedUT-->06:14<!--/v--> |
-| BestΔUT (offset giving minimum umbra↔site distance) | <!--v:babylon135BestDeltaUT-->−0h50<!--/v--> |
-| **BestGap (umbra↔site at BestΔUT)** | **<!--v:babylon135BestGapKm-->111<!--/v--> km** |
+| BestΔUT (offset giving minimum umbra↔site distance) | <!--v:babylon135BestDeltaUT-->−0h47<!--/v--> |
+| **BestGap (umbra↔site at BestΔUT)** | **<!--v:babylon135BestGapKm-->63<!--/v--> km** |
 | Verdict | **off-peak** |
 
 ---
@@ -128,7 +128,7 @@ At NASA-UT the two land ~5,000 km apart for this event. The spread is definition
 | Moon arguments (D/M coupling) | ≤ 0.0061° / ~39 km | Exonerated |
 | Greatest-eclipse convention | Definitional spread between catalog conventions | Not physics |
 
-What remains in the BestGap is the composite of the along-track dial degeneracy, the certified series' own instant residual class vs DE441 (a series-accuracy topic), and scan-grid sampling. The theory-difference drift against ELP-class reductions is Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.20<!--/v--> ″/cy² ([doc 102](102-gia-alpha-lunar-validation.md)).
+What remains in the BestGap is the composite of the along-track dial degeneracy, the certified series' own instant residual class vs DE441 (a series-accuracy topic), and scan-grid sampling. The theory-difference drift against ELP-class reductions is Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy² ([doc 102](102-gia-alpha-lunar-validation.md)).
 
 ---
 
@@ -140,8 +140,8 @@ Under the current shipped stack, the 26-event audit summary:
 | Verdict | Count | Meaning |
 |---|---:|---|
 | ✓ confirmed | 2 | UT and geography match within 300 km at the model's own UT |
-| ↻ off-peak observer | 14 | Site on the path; the observer was not at greatest moment |
-| ↶ regional match | 5 | Umbra in the same region as the site (300–1000 km) |
+| ↻ off-peak observer | 13 | Site on the path; the observer was not at greatest moment |
+| ↶ regional match | 6 | Umbra in the same region as the site (300–1000 km) |
 | ◇ ΔT-signal | 0 | The model disagrees with the documented UT |
 | ⚠ geographic offset | 5 | Umbra centerline > 1000 km from the site at every scanned moment (an umbra-distance gate, not visibility — the penumbra can still cover the site) |
 | total | 26 | the audit's events |
@@ -154,32 +154,32 @@ blocks, `npm run docs:doc103:write` re-renders them):
 <!-- generated:doc103-audit26-events -->
 | Event | Site | Verdict | Best gap (km) | ΔUT at best gap |
 |:---|:---|:---|---:|:---|
-| 2026 Aug 12 Total | Burgos–central path | ↻ off-peak observer | 33 | +0h42 |
-| 2024 Apr 8 Total | Dallas–central path | ↻ off-peak observer | 45 | +0h25 |
-| 2017 Aug 21 Total | Carbondale, IL | ✓ confirmed | 14 | -0h04 |
-| 1999 Aug 11 Total | Constanța, Romania | ↻ off-peak observer | 65 | +0h09 |
+| 2026 Aug 12 Total | Burgos–central path | ↻ off-peak observer | 26 | +0h42 |
+| 2024 Apr 8 Total | Dallas–central path | ↻ off-peak observer | 47 | +0h25 |
+| 2017 Aug 21 Total | Carbondale, IL | ✓ confirmed | 11 | -0h04 |
+| 1999 Aug 11 Total | Constanța, Romania | ↻ off-peak observer | 64 | +0h09 |
 | 1973 Jun 30 Total | Niger (Agadez) | ↻ off-peak observer | 124 | +0h07 |
-| 1919 May 29 Total | Príncipe (Eddington) | ↻ off-peak observer | 29 | +1h06 |
+| 1919 May 29 Total | Príncipe (Eddington) | ↻ off-peak observer | 28 | +1h07 |
 | 1715 May 3 Total | London (Halley) | ↻ off-peak observer | 86 | -0h32 |
-| 1654 Aug 12 Total | London (European total) | ↶ regional match | 641 | -1h02 |
-| 1239 Jun 3 Total | Tuscany (Cerchiari) | ↻ off-peak observer | 13 | +0h23 |
-| 1185 May 1 Total | Russia (Igor’s Tale) | ↶ regional match | 884 | +1h14 |
-| 1133 Aug 2 Total | England (Henry I) | ↶ regional match | 309 | -0h26 |
-| 1004 Jan 24 Hybrid | Cairo record (Ibn Yunus) | ↻ off-peak observer | 80 | +1h43 |
-| 993 Aug 20 Total | Cairo record (Ibn Yunus) | ↻ off-peak observer | 243 | -1h11 |
-| 985 Jul 20 Total | Cairo record (Said) | ⚠ geographic offset | 3,289 | +1h44 |
-| 979 May 28 Annular | Cairo record (Said) | ⚠ geographic offset | 2,469 | +1h21 |
-| 978 Jun 8 Annular | Cairo record (Said) | ⚠ geographic offset | 1,777 | +1h32 |
-| 977 Dec 13 Total | Cairo record (Ibn Yunus) | ⚠ geographic offset | 1,576 | -1h13 |
-| 71 Mar 20 Hybrid | Aegean (Plutarch) | ✓ confirmed | 58 | +0h05 |
-| -135 Apr 15 Total | Babylon | ↻ off-peak observer | 111 | -0h50 |
-| -309 Aug 15 Total | Babylon (Antigonus) | ↶ regional match | 807 | -0h46 |
-| -430 Aug 3 Annular | Athens (Thucydides) | ↶ regional match | 796 | +1h05 |
-| -556 May 19 Total | Babylon (Nabonidus) | ↻ off-peak observer | 158 | +1h47 |
-| -584 May 28 Total | Anatolia (Thales/Halys) | ↻ off-peak observer | 216 | +1h31 |
-| -647 Apr 6 Total | Babylon (early diary) | ⚠ geographic offset | 1,569 | +0h08 |
-| -708 Jul 17 Total | Lu State (Chinese) | ↻ off-peak observer | 87 | +1h06 |
-| -762 Jun 15 Total | Nineveh (Bur-Sagale) | ↻ off-peak observer | 143 | -0h23 |
+| 1654 Aug 12 Total | London (European total) | ↶ regional match | 640 | -1h02 |
+| 1239 Jun 3 Total | Tuscany (Cerchiari) | ↻ off-peak observer | 14 | +0h22 |
+| 1185 May 1 Total | Russia (Igor’s Tale) | ↶ regional match | 886 | +1h13 |
+| 1133 Aug 2 Total | England (Henry I) | ↶ regional match | 316 | -0h27 |
+| 1004 Jan 24 Hybrid | Cairo record (Ibn Yunus) | ↻ off-peak observer | 93 | +1h42 |
+| 993 Aug 20 Total | Cairo record (Ibn Yunus) | ↻ off-peak observer | 243 | -1h12 |
+| 985 Jul 20 Total | Cairo record (Said) | ⚠ geographic offset | 3,284 | +1h43 |
+| 979 May 28 Annular | Cairo record (Said) | ⚠ geographic offset | 2,485 | +1h21 |
+| 978 Jun 8 Annular | Cairo record (Said) | ⚠ geographic offset | 1,775 | +1h31 |
+| 977 Dec 13 Total | Cairo record (Ibn Yunus) | ⚠ geographic offset | 1,571 | -1h14 |
+| 71 Mar 20 Hybrid | Aegean (Plutarch) | ↻ off-peak observer | 134 | +0h10 |
+| -135 Apr 15 Total | Babylon | ↻ off-peak observer | 63 | -0h47 |
+| -309 Aug 15 Total | Babylon (Antigonus) | ↶ regional match | 799 | -0h41 |
+| -430 Aug 3 Annular | Athens (Thucydides) | ↶ regional match | 724 | +1h11 |
+| -556 May 19 Total | Babylon (Nabonidus) | ↻ off-peak observer | 226 | +1h56 |
+| -584 May 28 Total | Anatolia (Thales/Halys) | ↶ regional match | 308 | +1h40 |
+| -647 Apr 6 Total | Babylon (early diary) | ⚠ geographic offset | 1,692 | +0h22 |
+| -708 Jul 17 Total | Lu State (Chinese) | ↻ off-peak observer | 259 | +1h21 |
+| -762 Jun 15 Total | Nineveh (Bur-Sagale) | ✓ confirmed | 200 | -0h03 |
 <!-- /generated:doc103-audit26-events -->
 
 Reading the table: the modern eclipses (1900+) all sit within ~130 km best gap; the mid-CE records (1004–1715) are off-peak or regional; the first-hand ancient corpus (Lu, Plutarch, Nabonidus, Nineveh, Babylon, Thales) is the confirmed / off-peak class; the regional rows are Antigonus and Athens; the geographic rows are the early −647 diary partial and the four Cairo rows (977/978/979/985 — [doc 107](107-ancient-record-review.md) adjudicates 978/979/985 as second-hand or misdated; 977 is the first-hand Ibn Yunus record).
@@ -209,4 +209,4 @@ At this high-γ presentation the model computes deep-totality-boundary circumsta
 - **IMCCE — "L'éclipse de Babylone"** ([link](https://promenade.imcce.fr/en/pages4/468.html)) — the "two pictures" narrative: without Earth-rotation slowdown the totality band passes through Morocco, not Babylon; IMCCE explicitly acknowledges the polynomial-precision limit at deep historical past ("limits of the current celestial mechanics… irregularities in the rotation of our planet impossible to determine in advance").
 - **Russian geology repository — historical-eclipse compilation** ([link](https://repository.geologyscience.ru/server/api/core/bitstreams/6dd0f726-52e0-4e06-a7c4-28fb9cfa2aa6/content)) — independent third source for path-geometry / ΔT-sensitivity framing.
 
-These sources establish the context every reconstruction shares: the eclipse's geographic placement at Babylon depends critically on Sun precision, the ΔT model, and the greatest-eclipse convention. Within that context the model's prediction — BestGap <!--v:babylon135BestGapKm-->111<!--/v--> km within the scan window, UT within 9 minutes, deep-totality-boundary local circumstances at the site — places the traditional identification on solid footing.
+These sources establish the context every reconstruction shares: the eclipse's geographic placement at Babylon depends critically on Sun precision, the ΔT model, and the greatest-eclipse convention. Within that context the model's prediction — BestGap <!--v:babylon135BestGapKm-->63<!--/v--> km within the scan window, UT within 9 minutes, deep-totality-boundary local circumstances at the site — places the traditional identification on solid footing.

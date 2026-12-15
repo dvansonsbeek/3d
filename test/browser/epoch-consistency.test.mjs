@@ -79,7 +79,14 @@ const TOL_WINDOW_REL = 1e-9, TOL_WINDOW_BEAT_REL = 1e-6;
 const TOL_DAY_ROWS_REL = 1e-8;   // the sidereal/stellar day rows against the package (plan 30 item B; a unit slip is 2.6e-4 at 400 Ma)
 const TOL_CP_WAIT_MS = 15000;
 const TOL_CP_YEAR_REL = 5e-3;
-const TOL_GENESIS_UMBRA_SEP_KM = 150;   // plan 31 A2: the cap's footprint (the rendered axis on the raw-curve clock) vs the tier's bridged ground point — 0.46° of longitude in the era (2024: 53 km, 1999: 39 km; ~110 s of rotation), 2° on the genesis' 5.5-h day (94 km at latitude 43°); the two defects read 6,041 km
+// plan 31 A2: the cap's footprint (the rendered axis on the raw-curve clock) vs the tier's bridged ground point — the two
+// clocks part by ~110 s (0.46° of longitude in the era: 2024 53 km, 1999 39 km). In that interval the shadow's ground
+// track moves by the Moon's orbital speed PLUS the ground's rotation — 5.2 km/s on the genesis' 5.5-h day with the Moon at
+// 39,800 km (1.5 km/s today) — in a direction the event's geometry sets, so the bound is the seam's class × that speed OF
+// DATE, read at the genesis eclipse's own year, never a kilometre count at one event's latitude: the edge's first eclipse is
+// another event on each UT clock (doc 111 §1.53) and read 91 km at −47° on one clock, 188 km at −31° on the next (the
+// rotation's 2° alone was 94 km at 43°); the two defects the row was born from read 6,041 km.
+const TOL_GENESIS_UMBRA_SEAM_S = 150;
 const TOL_STEP_DAY_REL = 2e-3;   // a "1 day" step in TT days (plan 30 item I): the captured count-year fraction read 0.8975 at the genesis; a JD at 2.5e12 has 5e-4 d of granularity
 const TOL_MOON_RATE_REL = 0.15;  // the rendered Moon's one-day rate against 360°/the sidereal month of date (plan 30 item J): the orbit's wobble is ≤ 10 %, the J2000 fallback 0.035    // a cardinal year length against the tropical year of date (plan 30 item E; the wobble ≤ 9e-4 at 4.4 Ga, a skipped year is 1.0)    // the cardinal rows of a paused landing: solved after its frame (plan 30 item D; the hold left them a minute stale)
 
@@ -539,9 +546,14 @@ for (const jd of DOMAIN_EDGE_JDS) {
     if (!okG) fail++;
     {
       const u = domainRows.genesisUmbra;
-      const okU = !!u && u.visible && u.tier && u.axis && Number.isFinite(u.sepKm) && u.sepKm <= TOL_GENESIS_UMBRA_SEP_KM;
+      // the shadow's ground speed of date at the genesis eclipse: the Moon's orbital speed + the equatorial rotation
+      const gy = g ? m.time.engineYearFromJDUT(g.jd) : NaN;
+      const lodS = Number.isFinite(gy) ? m.epoch.lodRealSecondsAtYear(gy) : NaN;
+      const vShadowKmS = Number.isFinite(gy) ? (2 * Math.PI * m.epoch.moonDistanceKmAtYear(gy)) / (m.moon.siderealMonthDaysAtYear(gy) * lodS) + (2 * Math.PI * 6371) / lodS : NaN;
+      const tolSepKm = TOL_GENESIS_UMBRA_SEAM_S * vShadowKmS;
+      const okU = !!u && u.visible && u.tier && u.axis && Number.isFinite(u.sepKm) && Number.isFinite(tolSepKm) && u.sepKm <= tolSepKm;
       if (!okU) fail++;
-      console.log(`${okU ? '  ok ' : 'FAIL '} genesis umbra on the drawn globe: the tier's ground point ${u && u.tier ? `${u.tier.lat.toFixed(3)}° ${u.tier.lon.toFixed(3)}°` : 'null'} vs the rendered axis's piercing ${u && u.axis ? `${u.axis.lat.toFixed(3)}° ${u.axis.lon.toFixed(3)}°` : 'null'}  sep ${u && Number.isFinite(u.sepKm) ? u.sepKm.toFixed(1) : 'NaN'} km (visible ${u ? u.visible : 'null'})`);
+      console.log(`${okU ? '  ok ' : 'FAIL '} genesis umbra on the drawn globe: the tier's ground point ${u && u.tier ? `${u.tier.lat.toFixed(3)}° ${u.tier.lon.toFixed(3)}°` : 'null'} vs the rendered axis's piercing ${u && u.axis ? `${u.axis.lat.toFixed(3)}° ${u.axis.lon.toFixed(3)}°` : 'null'}  sep ${u && Number.isFinite(u.sepKm) ? u.sepKm.toFixed(1) : 'NaN'} km (≤ ${Number.isFinite(tolSepKm) ? tolSepKm.toFixed(0) : 'NaN'} km = the clocks' ${TOL_GENESIS_UMBRA_SEAM_S} s × the shadow's ${Number.isFinite(vShadowKmS) ? vShadowKmS.toFixed(2) : 'NaN'} km/s of date; visible ${u ? u.visible : 'null'})`);
     }
     console.log(`${okG ? '  ok ' : 'FAIL '} genesis eclipse browser/registry  JD${g ? g.jd.toFixed(5) : 'null'} / ${regJD.toFixed(5)}  Δ ${Number(dJD).toExponential(2)} d · γ Δ ${Number(dGamma).toExponential(2)} · umbra Δ ${Number(dUmbra).toExponential(2)} km`);
     // plan 27 step D: the tour's stations against the Node model at the same engine year

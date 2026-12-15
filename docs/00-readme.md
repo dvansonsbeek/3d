@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
@@ -71,10 +71,10 @@ If you read nothing else: [00](00-readme.md) this index → [99](99-expanding-so
 | # | Document | Description |
 |---|----------|-------------|
 | 106 | [Deep-Time Validation Dossier](106-deep-time-validation-dossier.md) | The single entry point for "how well does the model match the geological and historical record, and how would we know if it stopped?" Four evidence classes, gate-backed (41 paleo anchors, Phanerozoic MAD <!--v:paleoMadPhanPct-->0.48<!--/v-->%), including **the honesty ledger** — documented deviations asserted as bands so an unexplained improvement fails CI too |
-| 102 | [Pure-tidal + GIA α(t) vs the historical lunar record](102-gia-alpha-lunar-validation.md) | <!--v:lunarEventsTotal-->267<!--/v--> primary-source lunar observations (Stephenson 2016): model mean \|residual\| **<!--v:lunarResidualMinutes-->20.2<!--/v--> min** vs NASA's fitted polynomial at <!--v:nasaLunarResidualMinutes-->20.0<!--/v--> min, with zero ΔT-polynomial fitting; the α(t) GIA channel from independent satellite gravimetry; the shipped 4-flag ΔT stack and its gate-backed results (the stack's identification is doc 105, its comb-era record doc 109 §22) |
+| 102 | [Pure-tidal + GIA α(t) vs the historical lunar record](102-gia-alpha-lunar-validation.md) | <!--v:lunarEventsTotal-->267<!--/v--> primary-source lunar observations (Stephenson 2016): model mean \|residual\| **<!--v:lunarResidualMinutes-->20.8<!--/v--> min** vs NASA's fitted polynomial at <!--v:nasaLunarResidualMinutes-->20.0<!--/v--> min, with zero ΔT-polynomial fitting; the α(t) GIA channel from independent satellite gravimetry; the shipped 4-flag ΔT stack and its gate-backed results (the stack's identification is doc 105, its comb-era record doc 109 §22) |
 | 104 | [The Millennial Rotation Swing](104-millennial-rotation-swing.md) | The core–mantle identification of the post-stack residual: one aperiodic swing, independently confirmed against archeomagnetic core-flow ΔLOD (r = +0.91), the lattice closed under difference tones, and the low-Q Magneto-Coriolis eigenmode reading |
-| 105 | [ΔT stack: what each flag buys](105-dt-stack-flag-audit.md) | Audit of the four ΔT correction flags under pre-fixed criteria: the shipped set is optimal in-sample (Espenak RMS <!--v:deltaTEspenakRmsSeconds-->12.5<!--/v--> s) but does not beat the anchor alone out of sample on the recorded ladder, whose skill belongs to the caps (plan 40); the two measurement traps (stage_* metrics rank backwards; Jose5/Jose4 are a coupled pair) |
-| 103 | [-135 Babylonian solar eclipse case study](103-babylon-eclipse-bce135.md) | The flagship ancient event: BestGap <!--v:babylon135BestGapKm-->111<!--/v--> km (off-peak verdict), documented UT matched to 9 minutes, local magnitude 0.988, the ΔT-free cascade selecting the traditional date uniquely — plus the component decomposition and the α(t) sensitivity proof |
+| 105 | [ΔT stack: what each flag buys](105-dt-stack-flag-audit.md) | Audit of the four ΔT correction flags under pre-fixed criteria: the shipped set is optimal in-sample (Espenak RMS <!--v:deltaTEspenakRmsSeconds-->11.4<!--/v--> s) but does not beat the anchor alone out of sample on the recorded ladder, whose skill belongs to the caps (plan 40); the two measurement traps (stage_* metrics rank backwards; Jose5/Jose4 are a coupled pair) |
+| 103 | [-135 Babylonian solar eclipse case study](103-babylon-eclipse-bce135.md) | The flagship ancient event: BestGap <!--v:babylon135BestGapKm-->63<!--/v--> km (off-peak verdict), documented UT matched to 9 minutes, local magnitude 0.988, the ΔT-free cascade selecting the traditional date uniquely — plus the component decomposition and the α(t) sensitivity proof |
 | 107 | [Ancient-record review — identification adjudication](107-ancient-record-review.md) | Local-circumstance re-testing of the audit's ancient rows: every first-hand record validates at its traditional date; the "geographic" verdicts are identification errors in second-hand chains; the Lu −708 record identified uniquely by the chronology-free ganzhi filter |
 
 ### Climate

@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
@@ -31,7 +31,7 @@ Two of Earth's precession motions rotate in **opposite directions**, so their fr
 | Apsidal precession (the orbit's own motion, a J2000 reading) | Counter-clockwise | <!--v:apsidalPrecYears-->~111,581<!--/v--> yr | <!--v:lunisolarApsidalPerPrecessionJ2000-->4.330<!--/v--> |
 | Perihelion-of-date (their beat, 1/T_peri = 1/T_p + 1/T_aps) | — | <!--v:periPrecYears-->~20,936<!--/v--> yr | <!--v:lunisolarPeriOfDatePerPrecessionJ2000-->0.8124<!--/v--> |
 
-The ratios are J2000 readings, not laws: the apsidal ratio wanders between <!--v:lunisolarApsidalPerPrecessionWanderMin-->1.08<!--/v--> and <!--v:lunisolarApsidalPerPrecessionWanderMax-->9.81<!--/v--> across ±26 kyr, as the simulator's Lunisolar Clock panel shows live. The perihelion-of-date beat is the carrier of the climatic-precession band; the obliquity band is the beat of the clock against the orbit's own nodal mode, <!--v:obliqCycleYears-->~41,099<!--/v--> years today.
+The ratios are J2000 readings, not laws: the apsidal ratio wanders between <!--v:lunisolarApsidalPerPrecessionWanderMin-->1.08<!--/v--> and <!--v:lunisolarApsidalPerPrecessionWanderMax-->9.80<!--/v--> across ±26 kyr, as the simulator's Lunisolar Clock panel shows live. The perihelion-of-date beat is the carrier of the climatic-precession band; the obliquity band is the beat of the clock against the orbit's own nodal mode, <!--v:obliqCycleYears-->~41,099<!--/v--> years today.
 
 **No fitted timing unit.** The time-domain machinery — the cardinal points, the day lengths and the eclipses — rides the same two movements: the composed precession clock and the N-body series' elements of date (the record is [doc 109 §23](109-model-nbody-engine.md)). The parameter accounting is three ledgers: zero fitted constants on the planetary side, the derived clock, and the scene scaffold's recorded J2000 pose ([Constants Reference](20-constants-reference.md)). Nothing is tuned per phenomenon.
 
@@ -55,7 +55,7 @@ The two meet every perihelion-of-date cycle, and the solstice–perihelion align
 - **Timekeeping.** The ΔT stack on the pure-tidal length-of-day history, validated against the historical eclipse record with no parameter fitted to any individual eclipse ([doc 102](102-gia-alpha-lunar-validation.md), [doc 105](105-dt-stack-flag-audit.md)).
 - **The Sun, the Moon and the planets.** The derived Sun ([doc 99](99-expanding-solar-system-resonance-theory.md) § The framework-native Sun) and the framework-native lunar theory ([doc 66](66-derived-moon.md)), the planets' perihelion motion with Mercury's relativistic share emerging inside the measured advance ([doc 13](13-perihelion-precession.md)).
 - **Climate.** The orbital-forcing formula rides the engine's own lines — the beats of the chain's secular modes with the precession clock, plus the 405.6-kyr family ([doc 92](92-climate-formula.md), [doc 94](94-insolation-null-test.md)).
-- **Deep time.** The clock lengthens on the tidal history (Driver 1) and every orbit expands on the solar-mass history (Driver 2); the axial precession period was <!--v:axialPrecAtDevonian-->21,244<!--/v--> years in the Devonian. The theory, its predictions and the three pre-registered falsification legs are in [doc 99](99-expanding-solar-system-resonance-theory.md); the evidence is assembled in [doc 106](106-deep-time-validation-dossier.md).
+- **Deep time.** The clock lengthens on the tidal history (Driver 1) and every orbit expands on the solar-mass history (Driver 2); the axial precession period was <!--v:axialPrecAtDevonian-->21,239<!--/v--> years in the Devonian. The theory, its predictions and the three pre-registered falsification legs are in [doc 99](99-expanding-solar-system-resonance-theory.md); the evidence is assembled in [doc 106](106-deep-time-validation-dossier.md).
 
 Every published quantity is traced to its inputs, formula, code and live value in [doc 110 — the calculation map](110-calculation-map.md).
 

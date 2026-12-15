@@ -28,7 +28,11 @@
  *       D with the m-family's scales of date (ONE home moon/solar-perturbation-scales: the evection's
  *       −1.274° × m/m₀ against the equation of the centre's 6.289°, the sign cos(k_D·D₀) at new and
  *       full Moon) — and the SAME prediction on the J2000 amplitudes FAILS at 2.46 Ga and the edge
- *       (6 % and 25 % apart): a J2000 amplitude planted at the genesis fails, by construction.
+ *       (6 % and 25 % apart): a J2000 amplitude planted at the genesis fails, by construction. The
+ *       tolerance is the class (1 %, 5 % inside the Laplace-plane regime) or the regression's own 3 SE,
+ *       whichever is larger — at the edge the UT clock's jitter is 0.4–0.7° of lunar longitude per
+ *       instant, the residual 1.8° rms and the SE 0.19° (0.012° at J2000), so a class alone sat at
+ *       1.6 SE and flipped with the clock; the residual itself is guarded (≤ 2.5° in the regime, 0.25° outside).
  *   (5) The regime tag: an eclipse inside the canon's span is 'certified', one at −1 Myr
  *       'reproducible', and the statistics of date stand at every deep position (finite, the
  *       seasons ~2.1 per year, the eclipse year of date).
@@ -70,14 +74,14 @@ async function main() {
   // ── (1) + (2): the formula against the finders ────────────────────────────────────────────────
   /**
    * @param {string} label @param {number} jdUT0 @param {number} spanDays @param {'lunar' | 'solar'} kind
-   * @param {{syzygyS: number, greatestS: number, dist: number}} tol @param {number | undefined} stepDays
-   * @returns {{events: number, maxSyz: number, maxGreat: number, maxDist: number}}
+   * @param {{syzygyS: number, syzygyRmsS?: number, greatestS: number, dist: number, edgeJitter?: boolean}} tol @param {number | undefined} stepDays
+   * @returns {{events: number, maxSyz: number, rmsSyz: number, maxGreat: number, maxDist: number, flips: number}}
    */
   function compare(label, jdUT0, spanDays, kind, tol, stepDays) {
     const opts = stepDays ? { stepDays } : undefined;
     const finder = kind === 'lunar' ? m.eclipse.findLunarInRange(jdUT0, jdUT0 + spanDays, opts) : m.eclipse.findSolarInRange(jdUT0, jdUT0 + spanDays, opts);
     const formula = F.syzygiesInRange(jdUT0, jdUT0 + spanDays, kind);
-    let maxSyz = 0, maxGreat = 0, maxDist = 0, flips = 0;
+    let maxSyz = 0, maxGreat = 0, maxDist = 0, flips = 0, sumSyz2 = 0, nSyz = 0;
     /** the Moon's latitude rate at a UT instant (deg per UT day) over the grain's stencil @param {number} jd */
     const betaRate = (jd) => { const h = Math.max(1 / 1440, 64 * Math.abs(jd) * Number.EPSILON); return (m.moon.betaDegAtJD(jd + h) - m.moon.betaDegAtJD(jd - h)) / (2 * h); };
     /** At the edge a limit-grazing type is the INSTANT's: the two methods' greatest-eclipse instants differ by
@@ -98,6 +102,7 @@ async function main() {
       const dSyz = kind === 'lunar' ? Math.abs(f.jdSyzygyUT - (/** @type {{jdOpposition: number}} */ (/** @type {unknown} */ (e))).jdOpposition - (PLANT === '1' ? 3 / 86400 : 0)) * 86400 : 0;
       const dDist = kind === 'lunar' ? Math.abs((/** @type {number} */ (f.sigmaDeg)) - (/** @type {{leastDistanceDeg: number}} */ (/** @type {unknown} */ (e))).leastDistanceDeg) : 0;
       maxGreat = Math.max(maxGreat, dGreat); maxSyz = Math.max(maxSyz, dSyz); maxDist = Math.max(maxDist, dDist);
+      if (kind === 'lunar') { sumSyz2 += dSyz * dSyz; nSyz++; }
       if (dGreat > tol.greatestS) failures.push(`${label} ${kind}: greatest eclipse at JD ${e.jd} — formula ${pr(dGreat, 2)} s from the finder (tol ${pr(tol.greatestS, 1)} s)`);
       if (dSyz > tol.syzygyS) failures.push(`${label} ${kind}: the syzygy at JD ${e.jd} — formula ${pr(dSyz, 2)} s from the finder's opposition (tol ${pr(tol.syzygyS, 1)} s)`);
       if (dDist > tol.dist) failures.push(`${label} ${kind}: the least distance at JD ${e.jd} — formula ${pr(dDist, 7)}° from the finder's (tol ${tol.dist.toPrecision(3)})`);
@@ -119,7 +124,10 @@ async function main() {
         else failures.push(`${label} ${kind}: the formula reports a ${f.type} at JD ${f.jdUT} the finder did not find`);
       }
     }
-    return { events: finder.length, maxSyz, maxGreat, maxDist, flips };
+    const rmsSyz = nSyz ? Math.sqrt(sumSyz2 / nSyz) : 0;
+    // at the edge the per-event bound is a cap on the jitter's tail; the resolution statement is the rms over the season
+    if (tol.edgeJitter && kind === 'lunar' && tol.syzygyRmsS !== undefined && rmsSyz > tol.syzygyRmsS) failures.push(`${label} ${kind}: the syzygy differences' rms ${pr(rmsSyz, 1)} s over ${nSyz} events exceeds the bridge's jitter class (tol ${pr(tol.syzygyRmsS, 1)} s)`);
+    return { events: finder.length, maxSyz, rmsSyz, maxGreat, maxDist, flips };
   }
 
   const ERA_TOL = { syzygyS: 1.0, greatestS: 1.0, dist: 1e-6, edgeJitter: false };
@@ -160,21 +168,24 @@ async function main() {
     // At the genesis edge (47 s per ulp) the UT → TT bridge's own residual — a difference of three
     // 1e12-day numbers — cannot be evaluated below ~1e-3 d, so the TT instant of a UT instant jitters by
     // a few TT ulps: 0.4° of lunar longitude, and both methods read the noisy minimum of a flat function
-    // for greatest eclipse. MEASURED there: 8 ulp of syzygy, 87 ulp of greatest eclipse, 0.22° of σ on
-    // a 9.4°-wide umbra — the edge's eclipse instants are reproducible to the clock's jitter (~1 h for
-    // greatest eclipse), and the tolerances say so; the types agree at every one of the 101 events.
-    // The least distance's tolerance is the grain's reach, not a measured number: the elongation the
-    // Moon moves during the syzygy's tolerance (360°/month of date × the syzygy jitter; 0.60° at the
-    // edge) — a hand 0.3° read 0.22° on one clock and 0.33° after the ΔT anchor moved to J2000 (doc 111
-    // §1.53: the edge's eclipses are another set), both inside the reach.
+    // for greatest eclipse. MEASURED there, on two UT clocks (the solar tide's momentum moved the edge's
+    // UT Julian Day by 4.4e8 days at plan 69; every syzygy of the season is an eclipse in the regime, 155
+    // lunar events where the earlier clock's finder returned 52): the syzygy differences' median 1.8 ulp,
+    // p90 5.3 and rms 3.1–3.4 are the SAME on both clocks while the max is 7 on 52 events and 16 on 155 —
+    // the max is the tail of a quantized jitter and grows with the count, so the RESOLUTION statement is
+    // the rms over the season (class 5 ulp) and the per-event bound is a cap on the tail (25 ulp); greatest
+    // eclipse median 2.7–6 ulp, max 10–54 (cap 100 ulp); the types agree at every event. The least
+    // distance's tolerance is the grain's reach, not a measured number: the elongation the Moon moves
+    // during the syzygy's cap (360°/month of date × the cap) — measured 0.22° and 0.33° of σ on a
+    // 9.4°-wide umbra (doc 111 §1.53: the edge's eclipses are another set on each clock).
     const edgeJitter = ulp > 30;
-    const syzygyTolS = edgeJitter ? 1 + 12 * ulp : 1 + 3 * ulp;
+    const syzygyTolS = edgeJitter ? 1 + 25 * ulp : 1 + 3 * ulp;
     const tol = edgeJitter
-      ? { syzygyS: syzygyTolS, greatestS: 2 + 100 * ulp, dist: (360 / monthUT) * syzygyTolS / 86400, edgeJitter }
+      ? { syzygyS: syzygyTolS, syzygyRmsS: 1 + 5 * ulp, greatestS: 2 + 100 * ulp, dist: (360 / monthUT) * syzygyTolS / 86400, edgeJitter }
       : { syzygyS: 1 + 3 * ulp, greatestS: 2 + 25 * ulp, dist: 5e-4, edgeJitter };
     for (const kind of /** @type {const} */ (['lunar', 'solar'])) {
       const r = compare(label, jdUT, windowUT, kind, tol, monthUT / 60);
-      console.log(`    ${label.padEnd(18)} ${kind.padEnd(5)} ${String(r.events).padStart(2)} events · |Δ greatest| ${pr(r.maxGreat, 2).padStart(8)} s (tol ${pr(tol.greatestS, 1)}) · |Δ syzygy| ${pr(r.maxSyz, 2).padStart(7)} s (tol ${pr(tol.syzygyS, 1)}) · |Δσ| ${r.maxDist.toExponential(1)}${r.flips ? ` · ${r.flips} limit-grazing type(s) read at the other instant` : ''} · month ${pr(P.synodicDays, 4)} SI d = ${pr(monthUT, 3)} UT d · window ${pr(windowUT / monthUT, 0)} months · ulp ${pr(ulp, 2)} s`);
+      console.log(`    ${label.padEnd(18)} ${kind.padEnd(5)} ${String(r.events).padStart(2)} events · |Δ greatest| ${pr(r.maxGreat, 2).padStart(8)} s (tol ${pr(tol.greatestS, 1)}) · |Δ syzygy| ${pr(r.maxSyz, 2).padStart(7)} s (tol ${pr(tol.syzygyS, 1)})${edgeJitter && kind === 'lunar' ? ` rms ${pr(r.rmsSyz, 1)} s (tol ${pr(tol.syzygyRmsS, 1)})` : ''} · |Δσ| ${r.maxDist.toExponential(1)}${r.flips ? ` · ${r.flips} limit-grazing type(s) read at the other instant` : ''} · month ${pr(P.synodicDays, 4)} SI d = ${pr(monthUT, 3)} UT d · window ${pr(windowUT / monthUT, 0)} months · ulp ${pr(ulp, 2)} s`);
       if (r.events === 0) failures.push(`${label} ${kind}: the finder found no event in one eclipse season — the position is not exercised`);
     }
   }
@@ -246,17 +257,22 @@ async function main() {
     }
     return c;
   };
-  /** Least squares of y on the columns X (n × p). @param {number[][]} X @param {number[]} y */
+  /** Least squares of y on the columns X (n × p): the coefficients, their standard errors (the residual
+   *  variance on the normal matrix's inverse) and the residual rms. Gauss–Jordan on [XᵀX | Xᵀy | I].
+   *  @param {number[][]} X @param {number[]} y @returns {{coef: number[], se: number[], rms: number}} */
   const lstsq = (X, y) => {
-    const p = X[0].length;
-    const A = Array.from({ length: p }, () => new Array(p + 1).fill(0));
-    for (let i = 0; i < X.length; i++) for (let a = 0; a < p; a++) { for (let b = 0; b < p; b++) A[a][b] += X[i][a] * X[i][b]; A[a][p] += X[i][a] * y[i]; }
+    const p = X[0].length, n = X.length;
+    const A = Array.from({ length: p }, (_, i) => [...new Array(p + 1).fill(0), ...Array.from({ length: p }, (_, j) => (i === j ? 1 : 0))]);
+    for (let i = 0; i < n; i++) for (let a = 0; a < p; a++) { for (let b = 0; b < p; b++) A[a][b] += X[i][a] * X[i][b]; A[a][p] += X[i][a] * y[i]; }
     for (let c = 0; c < p; c++) {
       let piv = c; for (let r = c + 1; r < p; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
       [A[c], A[piv]] = [A[piv], A[c]];
-      for (let r = 0; r < p; r++) { if (r === c) continue; const f = A[r][c] / A[c][c]; for (let k = c; k <= p; k++) A[r][k] -= f * A[c][k]; }
+      for (let r = 0; r < p; r++) { if (r === c) continue; const f = A[r][c] / A[c][c]; for (let k = c; k < A[c].length; k++) A[r][k] -= f * A[c][k]; }
     }
-    return A.map((row, i) => row[p] / row[i]);
+    const coef = A.map((row, i) => row[p] / row[i]);
+    const rss = y.reduce((s, yi, i) => s + (yi - X[i].reduce((t, x, j) => t + x * coef[j], 0)) ** 2, 0);
+    const s2 = rss / (n - p);
+    return { coef, se: A.map((row, i) => Math.sqrt(s2 * row[p + 1 + i] / row[i])), rms: Math.sqrt(rss / n) };
   };
   /** @type {Array<[string, number]>} */
   const ampPositions = [['J2000', 1e-6], ['400 Ma', 400], ['2.46 Ga', 2460]];
@@ -285,18 +301,25 @@ async function main() {
         yv.push(F.elongationResidualDegAt(ms.jdUT, kind));
       }
       if (X.length < N_SYZ / 2) { failures.push(`${label} ${kind}: only ${X.length} mean syzygies solved`); continue; }
-      const c = lstsq(X, yv);
+      const { coef: c, se, rms } = lstsq(X, yv);
       const measured = c[1];
       const shipped = predictedC1(tMa, kind, false), frozen = predictedC1(tMa, kind, true);
       const want = PLANT === '2' ? frozen : shipped;
       // 1 % + the other lines' leakage (measured ≤ 5e-3°) — a 5 % BAND inside the Laplace-plane regime
       // (the edge: the series composes into the ecliptic by the plane's 11.8° rotation, whose longitude
-      // share the table prediction does not carry; measured −3.6 % / +3.5 % at the two syzygy phases)
+      // share the table prediction does not carry — 1.1° of sin 2F in the residual, measured, which does
+      // NOT leak into sin M′: adding it as a column moves the coefficient 0.2 %). The edge's resolution is
+      // the UT clock's jitter (0.4–0.7° of longitude per instant, the residual 1.8° rms): the regression's
+      // SE is 0.19° there (0.012° at J2000), the two syzygy phases read ±0.22° on one clock and ∓0.36° on
+      // the next — a class alone sat at 1.6 SE. The tolerance is the class or 3 SE, whichever is larger,
+      // and the residual itself is guarded so an inflated SE cannot buy a pass.
       const inRegime = (F.statisticsAt(jdTT0) || { approximate: false }).approximate;
-      const tolDeg = (inRegime ? 0.05 : 0.01) * Math.abs(shipped) + 0.01;
+      const tolDeg = Math.max((inRegime ? 0.05 : 0.01) * Math.abs(shipped) + 0.01, 3 * se[1]);
+      const rmsCapDeg = inRegime ? 2.5 : 0.25;
       const ok = Math.abs(measured - want) <= tolDeg;
-      console.log(`    ${label.padEnd(8)} ${kind.padEnd(5)} n ${X.length}: measured sin M′ ${pr(measured, 4)}° · the table of date ${pr(shipped, 4)}° · on J2000 amplitudes ${pr(frozen, 4)}° · tol ${pr(tolDeg, 4)}${ok ? '' : '  ✗'}`);
-      if (!ok) failures.push(`${label} ${kind}: the mean-syzygy correction's sin M′ coefficient ${pr(measured, 4)}° ≠ the table's ${pr(want, 4)}° (tol ${pr(tolDeg, 4)})`);
+      console.log(`    ${label.padEnd(8)} ${kind.padEnd(5)} n ${X.length}: measured sin M′ ${pr(measured, 4)}° ± ${pr(se[1], 4)} · the table of date ${pr(shipped, 4)}° · on J2000 amplitudes ${pr(frozen, 4)}° · tol ${pr(tolDeg, 4)} · residual ${pr(rms, 3)}° rms (≤ ${rmsCapDeg})${ok ? '' : '  ✗'}`);
+      if (!ok) failures.push(`${label} ${kind}: the mean-syzygy correction's sin M′ coefficient ${pr(measured, 4)}° ≠ the table's ${pr(want, 4)}° (tol ${pr(tolDeg, 4)} = max(the class, 3 SE ${pr(3 * se[1], 4)}))`);
+      if (rms > rmsCapDeg) failures.push(`${label} ${kind}: the periodic correction's residual at the mean syzygies ${pr(rms, 3)}° rms exceeds ${rmsCapDeg}° — the regression's resolution is no longer the clock's jitter`);
       // the fail-proof built in: at 2.46 Ga and the edge the J2000 amplitudes must part from the measurement
       if (tMa > 1000 && Math.abs(measured - frozen) <= tolDeg) failures.push(`${label} ${kind}: the J2000 amplitudes (${pr(frozen, 4)}°) also fit the measurement (${pr(measured, 4)}°) — the m-family of date is not discriminated`);
     }

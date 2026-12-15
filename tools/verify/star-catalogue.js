@@ -24,6 +24,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { matchesRecorded } = require('../lib/artifact-inputs');   // the ONE parser of a governed stamp (§8 reads the zodiac record's)
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const PLANT = process.env.ESSRT_STAR_CATALOGUE_PLANT === '1';
@@ -227,8 +228,10 @@ const Z = require(path.join(ROOT, 'packages/physics/src/sky/ecliptic-constellati
   const oph = j2000.find((c) => c.abbr === 'Oph'), sgr = j2000.find((c) => c.abbr === 'Sgr');
   if (j2000.length !== 13 || !oph || !sgr || Math.abs(oph.lonDeg - 247.638) > 0.01 || Math.abs(sgr.lonDeg - oph.lonDeg - 18.60) > 0.01) fail(`the J2000 ecliptic: ${j2000.length} crossings, Ophiuchus ${oph && oph.lonDeg} → Sagittarius ${sgr && sgr.lonDeg} (thirteen, Oph at 247.638° spanning 18.60°)`);
   const rec = rd('data/zodiac-boundary-reference.json');
-  const sha = crypto.createHash('sha256').update(tableRaw).digest('hex');
-  if (rec.inputs['public/input/constellation-boundaries.json'].sha256 !== sha) fail('data/zodiac-boundary-reference.json was recorded on another boundary table — regenerate: npm run record:zodiac');
+  // the record is GOVERNED (its stamp names the table, the solver, the two banks, the embed and the model's slices;
+  // check:artifacts verifies every entry) — this row reads the table's entry through the ONE parser of a stamp
+  const recordedTable = rec.inputs && rec.inputs.files && rec.inputs.files['public/input/constellation-boundaries.json'];
+  if (!recordedTable || !matchesRecorded('public/input/constellation-boundaries.json', recordedTable)) fail('data/zodiac-boundary-reference.json was recorded on another boundary table — regenerate: npm run record:zodiac');
   if (!rec.astropy || !rec.astropy.epochs || rec.astropy.epochs.length !== rec.epochs.length) fail('data/zodiac-boundary-reference.json has no astropy block — python3 scripts/zodiac_boundary_reference.py --write');
   else rec.epochs.forEach((e, k) => {
     const again = Z.eclipticCrossings(e.frame.pole, e.frame.equinox);

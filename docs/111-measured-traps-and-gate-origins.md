@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v27.21
-coefficients: sha256:2f3adeea10c60a99
+modelVersion: v28.0
+coefficients: sha256:768bee3f21048bc3
 status: current
 ---
 
@@ -100,6 +100,7 @@ below (`npm run docs:tables` checks it, `npm run docs:doc111:write` re-renders i
   - §1.63 — A scale on a frame scales everything mapped THROUGH that frame — a size is not a distance, and a skip rule names what it skips
   - §1.64 — A record field a registry parses is an interface, and a generator's stamp carries every flag that selects what it writes
   - §1.65 — A parallel-ray shadow is a cylinder — a drawn eclipse rides the cone the model computes
+  - §1.66 — A reference curve carries its own model — a residual against a smoothed record is judged in the record's σ, never in the curve's
 - **§2 The browser tier's gates and their origins**
 - **§3 The falsification criterion — the long form**
 <!-- /generated:doc111-toc -->
@@ -300,6 +301,20 @@ channel, its arguments and the model assembly were not in the inputs block.
 After a model change, run the campaign generators plain (the reproduction
 check) even when the freshness gate passes.
 
+The same class in a referee RECORD (plan 69, 2026-12-15): the zodiac
+band's record (`data/zodiac-boundary-reference.json`, the scene's ecliptic
+of date at seven epochs) was stamped with the boundary table's hash and the
+model version only — outside the governed set, which keys on
+`inputs.generator` + `inputs.files` — so the load-physics channel moved the
+frame of date under it unseen (the −10 kyr equinox by 109″, the −1 Myr one by
+6.1°: the channel's mean ellipticity over the Myr, §1.28) until the browser
+gate's −10 kyr row read the record 1e-4° off. The recorder now stamps what
+the frames run on (the table, the solver, the spin bank, the N-body series,
+the embed, the model's slices) through `buildInputsBlock`, its command
+`npm run record:zodiac` builds the bundle it drives, and the star-catalogue
+gate reads the table's entry through the stamp's ONE parser; the cascade
+plans the record after the banks (43 governed nodes).
+
 ### 1.17 A fit-window edge phase-locked to the lattice masquerades as physics
 
 The "e(t)-minimum residual peak" was window-edge divergence — both bracket
@@ -398,12 +413,12 @@ re-closed, Step 7c).
 
 **Second measurement (v23.0): a RECORD sees the pole rate's mean over its
 own window, not the J2000 instant.** The dominant obliquity line of the
-model's own ε(t) over the LR04 window sits at <!--v:obliqCycleRealizedFitLr04Years-->~40,916<!--/v--> yr (La2004's series:
+model's own ε(t) over the LR04 window sits at <!--v:obliqCycleRealizedFitLr04Years-->~40,934<!--/v--> yr (La2004's series:
 40,900; the two agree at every window), not at the J2000 beat 41,098: the
 pole turned faster in the past (tidal spin +0.06 ″/yr over 5 Myr, lower
 mean obliquity +0.05, higher mean eccentricity +0.015 — the three of-date
 factors the spin integration already multiplies), and the window mean
-<!--v:spinAxisInertialRateMeanLr04ArcsecPerYr-->50.519<!--/v--> predicts the fitted period to 0.02 % (<!--v:obliqCycleRealizedLr04Years-->~40,925<!--/v-->). The records'
+<!--v:spinAxisInertialRateMeanLr04ArcsecPerYr-->50.506<!--/v--> predicts the fitted period to 0.02 % (<!--v:obliqCycleRealizedLr04Years-->~40,941<!--/v-->). The records'
 "+0.12…+0.20 ″/yr on the obliquity lines" was this mean. ONE home
 `lunisolar.spinAxisInertialRateMeanArcsecPerYr` /
 `obliquityPeriodRealizedYears`; the obliquity lines ride the LR04-window
@@ -546,10 +561,25 @@ and +0.36″ planetary (the planetary part ≤ 0.4″ at every epoch of ±3 kyr)
 the model's N-body ecliptic is not the cause. Inside ±1 kyr the model is
 within 0.17″ of the IAU 2006 (P03) polynomials and the two referees agree to
 0.06″; beyond it Vondrák is a fit to La93, which carries no secular J₂
-change, joined to P03, whose J₂ rate is −3e-11/yr against the model's cited
-−2.7e-11/yr (≈ 1.6″ of the 7.9″ over 5 kyr) — part of the curvature is the
-referee's seam. Pre-registered reading "≤ 2″ planetary → lunisolar, no model
-change" taken; the model stays on its cited J₂ rate. Rule: when the quantity
+change, joined to P03, whose J₂ rate is −3e-11/yr — the observed modern total,
+the 20th-century melt included, held constant — against the model's
+pre-industrial GIA-only −4.5e-11/yr since plan 69 (the retired channel's
+−2.7e-11 was the observed total): the difference integrates to 2.4″ over
+2.5 kyr, the gate's inner class since then 3.0″ (0.62″ on the retired
+channel) — part of the curvature is the referee's seam. The same seam in
+right ascension: the sidereal gate's frame referee (`gmst-of-date.js` row 1,
+GMST − ERA against Capitaine 2003 eq. 42) reads −1.78″ at AD 0 and −2.06″ at
+−135 on the load-physics channel (−0.09″ and −0.10″ on the retired one; −6.4″
+at −3000 where it read +8.3″), its audit-window class 3″ since then and its
+plant 5″. The obliquity row
+splits the same way: La2004 holds the dynamical ellipticity constant, so the
+law WITHOUT the ellipticity of date is the like-for-like comparison (10.0″ rms
+over the last Myr, class 20″), and the full model's 121″ (the retired channel:
+15″) is the ice-age correction La2004 lacks — the channel's mean ellipticity
+over the Myr is −0.054 %, inside Farhat, Laskar & Boué 2022's [−0.031, −0.055] %,
+a precession-phase shift of ~7° over the Myr, class 250″. Pre-registered
+reading "≤ 2″ planetary → lunisolar, no model change" taken; the model stays
+on its own J₂ rate. Rule: when the quantity
 in question is generated by geometry rather than by a coefficient, decompose
 by swapping the geometry's INPUT for the referee's, not by looking for a
 switch.
@@ -933,6 +963,28 @@ at the source by recording the quantity at its physical precision, never by
 declaring the input and never by a tolerance downstream.
 
 **Also measured:** three recorded values on identical declared inputs, each a different embed, gain 0.013 per pass and a by-hand ΔT re-close per pass; the loop is cut by recording the quantity at its physical precision (1e-9 ″/yr against a window edge worth 8e-6) and by pinning ONE BLAS thread in a fitting script (1 vs 16 threads: 1e-14 on identical inputs).
+
+**Also measured (plan 69 C, 2026-12-15) — the same loop through the
+forecast.** The GIA channel's forecast closed a second loop through the
+same embed: the forward orbital histories
+(`data/model-orbital-histories-forward.json`, the T7 export's rows ahead of
+J2000) are the forcing the ice-response fit runs on and the forecast
+artifact embeds, and the channel's forecast moves the precession of date
+those rows are computed on. The cascade ran the loop twice before it was
+seen — the REBOUND cross-check 2.2 h each pass, re-staled through the
+series' verdict rows. On identical declared inputs the forward rows moved
+per pass ε 1.4·10⁻¹¹° → 1.5·10⁻¹³°, ϖ 9.8·10⁻¹⁰° → 1.4·10⁻¹²°, e·sin ϖ
+6.6·10⁻¹³ → 5.9·10⁻¹⁶, the insolations 6.4·10⁻¹⁰ → 2.9·10⁻¹² W/m² (gain
+0.001–0.01; e does not move; the fit's shipped set does not move, its
+forward band 5·10⁻⁹ ‰), each pass re-staling the two banks (3.5 h) and the
+by-hand ΔT re-close. The cut, as above: the exporter records every column
+at its physical precision (e 10⁻⁹, ε 10⁻⁶°, ϖ 10⁻⁵°, e·sin ϖ 10⁻⁸, the
+insolations 10⁻⁵ W/m² — four to six orders below the model's accuracy, the
+obliquity vs La2004 0.034° RMS over the last Myr, five orders above the
+jitter) and prints each column's nearest rounding boundary against ten
+times the measured jitter; the fixed point was reached at the second export
+(the first carried the rounded rows into the embed) and held bit-exactly on
+a further iteration. The embed stays undeclared by the exporter.
 
 ### 1.33 A scene has ONE navigable domain — three tables with three edges, and a line–sphere root without its sign
 
@@ -2425,12 +2477,19 @@ The build: ONE home for each rule in the package, three twins reading it.
   cap's footprint (drawn from that reconstructed axis) and the tier's point
   (the cap's geometry) parted by 54° on screen, 6,041 km, while the real
   shadow of the drawn Moon fell elsewhere (the owner's screenshot). Both
-  read the engine year now; the cap's two points agree to 94 km at the
-  genesis — the era's own 0.46° of longitude (the raw-curve clock against
-  the bridged one, ~110 s of rotation: 53 km in 2024) on a 5.5-h day. The
-  epoch gate reads the cap's two points at the genesis (the tier's ground
-  point and the rendered axis's piercing of the globe, in the drawn Earth's
-  frame) and fails above 150 km.
+  read the engine year now; the cap's two points part by the era's own
+  ~110 s between the raw-curve clock and the bridged one (0.46° of longitude,
+  53 km in 2024), and in that interval the shadow's ground track moves by the
+  Moon's orbital speed PLUS the ground's rotation — 5.2 km/s on the genesis'
+  5.5-h day with the Moon at 39,800 km, 1.5 km/s today — in a direction the
+  event sets: the edge's first eclipse is another event on each UT clock
+  (§1.53) and read 94 km at −47° on one, 188 km at −31° on the next (plan 69's
+  solar tide moved the edge's UT day count by 4.4e8). The epoch gate reads the
+  cap's two points at the genesis (the tier's ground point and the rendered
+  axis's piercing of the globe, in the drawn Earth's frame) against the seam's
+  class × the shadow's speed OF DATE at the eclipse's own year (150 s × 5.2 km/s
+  = 781 km there), never a kilometre count at one event's latitude; the two
+  defects read 6,041 km.
 - **A deep read at a NEW age is a seat and a walk, not a lookup.** The
   owner's next ask — the Genesis Analysis panel's "Obliquity Earth" tab, the
   drawn tilt from the genesis to +1 Gyr with its band — rendered in 14–23 s
@@ -3377,7 +3436,7 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 **The row (2026-12-13).** The comparison is a Framework Verification category, "GIA channel (J₂ of date)", the last of Earth clock: the model's J₂(t)/J₂₀ − 1 in ‰ on the four standard windows against the observed J̇₂ as the J2000 anchor line (the channel's gain is derived from it — agreement there is by construction and the Reading says so) and against Farhat 2022's STAGE values with their bands and its conclusion's three bounds over the past 3 Myr (the mean [−0.31, −0.55] ‰, the maximal reduction [−0.7, −1.3] ‰, the upper limit +0.7 ‰ — a first transcription had conflated the last two into one envelope, caught by the owner's eye on the ±1 Myr export where the +1.0 ‰ interglacial point sat above the box, and corrected at the SOURCE, §1.50) — the first referee of POINTS the panel carries (`referencePoints` / `referenceBands` on the category, drawn by ONE helper on the screen chart and the paper export, entering the y range, with a stage table under the J2000 table reading the published value, the model's at the same year and their ratio). The stage values have ONE home, `@essrt/reference` `GIA_FARHAT_2022`. The tools-panels gate reads the row on the 250-kyr window: two points, three bounds, the ratios 10–16 at the LGM and 4–8 at the Eemian, both of the same sign. The row's ±1 Myr window showed a second finding at once (the owner: "why is the amplitude higher in the coming years?"): the channel's future runs at three to five times its fitted amplitude (sd 0.17–0.27 ‰ over the next 800 kyr against 0.05–0.07 ‰ over the last Myr) — the post-MPT regime's ten lines between 95 and 135 kyr, 2 kyr apart with 2.4–25-Myr beats, partly cancel inside their 1-Myr fit window and add up outside it, and the first regime's window weight has no young-side edge, so the cluster is extrapolated into the future where no proxy exists: §1.30's class; the remedy is today's ice held constant from a margin past every era surface, as the code already does beyond the oldest window, riding the next ΔT re-close (the channel's file is a declared input of the governed fit pair). The amplitude's one physically closed alternative was measured first (`tools/explore/gia-load-response.cjs`, 2026-12-14): a one-mode load response on the cited degree-2 load Love numbers (k₂^{L,e} −0.24, k₂^{L,f} −0.98) convolved with the model's own ice proxy, its relaxation time SOLVED on the observed J̇₂ — and the anchor pins that time to ~1 kyr at every geometry and Love-number variant (the form's J̇₂ today peaks at seven times the observed near 13 kyr), a mantle that compensates the load almost at once: the glacial cycle keeps ~2 % of the rigid response (peak-to-peak 0.056 % of J₂, a 79-ms day against the referee's ~0.2 %), the 3-Myr mean comes out positive. **A one-mode Earth pinned to today's J̇₂ cannot carry a full-GIA cycle**: the referee's amplitude is a relaxation SPECTRUM, and a second mode is two parameters on one anchor — fixing them on the referee would be fitting the referee. The amplitude waits on a published mode spectrum for a cited viscosity profile, entered as an input (the owner's TODO, section C).
 
-**The channel from load physics (plan 69, 2026-12-14).** The lagged-proxy channel had four defects the row made visible (plan 69 §0): its driver a fitted line set, its gain a slope at one instant, its anchor the observed J̇₂ (GIA and modern melt conflated), its budget a pair of compensating shares (tidal +2.12 against the literature's +2.40 ± 0.01, GIA −0.35 against −0.70 … −0.80, the sums agreeing). The replacement (ONE home `climate/gia-channel.cjs`; gate `test:gia-channel`, `packages/physics/test/gia-channel.test.mjs`) is the solid Earth's degree-2 response to the ice LOAD in metres of sea-level equivalent — the sea-level stack 0–800 ka held at its 4.2-ka value to J2000 (Lambeck et al. 2014: ≤ 1 m since), LR04 mapped onto it by its own least-squares line to the record's end at 5.32 Ma, the cited inventory fully compensated beyond, and ahead of J2000 the fitted ice response under the drawn CO₂ scenario (plan 68's driver, its form in ONE home `climate/ice-response.cjs` evaluated by the fitter and the channel alike, the CO₂ forcing through a critically damped relaxation because a scenario steps and ice cannot; R² 0.850 where the lead form read 0.827) — on the cited load Love numbers with two relaxation modes, the fast one 1 kyr, the slow one's share and time SOLVED at construction on two published quantities: the glacial-peak amplitude (Farhat 2022, −0.11 %) and the GIA-ONLY present rate (the viscous modes' rate with the load on its plateau — the referees' definition; plan 69 A's instrument had read the rate on the stack's Holocene tail, an elastic melt of +4.2 × 10⁻¹¹ /yr the referees exclude, and solved the transient twice too strong against it: f 0.45, τ₂ 9.0 kyr there; 0.40 and 12.2 kyr here). α follows by the degree-2 identity Δα = (2/3)ΔJ₂; the Cox & Chao anchor, the factor 2.0 and the fitted τ retire (doc 109 §23.3). Measured on the shipped inputs: the 3-Myr mean −0.053 % inside Farhat's [−0.031, −0.055] % with Lourens 2001's sign; the GIA share −0.79 ms/cy inside the literature's −0.50 … −1.10 beside the models' −0.80 ± 0.10; the pre-industrial budget lunar 2.12 + solar 0.43 (the cited 17 % share of the braking torque, carried over the record domain by the chain's angular-momentum hook — the torque switched off C¹ beyond it, the momentum kept) + GIA −0.79 = 1.77 ms/cy against the eclipse era's +1.78 ± 0.03; the day swing over the last 800 kyr 331 ms against the retired channel's 49; the last interglacial +0.035 % against the referee's +0.10 % — the RECORDED FINDING (0.35×, outside ×2), pinned by the gate to its band so a move is noticed. The forecast attaches to the plateau over its own grain (a 1-kyr forecast says nothing about the first century: the registry's 2000.5 rows read the record's rates), the band edges' scenarios bracket the drawn one (the next 300 kyr's day swing 143 / 184 / 518 ms, natural / 1000 Gt C / 5000 Gt C), and every read is a table built once at construction, pure in the year. The plant: `ESSRT_GIA_PLANT=1` flips the fluid Love number's sign — the solve has no physical root and twelve rows fail.
+**The channel from load physics (plan 69, 2026-12-14).** The lagged-proxy channel had four defects the row made visible (plan 69 §0): its driver a fitted line set, its gain a slope at one instant, its anchor the observed J̇₂ (GIA and modern melt conflated), its budget a pair of compensating shares (tidal +2.12 against the literature's +2.40 ± 0.01, GIA −0.35 against −0.70 … −0.80, the sums agreeing). The replacement (ONE home `climate/gia-channel.cjs`; gate `test:gia-channel`, `packages/physics/test/gia-channel.test.mjs`) is the solid Earth's degree-2 response to the ice LOAD in metres of sea-level equivalent — the sea-level stack 0–800 ka held at its 4.2-ka value to J2000 (Lambeck et al. 2014: ≤ 1 m since), LR04 mapped onto it by its own least-squares line to the record's end at 5.32 Ma, the cited inventory fully compensated beyond, and ahead of J2000 the fitted ice response under the drawn CO₂ scenario (plan 68's driver, its form in ONE home `climate/ice-response.cjs` evaluated by the fitter and the channel alike, the CO₂ forcing through a critically damped relaxation because a scenario steps and ice cannot; R² 0.850 where the lead form read 0.827) — on the cited load Love numbers with two relaxation modes, the fast one 1 kyr, the slow one's share and time SOLVED at construction on two published quantities: the glacial-peak amplitude (Farhat 2022, −0.11 %) and the GIA-ONLY present rate (the viscous modes' rate with the load on its plateau — the referees' definition; plan 69 A's instrument had read the rate on the stack's Holocene tail, an elastic melt of +4.2 × 10⁻¹¹ /yr the referees exclude, and solved the transient twice too strong against it: f 0.45, τ₂ 9.0 kyr there; 0.40 and 12.2 kyr here). α follows by the degree-2 identity Δα = (2/3)ΔJ₂; the Cox & Chao anchor, the factor 2.0 and the fitted τ retire (doc 109 §23.7). Measured on the shipped inputs: the 3-Myr mean −0.053 % inside Farhat's [−0.031, −0.055] % with Lourens 2001's sign; the GIA share −0.79 ms/cy inside the literature's −0.50 … −1.10 beside the models' −0.80 ± 0.10; the pre-industrial budget lunar 2.12 + solar 0.43 (the cited 17 % share of the braking torque, carried over the record domain by the chain's angular-momentum hook — the torque switched off C¹ beyond it, the momentum kept) + GIA −0.79 = 1.77 ms/cy against the eclipse era's +1.78 ± 0.03; the day swing over the last 800 kyr 331 ms against the retired channel's 49; the last interglacial +0.035 % against the referee's +0.10 % — the RECORDED FINDING (0.35×, outside ×2), pinned by the gate to its band so a move is noticed. The forecast attaches to the plateau over its own grain (a 1-kyr forecast says nothing about the first century: the registry's 2000.5 rows read the record's rates), the band edges' scenarios bracket the drawn one (the next 300 kyr's day swing 143 / 184 / 518 ms, natural / 1000 Gt C / 5000 Gt C), and every read is a table built once at construction, pure in the year. The plant: `ESSRT_GIA_PLANT=1` flips the fluid Love number's sign — the solve has no physical root and twelve rows fail.
 
 ### 1.60 A drawn object has the unit of its OWN scene, a scene centred on a body has that body at its origin, and a cap is computed on the field the camera actually has
 
@@ -3906,7 +3965,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_CSV_SMOKE_PLANT=1` | `test/csv-window-smoke.test.mjs` | one expected window-CSV row (the full run and the chain's `check:csv-smoke:short` window alike) |
 | `ESSRT_DT_SLOPE_PLANT=1` | `tools/verify/deltat-slope-basis.js` | +0.43 ms/day on the implied ΔT slope (the historical two-bases split) |
 | `ESSRT_GIA_PLANT=1` | `packages/physics/test/gia-channel.test.mjs` | the fluid load Love number's sign flipped (+0.98, a load the Earth does not compensate) — the solve has no physical root, the rate, amplitude and budget rows fail (§1.59) |
-| `ESSRT_GMST_PLANT=1/2/3` | `tools/verify/gmst-of-date.js` | 2″ on the transported non-rotating origin (the IAU 2006 referee row) / 4,500″ on the shipped GMST (the anchor and the convention bound) / the measured rate × (1 + 1e-4) (the sidereal-day rows) (§1.51) |
+| `ESSRT_GMST_PLANT=1/2/3` | `tools/verify/gmst-of-date.js` | 5″ on the transported non-rotating origin (the IAU 2006 referee row) / 4,500″ on the shipped GMST (the anchor and the convention bound) / the measured rate × (1 + 1e-4) (the sidereal-day rows) (§1.51) |
 | `ESSRT_LAPLACE_PLANT=1` | `packages/physics/test/laplace-plane-regime.test.mjs` | an equatorial regime factor (0.5) planted at 1.4 Ga, where the Moon is at 53 R⊕ — the referee row fails (§1.42) |
 | `ESSRT_LITERALS_PLANT=1/2/3` | `tools/constants/check-literals.mjs` | a retired-input file re-entering / 1 R⊕ on the Genesis panel's 400 Ma Wu Moon row (the panel twin, §1.50) / a day on the first curated lunar eclipse's embedded jd (the panel's twin of `lunar-eclipses-historical.json`) |
 | `ESSRT_OBLIQ_REALIZED_PLANT=1` | `tools/verify/obliquity-hybrid.js` | the predicted realized obliquity period × 1.005 |
