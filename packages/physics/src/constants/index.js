@@ -19,7 +19,14 @@
  * outright, because a counterfactual must not be able to move the goalposts it
  * is judged by. See CLASSIFICATION in the generator.
  */
-export { DEFAULT_CONSTANTS, CONSTANTS_HASH, MODEL_VERSION, PREPRINT_DOI, REFERENCE_DATA } from './generated.js';
+export { DEFAULT_CONSTANTS, CONSTANTS_HASH, REFERENCE_DATA } from './generated.js';
+
+/**
+ * The identity labels — the version label and the preprint DOI — from their own
+ * generated module. Kept out of `generated.js` because the deep records
+ * fingerprint that file by its tokens and a label moves without the physics.
+ */
+export { MODEL_VERSION, PREPRINT_DOI } from './version.js';
 
 /**
  * Fitting-pipeline output, at full double precision (§2j). Kept apart from

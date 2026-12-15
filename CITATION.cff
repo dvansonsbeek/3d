@@ -11,7 +11,7 @@ repository-code: "https://github.com/dvansonsbeek/3d"
 url: "https://3d.holisticuniverse.com"
 identifiers:
   - type: doi
-    value: "10.21203/rs.3.rs-8758810/v4"
+    value: "10.21203/rs.3.rs-8758810/v5"
     description: "Preprint (Research Square)"
 preferred-citation:
   type: article
@@ -20,4 +20,4 @@ preferred-citation:
     - family-names: "van Sonsbeek"
       given-names: "Dennis"
       orcid: "https://orcid.org/0009-0009-2818-3172"
-  doi: "10.21203/rs.3.rs-8758810/v4"
+  doi: "10.21203/rs.3.rs-8758810/v5"

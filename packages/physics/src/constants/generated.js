@@ -40,12 +40,6 @@
  */
 export const CONSTANTS_HASH = "31543c09dd5bfd43";
 
-/** Model version label — single source: public/input/model-version.json (§10 two-axis scheme). */
-export const MODEL_VERSION = "v28.0";
-
-/** Canonical preprint DOI — single source: public/input/model-version.json. */
-export const PREPRINT_DOI = "10.21203/rs.3.rs-8758810/v4";
-
 /** @type {Readonly<Record<string, unknown>>} */
 export const DEFAULT_CONSTANTS = Object.freeze({
   hash: "31543c09dd5bfd43",

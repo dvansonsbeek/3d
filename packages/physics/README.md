@@ -165,7 +165,7 @@ surface over `createModel()` lives in the same repository
 Every value derives from the model parameters and fitted coefficients in
 this package; the fitting pipeline, verification gates, dataset manifest and
 documentation live in the [public repository](https://github.com/dvansonsbeek/3d).
-Preprint: <https://doi.org/10.21203/rs.3.rs-8758810/v4>.
+Preprint: <https://doi.org/10.21203/rs.3.rs-8758810/v5>.
 
 ## Licence
 

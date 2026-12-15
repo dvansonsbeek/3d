@@ -10,7 +10,7 @@
 
 > **[Live Demo](https://3d.holisticuniverse.com)** — the simulation in your browser, auto-deployed from every verified commit. Visits are counted with [GoatCounter](https://www.goatcounter.com/) — cookieless, no personal data; see the [privacy policy](https://holisticuniverse.com/en/privacypolicy).
 >
-> **[Preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4)** — the accompanying research paper
+> **[Preprint](https://doi.org/10.21203/rs.3.rs-8758810/v5)** — the accompanying research paper
 
 The planets' motion, Earth's precession and timekeeping, the eclipses and the orbital climate lines come out of one chain, from the historical record to geological time, with nothing tuned per phenomenon; the chain's deep-time evolution is gated by the rock record.
 
@@ -279,7 +279,7 @@ The cardinal points (solstices and equinoxes) are **derived, not fitted**: their
 ## Citing
 
 If you use this software or the model's results, cite the
-[preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4) — machine-readable
+[preprint](https://doi.org/10.21203/rs.3.rs-8758810/v5) — machine-readable
 citation metadata is in [CITATION.cff](CITATION.cff) (GitHub's "Cite this
 repository" button). When quoting computed numbers, cite them as
 *model vX.Y (package A.B.C)*: every published `@essrt/*` package version
@@ -337,7 +337,7 @@ enquiries are welcome. Contact
 [dennis@sonsbeek.com](mailto:dennis@sonsbeek.com).
 
 **Why AGPL.** The model is intended to be openly studied and independently
-reproducible — the accompanying [preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4)
+reproducible — the accompanying [preprint](https://doi.org/10.21203/rs.3.rs-8758810/v5)
 depends on that. Copyleft keeps derivative versions open and attributed rather
 than diverging into closed forks, and the network clause ensures the same holds
 for hosted services.

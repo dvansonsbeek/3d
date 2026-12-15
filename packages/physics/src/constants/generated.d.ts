@@ -4,10 +4,6 @@
 
 export declare const CONSTANTS_HASH: "31543c09dd5bfd43";
 
-export declare const MODEL_VERSION: string;
-
-export declare const PREPRINT_DOI: string;
-
 export declare const DEFAULT_CONSTANTS: {
   readonly hash: "31543c09dd5bfd43";
   readonly additionalBodiesReference: {

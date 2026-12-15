@@ -1431,7 +1431,18 @@ byte-identical). The same cascade found the N-body series' VERDICT stale
 unseen — its hybrid walk runs on `createModel()` but declared four physics
 files (the fork rows 1e-6°, the ±500 Myr band edges 0.0023° off their record;
 the series values bit-identical) — the §1.16 class, the model's sources now
-declared.
+declared. **The price of a label in a hashed file** (plan 69's close-out,
+2026-12-15): the preprint's DOI vintage and the version label were literals
+inside `constants/generated.js`, which both banks, the secular series, the
+beat table and the zodiac record declare by its tokens; the preprint's v4 → v5
+priced (dry run) at 29 planned nodes — the lunar bank 2.7 h and the spin bank
+18 min directly, the rest transitive — for a change no physics reads, and
+every version-label bump had paid the same (the reason the label was bumped
+BEFORE a cascade). Resolved at the source: the generator writes the two labels
+to their own module, `constants/version.js`, which no record declares;
+`constants/index.js` re-exports it beside the physics; `test:constants`
+covers both files. The split itself moved `generated.js`'s tokens once — its
+one cascade is this plan's.
 
 **Also measured (plan 62, the cascade flow audit, 2026-12-09): a description
 is not physics, and the price of an edit is read, never remembered.** The

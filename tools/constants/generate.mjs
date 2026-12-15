@@ -44,6 +44,13 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const IN = join(ROOT, 'public/input');
 const OUT_JS = join(ROOT, 'packages/physics/src/constants/generated.js');
 const OUT_DTS = join(ROOT, 'packages/physics/src/constants/generated.d.ts');
+// The identity LABELS (version label, preprint DOI) — their own module, which no
+// record declares: generated.js is a token-fingerprinted input of both banks,
+// the secular series, the beat table and the zodiac record, and a label moves
+// without the physics (the preprint's v4 → v5 inside generated.js priced at the
+// banks; doc 111, "the price of a comment in a hashed file").
+const OUT_VERSION = join(ROOT, 'packages/physics/src/constants/version.js');
+const OUT_VERSION_DTS = join(ROOT, 'packages/physics/src/constants/version.d.ts');
 const OUT_COEFFS = join(ROOT, 'packages/physics/src/constants/coefficients.js');
 const OUT_COEFFS_DTS = join(ROOT, 'packages/physics/src/constants/coefficients.d.ts');
 
@@ -535,7 +542,6 @@ const countLeaves = (o) =>
   Object.values(o).reduce((n, v) => n + (v && typeof v === 'object' ? countLeaves(v) : 1), 0);
 
 function emitJs({ included, reference, excluded, hash }) {
-  const version = read('model-version.json');
   const blocks = Object.keys(included).sort();
   const refBlocks = Object.keys(reference).sort();
   const exNote = Object.entries(excluded)
@@ -592,12 +598,6 @@ ${exNote}
  */
 export const CONSTANTS_HASH = ${JSON.stringify(hash)};
 
-/** Model version label — single source: public/input/model-version.json (§10 two-axis scheme). */
-export const MODEL_VERSION = ${JSON.stringify(version.modelVersion)};
-
-/** Canonical preprint DOI — single source: public/input/model-version.json. */
-export const PREPRINT_DOI = ${JSON.stringify(version.preprintDoi)};
-
 /** @type {Readonly<Record<string, unknown>>} */
 export const DEFAULT_CONSTANTS = Object.freeze({
   hash: ${JSON.stringify(hash)},
@@ -652,10 +652,6 @@ function emitDts({ included, reference, hash }) {
 
 export declare const CONSTANTS_HASH: ${JSON.stringify(hash)};
 
-export declare const MODEL_VERSION: string;
-
-export declare const PREPRINT_DOI: string;
-
 export declare const DEFAULT_CONSTANTS: {
   readonly hash: ${JSON.stringify(hash)};
 ${body}
@@ -666,6 +662,39 @@ ${body}
 export declare const REFERENCE_DATA: {
 ${Object.keys(reference).sort().map((b) => `  readonly ${b}: ${t(reference[b])};`).join('\n')}
 };
+`;
+}
+
+/**
+ * The model's identity labels — the version label and the preprint DOI — in
+ * their own generated module (OUT_VERSION). Single source: model-version.json.
+ */
+function emitVersionJs() {
+  const version = read('model-version.json');
+  return `/**
+ * GENERATED — do not edit. Regenerate:
+ *   node tools/constants/generate.mjs --write
+ *
+ * The model's identity labels — single source: public/input/model-version.json.
+ * Deliberately NOT in generated.js: the deep records fingerprint that file by
+ * its tokens, and a label moves without the physics (doc 111, "the price of a
+ * comment in a hashed file"). No record declares this module.
+ */
+
+/** Model version label (§10 two-axis scheme). */
+export const MODEL_VERSION = ${JSON.stringify(version.modelVersion)};
+
+/** Canonical preprint DOI. */
+export const PREPRINT_DOI = ${JSON.stringify(version.preprintDoi)};
+`;
+}
+
+function emitVersionDts() {
+  return `// GENERATED — do not edit. Regenerate: node tools/constants/generate.mjs --write
+
+export declare const MODEL_VERSION: string;
+
+export declare const PREPRINT_DOI: string;
 `;
 }
 
@@ -1037,6 +1066,8 @@ if (result.problems.length) {
 
 const js = emitJs(result);
 const dts = emitDts(result);
+const versionJs = emitVersionJs();
+const versionDts = emitVersionDts();
 const write = process.argv.includes('--write');
 
 const coeffJs = emitCoefficients(coeffs);
@@ -1060,6 +1091,8 @@ if (write) {
   mkdirSync(dirname(OUT_JS), { recursive: true });
   writeFileSync(OUT_JS, js);
   writeFileSync(OUT_DTS, dts);
+  writeFileSync(OUT_VERSION, versionJs);
+  writeFileSync(OUT_VERSION_DTS, versionDts);
   writeFileSync(OUT_COEFFS, coeffJs);
   writeFileSync(OUT_COEFFS_DTS, coeffDts);
   writeFileSync(OUT_CHAIN, chainJs);
@@ -1080,12 +1113,14 @@ if (write) {
   console.log(`  sidereal embed    ${siderealChan.hash}  (D6 λ̇ channel, ${siderealChan.payload.lamDotRel.length} samples @ ${siderealChan.payload.stepYr} yr)`);
   console.log(`  sun-completion    ${sunCompletion.hash}  (planet λ̇ carriers + ${SUN_COMPLETION_ECC_BODIES.length} e-vector series @ ${SUN_COMPLETION_ECC_STEP_YR} yr over ±${SUN_COMPLETION_ECC_HALF_YR} yr)`);
   console.log(`  excluded: ${Object.entries(result.excluded).map(([b, c]) => `${b} (${c})`).join(', ')}`);
-  console.log('  -> packages/physics/src/constants/{generated.js,generated.d.ts,coefficients.js,coefficients.d.ts} + planets/chain-artifact.js + moon/deep-modes-artifact.cjs + earth/sidereal-channel-artifact.cjs + eclipse/sun-completion-artifact.cjs + deltat/moon-distance-artifact.cjs + climate/{ice-load,forecast}-artifact.cjs');
+  console.log('  -> packages/physics/src/constants/{generated.js,generated.d.ts,version.js,version.d.ts,coefficients.js,coefficients.d.ts} + planets/chain-artifact.js + moon/deep-modes-artifact.cjs + earth/sidereal-channel-artifact.cjs + eclipse/sun-completion-artifact.cjs + deltat/moon-distance-artifact.cjs + climate/{ice-load,forecast}-artifact.cjs');
   process.exit(0);
 }
 
 let current = null;
 let currentDts = null;
+let currentVersion = null;
+let currentVersionDts = null;
 let currentCoeffs = null;
 let currentCoeffsDts = null;
 let currentChain = null;
@@ -1098,6 +1133,8 @@ let currentForecast = null;
 try {
   current = readFileSync(OUT_JS, 'utf8');
   currentDts = readFileSync(OUT_DTS, 'utf8');
+  currentVersion = readFileSync(OUT_VERSION, 'utf8');
+  currentVersionDts = readFileSync(OUT_VERSION_DTS, 'utf8');
   currentCoeffs = readFileSync(OUT_COEFFS, 'utf8');
   currentCoeffsDts = readFileSync(OUT_COEFFS_DTS, 'utf8');
   currentChain = readFileSync(OUT_CHAIN, 'utf8');
@@ -1115,11 +1152,11 @@ console.log(`  ${countLeaves(result.included)} values · ${Object.keys(result.in
 console.log(`  excluded (never injectable): ${Object.keys(result.excluded).join(', ')}`);
 console.log(`  coefficients: ${Object.keys(coeffs.out).length} arrays · hash ${coeffs.hash}`);
 
-if (current === null || currentCoeffs === null || currentCoeffsDts === null || currentChain === null || currentDeep === null || currentSidereal === null || currentSunCompletion === null || currentMoonDistance === null || currentIceLoad === null || currentForecast === null) {
+if (current === null || currentVersion === null || currentVersionDts === null || currentCoeffs === null || currentCoeffsDts === null || currentChain === null || currentDeep === null || currentSidereal === null || currentSunCompletion === null || currentMoonDistance === null || currentIceLoad === null || currentForecast === null) {
   console.log('\nFAIL — a generated module is missing. Run with --write.');
   process.exit(1);
 }
-if (current !== js || currentDts !== dts || currentCoeffs !== coeffJs || currentCoeffsDts !== coeffDts || currentChain !== chainJs || currentDeep !== deepJs || currentSidereal !== siderealJs || currentSunCompletion !== sunCompletionJs || currentMoonDistance !== moonDistanceJs || currentIceLoad !== iceLoadJs || currentForecast !== forecastJs) {
+if (current !== js || currentDts !== dts || currentVersion !== versionJs || currentVersionDts !== versionDts || currentCoeffs !== coeffJs || currentCoeffsDts !== coeffDts || currentChain !== chainJs || currentDeep !== deepJs || currentSidereal !== siderealJs || currentSunCompletion !== sunCompletionJs || currentMoonDistance !== moonDistanceJs || currentIceLoad !== iceLoadJs || currentForecast !== forecastJs) {
   console.log('\nFAIL — a generated module is STALE relative to the JSON source of truth.');
   console.log('Run: node tools/constants/generate.mjs --write');
   process.exit(1);

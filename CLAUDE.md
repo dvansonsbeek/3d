@@ -7,7 +7,7 @@ geological time. The model is analytic and parametric,
 certified across ±500 Myr (every gate, the API); the simulator navigates from
 the Earth–Moon genesis (the cited history's end, 4.43 Ga) to +1 Gyr, where
 beyond ±500 Myr the deep quantities are reproducible, not converged, and the
-obliquity is a band. [Preprint](https://doi.org/10.21203/rs.3.rs-8758810/v4) ·
+obliquity is a band. [Preprint](https://doi.org/10.21203/rs.3.rs-8758810/v5) ·
 [Live demo](https://3d.holisticuniverse.com)
 
 **Scale:** `src/script.js` ~38,900 lines (the console-test folder, 13,000 lines, retired in plan 18 — its checks are gates; plan 20 took ~2,600 lines of dead code out) · `tools/` ~260 tracked files
@@ -110,6 +110,10 @@ at the artifact's next write or at once by `regen:cascade -- --restamp`
 `data/nbody-campaign-seed.json`, never `tools/lib/constants.js` or
 `astro-reference.json` whole (plan 62 B: a rename there cost 3.7 h of
 identical cells). The Python twin asks the Node module for every fingerprint.
+The version label and the preprint DOI are generated into their OWN module,
+`constants/version.js`, which no record declares — a label moves without the
+physics, and inside the token-fingerprinted `generated.js` a DOI vintage
+priced at both banks (doc 111 §1.36).
 
 ---
 

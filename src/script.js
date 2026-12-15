@@ -132,7 +132,7 @@ async function fetchRepoBytes(repoPath) {
   The canonical parameter accounting (two engines, three ledgers) is
   docs/20-constants-reference.md § Parameter Accounting.
 
-  Preprint: https://doi.org/10.21203/rs.3.rs-8758810/v4
+  Preprint: https://doi.org/10.21203/rs.3.rs-8758810/v5
   Website:  https://holisticuniverse.com
 */
 
@@ -27282,7 +27282,7 @@ function buildProvenance (what, detail) {
     `Detail:    ${detail}`,
     `Generated: ${new Date().toISOString()}`,
     'Source:    https://3d.holisticuniverse.com  ·  https://github.com/dvansonsbeek/3d',
-    'Cite:      van Sonsbeek, D. — https://doi.org/10.21203/rs.3.rs-8758810/v4',
+    'Cite:      van Sonsbeek, D. — https://doi.org/10.21203/rs.3.rs-8758810/v5',
     'These values are computed model output and are free to use.',
     'The software producing them is AGPL-3.0; see the repository NOTICE.',
   ];
@@ -28264,7 +28264,7 @@ async function exportPlanetReportToExcel(planetKey, excelData) {
     // This sheet already documented the report; only the provenance the other
     // exports carry was missing. Added here rather than as a second About sheet.
     ['Source:', 'https://3d.holisticuniverse.com  ·  https://github.com/dvansonsbeek/3d'],
-    ['Cite:', 'van Sonsbeek, D. — https://doi.org/10.21203/rs.3.rs-8758810/v4'],
+    ['Cite:', 'van Sonsbeek, D. — https://doi.org/10.21203/rs.3.rs-8758810/v5'],
     ['Usage:', 'Computed model output, free to use. Software is AGPL-3.0; see the repository NOTICE.'],
     [''],
     ['DATA SOURCES'],
