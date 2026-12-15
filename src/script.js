@@ -1558,7 +1558,7 @@ const R_EARTH_M        = (diameters.earthDiameter / 2) * 1000;        // km → 
 // present rate; α by the degree-2 identity. After a deglaciation the slow
 // mode's un-relaxed oblateness decays for ~τ₂ — today's −0.79 ms/cy is that
 // tail. Nothing is fitted to the eclipse data (the retired lagged-proxy form:
-// doc 109 §23.3).
+// doc 109 §23.7).
 //
 // α(t) is an Earth-INTERNAL mass redistribution: it does NOT transfer angular
 // momentum to the Moon, so the Moon distance evolution (Farhat 2022) and
@@ -16593,7 +16593,7 @@ const VFP_CATEGORIES = [
     get reading() {
       const r = _PC.GIA_FARHAT_2022.stages.map((s) => { const mv = (_tierModelB().lunisolar.ellipticityRatioOfDateAtYear(2000 - s.ageKyr * 1000) - 1) * 1000; return Number.isFinite(mv) && mv !== 0 ? (s.permil / mv).toFixed(1) : '—'; });
       const g = _alphaGia();
-      return 'The sign agrees with the referee: J₂ falls at the glacial maxima (mass moved to the poles reduces the flattening) and rises at the interglacials, so the day is shorter at the glacial maxima. The channel is the solid Earth’s two-mode response to the ice load on the cited load Love numbers; its slow mode (share ' + g.solved.f.toFixed(2) + ', ' + g.solved.tau2Kyr.toFixed(1) + ' kyr) is solved on the referee’s own glacial-peak amplitude and the GIA-only present rate, so the stage table reads the referee ' + r[0] + '× the channel at the Last Glacial Maximum by construction and ' + r[1] + '× at the last interglacial — the Eemian under-read is the recorded finding (the form holds less un-relaxed rebound 5 kyr after the MIS 6 deglaciation than the referee). The satellite line is the observed total with the modern melt; the channel’s J2000 rate is the pre-industrial GIA-only prediction beside it, ' + (86400e3 * (2 / 3) * g.budget.j2RateJ2000PerYr / EARTH_MOI_FACTOR * 100).toFixed(2) + ' ms/cy of the day.';
+      return 'The sign agrees with the referee: J₂ falls at the glacial maxima (mass moved to the poles reduces the flattening) and rises at the interglacials, so the day is shorter at the glacial maxima. The channel is the solid Earth’s two-mode response to the ice load on the cited load Love numbers; its slow mode (share ' + g.solved.f.toFixed(2) + ', ' + g.solved.tau2Kyr.toFixed(1) + ' kyr) is solved on the referee’s own glacial-peak amplitude and the GIA-only present rate, so the channel’s glacial-peak extremum is the referee’s by the solve; it falls at 24 ka, and at the referee’s 21-ka stage point the table reads the referee ' + r[0] + '× the channel, ' + r[1] + '× at the last interglacial — the Eemian under-read is the recorded finding (the form holds less un-relaxed rebound 5 kyr after the MIS 6 deglaciation than the referee). The satellite line is the observed total with the modern melt; the channel’s J2000 rate is the pre-industrial GIA-only prediction beside it, ' + (86400e3 * (2 / 3) * g.budget.j2RateJ2000PerYr / EARTH_MOI_FACTOR * 100).toFixed(2) + ' ms/cy of the day.';
     },
   },
   {
