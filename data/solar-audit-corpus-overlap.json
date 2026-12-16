@@ -263,7 +263,7 @@
     {
       "label": "-584 May 28 Total",
       "site": "Anatolia (Thales/Halys)",
-      "verdict": "regional",
+      "verdict": "offPeak",
       "year": -584,
       "inStephensonSolarTables": false,
       "stephensonSolarRows": 0,
@@ -301,7 +301,7 @@
     "generator": "node tools/verify/solar-audit-corpus-overlap.js --write",
     "runtime_sec": 0,
     "files": {
-      "data/eclipse-audit-summary.json": "sha256-content:51b6faf8f3d0976d82018356b40e3edbfa362fd36a5d6af2e1c291e3baf34830",
+      "data/eclipse-audit-summary.json": "sha256-content:b29e23edde23dae990c556589c7a8593aad366ec958fa38a9ca81057bd7c8a6a",
       "public/input/solar-eclipses-stephenson-2016.json": "sha256-content:f33f4bd02bd8de89e04e0b87b1ff853d2f5ba709608597208e0e3a3fbcbcb7b2",
       "tools/verify/solar-audit-corpus-overlap.js": "sha256-tokens:3ad1d2d8e2127de3cb4abf2303916144287fd3b181885b69fdfa1ae4620e33fc"
     }

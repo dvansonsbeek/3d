@@ -18,8 +18,8 @@
  * redistribution, Δα = (2/3)·ΔJ₂ (doc 99), so one table carries both observables.
  *
  * THE LOAD, from the records, relative to the present plateau: the sea-level stack (Spratt & Lisiecki 2016, long PC1,
- * 0–800 ka — ice volume directly) held at its 4.2-ka value to J2000 (Lambeck et al. 2014: ≤ 1 m since 4.2 ka, below
- * the stack's grain); LR04 (Lisiecki & Raymo 2005) mapped to the stack's metres by an ordinary least-squares line on
+ * 0–800 ka — ice volume directly) joined C¹ over two of its grains onto its 4.2-ka value and held there to J2000
+ * (Lambeck et al. 2014: ≤ 1 m since 4.2 ka, below the stack's grain); LR04 (Lisiecki & Raymo 2005) mapped to the stack's metres by an ordinary least-squares line on
  * their overlap (the record's own m/‰ — plan 26's 67, measured here, never typed) from 800 ka to the record's end,
  * 5.32 Ma; the cited ice inventory beyond it (Greenland absent before the NH glaciation, all ice before the Antarctic
  * one — the same baseline as before, now FULLY COMPENSATED at depth, (1 + k_f)·L, as a load of Myr age is); and
@@ -48,6 +48,10 @@ const GIA_TABLE = Object.freeze({
   stepKyr: 0.1,
   /** the regimes' join half-width (plan 26): ±50 kyr at a shared boundary, 100 kyr one-sided at a record's end */
   joinHalfKyr: 50,
+  /** the melt's tail onto the Holocene plateau: the record is joined C¹ to the plateau's constant over this width before
+   *  the plateau's start (two of the stack's 1-kyr grains; the stack runs linearly into 4.2 ka at ~1.9 m/kyr and stops dead,
+   *  which stepped the elastic rate by 1.1 ms/cy of the day — a load slope cannot jump) */
+  plateauJoinKyr: 2,
   /** the sea-level stack ↔ LR04 hand-over, kyr BP, and the overlap the m/‰ line is fitted on */
   stackToLr04Kyr: 800,
   overlapKyr: /** @type {[number, number]} */ ([0, 800]),
@@ -112,7 +116,9 @@ function createGiaChannel(cfg) {
   const pastLoadAt = (kyr) => {
     if (kyr <= plateauKyr) return 0;
     const H = GIA_TABLE.stackToLr04Kyr;
-    if (kyr <= H - JOIN) return stackIceAt(kyr) - presentMetres;
+    // the melt's tail: the stack's load joins the plateau's zero C¹ over plateauJoinKyr (the join's weight is 1 beyond it)
+    const onto = smoothstep((kyr - plateauKyr) / GIA_TABLE.plateauJoinKyr);
+    if (kyr <= H - JOIN) return onto * (stackIceAt(kyr) - presentMetres);
     if (kyr < H + JOIN) { const w = smoothstep((kyr - H + JOIN) / (2 * JOIN)); return (1 - w) * (stackIceAt(kyr) - presentMetres) + w * (lr04IceAt(kyr) - presentMetres); }
     if (kyr <= recordEndKyr) return lr04IceAt(kyr) - presentMetres;
     const w = smoothstep((kyr - recordEndKyr) / (2 * JOIN));   // the record's end: a one-sided join to the baseline over 100 kyr
@@ -208,12 +214,16 @@ function createGiaChannel(cfg) {
     const i = Math.floor(p), w = p - i;
     return T.J[i] + w * (T.J[i + 1] - T.J[i]) - jJ2000;
   };
-  /** d(δJ₂/J₂₀)/dyear at an age: the table segment's slope — at a node the segment on the PAST side (J2000: the record's), per year. @param {number} kyr */
+  /** d(δJ₂/J₂₀)/dyear at an age: the table's mean slope over ONE grain ending at the instant — continuous in the age
+   *  (the chord slope of the segment the instant falls in is a staircase, a step every 0.1 kyr: 0.25 ms/cy per step
+   *  of the day's rate while the forecast attaches — the owner's "jumps" on the dLOD/dt panel), and at a node exactly
+   *  the segment on the PAST side (J2000: the record's — the budget's definition), per year. @param {number} kyr */
   const deltaJ2RelRateAt = (kyr) => {
     const p = (tableStartKyrBP - kyr) / STEP;
     if (p <= 0 || p >= T.count - 1) return 0;
-    const i = Math.ceil(p) - 1;   // the segment [i, i+1] with p in (i, i+1]; a node belongs to the segment before it in time
-    return (T.J[i + 1] - T.J[i]) / (STEP * 1000);
+    const jAt = (/** @type {number} */ q) => { const i = Math.floor(q), w = q - i; return T.J[i] + w * (T.J[i + 1] - T.J[i]); };
+    const q0 = Math.max(0, p - 1);
+    return (jAt(p) - jAt(q0)) / ((p - q0) * STEP * 1000);
   };
   const yearToKyrBP = (/** @type {number} */ year) => (2000 - year) / 1000;
   const alphaPerDeltaJ2Rel = (2 / 3) * cfg.j2J2000;   // Δα = (2/3)·ΔJ₂ = (2/3)·J₂₀·(δJ₂/J₂₀)

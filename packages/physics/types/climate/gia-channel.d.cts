@@ -137,6 +137,10 @@ export const GIA_TABLE: Readonly<{
     stepKyr: 0.1;
     /** the regimes' join half-width (plan 26): ±50 kyr at a shared boundary, 100 kyr one-sided at a record's end */
     joinHalfKyr: 50;
+    /** the melt's tail onto the Holocene plateau: the record is joined C¹ to the plateau's constant over this width before
+     *  the plateau's start (two of the stack's 1-kyr grains; the stack runs linearly into 4.2 ka at ~1.9 m/kyr and stops dead,
+     *  which stepped the elastic rate by 1.1 ms/cy of the day — a load slope cannot jump) */
+    plateauJoinKyr: 2;
     /** the sea-level stack ↔ LR04 hand-over, kyr BP, and the overlap the m/‰ line is fitted on */
     stackToLr04Kyr: 800;
     overlapKyr: [number, number];

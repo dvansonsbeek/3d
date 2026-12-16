@@ -263,18 +263,12 @@ const CONFIG = {
     // when --fixed-anchors is passed (auto-optimum skipped) or when
     // DT_CORRECTIONS_DISABLED=1 is not set (unsafe to sweep).
     //
-    // This is the SHIPPED joint optimum: 86400.0018 paired with
-    // deltaTStart = 54.55 (Espenak RMS 13.4; the nodal-period term). It must match
-    // data/deltaT-4flag-fit.json `usno_anchor` and `deltaTStart` in
-    // src/script.js — the USNO target and deltaTStart are a PAIR, so never
-    // change one without the other.
-    // BASIS NOTE: 86400.0018 is the closure expressed in the fit's
-    // MEASURED-day basis (post 6d sidereal-anchor move). The physical
-    // EO-class value is ~86400.0015-0.0016 (observed EO ~86400.0016; the
-    // tweakpane Fourier-basis readout 86400.001480) — 0.32 ms below, the
-    // two-J2000-day-bases spread (doc 99). The flip-era pair
-    // 86400.0014 / 56.049 was the PRE-6d basis; feeding it to today's
-    // arithmetic would mis-anchor by ~0.4 ms.
+    // The SHIPPED pair is the artifact's — data/deltaT-4flag-fit.json
+    // `usno_anchor` and `deltaTStart`, written by the joint sweep and embedded
+    // from there (the USNO target and deltaTStart are a PAIR, never moved one
+    // without the other). This value is only the sweep's fallback, in the fit's
+    // MEASURED-day basis; the physical EO-class value is ~86400.0016, the
+    // two-J2000-day-bases spread (doc 99).
     usno_target_lod_s: 86400.0018,
     weight: 1e6,                     // multiplier on the anchor row before least-squares
     apply_at_stage: 'D',             // only the final 4-cycle fit is anchored

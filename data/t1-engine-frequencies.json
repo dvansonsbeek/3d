@@ -1,11 +1,11 @@
 {
  "_description": "T1 inputs — the engine’s own precession rates and Earth’s z / ζ secular modes (deep mode table). p = the general precession in longitude (the of-date precession beat at J2000, createModel().epoch.axialPrecessionYearsAtYear): the equinox along the ecliptic of date, the rate the climatic-precession lines p + g_i carry. pInertial = the spin axis’s inertial precession rate at J2000 (createModel().lunisolar.spinAxisInertialRateArcsecPerYrJ2000, the self-anchored rate the hybrid obliquity integrates on: p plus the planetary mean). pInertialMeanLr04 = the REALIZED pole rate over the LR04 record window (createModel().lunisolar.spinAxisInertialRateMeanArcsecPerYr over lr04WindowKyr with ellipticity:false — the inertial rate of date × solar torque at e(t) × cos ε(t)/cos ε₀, averaged; the ice-driven J₂(t)/J₂₀ factor is left out because it rides the climate formula’s own fit, 3e-5 of the rate): the rate the obliquity lines pInertialMeanLr04 + s_i carry — a record sees the window mean, not the J2000 instant. Consumed by scripts/l1_physical_lines.py and scripts/t1_beat_model_vs_comb.py.",
- "pArcsecPerYr": 50.28795981778056,
- "precessionPeriodYr": 25771.57643094057,
+ "pArcsecPerYr": 50.28795981869854,
+ "precessionPeriodYr": 25771.576430470126,
  "pInertialArcsecPerYr": 50.38455189238822,
  "inertialPrecessionPeriodYr": 25722.169818400063,
- "pInertialMeanLr04ArcsecPerYr": 50.525433964,
- "inertialPrecessionPeriodMeanLr04Yr": 25650.447672026254,
+ "pInertialMeanLr04ArcsecPerYr": 50.525433887,
+ "inertialPrecessionPeriodMeanLr04Yr": 25650.44771111715,
  "lr04WindowKyr": [
   0,
   5320
@@ -186,7 +186,7 @@
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
    "data/nbody-secular-frequencies.json": "sha256-content:ddca9bdad8149696e3da1f68fa29a3317ff4dab6b76a35d286dc2bf0e12eee85",
-   "data/nbody-secular-series.json": "sha256-content:de83290bb470d3332623a9dc570c9f1a4ba5307837baed099afa9f5127836f17",
+   "data/nbody-secular-series.json": "sha256-content:edc3fc34c7c8bab20bdfbf6d1c61eb17a3824c1418f5c8955ad90eb1bcbac2b1",
    "tools/explore/t1-export-engine-frequencies.mjs": "sha256-tokens:753d3eec1282734b043e716cf780dbb52a774bb8a33b244b646a2dd8d6584ff8"
   }
  }
