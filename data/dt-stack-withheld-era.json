@@ -83,9 +83,6 @@
         "res_kick2": 179.32
       },
       "at_cap": [
-        "hallstatt",
-        "jose5",
-        "jose4",
         "res_kick1",
         "res_kick2"
       ],
@@ -132,9 +129,6 @@
         "res_kick2": 179.32
       },
       "at_cap": [
-        "hallstatt",
-        "jose5",
-        "jose4",
         "res_kick1",
         "res_kick2"
       ],
@@ -181,8 +175,6 @@
         "res_kick2": 179.32
       },
       "at_cap": [
-        "jose5",
-        "jose4",
         "res_kick1",
         "res_kick2"
       ],
@@ -229,8 +221,6 @@
         "res_kick2": 179.32
       },
       "at_cap": [
-        "hallstatt",
-        "jose4",
         "res_kick1",
         "res_kick2"
       ],
@@ -277,8 +267,6 @@
         "res_kick2": 179.32
       },
       "at_cap": [
-        "hallstatt",
-        "jose5",
         "res_kick1",
         "res_kick2"
       ],
@@ -365,7 +353,6 @@
         "res_kick2": 179.32
       },
       "at_cap": [
-        "hallstatt",
         "res_kick1",
         "res_kick2"
       ],
@@ -412,8 +399,6 @@
         "res_kick2": 179.32
       },
       "at_cap": [
-        "hallstatt",
-        "jose5",
         "res_kick1",
         "res_kick2"
       ],
@@ -456,10 +441,7 @@
         "jose5": 47.89,
         "jose4": 50
       },
-      "at_cap": [
-        "hallstatt",
-        "jose4"
-      ],
+      "at_cap": [],
       "intercept_s": 51.86,
       "held_out": {
         "year_start": -720,
@@ -497,10 +479,7 @@
         "jose5": 50,
         "jose4": 12.03
       },
-      "at_cap": [
-        "hallstatt",
-        "jose5"
-      ],
+      "at_cap": [],
       "intercept_s": 75.95,
       "held_out": {
         "year_start": -720,
@@ -538,10 +517,7 @@
         "jose5": 50,
         "jose4": 50
       },
-      "at_cap": [
-        "jose5",
-        "jose4"
-      ],
+      "at_cap": [],
       "intercept_s": 59.81,
       "held_out": {
         "year_start": -720,
@@ -579,10 +555,7 @@
         "hallstatt": 80,
         "jose4": 50
       },
-      "at_cap": [
-        "hallstatt",
-        "jose4"
-      ],
+      "at_cap": [],
       "intercept_s": 58.93,
       "held_out": {
         "year_start": -720,
@@ -620,10 +593,7 @@
         "hallstatt": 80,
         "jose5": 50
       },
-      "at_cap": [
-        "hallstatt",
-        "jose5"
-      ],
+      "at_cap": [],
       "intercept_s": 52.53,
       "held_out": {
         "year_start": -720,
@@ -693,9 +663,7 @@
         "bond": 218.81,
         "hallstatt": 80
       },
-      "at_cap": [
-        "hallstatt"
-      ],
+      "at_cap": [],
       "intercept_s": 32.93,
       "held_out": {
         "year_start": -720,
@@ -733,10 +701,7 @@
         "hallstatt": 80,
         "jose5": 50
       },
-      "at_cap": [
-        "hallstatt",
-        "jose5"
-      ],
+      "at_cap": [],
       "intercept_s": 52.53,
       "held_out": {
         "year_start": -720,
@@ -833,13 +798,10 @@
             "hallstatt": 80,
             "jose5": 50,
             "jose4": 50,
-            "res_kick1": 773.33,
+            "res_kick1": 773.34,
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -882,13 +844,10 @@
             "hallstatt": 80,
             "jose5": 50,
             "jose4": 50,
-            "res_kick1": 773.33,
+            "res_kick1": 773.34,
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -935,8 +894,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "jose5",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -983,8 +940,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -1031,8 +986,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
             "res_kick1",
             "res_kick2"
           ],
@@ -1119,7 +1072,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
             "res_kick1",
             "res_kick2"
           ],
@@ -1166,8 +1118,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
             "res_kick1",
             "res_kick2"
           ],
@@ -1210,11 +1160,7 @@
             "jose5": 50,
             "jose4": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 394.7,
           "held_out": {
             "year_start": 910,
@@ -1252,11 +1198,7 @@
             "jose5": 50,
             "jose4": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 279.97,
           "held_out": {
             "year_start": 910,
@@ -1294,10 +1236,7 @@
             "jose5": 50,
             "jose4": 50
           },
-          "at_cap": [
-            "jose5",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 226.17,
           "held_out": {
             "year_start": 910,
@@ -1335,10 +1274,7 @@
             "hallstatt": 80,
             "jose4": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 302.72,
           "held_out": {
             "year_start": 910,
@@ -1376,10 +1312,7 @@
             "hallstatt": 80,
             "jose5": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5"
-          ],
+          "at_cap": [],
           "intercept_s": 244.2,
           "held_out": {
             "year_start": 910,
@@ -1449,9 +1382,7 @@
             "bond": 222.69,
             "hallstatt": 80
           },
-          "at_cap": [
-            "hallstatt"
-          ],
+          "at_cap": [],
           "intercept_s": 287.24,
           "held_out": {
             "year_start": 910,
@@ -1489,10 +1420,7 @@
             "hallstatt": 80,
             "jose5": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5"
-          ],
+          "at_cap": [],
           "intercept_s": 244.2,
           "held_out": {
             "year_start": 910,
@@ -1596,9 +1524,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -1645,9 +1570,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -1694,8 +1616,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "jose5",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -1742,8 +1662,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose4",
             "res_kick1",
             "res_kick2"
           ],
@@ -1783,15 +1701,13 @@
             "full_window_rms_s": 80.08
           },
           "amplitudes_s": {
-            "bond": 170.89,
+            "bond": 170.9,
             "hallstatt": 80,
             "jose5": 50,
             "res_kick1": 773.34,
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
             "res_kick1",
             "res_kick2"
           ],
@@ -1830,7 +1746,7 @@
           },
           "amplitudes_s": {
             "bond": 218.8,
-            "res_kick1": 773.33,
+            "res_kick1": 773.34,
             "res_kick2": 179.32
           },
           "at_cap": [
@@ -1878,7 +1794,6 @@
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
             "res_kick1",
             "res_kick2"
           ],
@@ -1918,15 +1833,13 @@
             "full_window_rms_s": 80.08
           },
           "amplitudes_s": {
-            "bond": 170.89,
+            "bond": 170.9,
             "hallstatt": 80,
             "jose5": 50,
             "res_kick1": 773.34,
             "res_kick2": 179.32
           },
           "at_cap": [
-            "hallstatt",
-            "jose5",
             "res_kick1",
             "res_kick2"
           ],
@@ -1969,11 +1882,7 @@
             "jose5": 50,
             "jose4": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 61.51,
           "held_out": {
             "year_start": -720,
@@ -2011,11 +1920,7 @@
             "jose5": 50,
             "jose4": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 42.85,
           "held_out": {
             "year_start": -720,
@@ -2053,10 +1958,7 @@
             "jose5": 50,
             "jose4": 50
           },
-          "at_cap": [
-            "jose5",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 56.34,
           "held_out": {
             "year_start": -720,
@@ -2094,10 +1996,7 @@
             "hallstatt": 80,
             "jose4": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose4"
-          ],
+          "at_cap": [],
           "intercept_s": 48.37,
           "held_out": {
             "year_start": -720,
@@ -2135,10 +2034,7 @@
             "hallstatt": 80,
             "jose5": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5"
-          ],
+          "at_cap": [],
           "intercept_s": 44.07,
           "held_out": {
             "year_start": -720,
@@ -2208,10 +2104,8 @@
             "bond": 163.96,
             "hallstatt": 80
           },
-          "at_cap": [
-            "hallstatt"
-          ],
-          "intercept_s": 30.29,
+          "at_cap": [],
+          "intercept_s": 30.3,
           "held_out": {
             "year_start": -720,
             "year_end": 890,
@@ -2248,10 +2142,7 @@
             "hallstatt": 80,
             "jose5": 50
           },
-          "at_cap": [
-            "hallstatt",
-            "jose5"
-          ],
+          "at_cap": [],
           "intercept_s": 44.07,
           "held_out": {
             "year_start": -720,
@@ -2317,7 +2208,7 @@
         "backward_beats_intercept_only": 6,
         "median_rms_forward_s": 258.85,
         "median_rms_backward_s": 293.6,
-        "worst_rms_s": 968.8
+        "worst_rms_s": 968.7
       },
       "without_jose4": {
         "splits": 16,
@@ -2372,9 +2263,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -2418,7 +2306,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -2457,15 +2344,13 @@
           "full_window_rms_s": 44.51
         },
         "amplitudes_s": {
-          "bond": 461.33,
+          "bond": 461.32,
           "jose5": 50,
           "jose4": 50,
           "res_kick1": 773.34,
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -2511,8 +2396,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -2560,9 +2443,6 @@
           "res_kick2": 159.6
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "beats_intercept_only": true,
@@ -2605,7 +2485,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -2651,8 +2530,6 @@
           "res_kick2": 159.6
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "beats_intercept_only": true,
@@ -2697,8 +2574,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -2746,9 +2621,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -2792,7 +2664,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -2838,8 +2709,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -2885,8 +2754,6 @@
           "res_kick2": 170.1
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1"
         ],
         "beats_intercept_only": true,
@@ -2933,9 +2800,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -2979,7 +2843,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -3025,8 +2888,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3072,8 +2933,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -3121,9 +2980,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3167,7 +3023,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -3209,12 +3064,10 @@
           "bond": 456.34,
           "jose5": 50,
           "jose4": 50,
-          "res_kick1": 773.33,
+          "res_kick1": 773.34,
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3260,8 +3113,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -3309,9 +3160,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3355,7 +3203,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -3401,8 +3248,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3448,8 +3293,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -3497,9 +3340,6 @@
           "res_kick2": 6.62
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "beats_intercept_only": true,
@@ -3542,7 +3382,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -3588,8 +3427,6 @@
           "res_kick2": 90.7
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "beats_intercept_only": true,
@@ -3634,8 +3471,6 @@
           "res_kick2": 74.62
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1"
         ],
         "beats_intercept_only": true,
@@ -3682,9 +3517,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3728,7 +3560,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -3770,12 +3601,10 @@
           "bond": 247.12,
           "jose5": 50,
           "jose4": 50,
-          "res_kick1": 773.33,
+          "res_kick1": 773.34,
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3821,8 +3650,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -3870,9 +3697,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -3910,13 +3734,12 @@
           "full_window_rms_s": 151.32
         },
         "amplitudes_s": {
-          "bond": 178.51,
+          "bond": 178.52,
           "hallstatt": 80,
           "res_kick1": 773.34,
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -3958,12 +3781,10 @@
           "bond": 158.78,
           "jose5": 50,
           "jose4": 50,
-          "res_kick1": 773.33,
+          "res_kick1": 773.34,
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4009,8 +3830,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -4058,9 +3877,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4104,7 +3920,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -4150,8 +3965,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4197,8 +4010,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -4246,9 +4057,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4292,7 +4100,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -4338,8 +4145,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4381,12 +4186,10 @@
           "bond": 305.64,
           "hallstatt": 80,
           "jose5": 50,
-          "res_kick1": 773.33,
+          "res_kick1": 773.34,
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -4434,9 +4237,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4480,7 +4280,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -4507,7 +4306,7 @@
           "year_start": -720,
           "year_end": 990,
           "n": 172,
-          "rms_fitted_stack_s": 968.8,
+          "rms_fitted_stack_s": 968.7,
           "r2_fitted_stack": -6.1142,
           "rms_intercept_only_s": 479.3,
           "rms_no_correction_s": 505.2
@@ -4526,8 +4325,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4573,8 +4370,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -4622,9 +4417,6 @@
           "res_kick2": 53.65
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "beats_intercept_only": true,
@@ -4667,7 +4459,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -4713,8 +4504,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4760,8 +4549,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -4809,9 +4596,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4855,7 +4639,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -4901,8 +4684,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -4948,8 +4729,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -4978,7 +4757,7 @@
           "year_end": 2010,
           "n": 51,
           "rms_fitted_stack_s": 74.2,
-          "r2_fitted_stack": -9.7871,
+          "r2_fitted_stack": -9.7869,
           "rms_intercept_only_s": 35.7,
           "rms_no_correction_s": 103.9
         },
@@ -4997,9 +4776,6 @@
           "res_kick2": 2.85
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "beats_intercept_only": false,
@@ -5025,7 +4801,7 @@
           "year_end": 2010,
           "n": 51,
           "rms_fitted_stack_s": 81.7,
-          "r2_fitted_stack": -12.0874,
+          "r2_fitted_stack": -12.0873,
           "rms_intercept_only_s": 31.1,
           "rms_no_correction_s": 103.9
         },
@@ -5042,7 +4818,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -5070,7 +4845,7 @@
           "year_end": 2010,
           "n": 51,
           "rms_fitted_stack_s": 101.6,
-          "r2_fitted_stack": -19.2402,
+          "r2_fitted_stack": -19.2403,
           "rms_intercept_only_s": 57.5,
           "rms_no_correction_s": 103.9
         },
@@ -5088,8 +4863,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -5135,8 +4908,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -5165,7 +4936,7 @@
           "year_end": 1490,
           "n": 222,
           "rms_fitted_stack_s": 788,
-          "r2_fitted_stack": -2.9281,
+          "r2_fitted_stack": -2.928,
           "rms_intercept_only_s": 433.4,
           "rms_no_correction_s": 461.9
         },
@@ -5184,9 +4955,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -5230,7 +4998,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -5276,8 +5043,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -5323,8 +5088,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -5409,7 +5172,7 @@
           "year_end": -10,
           "n": 72,
           "rms_fitted_stack_s": 1261.5,
-          "r2_fitted_stack": -47.2258,
+          "r2_fitted_stack": -47.2257,
           "rms_intercept_only_s": 507,
           "rms_no_correction_s": 568.2
         },
@@ -5679,7 +5442,7 @@
         "amplitudes_s": {
           "bond": 268.48,
           "jose5": 146.63,
-          "jose4": 127.62,
+          "jose4": 127.61,
           "res_kick1": 773.34,
           "res_kick2": 179.32
         },
@@ -5709,7 +5472,7 @@
           "year_end": 2010,
           "n": 111,
           "rms_fitted_stack_s": 406.2,
-          "r2_fitted_stack": -2.365,
+          "r2_fitted_stack": -2.3651,
           "rms_intercept_only_s": 877.7,
           "rms_no_correction_s": 230.3
         },
@@ -5936,9 +5699,6 @@
           "res_kick2": 145.05
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "intercept_s": 61.8
@@ -5966,10 +5726,7 @@
           "res_kick1": 622.71,
           "res_kick2": 84.89
         },
-        "at_cap": [
-          "hallstatt",
-          "jose5"
-        ],
+        "at_cap": [],
         "intercept_s": 73.8
       },
       {
@@ -5996,8 +5753,6 @@
           "res_kick2": 152.57
         },
         "at_cap": [
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "intercept_s": 60.42
@@ -6026,8 +5781,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose4",
           "res_kick1",
           "res_kick2"
         ],
@@ -6057,8 +5810,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -6111,7 +5862,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
           "res_kick1",
           "res_kick2"
         ],
@@ -6141,8 +5891,6 @@
           "res_kick2": 179.32
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
           "res_kick1",
           "res_kick2"
         ],
@@ -6203,11 +5951,7 @@
           "jose5": 50,
           "jose4": 50
         },
-        "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4"
-        ],
+        "at_cap": [],
         "intercept_s": 63.89
       },
       {
@@ -6239,9 +5983,6 @@
           "res_kick2": 145.05
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1"
         ],
         "intercept_s": 61.8
@@ -6273,9 +6014,6 @@
           "res_tone": 186.14
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_tone"
         ],
         "intercept_s": 81.25
@@ -6311,9 +6049,6 @@
           "res_tone": 186.14
         },
         "at_cap": [
-          "hallstatt",
-          "jose5",
-          "jose4",
           "res_kick1",
           "res_tone"
         ],
@@ -6323,13 +6058,13 @@
   },
   "inputs": {
     "generator": "node tools/verify/dt-stack-withheld-era.js --write",
-    "runtime_sec": 94,
+    "runtime_sec": 91,
     "files": {
       "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
-      "data/core-mantle-resonator-stage1.json": "sha256-content:6563f388ba019042cb9ba6b9d703b98047e7fb07d6c3b55782a8d5567a9e01ae",
+      "data/core-mantle-resonator-stage1.json": "sha256-content:068f58d46a29b7132de3c7b20f8879f69ecc8b3de879a9cdcdbcca7fe2978395",
       "data/ice-response-fit.json": "sha256-content:464cb6169ed52602e17dbe3adc4bb4694812b95036137f86f23b05caa2322dd0",
-      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:3a63a9962cc0b387aab0905e72cf99c91b1e0cabb8358abb367d720be16432df",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:56597c951cc6da57ae81c07c3fa93caea0d43d91348bd6fc2e3238b1eebbb5c5",
+      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:cdcb9c3e912ca31b49a5bce6060c66c5178238fa2709f0d995da3bc80d4f2679",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:8514162fefdd8b562aa34d6c7eac388a1abd78225a08baf38ae7cfb3eddb6c36",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:bc18d40b5dfc54a42b40ba292973d5c85ffd0b51efd7f9134fbde3aec33a52af",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:e517e320c0a2f1afc3ccbde0f84241f1454a0a0abff7ee0284292f1baf988628",

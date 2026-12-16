@@ -58,4 +58,4 @@ export const FORECAST_ARTIFACT: Readonly<{
         };
     };
 }>;
-export const FORECAST_ARTIFACT_HASH: "35265dd1729f9e43";
+export const FORECAST_ARTIFACT_HASH: "a75a5ed06a993b61";

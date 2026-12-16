@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
 modelVersion: v28.0
-coefficients: sha256:768bee3f21048bc3
+coefficients: sha256:f7276e1043607bcb
 status: current
 ---
 
@@ -286,7 +286,7 @@ remainder once the opposition-vs-greatest-eclipse term is removed
 (doc 112 §7, doc 111 §1.41 d — written by the sweep's artifact), with
 in-window rows at zero (a pure-ICRF comparison drifts +1.4°/century).
 NASA full-canon recall <!--v:lunarCanonRecallPercent-->99.93<!--/v--> % /
-tight-window <!--v:lunarCanonRecallTightPercent-->79.31<!--/v--> % / type
+tight-window <!--v:lunarCanonRecallTightPercent-->80.60<!--/v--> % / type
 <!--v:lunarCanonRecallTypeAccuracyPercent-->99.54<!--/v--> %
 (<!--v:lunarCanonRecallModelOnly-->23<!--/v--> model-only events against
 NASA's <!--v:lunarCanonRecallEvents-->12,064<!--/v-->; the mismatches
@@ -726,7 +726,7 @@ the NASA limit-column trap) records all
 <!--v:centerlinesPoints-->42<!--/v--> fixed-UT points
 (<!--v:centerlinesEvents-->14<!--/v--> events) under the exact-reproduction
 convention — current mean **<!--v:centerlinesMeanArcsec-->3.7<!--/v-->″** /
-max **<!--v:centerlinesMaxArcsec-->8.3<!--/v-->″** shadow-plane (the VECTOR
+max **<!--v:centerlinesMaxArcsec-->8.2<!--/v-->″** shadow-plane (the VECTOR
 projection of the surface chord onto the plane perpendicular to the sun
 direction — exact for oblique geometry where `ground × sin alt` is not),
 with the ≤12″ api gate holding per point (the physical floor on NASA's UT
@@ -885,8 +885,8 @@ all-phase JPL λ **<!--v:moonSeriesLonVsJplRms-->2.84<!--/v-->″** /
 the measured MPP02-vs-JPL comparison floor (~0.33″); dense 2-day JPL
 arbiter λ 2.22″ / β 0.38″; the 179-syzygy fleet Δ-instrument improving;
 NASA centerlines mean <!--v:centerlinesMeanArcsec-->3.7<!--/v-->″ / max
-<!--v:centerlinesMaxArcsec-->8.3<!--/v-->″; audit verdicts 3/13/5/0/5;
-Babylon −135 BestGap <!--v:babylon135BestGapKm-->63<!--/v--> km
+<!--v:centerlinesMaxArcsec-->8.2<!--/v-->″; audit verdicts 3/13/5/0/5;
+Babylon −135 BestGap <!--v:babylon135BestGapKm-->71<!--/v--> km
 (doc 103). What remains is genuinely floor: the ~0.8″ λ post-census
 residual (sub-0.04″ deep dust + beyond-3-body), the doctrine-blocked
 ~5e-5 parameter class (the three biggest Meeus head amplitudes off by

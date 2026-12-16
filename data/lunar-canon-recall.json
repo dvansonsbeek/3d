@@ -78,19 +78,18 @@
       "finderOnly": 0,
       "typeAgreementPercent": 100,
       "medianAbsSeconds": 0.001,
-      "maxAbsSeconds": 0.944
+      "maxAbsSeconds": 0.945
     }
   },
   "inputs": {
     "generator": "node tools/verify/lunar-canon-recall.js --write",
-    "runtime_sec": 253,
     "files": {
-      "data/core-mantle-resonator-stage1.json": "sha256-content:6563f388ba019042cb9ba6b9d703b98047e7fb07d6c3b55782a8d5567a9e01ae",
-      "data/deltaT-4flag-fit.json": "sha256-content:5efe3e27edd303f048569c85c0f82dea45b5be3d59ab6f2fc81566fdd1b07113",
+      "data/core-mantle-resonator-stage1.json": "sha256-content:068f58d46a29b7132de3c7b20f8879f69ecc8b3de879a9cdcdbcca7fe2978395",
+      "data/deltaT-4flag-fit.json": "sha256-content:c775416906f3df709579e23270bb6b8f15f5459ca82f605f03dccbe1c888a6dd",
       "data/ice-response-fit.json": "sha256-content:464cb6169ed52602e17dbe3adc4bb4694812b95036137f86f23b05caa2322dd0",
-      "data/nbody-secular-series.json": "sha256-content:3d5bb9de94ee1af8dd740b182d94707a2b21f585b97eb9fa46b86e50b16c776a",
+      "data/nbody-secular-series.json": "sha256-content:1c9cd96ee74a7276b57bbea687d2f3c59df427e086c90f84ef08eb8c5c679031",
       "packages/physics/src/chain-cycles/index.cjs": "sha256-tokens:be6f1ddec40154c86c1e8f2f71b9462a927b992e3cb60a214511f5ffd8d709ea",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:56597c951cc6da57ae81c07c3fa93caea0d43d91348bd6fc2e3238b1eebbb5c5",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:8514162fefdd8b562aa34d6c7eac388a1abd78225a08baf38ae7cfb3eddb6c36",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:bc18d40b5dfc54a42b40ba292973d5c85ffd0b51efd7f9134fbde3aec33a52af",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:e517e320c0a2f1afc3ccbde0f84241f1454a0a0abff7ee0284292f1baf988628",
