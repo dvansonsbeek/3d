@@ -186,7 +186,7 @@
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
    "data/nbody-secular-frequencies.json": "sha256-content:ddca9bdad8149696e3da1f68fa29a3317ff4dab6b76a35d286dc2bf0e12eee85",
-   "data/nbody-secular-series.json": "sha256-content:edc3fc34c7c8bab20bdfbf6d1c61eb17a3824c1418f5c8955ad90eb1bcbac2b1",
+   "data/nbody-secular-series.json": "sha256-content:3d5bb9de94ee1af8dd740b182d94707a2b21f585b97eb9fa46b86e50b16c776a",
    "tools/explore/t1-export-engine-frequencies.mjs": "sha256-tokens:753d3eec1282734b043e716cf780dbb52a774bb8a33b244b646a2dd8d6584ff8"
   }
  }

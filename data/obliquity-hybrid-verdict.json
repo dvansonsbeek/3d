@@ -124,7 +124,7 @@
    "data/la2004-earth-51myr-back.asc": "sha256:3f13b9f8e69085baf40bc67a2669e6f6af4148fef9218ed2158772aa91e35f8c",
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
-   "data/nbody-secular-series.json": "sha256-content:edc3fc34c7c8bab20bdfbf6d1c61eb17a3824c1418f5c8955ad90eb1bcbac2b1",
+   "data/nbody-secular-series.json": "sha256-content:3d5bb9de94ee1af8dd740b182d94707a2b21f585b97eb9fa46b86e50b16c776a",
    "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
    "packages/physics/src/earth/deep-orbital-history.cjs": "sha256-tokens:48e011f240207f4ee2b5eceef347fc236ffcd3357df7453d803183e1a0a52457",
    "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",

@@ -219,7 +219,9 @@ the gate it became.
   refusal across the cited history's end. (§1.31)
 - **An artifact that reads the coefficients it feeds is a LOOP** — a whole-file
   hash never settles; cut it at the SOURCE: record the quantity at its
-  physical precision and pin ONE BLAS thread in a fitting script. (§1.32)
+  physical precision and pin ONE BLAS thread in a fitting script; a HAND fit
+  inside the loop records its PRIMARIES so and is re-closed AFTER the
+  cascade settles. (§1.32)
 - **A scene has ONE navigable domain** — ONE home `time/navigable-domain`,
   every deep table built or banked to it. Attribute a screenshot's feature by
   headless reproduction, never by eye. (§1.33)

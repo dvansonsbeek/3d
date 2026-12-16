@@ -986,6 +986,29 @@ times the measured jitter; the fixed point was reached at the second export
 (the first carried the rounded rows into the embed) and held bit-exactly on
 a further iteration. The embed stays undeclared by the exporter.
 
+**Also measured (plan 69's close-out, 2026-12-16) — the loop's HAND node.**
+The exporter's cut settled every AUTOMATIC node, and the loop still turned:
+the ΔT joint fit is a by-hand node INSIDE it (ΔT fit → `coefficients.js` →
+the LOD and precession of date → the orbital histories → the ice-response
+fit → the forecast artifact → the GIA channel ahead of J2000 → the ΔT fit,
+which reads data to 2017). Re-closed on the settled cascade, the fit wrote
+values identical at the eighth digit — and its raw doubles moved: the anchor
+by 24 µs (59.26208 → 59.26206 s), which moved ϖ by 0.063° at −5.3 Myr, ε by
+1.2·10⁻³°, e·sin ϖ by 5.8·10⁻⁵ at depth (the forward rows ϖ 3.7·10⁻³°,
+e·sin ϖ 2.7·10⁻⁶), the ice fit's intercept by 10⁻⁵ (4.90575 → 4.90580),
+and the ΔT pair was stale again — a gain of ~10⁻³ per turn that never
+reaches bit-identity on raw doubles, each turn re-staling both banks
+(6.5 h). The cut, as above, at the fitter: the coefficient vector and every
+seconds-valued field are RECORDED at 1 ms, χ²_red at 10⁻⁴ (the sweep moves
+the anchor 2–5 s per 0.1 ms of USNO LOD — the grain is three orders below
+the fit's own resolution), every other written field is DERIVED from the
+recorded primaries, and the print names the nearest rounding boundary
+against ten times the measured turn. A plain re-run on identical physics
+must then write identical content — the proof of the fixed point. The
+lesson beside it: a hand fit inside a cascade loop is re-closed AFTER the
+cascade settles, never before — re-closed first, its embed re-ran the
+series and the second integrator (2.2 h) a third time.
+
 ### 1.33 A scene has ONE navigable domain — three tables with three edges, and a line–sphere root without its sign
 
 **Measured** (the owner's lunar-eclipse view at −2 Gyr, 2026-11-01, reproduced

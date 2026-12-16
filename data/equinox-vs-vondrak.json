@@ -408,7 +408,7 @@
     "obliquityArcsec": 0.367,
     "eclipticPoleArcsec": 0.233,
     "solarTorqueFactorMinusOne": -0.00000678,
-    "ellipticityFactorMinusOne": -5.34e-7
+    "ellipticityFactorMinusOne": -5.35e-7
    }
   ]
  },
@@ -473,11 +473,11 @@
   "generator": "node tools/verify/equinox-vs-vondrak.js --write",
   "runtime_sec": 2,
   "files": {
-   "data/ice-response-fit.json": "sha256-content:62bf75401beb93a599d6c7790e606b41016498ca476f123fd7995a15bf442950",
+   "data/ice-response-fit.json": "sha256-content:464cb6169ed52602e17dbe3adc4bb4694812b95036137f86f23b05caa2322dd0",
    "data/la2004-earth-51myr-back.asc": "sha256:3f13b9f8e69085baf40bc67a2669e6f6af4148fef9218ed2158772aa91e35f8c",
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
-   "data/nbody-secular-series.json": "sha256-content:edc3fc34c7c8bab20bdfbf6d1c61eb17a3824c1418f5c8955ad90eb1bcbac2b1",
-   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:1740076b3adbd0308f5fe66ad67cdc1a76d24c38eb6c4f3256b14df26cbb0262",
+   "data/nbody-secular-series.json": "sha256-content:3d5bb9de94ee1af8dd740b182d94707a2b21f585b97eb9fa46b86e50b16c776a",
+   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:56597c951cc6da57ae81c07c3fa93caea0d43d91348bd6fc2e3238b1eebbb5c5",
    "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:bc18d40b5dfc54a42b40ba292973d5c85ffd0b51efd7f9134fbde3aec33a52af",
    "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
    "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:e517e320c0a2f1afc3ccbde0f84241f1454a0a0abff7ee0284292f1baf988628",

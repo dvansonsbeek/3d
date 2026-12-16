@@ -160,6 +160,26 @@ const C = require(path.join(TOOLS_LIB, 'constants.js'));
 // record follows the fitter and no fossil field survives a re-close).
 const META_DESCRIPTION = 'Sub-Milankovitch millennial ΔT correction stack (periods stated in years) fit against the Stephenson 2016 residual, every sample weighted by the record\'s own standard error (Morrison & Stephenson 2004 Table 1 — public/input/morrison-stephenson-2004-deltaT-uncertainty.json — with the model\'s telescopic-era residual class in quadrature; plan 69 D). Four cycles — Bond 1,466 yr, Hallstatt 2,430 yr, 5×Jose 897 yr, 4×Jose 716 yr — plus the core-mantle resonator episode, fitted JOINTLY (--joint: one design matrix, the USNO/deltaTStart anchors re-optimised with the coefficients, hard closure at J2000, amplitude caps). The legacy single-shot cascade (Bond solo → +Hallstatt → +Jose5 → +Jose4) survives as a stage-wise diagnostic only (fit_metrics). The periods were selected on a retired divisor set (the records are in each cycle\'s `structural` string and docs/102); the Eddy (999 yr) and Emp862 (862 yr) candidates were tested as 5th/6th flags and rolled back — see the rollback notes in CONFIG.cycles. Narrative: docs/104; the flag audit: docs/105.';
 
+// The fit's PRIMARIES are recorded at their physical precision (doc 111 §1.32, the
+// loop's hand node): the coefficient vector and every seconds-valued field at 1 ms,
+// χ²_red at 1e-4 — three orders below the fit's own resolution (the sweep moves the
+// anchor 2–5 s per 0.1 ms of USNO LOD). Every other written field is DERIVED from
+// the recorded primaries, so the artifact's content is a fixed point of the cascade
+// loop it sits in (ΔT fit → embed → orbital histories → ice response → forecast →
+// GIA channel → ΔT fit): a re-close on identical physics writes identical content.
+const RECORDED_DECIMALS = { seconds: 3, chi2: 4 };
+// a recorded value within this distance of a rounding boundary is flagged in the
+// print: ten times the loop's measured turn (2.4e-5 s on the anchor per pass)
+const RECORDED_BOUNDARY_FLAG_S = 2.4e-4;
+let recordedBoundaryDistanceS = Infinity;
+function recordAt(v, decimals) {
+  if (!Number.isFinite(v)) return v;
+  const q = Math.abs(v) * 10 ** decimals;
+  const d = Math.abs((q - Math.floor(q)) - 0.5) / 10 ** decimals;
+  if (decimals === RECORDED_DECIMALS.seconds && d < recordedBoundaryDistanceS) recordedBoundaryDistanceS = d;
+  return Number(v.toFixed(decimals));
+}
+
 const CONFIG = {
   cycles: [
     { name: 'bond',      period_yr: 1465.8666666666666,
@@ -1683,13 +1703,9 @@ function runJointMode() {
   const physicsByYear = new Map();
   for (const y of espenakYears) physicsByYear.set(y, frameworkModelDeltaT(y, ESPENAK_REFERENCE[y]));
 
-  let best = null;
-  const rows = [];
-  console.log('\n   USNO          deltaTStart  EspenakRMS  fullRMS   χ²red   Bond    kick2   tone');
-  for (let u = 86400.0008; u <= 86400.0030 + 1e-9; u += 0.0001) {
-    const usno = Math.round(u * 1e7) / 1e7;
-    const target = computeUsnoTargetOffset(usno).targetOffset;
-    const x = jointSolveOnce(years, residual, target, weights);
+  // the score of a coefficient vector — ONE function for the sweep's rows and for the
+  // RECORDED vector, so the written diagnostics are the shipped set's, not the raw solve's
+  const scoreOf = (x) => {
     const diffs = espenakYears.map(y => ESPENAK_REFERENCE[y] - (physicsByYear.get(y) + corrAt(y, x, true)));
     const dts = diffs.reduce((a, b) => a + b, 0) / diffs.length;
     const rmsEsp = Math.sqrt(diffs.reduce((a, d) => a + (d - dts) ** 2, 0) / diffs.length);
@@ -1698,7 +1714,18 @@ function runJointMode() {
     const chi2Red = resid.reduce((a, r, i) => a + (r / sigma[i]) ** 2, 0) / resid.length;
     // Indices derived from COMP so a reduced DT_FLAGS set still reports correctly.
     const bondAmp = COMP.bond ? Math.hypot(x[COMP.bond[0]], x[COMP.bond[1]]) : 0;
-    const row = { usno, dts, rmsEsp, rmsFull, chi2Red, bondAmp, x };
+    return { dts, rmsEsp, rmsFull, chi2Red, bondAmp };
+  };
+
+  let best = null;
+  const rows = [];
+  console.log('\n   USNO          deltaTStart  EspenakRMS  fullRMS   χ²red   Bond    kick2   tone');
+  for (let u = 86400.0008; u <= 86400.0030 + 1e-9; u += 0.0001) {
+    const usno = Math.round(u * 1e7) / 1e7;
+    const target = computeUsnoTargetOffset(usno).targetOffset;
+    const x = jointSolveOnce(years, residual, target, weights);
+    const row = { usno, x, ...scoreOf(x) };
+    const { dts, rmsEsp, rmsFull, chi2Red, bondAmp } = row;
     rows.push(row);
     console.log(`   ${usno.toFixed(4)}   ${dts.toFixed(2).padStart(8)}   `
               + `${rmsEsp.toFixed(2).padStart(8)}  ${rmsFull.toFixed(2).padStart(7)}  ${chi2Red.toFixed(3).padStart(6)}  `
@@ -1711,10 +1738,27 @@ function runJointMode() {
   }
   if (!best) best = rows.reduce((a, r) => (!a || r.chi2Red < a.chi2Red ? r : a), null);
 
-  const x = best.x;
+  // the RECORDED primaries: the coefficient vector at 1 ms, then every diagnostic
+  // re-scored ON the recorded vector and itself recorded (doc 111 §1.32)
+  recordedBoundaryDistanceS = Infinity;
+  const x = best.x.map((v) => recordAt(v, RECORDED_DECIMALS.seconds));
+  const shippedScore = scoreOf(x);
+  const rec = {
+    usno: best.usno,
+    dts: recordAt(shippedScore.dts, RECORDED_DECIMALS.seconds),
+    rmsEsp: recordAt(shippedScore.rmsEsp, RECORDED_DECIMALS.seconds),
+    rmsFull: recordAt(shippedScore.rmsFull, RECORDED_DECIMALS.seconds),
+    chi2Red: recordAt(shippedScore.chi2Red, RECORDED_DECIMALS.chi2),
+  };
   const closure = lodRow.reduce((a, w, j) => a + w * x[j], 0);
   console.log(`\n  BEST: USNO ${best.usno.toFixed(4)}  deltaTStart ${best.dts.toFixed(2)} s  `
             + `Espenak RMS ${best.rmsEsp.toFixed(2)} s  full ${best.rmsFull.toFixed(2)} s  χ²red ${best.chi2Red.toFixed(3)}`);
+  console.log(`  RECORDED at ${RECORDED_DECIMALS.seconds} decimals (s) / ${RECORDED_DECIMALS.chi2} (χ²): deltaTStart ${rec.dts} s  `
+            + `Espenak RMS ${rec.rmsEsp} s  full ${rec.rmsFull} s  χ²red ${rec.chi2Red}; `
+            + `the nearest rounding boundary ${recordedBoundaryDistanceS.toExponential(2)} s away`
+            + (recordedBoundaryDistanceS < RECORDED_BOUNDARY_FLAG_S
+              ? ` — WITHIN TEN TIMES THE LOOP'S TURN (${RECORDED_BOUNDARY_FLAG_S} s): a re-close may flip a digit`
+              : ''));
   console.log(`  closure Σ δLOD(2000) = ${(closure * 1000).toFixed(4)} ms `
             + `(target ${(computeUsnoTargetOffset(best.usno).targetOffset * 1000).toFixed(4)} — hard row, weight 1e10)`);
   console.log('  amplitudes:');
@@ -1784,10 +1828,10 @@ function runJointMode() {
         dt_fit_window_override: process.env.DT_FIT_WINDOW || null,
       },
       usno: best.usno,
-      deltaTStart: best.dts,
-      rms_espenak_train: best.rmsEsp,
-      rms_full_train: best.rmsFull,
-      chi2_reduced_train: best.chi2Red,
+      deltaTStart: rec.dts,
+      rms_espenak_train: rec.rmsEsp,
+      rms_full_train: rec.rmsFull,
+      chi2_reduced_train: rec.chi2Red,
       x: Array.from(x),
       comp_index: COMP,
       intercept_index: INTERCEPT,
@@ -1851,10 +1895,10 @@ function runJointMode() {
   });
   fitJson.optimum = {
     usno_target_lod_s: best.usno,
-    deltaTStart: best.dts,
-    espenak_rms_s: best.rmsEsp,
-    full_window_rms_s: best.rmsFull,
-    chi2_reduced: best.chi2Red,
+    deltaTStart: rec.dts,
+    espenak_rms_s: rec.rmsEsp,
+    full_window_rms_s: rec.rmsFull,
+    chi2_reduced: rec.chi2Red,
     selected_by: `joint mode (--joint --write; flags + resonator, hard closure, caps; σ-weighted on ${CONFIG.record_uncertainty_source}, the guard χ²_red ≤ ${CONFIG.joint_guard_chi2_reduced})`,
     weighting: { source: unc.source, model_floor_s: unc.floor, sigma_s_at: Object.fromEntries([-720, -500, 0, 500, 1000, 1500, 1700, 1900, 2000].map((y) => [String(y), Number(unc.sigmaAt(y).toFixed(2))])) },
   };
@@ -1915,11 +1959,11 @@ function runJointMode() {
     + k2 * (kickUnit(1, 2000.5) - kickUnit(1, 1999.5))
     + toneAmp * (toneUnit(2000.5) - toneUnit(1999.5));
   rb.lod_raw_at_j2000_s_per_day = 86400 * resDCdy / MEAN_TROPICAL_YEAR_J2000_S;
-  rb.rms_s = best.rmsFull;
+  rb.rms_s = rec.rmsFull;
   rb.status = ('JOINT WORLD SHIPPED (--joint --write): the two impulse kicks from the joint '
     + 'equality-constrained fit, the drive tone retired at amplitude 0; '
     + 'phases/epochs/T0/Q remain the Stage-1/3 convention. Default-ON.');
-  console.log(`  deltaTStart = ${best.dts.toFixed(4)} s (ships inside data/deltaT-4flag-fit.json → FIT.DT_ANCHOR)`);
+  console.log(`  deltaTStart = ${rec.dts.toFixed(4)} s (ships inside data/deltaT-4flag-fit.json → FIT.DT_ANCHOR)`);
 
   // ── GOVERNANCE ──────────────────────────────────────────────────────────
   // The inputs block: the data the fit reads (Stephenson 2016, the GIA τ,
