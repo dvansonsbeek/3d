@@ -64,7 +64,7 @@ const K0 = {
   earthJ2J2000: 0.00108262668, earthRadiusMetres: DT.EPOCH_PARAMS.earthRadiusM, astronomicalUnitMetres: 149597870.698828e3,
   gmSunM3S2: 132712440041.27942e9, gmEarthAloneM3S2: 398600.435507e9, gmEarthMoonM3S2: DT.EPOCH_PARAMS.gmEarthMoonM3S2,
   moonMassKg: DT.EPOCH_PARAMS.moonMassKg, moonEccentricityFactor: DT.EPOCH_PARAMS.moonEccentricityFactor, earthEccentricityJ2000: 0.01671022,
-  moonInclinationJ2000Deg: 5.1573, moonDistanceJ2000Metres: DT.A_MOON_NOW_M, lodJ2000Seconds: DT.LOD_NOW_H13_S,
+  moonInclinationJ2000Deg: 5.1573, moonDistanceJ2000Metres: DT.A_MOON_NOW_M, lodJ2000Seconds: DT.LOD_KINEMATIC_J2000_S,
   precessionSolarShareJ2000: DT.PRECESSION_SOLAR_SHARE_J2000, meanObliquityJ2000Deg: DT.meanObliquityCitedDegAtAge(0),
   moonNodalJ2000Seconds: DT.MOON_NODAL_J2000_S, moonApsidalJ2000Seconds: DT.MOON_APSIDAL_J2000_S,
 };
@@ -107,7 +107,7 @@ const Tp = DT.meanLunisolarPrecessionPeriodYearsAtAge(EDGE_MA);
 const sEdgeChain = DT.meanLunisolarTorqueRateArcsecPerYrAtAge(EDGE_MA);
 void sEdgeChain;
 check('edge clock between 1,000 and 3,000 yr', Tp !== null && Tp > 1000 && Tp < 3000, `${Tp}`);
-const w = DT.LOD_NOW_H13_S / DT.meanLodSecondsAtAge(EDGE_MA), lf = Math.pow(DT.A_MOON_NOW_M / DT.meanMoonDistanceMetresAtAge(EDGE_MA), 3);
+const w = DT.LOD_KINEMATIC_J2000_S / DT.meanLodSecondsAtAge(EDGE_MA), lf = Math.pow(DT.A_MOON_NOW_M / DT.meanMoonDistanceMetresAtAge(EDGE_MA), 3);
 const fS = DT.PRECESSION_SOLAR_SHARE_J2000, p0 = DT.precessionRateJ2000ArcsecPerYr(), cosR = DT.precessionObliquityFactorAtAge(EDGE_MA);
 const TpEcliptic = 1296000 / (w * p0 * (fS + (1 - fS) * lf) * cosR), TpSolar = 1296000 / (w * p0 * fS * cosR);
 check('edge clock two orders above the ecliptic form and below the solar-only', Tp > 100 * TpEcliptic && Tp < TpSolar, `${Tp} vs ecliptic ${TpEcliptic}, solar-only ${TpSolar}`);

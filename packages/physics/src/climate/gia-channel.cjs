@@ -23,14 +23,19 @@
  * their overlap (the record's own m/‰ — plan 26's 67, measured here, never typed) from 800 ka to the record's end,
  * 5.32 Ma; the cited ice inventory beyond it (Greenland absent before the NH glaciation, all ice before the Antarctic
  * one — the same baseline as before, now FULLY COMPENSATED at depth, (1 + k_f)·L, as a load of Myr age is); and
- * AHEAD of J2000 the fitted ice response on the model's own forward forcing under the DRAWN CO₂ scenario
- * (climate/ice-response.cjs, the fit's own evaluator: the same V the fit artifact's forward table carries), in the
- * record's metres per ‰, to the forcing's reach (+1 Myr); today's ice beyond. Every join is the regimes' C¹ smoothstep
- * over ±50 kyr (one-sided over 100 kyr at the record's ends). The response is tabulated ONCE at construction on a
- * 0.1-kyr grid over the table's domain by the exact recursion of each mode for a load linear between nodes, and read
- * by linear interpolation — PURE in the year, visit-order independent (the sampler-purity gate). Beyond the table the
- * response is the quasi-static (1 + k_f)·c·L of a load that moves on Myr scales (the baseline), and zero beyond the
- * forecast: the ice state is today's where no record and no forecast applies — no claim, said so.
+ * AHEAD of J2000 the ice threshold model (plan 70; climate/ice-threshold-model.cjs — Paillard's 1998 three-regime
+ * model on the model's own summer-maximum insolation of date, the inception threshold shifted by the cited CO₂ rule's
+ * slope under the DRAWN scenario), run from the fit's recorded J2000 state on the forward forcing: the same metres the
+ * fit artifact's forward table carries, to the forcing's reach (+1 Myr); today's ice beyond. The records are read by a
+ * C¹ shape-preserving cubic through their nodes (climate/ice-response interpMonotoneCubic): a 1-kyr record read
+ * linearly has a slope that jumps at every node, and the elastic response carries each jump into the day's rate.
+ * Every join is the regimes' C¹ smoothstep over ±50 kyr (one-sided over 100 kyr at the record's ends). The response
+ * is tabulated ONCE at construction on a 0.1-kyr grid over the table's domain by the exact recursion of each mode for
+ * a load linear between nodes, and read by linear interpolation — PURE in the year, visit-order independent (the
+ * sampler-purity gate). Beyond the table the response is the quasi-static (1 + k_f)·c·L of a load that moves on Myr
+ * scales (the baseline), and zero beyond the forecast: the ice state is today's where no record and no forecast
+ * applies — no claim, said so. The anthropogenic melt of the next millennia is NOT in the threshold model's form (CO₂
+ * enters only the inception threshold); the channel says so, it does not invent it.
  *
  * THE J2000 RATES are the record's: at J2000 the derivative is read on the past side of the node (the plateau — the
  * pre-industrial state the referees and the eclipse budget describe); ahead of it the forecast's. The modern melt
@@ -38,7 +43,8 @@
  */
 'use strict';
 
-const { mergeOrbitalHistories, createCo2OfDate, createIceResponseEvaluator, interpAscending } = require('./ice-response.cjs');
+const { mergeOrbitalHistories, createCo2OfDate, interpMonotoneCubic } = require('./ice-response.cjs');
+const { createIceThresholdForecast } = require('./ice-threshold-model.cjs');
 
 /** C¹ smoothstep 0 → 1 over [0, 1]. @param {number} x @returns {number} */
 const smoothstep = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -74,7 +80,7 @@ const GIA_TABLE = Object.freeze({
  *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
  *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
  *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any } },
- *   iceResponse: { lagKyr: number, co2RelaxationKyr: number, intercept: number, b_e: number, b_epsDeg: number, b_eSinPeri: number, c_lnCo2: number, co2RefPpm: number },
+ *   iceThreshold: import('./ice-threshold-model.cjs').IceThresholdParams & { seaLevelInterceptM: number, seaLevelPerUnitM: number, stateJ2000: { regime: 'i'|'g'|'G', v: number } },
  *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
  *   iceMeanP2?: number, forecastScenarioId?: string,
  * }} cfg — iceMeanP2 overrides the input's central geometry (the band's edges, for the gate); forecastScenarioId the drawn one by default
@@ -89,8 +95,8 @@ function createGiaChannel(cfg) {
 
   // ── the records: the stack (metres, present-relative sea level → ice above present = −SL) and LR04 mapped onto it ──
   const SL = cfg.iceLoad.seaLevel, L4 = cfg.iceLoad.lr04;
-  const stackIceAt = (/** @type {number} */ kyr) => -interpAscending(kyr, SL.ageKyr, SL.metres);
-  const lr04At = (/** @type {number} */ kyr) => interpAscending(kyr, L4.ageKyr, L4.permil);
+  const stackIceAt = (/** @type {number} */ kyr) => -interpMonotoneCubic(kyr, SL.ageKyr, SL.metres);
+  const lr04At = (/** @type {number} */ kyr) => interpMonotoneCubic(kyr, L4.ageKyr, L4.permil);
   // the m/‰ line: ordinary least squares of the stack's ice on LR04 over their overlap, on the stack's own grid
   let n = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
   for (let i = 0; i < SL.ageKyr.length; i++) {
@@ -125,24 +131,23 @@ function createGiaChannel(cfg) {
     return (1 - w) * (lr04IceAt(recordEndKyr) - presentMetres) + w * baselineAt(kyr);
   };
 
-  // ── the forecast: the fitted response under the drawn scenario, in the record's metres, relative to its J2000 value ──
+  // ── the forecast: the threshold model from its recorded J2000 state under the drawn scenario, the record's metres relative to J2000 ──
   const FC = cfg.forecast;
   const histories = mergeOrbitalHistories(FC.forcing, null);
   const co2 = createCo2OfDate({ epica: FC.co2.epica, cenco2pip: FC.co2.cenco2pip, scenarios: FC.co2.scenarios });
   const scenarioId = cfg.forecastScenarioId ?? co2.drawnScenarioId;
   const forecastEndKyrAhead = -histories.tKyrBP[0];   // the forcing's reach (its oldest row is the furthest ahead)
-  const evaluator = createIceResponseEvaluator({ shipped: cfg.iceResponse, histories, co2, endKyrBP: -forecastEndKyrAhead });
-  const vJ2000 = evaluator.vPermilAt(scenarioId, 0);
+  const forecast = createIceThresholdForecast({ shipped: cfg.iceThreshold, histories, co2, endKyrBP: -forecastEndKyrAhead });
   /** the forecast's own grain, kyr — the forcing's grid step; the forecast attaches to the plateau over its first step */
   const forecastStepKyr = histories.tKyrBP[1] - histories.tKyrBP[0];
-  /** the FUTURE load relative to the present, metres, at kyr BP < 0: the response's change since J2000 — joined to the
-   *  plateau C¹ over the forecast's first grain (a 1-kyr-grain forecast says nothing about the first century: the J2000 rates
-   *  stay the record's) — and zero beyond the forecast's reach. @param {number} kyr */
+  /** the FUTURE load relative to the present, metres, at kyr BP < 0: the threshold model's ice above its J2000 state — joined
+   *  to the plateau C¹ over the forecast's first grain (a 1-kyr-grain forecast says nothing about the first century: the J2000
+   *  rates stay the record's) — and zero beyond the forecast's reach. @param {number} kyr */
   const futureLoadAt = (kyr) => {
     const ahead = -kyr;
-    if (ahead <= forecastEndKyrAhead) return smoothstep(ahead / forecastStepKyr) * (evaluator.vPermilAt(scenarioId, kyr) - vJ2000) * metresPerPermil;
+    if (ahead <= forecastEndKyrAhead) return smoothstep(ahead / forecastStepKyr) * forecast.loadMetresRelJ2000At(scenarioId, kyr);
     const w = smoothstep((ahead - forecastEndKyrAhead) / (2 * JOIN));
-    return (1 - w) * (evaluator.vPermilAt(scenarioId, -forecastEndKyrAhead) - vJ2000) * metresPerPermil;
+    return (1 - w) * forecast.loadMetresRelJ2000At(scenarioId, -forecastEndKyrAhead);
   };
   /** the load relative to the present, metres, at an age in kyr BP (negative ahead). @param {number} kyr */
   const loadAt = (kyr) => (kyr >= 0 ? pastLoadAt(kyr) : futureLoadAt(kyr));
@@ -248,8 +253,14 @@ function createGiaChannel(cfg) {
     j2RatioRateAt: (year) => deltaJ2RelRateAt(yearToKyrBP(year)),
     /** the ice load relative to the present plateau, metres of sea-level equivalent. @param {number} year */
     loadMetresAt: (year) => loadAt(yearToKyrBP(year)),
-    /** the fitted ice response under the drawn scenario, ‰ (the fit artifact's forward, the same evaluator). @param {number} year */
-    forecastPermilAt: (year) => evaluator.vPermilAt(scenarioId, yearToKyrBP(year)),
+    /** the threshold forecast under the drawn scenario in the record's ‰ (the sea level through the record's own m/‰ line). @param {number} year */
+    forecastPermilAt: (year) => (-forecast.seaLevelMetresAt(scenarioId, yearToKyrBP(year)) - lineIntercept) / metresPerPermil,
+    /** the threshold forecast's ice above its J2000 state, metres of sea-level equivalent — the fit artifact's forward table. @param {number} year */
+    forecastLoadMetresRelJ2000At: (year) => forecast.loadMetresRelJ2000At(scenarioId, yearToKyrBP(year)),
+    /** the first glacial inception ahead under the drawn scenario, kyr ahead of J2000 (null inside the reach: none) */
+    forecastInceptionKyrAhead: forecast.inceptionKyrAhead(scenarioId),
+    /** the forecast's regime of date under the drawn scenario. @param {number} year */
+    forecastRegimeAt: (year) => forecast.regimeAt(scenarioId, yearToKyrBP(year)),
     forecastScenarioId: scenarioId,
     scenarioIds: co2.scenarioIds,
     bandEdgeScenarioIds: co2.bandEdgeScenarioIds,

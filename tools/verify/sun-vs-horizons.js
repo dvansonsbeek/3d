@@ -79,7 +79,8 @@ const INPUT_FILES = [
   'packages/physics/src/climate/ice-response.cjs',
   'packages/physics/src/climate/ice-load-artifact.cjs',
   'packages/physics/src/climate/forecast-artifact.cjs',
-  'data/ice-response-fit.json',
+  'packages/physics/src/climate/ice-threshold-model.cjs',
+  'data/ice-threshold-fit.json',
   'public/input/gia-load-physics.json',
   'tools/lib/horizons-crossing.js',   // the crossing finder (de-wobbled cubic) — one home with the sweep
   'tools/verify/sun-vs-horizons.js',

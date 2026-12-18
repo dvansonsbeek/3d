@@ -21,6 +21,9 @@ const REF_DATA = [
   'spin-axis-checkpoints.json',
   'lunar-cumulative-checkpoints.json',
   'obliquity-beat-table.json',
+  // plan 70: the ice threshold forecast per scenario and its hindcast — the Climate Analysis forward tab's data
+  'ice-threshold-fit.json',
+  'ice-threshold-hindcast.json',
 ];
 
 const dist = process.argv[2];

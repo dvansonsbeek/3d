@@ -2,7 +2,7 @@
 // The fitted coefficients' shapes for TypeScript consumers (§2g); values live
 // in coefficients.js, emitted VERBATIM from the fit artifacts under data/.
 
-export declare const COEFFICIENTS_HASH: "f7276e1043607bcb";
+export declare const COEFFICIENTS_HASH: "4dca89cd1a666201";
 
 export declare const FITTED_COEFFICIENTS: {
   readonly CLIMATE_FORMULA_COEFFS: {
@@ -495,15 +495,6 @@ export declare const FITTED_COEFFICIENTS: {
     "rms_s": number;
     "raw_at_j2000_s": number;
     "lod_raw_at_j2000_s_per_day": number;
-    "deep_time_checks_s": {
-      "900": number;
-      "2000": number;
-      "5000": number;
-      "100000": number;
-      "-100000": number;
-      "-5000": number;
-      "-801": number;
-    };
     "regeneration_rule": string;
     "status": string;
     "impulse_consistent": boolean;
@@ -562,18 +553,34 @@ export declare const FITTED_COEFFICIENTS: {
       "joint_mode": boolean;
     };
   };
-  readonly ICE_RESPONSE: {
+  readonly ICE_THRESHOLD: {
     "form": string;
-    "window_kyr": [number, number];
-    "proxy": string;
+    "forcing": string;
+    "parameters": string;
+    "windowKyr": [number, number];
+    "i0RefSd": number;
+    "i1Sd": number;
+    "tauIKyr": number;
+    "tauGKyr": number;
+    "tauFKyr": number;
+    "truncationA": number;
+    "forcingMeanWm2": number;
+    "forcingSdWm2": number;
+    "truncatedMean": number;
+    "truncatedSd": number;
+    "co2SlopeWm2PerLn": number;
     "co2RefPpm": number;
-    "lagKyr": number;
-    "co2RelaxationKyr": number;
-    "intercept": number;
-    "b_e": number;
-    "b_epsDeg": number;
-    "b_eSinPeri": number;
-    "c_lnCo2": number;
+    "seaLevelInterceptM": number;
+    "seaLevelPerUnitM": number;
+    "stateJ2000": {
+      "regime": string;
+      "v": number;
+    };
+    "startState": {
+      "kyrBP": number;
+      "regime": string;
+      "v": number;
+    };
   };
   readonly MEEUS_DISTANCE_TERMS: {
     "meanKm": number;

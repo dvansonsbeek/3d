@@ -24,7 +24,8 @@
  * 0.3″ certification, deep DEGRADING 0.0999°→0.1136°; the era8+residual
  * cascade inherits the deep-class local error at 4.8″). The hybrid driven
  * by the series itself beats BOTH tiers on their home turf; the banked
- * verdict block below carries the measured numbers.
+ * walk verdict (data/nbody-secular-walk.json, this generator's second
+ * output) carries the measured numbers.
  *
  * CADENCE (measured sweep, C-2): 500 yr keeps the in-era integration at
  * 0.16″/0.18″ rms vs IAU-2006 (raw 54.8-yr cadence: 0.13″/0.10″); 1000 yr
@@ -69,6 +70,7 @@ const C = require('../lib/constants.js');
 
 const WRITE = process.argv.includes('--write');
 const OUT = path.join(ROOT, 'data', 'nbody-secular-series.json');
+const OUT_WALK = path.join(ROOT, 'data', 'nbody-secular-walk.json');   // the hybrid walk's verdict — the second output (plan 70)
 const PLANET_STEP_YR = 1000;
 const PLANETS7 = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 const DUMP = path.join(ROOT, 'tools', 'explore', 'nbody-long-window-ecliptic-20000000-gr.local.json');
@@ -83,7 +85,10 @@ if (!WRITE) {
   console.log('data/nbody-secular-series.json — current artifact');
   const eb = art.bodies.earth;
   console.log(`  earth ${eb.zetaQ.length} samples @ ${eb.stepYr} yr + ${Object.keys(art.bodies).length - 1} planets @ ${art.bodies.mercury.stepYr} yr, span ${art.t0Yr} .. ${art.t0Yr + (eb.zetaQ.length - 1) * eb.stepYr} yr (ζ + z)`);
-  console.log(`  verdict: era rms ${art.verdict.eraRms19002100Arcsec.toFixed(3)}″ / ${art.verdict.eraRms16002400Arcsec.toFixed(3)}″ · deps/dt ${art.verdict.rateJ2000ArcsecPerCy.toFixed(2)} ″/cy · La2004 −200 kyr ${art.verdict.deep200KyrRmsDeg.toFixed(4)}°`);
+  if (fs.existsSync(OUT_WALK)) {
+    const w = JSON.parse(fs.readFileSync(OUT_WALK, 'utf8'));
+    console.log(`  the walk's verdict (data/nbody-secular-walk.json): era rms ${w.eraRms19002100Arcsec.toFixed(3)}″ / ${w.eraRms16002400Arcsec.toFixed(3)}″ · deps/dt ${w.rateJ2000ArcsecPerCy.toFixed(2)} ″/cy · La2004 −200 kyr ${w.deep200KyrRmsDeg.toFixed(4)}°`);
+  }
   console.log('  (generator class — a plain run only prints; --write regenerates from the dump)');
   process.exit(0);
 }
@@ -792,7 +797,7 @@ if (Math.abs(rateJ2000 - iauRate) > Math.abs(iauRate) * 0.01) { console.error(`R
 if (d200.rms > 0.05) { console.error('REFUSING: −200..0 kyr ε rms vs La2004 exceeds 0.05°'); process.exit(1); }
 
 const artifact = {
-  _description: 'Earth ζ = sin(i/2)·e^{iΩ} (zetaQ/zetaP) AND z = e·e^{iϖ} (zQ/zP) series (ecliptic-J2000), resampled at 500-yr cadence from the model\'s own ±10-Myr Wisdom–Holman run (1PN, DE440 masses, Horizons J2000 seed; the calibrated lunar quadrupole on the Sun–EMB interaction and Ceres/Vesta/Pallas as force-only bodies — meta.physics) — the ONE-SOURCE orbit-plane and eccentricity-vector histories for the Stage-C movement (deep-orbital-history.cjs zetaSeries/zSeries options; C-2 banked ζ, C-4a added z). D6 adds earth.lamDotRel — the mean-longitude-rate ratio to J2000 (planetary-only λ̇ drift; the run\'s GM is constant), the sidereal-year-of-date channel: T_sid(y) = massLossLaw(y)/lamDotRel(y). C1 mirrors the same recipe onto the seven planets (bodies.<planet>.lamDotRel, 2-kyr cadence): the ORBIT-tab period tier P_p(y) = P_win · massLossLaw(y)/lamDotRel_p(y), with the dump-vs-chain J2000 cross-gate banked in verdict.planetLamDot. No mode extraction: the C-1 verdict (plan 02) measured that no flat mode table serves both the certified era and deep time; the series itself does. The deep mode tables (nbody-deep-secular-modes.json) remain the TAIL beyond the ±10-Myr span. Verdict block = the banked quality gate. Times are years from J2000: t_i = t0Yr + i·stepYr.',
+  _description: 'Earth ζ = sin(i/2)·e^{iΩ} (zetaQ/zetaP) AND z = e·e^{iϖ} (zQ/zP) series (ecliptic-J2000), resampled at 500-yr cadence from the model\'s own ±10-Myr Wisdom–Holman run (1PN, DE440 masses, Horizons J2000 seed; the calibrated lunar quadrupole on the Sun–EMB interaction and Ceres/Vesta/Pallas as force-only bodies — meta.physics) — the ONE-SOURCE orbit-plane and eccentricity-vector histories for the Stage-C movement (deep-orbital-history.cjs zetaSeries/zSeries options; C-2 banked ζ, C-4a added z). D6 adds earth.lamDotRel — the mean-longitude-rate ratio to J2000 (planetary-only λ̇ drift; the run\'s GM is constant), the sidereal-year-of-date channel: T_sid(y) = massLossLaw(y)/lamDotRel(y). C1 mirrors the same recipe onto the seven planets (bodies.<planet>.lamDotRel, 2-kyr cadence): the ORBIT-tab period tier P_p(y) = P_win · massLossLaw(y)/lamDotRel_p(y), with the dump-vs-chain J2000 cross-gate banked in verdict.planetLamDot. No mode extraction: the C-1 verdict (plan 02) measured that no flat mode table serves both the certified era and deep time; the series itself does. The deep mode tables (nbody-deep-secular-modes.json) remain the TAIL beyond the ±10-Myr span. The verdict block carries the dump-derived cross-gates (z, siderealYear, planetLamDot, planetHandover, baselines); the hybrid walk\'s verdict on the series is the generator\'s second output, data/nbody-secular-walk.json (it runs on the model\'s embed). Times are years from J2000: t_i = t0Yr + i·stepYr.',
   meta: {
     dumpFile: path.relative(ROOT, DUMP),
     dumpSha256,
@@ -819,22 +824,9 @@ const artifact = {
     earth: { stepYr: STEP_YR, zetaQ: q, zetaP: p, zQ: zq, zP: zp, zAnchorJ2000, lamDotRel, lamDotStepYr: LAMDOT_STEP_YR, lamDotWindowYr: LAMDOT_WINDOW_YR, lamDotEstimator: 'least-squares quadratic slope of the unwrapped L' },
     ...planetBodies,
   },
+  // the dump-derived verdict blocks — pure in the bodies and the era chain, as computed; the hybrid WALK's rows
+  // (which run on the model's embed) are the second output, data/nbody-secular-walk.json
   verdict: {
-    // the walk's rows at ten significant digits (recordedWalkRows above); the dump-derived blocks below as computed
-    ...recordedWalkRows({
-      eraRms19002100Arcsec: eraA.rms, eraMax19002100Arcsec: eraA.max,
-      eraRms16002400Arcsec: eraB.rms,
-      rateJ2000ArcsecPerCy: rateJ2000, iauRateArcsecPerCy: iauRate,
-      deep200KyrRmsDeg: d200.rms, deep1000KyrRmsDeg: d1000.rms, deep1000KyrMaxDeg: d1000.max,
-      spanEdgeSeamInclDeg: seamDeg,
-      alphaHt: {
-        eraMaxAbsDiffArcsec: maxEraAlphaDiff,
-        myrMaxAbsDiffDeg: maxMyrAlphaDiff,
-        deepDeepBandDeg: [ddMin, ddMax],
-        forkRows,
-        note: 'D1-revised: α(t) = ψ̇(t)/cos ε₀ (the model\'s own composed precession). In-era it is a numerical no-op (gate ≤0.01″); the forkRows are the RENDERED falsification leg 1 — the hybrid beat vs the retired spin-only curve at deep time',
-      },
-    }),
     z: {
       eVsLa2004Rms200Kyr: e200.rms, eVsLa2004Rms1000Kyr: e1000.rms, eVsLa2004Max1000Kyr: e1000.max,
       eVsEraChainRms16002400: eraES.rms, eVsEraChainMax16002400: eraES.max,
@@ -865,39 +857,64 @@ const artifact = {
       note: 'the C-1 measured baselines the series beats on both home turfs (plan 02 C-1 verdict)',
     },
   },
+  // The series' own inputs: the dump, the resample, the modes' tail and the chain evaluator the D5 handover
+  // boundaries run on (plan 07, measured: they were not inputs, so the evaluator's affine bound would have moved the
+  // banked boundaries — Jupiter 138/86 → 1344/854 kyr — unseen). The model's embed is NOT among them (plan 70): the
+  // series' content moves with the dump only, so a GIA or ΔT change no longer re-runs its declarers (REBOUND first).
   inputs: buildInputsBlock('node tools/verify/secular-series.js --write', [
     'tools/explore/nbody-long-window-test.mjs',
     'tools/verify/secular-series.js',
     'packages/physics/src/earth/deep-orbital-history.cjs',
-    // R4 (measured): the VERDICT block runs the hybrid on the deep-time
-    // evaluators — the composed lunisolar rate and the unit H(t) — and the K
-    // device fork rows on tools/lib/deep-time.js. They were not inputs, so the
-    // banked verdict had gone stale unseen (deep200KyrRmsDeg 0.0051 → 0.0048,
-    // the −100 Ma fork rows moved by ~1° of ε) until an unrelated input
-    // change forced this regeneration. The series VALUES were bit-identical.
+    'data/nbody-deep-secular-modes.json',
+    'packages/physics/src/planets/keplerian-chain.cjs',
+    'data/nbody-secular-frequencies.json',
+  ]),
+};
+// THE HYBRID WALK's verdict on the series — the generator's SECOND output (plan 70). Its rows run on createModel():
+// the torque period of date, the solar share and the GIA channel's J₂ ratio of date — so they move at the ulp
+// whenever the embed's fit coefficients move (measured 2026-12-15, plan 69 C: the ΔT re-close at 1e-7 and the
+// ice-response fit at 1e-7 moved them below their print precision, the content hash moved, and every declarer of
+// the series — the 2.2-h REBOUND cross-check first — re-staled on nothing physical). Beside the series they
+// re-stale their one reader, the obliquity hybrid (6 s). R4 (measured): the walk runs on the deep-time
+// evaluators — the composed lunisolar rate and the unit H(t) — and the fork rows on tools/lib/deep-time.js;
+// they were not inputs once, and the banked rows had gone stale unseen (deep200KyrRmsDeg 0.0051 → 0.0048, the
+// −100 Ma fork rows moved by ~1° of ε) until an unrelated input change forced a regeneration.
+const walk = {
+  _description: 'The hybrid obliquity walk\'s verdict ON the Earth ζ/z series of data/nbody-secular-series.json (the series generator\'s second output — the walk runs on the model\'s embed, so its rows live beside the series, which moves with the dump only): the C-1 era class (ε vs IAU-2006 rms 1900–2100 and 1600–2400, dε/dt at J2000 against the IAU reference), the deep class (ε vs La2004 rms over −200 and −1000 kyr), the span-edge seam, and the α(t) rendering of falsification leg 1 (alphaHt: the in-era no-op bound, the Myr-class bound, the ±500 Myr band and the fork rows). Rows at ten significant digits (seven orders below any gate class, three above the jitter). The obliquity hybrid gates on rateJ2000ArcsecPerCy. Regenerate: node tools/verify/secular-series.js --write',
+  ...recordedWalkRows({
+    eraRms19002100Arcsec: eraA.rms, eraMax19002100Arcsec: eraA.max,
+    eraRms16002400Arcsec: eraB.rms,
+    rateJ2000ArcsecPerCy: rateJ2000, iauRateArcsecPerCy: iauRate,
+    deep200KyrRmsDeg: d200.rms, deep1000KyrRmsDeg: d1000.rms, deep1000KyrMaxDeg: d1000.max,
+    spanEdgeSeamInclDeg: seamDeg,
+    alphaHt: {
+      eraMaxAbsDiffArcsec: maxEraAlphaDiff,
+      myrMaxAbsDiffDeg: maxMyrAlphaDiff,
+      deepDeepBandDeg: [ddMin, ddMax],
+      forkRows,
+      note: 'D1-revised: α(t) = ψ̇(t)/cos ε₀ (the model\'s own composed precession). In-era it is a numerical no-op (gate ≤0.01″); the forkRows are the RENDERED falsification leg 1 — the hybrid beat vs the retired spin-only curve at deep time',
+    },
+  }),
+  baselines: artifact.verdict.baselines,
+  inputs: buildInputsBlock('node tools/verify/secular-series.js --write', [
+    'tools/explore/nbody-long-window-test.mjs',
+    'tools/verify/secular-series.js',
+    'packages/physics/src/earth/deep-orbital-history.cjs',
     'packages/physics/src/deltat/deep-time.cjs',
     'packages/physics/src/earth/precession-composed.cjs',
     'packages/physics/src/earth/laplace-plane.cjs',
     'tools/lib/deep-time.js',
     'data/nbody-deep-secular-modes.json',
-    // The verdict's hybrid walk runs on createModel() — the torque period of
-    // date, the solar share and the GIA channel's J₂ ratio of date — so the
-    // model's sources, its constants embed and the climate coefficients are
-    // inputs too (measured at the stamp migration: with every input above
-    // unchanged, the fork rows had moved 1e-6° and the ±500 Myr band edges
-    // 0.0023° since the previous write; the series VALUES bit-identical).
     ...modelSourceFiles(),
     'packages/physics/src/constants/generated.js',
     'packages/physics/src/constants/coefficients.js',
     'public/input/climate-formula-coefficients.json',
-    // plan 07 (measured): the D5 handover boundaries run on the chain
-    // EVALUATOR and the governed chain artifact (skeleton + era affine). They
-    // were not inputs, so the evaluator's affine bound would have moved the
-    // banked boundaries (Jupiter 138/86 → 1344/854 kyr) unseen.
     'packages/physics/src/planets/keplerian-chain.cjs',
     'data/nbody-secular-frequencies.json',
   ]),
 };
 fs.writeFileSync(OUT, JSON.stringify(artifact));
+fs.writeFileSync(OUT_WALK, JSON.stringify(walk, null, 1) + '\n');
+console.log(`✓ wrote ${path.relative(ROOT, OUT_WALK)} (the hybrid walk's verdict beside the series)`);
 console.log(`✓ wrote ${path.relative(ROOT, OUT)} (${(fs.statSync(OUT).size / 1e6).toFixed(2)} MB)`);
 }

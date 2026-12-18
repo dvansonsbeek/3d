@@ -237,8 +237,19 @@ const Z = require(path.join(ROOT, 'packages/physics/src/sky/ecliptic-constellati
     const again = Z.eclipticCrossings(e.frame.pole, e.frame.equinox);
     if (JSON.stringify(again) !== JSON.stringify(e.crossings)) fail(`${e.label}: the solver on the recorded frame differs from the recorded crossings`);
     const A = rec.astropy.epochs[k];
-    let dis = 0; e.samples.forEach((s, i) => { if (A.samples[i] !== s.abbr) dis++; });
-    if (dis) fail(`${e.label}: astropy's constellation differs from the solver's at ${dis} of ${e.samples.length} samples`);
+    // a sample closer to a crossing than that crossing's RECORDED astropy offset may read either side: the two
+    // place the line that far apart (the resolution rule set on the axis it is read on, doc 111 §1.57 — measured
+    // at −1 Myr, plan 70: the sample at 274° 9.4″ past the solver's Sagittarius line, astropy's line 20.9″ beyond it)
+    const offsetAt = (/** @type {string} */ abbr) => { const b = (A.boundaries || []).find((x) => x.abbr === abbr); return b ? Math.abs(b.offsetArcsec) : 0; };
+    let dis = 0; const tolerated = [];
+    e.samples.forEach((s, i) => {
+      if (A.samples[i] === s.abbr) return;
+      const near = e.crossings.map((c) => ({ abbr: c.abbr, dArcsec: Math.abs((((c.lonDeg - s.lonDeg) + 540) % 360) - 180) * 3600 })).sort((a, b) => a.dArcsec - b.dArcsec)[0];
+      if (near && near.dArcsec <= offsetAt(near.abbr)) tolerated.push(`${s.lonDeg}° ${s.abbr}/${A.samples[i]} (${near.dArcsec.toFixed(1)}″ from the ${near.abbr} line, astropy's offset ${offsetAt(near.abbr).toFixed(1)}″)`);
+      else dis++;
+    });
+    if (dis) fail(`${e.label}: astropy's constellation differs from the solver's at ${dis} of ${e.samples.length} samples beyond the recorded boundary offsets`);
+    if (tolerated.length) console.log(`  ${e.label}: ${tolerated.length} sample(s) inside a boundary's recorded offset read on opposite sides — ${tolerated.join('; ')}`);
     if (!A.boundaries || A.boundaries.length !== e.crossings.length) fail(`${e.label}: astropy's boundaries not recorded for every crossing`);
     else A.boundaries.forEach((b, i) => {
       const c = e.crossings[i];

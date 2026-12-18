@@ -403,6 +403,12 @@ the gate it became.
   weight and χ²_red 0.92 in the record's published standard errors (ONE home
   `morrison-stephenson-2004-deltaT-uncertainty.json`); a selection guard is
   written in σ units; the raw eclipse instruments judge the era. (§1.66)
+- **A regressor that is the climate state has no forward** — the ice ahead of
+  J2000 is Paillard's threshold model (ONE home `climate/ice-threshold-model`,
+  the source's parameters, the hindcast scored on ONE event definition); the
+  load records are read C¹; **a diagnostic that runs on the model lives BESIDE
+  the artifact it judges** (`nbody-secular-walk.json` — REBOUND paid 2.1 h per
+  GIA change for it); a settled hand fit is re-closed BEFORE the cascade. (§1.67)
 
 ---
 

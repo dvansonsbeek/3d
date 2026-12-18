@@ -3,6 +3,16 @@ export const ICE_RESPONSE_CO2_START_KYR_BP: 900;
 /** numpy.interp: linear inside, clamped to the end values outside (xs ascending). @param {number} x @param {ArrayLike<number>} xs @param {ArrayLike<number>} ys @returns {number} */
 export function interpAscending(x: number, xs: ArrayLike<number>, ys: ArrayLike<number>): number;
 /**
+ * A C¹ shape-preserving cubic through sampled nodes (Fritsch & Carlson 1980: the node slopes the harmonic mean of the
+ * adjacent secants, zero at a local extremum — no overshoot, the nodes exact), clamped to the end values outside
+ * (xs ascending, uniform or not). The ice-load records (plan 70 piece D): a 1-kyr record read linearly has a slope that
+ * JUMPS at every node, and the elastic response carries each jump straight into the day's rate — a square wave the
+ * record never claimed; the C¹ read gives the continuous rate a sampled smooth load supports, and leaves a flat
+ * stretch (the Holocene plateau) exactly flat.
+ * @param {number} x @param {ArrayLike<number>} xs @param {ArrayLike<number>} ys @returns {number}
+ */
+export function interpMonotoneCubic(x: number, xs: ArrayLike<number>, ys: ArrayLike<number>): number;
+/**
  * The model's orbital histories on ONE kyr-BP axis, ascending (the past artifact and the forward one, J2000 shared:
  * the forward rows with t > 0 only). Each artifact: { t_yr_from_j2000[], e[], eps_deg[], e_sin_peri[], smx65_wm2[] }.
  * @param {{t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[], smx65_wm2?: number[]}} past

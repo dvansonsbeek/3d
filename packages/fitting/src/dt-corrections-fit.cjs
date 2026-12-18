@@ -1934,6 +1934,10 @@ function runJointMode() {
   const resJsonPath = resPath;
   const resJson = JSON.parse(fs.readFileSync(resJsonPath, 'utf8'));
   const rb = resJson.proposed_shipped_coefficients.resonator;
+  // the stage-1 record's `deep_time_checks_s` described the superseded (stage-1) variant and nothing read them —
+  // the joint writer drops them (plan 53's rider; the registry asserts raw_at_j2000_s against the shipped evaluator)
+  delete rb.deep_time_checks_s;
+  if (resJson.proposed_shipped_coefficients.resonator_free_reference) delete resJson.proposed_shipped_coefficients.resonator_free_reference.deep_time_checks_s;
   // Impulse-consistent: sin-only kicks (cos ≡ 0 — displacement continuity).
   // Indices from COMP (the ship path runs on the default design: kicks only).
   const k1 = x[COMP.res_kick1[0]], k2 = x[COMP.res_kick2[0]];
@@ -1996,7 +2000,8 @@ function runJointMode() {
     'packages/physics/src/climate/ice-response.cjs',
     'packages/physics/src/climate/ice-load-artifact.cjs',
     'packages/physics/src/climate/forecast-artifact.cjs',
-    'data/ice-response-fit.json',
+    'packages/physics/src/climate/ice-threshold-model.cjs',
+    'data/ice-threshold-fit.json',
     'public/input/gia-load-physics.json',
     'packages/physics/src/time/calendar.cjs',
     'packages/physics/src/constants/units.cjs',

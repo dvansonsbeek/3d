@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
 modelVersion: v28.0
-coefficients: sha256:f7276e1043607bcb
+coefficients: sha256:4dca89cd1a666201
 status: current
 ---
 
@@ -286,7 +286,7 @@ remainder once the opposition-vs-greatest-eclipse term is removed
 (doc 112 §7, doc 111 §1.41 d — written by the sweep's artifact), with
 in-window rows at zero (a pure-ICRF comparison drifts +1.4°/century).
 NASA full-canon recall <!--v:lunarCanonRecallPercent-->99.93<!--/v--> % /
-tight-window <!--v:lunarCanonRecallTightPercent-->80.60<!--/v--> % / type
+tight-window <!--v:lunarCanonRecallTightPercent-->83.45<!--/v--> % / type
 <!--v:lunarCanonRecallTypeAccuracyPercent-->99.54<!--/v--> %
 (<!--v:lunarCanonRecallModelOnly-->23<!--/v--> model-only events against
 NASA's <!--v:lunarCanonRecallEvents-->12,064<!--/v-->; the mismatches
@@ -886,7 +886,7 @@ the measured MPP02-vs-JPL comparison floor (~0.33″); dense 2-day JPL
 arbiter λ 2.22″ / β 0.38″; the 179-syzygy fleet Δ-instrument improving;
 NASA centerlines mean <!--v:centerlinesMeanArcsec-->3.7<!--/v-->″ / max
 <!--v:centerlinesMaxArcsec-->8.2<!--/v-->″; audit verdicts 3/13/5/0/5;
-Babylon −135 BestGap <!--v:babylon135BestGapKm-->71<!--/v--> km
+Babylon −135 BestGap <!--v:babylon135BestGapKm-->69<!--/v--> km
 (doc 103). What remains is genuinely floor: the ~0.8″ λ post-census
 residual (sub-0.04″ deep dust + beyond-3-body), the doctrine-blocked
 ~5e-5 parameter class (the three biggest Meeus head amplitudes off by

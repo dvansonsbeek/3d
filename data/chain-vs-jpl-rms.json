@@ -9,161 +9,161 @@
     "mercury": {
       "buckets": {
         "<1600": {
-          "rmsDeg": 0.021639,
-          "rmsArcsec": 77.9,
+          "rmsDeg": 0.021501,
+          "rmsArcsec": 77.4,
           "n": 1
         },
         "1600-1699": {
-          "rmsDeg": 0.023308,
-          "rmsArcsec": 83.9,
+          "rmsDeg": 0.02328,
+          "rmsArcsec": 83.8,
           "n": 2510
         },
         "1700-1799": {
-          "rmsDeg": 0.016418,
+          "rmsDeg": 0.016428,
           "rmsArcsec": 59.1,
           "n": 2514
         },
         "1800-1899": {
-          "rmsDeg": 0.010035,
+          "rmsDeg": 0.010024,
           "rmsArcsec": 36.1,
           "n": 1263
         },
         "1900-1999": {
-          "rmsDeg": 0.004156,
-          "rmsArcsec": 15,
+          "rmsDeg": 0.00414,
+          "rmsArcsec": 14.9,
           "n": 1267
         },
         "2000-2099": {
-          "rmsDeg": 0.004413,
-          "rmsArcsec": 15.9,
+          "rmsDeg": 0.004266,
+          "rmsArcsec": 15.4,
           "n": 1379
         },
         "2100-2199": {
-          "rmsDeg": 0.010086,
-          "rmsArcsec": 36.3,
+          "rmsDeg": 0.009525,
+          "rmsArcsec": 34.3,
           "n": 1283
         },
         "2200-2299": {
-          "rmsDeg": 0.015396,
-          "rmsArcsec": 55.4,
+          "rmsDeg": 0.014294,
+          "rmsArcsec": 51.5,
           "n": 2501
         },
         "2300-2399": {
-          "rmsDeg": 0.02018,
-          "rmsArcsec": 72.6,
+          "rmsDeg": 0.018767,
+          "rmsArcsec": 67.6,
           "n": 2500
         }
       },
       "refWindow": "2000-2099",
-      "refRmsArcsec": 15.9
+      "refRmsArcsec": 15.4
     },
     "venus": {
       "buckets": {
         "<1600": {
-          "rmsDeg": 0.110005,
-          "rmsArcsec": 396,
+          "rmsDeg": 0.109985,
+          "rmsArcsec": 395.9,
           "n": 1
         },
         "1600-1699": {
-          "rmsDeg": 0.026786,
+          "rmsDeg": 0.026772,
           "rmsArcsec": 96.4,
           "n": 2501
         },
         "1700-1799": {
-          "rmsDeg": 0.01916,
+          "rmsDeg": 0.019165,
           "rmsArcsec": 69,
           "n": 2503
         },
         "1800-1899": {
-          "rmsDeg": 0.011943,
+          "rmsDeg": 0.011937,
           "rmsArcsec": 43,
           "n": 1252
         },
         "1900-1999": {
-          "rmsDeg": 0.006503,
+          "rmsDeg": 0.006497,
           "rmsArcsec": 23.4,
           "n": 1253
         },
         "2000-2099": {
-          "rmsDeg": 0.008563,
-          "rmsArcsec": 30.8,
+          "rmsDeg": 0.008503,
+          "rmsArcsec": 30.6,
           "n": 3234
         },
         "2100-2199": {
-          "rmsDeg": 0.018222,
-          "rmsArcsec": 65.6,
+          "rmsDeg": 0.017985,
+          "rmsArcsec": 64.7,
           "n": 3162
         },
         "2200-2299": {
-          "rmsDeg": 0.01811,
-          "rmsArcsec": 65.2,
+          "rmsDeg": 0.017636,
+          "rmsArcsec": 63.5,
           "n": 2507
         },
         "2300-2399": {
-          "rmsDeg": 0.024394,
-          "rmsArcsec": 87.8,
+          "rmsDeg": 0.023856,
+          "rmsArcsec": 85.9,
           "n": 2500
         }
       },
       "refWindow": "2000-2099",
-      "refRmsArcsec": 30.8
+      "refRmsArcsec": 30.6
     },
     "moon": {
       "buckets": {
         "1900-1999": {
-          "rmsDeg": 0.002574,
-          "rmsArcsec": 9.3,
+          "rmsDeg": 0.003208,
+          "rmsArcsec": 11.5,
           "n": 3
         },
         "2000-2099": {
-          "rmsDeg": 0.004309,
-          "rmsArcsec": 15.5,
+          "rmsDeg": 0.0045,
+          "rmsArcsec": 16.2,
           "n": 6264
         }
       },
       "refWindow": "2000-2099",
-      "refRmsArcsec": 15.5
+      "refRmsArcsec": 16.2
     },
     "mars": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.017787,
+          "rmsDeg": 0.017769,
           "rmsArcsec": 64,
           "n": 2458
         },
         "1700-1799": {
-          "rmsDeg": 0.014953,
+          "rmsDeg": 0.01495,
           "rmsArcsec": 53.8,
           "n": 2500
         },
         "1800-1899": {
-          "rmsDeg": 0.011487,
-          "rmsArcsec": 41.4,
+          "rmsDeg": 0.011483,
+          "rmsArcsec": 41.3,
           "n": 1251
         },
         "1900-1999": {
-          "rmsDeg": 0.010353,
+          "rmsDeg": 0.010352,
           "rmsArcsec": 37.3,
           "n": 1300
         },
         "2000-2099": {
-          "rmsDeg": 0.009972,
+          "rmsDeg": 0.00997,
           "rmsArcsec": 35.9,
           "n": 1409
         },
         "2100-2199": {
-          "rmsDeg": 0.010755,
-          "rmsArcsec": 38.7,
+          "rmsDeg": 0.010696,
+          "rmsArcsec": 38.5,
           "n": 1317
         },
         "2200-2299": {
-          "rmsDeg": 0.012576,
-          "rmsArcsec": 45.3,
+          "rmsDeg": 0.012374,
+          "rmsArcsec": 44.5,
           "n": 2501
         },
         "2300-2399": {
-          "rmsDeg": 0.014834,
-          "rmsArcsec": 53.4,
+          "rmsDeg": 0.014525,
+          "rmsArcsec": 52.3,
           "n": 2500
         }
       },
@@ -173,7 +173,7 @@
     "jupiter": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.003012,
+          "rmsDeg": 0.003002,
           "rmsArcsec": 10.8,
           "n": 2465
         },
@@ -183,7 +183,7 @@
           "n": 2505
         },
         "1800-1899": {
-          "rmsDeg": 0.002749,
+          "rmsDeg": 0.002748,
           "rmsArcsec": 9.9,
           "n": 1256
         },
@@ -193,12 +193,12 @@
           "n": 1262
         },
         "2000-2099": {
-          "rmsDeg": 0.002854,
+          "rmsDeg": 0.002857,
           "rmsArcsec": 10.3,
           "n": 2577
         },
         "2100-2199": {
-          "rmsDeg": 0.002952,
+          "rmsDeg": 0.00294,
           "rmsArcsec": 10.6,
           "n": 2495
         }
@@ -209,12 +209,12 @@
     "saturn": {
       "buckets": {
         "1700-1799": {
-          "rmsDeg": 0.008226,
+          "rmsDeg": 0.008231,
           "rmsArcsec": 29.6,
           "n": 1253
         },
         "1800-1899": {
-          "rmsDeg": 0.005896,
+          "rmsDeg": 0.005898,
           "rmsArcsec": 21.2,
           "n": 1257
         },
@@ -224,18 +224,18 @@
           "n": 1262
         },
         "2000-2099": {
-          "rmsDeg": 0.003721,
+          "rmsDeg": 0.003724,
           "rmsArcsec": 13.4,
           "n": 2571
         },
         "2100-2199": {
-          "rmsDeg": 0.005535,
-          "rmsArcsec": 19.9,
+          "rmsDeg": 0.005547,
+          "rmsArcsec": 20,
           "n": 2494
         },
         "2200-2299": {
-          "rmsDeg": 0.008231,
-          "rmsArcsec": 29.6,
+          "rmsDeg": 0.008257,
+          "rmsArcsec": 29.7,
           "n": 1257
         }
       },
@@ -245,18 +245,18 @@
     "uranus": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.004892,
+          "rmsDeg": 0.004897,
           "rmsArcsec": 17.6,
           "n": 2451
         },
         "1700-1799": {
-          "rmsDeg": 0.004969,
+          "rmsDeg": 0.004974,
           "rmsArcsec": 17.9,
           "n": 2502
         },
         "1800-1899": {
-          "rmsDeg": 0.005069,
-          "rmsArcsec": 18.2,
+          "rmsDeg": 0.005071,
+          "rmsArcsec": 18.3,
           "n": 1250
         },
         "1900-1999": {
@@ -270,12 +270,12 @@
           "n": 1359
         },
         "2100-2199": {
-          "rmsDeg": 0.003387,
+          "rmsDeg": 0.003386,
           "rmsArcsec": 12.2,
           "n": 1270
         },
         "2200-2299": {
-          "rmsDeg": 0.005901,
+          "rmsDeg": 0.005897,
           "rmsArcsec": 21.2,
           "n": 2501
         },
@@ -291,7 +291,7 @@
     "neptune": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.003061,
+          "rmsDeg": 0.003065,
           "rmsArcsec": 11,
           "n": 2452
         },
@@ -321,12 +321,12 @@
           "n": 1271
         },
         "2200-2299": {
-          "rmsDeg": 0.002774,
+          "rmsDeg": 0.002775,
           "rmsArcsec": 10,
           "n": 2501
         },
         "2300-2399": {
-          "rmsDeg": 0.00266,
+          "rmsDeg": 0.002666,
           "rmsArcsec": 9.6,
           "n": 2500
         }
@@ -337,11 +337,12 @@
   },
   "inputs": {
     "generator": "node tools/verify/measure-rms-by-epoch.js --write",
+    "runtime_sec": 31,
     "files": {
       "data/jpl-cache.json": "sha256-content:88bbe51a89636e85188bb678507aca429bd1af0cb75f40e01be7989940a721a2",
       "packages/physics/src/planets/chain-artifact.js": "sha256-tokens:21459aad95e9b46af13fb77ee5cade3b63d68ba49ac579435965518e768a5610",
       "packages/physics/src/planets/keplerian-chain.cjs": "sha256-tokens:452c07a901b784415811ac020713cdcc68cde9f5049a0571a7349c4e66b72442",
-      "tools/lib/scene-graph.js": "sha256-tokens:8da4763e9c27ff0f931bcd20f8ab51486198222ba54f4a4ccb6ac0aa27c2e4a0",
+      "tools/lib/scene-graph.js": "sha256-tokens:a96a6733118679c02ecec1ca68041677ff74d67fe6cd16a5c0772242059aba3d",
       "tools/verify/measure-rms-by-epoch.js": "sha256-tokens:1505372d5eba8c55cbd9259c158dbdfa50d39b4d029f72dc2ad3153d34685394"
     }
   }

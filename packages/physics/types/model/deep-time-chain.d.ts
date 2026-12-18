@@ -8,6 +8,9 @@ export function assembleDeepTimeChain(ctx: import("./derived-constants.js").Ctx)
         j2RatioRateAt: (year: number) => number;
         loadMetresAt: (year: number) => number;
         forecastPermilAt: (year: number) => number;
+        forecastLoadMetresRelJ2000At: (year: number) => number;
+        forecastInceptionKyrAhead: number | null;
+        forecastRegimeAt: (year: number) => string;
         forecastScenarioId: string;
         scenarioIds: string[];
         bandEdgeScenarioIds: string[];
@@ -98,6 +101,9 @@ export function assembleDeepTimeChain(ctx: import("./derived-constants.js").Ctx)
             j2RatioRateAt: (year: number) => number;
             loadMetresAt: (year: number) => number;
             forecastPermilAt: (year: number) => number;
+            forecastLoadMetresRelJ2000At: (year: number) => number;
+            forecastInceptionKyrAhead: number | null;
+            forecastRegimeAt: (year: number) => string;
             forecastScenarioId: string;
             scenarioIds: string[];
             bandEdgeScenarioIds: string[];

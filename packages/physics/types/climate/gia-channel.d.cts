@@ -5,7 +5,7 @@
  *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
  *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
  *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any } },
- *   iceResponse: { lagKyr: number, co2RelaxationKyr: number, intercept: number, b_e: number, b_epsDeg: number, b_eSinPeri: number, c_lnCo2: number, co2RefPpm: number },
+ *   iceThreshold: import('./ice-threshold-model.cjs').IceThresholdParams & { seaLevelInterceptM: number, seaLevelPerUnitM: number, stateJ2000: { regime: 'i'|'g'|'G', v: number } },
  *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
  *   iceMeanP2?: number, forecastScenarioId?: string,
  * }} cfg — iceMeanP2 overrides the input's central geometry (the band's edges, for the gate); forecastScenarioId the drawn one by default
@@ -63,15 +63,13 @@ export function createGiaChannel(cfg: {
             scenarios: any;
         };
     };
-    iceResponse: {
-        lagKyr: number;
-        co2RelaxationKyr: number;
-        intercept: number;
-        b_e: number;
-        b_epsDeg: number;
-        b_eSinPeri: number;
-        c_lnCo2: number;
-        co2RefPpm: number;
+    iceThreshold: import("./ice-threshold-model.cjs").IceThresholdParams & {
+        seaLevelInterceptM: number;
+        seaLevelPerUnitM: number;
+        stateJ2000: {
+            regime: "i" | "g" | "G";
+            v: number;
+        };
     };
     j2J2000: number;
     alphaJ2000: number;
@@ -89,8 +87,14 @@ export function createGiaChannel(cfg: {
     j2RatioRateAt: (year: number) => number;
     /** the ice load relative to the present plateau, metres of sea-level equivalent. @param {number} year */
     loadMetresAt: (year: number) => number;
-    /** the fitted ice response under the drawn scenario, ‰ (the fit artifact's forward, the same evaluator). @param {number} year */
+    /** the threshold forecast under the drawn scenario in the record's ‰ (the sea level through the record's own m/‰ line). @param {number} year */
     forecastPermilAt: (year: number) => number;
+    /** the threshold forecast's ice above its J2000 state, metres of sea-level equivalent — the fit artifact's forward table. @param {number} year */
+    forecastLoadMetresRelJ2000At: (year: number) => number;
+    /** the first glacial inception ahead under the drawn scenario, kyr ahead of J2000 (null inside the reach: none) */
+    forecastInceptionKyrAhead: number | null;
+    /** the forecast's regime of date under the drawn scenario. @param {number} year */
+    forecastRegimeAt: (year: number) => string;
     forecastScenarioId: string;
     scenarioIds: string[];
     bandEdgeScenarioIds: string[];

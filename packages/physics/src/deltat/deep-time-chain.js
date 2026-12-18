@@ -174,8 +174,8 @@ export function createDeepTimeChain(deps) {
 
   // ── α(t) and J₂(t): the GIA channel from LOAD PHYSICS (plan 69), the memo and the α pin ──
   // ONE home climate/gia-channel.cjs: the two-mode degree-2 response of the solid Earth to the ice load — the
-  // sea-level stack and LR04 behind J2000 (the cited inventory's baseline beyond the record), the fitted ice
-  // response on the model's own forward forcing under the DRAWN CO₂ scenario ahead — on the cited Love numbers
+  // sea-level stack and LR04 behind J2000 (the cited inventory's baseline beyond the record), the ice threshold
+  // model (Paillard 1998) on the model's own forward forcing under the DRAWN CO₂ scenario ahead — on the cited Love numbers
   // and geometry (gia-load-physics.json), the slow mode SOLVED at construction on the cited glacial-peak
   // amplitude and the GIA-only present rate, α from J₂ by the degree-2 identity. Every twin reads this chain.
   const alphaGia = createGiaChannel({
@@ -184,7 +184,7 @@ export function createDeepTimeChain(deps) {
     iceInventory: C.deepTime.iceInventory,
     iceLoad: ICE_LOAD_ARTIFACT,
     forecast: FORECAST_ARTIFACT,
-    iceResponse: F.ICE_RESPONSE,
+    iceThreshold: F.ICE_THRESHOLD,
     j2J2000: C.physicalConstants.earthJ2,
     alphaJ2000: earthMoiFactorJ2000,
     earthMassKg: EPOCH_PARAMS.earthMassKg,

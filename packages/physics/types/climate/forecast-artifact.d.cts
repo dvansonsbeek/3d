@@ -10,6 +10,7 @@ export const FORECAST_ARTIFACT: Readonly<{
         e: number[];
         eps_deg: number[];
         e_sin_peri: number[];
+        smx65_wm2: number[];
     };
     co2: {
         epica: {
@@ -58,4 +59,4 @@ export const FORECAST_ARTIFACT: Readonly<{
         };
     };
 }>;
-export const FORECAST_ARTIFACT_HASH: "a75a5ed06a993b61";
+export const FORECAST_ARTIFACT_HASH: "fb0235df88774f9a";

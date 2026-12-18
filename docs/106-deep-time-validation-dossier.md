@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
 modelVersion: v28.0
-coefficients: sha256:f7276e1043607bcb
+coefficients: sha256:4dca89cd1a666201
 status: current
 ---
 
@@ -112,7 +112,7 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
 ## C. Historical era — gate- and artifact-backed
 
 - **Babylonian eclipse case study (−135)** — the model places the
-  totality path <!--v:babylon135BestGapKm-->71<!--/v--> km from Babylon at
+  totality path <!--v:babylon135BestGapKm-->69<!--/v--> km from Babylon at
   ΔUT <!--v:babylon135BestDeltaUT-->−0h47<!--/v--> (model
   <!--v:babylon135FrameworkUT-->06:10<!--/v--> vs documented
   <!--v:babylon135DocumentedUT-->06:14<!--/v-->):
@@ -140,7 +140,7 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   sky both place it — doc 102); the −746 Feb 6 Babylonian partial (magnitude
   <!--v:lunarBabylon746MagnitudeUmbral-->0.926<!--/v--> vs canon
   <!--v:lunarBabylon746CanonMagnitudeUmbral-->0.920<!--/v-->, visible from
-  Babylon at <!--v:lunarBabylon746AltitudeDeg-->32.1<!--/v-->°); the
+  Babylon at <!--v:lunarBabylon746AltitudeDeg-->32.0<!--/v-->°); the
   <!--v:lunarDtBandsN-->267<!--/v--> raw Stephenson-2016 timing reductions
   (model ΔT mean abs <!--v:lunarDtBandsFrameworkMeanAbsSeconds-->1,245<!--/v--> s —
   statistically identical to Stephenson's own fitted spline at
@@ -150,13 +150,13 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   contained; the −135 Babylon totality window
   [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->,
   <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s contains the
-  model's <!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,832<!--/v--> s);
+  model's <!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,828<!--/v--> s);
   and the measured framework-vs-ELP lunar-theory drift
   (Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy²) with the
   PRE-REGISTERED re-reduction prediction pinned before the contact-time
   machinery existed — and now MEASURED against it: the Phase C
   differential re-reduction (<!--v:lunarPhaseCIdentified-->70<!--/v-->/<!--v:lunarPhaseCTotal-->75<!--/v--> Babylonian observations identified)
-  is statistically consistent with the pinned column, χ² = <!--v:lunarPhaseCChi2-->7.5<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v-->
+  is statistically consistent with the pinned column, χ² = <!--v:lunarPhaseCChi2-->7.3<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v-->
   centuries under the E5 basis — the dLOD/dt stack survives its
   falsification test — [doc 102 §Phase C verdict](102-gia-alpha-lunar-validation.md).
 - **The certified Sun** — the eclipse chain's Sun is assembled from the
@@ -165,9 +165,9 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   ϖ(t) (the banked N-body series), and the derived planetary completion
   (the Sun's long inequalities from the model's own engine), shared by
   all three runtimes. Against JPL Horizons over ±3000 yr it reads
-  <!--v:sunVsHorizonsMeanArcsec-->−1.34<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->4.82<!--/v-->″ sd
+  <!--v:sunVsHorizonsMeanArcsec-->−1.40<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->4.84<!--/v-->″ sd
   (modern sd <!--v:sunVsHorizonsModernSdArcsec-->0.71<!--/v-->″); the Babylon −135 umbra
-  track sits <!--v:babylon135BestGapKm-->71<!--/v--> km from the documented
+  track sits <!--v:babylon135BestGapKm-->69<!--/v--> km from the documented
   station — [doc 103](103-babylon-eclipse-bce135.md).
 
 ## D. The honesty ledger — what does NOT validate, asserted anyway

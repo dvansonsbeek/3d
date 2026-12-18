@@ -243,7 +243,7 @@ const tropicalCenturyDays = 100 * meanSolarYearDays;
 // Unification: the Sun node's EoC eccentricity is HALF the one law's e(t) (the
 // geometric offset −e(t)·û(ϖ), animated every frame, supplies the other half);
 // this const is its J2000 value — the scene overrides it per frame.
-const eocEccentricity = ASTRO_REFERENCE.earthEccentricityJ2000 / 2;
+const sunNodeEocEccentricityJ2000 = ASTRO_REFERENCE.earthEccentricityJ2000 / 2;
 
 // ═══════════════════════════════════════════════════════════════════════════
 // 7. MOON DERIVED CYCLES
@@ -516,7 +516,7 @@ module.exports = {
   j2000JD,
   julianCenturyDays,
   tropicalCenturyDays,
-  eocEccentricity,
+  sunNodeEocEccentricityJ2000,
 
   // Moon derived
   moonSiderealMonth,

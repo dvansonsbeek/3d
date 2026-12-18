@@ -778,7 +778,7 @@ const MEAN_LOD_SEC = MEAN_SIDEREAL_YEAR_SEC / meansiderealyearlengthinDays_kinem
 // Unification: the Sun node's EoC eccentricity is HALF the one law's e(t) (the
 // geometric offset −e(t)·û(ϖ), animated every frame in moveModel, supplies the
 // other half); this const is its J2000 value — moveModel overrides it per frame.
-const eocEccentricity = K.earthOrbital.earthEccentricityJ2000 / 2;
+const sunNodeEocEccentricityJ2000 = K.earthOrbital.earthEccentricityJ2000 / 2;
 
 
 // Deep-time mode helpers. When DEEP_TIME_MODE_ENABLED is OFF (production parity),
@@ -5773,7 +5773,7 @@ const sun = {
   orbitCenterc: 0,
   orbitTilta: 0,
   orbitTiltb: 0,
-  eccentricity: eocEccentricity,
+  eccentricity: sunNodeEocEccentricityJ2000,
   _eccentricityKey: 'eccentricityEarth',
   _eocDerived: true,  // Sun EoC = e_dynamic - e_base/2
   perihelionPhaseJ2000: -2 * Math.PI * (startmodelJD - ASTRO_REFERENCE.perihelionPassageJ2000_JD) / meansolaryearlengthinDays,
@@ -11765,6 +11765,7 @@ let cfmLayerVisibility = {
   data:  true,   // the proxy record under the formula (off = the formula alone)
   total: true,
   l1:    true,
+  threshold: true,   // the ice threshold forecast and its hindcast (the future tab only; plan 70)
 };
 
 // Per-tab → regime + proxy mapping
@@ -11845,6 +11846,45 @@ async function loadEpicaData() {
   if (cfmEpicaData) return cfmEpicaData;
   cfmEpicaData = await fetchRepoJson('public/input/epica-co2-data.json');
   return cfmEpicaData;
+}
+
+// The ice threshold forecast (plan 70): the GIA channel's ice AHEAD of J2000 — Paillard's (1998) three-regime
+// model on the model's own insolation of date, per CO₂ scenario — and its hindcast behind today, from the fit
+// record and its hindcast file (the build copies both: tools/copy-refdata.mjs). Drawn on the future tab in the
+// record's ‰ through the channel's own m/‰ line, so the curve sits on LR04's axis.
+let cfmIceThresholdFit = null;        // data/ice-threshold-fit.json
+let cfmIceThresholdHindcast = null;   // data/ice-threshold-hindcast.json
+async function loadIceThresholdData() {
+  if (cfmIceThresholdFit && cfmIceThresholdHindcast) return;
+  [cfmIceThresholdFit, cfmIceThresholdHindcast] = await Promise.all([fetchRepoJson('data/ice-threshold-fit.json'), fetchRepoJson('data/ice-threshold-hindcast.json')]);
+}
+/** The threshold series on a window (kyr BP, negative ahead), in LR04 ‰: the drawn scenario's forecast, the band
+ *  across every scenario, the hindcast behind today and the drawn scenario's regime switches — ONE builder for the
+ *  modal chart and the paper export. Null until both files are loaded. */
+function cfmThresholdSeries(t_lo, t_hi) {
+  if (!cfmIceThresholdFit || !cfmIceThresholdHindcast) return null;
+  const g = _alphaGia();
+  const { lineInterceptMetres: b0, metresPerPermil: mpp } = g.solved;
+  const permilOfSeaLevel = (sl) => (-sl - b0) / mpp;   // the channel's own line: ice above present = −SL, ‰ = (ice − b0)/mpp
+  const fit = cfmIceThresholdFit, hind = cfmIceThresholdHindcast;
+  const drawnId = g.forecastScenarioId;
+  const drawn = fit.forward[drawnId];
+  const ids = Object.keys(fit.forward);
+  const fwdT = [], fwdV = [], bandLo = [], bandHi = [];
+  const kmax = Math.min(drawn.kyrAhead.length - 1, Math.max(0, -t_lo));
+  for (let k = 0; k <= kmax; k++) {
+    fwdT.push(-k);
+    fwdV.push(permilOfSeaLevel(drawn.seaLevelM[k]));
+    let lo = Infinity, hi = -Infinity;
+    for (const id of ids) { const v = permilOfSeaLevel(fit.forward[id].seaLevelM[k]); if (v < lo) lo = v; if (v > hi) hi = v; }
+    bandLo.push(lo); bandHi.push(hi);
+  }
+  const hT = [], hV = [];
+  for (let i = 0; i < hind.kyrBP.length; i++) if (hind.kyrBP[i] <= t_hi) { hT.push(hind.kyrBP[i]); hV.push(permilOfSeaLevel(hind.seaLevelM[i])); }
+  const markers = drawn.transitions
+    .filter((x) => x.kyrAhead <= kmax && (x.to === 'g' || x.to === 'i'))
+    .map((x) => ({ t: -x.kyrAhead, kyrAhead: x.kyrAhead, kind: x.to === 'g' ? 'inception' : 'termination', label: `${x.to === 'g' ? 'Inception' : 'Termination'} +${x.kyrAhead} kyr` }));
+  return { drawnId, scenarioIds: ids, forward: { t: fwdT, v: fwdV }, band: { t: fwdT, lo: bandLo, hi: bandHi }, hindcast: { t: hT, v: hV }, markers, inceptionKyrAhead: g.forecastInceptionKyrAhead };
 }
 
 async function loadCenco2pipData() {
@@ -12011,6 +12051,8 @@ function cfmRenderChart(tabKey) {
     l1V.push(evalAt(t, 'l1'));
     l3V.push(evalAt(t, 'l3'));
   }
+  // the ice threshold forecast and its hindcast (the future tab; plan 70) — ONE builder with the paper export
+  const thr = (tabKey === 'future' && cfmLayerVisibility.threshold) ? cfmThresholdSeries(t_lo, t_hi) : null;
 
   // Chart dimensions
   const W = 980, H = 380;
@@ -12024,7 +12066,7 @@ function cfmRenderChart(tabKey) {
   // y-range: locked to data + Total so the scale doesn't jump when the L1
   // toggle is flipped. The L1 line stays inside this range because it only
   // differs from Total by the L3 steps — small relative to the data + Total spread.
-  const allV = [...dV, ...totalV];
+  const allV = [...dV, ...totalV, ...(thr ? [...thr.forward.v, ...thr.band.lo, ...thr.band.hi, ...thr.hindcast.v] : [])];
   const finiteV = allV.filter(v => Number.isFinite(v));
   const ymin = finiteV.length ? Math.min(...finiteV) : -1;
   const ymax = finiteV.length ? Math.max(...finiteV) : 1;
@@ -12178,11 +12220,9 @@ function cfmRenderChart(tabKey) {
   // interglacial = δ¹⁸O trough (warm, labeled near the top). Labels of one
   // kind stagger into rows (cfmLabelRows) so neighbours stay readable.
   let futureMarkers = '';
-  let futureNextMarkers = null;
   if (tabKey === 'future') {
     const fwd = computeClimateForwardExtrema(CLIMATE_FORMULA_COEFFS);
     const adYearOf = (m) => Math.round((2000 + m.kyrFromNow * 1000) / 500) * 500;
-    futureNextMarkers = { glacialAD: adYearOf(fwd.glacials[0]), interglacialAD: adYearOf(fwd.interglacials[0]) };
     const plotBot = margin.top + plotH;
     const LABEL_W = 110, ROW_STEP = 22;   // two 8/7-px text lines per marker
     for (const [kind, markers] of [['glacial', fwd.glacials], ['interglacial', fwd.interglacials]]) {
@@ -12212,7 +12252,7 @@ function cfmRenderChart(tabKey) {
 
   // Future-projection note (future tab only)
   const futureNote = showFuture
-    ? `<div class="cfm-future-note"><b>Orbital-only projection.</b> Natural orbital + carbon-cycle + boundary terms only; no anthropogenic CO₂ forcing. Glacial / interglacial markers auto-detected from the curve.<br/>Under natural forcing the next marked interglacial peak falls at ~${futureNextMarkers.interglacialAD.toLocaleString('en-US')} AD and the next glacial maximum at ~${futureNextMarkers.glacialAD.toLocaleString('en-US')} AD. Whether anthropogenic CO₂ alters this depends on CO₂'s causal role in glacial cycles — itself contested. If CO₂ drives temperature (<a href="https://www.nature.com/articles/nature16494" target="_blank" rel="noopener">Ganopolski et al. 2016</a>), present cumulative emissions delay inception by ~50,000 yr (high-emission scenarios ~100,000 yr). If CO₂ lags as a feedback (ice-core record, <a href="https://www.science.org/doi/10.1126/science.1078758" target="_blank" rel="noopener">Caillon et al. 2003</a>), the orbital projection largely holds. Honest scope: post-MPT regime continues.</div>`
+    ? `<div class="cfm-future-note"><b>Two lines ahead of today.</b> The formula's extrapolation (white, red) continues the post-MPT line set — a description of the record with no out-of-sample skill (T7, doc 92), kept as the orbital reference; its markers are the registry's. The teal line is the model's forecast: <a href="https://doi.org/10.1038/34891" target="_blank" rel="noopener">Paillard's (1998)</a> three-regime threshold model on the model's own summer-maximum insolation at 65° N, run from the state its hindcast (dashed, against LR04) leaves at J2000, the inception threshold lowered by the cited CO₂ rule (<a href="https://doi.org/10.5194/cp-20-1349-2024" target="_blank" rel="noopener">Talento, Willeit &amp; Ganopolski 2024</a>) under the drawn scenario; the band spans every scenario from natural CO₂ to 5000 Gt C. ${thr ? `Under the drawn scenario the next inception falls ${thr.inceptionKyrAhead === null ? 'beyond the window' : `+${thr.inceptionKyrAhead} kyr ahead`}; the natural one near +50 kyr (the cited model years 50 and, for 1000 Gt C, 130).` : ''} Not in the forecast: the anthropogenic melt of the next millennia — CO₂ enters the threshold only; the ice behind today is the record, read through the GIA channel.</div>`
     : '';
 
   // R² breakdown table. Tabs that use a stitched fit (full / postMPText /
@@ -12357,6 +12397,7 @@ function cfmRenderChart(tabKey) {
   if (cfmLayerVisibility.data)  legendItems.push({ color: '#8cb4ff', label: proxyLabel, kind: 'data' });
   if (cfmLayerVisibility.total) legendItems.push({ color: '#ffffff', label: 'Total (L1+L3)', kind: 'total' });
   if (cfmLayerVisibility.l1)    legendItems.push({ color: '#ffe066', label: 'L1 alone (orbital)', kind: 'l1' });
+  if (thr) legendItems.push({ color: '#2dd4bf', label: `Ice threshold forecast (Paillard 1998; ${thr.drawnId.replace('anthropogenic-', '')}) — band: all ${thr.scenarioIds.length} CO₂ scenarios; dashed: the hindcast`, kind: 'threshold' });
   const legendHtml = `
     <div class="cfm-legend">
       ${legendItems.map(item => {
@@ -12374,6 +12415,24 @@ function cfmRenderChart(tabKey) {
   let layerPaths = '';
   if (cfmLayerVisibility.l1) layerPaths += `<path d="${l1Path}" fill="none" stroke="#ff5252" stroke-width="1.2" opacity="0.85"/>`;
   if (cfmLayerVisibility.total) layerPaths += `<path d="${totalPath}" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.95"/>`;
+  // the ice threshold forecast (plan 70): the scenario band, the hindcast behind today (dashed), the drawn scenario ahead (solid), its switches
+  let thrMarkers = '';
+  if (thr) {
+    const bandT = thr.band.t;
+    let band = '';
+    for (let i = 0; i < bandT.length; i++) band += (i ? 'L' : 'M') + sx(bandT[i]).toFixed(1) + ',' + sy(thr.band.lo[i]).toFixed(1) + ' ';
+    for (let i = bandT.length - 1; i >= 0; i--) band += 'L' + sx(bandT[i]).toFixed(1) + ',' + sy(thr.band.hi[i]).toFixed(1) + ' ';
+    layerPaths += `<path d="${band}Z" fill="rgba(45,212,191,0.14)" stroke="none"/>`;
+    layerPaths += `<path d="${buildPath(thr.hindcast.t, thr.hindcast.v)}" fill="none" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.9"/>`;
+    layerPaths += `<path d="${buildPath(thr.forward.t, thr.forward.v)}" fill="none" stroke="#2dd4bf" stroke-width="1.6" opacity="0.95"/>`;
+    const plotBot = margin.top + plotH;
+    const rows = cfmLabelRows(thr.markers.map(m => sx(m.t)), 96);
+    thr.markers.forEach((m, i) => {
+      const xe = sx(m.t), off = rows[i] * 11, inc = m.kind === 'inception';
+      thrMarkers += `<line x1="${xe.toFixed(1)}" y1="${(plotBot - 40 - off).toFixed(1)}" x2="${xe.toFixed(1)}" y2="${plotBot.toFixed(1)}" stroke="#2dd4bf" stroke-width="0.7" opacity="${inc ? 0.9 : 0.5}" stroke-dasharray="${inc ? '' : '2,2'}"/>` +
+                    `<text x="${xe.toFixed(1)}" y="${(plotBot - 43 - off).toFixed(1)}" text-anchor="middle" font-size="8" font-family="Inter,system-ui,sans-serif" fill="#2dd4bf" opacity="${inc ? 1 : 0.7}">${m.label}</text>`;
+    });
+  }
 
   // Per-tab info note (neutral styling). Short, says what you're looking at.
   const tabNotes = {
@@ -12401,6 +12460,7 @@ function cfmRenderChart(tabKey) {
       ${eventMarkers}
       ${transitionMarkers}
       ${futureMarkers}
+      ${thrMarkers}
       ${cfmLayerVisibility.data ? `<path d="${dataPath}" fill="none" stroke="#8cb4ff" stroke-width="1.3" opacity="0.95"/>` : ''}
       ${layerPaths}
     </svg>
@@ -12490,6 +12550,8 @@ function cfmRenderPaperChart(tabKey, opts) {
     totalV.push(evalAt(t, 'all'));
     l1V.push(evalAt(t, 'l1'));
   }
+  // the ice threshold forecast and its hindcast (the future tab; plan 70) — the same builder as the modal chart
+  const thr = (tabKey === 'future' && layers.includes('threshold')) ? cfmThresholdSeries(t_lo, t_hi) : null;
 
   // The standard export page: title + legend rows above a 370-px plot,
   // the credit strip under the axis label (the R² caption reads in the panel)
@@ -12497,6 +12559,7 @@ function cfmRenderPaperChart(tabKey, opts) {
   if (includeData)              legendItems.push({ name: proxyLabel,                    color: '#1f2937' });
   if (layers.includes('total')) legendItems.push({ name: 'Total formula (L1+L3)',       color: '#dc2626', bold: true });
   if (layers.includes('l1'))    legendItems.push({ name: 'L1 only (orbital lines)',     color: '#b45309' });
+  if (thr)                      legendItems.push({ name: `Ice threshold forecast (Paillard 1998; ${thr.drawnId.replace('anthropogenic-', '')}) — band: all CO₂ scenarios; dashed: the hindcast`, color: '#0f766e' });
   const W = 1000;
   const head = chartExportHeader(title, legendItems, W);
   const PAD = { l: 80, r: 30, t: head.bottom + 14, b: 70 };
@@ -12509,6 +12572,7 @@ function cfmRenderPaperChart(tabKey, opts) {
   if (includeData) allV.push(...dV);
   if (layers.includes('total')) allV.push(...totalV);
   if (layers.includes('l1'))    allV.push(...l1V);
+  if (thr) allV.push(...thr.forward.v, ...thr.band.lo, ...thr.band.hi, ...thr.hindcast.v);
   const finiteV = allV.filter(v => Number.isFinite(v));
   const ymin = finiteV.length ? Math.min(...finiteV) : -1;
   const ymax = finiteV.length ? Math.max(...finiteV) : 1;
@@ -12681,6 +12745,23 @@ function cfmRenderPaperChart(tabKey, opts) {
   if (layers.includes('total')) {
     curvePaths += `<path d="${buildPath(fT, totalV)}" fill="none" stroke="${colors.total}" stroke-width="2.2" clip-path="url(#cfm-paper-clip)"/>`;
   }
+  // the ice threshold forecast (plan 70): the scenario band, the hindcast (dashed), the drawn scenario (solid), its switches
+  if (thr) {
+    const teal = '#0f766e';
+    let band = '';
+    for (let i = 0; i < thr.band.t.length; i++) band += (i ? ' L' : 'M') + sx(thr.band.t[i]).toFixed(1) + ',' + sy(thr.band.lo[i]).toFixed(1);
+    for (let i = thr.band.t.length - 1; i >= 0; i--) band += ' L' + sx(thr.band.t[i]).toFixed(1) + ',' + sy(thr.band.hi[i]).toFixed(1);
+    curvePaths += `<path d="${band} Z" fill="rgba(15,118,110,0.12)" stroke="none" clip-path="url(#cfm-paper-clip)"/>`;
+    curvePaths += `<path d="${buildPath(thr.hindcast.t, thr.hindcast.v)}" fill="none" stroke="${teal}" stroke-width="1.4" stroke-dasharray="5,3" clip-path="url(#cfm-paper-clip)"/>`;
+    curvePaths += `<path d="${buildPath(thr.forward.t, thr.forward.v)}" fill="none" stroke="${teal}" stroke-width="2" clip-path="url(#cfm-paper-clip)"/>`;
+    const plotBot = H - PAD.b;
+    const rows = cfmLabelRows(thr.markers.map(m => sx(m.t)), 100);
+    thr.markers.forEach((m, i) => {
+      const xe = sx(m.t).toFixed(1), off = rows[i] * 11, inc = m.kind === 'inception';
+      futureMarkers += `<line x1="${xe}" y1="${plotBot - 44 - off}" x2="${xe}" y2="${plotBot}" stroke="${teal}" stroke-width="0.8" opacity="${inc ? 0.9 : 0.5}"${inc ? '' : ' stroke-dasharray="2,2"'}/>` +
+                       `<text x="${xe}" y="${plotBot - 47 - off}" text-anchor="middle" font-size="9" font-family="Inter,Helvetica,Arial,sans-serif" fill="${teal}" font-weight="${inc ? 600 : 400}">${m.label}</text>`;
+    });
+  }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
@@ -12732,6 +12813,7 @@ async function createClimateFormulaPanel() {
   if (cfmSelectedTab === 'cenogrid')  await loadCenogridData();
   if (cfmSelectedTab === 'epica')     await loadEpicaData();
   if (cfmSelectedTab === 'cenco2pip') await loadCenco2pipData();
+  if (cfmSelectedTab === 'future')    await loadIceThresholdData();
 
   const panel = document.createElement('div');
   panel.id = 'climateFormulaPanel';
@@ -12782,6 +12864,7 @@ Fitted via sequential ridge regression — see doc 92 §9.
 Description, not prediction (T7, doc 92 §2): the per-line amplitudes AND phases are fitted inside each regime window, so the per-regime R² shown here describes the record; fitted on one half of a window the same lines have no skill on the other half. The model's own e(t), ε(t), e·sin ϖ(t) with one coefficient each and a ~6-kyr climate lag keep about half the in-window R² out of sample (post-MPT, iNHG–MPT) — the transferable part; the 100-kyr band is what the fitted lines describe and the linear response cannot generate.
 
 Note: L1 and Total each carry the baseline once — they do NOT visually sum. Read per-layer variance contributions from the R² panel below."><input type="checkbox" data-layer="l1" ${cfmLayerVisibility.l1 ? 'checked' : ''}/><span class="cfm-swatch cfm-swatch-l1"></span>L1 alone</label>
+      <label class="cfm-layer-check" title="The future tab only: the model's ice forecast — Paillard's (1998) three-regime threshold model on the model's own summer-maximum insolation at 65° N, the inception threshold shifted by the cited CO₂ rule under the drawn scenario (solid), the band across every CO₂ scenario, and the hindcast behind today (dashed) against LR04. The GIA channel runs this forecast; the formula's extrapolation stays as the orbital reference."><input type="checkbox" data-layer="threshold" ${cfmLayerVisibility.threshold ? 'checked' : ''}/><span class="cfm-swatch cfm-swatch-threshold"></span>Ice forecast</label>
     </div>
   `;
 
@@ -12836,6 +12919,10 @@ Note: L1 and Total each carry the baseline once — they do NOT visually sum. Re
         contentEl.innerHTML = '<div style="padding:40px;text-align:center;color:#888">Loading CenCO2PIP data…</div>';
         await loadCenco2pipData();
       }
+      if (cfmSelectedTab === 'future' && !(cfmIceThresholdFit && cfmIceThresholdHindcast)) {
+        contentEl.innerHTML = '<div style="padding:40px;text-align:center;color:#888">Loading the ice threshold forecast…</div>';
+        await loadIceThresholdData();
+      }
       rerender();
     });
   });
@@ -12861,7 +12948,7 @@ Note: L1 and Total each carry the baseline once — they do NOT visually sum. Re
   const exportBtn = panel.querySelector('[data-cfm-export]');
   if (exportBtn) exportBtn.addEventListener('click', () => exportCfmPaper({
     includeData: cfmLayerVisibility.data,
-    layers: ['total', 'l1'].filter((k) => cfmLayerVisibility[k]),
+    layers: ['total', 'l1', 'threshold'].filter((k) => cfmLayerVisibility[k]),
   }));
 
   document.body.appendChild(panel);
@@ -16321,7 +16408,7 @@ const VFP_CATEGORIES = [
     id: 'solar-day', group: 'Earth clock', label: 'Solar Day Length', unit: ' s', precision: 6,
     defaultRef: 'Bills & Ray (1999)',   // the external witness; the long-term mean is the model's own line
     frame: 'Mean solar day (SI seconds), of date',
-    reading: 'The model’s mean solar day of date from its day-length stack: the tidal secular lengthening, the nodal-period term and the fitted cycle stack; the long-term mean is that stack without its cycles, and Bills & Ray (1999) the constant tidal rate of the lunar-laser and eclipse era.',
+    reading: 'The model’s mean solar day of date from its day-length stack: the tidal secular lengthening, the nodal-period term and the fitted cycle stack; the long-term mean is that stack without its cycles, and Bills & Ray (1999) the constant net rate of the eclipse and lunar-laser era (720 BC → 2000 AD), dotted beyond it: outside that era the day carries the glacial cycle’s load, which a constant rate never had.',
     yLabel: 'seconds',
     residualLabel: 'milliseconds', residualScale: 1000,
     paperTitle: 'Solar Day Length Comparison',
@@ -16339,7 +16426,8 @@ const VFP_CATEGORIES = [
     // _vfpSolarDaySecondsOfDate (the Sidereal & Stellar Day panel's day).
     model: { name: 'This model', color: '#f0b040', fn: _vfpSolarDaySecondsOfDate },
     references: [
-      { name: 'Bills & Ray (1999)', color: '#4fc3f7', fn: solarDayPeters, sourceUrl: 'https://doi.org/10.1029/1999GL008348' },
+      // the era the constant rate describes (the eclipse and lunar-laser era): dotted beyond it, no rms outside it
+      { name: 'Bills & Ray (1999)', color: '#4fc3f7', fn: solarDayPeters, validYears: [-720, 2000], sourceUrl: 'https://doi.org/10.1029/1999GL008348' },
       // Layer 1 (Tidal Mean) + the ecliptic term: α held at LONG-TERM (glacial-cycle)
       // MEAN value — the GIA channel's mean over the last 3 Myr (its 3-Myr mean is
       // below today's: the Earth is on average less oblate than at J2000, where the
@@ -37358,10 +37446,17 @@ function makeRealisticEarth(pd){
             return { lat: Math.asin(Math.max(-1, Math.min(1, l.y / r))) / DEG2RAD, lon: Math.atan2(l.z, -l.x) / DEG2RAD };
           };
           const md = _udcMoonGeo.dot(_udcAxisDir), disc = md * md - _udcMoonGeo.lengthSq() + radius * radius;
-          const pierce = disc >= 0 ? _udcPierce.copy(_udcMoonGeo).addScaledVector(_udcAxisDir, -md - Math.sqrt(disc)) : null;
+          // the axis's near piercing when it meets the globe (a central eclipse); when it misses (a partial, γ > 1 —
+          // the genesis eclipse since plan 70's model moved the edge's syzygy) the closest approach projected
+          // radially onto the globe, the SAME definition the tier's ground point carries there (doc 111 §1.34: a
+          // projected point is a different point from a piercing — so the kind is named, and both sides use one)
+          const axisKind = disc >= 0 ? 'piercing' : 'closest-approach projection';
+          const pierce = disc >= 0
+            ? _udcPierce.copy(_udcMoonGeo).addScaledVector(_udcAxisDir, -md - Math.sqrt(disc))
+            : (_udcMoonGeo.lengthSq() > 0 ? _udcPierce.copy(_udcMoonGeo).addScaledVector(_udcAxisDir, -md).normalize().multiplyScalar(radius) : null);
           const tier = _udcHit.lengthSq() > 0 ? toLatLon(_udcHit) : null, axis = pierce ? toLatLon(pierce) : null;
           const sepKm = tier && axis ? Math.acos(Math.max(-1, Math.min(1, _udcHit.clone().normalize().dot(pierce.clone().normalize())))) * (diameters.earthDiameter / 2) : null;
-          return { visible: umbraDisc.visible, tier, axis, sepKm };
+          return { visible: umbraDisc.visible, tier, axis, axisKind, sepKm };
         },
     };
 }

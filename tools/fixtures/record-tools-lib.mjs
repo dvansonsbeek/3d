@@ -43,7 +43,7 @@ function measure() {
 
   // THREE distinct day lengths — never collapse these (CLAUDE.md).
   //   SI 86400 (definition) · LOD_mean (the kinematic day) · LOD_real (physical)
-  v['lod.meanKinematicSeconds'] = DT.LOD_NOW_H13_S;
+  v['lod.meanKinematicSeconds'] = DT.LOD_KINEMATIC_J2000_S;
   v['lod.meanAtAge0'] = DT.meanLodSecondsAtAge(0);
 
   // Deep-time behaviour away from the anchor — the anchor alone is a tautology.

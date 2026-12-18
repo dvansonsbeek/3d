@@ -46,63 +46,63 @@
     ],
     "lines": [
       {
-        "period_kyr": 19.001545627088305,
+        "period_kyr": 19.001545646098535,
         "label": "climatic precession p+g4"
       },
       {
-        "period_kyr": 19.15547238397349,
+        "period_kyr": 19.155472403292965,
         "label": "climatic precession p+g3"
       },
       {
-        "period_kyr": 22.445295965243726,
+        "period_kyr": 22.445295991769026,
         "label": "climatic precession p+g2"
       },
       {
-        "period_kyr": 23.193291695315068,
+        "period_kyr": 23.19329172363775,
         "label": "climatic precession p+g1"
       },
       {
-        "period_kyr": 23.760058974170512,
+        "period_kyr": 23.76005900389433,
         "label": "climatic precession p+g5"
       },
       {
-        "period_kyr": 27.26525273578686,
+        "period_kyr": 27.265253071920263,
         "label": "obliquity p+s7"
       },
       {
-        "period_kyr": 28.838328691737594,
+        "period_kyr": 28.83832906777651,
         "label": "obliquity p+s1"
       },
       {
-        "period_kyr": 29.000658492245236,
+        "period_kyr": 29.000658872529485,
         "label": "obliquity p+\u03b614"
       },
       {
-        "period_kyr": 29.612916629379946,
+        "period_kyr": 29.612917025890717,
         "label": "obliquity p+\u03b69"
       },
       {
-        "period_kyr": 29.804803818233122,
+        "period_kyr": 29.8048042198992,
         "label": "obliquity p+s2"
       },
       {
-        "period_kyr": 39.54839066183642,
+        "period_kyr": 39.548391369049455,
         "label": "obliquity p+s4"
       },
       {
-        "period_kyr": 40.22133886621468,
+        "period_kyr": 40.221339597700094,
         "label": "obliquity p+\u03b64"
       },
       {
-        "period_kyr": 40.91574117291498,
+        "period_kyr": 40.915741929875914,
         "label": "obliquity p+s3"
       },
       {
-        "period_kyr": 41.63606842502203,
+        "period_kyr": 41.63606920887038,
         "label": "obliquity p+\u03b67"
       },
       {
-        "period_kyr": 53.603405923692584,
+        "period_kyr": 53.60340722289672,
         "label": "obliquity p+s6"
       },
       {
@@ -158,7 +158,7 @@
         "label": "climate-internal harmonic (g\u2082\u2212g\u2085)/3"
       }
     ],
-    "runtime_sec": 1.1897480487823486
+    "runtime_sec": 1.123509407043457
   },
   "regime_results": {
     "post-mpt": {
@@ -185,10 +185,10 @@
       },
       "open": {
         "argmax_in_kyr": 94.25,
-        "max_in": 0.20572965276381427,
-        "cv_at_in_peak": 0.10595711438141109,
+        "max_in": 0.20572965018423728,
+        "cv_at_in_peak": 0.10595710724140424,
         "argmax_cv_kyr": 93.5,
-        "max_cv": 0.11530240051446218,
+        "max_cv": 0.11530239261903828,
         "cv_halfmax_kyr": [
           91.5,
           95.5
@@ -202,57 +202,57 @@
           "94.8779": {
             "label": "eccentricity g4\u2212g5",
             "period_kyr": 94.8779191670953,
-            "in_sample": 0.20424766650318782,
-            "cv": 0.08862692426548618
+            "in_sample": 0.20424766447560527,
+            "cv": 0.08862691829330684
           },
           "96.8490": {
             "label": "eccentricity z6\u2212g5",
             "period_kyr": 96.84902648762181,
-            "in_sample": 0.18890336733514357,
-            "cv": 0.005451511026783568
+            "in_sample": 0.18890336741448133,
+            "cv": 0.005451509953155381
           },
           "98.8439": {
             "label": "eccentricity g3\u2212g5",
             "period_kyr": 98.8438689567201,
-            "in_sample": 0.1690833920744932,
-            "cv": -0.07220973946560204
+            "in_sample": 0.1690833938158558,
+            "cv": -0.0722097372510322
           },
           "101.0051": {
             "label": "eccentricity z5\u2212g5",
             "period_kyr": 101.00506143827943,
-            "in_sample": 0.14625547747917222,
-            "cv": -0.1353256758173603
+            "in_sample": 0.14625547969194486,
+            "cv": -0.1353256742748194
           },
           "103.1238": {
             "label": "eccentricity z7\u2212g5",
             "period_kyr": 103.12379754572216,
-            "in_sample": 0.11721830395189581,
-            "cv": -0.19731378086116874
+            "in_sample": 0.11721830544533218,
+            "cv": -0.19731378321302803
           },
           "105.1372": {
             "label": "eccentricity g4\u2212g1",
             "period_kyr": 105.13718703798536,
-            "in_sample": 0.08568176247939174,
-            "cv": -0.24712942842728378
+            "in_sample": 0.0856817629554043,
+            "cv": -0.24712943441216928
           },
           "110.0293": {
             "label": "eccentricity g3\u2212g1",
             "period_kyr": 110.0293064910417,
-            "in_sample": 0.02338690636934515,
-            "cv": -0.2642191486396569
+            "in_sample": 0.023386906106060756,
+            "cv": -0.2642191528502983
           },
           "123.8462": {
             "label": "eccentricity g4\u2212g2",
             "period_kyr": 123.8461774280429,
-            "in_sample": 0.0007476914718070882,
-            "cv": -0.0319086979718719
+            "in_sample": 0.0007476915215742785,
+            "cv": -0.031908695570707024
           }
         },
         "best_cv_shipped_line": {
           "label": "eccentricity g4\u2212g5",
           "period_kyr": 94.8779191670953,
-          "in_sample": 0.20424766650318782,
-          "cv": 0.08862692426548618
+          "in_sample": 0.20424766447560527,
+          "cv": 0.08862691829330684
         }
       }
     },
@@ -280,10 +280,10 @@
       },
       "open": {
         "argmax_in_kyr": 87.5,
-        "max_in": 0.059092856414102224,
-        "cv_at_in_peak": 0.05369498329484268,
+        "max_in": 0.05909285417974197,
+        "cv_at_in_peak": 0.05369498135739669,
         "argmax_cv_kyr": 87.5,
-        "max_cv": 0.05369498329484268,
+        "max_cv": 0.05369498135739669,
         "cv_halfmax_kyr": [
           86.75,
           88.0
@@ -297,57 +297,57 @@
           "94.8779": {
             "label": "eccentricity g4\u2212g5",
             "period_kyr": 94.8779191670953,
-            "in_sample": 0.03850031255770592,
-            "cv": 0.02160595273069777
+            "in_sample": 0.03850031214337857,
+            "cv": 0.021605951533491628
           },
           "96.8490": {
             "label": "eccentricity z6\u2212g5",
             "period_kyr": 96.84902648762181,
-            "in_sample": 0.008486680641356381,
-            "cv": -0.05098737731258576
+            "in_sample": 0.00848668093301641,
+            "cv": -0.05098737550988884
           },
           "98.8439": {
             "label": "eccentricity g3\u2212g5",
             "period_kyr": 98.8438689567201,
-            "in_sample": 0.00012577943876235231,
-            "cv": -0.048218789451783615
+            "in_sample": 0.0001257794009517088,
+            "cv": -0.04821878812739321
           },
           "101.0051": {
             "label": "eccentricity z5\u2212g5",
             "period_kyr": 101.00506143827943,
-            "in_sample": 0.0018524948574678568,
-            "cv": -0.024722366826087576
+            "in_sample": 0.0018524947874558606,
+            "cv": -0.02472236485476502
           },
           "103.1238": {
             "label": "eccentricity z7\u2212g5",
             "period_kyr": 103.12379754572216,
-            "in_sample": 0.0037553187241816666,
-            "cv": -0.02332715629783325
+            "in_sample": 0.003755318257961049,
+            "cv": -0.02332715583051282
           },
           "105.1372": {
             "label": "eccentricity g4\u2212g1",
             "period_kyr": 105.13718703798536,
-            "in_sample": 0.013680478429436538,
-            "cv": 0.0008501544751465047
+            "in_sample": 0.01368047757104729,
+            "cv": 0.0008501527461914869
           },
           "110.0293": {
             "label": "eccentricity g3\u2212g1",
             "period_kyr": 110.0293064910417,
-            "in_sample": 0.010781688409598589,
-            "cv": -0.02330528507338389
+            "in_sample": 0.010781689152651652,
+            "cv": -0.023305282922479513
           },
           "123.8462": {
             "label": "eccentricity g4\u2212g2",
             "period_kyr": 123.8461774280429,
-            "in_sample": 0.0004707165995166962,
-            "cv": 0.00047377009912198784
+            "in_sample": 0.000470716665195714,
+            "cv": 0.00047377017322147345
           }
         },
         "best_cv_shipped_line": {
           "label": "eccentricity g4\u2212g5",
           "period_kyr": 94.8779191670953,
-          "in_sample": 0.03850031255770592,
-          "cv": 0.02160595273069777
+          "in_sample": 0.03850031214337857,
+          "cv": 0.021605951533491628
         }
       }
     },
@@ -375,10 +375,10 @@
       },
       "open": {
         "argmax_in_kyr": 98.5,
-        "max_in": 0.039642601722205684,
-        "cv_at_in_peak": -0.01374020352838791,
+        "max_in": 0.03964260424443333,
+        "cv_at_in_peak": -0.013740191640479186,
         "argmax_cv_kyr": 112.75,
-        "max_cv": 0.029355191906820413,
+        "max_cv": 0.02935519271764292,
         "cv_halfmax_kyr": [
           112.0,
           113.25
@@ -392,57 +392,57 @@
           "94.8779": {
             "label": "eccentricity g4\u2212g5",
             "period_kyr": 94.8779191670953,
-            "in_sample": 0.01796939064570391,
-            "cv": -0.014920332611674372
+            "in_sample": 0.017969392328145428,
+            "cv": -0.01492032489218341
           },
           "96.8490": {
             "label": "eccentricity z6\u2212g5",
             "period_kyr": 96.84902648762181,
-            "in_sample": 0.015104950656825045,
-            "cv": -0.09229390994747012
+            "in_sample": 0.015104948993469813,
+            "cv": -0.09229391721799607
           },
           "98.8439": {
             "label": "eccentricity g3\u2212g5",
             "period_kyr": 98.8438689567201,
-            "in_sample": 0.03711724211700895,
-            "cv": -0.025287011341692183
+            "in_sample": 0.03711724389247284,
+            "cv": -0.025287002726507177
           },
           "101.0051": {
             "label": "eccentricity z5\u2212g5",
             "period_kyr": 101.00506143827943,
-            "in_sample": 0.007971732347837324,
-            "cv": -0.1080497950206118
+            "in_sample": 0.007971730293997448,
+            "cv": -0.10804979973061984
           },
           "103.1238": {
             "label": "eccentricity z7\u2212g5",
             "period_kyr": 103.12379754572216,
-            "in_sample": 0.014738556893423294,
-            "cv": -0.017818925027197802
+            "in_sample": 0.01473855711817329,
+            "cv": -0.01781891419883533
           },
           "105.1372": {
             "label": "eccentricity g4\u2212g1",
             "period_kyr": 105.13718703798536,
-            "in_sample": 0.017225154783546026,
-            "cv": -0.02391684101737366
+            "in_sample": 0.01722515195791874,
+            "cv": -0.023916845872417433
           },
           "110.0293": {
             "label": "eccentricity g3\u2212g1",
             "period_kyr": 110.0293064910417,
-            "in_sample": 0.004108381783151094,
-            "cv": -0.11575059434873813
+            "in_sample": 0.004108381274081863,
+            "cv": -0.11575060286075874
           },
           "123.8462": {
             "label": "eccentricity g4\u2212g2",
             "period_kyr": 123.8461774280429,
-            "in_sample": 0.007588398602637048,
-            "cv": -0.006916237690699388
+            "in_sample": 0.007588400551393537,
+            "cv": -0.00691623105062562
           }
         },
         "best_cv_shipped_line": {
           "label": "eccentricity g4\u2212g2",
           "period_kyr": 123.8461774280429,
-          "in_sample": 0.007588398602637048,
-          "cv": -0.006916237690699388
+          "in_sample": 0.007588400551393537,
+          "cv": -0.00691623105062562
         }
       }
     },
@@ -470,10 +470,10 @@
       },
       "open": {
         "argmax_in_kyr": 94.5,
-        "max_in": 0.05525664703316302,
-        "cv_at_in_peak": -0.09341132955068805,
+        "max_in": 0.055256652883076574,
+        "cv_at_in_peak": -0.09341131432713669,
         "argmax_cv_kyr": 83.5,
-        "max_cv": 0.005206475611458359,
+        "max_cv": 0.005206468478890344,
         "cv_halfmax_kyr": [
           83.5,
           83.75
@@ -487,57 +487,57 @@
           "94.8779": {
             "label": "eccentricity g4\u2212g5",
             "period_kyr": 94.8779191670953,
-            "in_sample": 0.05188199902890167,
-            "cv": -0.12629764309081717
+            "in_sample": 0.051882002648873216,
+            "cv": -0.12629763889748138
           },
           "96.8490": {
             "label": "eccentricity z6\u2212g5",
             "period_kyr": 96.84902648762181,
-            "in_sample": 0.010879672202371626,
-            "cv": -0.14047670013844152
+            "in_sample": 0.010879673850127447,
+            "cv": -0.14047669602003224
           },
           "98.8439": {
             "label": "eccentricity g3\u2212g5",
             "period_kyr": 98.8438689567201,
-            "in_sample": 0.02688058655589043,
-            "cv": -0.03748362311725327
+            "in_sample": 0.026880588348365486,
+            "cv": -0.03748363277093519
           },
           "101.0051": {
             "label": "eccentricity z5\u2212g5",
             "period_kyr": 101.00506143827943,
-            "in_sample": 0.012215671829508112,
-            "cv": -0.07571766035414092
+            "in_sample": 0.012215671061693745,
+            "cv": -0.07571766937008621
           },
           "103.1238": {
             "label": "eccentricity z7\u2212g5",
             "period_kyr": 103.12379754572216,
-            "in_sample": 0.01293576877633229,
-            "cv": -0.03190427693012084
+            "in_sample": 0.012935768073543796,
+            "cv": -0.03190429217726314
           },
           "105.1372": {
             "label": "eccentricity g4\u2212g1",
             "period_kyr": 105.13718703798536,
-            "in_sample": 0.008749255506498188,
-            "cv": -0.0621248645465067
+            "in_sample": 0.008749254557884223,
+            "cv": -0.06212487092750944
           },
           "110.0293": {
             "label": "eccentricity g3\u2212g1",
             "period_kyr": 110.0293064910417,
-            "in_sample": 0.001215720689834443,
-            "cv": -0.022976013407066766
+            "in_sample": 0.0012157201696610942,
+            "cv": -0.02297600961791309
           },
           "123.8462": {
             "label": "eccentricity g4\u2212g2",
             "period_kyr": 123.8461774280429,
-            "in_sample": 0.009732121442810215,
-            "cv": -0.04944931614083944
+            "in_sample": 0.009732123072520915,
+            "cv": -0.04944930776531647
           }
         },
         "best_cv_shipped_line": {
           "label": "eccentricity g3\u2212g1",
           "period_kyr": 110.0293064910417,
-          "in_sample": 0.001215720689834443,
-          "cv": -0.022976013407066766
+          "in_sample": 0.0012157201696610942,
+          "cv": -0.02297600961791309
         }
       }
     }
@@ -545,7 +545,7 @@
   "summary": {
     "pre_inhg_cv_best_kyr_raw": 112.75,
     "pre_inhg_cv_best_kyr_open": 112.75,
-    "pre_inhg_max_cv_open": 0.029355191906820413,
+    "pre_inhg_max_cv_open": 0.02935519271764292,
     "pre_inhg_cv_halfmax_kyr_open": [
       112.0,
       113.25
@@ -555,14 +555,14 @@
       "period_kyr": 110.0293064910417,
       "offset_pct": 2.4726989524193943
     },
-    "pre_inhg_cv_at_nearest_line_open": -0.11575059434873813,
+    "pre_inhg_cv_at_nearest_line_open": -0.11575060286075874,
     "pre_inhg_in_best_kyr_open": 98.5,
-    "pre_inhg_in_best_cv_open": -0.01374020352838791,
+    "pre_inhg_in_best_cv_open": -0.013740191640479186,
     "pre_inhg_best_cv_shipped_line_open": {
       "label": "eccentricity g4\u2212g2",
       "period_kyr": 123.8461774280429,
-      "in_sample": 0.007588398602637048,
-      "cv": -0.006916237690699388
+      "in_sample": 0.007588400551393537,
+      "cv": -0.00691623105062562
     },
     "post_mpt_cv_best_kyr_open": 93.5,
     "post_mpt_nearest_line_open": {
@@ -573,14 +573,14 @@
     "post_mpt_best_cv_shipped_line_open": {
       "label": "eccentricity g4\u2212g5",
       "period_kyr": 94.8779191670953,
-      "in_sample": 0.20424766650318782,
-      "cv": 0.08862692426548618
+      "in_sample": 0.20424766447560527,
+      "cv": 0.08862691829330684
     }
   },
   "inputs": {
     "generator": "python3 scripts/milankovitch_ecc_period_scan.py",
     "files": {
-      "data/l1-physical-lines.json": "sha256-content:54d2afbd2e3cd92b3246bb841fa9a8d0a1725c35b88d46a78f12c3d57710734a",
+      "data/l1-physical-lines.json": "sha256-content:b1aa79ec2d36c40119c0bb5feba8cc17235fda8cbde621224d119b92036b1eda",
       "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
       "scripts/milankovitch_climate_formula.py": "sha256:1aa127a884f893a0d207aec785214c86f4abe5c86a1895444d5bcf61f1ef31be",
       "scripts/milankovitch_ecc_period_scan.py": "sha256:6ec3b469fe0ebc8171a606ee4c3f395c43e0b0958c0f2f7819e7fe9b82bf4107",

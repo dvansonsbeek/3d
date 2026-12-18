@@ -12,13 +12,13 @@
     "unit": "arcsec (model − Horizons)",
     "all": {
       "n": 219152,
-      "mean": -1.338353,
-      "sd": 4.823933
+      "mean": -1.399199,
+      "sd": 4.844838
     },
     "window1970to2049": {
       "n": 2922,
-      "mean": 0.837357,
-      "sd": 0.712472,
+      "mean": 0.837329,
+      "sd": 0.712471,
       "note": "TT-clock definition; the registry key frameworkSunVsJplRmsArcsec is the UT-cache + bridge instrument (fq7s-sun-registry-metric.mjs) — two definitions, both recorded"
     },
     "perMillennium": [
@@ -26,339 +26,339 @@
         "from": -3000,
         "to": -2000,
         "n": 36525,
-        "mean": -10.370857,
-        "sd": 3.259199
+        "mean": -10.40311,
+        "sd": 3.263881
       },
       {
         "from": -2000,
         "to": -1000,
         "n": 36526,
-        "mean": -2.866448,
-        "sd": 2.141727
+        "mean": -2.882471,
+        "sd": 2.144607
       },
       {
         "from": -1000,
         "to": 0,
         "n": 36525,
-        "mean": 1.461976,
-        "sd": 1.379222
+        "mean": 1.455969,
+        "sd": 1.380372
       },
       {
         "from": 0,
         "to": 1000,
         "n": 36525,
-        "mean": 2.766481,
-        "sd": 0.968965
+        "mean": 2.765097,
+        "sd": 0.969018
       },
       {
         "from": 1000,
         "to": 2000,
         "n": 36526,
-        "mean": 1.88146,
-        "sd": 0.942012
+        "mean": 1.881362,
+        "sd": 0.941956
       },
       {
         "from": 2000,
         "to": 3000,
         "n": 36525,
-        "mean": -0.902776,
-        "sd": 1.230935
+        "mean": -1.212089,
+        "sd": 1.513469
       }
     ],
     "perCentury": [
       {
         "century": -3000,
         "n": 3653,
-        "mean": -15.029982,
-        "sd": 1.790762
+        "mean": -15.070403,
+        "sd": 1.790791
       },
       {
         "century": -2900,
         "n": 3652,
-        "mean": -13.986542,
-        "sd": 1.760562
+        "mean": -14.025476,
+        "sd": 1.76073
       },
       {
         "century": -2800,
         "n": 3653,
-        "mean": -12.347587,
-        "sd": 1.684643
+        "mean": -12.38472,
+        "sd": 1.68472
       },
       {
         "century": -2700,
         "n": 3652,
-        "mean": -11.87155,
-        "sd": 1.660735
+        "mean": -11.906723,
+        "sd": 1.660796
       },
       {
         "century": -2600,
         "n": 3653,
-        "mean": -10.819067,
-        "sd": 1.5884
+        "mean": -10.852238,
+        "sd": 1.588549
       },
       {
         "century": -2500,
         "n": 3652,
-        "mean": -9.678349,
-        "sd": 1.565078
+        "mean": -9.709556,
+        "sd": 1.565125
       },
       {
         "century": -2400,
         "n": 3653,
-        "mean": -8.989667,
-        "sd": 1.569811
+        "mean": -9.018979,
+        "sd": 1.569917
       },
       {
         "century": -2300,
         "n": 3652,
-        "mean": -8.002349,
-        "sd": 1.509177
+        "mean": -8.029824,
+        "sd": 1.509236
       },
       {
         "century": -2200,
         "n": 3653,
-        "mean": -7.025705,
-        "sd": 1.573925
+        "mean": -7.05141,
+        "sd": 1.574073
       },
       {
         "century": -2100,
         "n": 3652,
-        "mean": -5.957123,
-        "sd": 1.523371
+        "mean": -5.981122,
+        "sd": 1.523418
       },
       {
         "century": -2000,
         "n": 3653,
-        "mean": -5.712101,
-        "sd": 1.455811
+        "mean": -5.734457,
+        "sd": 1.455871
       },
       {
         "century": -1900,
         "n": 3652,
-        "mean": -4.329527,
-        "sd": 1.530209
+        "mean": -4.350302,
+        "sd": 1.530343
       },
       {
         "century": -1800,
         "n": 3653,
-        "mean": -4.171126,
-        "sd": 1.469283
+        "mean": -4.190382,
+        "sd": 1.469219
       },
       {
         "century": -1700,
         "n": 3652,
-        "mean": -3.987989,
-        "sd": 1.437834
+        "mean": -4.005793,
+        "sd": 1.437936
       },
       {
         "century": -1600,
         "n": 3653,
-        "mean": -2.825659,
-        "sd": 1.388995
+        "mean": -2.842078,
+        "sd": 1.389027
       },
       {
         "century": -1500,
         "n": 3653,
-        "mean": -2.99153,
-        "sd": 1.344288
+        "mean": -3.006629,
+        "sd": 1.344279
       },
       {
         "century": -1400,
         "n": 3652,
-        "mean": -2.096291,
-        "sd": 1.402416
+        "mean": -2.110139,
+        "sd": 1.402515
       },
       {
         "century": -1300,
         "n": 3653,
-        "mean": -1.392128,
-        "sd": 1.289062
+        "mean": -1.404789,
+        "sd": 1.289084
       },
       {
         "century": -1200,
         "n": 3652,
-        "mean": -0.939257,
-        "sd": 1.320596
+        "mean": -0.950795,
+        "sd": 1.320659
       },
       {
         "century": -1100,
         "n": 3653,
-        "mean": -0.218838,
-        "sd": 1.169171
+        "mean": -0.229318,
+        "sd": 1.169192
       },
       {
         "century": -1000,
         "n": 3652,
-        "mean": 0.112418,
-        "sd": 1.188167
+        "mean": 0.102928,
+        "sd": 1.188234
       },
       {
         "century": -900,
         "n": 3653,
-        "mean": 0.909569,
-        "sd": 1.117765
+        "mean": 0.901004,
+        "sd": 1.117761
       },
       {
         "century": -800,
         "n": 3652,
-        "mean": 0.419545,
-        "sd": 1.063697
+        "mean": 0.411849,
+        "sd": 1.063691
       },
       {
         "century": -700,
         "n": 3653,
-        "mean": 1.278362,
-        "sd": 1.137965
+        "mean": 1.271475,
+        "sd": 1.138041
       },
       {
         "century": -600,
         "n": 3652,
-        "mean": 1.33415,
-        "sd": 1.122304
+        "mean": 1.328014,
+        "sd": 1.122246
       },
       {
         "century": -500,
         "n": 3653,
-        "mean": 1.148719,
-        "sd": 1.097008
+        "mean": 1.143278,
+        "sd": 1.097064
       },
       {
         "century": -400,
         "n": 3652,
-        "mean": 2.283334,
-        "sd": 1.094267
+        "mean": 2.278536,
+        "sd": 1.094282
       },
       {
         "century": -300,
         "n": 3653,
-        "mean": 1.931298,
-        "sd": 1.0716
+        "mean": 1.92709,
+        "sd": 1.071582
       },
       {
         "century": -200,
         "n": 3652,
-        "mean": 2.481935,
-        "sd": 1.098784
+        "mean": 2.478263,
+        "sd": 1.098828
       },
       {
         "century": -100,
         "n": 3653,
-        "mean": 2.720247,
-        "sd": 1.019573
+        "mean": 2.717065,
+        "sd": 1.019567
       },
       {
         "century": 0,
         "n": 3653,
-        "mean": 2.783498,
-        "sd": 1.003044
+        "mean": 2.78076,
+        "sd": 1.003057
       },
       {
         "century": 100,
         "n": 3652,
-        "mean": 2.712144,
-        "sd": 0.9535
+        "mean": 2.709808,
+        "sd": 0.953485
       },
       {
         "century": 200,
         "n": 3653,
-        "mean": 2.574023,
-        "sd": 0.931684
+        "mean": 2.572047,
+        "sd": 0.931696
       },
       {
         "century": 300,
         "n": 3652,
-        "mean": 2.940797,
-        "sd": 0.948941
+        "mean": 2.93914,
+        "sd": 0.94893
       },
       {
         "century": 400,
         "n": 3653,
-        "mean": 2.162089,
-        "sd": 0.932593
+        "mean": 2.160714,
+        "sd": 0.932586
       },
       {
         "century": 500,
         "n": 3652,
-        "mean": 2.94216,
-        "sd": 0.990826
+        "mean": 2.941033,
+        "sd": 0.990848
       },
       {
         "century": 600,
         "n": 3653,
-        "mean": 2.925885,
-        "sd": 0.965241
+        "mean": 2.924974,
+        "sd": 0.965225
       },
       {
         "century": 700,
         "n": 3652,
-        "mean": 2.521724,
-        "sd": 0.901518
+        "mean": 2.520999,
+        "sd": 0.901531
       },
       {
         "century": 800,
         "n": 3653,
-        "mean": 3.364655,
-        "sd": 0.809676
+        "mean": 3.364089,
+        "sd": 0.809677
       },
       {
         "century": 900,
         "n": 3652,
-        "mean": 2.737842,
-        "sd": 0.736743
+        "mean": 2.737408,
+        "sd": 0.736735
       },
       {
         "century": 1000,
         "n": 3653,
-        "mean": 2.745738,
-        "sd": 0.650569
+        "mean": 2.745414,
+        "sd": 0.65057
       },
       {
         "century": 1100,
         "n": 3652,
-        "mean": 2.593695,
-        "sd": 0.64396
+        "mean": 2.59346,
+        "sd": 0.643957
       },
       {
         "century": 1200,
         "n": 3653,
-        "mean": 2.360198,
-        "sd": 0.670993
+        "mean": 2.360034,
+        "sd": 0.670991
       },
       {
         "century": 1300,
         "n": 3652,
-        "mean": 1.929934,
-        "sd": 0.683803
+        "mean": 1.929825,
+        "sd": 0.6838
       },
       {
         "century": 1400,
         "n": 3653,
-        "mean": 1.922293,
-        "sd": 0.718033
+        "mean": 1.922225,
+        "sd": 0.718035
       },
       {
         "century": 1500,
         "n": 3653,
-        "mean": 1.99829,
-        "sd": 0.794897
+        "mean": 1.99825,
+        "sd": 0.794896
       },
       {
         "century": 1600,
         "n": 3652,
-        "mean": 1.426573,
-        "sd": 0.80961
+        "mean": 1.426552,
+        "sd": 0.809609
       },
       {
         "century": 1700,
         "n": 3653,
-        "mean": 1.67691,
+        "mean": 1.6769,
         "sd": 0.819385
       },
       {
         "century": 1800,
         "n": 3652,
-        "mean": 1.47347,
-        "sd": 0.872846
+        "mean": 1.473466,
+        "sd": 0.872845
       },
       {
         "century": 1900,
@@ -369,62 +369,62 @@
       {
         "century": 2000,
         "n": 3652,
-        "mean": 0.910856,
-        "sd": 0.705832
+        "mean": 0.910675,
+        "sd": 0.705829
       },
       {
         "century": 2100,
         "n": 3653,
-        "mean": 0.324001,
-        "sd": 0.731608
+        "mean": 0.321716,
+        "sd": 0.732155
       },
       {
         "century": 2200,
         "n": 3652,
-        "mean": -0.40964,
-        "sd": 0.709841
+        "mean": -0.421763,
+        "sd": 0.71046
       },
       {
         "century": 2300,
         "n": 3653,
-        "mean": -0.399983,
-        "sd": 0.707825
+        "mean": -0.439237,
+        "sd": 0.708425
       },
       {
         "century": 2400,
         "n": 3652,
-        "mean": -0.748908,
-        "sd": 0.771402
+        "mean": -0.843995,
+        "sd": 0.776282
       },
       {
         "century": 2500,
         "n": 3653,
-        "mean": -1.287914,
-        "sd": 0.786303
+        "mean": -1.478807,
+        "sd": 0.789716
       },
       {
         "century": 2600,
         "n": 3652,
-        "mean": -1.215372,
-        "sd": 0.713094
+        "mean": -1.551279,
+        "sd": 0.713724
       },
       {
         "century": 2700,
         "n": 3653,
-        "mean": -1.595449,
-        "sd": 0.74494
+        "mean": -2.131043,
+        "sd": 0.761566
       },
       {
         "century": 2800,
         "n": 3652,
-        "mean": -2.174749,
-        "sd": 0.689887
+        "mean": -2.964671,
+        "sd": 0.713881
       },
       {
         "century": 2900,
         "n": 3653,
-        "mean": -2.430365,
-        "sd": 0.60814
+        "mean": -3.522155,
+        "sd": 0.620421
       }
     ]
   },
@@ -432,347 +432,347 @@
     "unit": "minutes (model − Horizons, TT)",
     "all": {
       "n": 24001,
-      "mean": 0.541943,
-      "sd": 1.956413
+      "mean": 0.566642,
+      "sd": 1.964899
     },
     "perMillennium": [
       {
         "from": -3000,
         "to": -2000,
         "n": 4000,
-        "mean": 4.199081,
-        "sd": 1.339783
+        "mean": 4.212171,
+        "sd": 1.341718
       },
       {
         "from": -2000,
         "to": -1000,
         "n": 4000,
-        "mean": 1.161555,
-        "sd": 0.875781
+        "mean": 1.168058,
+        "sd": 0.876977
       },
       {
         "from": -1000,
         "to": 0,
         "n": 4000,
-        "mean": -0.586838,
-        "sd": 0.560168
+        "mean": -0.5844,
+        "sd": 0.560643
       },
       {
         "from": 0,
         "to": 1000,
         "n": 4001,
-        "mean": -1.117098,
-        "sd": 0.388093
+        "mean": -1.116537,
+        "sd": 0.388122
       },
       {
         "from": 1000,
         "to": 2000,
         "n": 4000,
-        "mean": -0.765316,
-        "sd": 0.386398
+        "mean": -0.765276,
+        "sd": 0.386375
       },
       {
         "from": 2000,
         "to": 3000,
         "n": 4000,
-        "mean": 0.360688,
-        "sd": 0.512732
+        "mean": 0.486254,
+        "sd": 0.625787
       }
     ],
     "perCentury": [
       {
         "century": -3000,
         "n": 400,
-        "mean": 6.090749,
-        "sd": 0.772608
+        "mean": 6.107153,
+        "sd": 0.772801
       },
       {
         "century": -2900,
         "n": 400,
-        "mean": 5.664751,
-        "sd": 0.769813
+        "mean": 5.680552,
+        "sd": 0.77005
       },
       {
         "century": -2800,
         "n": 400,
-        "mean": 4.999592,
-        "sd": 0.727503
+        "mean": 5.014661,
+        "sd": 0.727686
       },
       {
         "century": -2700,
         "n": 400,
-        "mean": 4.80864,
-        "sd": 0.714729
+        "mean": 4.822914,
+        "sd": 0.714875
       },
       {
         "century": -2600,
         "n": 400,
-        "mean": 4.378549,
-        "sd": 0.688547
+        "mean": 4.392011,
+        "sd": 0.688709
       },
       {
         "century": -2500,
         "n": 400,
-        "mean": 3.91896,
-        "sd": 0.645453
+        "mean": 3.931625,
+        "sd": 0.645559
       },
       {
         "century": -2400,
         "n": 400,
-        "mean": 3.638088,
-        "sd": 0.664019
+        "mean": 3.649984,
+        "sd": 0.664136
       },
       {
         "century": -2300,
         "n": 400,
-        "mean": 3.238744,
-        "sd": 0.636359
+        "mean": 3.249895,
+        "sd": 0.636462
       },
       {
         "century": -2200,
         "n": 400,
-        "mean": 2.84405,
-        "sd": 0.661613
+        "mean": 2.854482,
+        "sd": 0.661752
       },
       {
         "century": -2100,
         "n": 400,
-        "mean": 2.408688,
-        "sd": 0.64655
+        "mean": 2.418428,
+        "sd": 0.646653
       },
       {
         "century": -2000,
         "n": 400,
-        "mean": 2.31279,
-        "sd": 0.602846
+        "mean": 2.321863,
+        "sd": 0.602965
       },
       {
         "century": -1900,
         "n": 400,
-        "mean": 1.750635,
-        "sd": 0.652894
+        "mean": 1.759066,
+        "sd": 0.653029
       },
       {
         "century": -1800,
         "n": 400,
-        "mean": 1.688208,
-        "sd": 0.613511
+        "mean": 1.696023,
+        "sd": 0.613565
       },
       {
         "century": -1700,
         "n": 400,
-        "mean": 1.616218,
-        "sd": 0.59899
+        "mean": 1.623443,
+        "sd": 0.599104
       },
       {
         "century": -1600,
         "n": 400,
-        "mean": 1.142512,
-        "sd": 0.58319
+        "mean": 1.149176,
+        "sd": 0.583266
       },
       {
         "century": -1500,
         "n": 400,
-        "mean": 1.213921,
-        "sd": 0.55424
+        "mean": 1.220049,
+        "sd": 0.554295
       },
       {
         "century": -1400,
         "n": 400,
-        "mean": 0.850656,
-        "sd": 0.58252
+        "mean": 0.856276,
+        "sd": 0.582608
       },
       {
         "century": -1300,
         "n": 400,
-        "mean": 0.565325,
-        "sd": 0.515513
+        "mean": 0.570464,
+        "sd": 0.515571
       },
       {
         "century": -1200,
         "n": 400,
-        "mean": 0.383671,
-        "sd": 0.539794
+        "mean": 0.388353,
+        "sd": 0.539856
       },
       {
         "century": -1100,
         "n": 400,
-        "mean": 0.09161,
-        "sd": 0.489604
+        "mean": 0.095863,
+        "sd": 0.489645
       },
       {
         "century": -1000,
         "n": 400,
-        "mean": -0.041109,
-        "sd": 0.485021
+        "mean": -0.037257,
+        "sd": 0.48507
       },
       {
         "century": -900,
         "n": 400,
-        "mean": -0.3653,
-        "sd": 0.465713
+        "mean": -0.361824,
+        "sd": 0.465725
       },
       {
         "century": -800,
         "n": 400,
-        "mean": -0.164962,
-        "sd": 0.430581
+        "mean": -0.161839,
+        "sd": 0.430589
       },
       {
         "century": -700,
         "n": 400,
-        "mean": -0.511538,
-        "sd": 0.476778
+        "mean": -0.508742,
+        "sd": 0.476812
       },
       {
         "century": -600,
         "n": 400,
-        "mean": -0.53617,
-        "sd": 0.471097
+        "mean": -0.533679,
+        "sd": 0.471081
       },
       {
         "century": -500,
         "n": 400,
-        "mean": -0.457226,
-        "sd": 0.435784
+        "mean": -0.455018,
+        "sd": 0.435817
       },
       {
         "century": -400,
         "n": 400,
-        "mean": -0.920439,
-        "sd": 0.441769
+        "mean": -0.918491,
+        "sd": 0.441787
       },
       {
         "century": -300,
         "n": 400,
-        "mean": -0.775047,
-        "sd": 0.420796
+        "mean": -0.773339,
+        "sd": 0.420803
       },
       {
         "century": -200,
         "n": 400,
-        "mean": -0.999378,
-        "sd": 0.442591
+        "mean": -0.997888,
+        "sd": 0.442623
       },
       {
         "century": -100,
         "n": 400,
-        "mean": -1.097209,
-        "sd": 0.407167
+        "mean": -1.095918,
+        "sd": 0.407179
       },
       {
         "century": 0,
         "n": 400,
-        "mean": -1.120777,
-        "sd": 0.390572
+        "mean": -1.119666,
+        "sd": 0.390589
       },
       {
         "century": 100,
         "n": 400,
-        "mean": -1.093711,
-        "sd": 0.394048
+        "mean": -1.092763,
+        "sd": 0.394051
       },
       {
         "century": 200,
         "n": 400,
-        "mean": -1.037306,
-        "sd": 0.372431
+        "mean": -1.036504,
+        "sd": 0.372443
       },
       {
         "century": 300,
         "n": 400,
-        "mean": -1.186692,
-        "sd": 0.377639
+        "mean": -1.18602,
+        "sd": 0.377641
       },
       {
         "century": 400,
         "n": 400,
-        "mean": -0.871705,
-        "sd": 0.378062
+        "mean": -0.871147,
+        "sd": 0.378065
       },
       {
         "century": 500,
         "n": 401,
-        "mean": -1.187912,
-        "sd": 0.390582
+        "mean": -1.187455,
+        "sd": 0.390595
       },
       {
         "century": 600,
         "n": 400,
-        "mean": -1.18339,
-        "sd": 0.388409
+        "mean": -1.18302,
+        "sd": 0.388406
       },
       {
         "century": 700,
         "n": 400,
-        "mean": -1.018405,
-        "sd": 0.350614
+        "mean": -1.018111,
+        "sd": 0.350623
       },
       {
         "century": 800,
         "n": 400,
-        "mean": -1.361262,
-        "sd": 0.318217
+        "mean": -1.361032,
+        "sd": 0.31822
       },
       {
         "century": 900,
         "n": 400,
-        "mean": -1.109646,
-        "sd": 0.309293
+        "mean": -1.10947,
+        "sd": 0.309292
       },
       {
         "century": 1000,
         "n": 400,
-        "mean": -1.11117,
-        "sd": 0.273864
+        "mean": -1.111039,
+        "sd": 0.273865
       },
       {
         "century": 1100,
         "n": 400,
-        "mean": -1.052567,
-        "sd": 0.280056
+        "mean": -1.052472,
+        "sd": 0.280055
       },
       {
         "century": 1200,
         "n": 400,
-        "mean": -0.957062,
-        "sd": 0.272155
+        "mean": -0.956996,
+        "sd": 0.272154
       },
       {
         "century": 1300,
         "n": 400,
-        "mean": -0.783098,
-        "sd": 0.287018
+        "mean": -0.783054,
+        "sd": 0.287017
       },
       {
         "century": 1400,
         "n": 400,
-        "mean": -0.78272,
-        "sd": 0.303375
+        "mean": -0.782692,
+        "sd": 0.303376
       },
       {
         "century": 1500,
         "n": 400,
-        "mean": -0.814035,
-        "sd": 0.319348
+        "mean": -0.814019,
+        "sd": 0.319347
       },
       {
         "century": 1600,
         "n": 400,
-        "mean": -0.582002,
+        "mean": -0.581993,
         "sd": 0.331491
       },
       {
         "century": 1700,
         "n": 400,
-        "mean": -0.683747,
+        "mean": -0.683743,
         "sd": 0.329459
       },
       {
         "century": 1800,
         "n": 400,
-        "mean": -0.602987,
-        "sd": 0.362669
+        "mean": -0.602986,
+        "sd": 0.362668
       },
       {
         "century": 1900,
@@ -783,62 +783,62 @@
       {
         "century": 2000,
         "n": 400,
-        "mean": -0.37458,
+        "mean": -0.374506,
         "sd": 0.291992
       },
       {
         "century": 2100,
         "n": 400,
-        "mean": -0.13766,
-        "sd": 0.313045
+        "mean": -0.136731,
+        "sd": 0.313268
       },
       {
         "century": 2200,
         "n": 400,
-        "mean": 0.161422,
-        "sd": 0.301816
+        "mean": 0.166348,
+        "sd": 0.302122
       },
       {
         "century": 2300,
         "n": 400,
-        "mean": 0.155401,
-        "sd": 0.304331
+        "mean": 0.171346,
+        "sd": 0.30476
       },
       {
         "century": 2400,
         "n": 400,
-        "mean": 0.297685,
-        "sd": 0.331372
+        "mean": 0.336301,
+        "sd": 0.333745
       },
       {
         "century": 2500,
         "n": 400,
-        "mean": 0.517715,
-        "sd": 0.346281
+        "mean": 0.595226,
+        "sd": 0.348604
       },
       {
         "century": 2600,
         "n": 400,
-        "mean": 0.485952,
-        "sd": 0.323652
+        "mean": 0.622332,
+        "sd": 0.325799
       },
       {
         "century": 2700,
         "n": 400,
-        "mean": 0.643113,
-        "sd": 0.331229
+        "mean": 0.860549,
+        "sd": 0.340172
       },
       {
         "century": 2800,
         "n": 400,
-        "mean": 0.876202,
-        "sd": 0.310587
+        "mean": 1.196867,
+        "sd": 0.323063
       },
       {
         "century": 2900,
         "n": 400,
-        "mean": 0.981628,
-        "sd": 0.274052
+        "mean": 1.42481,
+        "sd": 0.28292
       }
     ]
   },
@@ -846,13 +846,14 @@
     "generator": "node tools/verify/sun-vs-horizons.js --write",
     "runtime_sec": 38,
     "files": {
-      "data/ice-response-fit.json": "sha256-content:464cb6169ed52602e17dbe3adc4bb4694812b95036137f86f23b05caa2322dd0",
+      "data/ice-threshold-fit.json": "sha256-content:0f5bbbcbcfcaaaa64657b527fb1e30e5e66273bc48a141963ba93dd73ad39267",
       "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
-      "data/nbody-secular-series.json": "sha256-content:1c9cd96ee74a7276b57bbea687d2f3c59df427e086c90f84ef08eb8c5c679031",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:8514162fefdd8b562aa34d6c7eac388a1abd78225a08baf38ae7cfb3eddb6c36",
-      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:bc18d40b5dfc54a42b40ba292973d5c85ffd0b51efd7f9134fbde3aec33a52af",
+      "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:ab1e976a7d26d3e014ef414cb8ceb9cd5058a50a475a6d797191e6d9b189bb5f",
+      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:f639869a573f51ba5ea26d65d7531fd48b51d4bbf6c50b9dfd8185ae1904e8ff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
-      "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:e517e320c0a2f1afc3ccbde0f84241f1454a0a0abff7ee0284292f1baf988628",
+      "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
+      "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:2c0d661c851582ef021f1bfbaf75fdb02d46c229e01dc521cfd22517f373872b",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
       "packages/physics/src/deltat/moon-distance-artifact.cjs": "sha256-tokens:3d78640bbd5d1a8ef3af25c3a5f60b90609cb855740ee3ae66062e20002c3de1",
@@ -868,7 +869,7 @@
       "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:cabd002d09d5195d090d3558a2e28617d685655ca619a77f5fbd6ffa579026d8",
       "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
       "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
-      "packages/physics/src/model/delta-t.js": "sha256-tokens:ca82471ecf504a172ca37bff60382c78ae7ae88850746a3c8dffa06b8c4d8ee3",
+      "packages/physics/src/model/delta-t.js": "sha256-tokens:68b7cfd341f14e8b5fe517dadac9cdf9d8205899b97a01df678915f63c017c20",
       "packages/physics/src/model/derived-constants.js": "sha256-tokens:bea5fcb947fed1629d3475d489ecc19c94a515644eb26c2cd38643a5a8c5c833",
       "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
       "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
@@ -893,7 +894,7 @@
       "public/input/gia-load-physics.json": "sha256-content:b2683672d07839c159bcb50b990ee08bc5980fa14fb4502a809c2809fafaf1d8",
       "tools/explore/fetch-jpl-sun-longitude-tt.mjs": "sha256-tokens:bb46f2b231cce28aa7a3ae15563ccf7ffccbeabe15a5cd30ac21b9a1efa6e98c",
       "tools/lib/horizons-crossing.js": "sha256-tokens:2fbf7f5bd8c9d3cb7e60b9bc327f286a9c0be49c5601e8779ceac6c48760dedf",
-      "tools/verify/sun-vs-horizons.js": "sha256-tokens:419d024d934da95f8412ac0fff49555aa1aeb39b015a30b443b1abcd59eeb5ae"
+      "tools/verify/sun-vs-horizons.js": "sha256-tokens:6b371c825fdba1ae628e52aa01ada20d1749175f643225131bc4ecf58f87e8e4"
     }
   }
 }

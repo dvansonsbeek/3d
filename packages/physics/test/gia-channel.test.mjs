@@ -33,7 +33,8 @@ const require = createRequire(join(ROOT, 'package.json'));
 const DT = require(join(ROOT, 'tools/lib/deep-time.js'));
 const { createGiaChannel, DEFAULT_CONSTANTS: C, FITTED_COEFFICIENTS: F, ICE_LOAD_ARTIFACT, FORECAST_ARTIFACT } = await import(join(ROOT, 'packages/physics/src/index.js'));
 const { publishedCurves, lodBudget } = require(join(ROOT, 'packages/reference/src/index.cjs'));
-const FIT = JSON.parse((await import('node:fs')).readFileSync(join(ROOT, 'data/ice-response-fit.json'), 'utf8'));
+const FIT = JSON.parse((await import('node:fs')).readFileSync(join(ROOT, 'data/ice-threshold-fit.json'), 'utf8'));
+const INCEPTION = publishedCurves ? require(join(ROOT, 'packages/reference/src/index.cjs')).glacialInception : null;
 const PLANT = process.env.ESSRT_GIA_PLANT === '1';
 
 const LP = C.giaLoadPhysics, REF = lodBudget.LOD_BUDGET_REFEREES, FARHAT = publishedCurves.GIA_FARHAT_2022;
@@ -42,7 +43,7 @@ const lodMsPerCyFromJ2dot = (/** @type {number} */ j2dotPerYr) => 86400e3 * (2 /
 /** a channel on the shipped inputs with overrides (the band edges, the plant) */
 const build = (/** @type {Record<string, any>} */ over = {}) => createGiaChannel({
   loadResponse: { ...LP.loadResponse, ...(over.loadResponse || {}) }, referees: LP.referees, iceInventory: C.deepTime.iceInventory,
-  iceLoad: ICE_LOAD_ARTIFACT, forecast: FORECAST_ARTIFACT, iceResponse: F.ICE_RESPONSE,
+  iceLoad: ICE_LOAD_ARTIFACT, forecast: FORECAST_ARTIFACT, iceThreshold: F.ICE_THRESHOLD,
   j2J2000: J2, alphaJ2000: ALPHA0, earthMassKg: DT.EPOCH_PARAMS.earthMassKg, iceMeanP2: over.iceMeanP2, forecastScenarioId: over.forecastScenarioId,
 });
 const g = PLANT ? build({ loadResponse: { loveNumberFluidK2: -LP.loadResponse.loveNumberFluidK2 } }) : DT.alphaGia;
@@ -58,7 +59,7 @@ const pct = (/** @type {number} */ x) => (x * 100).toFixed(4) + ' %';
 check('α(2000) ≡ α₀', g.alphaAt(2000) === ALPHA0, `${g.alphaAt(2000)}`);
 check('J₂/J₂₀ ≡ 1 at J2000', g.j2RatioAt(2000) === 1, `${g.j2RatioAt(2000)}`);
 check('the load at J2000 ≡ 0 (the Holocene plateau)', g.loadMetresAt(2000) === 0 && g.loadMetresAt(2000 - LP.loadResponse.holoceneLoadPlateauStartKyr * 1000 + 1) === 0, `${g.loadMetresAt(2000)}`);
-check('the J2000 day untouched by the solar term', S.lEmAtAgeKgm2S(0) === DT.EPOCH_PARAMS.totalAngularMomentumKgM2S && Math.abs(DT.meanLodSecondsAtAge(0) - DT.LOD_NOW_H13_S) < 1e-10, `L_EM(0) ≡ L_EM,0; the day ${DT.meanLodSecondsAtAge(0)} (the Layer-0 round trip's ulp)`);
+check('the J2000 day untouched by the solar term', S.lEmAtAgeKgm2S(0) === DT.EPOCH_PARAMS.totalAngularMomentumKgM2S && Math.abs(DT.meanLodSecondsAtAge(0) - DT.LOD_KINEMATIC_J2000_S) < 1e-10, `L_EM(0) ≡ L_EM,0; the day ${DT.meanLodSecondsAtAge(0)} (the Layer-0 round trip's ulp)`);
 
 // ── R-G: the inputs ──
 const [p2lo, p2hi] = LP.loadResponse.iceMeanP2Band;
@@ -95,8 +96,23 @@ check('the solar row is the cited share of the lunar one', Math.abs(d.solar / d.
 
 // ── R-fore ──
 const fw = FIT.forward[g.forecastScenarioId];
-let maxd = 0; for (let i = 0; i < fw.kyrAhead.length; i++) maxd = Math.max(maxd, Math.abs(g.forecastPermilAt(2000 + fw.kyrAhead[i] * 1000) - fw.permil[i]));
-check('R-fore: the channel\'s forecast ≡ the fit artifact\'s forward table', maxd === 0, `max |Δ| ${maxd} ‰ over ${fw.kyrAhead.length} rows (${g.forecastScenarioId})`);
+let maxd = 0, offRows = 0; for (let i = 0; i < fw.kyrAhead.length; i++) { const v = g.forecastLoadMetresRelJ2000At(2000 + fw.kyrAhead[i] * 1000); maxd = Math.max(maxd, Math.abs(v - fw.loadMetresRelJ2000[i])); if (Number(v.toFixed(3)) !== fw.loadMetresRelJ2000[i]) offRows++; }
+check('R-fore: the channel\'s forecast ≡ the fit artifact\'s forward table (the one-home model from the recorded J2000 state; the table\'s 1-mm primaries reproduced exactly)', offRows === 0, `${offRows} row(s) off; max |Δ| ${maxd.toExponential(2)} m over ${fw.kyrAhead.length} rows (${g.forecastScenarioId})`);
+check('R-fore: the forecast\'s switches ≡ the table\'s', JSON.stringify(fw.transitions.map((/** @type {{kyrAhead: number, to: string}} */ t) => `${t.kyrAhead}${t.to}`)) === JSON.stringify([...Array(fw.kyrAhead.length).keys()].flatMap((k) => (k > 0 && g.forecastRegimeAt(2000 + k * 1000) !== g.forecastRegimeAt(2000 + (k - 1) * 1000) ? [`${k}${g.forecastRegimeAt(2000 + k * 1000)}`] : []))), `${fw.transitions.map((/** @type {{kyrAhead: number, from: string, to: string}} */ t) => `+${t.kyrAhead} ${t.from}→${t.to}`).join(', ')}; the first inception ${g.forecastInceptionKyrAhead} kyr ahead`);
+// plan 70 §3 — the pre-registered rules, read off the fit record: 1 and 3 pass; 2 and 4 are RECORDED FINDINGS pinned so a move is noticed, never a pass
+check('plan-70 rule 1: the switch level sits above the rule\'s inception level', FIT.rules.rule1.pass === true, `${FIT.rules.rule1.i0RefWm2.toFixed(1)} > β ${FIT.rules.rule1.betaWm2} W/m²`);
+check('plan-70 rule 3: the hindcast\'s R² ≥ the orbital line\'s', FIT.rules.rule3.pass === true && FIT.rules.rule3.r2 >= FIT.rules.rule3.orbitalLineR2, `${FIT.rules.rule3.r2} vs ${FIT.rules.rule3.orbitalLineR2.toFixed(4)}`);
+const r2m = FIT.rules.rule2.matches, r2miss = r2m.filter((/** @type {{modelMinusRecordKyr: number|null}} */ m) => m.modelMinusRecordKyr === null || Math.abs(m.modelMinusRecordKyr) > FIT.rules.rule2.tolKyr);
+check('plan-70 rule 2 — the RECORDED FINDING: seven of eight terminations inside ±6 kyr, T8 at +9 (the forcing agrees with La2004 within 1 kyr there: the ice model\'s own)', r2m.length === 8 && r2miss.length === 1 && r2miss[0].recordKyr > 700 && r2miss[0].recordKyr < 710 && r2miss[0].modelMinusRecordKyr > 6 && r2miss[0].modelMinusRecordKyr < 12, r2m.map((/** @type {{recordKyr: number, modelMinusRecordKyr: number|null}} */ m) => `${m.recordKyr}${m.modelMinusRecordKyr === null ? '(none)' : (m.modelMinusRecordKyr >= 0 ? '+' : '') + m.modelMinusRecordKyr}`).join(' '));
+const r4 = FIT.rules.rule4.byScenario;
+check('plan-70 rule 4 — the RECORDED FINDING: the rule\'s 15-m inception and the model\'s switch select different insolation minima (gaps 44–357 kyr, the thresholds 11 W/m² apart in a low-eccentricity future)', FIT.rules.rule4.pass === false && Object.values(r4).every((/** @type {any} */ s) => s.ruleMinusModelKyr === null || s.ruleMinusModelKyr > 20), Object.entries(r4).map(([id, s]) => `${id}: switch +${s.modelSwitchKyrAhead} / rule +${s.ruleInceptionKyrAhead}`).join('; '));
+// plan 68 R3's bars on the cited inception years (Archer & Ganopolski 2005, Ganopolski 2016 — comparison data, never an input): natural ±10 kyr of 50, 1000 Gt C ±20 kyr of 130
+if (INCEPTION) {
+  const ag = INCEPTION.GLACIAL_INCEPTION_REFEREES.archerGanopolski2005;
+  const sw = (/** @type {string} */ id) => r4[id]?.modelSwitchKyrAhead;
+  check('R-ref: the natural inception within ±10 kyr of the cited 50 kyr', Math.abs(sw('natural') - ag.naturalNextInceptionKyr) <= 10, `the model's switch +${sw('natural')} kyr vs ${ag.naturalNextInceptionKyr} (Berger & Loutre 2002; Archer & Ganopolski 2005; Ganopolski 2016)`);
+  check('R-ref: the 1000 Gt C inception within ±20 kyr of the cited 130 kyr', Math.abs(sw('anthropogenic-1000GtC') - ag.nextInceptionKyrByGtC[1000]) <= 20, `the model's switch +${sw('anthropogenic-1000GtC')} kyr vs ${ag.nextInceptionKyrByGtC[1000]} (Archer & Ganopolski 2005); 300 Gt C +${sw('anthropogenic-300GtC')} vs ${ag.nextInceptionKyrByGtC[300]}; 5000 Gt C +${sw('anthropogenic-5000GtC')} vs ${ag.nextInceptionKyrByGtC[5000]} (recorded)`);
+}
 check('R-fore: the drawn scenario is the input file\'s', g.forecastScenarioId === FORECAST_ARTIFACT.co2.scenarios.drawn, g.forecastScenarioId);
 check('R-fore: the forecast attaches to the plateau with zero slope', Math.abs(g.loadMetresAt(2001)) < 1e-4 && Math.abs(g.alphaRateAt(2000.5) - g.alphaRateAt(2000)) < 0.05 * Math.abs(g.alphaRateAt(2000)), `load(2001) ${g.loadMetresAt(2001).toExponential(2)} m; dα/dyr 2000 → 2000.5: ${g.alphaRateAt(2000).toExponential(4)} → ${g.alphaRateAt(2000.5).toExponential(4)}`);
 const edges = g.bandEdgeScenarioIds.map((/** @type {string} */ id) => ({ id, ch: build({ forecastScenarioId: id }) }));

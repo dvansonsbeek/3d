@@ -165,7 +165,8 @@ const INPUT_FILES = [
   'packages/physics/src/climate/ice-response.cjs',
   'packages/physics/src/climate/ice-load-artifact.cjs',
   'packages/physics/src/climate/forecast-artifact.cjs',
-  'data/ice-response-fit.json',
+  'packages/physics/src/climate/ice-threshold-model.cjs',
+  'data/ice-threshold-fit.json',
   'public/input/gia-load-physics.json',
   // v23.0 (measured): the tiers run on the SERIES-driven model (createModel with
   // data/nbody-secular-series.json) and the ΔT stack reads the climate

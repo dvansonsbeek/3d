@@ -15,7 +15,7 @@ const path = require('path');
 const DT = require(path.join(__dirname, '..', 'lib', 'deep-time.js'));
 const D2R = Math.PI / 180, R_KM = 6378.1366;
 const J2_0 = 0.00108262668, AU_KM = 149597870.7, GM_S = 132712440041.27942, GM_E = 398600.435507, E_EARTH = 0.01671022;
-const A0 = DT.A_MOON_NOW_M, LOD0 = DT.LOD_NOW_H13_S, I0 = 5.1453964;
+const A0 = DT.A_MOON_NOW_M, LOD0 = DT.LOD_KINEMATIC_J2000_S, I0 = 5.1453964;
 const EDGE = 4428.98;
 function laplacePhi(aKm, epsDeg, j2) {
   const rL5 = j2 * R_KM * R_KM * AU_KM ** 3 * (GM_E / GM_S) * Math.pow(1 - E_EARTH * E_EARTH, 1.5);

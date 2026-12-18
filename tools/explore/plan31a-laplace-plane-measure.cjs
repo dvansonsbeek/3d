@@ -28,7 +28,7 @@ const E_EARTH = 0.01671022;
 const I_M0 = 5.1453964;               // the J2000 lunar inclination (to the ecliptic ≈ the Laplace plane today)
 const FS = DT.PRECESSION_SOLAR_SHARE_J2000;
 const P0 = DT.precessionRateJ2000ArcsecPerYr();
-const LOD0 = DT.LOD_NOW_H13_S, A0 = DT.A_MOON_NOW_M;
+const LOD0 = DT.LOD_KINEMATIC_J2000_S, A0 = DT.A_MOON_NOW_M;
 const JULIAN_YEAR_S = 365.25 * 86400;
 
 function laplace(aKm, epsDeg, j2) {

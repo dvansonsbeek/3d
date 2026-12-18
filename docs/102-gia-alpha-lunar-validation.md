@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
 modelVersion: v28.0
-coefficients: sha256:f7276e1043607bcb
+coefficients: sha256:4dca89cd1a666201
 status: current
 ---
 
@@ -125,10 +125,10 @@ degree-2 response to the ice LOAD (plan 69; Milankovitch orbital forcing →
 ice sheets → the viscoelastic relaxation of the mantle → J₂ → α → LOD): the
 oblateness δJ₂(t)/J₂₀ = c·[(1 + k_e)·L(t) + (k_f − k_e)·((1 − f)·(L ∗ h_τ₁) +
 f·(L ∗ h_τ₂))] on the cited load Love numbers, L the ice above present in
-metres of sea-level equivalent from the records (and the fitted ice response
-ahead of J2000), the fast mode τ₁ = 1 kyr, the slow mode's share f =
-<!--v:giaSlowModeShare-->0.398<!--/v--> and time τ₂ =
-<!--v:giaSlowModeTau2Kyr-->12.1<!--/v--> kyr SOLVED at construction on
+metres of sea-level equivalent from the records (and the ice threshold
+model ahead of J2000), the fast mode τ₁ = 1 kyr, the slow mode's share f =
+<!--v:giaSlowModeShare-->0.397<!--/v--> and time τ₂ =
+<!--v:giaSlowModeTau2Kyr-->12.0<!--/v--> kyr SOLVED at construction on
 the cited glacial-peak amplitude (Farhat 2022) and the GIA-only present
 rate; α = α₀ + (2/3)·ΔJ₂ by the degree-2 identity. No parameters are
 fitted to the eclipse data. Detailed in [§ The α(t) physics](#the-αt-physics)
@@ -136,12 +136,27 @@ below (the retired lagged-proxy form: doc 109 §23.7).
 
 The ice history the channel responds to is the RECORD itself (plan 69): the
 sea-level stack to 800 ka and LR04 beyond it, in metres of sea-level
-equivalent, held at the Holocene plateau to J2000; ahead of J2000 the fitted
-ice response on the model's own forcing with the CO₂ state (plan 68; the
-form's one home `climate/ice-response.cjs`). The earlier comparison of
-three ice proxies through the ΔT joint fitter (plan 06 §9 item 12's WP2)
-measured the retired lagged-proxy channel and left with it (doc 109 §23.7;
-doc 111 §1.59).
+equivalent, read through a shape-preserving cubic between their 1-kyr nodes
+(a linear read put a square wave into the day's rate), held at the Holocene
+plateau to J2000. Ahead of J2000 the ice is Paillard's (1998) three-regime
+threshold model on the model's own summer-maximum insolation at 65° N of
+date, the glacial-inception threshold shifted by the cited CO₂ rule's slope
+(Talento, Willeit & Ganopolski 2024) under the drawn scenario, run from the
+state the hindcast leaves at J2000 (plan 70; ONE home
+`climate/ice-threshold-model.cjs`, the fit `data/ice-threshold-fit.json`).
+The hindcast on 0–800 ka reproduces the sea-level stack at R² 0.63 with the
+source's own parameters, every termination of the record within 6 kyr but
+one (T8, 9 kyr — the ice model's, the forcing agreeing with La2004 within
+1 kyr there), and ahead of today the next inception under natural CO₂ at
++50 kyr and under 1000 Gt C at +125 kyr, the cited model years being 50 and
+130. The linear ice response of plan 68 (`climate/ice-response.cjs`) stays
+as the forward's diagnostic: its R² 0.85 on the record was the measured
+CO₂'s — a regressor that is the climate state has no forward — and it
+carries no 100-kyr cycle. The anthropogenic melt of the next millennia is
+in neither form; the channel's J2000 rates stay the record's. The earlier
+comparison of three ice proxies through the ΔT joint fitter (plan 06 §9
+item 12's WP2) measured the retired lagged-proxy channel and left with it
+(doc 109 §23.7; doc 111 §1.59).
 
 ---
 
@@ -396,7 +411,7 @@ Type accuracy on matched events <!--v:lunarCanonRecallTypeAccuracyPercent-->99.5
 the <!--v:lunarCanonRecallTypeMismatches-->55<!--/v--> mismatches are boundary-straddlers
 (Total↔Partial with umbral magnitude within ~0.02 of 1.0, or
 Penumbral↔Partial within ~0.03 of 0). Tight (15 min) UT recall
-<!--v:lunarCanonRecallTightPercent-->80.60<!--/v--> % — what remains is the model ↔ NASA
+<!--v:lunarCanonRecallTightPercent-->83.45<!--/v--> % — what remains is the model ↔ NASA
 ΔT divergence, captured quantitatively by the per-century diagnostic. Certified under the framework-native lunar
 argument skeleton (`MOON_ARGS_FRAMEWORK_NATIVE` default ON) with the
 fully-derived e_E fluctuation (doc 66 §1): statistically
@@ -545,8 +560,8 @@ drift in either direction fails the chain:
 
 | Century | n | obs ΔT (hr) | model ΔT (hr) | residual |
 |---|---:|---:|---:|---:|
-| -800…-701 | <!--v:lunarCentury800N-->2<!--/v--> | <!--v:lunarCentury800ObsHours-->5.69<!--/v--> | <!--v:lunarCentury800FrameworkHours-->5.49<!--/v--> | <!--v:lunarCentury800ResidualHours-->−0.20<!--/v--> hr |
-| -700…-601 | <!--v:lunarCentury700N-->8<!--/v--> | <!--v:lunarCentury700ObsHours-->5.42<!--/v--> | <!--v:lunarCentury700FrameworkHours-->5.17<!--/v--> | <!--v:lunarCentury700ResidualHours-->−0.25<!--/v--> hr |
+| -800…-701 | <!--v:lunarCentury800N-->2<!--/v--> | <!--v:lunarCentury800ObsHours-->5.69<!--/v--> | <!--v:lunarCentury800FrameworkHours-->5.48<!--/v--> | <!--v:lunarCentury800ResidualHours-->−0.20<!--/v--> hr |
+| -700…-601 | <!--v:lunarCentury700N-->8<!--/v--> | <!--v:lunarCentury700ObsHours-->5.42<!--/v--> | <!--v:lunarCentury700FrameworkHours-->5.17<!--/v--> | <!--v:lunarCentury700ResidualHours-->−0.26<!--/v--> hr |
 | -600…-501 | <!--v:lunarCentury600N-->21<!--/v--> | <!--v:lunarCentury600ObsHours-->5.03<!--/v--> | <!--v:lunarCentury600FrameworkHours-->4.80<!--/v--> | <!--v:lunarCentury600ResidualHours-->−0.23<!--/v--> hr |
 | -500…-401 | <!--v:lunarCentury500N-->17<!--/v--> | <!--v:lunarCentury500ObsHours-->4.55<!--/v--> | <!--v:lunarCentury500FrameworkHours-->4.28<!--/v--> | <!--v:lunarCentury500ResidualHours-->−0.27<!--/v--> hr |
 | -400…-301 | <!--v:lunarCentury400N-->27<!--/v--> | <!--v:lunarCentury400ObsHours-->4.33<!--/v--> | <!--v:lunarCentury400FrameworkHours-->4.04<!--/v--> | <!--v:lunarCentury400ResidualHours-->−0.29<!--/v--> hr |
@@ -559,7 +574,7 @@ the tablet reductions there) is recorded and gated rather than tuned
 away; the reductions carry the Stephenson team's conversion assumptions,
 and the assumption-light cross-check agrees with the model — the
 untimed-bounds section of the same gate places the model ΔT at −135
-(<!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,832<!--/v--> s) inside the
+(<!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,828<!--/v--> s) inside the
 tablet's published totality window
 [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->, <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s.
 
@@ -582,7 +597,7 @@ the one-sided residual column above into sign-mixed, noise-class scatter:
 | Century | residual today | **pre-registered** residual after model re-reduction |
 |---|---:|---:|
 | -800…-701 | <!--v:lunarCentury800ResidualHours-->−0.20<!--/v--> hr | <!--v:lunarPredictedReduced800Minutes-->−9.3<!--/v--> min |
-| -700…-601 | <!--v:lunarCentury700ResidualHours-->−0.25<!--/v--> hr | <!--v:lunarPredictedReduced700Minutes-->−12.6<!--/v--> min |
+| -700…-601 | <!--v:lunarCentury700ResidualHours-->−0.26<!--/v--> hr | <!--v:lunarPredictedReduced700Minutes-->−13.3<!--/v--> min |
 | -600…-501 | <!--v:lunarCentury600ResidualHours-->−0.23<!--/v--> hr | <!--v:lunarPredictedReduced600Minutes-->−11.3<!--/v--> min |
 | -500…-401 | <!--v:lunarCentury500ResidualHours-->−0.27<!--/v--> hr | <!--v:lunarPredictedReduced500Minutes-->−14.1<!--/v--> min |
 | -400…-301 | <!--v:lunarCentury400ResidualHours-->−0.29<!--/v--> hr | <!--v:lunarPredictedReduced400Minutes-->−15.6<!--/v--> min |
@@ -627,7 +642,7 @@ years), so weights must not concentrate a century into one tablet.
 | -500…-401 | 14 | +2.8 ± 10.3 | −9.4 | +1.2 |
 | -400…-301 | 27 | −12.8 ± 2.8 | −12.1 | −0.3 |
 
-**χ² = <!--v:lunarPhaseCChi2-->7.5<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v--> centuries** (the rows are the governed artifact's own `phaseC.perCentury` block, `data/lunar-alignment-summary.json`, written by `tools/verify/lunar-alignment.js`; median-primary. The explore instrument
+**χ² = <!--v:lunarPhaseCChi2-->7.3<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v--> centuries** (the rows are the governed artifact's own `phaseC.perCentury` block, `data/lunar-alignment-summary.json`, written by `tools/verify/lunar-alignment.js`; median-primary. The explore instrument
 `tools/explore/phase-c-rereduction-hardened.mjs` — Stephenson-weighted
 century means, ±1-yr candidate straddle, per-table split, verdict
 against the RECORDED pre-registered column — weights the centuries
@@ -660,17 +675,17 @@ n = <!--v:lunarDenseNPlus1000-->39<!--/v-->; −400: ±<!--v:lunarDenseSeMinus40
 stack, out of sample (the cycle fit window is 1650–2017). The
 per-cycle ablation χ² (<!--v:lunarDenseCenturies-->13<!--/v--> centuries with n ≥ 5), under the certified
 framework-native Sun with the derived torque term, all from the governed
-artifact's `denseTargets.ablationChi2`: full stack <!--v:lunarDenseChi2FullStack-->63.8<!--/v-->
+artifact's `denseTargets.ablationChi2`: full stack <!--v:lunarDenseChi2FullStack-->64.5<!--/v-->
 (the Meeus-basis class, as it must be, since the torque term restores
-Meeus-class BCE timing); **minus resonator <!--v:lunarDenseChi2MinusResonator-->136.2<!--/v--> — the
+Meeus-class BCE timing); **minus resonator <!--v:lunarDenseChi2MinusResonator-->137.6<!--/v--> — the
 Core-mantle swing is confirmed outright by the eclipse record (removing
-it more than doubles the misfit)**; minus bond <!--v:lunarDenseChi2MinusBond-->46.6<!--/v--> — the
+it more than doubles the misfit)**; minus bond <!--v:lunarDenseChi2MinusBond-->47.1<!--/v--> — the
 Bond cycle receives no support from this corpus since the plan-32
 follow-up re-timed the ancient records with the completed lunar
 arguments (removing it leaves the misfit unchanged; before the
-completion it raised it by about a tenth); no cycles <!--v:lunarDenseChi2NoCycles-->96.8<!--/v-->
+completion it raised it by about a tenth); no cycles <!--v:lunarDenseChi2NoCycles-->97.7<!--/v-->
 (the stack takes a quarter off the misfit); minus
-jose5/hallstatt/jose4 = <!--v:lunarDenseChi2MinusJose5-->70.2<!--/v-->/<!--v:lunarDenseChi2MinusHallstatt-->71.7<!--/v-->/<!--v:lunarDenseChi2MinusJose4-->53.8<!--/v--> — the Joses receive
+jose5/hallstatt/jose4 = <!--v:lunarDenseChi2MinusJose5-->70.9<!--/v-->/<!--v:lunarDenseChi2MinusHallstatt-->72.4<!--/v-->/<!--v:lunarDenseChi2MinusJose4-->54.4<!--/v--> — the Joses receive
 no independent support from this corpus (removing either lowers the
 misfit, consistent with their ~179-yr period averaging out in century
 bins), and Hallstatt is supported by it since the plan-32 follow-up

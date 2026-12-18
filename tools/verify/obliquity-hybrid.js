@@ -74,7 +74,14 @@ if (!fs.existsSync(SERIES)) {
   console.error('REFUSING: data/nbody-secular-series.json missing — regenerate it first (node tools/verify/secular-series.js --write); this artifact gates on its series-integrated rate.');
   process.exit(1);
 }
-const seriesVerdict = JSON.parse(fs.readFileSync(SERIES, 'utf8')).verdict;
+// the hybrid walk's verdict on the series — the series generator's second output (plan 70: the walk's rows run on
+// the model's embed, so they live beside the series, not inside it — the series' content moves with the dump only)
+const WALK = path.join(ROOT, 'data', 'nbody-secular-walk.json');
+if (!fs.existsSync(WALK)) {
+  console.error('REFUSING: data/nbody-secular-walk.json missing — regenerate the series first (node tools/verify/secular-series.js --write); this artifact gates on its series-integrated rate.');
+  process.exit(1);
+}
+const seriesVerdict = JSON.parse(fs.readFileSync(WALK, 'utf8'));
 const seriesRate = seriesVerdict.rateJ2000ArcsecPerCy;
 if (!Number.isFinite(seriesRate) || Math.abs(seriesRate - iauRate) > Math.abs(iauRate) * 0.01) {
   console.error(`REFUSING: series-integrated rate ${Number(seriesRate).toFixed(2)} not within 1% of the IAU reference ${iauRate}`);
@@ -123,6 +130,7 @@ const art = {
     'tools/explore/stage-c-obliquity-hybrid.mjs',
     'data/nbody-deep-secular-modes.json',
     'data/nbody-secular-series.json',
+    'data/nbody-secular-walk.json',   // the series-integrated rate this artifact gates on (plan 70: the walk beside the series)
     'data/la2004-earth-51myr-back.asc',
     'data/lr04-stack.txt',   // v23.0: the realized window is the record's span
     ...modelSourceFiles(),   // v23.0: the one-home window-mean pole rate the verdict gates on (the composer plus its slices, plan 15)

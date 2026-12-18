@@ -190,7 +190,7 @@
         },
         {
           "cos": 0,
-          "sin": 145.05
+          "sin": 143.724
         }
       ],
       "T0_lattice_n": 685,
@@ -207,18 +207,9 @@
           "retired": "RETIRED (2026-09): shipped at amplitude 0 — measured to buy nothing once the GIA channel became the lagged response (kicks-only 11.89 / 21.04 s vs all three 12.04 / 21.34 s); dn/phase kept as the convention for the diagnostic column (DT_RESONATOR_COMPONENTS)."
         }
       ],
-      "rms_s": 205.268,
-      "raw_at_j2000_s": -34.00503444923238,
-      "lod_raw_at_j2000_s_per_day": 0.0009461878245585832,
-      "deep_time_checks_s": {
-        "900": -245.8439379884609,
-        "2000": -82.32559425279462,
-        "5000": 5.334235000224568,
-        "100000": -1.545960510634632e-17,
-        "-100000": 0,
-        "-5000": 0,
-        "-801": 0
-      },
+      "rms_s": 208.58,
+      "raw_at_j2000_s": -34.64653849998615,
+      "lod_raw_at_j2000_s_per_day": 0.0009431506155320225,
       "regeneration_rule": "drive-tone menu = Δn difference tones of the ACTIVE flag set (any count); refit this script after any stack change (3rd/5th cycle)",
       "status": "JOINT WORLD SHIPPED (--joint --write): the two impulse kicks from the joint equality-constrained fit, the drive tone retired at amplitude 0; phases/epochs/T0/Q remain the Stage-1/3 convention. Default-ON.",
       "impulse_consistent": true
@@ -292,15 +283,6 @@
       "rms_s": 29.228825203680508,
       "raw_at_j2000_s": -113.30945570913079,
       "lod_raw_at_j2000_s_per_day": 0.00001680286997406751,
-      "deep_time_checks_s": {
-        "900": -307.55312435661597,
-        "2000": -113.30945570913079,
-        "5000": -0.355220358043816,
-        "100000": 0.000038125516548017845,
-        "-100000": 0,
-        "-5000": 0,
-        "-901": 0
-      },
       "regeneration_rule": "drive-tone menu = Δn difference tones of the ACTIVE flag set (any count); refit this script after any stack change (3rd/5th cycle)",
       "status": "FREE-T₀ STATISTICAL REFERENCE ONLY (not for shipping): best unpinned fit; T₀ is a shape parameter here, not the physical eigenperiod"
     }
@@ -309,15 +291,16 @@
     "generator": "DT_CORRECTIONS_DISABLED=1 node tools/fit/dt-corrections-fit.js --joint --write <a FIT — re-close by hand, then npm run regen:cascade --run>",
     "files": {
       "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
-      "data/ice-response-fit.json": "sha256-content:464cb6169ed52602e17dbe3adc4bb4694812b95036137f86f23b05caa2322dd0",
-      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:cdcb9c3e912ca31b49a5bce6060c66c5178238fa2709f0d995da3bc80d4f2679",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:8514162fefdd8b562aa34d6c7eac388a1abd78225a08baf38ae7cfb3eddb6c36",
-      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:bc18d40b5dfc54a42b40ba292973d5c85ffd0b51efd7f9134fbde3aec33a52af",
+      "data/ice-threshold-fit.json": "sha256-content:0f5bbbcbcfcaaaa64657b527fb1e30e5e66273bc48a141963ba93dd73ad39267",
+      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:0e11872e6a23b7f25921a000b0922f385455190aaa6892b60ce063be8a1c13e0",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:ab1e976a7d26d3e014ef414cb8ceb9cd5058a50a475a6d797191e6d9b189bb5f",
+      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:f639869a573f51ba5ea26d65d7531fd48b51d4bbf6c50b9dfd8185ae1904e8ff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
-      "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:e517e320c0a2f1afc3ccbde0f84241f1454a0a0abff7ee0284292f1baf988628",
+      "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
+      "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:2c0d661c851582ef021f1bfbaf75fdb02d46c229e01dc521cfd22517f373872b",
       "packages/physics/src/constants/units.cjs": "sha256-tokens:9c637ce8369837337da7789b612edd2d3bed575b3c7b61377c4a46b8128c20f7",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
-      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:21d2952207de1eaeed8a4cf5373e508cf839f203d3f0089539e6699a56c86c5b",
+      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:3e82b5bcb72884233ee828e86b960ac70d044d0fdb3ab76f1d44d03fdd3444f3",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
       "packages/physics/src/deltat/moon-distance-history.cjs": "sha256-tokens:33140f38ca9ba15ff1a28b4f5d30a714d419c050ae1cc07034b847ef24a5399b",
       "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
@@ -325,13 +308,13 @@
       "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
       "packages/physics/src/time/calendar.cjs": "sha256-tokens:1ae31eee4223f8523edde0916a820a969e591cbbccd1b9e7ec13c69e5b6d4d36",
       "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
-      "public/input/climate-formula-coefficients.json": "sha256-content:d1e898d4d3c0fd92de2d38fb044591a7a9c909dac359e6087a2758449f23291a",
+      "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
       "public/input/gia-load-physics.json": "sha256-content:b2683672d07839c159bcb50b990ee08bc5980fa14fb4502a809c2809fafaf1d8",
       "public/input/morrison-stephenson-2004-deltaT-uncertainty.json": "sha256-content:1acd118d61c0088fa820c936ea4303036808a8df5717a0e4eb3541cb8fa91575",
       "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
       "tools/fit/dt-corrections-fit.js": "sha256-tokens:49330ba4c80f78e3bd2bc922b598f2a9cea0b597b80dda04085e98a7568c44a0",
-      "tools/lib/constants.js": "sha256-tokens:a1d4f988e31096b24c8cb58d9946bf389bec9535a2bb47b5e5685395713f4df0",
-      "tools/lib/deep-time.js": "sha256-tokens:219152b7c3a6c836bbadd29f4c19681e6f6a5d889b0e91d03d528d2cc7f26d40"
+      "tools/lib/constants.js": "sha256-tokens:3a5fee19b6b04449a0784e7933c65ad8f632140b11bc9e64be7ef0283fda6647",
+      "tools/lib/deep-time.js": "sha256-tokens:9bab9e378e05a8c948dab1ec88c9cc02171c6c78defdcabe46cdc9e01fbda763"
     }
   }
 }

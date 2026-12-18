@@ -41,6 +41,37 @@ function interpAscending(x, xs, ys) {
 }
 
 /**
+ * A C¹ shape-preserving cubic through sampled nodes (Fritsch & Carlson 1980: the node slopes the harmonic mean of the
+ * adjacent secants, zero at a local extremum — no overshoot, the nodes exact), clamped to the end values outside
+ * (xs ascending, uniform or not). The ice-load records (plan 70 piece D): a 1-kyr record read linearly has a slope that
+ * JUMPS at every node, and the elastic response carries each jump straight into the day's rate — a square wave the
+ * record never claimed; the C¹ read gives the continuous rate a sampled smooth load supports, and leaves a flat
+ * stretch (the Holocene plateau) exactly flat.
+ * @param {number} x @param {ArrayLike<number>} xs @param {ArrayLike<number>} ys @returns {number}
+ */
+function interpMonotoneCubic(x, xs, ys) {
+  const n = xs.length;
+  if (n < 3) return interpAscending(x, xs, ys);
+  if (x <= xs[0]) return ys[0];
+  if (x >= xs[n - 1]) return ys[n - 1];
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= x) lo = mid; else hi = mid; }
+  const h = xs[hi] - xs[lo];
+  const secant = (/** @type {number} */ i) => (ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]);
+  const slopeAt = (/** @type {number} */ i) => {
+    if (i === 0) return secant(0);
+    if (i === n - 1) return secant(n - 2);
+    const a = secant(i - 1), b = secant(i);
+    if (a * b <= 0) return 0;
+    const wa = 2 * (xs[i + 1] - xs[i]) + (xs[i] - xs[i - 1]), wb = (xs[i + 1] - xs[i]) + 2 * (xs[i] - xs[i - 1]);
+    return (wa + wb) / (wa / a + wb / b);
+  };
+  const t = (x - xs[lo]) / h, t2 = t * t, t3 = t2 * t;
+  const m0 = slopeAt(lo) * h, m1 = slopeAt(hi) * h;
+  return (2 * t3 - 3 * t2 + 1) * ys[lo] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * ys[hi] + (t3 - t2) * m1;
+}
+
+/**
  * The model's orbital histories on ONE kyr-BP axis, ascending (the past artifact and the forward one, J2000 shared:
  * the forward rows with t > 0 only). Each artifact: { t_yr_from_j2000[], e[], eps_deg[], e_sin_peri[], smx65_wm2[] }.
  * @param {{t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[], smx65_wm2?: number[]}} past
@@ -170,4 +201,4 @@ function createIceResponseEvaluator({ shipped, histories, co2, endKyrBP = -1000 
   return Object.freeze({ orbitalPermilAt, vPermilAt, co2ForcingSeries: forcingFor, endKyrBP });
 }
 
-module.exports = { ICE_RESPONSE_CO2_START_KYR_BP, interpAscending, mergeOrbitalHistories, orbitalDesignRow, createCo2OfDate, relaxSeries, relaxedLogCo2Series, createIceResponseEvaluator };
+module.exports = { ICE_RESPONSE_CO2_START_KYR_BP, interpAscending, interpMonotoneCubic, mergeOrbitalHistories, orbitalDesignRow, createCo2OfDate, relaxSeries, relaxedLogCo2Series, createIceResponseEvaluator };

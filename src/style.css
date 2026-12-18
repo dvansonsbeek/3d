@@ -2475,6 +2475,7 @@ details.wgc-chart-collapsible > .wgc-chart { margin-top:8px; }
 }
 .cfm-swatch-total { background:#ffffff; height:4px; }
 .cfm-swatch-l1    { background:#ffe066; }
+.cfm-swatch-threshold { background:#2dd4bf; }
 
 .cfm-proxy-toggle {
   display:none; align-items:center; gap:6px;

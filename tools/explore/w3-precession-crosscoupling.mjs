@@ -63,7 +63,7 @@ console.log('J2000 torque split (derived): solar %s ″/yr · lunar %s ″/yr ·
   pS0.toFixed(1), pL0.toFixed(1), (100 * fS0).toFixed(1));
 
 // ── Forward model ─────────────────────────────────────────────────────────
-const aM0_m = DT.A_MOON_NOW_M, lod0 = DT.LOD_NOW_H13_S;
+const aM0_m = DT.A_MOON_NOW_M, lod0 = DT.LOD_KINEMATIC_J2000_S;
 const physRate = (ageMa, mu) => {
   const omega = lod0 / DT.meanLodSecondsAtAge(ageMa);          // ω/ω₀
   const lun = pL0 * Math.pow(aM0_m / DT.meanMoonDistanceMetresAtAge(ageMa), 3);

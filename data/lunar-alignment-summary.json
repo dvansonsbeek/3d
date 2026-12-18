@@ -12,9 +12,9 @@
     "unmatchedCanon": 0,
     "typeAgree": 1446,
     "meanAbsResidualMinutes": 0.812,
-    "meanAbsResidualMinutesFull": 0.811840342036609,
+    "meanAbsResidualMinutesFull": 0.8118320336629604,
     "rmsResidualMinutes": 0.88,
-    "rmsResidualMinutesFull": 0.8800844026496105,
+    "rmsResidualMinutesFull": 0.8800786445927921,
     "maxAbsResidualMinutes": 1.866
   },
   "visibility": {
@@ -172,7 +172,7 @@
         "modelMinusCanonMinutes": -1.12,
         "moonAltitudeAtMaximumDeg": -1.73,
         "moonAltitudeAtFirstUmbralContactDeg": -16.64,
-        "moonAltitudeAtLastUmbralContactDeg": 11.25,
+        "moonAltitudeAtLastUmbralContactDeg": 11.26,
         "visibleDuringUmbra": true
       },
       {
@@ -189,28 +189,28 @@
         "label": "136 Mar 6 Partial",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 5.48,
-        "moonAltitudeAtMaximumDeg": 35.42,
-        "moonAltitudeAtFirstUmbralContactDeg": 48.44,
-        "moonAltitudeAtLastUmbralContactDeg": 21.53,
+        "modelMinusCanonMinutes": 5.54,
+        "moonAltitudeAtMaximumDeg": 35.41,
+        "moonAltitudeAtFirstUmbralContactDeg": 48.43,
+        "moonAltitudeAtLastUmbralContactDeg": 21.52,
         "visibleDuringUmbra": true
       },
       {
         "label": "134 Oct 20 Partial",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 6.1,
+        "modelMinusCanonMinutes": 6.15,
         "moonAltitudeAtMaximumDeg": 64.7,
-        "moonAltitudeAtFirstUmbralContactDeg": 48.87,
-        "moonAltitudeAtLastUmbralContactDeg": 67.36,
+        "moonAltitudeAtFirstUmbralContactDeg": 48.88,
+        "moonAltitudeAtLastUmbralContactDeg": 67.35,
         "visibleDuringUmbra": true
       },
       {
         "label": "133 May 6 Total",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 5.91,
-        "moonAltitudeAtMaximumDeg": 39.94,
+        "modelMinusCanonMinutes": 5.97,
+        "moonAltitudeAtMaximumDeg": 39.95,
         "moonAltitudeAtFirstUmbralContactDeg": 28.28,
         "moonAltitudeAtLastUmbralContactDeg": 40.92,
         "visibleDuringUmbra": true
@@ -219,139 +219,139 @@
         "label": "125 Apr 5 Partial",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 5.67,
-        "moonAltitudeAtMaximumDeg": 31.13,
-        "moonAltitudeAtFirstUmbralContactDeg": 23.27,
-        "moonAltitudeAtLastUmbralContactDeg": 38.37,
+        "modelMinusCanonMinutes": 5.73,
+        "moonAltitudeAtMaximumDeg": 31.14,
+        "moonAltitudeAtFirstUmbralContactDeg": 23.28,
+        "moonAltitudeAtLastUmbralContactDeg": 38.38,
         "visibleDuringUmbra": true
       },
       {
         "label": "−4 Mar 23 Total",
         "site": "Jericho",
         "found": true,
-        "modelMinusCanonMinutes": 3.36,
-        "moonAltitudeAtMaximumDeg": 32.6,
-        "moonAltitudeAtFirstUmbralContactDeg": 10.88,
-        "moonAltitudeAtLastUmbralContactDeg": 50.44,
+        "modelMinusCanonMinutes": 3.43,
+        "moonAltitudeAtMaximumDeg": 32.61,
+        "moonAltitudeAtFirstUmbralContactDeg": 10.89,
+        "moonAltitudeAtLastUmbralContactDeg": 50.45,
         "visibleDuringUmbra": true
       },
       {
         "label": "−140 Jan 27 Partial",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 1.81,
-        "moonAltitudeAtMaximumDeg": 57.85,
-        "moonAltitudeAtFirstUmbralContactDeg": 47.12,
-        "moonAltitudeAtLastUmbralContactDeg": 68.11,
+        "modelMinusCanonMinutes": 1.88,
+        "moonAltitudeAtMaximumDeg": 57.86,
+        "moonAltitudeAtFirstUmbralContactDeg": 47.14,
+        "moonAltitudeAtLastUmbralContactDeg": 68.12,
         "visibleDuringUmbra": true
       },
       {
         "label": "−173 Apr 30 Partial",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 1.31,
-        "moonAltitudeAtMaximumDeg": 37.2,
+        "modelMinusCanonMinutes": 1.39,
+        "moonAltitudeAtMaximumDeg": 37.19,
         "moonAltitudeAtFirstUmbralContactDeg": 44.04,
-        "moonAltitudeAtLastUmbralContactDeg": 25.85,
+        "moonAltitudeAtLastUmbralContactDeg": 25.84,
         "visibleDuringUmbra": true
       },
       {
         "label": "−199 Sep 12 Total",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 2.02,
-        "moonAltitudeAtMaximumDeg": 38.63,
+        "modelMinusCanonMinutes": 2.11,
+        "moonAltitudeAtMaximumDeg": 38.62,
         "moonAltitudeAtFirstUmbralContactDeg": 51.06,
-        "moonAltitudeAtLastUmbralContactDeg": 19.31,
+        "moonAltitudeAtLastUmbralContactDeg": 19.3,
         "visibleDuringUmbra": true
       },
       {
         "label": "−199 Mar 20 Total",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 1.64,
-        "moonAltitudeAtMaximumDeg": 58.37,
-        "moonAltitudeAtFirstUmbralContactDeg": 58.68,
-        "moonAltitudeAtLastUmbralContactDeg": 43.14,
+        "modelMinusCanonMinutes": 1.72,
+        "moonAltitudeAtMaximumDeg": 58.36,
+        "moonAltitudeAtFirstUmbralContactDeg": 58.69,
+        "moonAltitudeAtLastUmbralContactDeg": 43.12,
         "visibleDuringUmbra": true
       },
       {
         "label": "−200 Sep 22 Partial",
         "site": "Alexandria",
         "found": true,
-        "modelMinusCanonMinutes": 1.8,
-        "moonAltitudeAtMaximumDeg": 11.87,
-        "moonAltitudeAtFirstUmbralContactDeg": -7.23,
-        "moonAltitudeAtLastUmbralContactDeg": 30.34,
+        "modelMinusCanonMinutes": 1.88,
+        "moonAltitudeAtMaximumDeg": 11.88,
+        "moonAltitudeAtFirstUmbralContactDeg": -7.21,
+        "moonAltitudeAtLastUmbralContactDeg": 30.36,
         "visibleDuringUmbra": true
       },
       {
         "label": "−330 Sep 20 Total",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 4.04,
-        "moonAltitudeAtMaximumDeg": 40.36,
-        "moonAltitudeAtFirstUmbralContactDeg": 22.52,
-        "moonAltitudeAtLastUmbralContactDeg": 53,
+        "modelMinusCanonMinutes": 4.13,
+        "moonAltitudeAtMaximumDeg": 40.38,
+        "moonAltitudeAtFirstUmbralContactDeg": 22.54,
+        "moonAltitudeAtLastUmbralContactDeg": 53.01,
         "visibleDuringUmbra": true
       },
       {
         "label": "−381 Dec 13 Total",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 5.63,
-        "moonAltitudeAtMaximumDeg": 75.19,
-        "moonAltitudeAtFirstUmbralContactDeg": 55.7,
-        "moonAltitudeAtLastUmbralContactDeg": 75.8,
+        "modelMinusCanonMinutes": 5.73,
+        "moonAltitudeAtMaximumDeg": 75.21,
+        "moonAltitudeAtFirstUmbralContactDeg": 55.72,
+        "moonAltitudeAtLastUmbralContactDeg": 75.79,
         "visibleDuringUmbra": true
       },
       {
         "label": "−381 Jun 18 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 5.87,
-        "moonAltitudeAtMaximumDeg": 22.71,
-        "moonAltitudeAtFirstUmbralContactDeg": 10.88,
-        "moonAltitudeAtLastUmbralContactDeg": 31.11,
+        "modelMinusCanonMinutes": 5.97,
+        "moonAltitudeAtMaximumDeg": 22.72,
+        "moonAltitudeAtFirstUmbralContactDeg": 10.89,
+        "moonAltitudeAtLastUmbralContactDeg": 31.12,
         "visibleDuringUmbra": true
       },
       {
         "label": "−382 Dec 23 Partial",
         "site": "Athens",
         "found": true,
-        "modelMinusCanonMinutes": 5.93,
-        "moonAltitudeAtMaximumDeg": 6.33,
-        "moonAltitudeAtFirstUmbralContactDeg": 14.99,
-        "moonAltitudeAtLastUmbralContactDeg": -1.87,
+        "modelMinusCanonMinutes": 6.03,
+        "moonAltitudeAtMaximumDeg": 6.31,
+        "moonAltitudeAtFirstUmbralContactDeg": 14.97,
+        "moonAltitudeAtLastUmbralContactDeg": -1.89,
         "visibleDuringUmbra": true
       },
       {
         "label": "−490 Apr 26 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 10.66,
-        "moonAltitudeAtMaximumDeg": 43.98,
-        "moonAltitudeAtFirstUmbralContactDeg": 40.69,
-        "moonAltitudeAtLastUmbralContactDeg": 46.08,
+        "modelMinusCanonMinutes": 10.78,
+        "moonAltitudeAtMaximumDeg": 43.99,
+        "moonAltitudeAtFirstUmbralContactDeg": 40.7,
+        "moonAltitudeAtLastUmbralContactDeg": 46.09,
         "visibleDuringUmbra": true
       },
       {
         "label": "−501 Nov 20 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 10.61,
-        "moonAltitudeAtMaximumDeg": 76.31,
-        "moonAltitudeAtFirstUmbralContactDeg": 74.56,
-        "moonAltitudeAtLastUmbralContactDeg": 70.05,
+        "modelMinusCanonMinutes": 10.73,
+        "moonAltitudeAtMaximumDeg": 76.3,
+        "moonAltitudeAtFirstUmbralContactDeg": 74.57,
+        "moonAltitudeAtLastUmbralContactDeg": 70.03,
         "visibleDuringUmbra": true
       },
       {
         "label": "−522 Jul 17 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 11.26,
+        "modelMinusCanonMinutes": 11.38,
         "moonAltitudeAtMaximumDeg": 33.97,
-        "moonAltitudeAtFirstUmbralContactDeg": 29.22,
+        "moonAltitudeAtFirstUmbralContactDeg": 29.23,
         "moonAltitudeAtLastUmbralContactDeg": 32.43,
         "visibleDuringUmbra": true
       },
@@ -359,50 +359,50 @@
         "label": "−620 Apr 22 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 12.28,
-        "moonAltitudeAtMaximumDeg": 4.54,
-        "moonAltitudeAtFirstUmbralContactDeg": 13.8,
-        "moonAltitudeAtLastUmbralContactDeg": -4.95,
+        "modelMinusCanonMinutes": 12.42,
+        "moonAltitudeAtMaximumDeg": 4.51,
+        "moonAltitudeAtFirstUmbralContactDeg": 13.77,
+        "moonAltitudeAtLastUmbralContactDeg": -4.98,
         "visibleDuringUmbra": true
       },
       {
         "label": "−719 Sep 1 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 11.28,
-        "moonAltitudeAtMaximumDeg": 19.24,
-        "moonAltitudeAtFirstUmbralContactDeg": 5.93,
-        "moonAltitudeAtLastUmbralContactDeg": 31.15,
+        "modelMinusCanonMinutes": 11.43,
+        "moonAltitudeAtMaximumDeg": 19.27,
+        "moonAltitudeAtFirstUmbralContactDeg": 5.96,
+        "moonAltitudeAtLastUmbralContactDeg": 31.18,
         "visibleDuringUmbra": true
       },
       {
         "label": "−719 Mar 9 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 10.91,
-        "moonAltitudeAtMaximumDeg": 65.55,
-        "moonAltitudeAtFirstUmbralContactDeg": 62.75,
-        "moonAltitudeAtLastUmbralContactDeg": 65.15,
+        "modelMinusCanonMinutes": 11.06,
+        "moonAltitudeAtMaximumDeg": 65.56,
+        "moonAltitudeAtFirstUmbralContactDeg": 62.76,
+        "moonAltitudeAtLastUmbralContactDeg": 65.14,
         "visibleDuringUmbra": true
       },
       {
         "label": "−720 Mar 20 Total",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 11.04,
-        "moonAltitudeAtMaximumDeg": 45.58,
-        "moonAltitudeAtFirstUmbralContactDeg": 24.49,
-        "moonAltitudeAtLastUmbralContactDeg": 59.53,
+        "modelMinusCanonMinutes": 11.19,
+        "moonAltitudeAtMaximumDeg": 45.61,
+        "moonAltitudeAtFirstUmbralContactDeg": 24.52,
+        "moonAltitudeAtLastUmbralContactDeg": 59.54,
         "visibleDuringUmbra": true
       },
       {
         "label": "−746 Feb 6 Partial",
         "site": "Babylon",
         "found": true,
-        "modelMinusCanonMinutes": 10.78,
-        "moonAltitudeAtMaximumDeg": 32.08,
-        "moonAltitudeAtFirstUmbralContactDeg": 53.07,
-        "moonAltitudeAtLastUmbralContactDeg": 11.22,
+        "modelMinusCanonMinutes": 10.94,
+        "moonAltitudeAtMaximumDeg": 32.05,
+        "moonAltitudeAtFirstUmbralContactDeg": 53.04,
+        "moonAltitudeAtLastUmbralContactDeg": 11.19,
         "visibleDuringUmbra": true
       }
     ]
@@ -415,34 +415,34 @@
     "canonMagnitudeUmbral": 0.9199,
     "ttResidualMinutes": -1.94,
     "visibleFromBabylon": true,
-    "babylonMoonAltitudeDeg": 32.08
+    "babylonMoonAltitudeDeg": 32.05
   },
   "dtBands": {
     "overall": {
       "n": 267,
       "frameworkMeanAbsSeconds": 1245,
-      "frameworkRmsSeconds": 1809,
+      "frameworkRmsSeconds": 1810,
       "stephensonSplineMeanAbsSeconds": 1211,
       "stephensonSplineRmsSeconds": 1770
     },
     "S01": {
       "n": 125,
-      "frameworkMeanAbsSeconds": 1722,
-      "frameworkRmsSeconds": 2346,
+      "frameworkMeanAbsSeconds": 1724,
+      "frameworkRmsSeconds": 2348,
       "stephensonSplineMeanAbsSeconds": 1652,
       "stephensonSplineRmsSeconds": 2284
     },
     "S02": {
       "n": 21,
-      "frameworkMeanAbsSeconds": 975,
+      "frameworkMeanAbsSeconds": 976,
       "frameworkRmsSeconds": 1262,
       "stephensonSplineMeanAbsSeconds": 967,
       "stephensonSplineRmsSeconds": 1272
     },
     "S04": {
       "n": 9,
-      "frameworkMeanAbsSeconds": 1848,
-      "frameworkRmsSeconds": 2040,
+      "frameworkMeanAbsSeconds": 1850,
+      "frameworkRmsSeconds": 2044,
       "stephensonSplineMeanAbsSeconds": 1759,
       "stephensonSplineRmsSeconds": 1880
     },
@@ -455,8 +455,8 @@
     },
     "S07": {
       "n": 11,
-      "frameworkMeanAbsSeconds": 989,
-      "frameworkRmsSeconds": 1326,
+      "frameworkMeanAbsSeconds": 988,
+      "frameworkRmsSeconds": 1324,
       "stephensonSplineMeanAbsSeconds": 1090,
       "stephensonSplineRmsSeconds": 1417
     },
@@ -504,15 +504,15 @@
     "S14": {
       "label": "lunar obscuration estimates",
       "n": 5,
-      "frameworkMeanAbsSeconds": 743,
-      "frameworkRmsSeconds": 907,
+      "frameworkMeanAbsSeconds": 747,
+      "frameworkRmsSeconds": 911,
       "stephensonSplineMeanAbsSeconds": 605,
       "stephensonSplineRmsSeconds": 698
     },
     "babylon135": {
       "boundsLowSeconds": 11220,
       "boundsHighSeconds": 12140,
-      "frameworkSeconds": 11832,
+      "frameworkSeconds": 11828,
       "frameworkInside": true
     }
   },
@@ -520,14 +520,14 @@
     "-800": {
       "n": 2,
       "meanObservedHours": 5.69,
-      "meanFrameworkHours": 5.49,
+      "meanFrameworkHours": 5.48,
       "residualHours": -0.2
     },
     "-700": {
       "n": 8,
       "meanObservedHours": 5.42,
       "meanFrameworkHours": 5.17,
-      "residualHours": -0.25
+      "residualHours": -0.26
     },
     "-600": {
       "n": 21,
@@ -623,7 +623,7 @@
     "effectiveDeltaNdotArcsecPerCy2": 0.21,
     "predictedReducedResidualMinutes": {
       "-800": -9.3,
-      "-700": -12.6,
+      "-700": -13.3,
       "-600": -11.3,
       "-500": -14.1,
       "-400": -15.6
@@ -638,41 +638,41 @@
     "perCentury": {
       "-800": {
         "n": 2,
-        "medianMinutes": 13.3,
+        "medianMinutes": 13.2,
         "seMinutes": 49.6,
         "preRegisteredMinutes": -9.3,
         "z": 0.5
       },
       "-700": {
         "n": 6,
-        "medianMinutes": -35.8,
+        "medianMinutes": -35.9,
         "seMinutes": 10.8,
-        "preRegisteredMinutes": -12.6,
+        "preRegisteredMinutes": -13.3,
         "z": -2.1
       },
       "-600": {
         "n": 21,
-        "medianMinutes": -18.8,
+        "medianMinutes": -18.9,
         "seMinutes": 7.1,
         "preRegisteredMinutes": -11.3,
         "z": -1.1
       },
       "-500": {
         "n": 14,
-        "medianMinutes": -1.3,
+        "medianMinutes": -1.4,
         "seMinutes": 10.5,
         "preRegisteredMinutes": -14.1,
         "z": 1.2
       },
       "-400": {
         "n": 27,
-        "medianMinutes": -16.4,
+        "medianMinutes": -16.5,
         "seMinutes": 2.8,
         "preRegisteredMinutes": -15.6,
         "z": -0.3
       }
     },
-    "chi2": 7.5,
+    "chi2": 7.3,
     "chi2Centuries": 5
   },
   "denseTargets": {
@@ -685,12 +685,12 @@
     "perCentury": {
       "400": {
         "n": 5,
-        "medianSeconds": -556,
+        "medianSeconds": -558,
         "seSeconds": 365
       },
       "500": {
         "n": 11,
-        "medianSeconds": -296,
+        "medianSeconds": -297,
         "seSeconds": 327
       },
       "800": {
@@ -715,47 +715,47 @@
       },
       "1200": {
         "n": 17,
-        "medianSeconds": 161,
+        "medianSeconds": 162,
         "seSeconds": 125
       },
       "-800": {
         "n": 2,
-        "medianSeconds": 799,
+        "medianSeconds": 790,
         "seSeconds": 2973
       },
       "-700": {
         "n": 6,
-        "medianSeconds": -2146,
+        "medianSeconds": -2155,
         "seSeconds": 651
       },
       "-600": {
         "n": 21,
-        "medianSeconds": -1129,
+        "medianSeconds": -1137,
         "seSeconds": 424
       },
       "-500": {
         "n": 14,
-        "medianSeconds": -80,
+        "medianSeconds": -86,
         "seSeconds": 628
       },
       "-400": {
         "n": 27,
-        "medianSeconds": -986,
+        "medianSeconds": -992,
         "seSeconds": 166
       },
       "-300": {
         "n": 13,
-        "medianSeconds": -1256,
+        "medianSeconds": -1261,
         "seSeconds": 1391
       },
       "-200": {
         "n": 50,
-        "medianSeconds": -79,
+        "medianSeconds": -84,
         "seSeconds": 198
       },
       "-100": {
         "n": 15,
-        "medianSeconds": -51,
+        "medianSeconds": -55,
         "seSeconds": 376
       }
     },
@@ -775,22 +775,22 @@
       "1200"
     ],
     "ablationChi2": {
-      "fullStack": 63.8,
-      "minus_bond": 46.6,
-      "minus_hallstatt": 71.7,
-      "minus_jose5": 70.2,
-      "minus_jose4": 53.8,
-      "minus_resonator": 136.2,
-      "noCycles": 96.8
+      "fullStack": 64.5,
+      "minus_bond": 47.1,
+      "minus_hallstatt": 72.4,
+      "minus_jose5": 70.9,
+      "minus_jose4": 54.4,
+      "minus_resonator": 137.6,
+      "noCycles": 97.7
     }
   },
   "inputs": {
     "generator": "node tools/verify/lunar-alignment.js --write",
     "files": {
-      "data/core-mantle-resonator-stage1.json": "sha256-content:068f58d46a29b7132de3c7b20f8879f69ecc8b3de879a9cdcdbcca7fe2978395",
-      "data/deltaT-4flag-fit.json": "sha256-content:c775416906f3df709579e23270bb6b8f15f5459ca82f605f03dccbe1c888a6dd",
-      "data/ice-response-fit.json": "sha256-content:464cb6169ed52602e17dbe3adc4bb4694812b95036137f86f23b05caa2322dd0",
-      "data/nbody-secular-series.json": "sha256-content:1c9cd96ee74a7276b57bbea687d2f3c59df427e086c90f84ef08eb8c5c679031",
+      "data/core-mantle-resonator-stage1.json": "sha256-content:5f39e40dd2a89397de63c66e1e91a709864022593945f90d6b71a2777a9a2137",
+      "data/deltaT-4flag-fit.json": "sha256-content:96fd1154cf766745201c7f82b1d5196f396bbf5342e215c2f546d6afa083cf8e",
+      "data/ice-threshold-fit.json": "sha256-content:0f5bbbcbcfcaaaa64657b527fb1e30e5e66273bc48a141963ba93dd73ad39267",
+      "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
       "data/rspa20160404supp2/Table-S10.txt": "sha256:67a949e3a80574880b3e79338c3527fe9b7be639dd2c06080a098b75610abe7f",
       "data/rspa20160404supp2/Table-S11.txt": "sha256:19538f6ff8889df919da4ed1587296d540c9827d1155b605d9f3da0428916d2c",
       "data/rspa20160404supp2/Table-S12.txt": "sha256:f8f24b020db4af857c184cc164212e07d5109efda2a9c6da7551130022f1abc6",
@@ -798,10 +798,11 @@
       "data/rspa20160404supp2/Table-S14.txt": "sha256:67485e0c349f5c2e7ec3aa4f7952e93832fc1d6728f4bd8f4bfbcd26f7c6a6e6",
       "packages/api/src/app.js": "sha256-tokens:04a6538d819af4b9dbda1c1796582534624c39ef04b9649f5ef3a457e5681213",
       "packages/physics/src/chain-cycles/index.cjs": "sha256-tokens:be6f1ddec40154c86c1e8f2f71b9462a927b992e3cb60a214511f5ffd8d709ea",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:8514162fefdd8b562aa34d6c7eac388a1abd78225a08baf38ae7cfb3eddb6c36",
-      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:bc18d40b5dfc54a42b40ba292973d5c85ffd0b51efd7f9134fbde3aec33a52af",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:ab1e976a7d26d3e014ef414cb8ceb9cd5058a50a475a6d797191e6d9b189bb5f",
+      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:f639869a573f51ba5ea26d65d7531fd48b51d4bbf6c50b9dfd8185ae1904e8ff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
-      "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:e517e320c0a2f1afc3ccbde0f84241f1454a0a0abff7ee0284292f1baf988628",
+      "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
+      "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:2c0d661c851582ef021f1bfbaf75fdb02d46c229e01dc521cfd22517f373872b",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
       "packages/physics/src/earth/deep-orbital-history.cjs": "sha256-tokens:48e011f240207f4ee2b5eceef347fc236ffcd3357df7453d803183e1a0a52457",
@@ -814,7 +815,7 @@
       "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:cabd002d09d5195d090d3558a2e28617d685655ca619a77f5fbd6ffa579026d8",
       "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
       "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
-      "packages/physics/src/model/delta-t.js": "sha256-tokens:ca82471ecf504a172ca37bff60382c78ae7ae88850746a3c8dffa06b8c4d8ee3",
+      "packages/physics/src/model/delta-t.js": "sha256-tokens:68b7cfd341f14e8b5fe517dadac9cdf9d8205899b97a01df678915f63c017c20",
       "packages/physics/src/model/derived-constants.js": "sha256-tokens:bea5fcb947fed1629d3475d489ecc19c94a515644eb26c2cd38643a5a8c5c833",
       "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
       "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
@@ -840,15 +841,15 @@
       "packages/physics/src/observer/altitude.cjs": "sha256-tokens:8ae41f33078b429a5586cdbbb85655bd6338e0b66d9ef71afda2355f9bcf6a32",
       "packages/physics/src/phase/deep-calendar.cjs": "sha256-tokens:4bc28e3ea899ec4f70f568db3ebd167697b795b9740db3e2fb767d1b87f03259",
       "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
-      "public/input/climate-formula-coefficients.json": "sha256-content:d1e898d4d3c0fd92de2d38fb044591a7a9c909dac359e6087a2758449f23291a",
+      "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
       "public/input/gia-load-physics.json": "sha256-content:b2683672d07839c159bcb50b990ee08bc5980fa14fb4502a809c2809fafaf1d8",
       "public/input/lunar-eclipses-documented.json": "sha256-content:654d094072390dd74992d45c7cfb1134f9f1dc15e9f8f19820622d304ca35eb0",
       "public/input/lunar-eclipses-historical.json": "sha256-content:32901da9bb1478748eaabd70d81a6d9e2bf567f7a2ac82fe8d68c9cf645981b4",
       "public/input/lunar-eclipses-nasa.json": "sha256-content:3a734f6e8f06628f2135f09160c0a2a2ea6441528815ccbed048a61e0118b986",
       "public/input/lunar-eclipses-stephenson-2016.json": "sha256-content:c082918aaa96aed902b7222c1171003493bab3acad37c4f78adacbae3e69ba84",
       "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
-      "tools/lib/deep-time.js": "sha256-tokens:219152b7c3a6c836bbadd29f4c19681e6f6a5d889b0e91d03d528d2cc7f26d40",
-      "tools/verify/lunar-alignment.js": "sha256-tokens:9092b1e7341d6ebf52bb955e3308cb5a5096381dada3fd9323220bcdf009280d"
+      "tools/lib/deep-time.js": "sha256-tokens:9bab9e378e05a8c948dab1ec88c9cc02171c6c78defdcabe46cdc9e01fbda763",
+      "tools/verify/lunar-alignment.js": "sha256-tokens:0c4f7cd8b08dc8a1b67c58ac6fec7db808fb41bc3448cdac2bdfbb6d0cb57358"
     }
   }
 }

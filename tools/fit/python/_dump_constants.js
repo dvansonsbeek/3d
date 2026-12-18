@@ -27,7 +27,7 @@ const output = {
   meanSiderealYearDays: C.meanSiderealYearDays,
   balancedYear: C.balancedYear,
   balancedJD: C.balancedJD,
-  eocEccentricity: C.eocEccentricity,
+  eocEccentricity: C.sunNodeEocEccentricityJ2000,
 
   axialPrecessionJ2000Years: C.axialPrecessionJ2000Years,   // the IAU p_A anchor as a period
 

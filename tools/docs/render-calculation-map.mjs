@@ -144,7 +144,7 @@ function blockTidalClock() {
   if (Math.abs(Tp0 - DT.certifiedAxialPrecessionJ2000Years()) > 1e-9) throw new Error(`T_p(J2000) ≠ the certified anchor: ${Tp0}`);
   for (const t of [0, 0.01, 0.1, 1, 10, 100, 380, 650, 1400, 2460]) {
     const a = DT.meanMoonDistanceMetresAtAge(t), lod = DT.meanLodSecondsAtAge(t), al = DT.earthMoiFactorAtAge(t);
-    const w = DT.LOD_NOW_H13_S / lod, lf = Math.pow(DT.A_MOON_NOW_M / a, 3);
+    const w = DT.LOD_KINEMATIC_J2000_S / lod, lf = Math.pow(DT.A_MOON_NOW_M / a, 3);
     const pc = DT.meanLunisolarPrecessionRateArcsecPerYrAtAge(t);   // the ONE home's value — the RATE of date
     const Tp = DT.meanLunisolarPrecessionPeriodYearsAtAge(t);
     const fe = DT.precessionObliquityFactorAtAge(t);                 // cos ε̄(t)/cos ε̄(0), the cited mean obliquity

@@ -883,7 +883,7 @@ function buildSceneGraph() {
     // first engine frame only.
     startPos: 0,
     speed: Math.PI * 2,
-    eccentricity: C.eocEccentricity,
+    eccentricity: C.sunNodeEocEccentricityJ2000,
     _eccentricityKey: 'earth',
     _eocDerived: true,  // Sun EoC = e_dynamic - e_base/2
     perihelionPhaseJ2000: -2 * Math.PI * (C.startmodelJD - C.perihelionRefJD) / C.meanSolarYearDays,

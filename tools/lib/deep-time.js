@@ -90,7 +90,7 @@ function frameworkDeltaT(jd) {
 // Anchor constants under their pre-B2 names (the chain's scalars).
 const MEAN_SIDEREAL_YEAR_J2000_S = chain.meanSiderealYearSeconds;
 const MEAN_TROPICAL_YEAR_J2000_S = chain.meanTropicalYearJ2000Seconds;
-const LOD_NOW_H13_S = chain.meanLengthOfDay;
+const LOD_KINEMATIC_J2000_S = chain.meanLengthOfDay;
 const SI_TROPICAL_YEAR_DAYS = chain.siTropicalYearDays;
 const A_MOON_NOW_M = EPOCH_PARAMS.moonDistanceNowM;
 const A_LOCK_M = EPOCH_PARAMS.moonLockDistanceM;
@@ -227,7 +227,7 @@ module.exports = {
   EPOCH_PARAMS,
   _jdToSIyear, siYearToJD, yearToJDDeepTime, SI_TROPICAL_YEAR_DAYS,
   posFromJD, jdFromPos, jdTTFromPos, navigablePosRange, deltaTSecondsAtJdUT, meanDeltaTSecondsAtAges,
-  MEAN_SIDEREAL_YEAR_J2000_S, MEAN_TROPICAL_YEAR_J2000_S, LOD_NOW_H13_S, A_MOON_NOW_M, A_LOCK_M,
+  MEAN_SIDEREAL_YEAR_J2000_S, MEAN_TROPICAL_YEAR_J2000_S, LOD_KINEMATIC_J2000_S, A_MOON_NOW_M, A_LOCK_M,
   MOON_APSIDAL_J2000_S, MOON_NODAL_J2000_S, MOON_SIDEREAL_MONTH_J2000_S, SOLAR_MASS_LOSS_FRAC_PER_YR,
   earthMoiFactorAtAge, iEarthAtAge,
   meanMoonDistanceMetresAtAge, meanMoonDistanceAtAge,
