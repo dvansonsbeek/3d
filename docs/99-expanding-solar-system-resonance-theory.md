@@ -575,17 +575,16 @@ The model exposes four LOD values in the tweakpane **Day Lengths → Solar Day**
 | Layer | Definition | Physics content | J2000 value |
 |:---|:---|:---|---:|
 | **Layer 1 (Tidal Mean)** | pure-tidal chain (the cited Farhat 2022 history) + the ecliptic kinematic term, with α held at long-term L1-climate MEAN value | Isolates Moon-recession tidal drift from the glacial-cycle α oscillation. Sits ABOVE Layer 2 at J2000 because J2000 is near a Holocene interglacial (L1 minimum → α at J2000 < α at climate mean) | **86400.110143 s** |
-| **Layer 2 (+ GIA)** | Layer 1 with α(t) applied at the current epoch (at J2000 this is EARTH_MOI_FACTOR exactly) | Adds the GIA channel via the L1-orbital-coupled α(t) curve — the physics baseline used by year-length derivations | **<!--v:solarDayLayer2J2000-->86,400.003432<!--/v--> s** |
+| **Layer 2 (+ GIA)** | Layer 1 with α(t) applied at the current epoch (at J2000 this is EARTH_MOI_FACTOR exactly) | Adds the GIA channel's α(t) — the solid Earth's two-mode response to the ice records — the physics baseline used by year-length derivations | **<!--v:solarDayLayer2J2000-->86,400.003432<!--/v--> s** |
 | **Layer 3 (+ Cycles)** | Layer 2 + Σ Bond/Hallstatt/Jose5/Jose4 cyclic δLOD stack (flags only) | Cyclic sub-Milankovitch modulation WITHOUT the Core-mantle swing | **<!--v:solarDayLayer3J2000-->86,400.000657<!--/v--> s** |
 | **Layer 4 (REAL LOD)** | Layer 3 + Core-mantle swing (Resonator episode) | Physical length of one solar day — the shipped observable. Closes on the USNO target <!--v:usnoLodJ2000-->86,400.0016<!--/v--> s by construction of the joint fit (one J2000 day basis since plan 09 — see "The J2000 day basis") | **<!--v:lodRealPhysical-->86,400.001600<!--/v--> s** |
 
-**Layer 1 − Layer 2 gap (~107 ms at J2000)** — the effect of using α at climate-mean vs α at J2000:
+**Layer 1 − Layer 2 gap (~107 ms at J2000)** — the effect of using α at its glacial-cycle mean vs α at J2000:
 
 ```
-Layer 1 − Layer 2 = LOD × Δα / α
-                  = LOD × ALPHA_CLIMATE_SCALE × L1(2000) / α
-                  ≈ 86400 × (−3.93×10⁻⁷ × L1(2000)) / 0.3307
-                  ≈ 107 ms  (with L1(2000) ≈ −1.05‰, post-MPT interglacial value)
+Layer 1 − Layer 2 = LOD × Δα / α,   Δα = (2/3)·J₂₀·(⟨δJ₂/J₂₀⟩_cycle − 0)
+                  — the channel's own mean over the last glacial cycle against its J2000 value
+                    (the registry's giaMean3MyrPct is the 3-Myr form of the same reading)
 ```
 
 This gap is not fixed — it oscillates with the glacial cycle. Over the ~100 kyr Milankovitch period, Layer 1 and Layer 2 cross whenever the epoch's L1(year) equals the L1 climate mean; the gap is largest at interglacial/glacial extrema.
@@ -603,7 +602,7 @@ The model's Tidal + GIA secular rate at J2000 = **<!--v:dLodDtNetSecularJ2000-->
 | Layer | Rate (J2000) | Physical mechanism | Sign explanation |
 |:---|---:|:---|:---|
 | **Tidal baseline** (the cited Farhat 2022 history, 3.82 cm/yr today) | **<!--v:dLodDtTidalJ2000-->+2.12<!--/v--> ms/cy** | Moon recession; Earth loses angular momentum to the Moon via ocean tidal dissipation | Earth spins slower → LOD grows |
-| **GIA** (L1-orbital α(t), dα/dt = −1.35×10⁻¹¹/yr at J2000) | **<!--v:dLodDtGiaJ2000-->−0.79<!--/v--> ms/cy** | Continental rebound after LGM; mass migrating from oceans back onto polar continents; Earth's polar moment α decreases | Earth's I = αMR² shrinks, ω = L_E/I grows → LOD shrinks |
+| **GIA** (the load-physics α(t); the GIA-only J̇₂ its slow mode is solved on, through the degree-2 identity) | **<!--v:dLodDtGiaJ2000-->−0.79<!--/v--> ms/cy** | Continental rebound after LGM; mass migrating from oceans back onto polar continents; Earth's polar moment α decreases | Earth's I = αMR² shrinks, ω = L_E/I grows → LOD shrinks |
 | **All cycles** (Σ d/dt of Bond + Hallstatt + Jose5 + Jose4) | **<!--v:dLodDtAllCyclesJ2000-->−1.02<!--/v--> ms/cy** | Sub-Milankovitch cyclic modulation; zero-mean over long periods, sign flips on each half-period of each harmonic | Cyclic — sign depends on epoch; negative at J2000 (descending phase) |
 | **Core-mantle swing** (Resonator episode) | **<!--v:dLodDtResonatorJ2000-->−0.06<!--/v--> ms/cy** | Damped core-eigenmode episode (T₀ ≈ 3,916 yr, Q = 1.8); core–mantle angular-momentum exchange | Aperiodic — decaying tail of the terminated episode at J2000 |
 | **Tidal + GIA** (secular baseline, L2) | **<!--v:dLodDtNetSecularJ2000-->+1.77<!--/v--> ms/cy** | Sum of the two secular drivers | ≈ IERS observation <!--v:iersObservedDLodDt-->+1.75<!--/v--> ms/century (secular tidal + Milankovitch-scale GIA only, no sub-Milankovitch cycles) |
@@ -664,7 +663,7 @@ the moment of inertia is the candidate), and the effective pair at J2000
 encodes the same net. The lunar-only chain is what the data support; it is
 kept as a bound, never a term.
 
-The IERS observed rate is the physical Earth-rotation slowdown, integrating tidal + GIA + minor terms (mantle-core coupling ~ ±0.2 ms/century, hydrology ~ ±0.05 ms/century). The model matches to within 1% using **only two literature-anchored parameters** (LLR α₁ and Cox & Chao dJ₂/dt with the Peltier ICE-6G factor-2.0 J₂→α conversion) — no fitting to the observed rate.
+The IERS observed rate is the physical Earth-rotation slowdown, integrating tidal + GIA + minor terms (mantle-core coupling ~ ±0.2 ms/century, hydrology ~ ±0.05 ms/century). The model matches to within 1% using **only literature-anchored inputs** (LLR α₁ for the tidal channel; the cited load Love numbers and the two published GIA quantities — the glacial-peak amplitude and the GIA-only present rate — for the GIA channel) — no fitting to the observed rate.
 
 **Physical picture**: the <!--v:dLodDtNetSecularJ2000-->+1.77<!--/v--> ms/century secular LOD growth is what remains of the tidal channel after GIA cancels ~17% of the tidal effect. Without GIA, Earth would be slowing 20% faster than observed; without the tidal channel, Earth would be spinning UP at <!--v:dLodDtGiaJ2000-->−0.79<!--/v--> ms/century instead of slowing down.
 
@@ -715,13 +714,13 @@ The model's −0.35 ms/cy GIA channel reflects the **secular** (millennial-avera
   Net observed:                            +1.7 to +2.0
 ```
 
-The model rolls the "secular GIA" and "modern ice-loss acceleration" together into the single L1-orbital coupling of α(t), calibrated so `dα/dt(J2000) = −1.35×10⁻¹¹/yr` matches the pre-melt Cox & Chao baseline. This is a **design choice appropriate for millennial validation** (the L-5b lunar record covers 2.7 kyr, over which the anthropogenic ice-loss acceleration is a ~50-yr transient) but it does understate modern-era ice-loss if the tweakpane numbers were interpreted as a real-time GRACE-era rate monitor.
+The model keeps the "secular GIA" and the "modern ice-loss acceleration" apart: the channel's J2000 rate is the pre-industrial GIA-only rate its slow mode is solved on, and the 20th-century melt is a cited registry row beside it (never in the budget — doc 111 §1.59); the Framework Verification GIA row draws the channel plus that melt against Cox & Chao's observed total. This is a **design choice appropriate for millennial validation** (the L-5b lunar record covers 2.7 kyr, over which the anthropogenic ice-loss acceleration is a ~50-yr transient) but it does understate modern-era ice-loss if the tweakpane numbers were interpreted as a real-time GRACE-era rate monitor.
 
 #### Where the model differs stylistically
 
-1. **Attribution**: model carries the non-tidal contribution in two channels — the secular part as GIA-via-α(t) coupled to L1 orbital forcing, and the millennial part as the Core-mantle swing (time-varying mantle-core coupling). Mainstream typically splits into GIA + mantle-core + hydrology + modern ice-mass, with the split being **contested and model-dependent** — different authors partition the same total differently.
-2. **Factor 2.0 vs 1.5**: The J₂→α conversion factor of 2.0 sits at the mid-range of Peltier ICE-6G LOD-coupling estimates (1.5-2.5). Authors using factor 1.5 from the idealized axisymmetric derivation (Mitrovica & Peltier 1993) get a proportionally larger GIA magnitude (~−0.55 ms/cy), which would swing the model's net to ~+1.57 ms/cy — still within observational uncertainty but no longer the tight IERS match.
-3. **Zero fitting**: mainstream ΔT models (Stephenson-Morrison, NASA Espenak/Meeus) fit their non-tidal rate polynomial to the eclipse dataset. The model anchors both channels independently to satellite geodesy (Cox & Chao dJ₂/dt with Peltier ICE-6G conversion) and Lunar Laser Ranging (LLR α₁), and finds the observational IERS match emergently. This is the load-bearing scientific claim of the decomposition.
+1. **Attribution**: model carries the non-tidal contribution in two channels — the secular part as the GIA channel's α(t) on the ice records, and the millennial part as the Core-mantle swing (time-varying mantle-core coupling). Mainstream typically splits into GIA + mantle-core + hydrology + modern ice-mass, with the split being **contested and model-dependent** — different authors partition the same total differently.
+2. **The GIA-only rate**: the channel's slow mode is solved on the middle of the published GIA-only band (Mitrovica et al. 2015's pre-1990 satellite total to the ice-age calculations), so the GIA share scales with that band's edges; the day's budget closes on the eclipse era's +1.78 ± 0.03 ms/cy within 0.10 at the band's middle (the gate's R-budget row).
+3. **Zero fitting**: mainstream ΔT models (Stephenson-Morrison, NASA Espenak/Meeus) fit their non-tidal rate polynomial to the eclipse dataset. The model anchors both channels independently — the GIA channel on the cited load physics and the two published GIA quantities, the tidal channel on Lunar Laser Ranging (LLR α₁) — and finds the observational IERS match emergently. This is the load-bearing scientific claim of the decomposition.
 
 #### The +2.12 vs mainstream +2.3 tidal edge
 
@@ -1533,7 +1532,7 @@ Drivers 1 and 2 are independent in physics: tidal coupling drives Moon recession
 
 The PGR section above explains why PGR is **negligible for deep-time work** (>10⁵ yr) — it averages out over multiple ice-age cycles. But for the **historical eclipse window** (last 2-3 millennia, well within the Quaternary), PGR is the dominant *non*-tidal contributor to Earth's rotation evolution. Eclipse-timing data from this window can resolve effects of order 1-2 milliseconds in LOD that a pure-tidal model alone misses. The L-5b and L-7 validation work (lunar 270 events + solar 89 events from Stephenson, Morrison & Hohenkerk 2016) is anchored in this window and required a non-tidal correction to reach competitive accuracy.
 
-The correction is implemented as a **time-varying** Earth polar moment coefficient α(t) (anchor value <!--v:alphaJ2000-->0.3306947<!--/v--> at J2000, IERS Conventions 2010), evolving through an **L1-orbital-coupled α(t)** correction: α is tied directly to the ice-volume history built from the L1 orbital layer of the canonical Climate Formula (each LR04 regime inside its own fit window; the cited ice inventory's baseline beyond the record), so the same orbital forcing that drives ice-mass cycles also drives Earth's polar moment on the same timescale. **Anchored on the Cox & Chao 2002 satellite measurement of dα/dt at J2000; zero parameters fitted to eclipse data.** (Note: PGR and GIA refer to the same physical process — post-glacial mantle reflow — viewed from the rotation-rate community vs the satellite-gravimetry community; both terms appear in this document and in the literature.)
+The correction is implemented as a **time-varying** Earth polar moment coefficient α(t) (anchor value <!--v:alphaJ2000-->0.3306947<!--/v--> at J2000, IERS Conventions 2010), evolving as the solid Earth's **two-mode response to the ice load** of the records (the sea-level stack to 800 ka, LR04 beyond it, the cited ice inventory's baseline beyond the record), so the same orbital forcing that drives ice-mass cycles also drives Earth's polar moment on the same timescale. **Anchored on the Cox & Chao 2002 satellite measurement of dα/dt at J2000; zero parameters fitted to eclipse data.** (Note: PGR and GIA refer to the same physical process — post-glacial mantle reflow — viewed from the rotation-rate community vs the satellite-gravimetry community; both terms appear in this document and in the literature.)
 
 #### What α is and why it varies
 
@@ -1602,15 +1601,15 @@ Literature uncertainty: ±10% range across published estimates of dJ₂/dt (vari
 
 #### Mantle rheology sets the timescale
 
-The GIA relaxation timescale follows from Maxwell rheology: `τ_Maxwell = η/μ` with `μ_mantle ≈ 1.5 × 10¹¹ Pa` (shear modulus from seismic body-wave velocities) and `η_mantle ≈ 10²¹ Pa·s` (mantle viscosity from post-glacial rebound inversions), giving `τ_Maxwell ≈ 210 yr`. Continental-ice-load response at spherical-harmonic degree n = 2 (dominant ice-sheet mode) inflates this by geometric factor ~20-30, giving `τ ≈ 4-6 kyr` — the kyr scale on which α evolves.
+The mantle's relaxation timescale follows from Maxwell rheology: `τ_Maxwell = η/μ` with `μ_mantle ≈ 1.5 × 10¹¹ Pa` (shear modulus from seismic body-wave velocities) and `η_mantle ≈ 10²¹ Pa·s` (mantle viscosity from post-glacial rebound inversions), giving `τ_Maxwell ≈ 210 yr`. Continental-ice-load response at spherical-harmonic degree n = 2 (dominant ice-sheet mode) inflates this by geometric factor ~20-30, giving `τ ≈ 4-6 kyr` — the kyr scale on which α evolves.
 
-This gives the *timescale*. The shipped α(t) implementation goes further and provides the *driver*: instead of parameterising α(t) as a sum of relaxation exponentials with amplitudes fit to boundary conditions, the model binds α(t) directly to the ice-volume history built from the L1 orbital layer of the canonical Climate Formula. See **§ Refinement: climate-driven α(t)** below for the implementation.
+This gives the *timescale* class. The shipped channel carries two relaxation modes under the ice load of the records — the fast one at 1 kyr a model choice, the slow one's share <!--v:giaSlowModeShare-->0.397<!--/v--> and time <!--v:giaSlowModeTau2Kyr-->12.0<!--/v--> kyr solved on the cited glacial-peak amplitude and the GIA-only present rate, not on the ΔT record. See **§ Climate-driven α(t) — the ice load** below.
 
 #### Validation result
 
-The model's ΔT curve — the cited Earth–Moon history + the L1-orbital-coupled α(t) with J₂→α factor 2.0 + jointly-calibrated trend anchor + 4-flag ΔT stack + Core-mantle swing against the Espenak 2006 ΔT polynomial 1650–2017 — reports **20.2 minutes mean \|residual\|** against 267 valid primary-source lunar observations (-720 BCE to 1280 CE, Stephenson, Morrison & Hohenkerk 2016 tables S01/S02/S04/S05/S07/S09), versus NASA Espenak/Meeus's polynomial 20.0 minutes — a 13-s gap, with the excess over Stephenson's own fitted spline just 2 s. **<!--v:lunarEventsBeatingNasa-->114<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> events (<!--v:lunarBeatingNasaPct-->42.7<!--/v--> %) fall closer to observation than the NASA polynomial does.**
+The model's ΔT curve — the cited Earth–Moon history + the load-physics α(t) + jointly-calibrated trend anchor + 4-flag ΔT stack + Core-mantle swing against the Espenak 2006 ΔT polynomial 1650–2017 — reports **20.2 minutes mean \|residual\|** against 267 valid primary-source lunar observations (-720 BCE to 1280 CE, Stephenson, Morrison & Hohenkerk 2016 tables S01/S02/S04/S05/S07/S09), versus NASA Espenak/Meeus's polynomial 20.0 minutes — a 13-s gap, with the excess over Stephenson's own fitted spline just 2 s. **<!--v:lunarEventsBeatingNasa-->114<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> events (<!--v:lunarBeatingNasaPct-->42.7<!--/v--> %) fall closer to observation than the NASA polynomial does.**
 
-Both NASA Espenak/Meeus and Stephenson 2016 are polynomials fit to essentially this lunar dataset, so per-event residuals against either index measure fit quality against a smoothed representation of the observations rather than physical validity. The model's independent validation is the **26-event eclipse alignment audit** on documented solar eclipses (see [doc 102](102-gia-alpha-lunar-validation.md)). The model uses literature-cited constants from independent satellite gravimetry (Cox & Chao 2002 dJ₂/dt with factor-2.0 J₂→α conversion) plus the L1 orbital layer of the canonical Climate Formula for the deep-time coupling; the trend anchor and stack amplitudes/phases are calibrated against the Espenak 2006 ΔT polynomial as a documented design choice, not against eclipse data.
+Both NASA Espenak/Meeus and Stephenson 2016 are polynomials fit to essentially this lunar dataset, so per-event residuals against either index measure fit quality against a smoothed representation of the observations rather than physical validity. The model's independent validation is the **26-event eclipse alignment audit** on documented solar eclipses (see [doc 102](102-gia-alpha-lunar-validation.md)). The model uses literature-cited constants — the load Love numbers (Farhat et al. 2022) and the two published GIA quantities its slow mode is solved on — with the ice records themselves as the load; the trend anchor and stack amplitudes/phases are calibrated against the Espenak 2006 ΔT polynomial as a documented design choice, not against eclipse data.
 
 #### Where the change lives
 
@@ -1625,49 +1624,55 @@ Downstream quantities auto-update through the calculation chain: LOD, sidereal d
 See `docs/102-gia-alpha-lunar-validation.md` for:
 - The complete L-1 through L-7 validation pipeline
 - Per-table cross-source consistency analysis (Babylonian / Greek / Chinese / Arab)
-- Comprehensive hypothesis-testing section: eight alternative statistical hypotheses tested rigorously under the L1-orbital α(t) refinement, plus two follow-up predictive tests of proposed physical mechanisms (Path A: solar-activity → ionospheric coupling; Test 5: Jupiter-Saturn-Earth perihelion configuration) and a four-diagnostic drift-decomposition sequence. All correlation-based hypotheses (H3 mass-balance, Path A, Test 5) reduce to drift-tracking artifacts under per-era analysis: aggregate correlations appear strong (H3-lunar r = −0.38 "at ~4σ", Path A r = −0.54, Test 5 J-S r = −0.55) but per-era breakdowns reveal sign flips or near-zero medieval-window r values — the aggregates are drift-tracking, not causal per-observation links. The mechanisms that survive are structural: under the shipped joint-world residual none of the nine literature periodic forcings reaches FAP < 5% in the Lomb-Scargle scan (the L1-α-era Gleissberg / Jose-band detections did not survive the joint refit), the once-candidate 14.2-yr peak is resolved as a sampling-window artifact (the observation epochs' own spectral window peaks at 14.30 yr — the ~7.15-yr eclipse-cadence comb), and the residual decomposes cleanly into three physical components — a framework-native millennial-scale harmonic of the ΔT stack at **1466 yr (74 × Jupiter-Saturn synodic)** capturing the "bump", shipped default-ON as the Bond component of the 4-flag sub-Milankovitch stack (Bond + Hallstatt + Jose5 + Jose4); a fractional non-tidal channel of ~0.5 ms/century window-average (approximately 2× Cox-Chao satellite value, ~10% of the full Munk-MacDonald postulate — full MM still rejected), carried by the Core-mantle swing episode (time-varying mantle-core coupling; see doc 104); and observation noise. See doc 102 §"Eight hypotheses tested" and §"Complete residual decomposition" for the full analysis.
+- Comprehensive hypothesis-testing section: eight alternative statistical hypotheses tested rigorously under the α(t) channel, plus two follow-up predictive tests of proposed physical mechanisms (Path A: solar-activity → ionospheric coupling; Test 5: Jupiter-Saturn-Earth perihelion configuration) and a four-diagnostic drift-decomposition sequence. All correlation-based hypotheses (H3 mass-balance, Path A, Test 5) reduce to drift-tracking artifacts under per-era analysis: aggregate correlations appear strong (H3-lunar r = −0.38 "at ~4σ", Path A r = −0.54, Test 5 J-S r = −0.55) but per-era breakdowns reveal sign flips or near-zero medieval-window r values — the aggregates are drift-tracking, not causal per-observation links. The mechanisms that survive are structural: under the shipped joint-world residual none of the nine literature periodic forcings reaches FAP < 5% in the Lomb-Scargle scan (the L1-α-era Gleissberg / Jose-band detections did not survive the joint refit), the once-candidate 14.2-yr peak is resolved as a sampling-window artifact (the observation epochs' own spectral window peaks at 14.30 yr — the ~7.15-yr eclipse-cadence comb), and the residual decomposes cleanly into three physical components — a framework-native millennial-scale harmonic of the ΔT stack at **1466 yr (74 × Jupiter-Saturn synodic)** capturing the "bump", shipped default-ON as the Bond component of the 4-flag sub-Milankovitch stack (Bond + Hallstatt + Jose5 + Jose4); a fractional non-tidal channel of ~0.5 ms/century window-average (approximately 2× Cox-Chao satellite value, ~10% of the full Munk-MacDonald postulate — full MM still rejected), carried by the Core-mantle swing episode (time-varying mantle-core coupling; see doc 104); and observation noise. See doc 102 §"Eight hypotheses tested" and §"Complete residual decomposition" for the full analysis.
 
-#### Climate-driven α(t) — the L1-orbital coupling
+#### Climate-driven α(t) — the ice load
 
-**Status (plan 06 D7, the lagged channel).** The coupling shipped since
-D7 is the LAGGED response of the polar moment to the ice history the L1
-layer proxies:
+**The channel (plan 69; ONE home `@essrt/physics/climate/gia-channel`,
+doc 111 §1.59).** The polar moment follows the ice LOAD of the records as
+the solid Earth's two-mode degree-2 response:
 
-    α(t) = α₀ − k · [ L1(t) − ⟨L1⟩_τ(t) ]
+    δJ₂/J₂₀ = c · [ (1 + k_e)·L(t) + (k_f − k_e)·( (1 − f)·(L ∗ h_τ₁)(t) + f·(L ∗ h_τ₂)(t) ) ]
+    α(t)    = α₀ + (2/3) · J₂₀ · δJ₂/J₂₀
 
-with ⟨L1⟩_τ the causal exponential average over the past (mantle
-relaxation time τ), k > 0 the direct-load sign (an uncompensated ice load
-lowers α), k derived at runtime so that dα/dt(J2000) equalled the Cox & Chao
-rate, and τ = 6 kyr measured against the historical ΔT record through the
-joint fitter — THE RETIRED FORM (doc 109 §23.7). Since plan 69 the channel is
-the solid Earth's two-mode response to the ice load itself, the slow mode
-(share <!--v:giaSlowModeShare-->0.397<!--/v-->, τ₂ =
-<!--v:giaSlowModeTau2Kyr-->12.0<!--/v--> kyr) solved on the cited glacial-peak
-amplitude and the GIA-only present rate, α by the degree-2 identity — one
-home `@essrt/physics/climate/gia-channel` (doc 111 §1.59). The
-instantaneous law α ∝ L1 that this section was written for is retired:
-it placed the α maxima at the glacial maxima and had the deglacial
-transient's sign backwards — the physical sequence is spin-DOWN while the
-ice melts (meltwater equatorward, the Cheng, Tapley & Ries 2013 J₂ signal)
-and spin-UP for ~τ afterwards, of which today's −0.35 ms/cy is the tail;
-α peaks ~7–9 kyr after a deglaciation and the LGM sits slightly BELOW
-today. The physical L1 carries no in-era slope, and the lagged form closes
-the eclipse record better (full-window RMS 21.3 s vs 28.8 s). The calibration (k derived at runtime from the Cox & Chao rate, τ measured through the joint fitter) and its record are doc 102's; the sign rule that survives is the paragraph below.
+with L(t) the ice above present in metres of sea-level equivalent (the
+sea-level stack to 800 ka, held at the Holocene plateau from 4.2 ka to
+J2000; LR04 beyond it through the record's own m/‰ line to 5.32 Ma; the
+cited ice inventory's baseline beyond that, fully compensated; ahead of
+J2000 Paillard's threshold model with the committed melt as its own cited
+term — [doc 102](102-gia-alpha-lunar-validation.md) § "The load-bearing
+addition"), c the rigid-Earth response per metre from the sheets' and the
+ocean's degree-2 geometry, k_e / k_f the cited elastic and fluid load Love
+numbers (Farhat, Laskar & Boué 2022), τ₁ = 1 kyr the fast mode, and the slow
+mode's share <!--v:giaSlowModeShare-->0.397<!--/v--> and time τ₂ =
+<!--v:giaSlowModeTau2Kyr-->12.0<!--/v--> kyr SOLVED at construction on two
+published quantities — the glacial-peak amplitude and the GIA-only present
+rate. Nothing is fitted on the ΔT record or on eclipses; the Cox & Chao
+satellite rate is a referee of the observed total (the 20th-century melt
+included), never an anchor. Everything else is a prediction of the solved
+form: the last interglacial (<!--v:giaLastInterglacialPct-->0.035<!--/v--> %
+against the referee's +0.10 %, the recorded finding), the 3-Myr mean
+(<!--v:giaMean3MyrPct-->−0.0521<!--/v--> %, inside Farhat's band), the day's
+swing over the last 800 kyr (<!--v:giaDaySwingLast800KyrMs-->332<!--/v--> ms),
+the Holocene history the eclipse era sees, and the J2000 share
+<!--v:dLodDtGiaJ2000-->−0.79<!--/v--> ms/cy. The lagged-proxy form this
+section once described — a fitted line set as the driver, a gain at one
+instant, the Cox & Chao rate as the anchor — is retired (doc 109 §23.7).
 
-The model binds α(t) to the ice-volume history V(t) built from the L1 orbital layer of the canonical Climate Formula ([docs/92-climate-formula.md](92-climate-formula.md)): each LR04 regime's fitted lines inside its own window (post-MPT 0–1 Ma, iNHG–MPT 1–2.7 Ma, pre-iNHG 2.7–5.3 Ma, joined smoothly over ±50 kyr — a fitted line set is never extrapolated beyond its window, [doc 111 §1.30](111-measured-traps-and-gate-origins.md)), the 405-kyr line left out of the ice proxy (the sea-level stack says it is not ice), and beyond the record today's ice state plus the cited ice inventory's baseline (Greenland absent before the Northern-Hemisphere glaciation, all ice before the Antarctic one; the ice-free J₂ sits 1.7 × 10⁻⁴ above today's). The physical chain is:
+The physical chain is:
 
 ```
-Planetary eigenmodes → Milankovitch orbital forcing →
-Ice-mass redistribution → GIA J₂ / α → LOD
+Milankovitch orbital forcing → ice sheets (the records) →
+the solid Earth's load response: J₂ / α → LOD
 ```
 
 Every link has published literature: Hays, Imbrie & Shackleton 1976 for
-orbital → ice; Peltier ICE-6G_C for ice → J₂; Chao 2016 for α → LOD;
+orbital → ice; the load Love numbers for ice → J₂; Chao 2016 for α → LOD;
 Cheng et al. 2011 for the modern-era LAGEOS J₂ transition confirming that
 ice-mass changes measurably shift Earth's oblateness at decadal timescales
-(the underlying mechanism, not the 100-kyr cycle itself). The same L1
-orbital signal that fits LR04 δ¹⁸O inside each regime's window also drives α
-oscillations at the same periodicity — one mechanism, two observables.
+(the underlying mechanism, not the 100-kyr cycle itself). The same ice
+history drives the length-of-day oscillation through α and the J₂(t)/J₂₀
+factor of the precession of date — one load, two observables.
 
 **Do not derive this sign from the surface water redistribution.** "Warm →
 meltwater into the ocean → mass equatorward" is a real effect, but it gives
@@ -1685,8 +1690,8 @@ until it says which mechanism it means. This is standard geophysics and holds
 independently of anything in this model.
 
 **One caveat before the table.** The α(t) channel *implements* the solid-Earth
-mechanism by construction — it is anchored on Cox & Chao satellite gravimetry
-and its sign follows from the mantle flow. The 4-flag stack is *hypothesised* to
+mechanism by construction — its slow mode is solved on the cited glacial-peak
+amplitude and the GIA-only present rate, and its sign follows from the mantle flow. The 4-flag stack is *hypothesised* to
 carry the surface-mass mechanism, but that identification is **not established**:
 the stack's climate correspondence fails its null tests (§ above, and doc 102
 item 7). Read the stack row as the mechanism it is proposed to represent, not as
@@ -1695,7 +1700,7 @@ a demonstrated property of the flags.
 | | Physical process | Response to warming | Timescale |
 |---|---|---|---|
 | **Surface-mass mechanism** (proposed home of the Bond/Hallstatt/Jose5/Jose4 stack) | ice → meltwater spread through the global ocean, mass moves equatorward | moment of inertia **up** → day **lengthens** → Σ_stack > 0 | fast, effectively concurrent |
-| **α(t) / GIA channel** | solid Earth: mantle rebounds poleward once the ice load is removed | moment of inertia **down** → day **shortens** | lagged by the mantle relaxation time (τ ≈ 4–6 kyr) |
+| **α(t) / GIA channel** | solid Earth: mantle rebounds poleward once the ice load is removed | moment of inertia **down** → day **shortens** | lagged by the solved modes (1 kyr and <!--v:giaSlowModeTau2Kyr-->12.0<!--/v--> kyr, the slow one carrying <!--v:giaSlowModeShare-->0.397<!--/v--> of the viscous response) |
 
 Both are physically real, and their opposition is not a contradiction — it is
 the reason the deglacial signature *leads* peak warmth (the rebound spin-up
@@ -1706,62 +1711,45 @@ the GIA term is <!--v:dLodDtGiaJ2000-->−0.79<!--/v--> ms/cy (interglacial, reb
 term is <!--v:dLodDtAllCyclesJ2000-->−1.02<!--/v--> ms/cy and descending toward its trough at ~2206 AD. Reading one
 channel's rule onto the other's number is a category error.
 
-**Domain.** The channel's ice proxy is the Climate Formula's L1 orbital
-layer applied regime by regime: each of the three LR04 regimes (post-MPT
-0–1 Ma, iNHG–MPT 1–2.7 Ma, pre-iNHG 2.7–5.3 Ma, each with its own fitted
-amplitudes) INSIDE its own fit window, joined C¹ over ±50 kyr, the 405-kyr
-line left out of the proxy (the sea-level stack says it is not ice). A fitted
-line set is never extrapolated beyond its window ([doc 111 §1.30](111-measured-traps-and-gate-origins.md):
-the post-MPT set alone scored R² −26 on the older LR04 windows and
-oscillated at random phase for the whole deep past). Beyond the record there
-is NO orbital term — no proxy, no claim — but a BASELINE from the cited ice
-inventory referenced to TODAY's ice state: Greenland's share absent before
-the Northern-Hemisphere glaciation, all ice absent before the Antarctic one,
-so the deep channel reads the oblateness of a planet with less ice than
-today, never a window mean's. Each regime's sum of cosines on the physical L1
-lines is bounded inside its window, and the deep state is a constant per
-era; § "Climate-driven α(t)" above and doc 109 §18 carry the construction.
+**Domain.** Inside the records the load is the record itself, read through
+a shape-preserving cubic between the nodes (a load slope that jumps puts a
+step into the day's rate) and joined C¹ at every hand-over. Beyond the
+record there is NO orbital term — no proxy, no claim — but a BASELINE from
+the cited ice inventory referenced to TODAY's ice state: Greenland's share
+absent before the Northern-Hemisphere glaciation, all ice absent before the
+Antarctic one, fully compensated at those ages, so the deep channel reads
+the oblateness of a planet with less ice than today, never a window mean's.
+Ahead of J2000 the load is Paillard's threshold model on the model's own
+insolation of date, run from the state its hindcast leaves at today, with the
+committed melt of the present ice sheets as its own cited term (plan 70;
+doc 111 §1.67): its swing is the model's, not the record's — the metre line
+is the hindcast's least-squares calibration, so the forecast's amplitude is
+√R² = <!--v:giaForecastAmplitudeRatio-->0.79<!--/v--> of the stack's by
+construction and the J₂ swing ahead
+<!--v:giaForecastJ2SwingRatio-->0.73<!--/v--> of the record window's.
 
-**Properties of the L1-orbital form:**
+**Properties of the solved form:**
 
 | Property | Status |
 |---|:---:|
-| α(J2000) = EARTH_MOI_FACTOR exact | ✓ |
-| dα/dt(J2000) = Cox & Chao × factor 2.0 | ✓ (k derived at construction from the observed dJ₂/dt — no stored scale) |
-| Bounded at deep time | ✓ (each regime's periodic L1 sum inside its window, C¹ joins; the ice-inventory baseline beyond the record) |
-| C∞ smooth at J2000 (no piecewise past/future split at the anchor) | ✓ |
-| No orbital term where no proxy exists | ✓ (beyond 5.3 Ma the baseline only) |
-| Reproduces Milankovitch α oscillation | ✓ |
-| Consistent with Cheng 2011 modern J₂ transition | ✓ (mechanism reused) |
-
-**Amplitude sanity check.** Peak-to-peak Δ(δ¹⁸O) over a glacial cycle is
-~1.7‰ (LR04). The literature-independent estimate for peak-to-peak Δα over a
-glacial cycle is 100–300 ppb (Peltier ICE-6G / Cheng 2011). The lagged
-channel's peak-to-peak Δα over a glacial cycle is of the same order (the
-value is the channel's own, `alphaGia` — [doc 110](110-calculation-map.md)
-chain 3), within the model-uncertainty band for the underlying J₂
-measurements.
+| α(J2000) = EARTH_MOI_FACTOR exact; J₂/J₂₀ = 1 | ✓ (the J2000 state is the plateau's) |
+| the J2000 rate = the GIA-only present rate | ✓ (the solve's input; the 20th-century melt a cited row beside it) |
+| the glacial-peak amplitude = Farhat 2022's | ✓ (the solve's other input; the extremum at 24 ka) |
+| bounded at deep time | ✓ (the records' own range; the fully compensated inventory beyond them) |
+| the last interglacial | the recorded finding (<!--v:giaLastInterglacialPct-->0.035<!--/v--> % for +0.10 %) |
+| the 3-Myr mean inside Farhat's band | ✓ |
+| consistent with Cheng 2011's modern J₂ transition | ✓ (the elastic response to a melt) |
 
 **Visualization.** The Framework Verification modal in the simulator has an
 **Export Cycles** button on the Solar Day Length category that renders the
 LOD-vs-year prediction over −248,000 to +102,000 (the same window used for
 the Obliquity Cycles view). Marine Isotope Stage labels (MIS 8 through MIS
-2 / LGM plus the next projected glacial ~62,500 AD) confirm the model's LOD
-peaks/troughs align with independently-dated paleoclimate events: **LOD
-carries an observable ~100-kyr oscillation matching the δ¹⁸O record**, an
-emergent prediction of the L1-orbital coupling.
-
-**Why not simpler forms.** Constant α loses the Cox & Chao J2000
-calibration and the historical-eclipse ΔT correction from GIA relaxation.
-Smooth Gaussian saturation (`1−exp(−t²/τ²)`) is smooth at J2000 but has
-dα/dt(J2000) = 0, breaking Cox & Chao. Monotonic sigmoid (`tanh(t/τ)`) is
-C∞ and preserves Cox & Chao but implies α asymptotes to different values
-in past vs future, which lacks a physical mechanism. The L1-orbital
-coupling uniquely satisfies all four constraints (smooth at J2000, Cox &
-Chao preserved, bounded deep time, physically-motivated glacial-cycle
-mechanism) with no stored scale — k is derived at construction from the
-observed dJ₂/dt, and the one measured constant is the relaxation time τ
-(plan 06 D7, against the historical ΔT record).
+2 / LGM, and the threshold forecast's next inception
++<!--v:iceThresholdInception1000GtCKyr-->125<!--/v--> kyr under the drawn
+scenario) confirm the model's LOD peaks/troughs align with
+independently-dated paleoclimate events: **LOD carries an observable
+~100-kyr oscillation matching the δ¹⁸O record**, the records' own cycle
+read through the solid Earth's response.
 
 ---
 

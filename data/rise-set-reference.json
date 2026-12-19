@@ -3,14 +3,14 @@
  "generated_by": "python3 scripts/rise_set_reference.py --write",
  "inputs": {
   "scripts/rise_set_reference.py": {
-   "sha256": "784597cdee2e3a4c1a85ad7007eed14b26baf16e614a7eb2d088564f73cf150f"
+   "fingerprint": "sha256:9672d93ec47918e266d761b30938d70f727375edb74ae86616e7eefea1996fee"
   },
   "public/input/lunar-eclipses-historical.json": {
-   "sha256": "dfe1f2f4f9ef0416e451cf440475462009500b8ccfed3ce6cc35f6722324e515",
+   "fingerprint": "sha256-content:32901da9bb1478748eaabd70d81a6d9e2bf567f7a2ac82fe8d68c9cf645981b4",
    "sites": 10
   },
   "public/input/astro-reference.json": {
-   "sha256": "c9419aa13fe398f42309acba3024d13b00ba408c54d8a2d76ff528228683a598",
+   "fingerprint": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
    "moonDiameterKm": 3474.8
   }
  },

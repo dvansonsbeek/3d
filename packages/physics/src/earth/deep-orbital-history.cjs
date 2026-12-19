@@ -329,7 +329,7 @@ function createDeepOrbitalHistory({
   //   eccentricity-dependent torque).
   //
   //   DYNAMICAL ELLIPTICITY — ψ̇ ∝ (C − A)/C ∝ J₂: the injected J₂(t)/J₂₀ of
-  //   the engine's GIA channel (climate/l1-orbital j2RatioAt — the ice-age
+  //   the engine's GIA channel (climate/gia-channel j2RatioAt — the ice-age
   //   mass redistribution the length-of-day side already carries, scaled on
   //   the observed dJ₂/dt). Bounded ±5·10⁻⁴, no secular part.
   //

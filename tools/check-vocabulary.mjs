@@ -47,6 +47,10 @@ const TERMS = [
   // The former project name; the model is ESSRT, the organisation holisticuniverse.com.
   ['Holistic Universe Model', /Holistic Universe Model/gi],
   ['engine K/D as a public name', /\bengine [KD]\b/gi],
+  // The retired lagged-proxy GIA channel (plan 69; doc 109 §23.7): its L1-coupled form, its fitted gain and
+  // relaxation time, its Peltier factor and its Cox & Chao anchor — the channel is the load-physics one now.
+  // The module name `climate/l1-orbital` (the L1 evaluator) is not matched; the coupling vocabulary is.
+  ['the retired lagged-proxy GIA channel', /L1-orbital(?:-coupled| α| coupling| coupled| form| refinement| modulation)|L1-coupled|lagged L1|ALPHA_CLIMATE_SCALE|alphaClimateScale|alphaGiaRelaxation|GIA relaxation time|Peltier ICE-6G factor|factor-2\.0 J|J₂→α conversion|anchored on Cox|Cox & Chao anchor|Cox--Chao anchor|satellite anchor/g],
 ];
 
 /** The code surface's list (plan 16): the retired constructions and the deletion narrative. */
@@ -60,6 +64,8 @@ const CODE_TERMS = [
   // Info hovers carried it (the Moon's months at the genesis among them); the one hit left is a
   // constant's (the Milky Way orbit period). A row of date names today's value as "today".
   ['(at J2000) qualifier', /\(at J2000\)/g],
+  // The retired lagged-proxy GIA channel's vocabulary (the same list as the docs surface's).
+  ['the retired lagged-proxy GIA channel', /L1-orbital(?:-coupled| α| coupling| coupled| form| refinement| modulation)|L1-coupled|lagged L1|ALPHA_CLIMATE_SCALE|alphaClimateScale|alphaGiaRelaxation|GIA relaxation time|Peltier ICE-6G factor|factor-2\.0 J|J₂→α conversion|anchored on Cox|Cox & Chao anchor|Cox--Chao anchor|satellite anchor/g],
 ];
 
 /** Historical records keep the old vocabulary by design. */

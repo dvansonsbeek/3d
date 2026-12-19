@@ -31,7 +31,7 @@ The model agrees with the attribution at the off-peak class.
 
 ## Model prediction at -135 Apr 15
 
-The certified eclipse chain computes the Sun via the framework-native assembly above. The scene's Sun is placed at the SAME certified longitude by the engine every frame (`_applyEngineEarthFrame` — [doc 41](41-scene-graph-hierarchy.md) Part 7), with no fitted longitude harmonics in the display path. Moon position comes from the model's full derived lunar series (Meeus Ch. 47 base + the derived Delaunay extension terms; λ <!--v:moonSeriesLonVsJplRms-->2.84<!--/v-->″ / β <!--v:moonSeriesLatVsJplRms-->0.35<!--/v-->″ vs JPL). Earth ΔT comes from the L1-orbital-coupled α(t) tidal integrator (`meanDeltaTSecondsAtAge`).
+The certified eclipse chain computes the Sun via the framework-native assembly above. The scene's Sun is placed at the SAME certified longitude by the engine every frame (`_applyEngineEarthFrame` — [doc 41](41-scene-graph-hierarchy.md) Part 7), with no fitted longitude harmonics in the display path. Moon position comes from the model's full derived lunar series (Meeus Ch. 47 base + the derived Delaunay extension terms; λ <!--v:moonSeriesLonVsJplRms-->2.84<!--/v-->″ / β <!--v:moonSeriesLatVsJplRms-->0.35<!--/v-->″ vs JPL). Earth ΔT comes from the tidal integrator with the load-physics α(t) GIA channel (`meanDeltaTSecondsAtAge`).
 
 Audit-26 result for -135 Apr 15 (documented UT 06:14):
 
@@ -94,9 +94,9 @@ The Moon shift is 20–500× smaller than the Sun drift it stems from (the D-dep
 
 ## ΔT calibration
 
-The model's ΔT integrates LOD deviation from the J2000 anchor — the LLR-anchored Farhat 2022 tidal channel, the L1-orbital-coupled α(t) GIA channel, the ΔT cycle stack and the Core-mantle swing ([doc 104](104-millennial-rotation-swing.md)) — with **no eclipse-fitted parameters**. At -135 the model's ΔT sits between the references (NASA Five Millennium Canon ~11,969 s; Stephenson 2016 ~12,230 s), and the ΔT-free required-ΔT lands inside the tablet's published totality window [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->, <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s (`u2-dt-free-matcher.mjs`).
+The model's ΔT integrates LOD deviation from the J2000 anchor — the LLR-anchored Farhat 2022 tidal channel, the load-physics α(t) GIA channel, the ΔT cycle stack and the Core-mantle swing ([doc 104](104-millennial-rotation-swing.md)) — with **no eclipse-fitted parameters**. At -135 the model's ΔT sits between the references (NASA Five Millennium Canon ~11,969 s; Stephenson 2016 ~12,230 s), and the ΔT-free required-ΔT lands inside the tablet's published totality window [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->, <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s (`u2-dt-free-matcher.mjs`).
 
-**α(t) sensitivity**: ~3.3 km of umbra shift per 100 s of ΔT change, so the shipped α(t) constants (α = <!--v:alphaJ2000-->0.3306947<!--/v--> from IERS, dα/dt = -1.35e-11/yr from Cox & Chao dJ₂/dt with the Peltier factor-2.0 J₂→α conversion) are not load-bearing here: their full Peltier ICE-6G literature range moves the umbra by tens of km.
+**α(t) sensitivity**: ~3.3 km of umbra shift per 100 s of ΔT change, so the shipped α(t) inputs (α = <!--v:alphaJ2000-->0.3306947<!--/v--> from IERS; the GIA-only present J̇₂ the channel's slow mode is solved on) are not load-bearing here: the published GIA-only band moves the umbra by tens of km.
 
 ---
 

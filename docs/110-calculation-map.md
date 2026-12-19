@@ -125,7 +125,7 @@ Earth's spin × the solar + lunar torques on the recession history).
 | step | quantity | formula | inputs | code |
 | --- | --- | --- | --- | --- |
 | 1 | Moon distance a_M(t) | a₀ · r(t), r the CITED history's ratio a(t)/a(0) (Farhat et al. 2022, AstroGeo22, 0–4,429 Ma at 1 Myr) on a monotone cubic Hermite with the J2000 end-slope = the LLR α₁; forward of J2000 the LLR rate held; null beyond 4,429 Ma (plan 12 option A — no fitted term) | the AstroGeo22 table; α₁; a₀ = 384,399.07 km | `deltat/moon-distance-history.cjs` |
-| 2 | Earth's moment-of-inertia factor α(t) | α_J2000 − k·[V(t) − V(2000)] — the GIA channel: the polar moment's LAGGED response to the ICE-VOLUME history V(t) = the three LR04 regimes' L1 line sets each inside its own fit window (C¹ joins; the 405-kyr line out — not ice), lagged by τ, plus the cited inventory's baseline beyond the record (Greenland absent before 2.58–2.90 Ma, all ice before 33.5–34.0 Ma; `astro-reference giaIceInventory`, converted by the 120-m LGM swing); k derived at construction from the observed dJ₂/dt, no stored scale (`climate/l1-orbital` `createAlphaGiaChannel`, plan 26); α_J2000 = 0.330695 | the L1 climate formula's three LR04 regimes + the ice inventory | `deltat/deep-time-chain.js` `alphaGia` (the model reads it through `model/deep-time-chain.js`; twin `tools/lib/deep-time.js`) |
+| 2 | Earth's moment-of-inertia factor α(t) | α_J2000 + (2/3)·J₂₀·δJ₂/J₂₀ — the GIA channel: the solid Earth's two-mode degree-2 response to the ICE LOAD of the records (the sea-level stack 0–800 ka read C¹ and held at the Holocene plateau, LR04 beyond it through the record's own m/‰ line to 5.32 Ma, the cited inventory's baseline beyond that — Greenland absent before the NH glaciation, all ice before the Antarctic one, fully compensated; Paillard's threshold model ahead of J2000 with the committed melt as its own term), on the cited load Love numbers; the slow mode's share and time SOLVED at construction on the cited glacial-peak amplitude and the GIA-only present rate (`climate/gia-channel` `createGiaChannel`, plan 69; doc 111 §1.59); α_J2000 = 0.330695 | the ice records + `gia-load-physics.json` + the ice inventory | `deltat/deep-time-chain.js` `alphaGia` (the model reads it through `model/deep-time-chain.js`; twin `tools/lib/deep-time.js`) |
 | 3 | day length LOD(t) | 2π·I(t) / (L_EM(t) − L_M(t)), I = α·M_E·R_E², L_M = m_M·√(GM_EM·a_M)·√(1 − e_M²) — angular-momentum conservation in the Earth–Moon system; L_EM constant (the solar channels that once made it time-dependent beyond the era were deleted at plan 12 option A) | steps 1–2; L_EM from Layer 0 (chain 1's √(1 − e_M²) factor) | `deltat/deep-time.cjs` `lodSecondsAtAge`; L_EM `layer0/derive-params.js` `deriveEpochParams` (`totalAngularMomentumKgM2S`) |
 | 4 | spin rate ω(t) | 2π / LOD(t) | step 3 | (implicit) |
 | 5 | the spin factor ω(t)/ω₀ = LOD₀/LOD(t) | **LOD_J2000/LOD(t)** | LOD_J2000 = ω₀ = 86,400 s (the SI day) | `earth/precession-composed` `torqueRateArcsecPerYrAtAge` (`lodJ2000Seconds / lod`) |
@@ -146,7 +146,7 @@ above it.
 | route | sidereal year of date | tropical year of date | code |
 | --- | --- | --- | --- |
 | **(B) the one-family route** — `model.yearLengths.axialPrecessionYearsAtYear` ("THE ONE HOME for the of-date year lengths") | the D6 λ̇ channel: massLossLaw(y)/lamDotRel(y), the engine's own banked mean-longitude drift (each node the least-squares quadratic slope of the run's unwrapped L over ±5 kyr) | 1/T_trop = 1/T_sid + p(y)/(360°·365.25 d) with p(y) the year-over-year retrograde advance of the hybrid's equinox in its GENERAL-PRECESSION longitude — the broken angle through the node of the ecliptic of date on the J2000 ecliptic (the p_A of the literature; the projected longitude atan2(g_y, g_x) parts from it with the square of the ecliptic's tilt: 0.05 s of year at ±4 kyr, ~1 s beyond 100 kyr, 5.9″ of Sun at −3000) — the lunisolar α-integration of ŝ against the engine's n̂(t), self-anchored so the realized J2000 rate equals 360/T_p,J2000 per Julian year exactly; the beat T_sid·T_trop/((T_sid − T_trop)·365.25 d) is quoted in Julian years, the unit of that rate | `earth/year-lengths.cjs`; `earth/sidereal-year-channel.cjs`; `earth/deep-orbital-history.cjs` (`generalPrecessionLonDeg`) |
-| the hybrid's own α(t) — the precession constant of date | — | — | `model/one-source-movement.js` (the `oneSourceM` wiring); `deep-orbital-history.cjs` (`alphaAtGeneral`); `climate/l1-orbital.cjs` (`j2RatioAt`) |
+| the hybrid's own α(t) — the precession constant of date | — | — | `model/one-source-movement.js` (the `oneSourceM` wiring); `deep-orbital-history.cjs` (`alphaAtGeneral`); `climate/gia-channel.cjs` (`j2RatioAt`) |
 
 At J2000 route (B) reads 25,771.575 yr = <!--v:generalPrecessionIau2006ArcsecPerYr-->50.2880<!--/v--> ″/yr — the IAU 2006 value
 exactly (P03's <!--v:generalPrecessionIau2006ArcsecPerCy-->5,028.796195<!--/v-->″/cy, the input `generalPrecessionJ2000_arcsecPerYr`). This is the
@@ -182,14 +182,14 @@ J₂(t)/J₂₀  = 1 − k_J · [ L1′(t) − L1′(2000) ] / J₂₀          
 F_sun is the solar-share row below evaluated of date — the same
 (1 − e²)^(−3/2), with e(t) the one-source eccentricity the integration
 already carries. J₂(t)/J₂₀ is the GIA channel's second observable
-(`climate/l1-orbital.cjs` `j2RatioAt`): the ice-age mass redistribution the
+(`climate/gia-channel.cjs` `j2RatioAt`): the ice-age mass redistribution the
 length-of-day side carries as α(t), read in its own observable, on the same
 ice-volume history (plan 26: the windowed LR04 regimes inside the record,
 the inventory's baseline beyond — +2.0·10⁻⁵ in the Antarctic-only era,
-+1.74·10⁻⁴ before the Antarctic glaciation) — k_J is
-fixed by the OBSERVED dJ₂/dt (input `j2RateJ2000PerYr`, Cox & Chao 2002:
-<!--v:j2RateJ2000Per1e11Yr-->−4.5<!--/v--> ×10⁻¹¹ /yr), so the J₂→α conversion of the length-of-day side never
-enters. Measured (`tools/verify/equinox-vs-vondrak.js`, theory against
++1.74·10⁻⁴ before the Antarctic glaciation) — the slow mode is solved
+on the GIA-only present rate (the referee input, <!--v:j2RateJ2000Per1e11Yr-->−4.5<!--/v--> ×10⁻¹¹ /yr) and
+the cited glacial-peak amplitude, and the oblateness and α share one table
+through the degree-2 identity. Measured (`tools/verify/equinox-vs-vondrak.js`, theory against
 theory): the equinox of date sits within <!--v:equinoxVsVondrakMaxAbsArcsec-->8.4<!--/v-->″ of Vondrák et al. (2011)
 over ±3000 yr (<!--v:equinoxVsVondrakMaxAbsInnerArcsec-->2.4<!--/v-->″ inside −500…+2500) where the secular law alone reads
 <!--v:equinoxSecularOnlyMaxAbsArcsec-->28.2<!--/v-->″;

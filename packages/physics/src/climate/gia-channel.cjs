@@ -1,7 +1,7 @@
 /**
  * THE GIA CHANNEL FROM LOAD PHYSICS — ONE home (holisticuniverse plan 69; doc 111 §1.59). The oblateness and the
  * polar moment of date as the solid Earth's degree-2 response to the ICE LOAD, in place of the retired lagged-proxy
- * channel (doc 109 §23: the Cox & Chao anchor, the factor 2.0 and the fitted τ).
+ * channel (doc 109 §23: the anchor on Cox & Chao's observed J̇₂, the factor 2.0 and the fitted τ).
  *
  * THE FORM. A two-mode viscoelastic Earth under the load L(t), the ice above present in metres of sea-level equivalent:
  *

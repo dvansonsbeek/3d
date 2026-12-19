@@ -1526,7 +1526,7 @@ const R_EARTH_M        = (diameters.earthDiameter / 2) * 1000;        // km → 
                        // Used for the L_TOTAL_EM angular-momentum anchor below; the time-
                        // varying value for LOD evolution is iEarthAtAge(t_Ma).
 
-// ─── α(t): L1-orbital-coupled GIA contribution to polar moment ───
+// ─── α(t): the GIA channel's contribution to the polar moment (ONE home @essrt/physics/climate/gia-channel) ───
 //
 // Earth's polar moment coefficient α = C/(M·R²) is NOT strictly constant. As
 // continents rebound from the last ice age — and, on 100-kyr timescales, as
@@ -1570,9 +1570,9 @@ const R_EARTH_M        = (diameters.earthDiameter / 2) * 1000;        // km → 
 // GIA form (Peltier 2004 ICE-5G(VM2), 3 exponential modes with τ derived
 // from Maxwell rheology × spherical-harmonic geometric factors). That form
 // produced a slope discontinuity at t_Ma = 0 (LOD chart kink at J2000); the
-// L1-orbital-coupled form here is smooth everywhere (C∞) and reproduces the
-// Milankovitch α oscillation as an emergent prediction. See doc 99 §
-// "Refinement: climate-driven α(t)" for the transition rationale.
+// load-physics channel (plan 69: the solid Earth's two-mode degree-2 response to the ice
+// records, its slow mode solved on two published quantities) carries the Milankovitch α
+// oscillation as the records' own. See doc 102 § "The load-bearing addition" and doc 111 §1.59.
 
 /** α(t) — polar moment coefficient at age t_Ma (millions of years before J2000).
  *
@@ -1591,11 +1591,10 @@ const R_EARTH_M        = (diameters.earthDiameter / 2) * 1000;        // km → 
  *  FACTOR exactly, and reproduces the glacial-cycle α oscillation as an
  *  emergent prediction from the same orbital physics fitted against δ¹⁸O.
  *
- *  Modern anchor: dα/dt at J2000 = -1.35e-11 /yr, derived from Cox & Chao 2002
- *  dJ₂/dt = -2.7e-11 /yr via J₂→α conversion factor 2.0 (Peltier ICE-6G LOD-
- *  coupling range; was factor 1.5 per Cheng-Tapley-Ries 2013). The choice of
- *  factor 2.0 was pinned by empirical L-5b|R| optimum with LLR-anchored α₁ —
- *  physically defensible given the model-dependent J₂→α conversion uncertainty.
+ *  J2000 rate: the GIA-only present J̇₂ the channel's slow mode is solved on (the published
+ *  band's middle; gia-load-physics.json), through the degree-2 identity Δα = (2/3)ΔJ₂. The
+ *  Cox & Chao 2002 satellite rate is a REFEREE of the observed total (the 20th-century melt
+ *  included), never an anchor (doc 111 §1.59).
  *
  *  Sign: warmer (lower δ¹⁸O = interglacial) ↔ less continental ice ↔
  *  mass shifts equatorward → smaller α. Peltier & Wu 1984.
@@ -1607,11 +1606,10 @@ const R_EARTH_M        = (diameters.earthDiameter / 2) * 1000;        // km → 
  *  periodic pattern, not a physics prediction. */
 // (the GIA channel's regime, 'lr04-post-mpt', is named inside the deep-time chain — B2)
 // Calibration: dα/dt at J2000 = −1.35e-11/yr — Cox & Chao 2002 dJ₂/dt =
-// −2.7e-11/yr ÷ the conversion factor 2.0 (Peltier ICE-6G LOD-coupling range).
-// The GIA channel — the LAGGED response of the polar moment to the L1 ice
-// history: ONE home in @essrt/physics/climate/l1-orbital (createAlphaGiaChannel
-// — k derived from the Cox–Chao rate, τ measured against the historical ΔT
-// record); the deep-time chain builds it.
+// The GIA channel — the solid Earth's two-mode response to the ice records: ONE home in
+// @essrt/physics/climate/gia-channel (createGiaChannel — the load response cited, the slow
+// mode solved on the glacial-peak amplitude and the GIA-only present rate); the deep-time
+// chain builds it.
 // ───── THE deep-time chain — ONE home ─────
 // @essrt/physics deltat/deep-time-chain assembles, from the generated
 // constants, the fitted coefficients, the deep-mode table and the cited
@@ -1843,7 +1841,7 @@ function meanLodSecondsAtAgeMeanAlpha(t_Ma) {
  *              dLOD/dt = −LOD²/(2π) × dω_E/dt, with dω_E/dt = −(dL_M/dt) / I_E
  *              and dL_M/dt = m_M × (1/2) × √(GM_(E+M)/a) × (da/dt) × √(1−e²).
  *              Sign is positive (LOD grows as Moon recedes).
- *    gia     — L1-orbital-coupled α(t) contribution (Layer 2):
+ *    gia     — the GIA channel's α(t) contribution (Layer 2):
  *              dLOD/dt = LOD × (dα/dt)/α. Sign is negative in the Holocene
  *              (α is decreasing → I shrinks → Earth spins faster → LOD shrinks).
  *              Sign flips over glacial cycles as L1 orbital forcing swings.
@@ -1859,8 +1857,8 @@ function meanLodSecondsAtAgeMeanAlpha(t_Ma) {
  *  Uses instantaneous LOD, α, and their time derivatives at the given epoch —
  *  so the decomposition varies with the L1 glacial cycle, sub-Milankovitch
  *  harmonic phase, and deep-time tidal evolution. Not fitted to the IERS rate;
- *  the tidal + GIA anchors are literature-only (LLR α₁ 3.82 cm/yr; Cox & Chao
- *  dJ₂/dt via factor-2.0 J₂→α conversion). The stack is fit against Espenak
+ *  the tidal + GIA terms are literature-only (LLR α₁ 3.82 cm/yr; the GIA-only present
+ *  J̇₂ the channel's slow mode is solved on). The stack is fit against Espenak
  *  history 1650-2017 as a documented design choice. */
 function dLodDtDecompositionAtAge(t_Ma) {
   // 8.4-3 S-D5: shared module — which anchors the cycle-channel year at
@@ -16637,9 +16635,8 @@ const VFP_CATEGORIES = [
   {
     // ── The GIA channel's second observable, J₂(t)/J₂₀ − 1 in ‰ — the LAST
     // Earth-clock row (doc 111 §1.59). The channel is the α(t) law's J₂ twin
-    // (`climate/l1-orbital.cjs` createAlphaGiaChannel: α = α₀ − k·(V − V₂₀₀₀)
-    // with α₀ the J2000 moment-of-inertia factor, J₂/J₂₀ = 1 − k_J·(V − V₂₀₀₀),
-    // both gains set by the OBSERVED J̇₂). The referee publishes STAGE values
+    // (`climate/gia-channel.cjs` createGiaChannel: δJ₂/J₂₀ the two-mode load response to the
+    // ice records, α = α₀ + (2/3)ΔJ₂ by the degree-2 identity). The referee publishes STAGE values
     // and bounds, not a curve — Farhat, Laskar & Boué 2022's full-GIA
     // δJ₂/J₂, the one published computation of the same observable through
     // the ice ages — drawn as points with their bands and its three 3-Myr bounds
@@ -23205,7 +23202,7 @@ function setupGUI() {
   }), 'Pure tidal channel \u2014 Moon-recession torque only, no GIA compensation, no cycles. Angular-momentum conservation using Farhat 2022 polynomial (LLR-anchored at 3.82 cm/yr at J2000, Dickey 1994 / Chapront 2002). At J2000: +2.12 ms/century, essentially flat across the Holocene. Sign is positive \u2014 Earth loses angular momentum to the Moon, spins slower, LOD grows. Bedrock reference above which GIA subtracts and cycles oscillate.');
   addTooltip(dLodDtFolder.addBinding(predictions, 'dLodDtGia_msCy', {
     label: 'GIA', readonly: true, format: fmt3msCy
-  }), 'Glacial Isostatic Adjustment channel (\u03b1(t) coupling). L1-orbital-coupled \u03b1(t): dLOD/dt = LOD \u00d7 (d\u03b1/dt) / \u03b1. At J2000: \u22120.35 ms/century (from Cox & Chao dJ\u2082/dt \u00d7 factor-2.0 J\u2082\u2192\u03b1 conversion, Peltier ICE-6G LOD-coupling range). Sign is negative in the Holocene \u2014 mass migrating from oceans back onto polar continents shrinks Earth\'s polar moment \u03b1, spinning Earth up. Sign flips over glacial cycles: reaches ~+0.6 ms/cy near year 13,000 AD (returning glacial max), passes through 0 near 5,000 AD and 23,000 BCE, reaches ~\u22121.2 ms/cy near 11,000 BCE (glacial minimum \u2192 interglacial ramp).');
+  }), 'Glacial Isostatic Adjustment channel: dLOD/dt = LOD \u00d7 (d\u03b1/dt) / \u03b1, with \u03b1(t) the solid Earth\'s two-mode response to the ice records (the slow mode solved on the cited glacial-peak amplitude and the GIA-only present rate; doc 111 \u00a71.59). At J2000 the GIA-only rate of the rebound (the Framework Verification GIA row reads it live). Sign is negative in the Holocene \u2014 the mantle still flowing poleward under the vanished ice shrinks Earth\'s polar moment \u03b1, spinning Earth up; it flips over the glacial cycles as ice grows and melts (the dLOD/dt panel draws the history).');
   addTooltip(dLodDtFolder.addBinding(predictions, 'dLodDtStack_msCy', {
     label: 'All cycles', readonly: true, format: fmt3msCy
   }), 'Sum of the 4 sub-Milankovitch harmonic cycles: Bond (1466 yr) + Hallstatt (2430 yr) + Jose5 (897 yr) + Jose4 (716 yr). d/dt of their combined \u03b4LOD contribution. Captures millennial-scale rhythm on top of the Tidal + GIA secular baseline; maps to sub-Milankovitch climate oscillations (Bond events, Hallstatt cycle solar-activity modulation, etc.). Zero-mean over long periods; sign flips on each half-period of each harmonic.');

@@ -10,9 +10,11 @@
  * and runs the model's own instrument (packages/physics/src/observer/rise-set.cjs riseSetAtDay: the
  * GEOCENTRIC altitude on the model's apparent places of date, the Moon's threshold on its parallax of
  * date) on the same 288 site-days:
- *   1. the record names the CURRENT referee script and the CURRENT inputs it read (their sha256: the lunar
- *      list the ten sites come from, the astro reference the Moon's diameter comes from) — a change without a
- *      regenerated record fails naming the command; the referee's thresholds — its own copy of Meeus's
+ *   1. the record names the CURRENT referee script and the CURRENT inputs it read (their fingerprints in
+ *      tools/lib/artifact-inputs.js's convention — a JSON by its content minus the documentation keys, so a
+ *      description edit moves nothing, the script by its bytes: the lunar list the ten sites come from, the
+ *      astro reference the Moon's diameter comes from) — a change without a regenerated record fails naming
+ *      the command; the referee's thresholds — its own copy of Meeus's
  *      convention, an unavoidable twin — ≡ the package's constants and the Moon's radius ≡ the model's
  *      lunar diameter / 2 (the twin pinned to its one home);
  *   2. every row's STATE agrees (normal / no-rise / no-set / always-up / always-down), and every event
@@ -31,7 +33,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const crypto = require('node:crypto');
+const { matchesRecorded, fingerprint } = require('../lib/artifact-inputs.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const RECORD = 'data/rise-set-reference.json';
@@ -55,10 +57,9 @@ async function main() {
 
   // 1. the record names the current referee script and the current inputs it read
   for (const file of [SCRIPT, 'public/input/lunar-eclipses-historical.json', 'public/input/astro-reference.json']) {
-    const sha = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, file))).digest('hex');
-    const recorded = rec.inputs && rec.inputs[file] && rec.inputs[file].sha256;
-    if (recorded !== sha) bad(`${RECORD} was generated on another ${file} (sha256 ${String(recorded).slice(0, 12)}… vs ${sha.slice(0, 12)}…) — regenerate: python3 ${SCRIPT} --write`);
-    else ok(`${RECORD} names the current ${file} (${sha.slice(0, 12)}…)`);
+    const recorded = rec.inputs && rec.inputs[file] && rec.inputs[file].fingerprint;
+    if (!matchesRecorded(file, recorded)) bad(`${RECORD} was generated on another ${file} (recorded ${String(recorded).slice(0, 28)}… vs ${fingerprint(file).slice(0, 28)}…) — regenerate: python3 ${SCRIPT} --write`);
+    else ok(`${RECORD} names the current ${file} (${String(recorded).slice(0, 28)}…)`);
   }
   console.log(`      referee: astropy ${rec.referee.astropy}, erfa ${rec.referee.erfa}, ${rec.referee.ephemeris}`);
 
