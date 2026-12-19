@@ -4,7 +4,7 @@
  *   referees: { glacialPeakAmplitudeRel: number, giaOnlyJ2RateJ2000PerYr: number },
  *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
  *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
- *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any } },
+ *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[], smx65_wm2?: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any }, committedMelt: import('./committed-melt.cjs').CommittedMeltTable },
  *   iceThreshold: import('./ice-threshold-model.cjs').IceThresholdParams & { seaLevelInterceptM: number, seaLevelPerUnitM: number, stateJ2000: { regime: 'i'|'g'|'G', v: number } },
  *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
  *   iceMeanP2?: number, forecastScenarioId?: string,
@@ -50,6 +50,7 @@ export function createGiaChannel(cfg: {
             e: number[];
             eps_deg: number[];
             e_sin_peri: number[];
+            smx65_wm2?: number[];
         };
         co2: {
             epica: {
@@ -62,6 +63,7 @@ export function createGiaChannel(cfg: {
             };
             scenarios: any;
         };
+        committedMelt: import("./committed-melt.cjs").CommittedMeltTable;
     };
     iceThreshold: import("./ice-threshold-model.cjs").IceThresholdParams & {
         seaLevelInterceptM: number;
@@ -93,6 +95,47 @@ export function createGiaChannel(cfg: {
     forecastLoadMetresRelJ2000At: (year: number) => number;
     /** the first glacial inception ahead under the drawn scenario, kyr ahead of J2000 (null inside the reach: none) */
     forecastInceptionKyrAhead: number | null;
+    /** the committed melt of the present ice sheets under the drawn scenario: the ice removed since J2000, metres of sea-level equivalent (before the geometry and the glacial weight). @param {number} year */
+    forecastMeltMetresAt: (year: number) => number;
+    /** the same in the channel's glacial-geometry metres (each component by its own P₂), before the glacial weight. @param {number} year */
+    forecastMeltGlacialMetresAt: (year: number) => number;
+    /** the melt's own object — the per-component courses and rates (the gate's instrument) */
+    forecastMeltCourse: Readonly<{
+        releaseGtC: number;
+        horizonKyr: number;
+        antarcticHorizonMetres: number;
+        greenlandAndGlaciersHorizonMetres: number;
+        commitmentMetres: number;
+        tauAntarcticKyr: number;
+        antarcticFirstMillenniumFraction: number;
+        greenlandPeakKyr: number;
+        greenlandWidthKyr: number;
+        meanP2: number;
+        antarcticP2: number;
+        greenlandP2: number;
+        antarcticMetresAt: (kyrAhead: number) => number;
+        greenlandAndGlaciersMetresAt: (kyrAhead: number) => number;
+        metresAt: (kyrAhead: number) => number;
+        rateMetresPerKyrAt: (kyrAhead: number) => number;
+        glacialMetresAt: (kyrAhead: number, iceMeanP2: number, oceanMeanP2: number) => number;
+    }>;
+    /** the scenario's committed melt — the cited horizon commitments (Antarctica; Greenland + glaciers), the release they are read at,
+     *  the derived shape numbers, the melt's degree-2 weight and its ratio to the channel's glacial geometry, the weight's end (the first full glacial ahead) */
+    forecastMelt: Readonly<{
+        releaseGtC: number;
+        horizonKyr: number;
+        antarcticHorizonMetres: number;
+        greenlandAndGlaciersHorizonMetres: number;
+        commitmentMetres: number;
+        tauAntarcticKyr: number;
+        greenlandPeakKyr: number;
+        greenlandWidthKyr: number;
+        meanP2: number;
+        geometryRatio: number;
+        weightEndsKyrAhead: number;
+    }>;
+    /** the melt's weight of date (1 at the J2000 state, 0 at the full glacial and after the first one ahead). @param {number} year */
+    forecastMeltWeightAt: (year: number) => number;
     /** the forecast's regime of date under the drawn scenario. @param {number} year */
     forecastRegimeAt: (year: number) => string;
     forecastScenarioId: string;

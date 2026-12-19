@@ -655,17 +655,19 @@
   },
   "inputs": {
     "generator": "node tools/verify/eclipse-audit.js --write",
+    "runtime_sec": 7,
     "files": {
       "data/core-mantle-resonator-stage1.json": "sha256-content:5f39e40dd2a89397de63c66e1e91a709864022593945f90d6b71a2777a9a2137",
       "data/deltaT-4flag-fit.json": "sha256-content:96fd1154cf766745201c7f82b1d5196f396bbf5342e215c2f546d6afa083cf8e",
       "data/ice-threshold-fit.json": "sha256-content:0f5bbbcbcfcaaaa64657b527fb1e30e5e66273bc48a141963ba93dd73ad39267",
       "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
       "packages/physics/src/chain-cycles/index.cjs": "sha256-tokens:be6f1ddec40154c86c1e8f2f71b9462a927b992e3cb60a214511f5ffd8d709ea",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:ab1e976a7d26d3e014ef414cb8ceb9cd5058a50a475a6d797191e6d9b189bb5f",
-      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:f639869a573f51ba5ea26d65d7531fd48b51d4bbf6c50b9dfd8185ae1904e8ff",
+      "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:64161660cc99001cf75622ec5d7954353277681f4ab716378d4775368e49d334",
+      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
-      "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:2c0d661c851582ef021f1bfbaf75fdb02d46c229e01dc521cfd22517f373872b",
+      "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
       "packages/physics/src/earth/deep-orbital-history.cjs": "sha256-tokens:48e011f240207f4ee2b5eceef347fc236ffcd3357df7453d803183e1a0a52457",
@@ -709,7 +711,7 @@
       "public/input/solar-eclipse-centerlines-nasa.json": "sha256-content:374eef953b9d25df5bb82a1d13a3f44b029e6db17cc7275a0dd5eaaf552796e0",
       "public/input/solar-eclipses-stephenson-2016.json": "sha256-content:f33f4bd02bd8de89e04e0b87b1ff853d2f5ba709608597208e0e3a3fbcbcb7b2",
       "tools/lib/scene-graph.js": "sha256-tokens:a96a6733118679c02ecec1ca68041677ff74d67fe6cd16a5c0772242059aba3d",
-      "tools/verify/eclipse-audit.js": "sha256-tokens:bc73255a28ba5297e1dc1398f1ff08f20ed0fde4db87f769b2993316e821ee42"
+      "tools/verify/eclipse-audit.js": "sha256-tokens:21e713f86da434749f8d38a1f9fae631fca1a0ca3fc9fcb1c7cc734ad638a46b"
     }
   }
 }

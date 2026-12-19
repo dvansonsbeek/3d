@@ -41,7 +41,7 @@
  */
 'use strict';
 
-const { interpAscending } = require('./ice-response.cjs');
+const { interpAscending, interpMonotoneCubic } = require('./ice-response.cjs');
 
 /** the regimes and their reference volumes (the source: v_i = 0, v_g = v_G = 1) */
 const REGIME_VOLUME = Object.freeze({ i: 0, g: 1, G: 1 });
@@ -140,24 +140,29 @@ function createIceThresholdForecast({ shipped, histories, co2, endKyrBP }) {
   const forcingAt = (/** @type {number} */ t) => interpAscending(t, histories.tKyrBP, histories.smx65Wm2);
   /** @type {Map<string, ReturnType<ReturnType<typeof createIceThresholdModel>['run']>>} */
   const runs = new Map();
+  /** @type {Map<string, Float64Array>} the run's kyr-ahead axis (ascending), per scenario */
+  const aheadAxes = new Map();
   const runFor = (/** @type {string} */ id) => {
     let r = runs.get(id);
     if (!r) {
       const model = createIceThresholdModel({ params: shipped, forcingAt, co2At: (t) => co2.scenarioAt(id, t) });
       r = model.run({ startKyrBP: 0, endKyrBP: reach, regime: shipped.stateJ2000.regime, v: shipped.stateJ2000.v });
       runs.set(id, r);
+      aheadAxes.set(id, r.tKyrBP.map((t) => -t));
     }
     return r;
   };
   const vJ2000 = shipped.stateJ2000.v;
-  /** the volume, the source's unit, linear between the run's nodes. @param {string} id @param {number} tKyrBP (≤ 0) */
+  /** the volume, the source's unit, read C¹ between the run's 1-kyr nodes (the exact step leaves a smooth v between
+   *  nodes; a chord read is a staircase in the load's rate — doc 111 §1.67's C¹ rule, the records' instrument).
+   *  @param {string} id @param {number} tKyrBP (≤ 0) */
   const vAt = (id, tKyrBP) => {
     const r = runFor(id);
-    const p = -tKyrBP;   // kyr ahead = index on the 1-kyr grid
+    const axis = /** @type {Float64Array} */ (aheadAxes.get(id));
+    const p = -tKyrBP;   // kyr ahead
     if (p <= 0) return r.v[0];
-    if (p >= r.v.length - 1) return r.v[r.v.length - 1];
-    const i = Math.floor(p), w = p - i;
-    return r.v[i] + w * (r.v[i + 1] - r.v[i]);
+    if (p >= axis[axis.length - 1]) return r.v[r.v.length - 1];
+    return interpMonotoneCubic(p, axis, r.v);
   };
   /** the sea level of the record's line, metres relative to present. @param {string} id @param {number} tKyrBP */
   const seaLevelMetresAt = (id, tKyrBP) => shipped.seaLevelInterceptM + shipped.seaLevelPerUnitM * vAt(id, tKyrBP);

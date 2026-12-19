@@ -4,6 +4,7 @@ export const FORECAST_ARTIFACT: Readonly<{
         epica: string;
         cenco2pip: string;
         scenarios: string;
+        committedMelt: string;
     };
     forcing: {
         t_yr_from_j2000: number[];
@@ -58,5 +59,47 @@ export const FORECAST_ARTIFACT: Readonly<{
             }[];
         };
     };
+    committedMelt: {
+        commitment: {
+            source: string;
+            horizonKyr: number;
+            rows: {
+                scenario: string;
+                cumulativeGtC: number;
+                antarcticM: number;
+                greenlandM: number;
+                stericM: number;
+                glaciersM: number;
+                gmslM: number;
+            }[];
+            interpolation: string;
+            modelUncertainty: string;
+        };
+        timeCourse: {
+            antarctic: {
+                form: string;
+                firstMillennium: {
+                    cumulativeGtC: number;
+                    metres: number;
+                };
+                basis: string;
+            };
+            greenlandAndGlaciers: {
+                form: string;
+                peakRateWindowKyr: number[];
+                reading: string;
+                basis: string;
+            };
+        };
+        geometry: {
+            greenlandLatDeg: number;
+            antarcticLatDeg: number;
+            basis: string;
+        };
+        load: {
+            convention: string;
+            glacialWeight: string;
+        };
+    };
 }>;
-export const FORECAST_ARTIFACT_HASH: "fb0235df88774f9a";
+export const FORECAST_ARTIFACT_HASH: "57aeb423ceeb08ec";

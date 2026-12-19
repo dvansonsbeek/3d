@@ -388,8 +388,8 @@ L(t) = L₀ + mean tropical rate · t + D(t)          (mean longitude)
    the IAU/Laskar drift expression to 0.1 s over −1000..+3000. THE
    OBSERVATION-CLASS CHECK (plan 06 I1, JPL Horizons' apparent Sun on a
    10-day TT grid over ±3000 yr, <!--v:sunVsHorizonsN-->219,152<!--/v--> instants): the model's apparent
-   Sun sits <!--v:sunVsHorizonsMeanArcsec-->−1.40<!--/v-->″ from Horizons on average with sd <!--v:sunVsHorizonsSdArcsec-->4.84<!--/v-->″ over the whole
-   span — near zero in 1000–3000 (<!--v:sunVsHorizonsMeanP1000Arcsec-->1.9<!--/v--> / <!--v:sunVsHorizonsMeanP2000Arcsec-->−1.2<!--/v-->″),
+   Sun sits <!--v:sunVsHorizonsMeanArcsec-->−1.37<!--/v-->″ from Horizons on average with sd <!--v:sunVsHorizonsSdArcsec-->4.84<!--/v-->″ over the whole
+   span — near zero in 1000–3000 (<!--v:sunVsHorizonsMeanP1000Arcsec-->1.9<!--/v--> / <!--v:sunVsHorizonsMeanP2000Arcsec-->−1.0<!--/v-->″),
    <!--v:sunVsHorizonsMeanM2000Arcsec-->−2.9<!--/v-->″ at −2000..−1000 (the size of the difference between the model's
    equinox of date and Horizons' of-date frame) — and <!--v:sunVsHorizonsModernSdArcsec-->0.71<!--/v-->″ scatter in
    1970–2049 (mean offset <!--v:sunVsHorizonsModernMeanArcsec-->0.84<!--/v-->″, the L0 anchor and aberration conventions).
@@ -403,7 +403,7 @@ carries no equinox-referenced period; the perihelion longitude does. The
 cardinal instants are the APPARENT crossings of this Sun (aberration and
 the leading nutation terms applied, both derived) — the former fitted
 cardinal-point model left with R1 (doc 110 chain 5); against Horizons' own
-crossings the instants are <!--v:cardinalVsHorizonsMeanMin-->0.57<!--/v--> min on average over ±3000 yr, within a
+crossings the instants are <!--v:cardinalVsHorizonsMeanMin-->0.55<!--/v--> min on average over ±3000 yr, within a
 minute in 1000–3000.
 
 **Accuracy**: <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ RMS vs JPL over the modern window 1970–2049
@@ -427,7 +427,7 @@ Vondrák's own ecliptic leaves <!--v:equinoxLunisolarPartM3000Arcsec-->+8.04<!--
 so the model's N-body ecliptic contributes
 <!--v:equinoxPlanetaryPartM3000Arcsec-->+0.36<!--/v-->″ (≤ 0.4″ at every
 epoch) — the residual is LUNISOLAR. Inside ±1 kyr the model is within
-<!--v:equinoxVsIau2006InnerMaxArcsec-->1.10<!--/v-->″ of the IAU 2006 (P03)
+<!--v:equinoxVsIau2006InnerMaxArcsec-->0.37<!--/v-->″ of the IAU 2006 (P03)
 polynomials and the two referees agree to 0.06″. The lunisolar part, taken
 apart on the model's own integration one input at a time (plan 22): the whole
 J₂ history contributes +16.4″ at −3000 and the solar torque at the eccentricity
@@ -1146,7 +1146,7 @@ The shipped chain, written by the engine on the cited history — LOD by conserv
 
 Near genesis the Moon's torque dominates by orders of magnitude ((a₀/a_M)³ ≈ 921 at the input's end, 4.429 Ga), so the precession period collapses to years — a statement of the composition law at the edge of the input's domain, not a calibrated prediction (the distance there is Farhat et al. 2022's solution, read as the ratio a(t)/a(0) on the J2000 distance; the model refuses beyond 4,429 Ma).
 
-The first solar eclipse of the cited history (the registry's `genesisFirstSolarEclipse*` keys: the eclipse tier's finder on the seated model, walking the months of date from the navigable past edge): JD (UT) −2471060446209.70459, 3.61 solar days of date after the edge (4428.9850 Ma), partial, γ 1.2567, umbra 1,551 km and penumbra 1,924 km on the fundamental plane, the Moon at 41,090 km, the synodic month of date 0.9068 d — reproducible, not converged (the clock, the lunar node and perigee and the lunar latitude of date — the mean plane's tilt and the derived free inclination — carry the Laplace-plane regime, plan 31 A and A2). The simulator's Solar Eclipses folder lands on it ("Genesis").
+The first solar eclipse of the cited history (the registry's `genesisFirstSolarEclipse*` keys: the eclipse tier's finder on the seated model, walking the months of date from the navigable past edge): JD (UT) −2471060446209.70459, 3.61 solar days of date after the edge (4428.9850 Ma), partial, γ 1.2569, umbra 1,551 km and penumbra 1,924 km on the fundamental plane, the Moon at 41,090 km, the synodic month of date 0.9068 d — reproducible, not converged (the clock, the lunar node and perigee and the lunar latitude of date — the mean plane's tilt and the derived free inclination — carry the Laplace-plane regime, plan 31 A and A2). The simulator's Solar Eclipses folder lands on it ("Genesis").
 <!-- /generated:doc99-genesis-table -->
 
 **The eclipse formula of date** (plan 33; [doc 11](11-length-day-year-formulas.md)'s section): the finders' condition — a syzygy of the model's own Moon and Sun, the least distance from the shadow axis, Danjon's shadow at the Moon's distance — written in closed form on the arguments of date (the mean syzygy from the cumulative counts, the series' periodic corrections with their amplitudes of date, greatest eclipse at t* = t₀ − β·β̇/(λ̇² + β̇²), the civil instant through the one ΔT bridge): Meeus Ch. 54 generalised to every epoch, agreeing with the finders event for event over the canon's span (the instants to 0.3 s, the finders' own bisection grain). Its corollary is the recurrence of date — the smallest month counts after which the node, the anomaly or the season nearly repeats: today the tritos, the Saros, the inex and the Metonic cycle; 82 months against 88.5 node returns and 53 months = 4 years at 400 Ma; at the genesis the node locks near 1:1 with the 22-h month and the eclipse year is the year. **Standing by regime:** inside the NASA Five Millennium Canon's span (−1999…+3000) the formula names dates to minutes against the record (`certified`); beyond a few hundred thousand years the Moon's phase in its orbit is reproducible, not certifiable ([doc 111 §1.36](111-measured-traps-and-gate-origins.md)), so the formula's prediction there is STATISTICAL — eclipses per year by class, the seasons per year, the limits in the node distance on the mean elements of date (2.3 lunar and 2.3 solar per year today; at the genesis nearly every syzygy in season, the Moon at 6 R⊕ inside a 9°-wide umbra), flagged approximate inside the Laplace-plane regime. At the genesis edge the clock's own grain bounds every instant — a UT Julian Day of 2.5e12 has a 47-s ulp and the bridge's residual ~1e-3 d of jitter: ~3 min of syzygy, ~1 h of greatest eclipse ([doc 111 §1.46](111-measured-traps-and-gate-origins.md)) — the finders and the genesis eclipse above included. Run over the full canon span the formula reproduces the finder's recall exactly (99.93 %, tight 99.48 %) and matches it on all 12,079 events, the type agreement 100 %, the instants within a second; the API serves it on `/v1/moon` (`eclipseFormula`: the next lunar and solar eclipse, the recurrences, the statistics, the regime) and the MCP tool `essrt_moon`.

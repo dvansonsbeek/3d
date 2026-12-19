@@ -153,7 +153,20 @@ one (T8, 9 kyr — the ice model's, the forcing agreeing with La2004 within
 as the forward's diagnostic: its R² 0.85 on the record was the measured
 CO₂'s — a regressor that is the climate state has no forward — and it
 carries no 100-kyr cycle. The anthropogenic melt of the next millennia is
-in neither form; the channel's J2000 rates stay the record's. The earlier
+in neither form, so the channel carries it as its own cited term (ONE home
+`climate/committed-melt.cjs` on `public/input/committed-sea-level-rise.json`):
+Van Breedam, Goelzer & Huybrechts 2020's committed land-ice loss after
+10,000 years per cumulative emission, read linearly at the scenario's
+release, every component's course passing through its cited value at that
+horizon with its shape derived from the sources' sentences — Antarctica a
+collapse from rest whose one time constant is solved on Winkelmann et al.
+2015's 1.15 m within the first millennium at 500 Gt C, Greenland with the
+glaciers a logistic whose peak-rate window is the cited 4000–8000 years —
+each sheet entering the load by its own degree-2 geometry, subtracted from
+the forecast's ice and weighted by the model's distance from the full-glacial
+state (1 at J2000, 0 at the full glacial and after the first one ahead); the
+forecast's volume between its 1-kyr nodes is read C¹ like the records; the
+channel's J2000 rates stay the record's. The earlier
 comparison of three ice proxies through the ΔT joint fitter (plan 06 §9
 item 12's WP2) measured the retired lagged-proxy channel and left with it
 (doc 109 §23.7; doc 111 §1.59).
@@ -411,7 +424,7 @@ Type accuracy on matched events <!--v:lunarCanonRecallTypeAccuracyPercent-->99.5
 the <!--v:lunarCanonRecallTypeMismatches-->55<!--/v--> mismatches are boundary-straddlers
 (Total↔Partial with umbral magnitude within ~0.02 of 1.0, or
 Penumbral↔Partial within ~0.03 of 0). Tight (15 min) UT recall
-<!--v:lunarCanonRecallTightPercent-->83.45<!--/v--> % — what remains is the model ↔ NASA
+<!--v:lunarCanonRecallTightPercent-->83.41<!--/v--> % — what remains is the model ↔ NASA
 ΔT divergence, captured quantitatively by the per-century diagnostic. Certified under the framework-native lunar
 argument skeleton (`MOON_ARGS_FRAMEWORK_NATIVE` default ON) with the
 fully-derived e_E fluctuation (doc 66 §1): statistically

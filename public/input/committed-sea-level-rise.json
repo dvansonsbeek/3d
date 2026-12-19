@@ -1,0 +1,39 @@
+{
+  "_description": "The COMMITTED multi-millennial sea-level rise from land ice per cumulative CO2 emission — a MODEL INPUT of the GIA channel's forecast ahead of J2000 (holisticuniverse plan 70 §7 piece 6b: Paillard's threshold model carries no anthropogenic melt; CO2 enters its inception threshold only). Read at the source 2026-12-18. The AMPLITUDES: Van Breedam, Goelzer & Huybrechts (2020), Semi-equilibrated global sea-level change projections for the next 10 000 years, Earth System Dynamics 11, 953–976 (doi 10.5194/esd-11-953-2020, CC BY 4.0) — Table 1 (the sea-level contribution of each component after 10 000 years, 12 000 CE, LOVECLIM v1.3 with its interactive ice sheets, parameter set P22) and Table A3 (the scenarios' cumulative emissions 2000–2300 CE in GtC, 'on top of the cumulative CO2 emissions before 2000 CE … about 270 GtC'); the abstract: 'After 10 000 years, the sea-level change rate drops below 0.05 m per century and a semi-equilibrated state is reached. The Greenland ice sheet is found to nearly disappear for all forcing scenarios.' The load the channel responds to is ICE mass moved to the ocean, so the steric column is carried in the table and EXCLUDED from the load. The TIME COURSE (the authors' output series are 'available upon author request'): every component's course passes THROUGH its cited value at the source's horizon (10 000 years) and its shape numbers are DERIVED from the sources' stated timings — no number is typed here. Antarctica — Winkelmann, Levermann, Ridgwell & Caldeira (2015), Science Advances 1, e1500589 (CC BY): 'Most of the ice loss occurs within the first millennium' and 'cumulative emissions of 500 GtC commit us to long-term sea-level rise from Antarctica of 1.15 m within the next millenium'; the course is a collapse that starts from rest, A·(1 − (1 + t/τ)·exp(−t/τ)), its one time constant SOLVED so that the first millennium at 500 GtC realises the cited 1.15 m of the table's value there (≈ 1.70 m: 67 %). Greenland and the glaciers — Van Breedam et al. 2020: 'when cumulative CO2 emissions stay below 200 GtC (MMCP2.6), the peak rates in GMSL change occur only 4000 to 8000 years from now due to slow melting of the GrIS and ensuing feedbacks' (for the larger releases 'GMSL change rates are highest during the first 2 millennia' — Antarctica's share, which dominates them); the course is a logistic whose RATE has the cited window as its full width at half maximum: the centre the window's midpoint, the width the window over 2·ln(3 + 2√2) — so the melt starts from rest too, and the rate at 10 kyr is below the abstract's 0.05 m per century (a consequence, gated). ANCHOR class: cited amplitudes, never fitted here; a counterfactual over the table is legitimate. The channel composes: ahead of J2000 the load is the threshold model's ice relative to its J2000 state MINUS this committed melt in the channel's glacial-geometry metres (each component by its own P₂), the melt weighted by the model's distance from the full-glacial state (1 at J2000, 0 at the full glacial, 0 for good once the first full glacial ahead has rebuilt the sheets).",
+  "commitment": {
+    "source": "Van Breedam, Goelzer & Huybrechts 2020, Table 1 (metres after 10 000 years) and Table A3 (cumulative emissions 2000–2300 CE, GtC, on top of ≈ 270 GtC before 2000 CE)",
+    "horizonKyr": 10,
+    "rows": [
+      { "scenario": "MMCP2.6",       "cumulativeGtC": 191,  "antarcticM": 1.6,  "greenlandM": 7.0, "stericM": 0.4, "glaciersM": 0.23, "gmslM": 9.2 },
+      { "scenario": "MMCP4.5",       "cumulativeGtC": 1091, "antarcticM": 1.9,  "greenlandM": 7.3, "stericM": 0.7, "glaciersM": 0.23, "gmslM": 10.1 },
+      { "scenario": "MMCP6.0",       "cumulativeGtC": 1964, "antarcticM": 6.6,  "greenlandM": 7.3, "stericM": 1.3, "glaciersM": 0.24, "gmslM": 15.4 },
+      { "scenario": "MMCP-break",    "cumulativeGtC": 3723, "antarcticM": 12.0, "greenlandM": 7.4, "stericM": 2.3, "glaciersM": 0.24, "gmslM": 21.9 },
+      { "scenario": "MMCP8.5",       "cumulativeGtC": 5018, "antarcticM": 19.7, "greenlandM": 7.4, "stericM": 2.8, "glaciersM": 0.24, "gmslM": 30.1 },
+      { "scenario": "MMCP-feedback", "cumulativeGtC": 5618, "antarcticM": 26.8, "greenlandM": 7.4, "stericM": 3.0, "glaciersM": 0.24, "gmslM": 37.4 }
+    ],
+    "interpolation": "linear in the cumulative emission between the rows; below the first row linear to zero at 0 GtC (no emission, no melt — the natural scenario); above the last row held",
+    "modelUncertainty": "the authors' parameter sets P11–P32a: 7.5–9.2 m for MMCP2.6, 19.9–77.0 m for MMCP-feedback (their §6)"
+  },
+  "timeCourse": {
+    "antarctic": {
+      "form": "A · h(t) / h(horizon), h(t) = 1 − (1 + t/τ) · exp(−t/τ) — a collapse from rest (zero rate at t = 0, the peak rate at t = τ)",
+      "firstMillennium": { "cumulativeGtC": 500, "metres": 1.15 },
+      "basis": "Winkelmann et al. 2015: 'cumulative emissions of 500 GtC commit us to long-term sea-level rise from Antarctica of 1.15 m within the next millenium' — τ is solved so the course at 500 GtC realises 1.15 m in its first millennium of the table's value there; 'most of the ice loss occurs within the first millennium' follows (≈ 67 %)"
+    },
+    "greenlandAndGlaciers": {
+      "form": "G · (s(t) − s(0)) / (s(horizon) − s(0)), s the logistic 1/(1 + exp(−(t − t_G)/w))",
+      "peakRateWindowKyr": [4, 8],
+      "reading": "the cited window is the rate's full width at half maximum: t_G its midpoint, w the window over 2·ln(3 + 2√2)",
+      "basis": "Van Breedam et al. 2020: 'the peak rates in GMSL change occur only 4000 to 8000 years from now due to slow melting of the GrIS and ensuing feedbacks' (the lowest scenario, where Greenland dominates); the abstract's 'after 10 000 years, the sea-level change rate drops below 0.05 m per century' is a consequence, gated"
+    }
+  },
+  "geometry": {
+    "greenlandLatDeg": 72,
+    "antarcticLatDeg": -80,
+    "basis": "the degree-2 weight of a polar cap P₂(φ) = (3 sin²φ − 1)/2 at the sheets' mean latitudes — Greenland's ice centred near 72° N, Antarctica's near 80° S (geography, not a referee claim); against the channel's glacial sheets' 0.70 (55–70° N) a metre of either sheet moves J₂ by (P₂ − ⟨P₂⟩ocean)/(⟨P₂⟩ice − ⟨P₂⟩ocean) of a glacial metre — the channel converts each component by its own P₂, so the melt's geometry is the geometry OF DATE (Antarctica's first, Greenland's later)"
+  },
+  "load": {
+    "convention": "metres of sea-level equivalent of ice REMOVED from the land, applied ahead of J2000 as a negative load relative to the J2000 state, attached C¹ over the forecast's first grain like the threshold model's ice (the J2000 rates stay the record's — doc 111 §1.59: the modern melt at J2000 is a cited registry row, never added to the budget)",
+    "glacialWeight": "(v_max − v(t)) / (v_max − v_J2000) of the threshold model's state, clamped to [0, 1] — 1 at the J2000 state, 0 at the full glacial — and 0 for good once the first full-glacial regime ahead has rebuilt the sheets: the deficit is the present interglacial's, and the following interglacials carry the sheets again as every past one did"
+  }
+}

@@ -46,7 +46,7 @@
   },
   "inputs": {
     "generator": "node tools/verify/lod-climate-correlation.js --write",
-    "runtime_sec": 0,
+    "runtime_sec": 1,
     "files": {
       "data/core-mantle-resonator-stage1.json": "sha256-content:5f39e40dd2a89397de63c66e1e91a709864022593945f90d6b71a2777a9a2137",
       "data/deltaT-4flag-fit.json": "sha256-content:96fd1154cf766745201c7f82b1d5196f396bbf5342e215c2f546d6afa083cf8e",

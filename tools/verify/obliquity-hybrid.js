@@ -143,6 +143,17 @@ const art = {
     'packages/physics/src/earth/precession-composed.cjs',
     'packages/physics/src/earth/laplace-plane.cjs',
     'tools/lib/deep-time.js',
+    // the GIA channel the window-mean pole rate rides (plan 70's review: not declared before — a channel-only edit would
+    // have left this verdict stale unseen)
+    'packages/physics/src/climate/gia-channel.cjs',
+    'packages/physics/src/climate/ice-response.cjs',
+    'packages/physics/src/climate/ice-threshold-model.cjs',
+    'packages/physics/src/climate/committed-melt.cjs',
+    'packages/physics/src/climate/ice-load-artifact.cjs',
+    'packages/physics/src/climate/forecast-artifact.cjs',
+    'public/input/gia-load-physics.json',
+    'packages/physics/src/constants/generated.js',
+    'packages/physics/src/constants/coefficients.js',
   ]),
 };
 fs.writeFileSync(OUT, JSON.stringify(art, null, 1) + '\n');

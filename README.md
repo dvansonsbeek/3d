@@ -48,7 +48,7 @@ The same machinery, checked against independent records across six orders of mag
 |---|---|---|
 | Position of the Sun | JPL Horizons | <!--v:frameworkSunVsJplRms-->1.03<!--/v-->″ RMS — the Meeus Ch. 25 reference reads <!--v:meeusCh25SunVsJplRms-->1.02<!--/v-->″ |
 | Positions of the seven planets | JPL Horizons, 2000–2099 | <!--v:jupiterChainVsJplRms2000sArcsec-->10.3<!--/v-->″ (Jupiter) to <!--v:marsChainVsJplRms2000sArcsec-->35.9<!--/v-->″ (Mars); every target inside 0.012° across 1800–2100 |
-| Cardinal points (equinoxes and solstices) | JPL Horizons, −3000 to +2000 | <!--v:cardinalVsHorizonsMeanMin-->0.57<!--/v--> min mean |
+| Cardinal points (equinoxes and solstices) | JPL Horizons, −3000 to +2000 | <!--v:cardinalVsHorizonsMeanMin-->0.55<!--/v--> min mean |
 | Solar eclipses | <!--v:solarAudit26Total-->26<!--/v-->-event documented audit, −762 to 2026 CE | <!--v:solarAudit26ScanReach-->21<!--/v-->/<!--v:solarAudit26Total-->26<!--/v--> with the umbra reaching the observation site |
 | Lunar eclipse timings | Stephenson 2016, <!--v:lunarEventsTotal-->267<!--/v-->-event set | <!--v:lunarResidualMinutes-->20.8<!--/v--> min mean \|residual\|, with no parameter fitted to any individual eclipse |
 | Earth's obliquity | La2004 (theory) | <!--v:obliqVsLa2004RmsLast100KyrArcsec-->18.2<!--/v-->″ rms over the last 100 kyr; <!--v:obliqVsLa2004RmsLastMyrArcsec-->119.6<!--/v-->″ rms over the last 1 Myr |
@@ -261,7 +261,7 @@ npm run regen:cascade -- --run                 # after ANY input, fitter or gene
 
 A re-close of a governed fit is a decision, never an automatic regeneration: `check:artifacts` fails naming the exact command when the physics an artifact was fitted on moves, and `regen:cascade` lists the stale fit as a by-hand step. See [tools/fit/README.md](tools/fit/README.md) for the full reference.
 
-The cardinal points (solstices and equinoxes) are **derived, not fitted**: their instants come from the one-source movement — the composed precession clock and the N-body series' elements of date — and the fail-proven cardinal-point gates read them against JPL Horizons (−3000 to +2000: <!--v:cardinalVsHorizonsMeanMin-->0.57<!--/v--> min mean).
+The cardinal points (solstices and equinoxes) are **derived, not fitted**: their instants come from the one-source movement — the composed precession clock and the N-body series' elements of date — and the fail-proven cardinal-point gates read them against JPL Horizons (−3000 to +2000: <!--v:cardinalVsHorizonsMeanMin-->0.55<!--/v--> min mean).
 
 ---
 

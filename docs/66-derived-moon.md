@@ -286,7 +286,7 @@ remainder once the opposition-vs-greatest-eclipse term is removed
 (doc 112 §7, doc 111 §1.41 d — written by the sweep's artifact), with
 in-window rows at zero (a pure-ICRF comparison drifts +1.4°/century).
 NASA full-canon recall <!--v:lunarCanonRecallPercent-->99.93<!--/v--> % /
-tight-window <!--v:lunarCanonRecallTightPercent-->83.45<!--/v--> % / type
+tight-window <!--v:lunarCanonRecallTightPercent-->83.41<!--/v--> % / type
 <!--v:lunarCanonRecallTypeAccuracyPercent-->99.54<!--/v--> %
 (<!--v:lunarCanonRecallModelOnly-->23<!--/v--> model-only events against
 NASA's <!--v:lunarCanonRecallEvents-->12,064<!--/v-->; the mismatches

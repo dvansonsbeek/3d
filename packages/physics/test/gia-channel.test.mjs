@@ -12,7 +12,13 @@
  *   - R-budget: lunar + solar + GIA at J2000 within 0.10 ms/cy of the eclipse era's +1.78 ± 0.03;
  *   - R-fore: the channel's forecast ≡ the fit artifact's forward table (the one-home evaluator, bit-exact), the
  *     forecast attached to the plateau with zero slope (the J2000 rates stay the record's), the band edges'
- *     scenarios construct and bracket the drawn one;
+ *     scenarios construct and bracket the drawn one, the volume read C¹ between its nodes;
+ *   - R-melt (plan 70 §7 6b): the committed melt reads the cited table at the drawn release and melts nothing under
+ *     natural CO₂; every component's course passes through its cited value at the source's horizon; Antarctica's
+ *     time constant is SOLVED on Winkelmann 2015's first-millennium metres and Greenland's logistic DERIVED from the
+ *     cited peak-rate window (no typed shape number); the melt starts from rest with the horizon rate below the
+ *     cited 0.05 m/cy; each sheet enters by its own P₂; the glacial weight is 1 at J2000 and 0 for good after the
+ *     first full glacial ahead; the load is the composition identity;
  *   - R-deep: beyond the table the quasi-static response of the cited baseline, in closed form; the solar transfer
  *     is zero at J2000, grows through the record domain and is HELD beyond it (the torque off, the momentum kept);
  *     the J2000 day is untouched;
@@ -33,6 +39,7 @@ const require = createRequire(join(ROOT, 'package.json'));
 const DT = require(join(ROOT, 'tools/lib/deep-time.js'));
 const { createGiaChannel, DEFAULT_CONSTANTS: C, FITTED_COEFFICIENTS: F, ICE_LOAD_ARTIFACT, FORECAST_ARTIFACT } = await import(join(ROOT, 'packages/physics/src/index.js'));
 const { publishedCurves, lodBudget } = require(join(ROOT, 'packages/reference/src/index.cjs'));
+const { createCommittedMelt } = require(join(ROOT, 'packages/physics/src/climate/committed-melt.cjs'));
 const FIT = JSON.parse((await import('node:fs')).readFileSync(join(ROOT, 'data/ice-threshold-fit.json'), 'utf8'));
 const INCEPTION = publishedCurves ? require(join(ROOT, 'packages/reference/src/index.cjs')).glacialInception : null;
 const PLANT = process.env.ESSRT_GIA_PLANT === '1';
@@ -114,7 +121,40 @@ if (INCEPTION) {
   check('R-ref: the 1000 Gt C inception within ±20 kyr of the cited 130 kyr', Math.abs(sw('anthropogenic-1000GtC') - ag.nextInceptionKyrByGtC[1000]) <= 20, `the model's switch +${sw('anthropogenic-1000GtC')} kyr vs ${ag.nextInceptionKyrByGtC[1000]} (Archer & Ganopolski 2005); 300 Gt C +${sw('anthropogenic-300GtC')} vs ${ag.nextInceptionKyrByGtC[300]}; 5000 Gt C +${sw('anthropogenic-5000GtC')} vs ${ag.nextInceptionKyrByGtC[5000]} (recorded)`);
 }
 check('R-fore: the drawn scenario is the input file\'s', g.forecastScenarioId === FORECAST_ARTIFACT.co2.scenarios.drawn, g.forecastScenarioId);
-check('R-fore: the forecast attaches to the plateau with zero slope', Math.abs(g.loadMetresAt(2001)) < 1e-4 && Math.abs(g.alphaRateAt(2000.5) - g.alphaRateAt(2000)) < 0.05 * Math.abs(g.alphaRateAt(2000)), `load(2001) ${g.loadMetresAt(2001).toExponential(2)} m; dα/dyr 2000 → 2000.5: ${g.alphaRateAt(2000).toExponential(4)} → ${g.alphaRateAt(2000.5).toExponential(4)}`);
+// the attachment's instant moved from +500 to +100 yr (plan 70 §7 6b): with the committed melt in the forecast a 500-yr-old
+// rate IS physical (Antarctica's first-millennium loss); the J2000 rates stay the record's, read within the first century
+check('R-fore: the forecast attaches to the plateau with zero slope', Math.abs(g.loadMetresAt(2001)) < 1e-4 && Math.abs(g.alphaRateAt(2000.1) - g.alphaRateAt(2000)) < 0.05 * Math.abs(g.alphaRateAt(2000)), `load(2001) ${g.loadMetresAt(2001).toExponential(2)} m; dα/dyr 2000 → 2000.1: ${g.alphaRateAt(2000).toExponential(4)} → ${g.alphaRateAt(2000.1).toExponential(4)}`);
+// the committed melt (plan 70 §7 6b; ONE home climate/committed-melt.cjs on public/input/committed-sea-level-rise.json)
+const MELT = FORECAST_ARTIFACT.committedMelt;
+const meltRow = (/** @type {number} */ gtc) => { const r = MELT.commitment.rows; if (gtc <= r[0].cumulativeGtC) return { a: r[0].antarcticM * gtc / r[0].cumulativeGtC, g: (r[0].greenlandM + r[0].glaciersM) * gtc / r[0].cumulativeGtC }; for (let i = 1; i < r.length; i++) if (gtc <= r[i].cumulativeGtC) { const f = (gtc - r[i - 1].cumulativeGtC) / (r[i].cumulativeGtC - r[i - 1].cumulativeGtC); return { a: r[i - 1].antarcticM + f * (r[i].antarcticM - r[i - 1].antarcticM), g: (r[i - 1].greenlandM + r[i - 1].glaciersM) + f * ((r[i].greenlandM + r[i].glaciersM) - (r[i - 1].greenlandM + r[i - 1].glaciersM)) }; } const l = r[r.length - 1]; return { a: l.antarcticM, g: l.greenlandM + l.glaciersM }; };
+const drawnGtC = FORECAST_ARTIFACT.co2.scenarios.scenarios.find((/** @type {any} */ s) => s.id === g.forecastScenarioId).releaseGtC;
+const mr = meltRow(drawnGtC);
+const MC = g.forecastMeltCourse, H = MC.horizonKyr;
+check('R-melt: the drawn scenario\'s committed melt reads the cited table at its release', Math.abs(g.forecastMelt.antarcticHorizonMetres - mr.a) < 1e-9 && Math.abs(g.forecastMelt.greenlandAndGlaciersHorizonMetres - mr.g) < 1e-9, `${drawnGtC} Gt C: Antarctica ${g.forecastMelt.antarcticHorizonMetres.toFixed(2)} m, Greenland + glaciers ${g.forecastMelt.greenlandAndGlaciersHorizonMetres.toFixed(2)} m after ${H} kyr (Van Breedam 2020 Tables 1/A3, linear in the release)`);
+check('R-melt: the natural scenario melts nothing', build({ forecastScenarioId: 'natural' }).forecastMelt.commitmentMetres === 0, '');
+check('R-melt: every component\'s course passes THROUGH its cited value at the source\'s horizon', Math.abs(MC.antarcticMetresAt(H) - MC.antarcticHorizonMetres) < 1e-9 && Math.abs(MC.greenlandAndGlaciersMetresAt(H) - MC.greenlandAndGlaciersHorizonMetres) < 1e-9, `at +${H} kyr: ${MC.antarcticMetresAt(H).toFixed(3)} / ${MC.greenlandAndGlaciersMetresAt(H).toFixed(3)} m`);
+const FM = MELT.timeCourse.antarctic.firstMillennium;
+const meltCited = createCommittedMelt({ table: MELT, releaseGtC: FM.cumulativeGtC });
+check('R-melt: Antarctica\'s first millennium at the cited release ≡ Winkelmann 2015\'s metres — τ SOLVED on the sentence, never typed', Math.abs(meltCited.antarcticMetresAt(1) - FM.metres) < 1e-6 && MC.tauAntarcticKyr === meltCited.tauAntarcticKyr, `${meltCited.antarcticMetresAt(1).toFixed(4)} m of ${meltCited.antarcticHorizonMetres.toFixed(3)} at ${FM.cumulativeGtC} Gt C (${(MC.antarcticFirstMillenniumFraction * 100).toFixed(0)} %: "most of the ice loss within the first millennium"); τ_A ${MC.tauAntarcticKyr.toFixed(3)} kyr`);
+const dG = (/** @type {number} */ t) => (MC.greenlandAndGlaciersMetresAt(t + 1e-3) - MC.greenlandAndGlaciersMetresAt(t - 1e-3)) / 2e-3;
+const [wLo, wHi] = MELT.timeCourse.greenlandAndGlaciers.peakRateWindowKyr, rPeak = dG(MC.greenlandPeakKyr);
+check('R-melt: Greenland\'s rate has the cited 4000–8000-yr window as its half-maximum window (the centre and width DERIVED, never typed)', Math.abs(dG(wLo) / rPeak - 0.5) < 1e-4 && Math.abs(dG(wHi) / rPeak - 0.5) < 1e-4 && MC.greenlandPeakKyr === 0.5 * (wLo + wHi), `peak ${rPeak.toFixed(3)} m/kyr at +${MC.greenlandPeakKyr} kyr; ${(dG(wLo) / rPeak * 100).toFixed(2)} % at +${wLo}, ${(dG(wHi) / rPeak * 100).toFixed(2)} % at +${wHi}; w ${MC.greenlandWidthKyr.toFixed(3)} kyr`);
+check('R-melt: the melt starts from rest and is semi-equilibrated at the horizon — the rate there below the abstract\'s 0.05 m per century (Van Breedam 2020), a consequence of the derived shapes', MC.rateMetresPerKyrAt(1e-9) < MC.rateMetresPerKyrAt(H) && MC.rateMetresPerKyrAt(H) / 10 < 0.05, `rate at J2000⁺ ${MC.rateMetresPerKyrAt(1e-9).toExponential(2)} m/kyr, at +${H} kyr ${(MC.rateMetresPerKyrAt(H) / 10).toFixed(3)} m/cy; ${g.forecastMeltMetresAt(3000).toFixed(2)} m by +1 kyr`);
+const LRg = LP.loadResponse;
+check('R-melt: the geometry — each sheet enters by its own P₂ (Greenland\'s below Antarctica\'s, both above the glacial sheets\'), the commitment\'s mean ratio above 1', MC.greenlandP2 < MC.meanP2 && MC.meanP2 < MC.antarcticP2 && MC.greenlandP2 > LRg.iceMeanP2 && Math.abs(g.forecastMelt.geometryRatio - (MC.meanP2 - LRg.oceanMeanP2) / (LRg.iceMeanP2 - LRg.oceanMeanP2)) < 1e-12 && g.forecastMelt.geometryRatio > 1, `P₂ Greenland ${MC.greenlandP2.toFixed(3)}, Antarctica ${MC.antarcticP2.toFixed(3)}, the commitment's mean ${MC.meanP2.toFixed(3)} vs the glacial sheets' ${LRg.iceMeanP2}; the mean ratio ${g.forecastMelt.geometryRatio.toFixed(3)} glacial m per m`);
+const wEnd = g.forecastMelt.weightEndsKyrAhead;
+check('R-melt: the glacial weight is 1 at J2000, 0 at the first full glacial ahead and after it', g.forecastMeltWeightAt(2000) === 1 && Number.isFinite(wEnd) && g.forecastMeltWeightAt(2000 + wEnd * 1000) === 0 && g.forecastMeltWeightAt(2000 + (wEnd + 100) * 1000) === 0, `the weight ends +${wEnd} kyr; at +100 kyr ${g.forecastMeltWeightAt(102000).toFixed(3)}`);
+// the forecast's volume is read C¹ between its 1-kyr nodes (plan 70's review): the load's second difference over ±50 yr at the nodes
+// is of the mid-segments' order — a chord read puts every bend at the nodes (0.10 m measured) and NONE at the mids (1e-14)
+{
+  const Lf = (/** @type {number} */ k) => g.forecastLoadMetresRelJ2000At(2000 + k * 1000), dk = 0.05;
+  const nearSwitch = new Set(); for (let k = 1; k <= 400; k++) if (g.forecastRegimeAt(2000 + k * 1000) !== g.forecastRegimeAt(2000 + (k - 1) * 1000)) { nearSwitch.add(k - 1); nearSwitch.add(k); nearSwitch.add(k + 1); }
+  let atNodes = 0, atMids = 0;
+  for (let k = 2; k <= 400; k++) { if (!nearSwitch.has(k)) atNodes = Math.max(atNodes, Math.abs(Lf(k + dk) - 2 * Lf(k) + Lf(k - dk))); atMids = Math.max(atMids, Math.abs(Lf(k + 0.5 + dk) - 2 * Lf(k + 0.5) + Lf(k + 0.5 - dk))); }
+  check('R-fore: the forecast\'s volume is read C¹ between its nodes — the load\'s bends at the nodes within 2× the mid-segments\' (away from the regime switches), the mids\' not zero', atNodes <= 2 * atMids && atMids > 1e-6, `second difference over ±50 yr: nodes ${atNodes.toExponential(2)} m, mid-segments ${atMids.toExponential(2)} m (a chord read: 0.10 m / 1e-14)`);
+}
+const yComp = 2000 + 5000;
+check('R-melt: the forecast load ≡ the model\'s ice minus the weighted melt in glacial-geometry metres (the composition identity, past the attachment)', Math.abs(g.loadMetresAt(yComp) - (g.forecastLoadMetresRelJ2000At(yComp) - g.forecastMeltWeightAt(yComp) * g.forecastMeltGlacialMetresAt(yComp))) < 1e-9, `at +5 kyr: ${g.loadMetresAt(yComp).toFixed(3)} = ${g.forecastLoadMetresRelJ2000At(yComp).toFixed(3)} − ${g.forecastMeltWeightAt(yComp).toFixed(3)} × ${g.forecastMeltGlacialMetresAt(yComp).toFixed(3)} m`);
 const edges = g.bandEdgeScenarioIds.map((/** @type {string} */ id) => ({ id, ch: build({ forecastScenarioId: id }) }));
 const swingMs = (/** @type {any} */ ch, /** @type {number} */ y0, /** @type {number} */ y1) => { let lo = Infinity, hi = -Infinity; for (let y = y0; y <= y1; y += 1000) { const v = ch.j2RatioAt(y) - 1; lo = Math.min(lo, v); hi = Math.max(hi, v); } return 86400e3 * ch.alphaPerDeltaJ2Rel * (hi - lo) / ALPHA0; };
 check('R-fore: the band edges\' scenarios construct on the same solve', edges.every((/** @type {{id: string, ch: any}} */ e) => e.ch.solved.f === g.solved.f && e.ch.solved.tau2Kyr === g.solved.tau2Kyr), edges.map((/** @type {{id: string, ch: any}} */ e) => `${e.id}: the next 300 kyr's day swing ${swingMs(e.ch, 2000, 302000).toFixed(0)} ms`).join('; ') + `; drawn ${swingMs(g, 2000, 302000).toFixed(0)} ms`);

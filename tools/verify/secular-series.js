@@ -909,6 +909,15 @@ const walk = {
     'packages/physics/src/constants/generated.js',
     'packages/physics/src/constants/coefficients.js',
     'public/input/climate-formula-coefficients.json',
+    // the GIA channel the walk's J₂ ratio of date rides (plan 70's review: it was not declared, so a channel-only edit
+    // would have left the walk stale unseen — the plan-70 cascade hid it because the embed moved too)
+    'packages/physics/src/climate/gia-channel.cjs',
+    'packages/physics/src/climate/ice-response.cjs',
+    'packages/physics/src/climate/ice-threshold-model.cjs',
+    'packages/physics/src/climate/committed-melt.cjs',
+    'packages/physics/src/climate/ice-load-artifact.cjs',
+    'packages/physics/src/climate/forecast-artifact.cjs',
+    'public/input/gia-load-physics.json',
     'packages/physics/src/planets/keplerian-chain.cjs',
     'data/nbody-secular-frequencies.json',
   ]),

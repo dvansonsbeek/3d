@@ -100,14 +100,14 @@ The shipped stack does NOT beat the trend anchor alone on this split;
 better than the full set. On the record's two halves the full set beats both
 baselines forward (<!--v:dtStackWithheldEraEarlyHalfRmsFullSetSeconds-->172.4<!--/v--> against
 <!--v:dtStackWithheldEraEarlyHalfRmsInterceptOnlySeconds-->298.3<!--/v--> s) and fails backward
-(<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->1068.3<!--/v--> against
-<!--v:dtStackWithheldEraLateHalfRmsInterceptOnlySeconds-->490.3<!--/v--> s); on the rolling-origin splits (one cut
+(<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->1068.4<!--/v--> against
+<!--v:dtStackWithheldEraLateHalfRmsInterceptOnlySeconds-->490.4<!--/v--> s); on the rolling-origin splits (one cut
 every 250 yr from −250 to 1500, forward and backward, <!--v:dtStackRollingSplitsCount-->16<!--/v--> per set) no
 configuration beats the baseline on every split — the shipped four on
 <!--v:dtStackRollingAllFourBeatsBaselineCount-->12<!--/v-->, Bond + Hallstatt on
 <!--v:dtStackRollingBondHallstattBeatsBaselineCount-->14<!--/v-->. With the three harmonic caps lifted the
 extrapolation collapses for every set (the full set
-<!--v:dtStackCapsLiftedAllFourRmsLateHalfSeconds-->3894.8<!--/v--> s on the backward half-split): the caps, not the
+<!--v:dtStackCapsLiftedAllFourRmsLateHalfSeconds-->3892.1<!--/v--> s on the backward half-split): the caps, not the
 fit, carry the stack's out-of-sample content.
 
 ### The CE-era century arc — the complementary out-of-sample suite
@@ -135,7 +135,7 @@ centuries the fit never saw), three tests in one:
 
 Judged singly on split 2, jose5 without jose4 scores
 <!--v:dtStackWithheldEraRmsWithoutJose4Seconds-->315.3<!--/v--> s, jose4 without jose5
-<!--v:dtStackWithheldEraRmsWithoutJose5Seconds-->353.3<!--/v--> s and the pair together
+<!--v:dtStackWithheldEraRmsWithoutJose5Seconds-->359.1<!--/v--> s and the pair together
 <!--v:dtStackWithheldEraRmsFullSetSeconds-->324.5<!--/v--> s (§4: the withheld era does not rank
 the stack); in-sample (§3) the pair together is the best configuration on both
 metrics. Their periods are 5×Jose = 897 yr and 4×Jose = 715.5 yr, close

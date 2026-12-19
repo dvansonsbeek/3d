@@ -438,6 +438,7 @@ function buildForecastArtifact() {
   for (let i = 0; i < past.t_yr_from_j2000.length; i++) if (past.t_yr_from_j2000[i] >= FORECAST_PAST_REACH_YR) push(past, i);
   for (let i = 0; i < fwd.t_yr_from_j2000.length; i++) if (fwd.t_yr_from_j2000[i] > 0) push(fwd, i);
   const epicaRaw = read('epica-co2-data.json'), cenRaw = read('cenco2pip-data.json'), scenRaw = read('co2-scenarios.json');
+  const meltRaw = read('committed-sea-level-rise.json');   // plan 70 §7 piece 6b: the committed melt per cumulative emission (Van Breedam 2020; Winkelmann 2015)
   const cenco2pip = { age_kyr_BP: [], co2_ppm: [] };
   for (let i = 0; i < cenRaw.age_kyr_BP.length; i++) if (cenRaw.age_kyr_BP[i] <= FORECAST_CO2_COARSE_REACH_KYR) { cenco2pip.age_kyr_BP.push(cenRaw.age_kyr_BP[i]); cenco2pip.co2_ppm.push(cenRaw.co2_ppm[i]); }
   const payload = {
@@ -446,6 +447,7 @@ function buildForecastArtifact() {
       epica: `${epicaRaw.source} (${epicaRaw.doi})`,
       cenco2pip: `${cenRaw.source} (${cenRaw.doi}) — the bins to ${FORECAST_CO2_COARSE_REACH_KYR} ka`,
       scenarios: 'public/input/co2-scenarios.json — the cited CO₂ scenarios ahead of J2000',
+      committedMelt: 'public/input/committed-sea-level-rise.json — the committed multi-millennial land-ice loss per cumulative emission (Van Breedam, Goelzer & Huybrechts 2020 Tables 1 and A3; the time course on their and Winkelmann et al. 2015\'s stated timings)',
     },
     forcing,
     co2: {
@@ -453,6 +455,7 @@ function buildForecastArtifact() {
       cenco2pip,
       scenarios: strip(scenRaw),
     },
+    committedMelt: strip(meltRaw),
   };
   const hash = createHash('sha256').update(JSON.stringify(payload)).digest('hex').slice(0, 16);
   return { hash, payload };

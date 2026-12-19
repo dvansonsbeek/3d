@@ -405,10 +405,10 @@ the gate it became.
   written in σ units; the raw eclipse instruments judge the era. (§1.66)
 - **A regressor that is the climate state has no forward** — the ice ahead of
   J2000 is Paillard's threshold model (ONE home `climate/ice-threshold-model`,
-  the source's parameters, the hindcast scored on ONE event definition); the
-  load records are read C¹; **a diagnostic that runs on the model lives BESIDE
-  the artifact it judges** (`nbody-secular-walk.json` — REBOUND paid 2.1 h per
-  GIA change for it); a settled hand fit is re-closed BEFORE the cascade. (§1.67)
+  the source's parameters); the records and the forecast's volume are read C¹;
+  a cited course's shape numbers are SOLVED from the source's sentences, never
+  typed (`climate/committed-melt`); **a diagnostic that runs on the model lives
+  BESIDE the artifact it judges** (`nbody-secular-walk.json`); a settled hand fit is re-closed BEFORE the cascade. (§1.67)
 
 ---
 

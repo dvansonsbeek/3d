@@ -165,7 +165,7 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   ϖ(t) (the banked N-body series), and the derived planetary completion
   (the Sun's long inequalities from the model's own engine), shared by
   all three runtimes. Against JPL Horizons over ±3000 yr it reads
-  <!--v:sunVsHorizonsMeanArcsec-->−1.40<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->4.84<!--/v-->″ sd
+  <!--v:sunVsHorizonsMeanArcsec-->−1.37<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->4.84<!--/v-->″ sd
   (modern sd <!--v:sunVsHorizonsModernSdArcsec-->0.71<!--/v-->″); the Babylon −135 umbra
   track sits <!--v:babylon135BestGapKm-->69<!--/v--> km from the documented
   station — [doc 103](103-babylon-eclipse-bce135.md).

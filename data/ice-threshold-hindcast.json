@@ -2415,6 +2415,7 @@
  ],
  "inputs": {
   "generator": "node tools/fit/ice-threshold-fit.js --write",
+  "runtime_sec": 55,
   "files": {
    "data/ice-response-fit.json": "sha256-content:53e42c6d694715ad1821ba15fc1be7a96b42cb35a5cd560be790b4286ea15d44",
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
@@ -2422,7 +2423,7 @@
    "data/spratt-lisiecki-2016-sea-level.txt": "sha256:4e0cdedb99a80ba57cf7df0c2f76c1b6700725e278a2deee952cbec7b87c9a0c",
    "data/t7-model-orbital-histories.json": "sha256-content:cb380c432d86dc61b767d35788fed9e59c962a7f39f1e458b7d69a564a1d75e5",
    "packages/fitting/src/ice-threshold-fit.cjs": "sha256-tokens:2946f6443887bd9fedcaab24deb561cfbfc21e4e0e0f25e50b1286c2a8c8d96c",
-   "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:2c0d661c851582ef021f1bfbaf75fdb02d46c229e01dc521cfd22517f373872b",
+   "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",
    "public/input/cenco2pip-data.json": "sha256-content:9f81cdb9e6ff1dd1b58807e293d55dc88c635cb490b5ceb89d2d8dcdea0e5d80",
    "public/input/co2-scenarios.json": "sha256-content:de01b24a9a5e15808f427f57e198c5956819258d6ae5421d7dd5a73033eb82b2",
    "public/input/epica-co2-data.json": "sha256-content:d0fe8a8cc3aabba2e4961ef22a7663720e9f1a6e314e5378a7903255398b1110",

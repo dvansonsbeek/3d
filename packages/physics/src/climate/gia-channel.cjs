@@ -35,7 +35,10 @@
  * sampler-purity gate). Beyond the table the response is the quasi-static (1 + k_f)·c·L of a load that moves on Myr
  * scales (the baseline), and zero beyond the forecast: the ice state is today's where no record and no forecast
  * applies — no claim, said so. The anthropogenic melt of the next millennia is NOT in the threshold model's form (CO₂
- * enters only the inception threshold); the channel says so, it does not invent it.
+ * enters only the inception threshold): it is the CITED committed loss of the present ice sheets per cumulative emission
+ * (climate/committed-melt.cjs on public/input/committed-sea-level-rise.json — Van Breedam et al. 2020's 10-kyr
+ * commitments, Winkelmann et al. 2015's first-millennium share), subtracted from the forecast's ice and weighted by the
+ * model's distance from the full-glacial state.
  *
  * THE J2000 RATES are the record's: at J2000 the derivative is read on the past side of the node (the plateau — the
  * pre-industrial state the referees and the eclipse budget describe); ahead of it the forecast's. The modern melt
@@ -44,7 +47,8 @@
 'use strict';
 
 const { mergeOrbitalHistories, createCo2OfDate, interpMonotoneCubic } = require('./ice-response.cjs');
-const { createIceThresholdForecast } = require('./ice-threshold-model.cjs');
+const { createIceThresholdForecast, V_MAX: V_MAX_THRESHOLD } = require('./ice-threshold-model.cjs');
+const { createCommittedMelt } = require('./committed-melt.cjs');
 
 /** C¹ smoothstep 0 → 1 over [0, 1]. @param {number} x @returns {number} */
 const smoothstep = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -79,7 +83,7 @@ const GIA_TABLE = Object.freeze({
  *   referees: { glacialPeakAmplitudeRel: number, giaOnlyJ2RateJ2000PerYr: number },
  *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
  *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
- *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any } },
+ *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[], smx65_wm2?: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any }, committedMelt: import('./committed-melt.cjs').CommittedMeltTable },
  *   iceThreshold: import('./ice-threshold-model.cjs').IceThresholdParams & { seaLevelInterceptM: number, seaLevelPerUnitM: number, stateJ2000: { regime: 'i'|'g'|'G', v: number } },
  *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
  *   iceMeanP2?: number, forecastScenarioId?: string,
@@ -138,16 +142,35 @@ function createGiaChannel(cfg) {
   const scenarioId = cfg.forecastScenarioId ?? co2.drawnScenarioId;
   const forecastEndKyrAhead = -histories.tKyrBP[0];   // the forcing's reach (its oldest row is the furthest ahead)
   const forecast = createIceThresholdForecast({ shipped: cfg.iceThreshold, histories, co2, endKyrBP: -forecastEndKyrAhead });
+  // the committed anthropogenic melt of the present ice sheets under the scenario's release (ONE home climate/committed-melt.cjs;
+  // the cited table in the forecast artifact) — the threshold model carries no melt
+  const scenarioRelease = co2.scenarios.find((s) => s.id === scenarioId);
+  const melt = createCommittedMelt({ table: FC.committedMelt, releaseGtC: scenarioRelease ? scenarioRelease.releaseGtC : 0 });
+  // a metre of the melting polar sheets (P₂ 0.86 Greenland, 0.96 Antarctica) moves J₂ more than a metre of the glacial
+  // sheets the channel's c per metre is built on (⟨P₂⟩ice 0.70): the melt enters the load in glacial-geometry metres,
+  // each component by its own P₂ (the geometry OF DATE — Antarctica's first, Greenland's later); the commitment's mean
+  // ratio is the registry's reading
+  const meltGeometryRatio = (melt.meanP2 - LR.oceanMeanP2) / (LR.iceMeanP2 - LR.oceanMeanP2);
+  const meltGlacialMetresAt = (/** @type {number} */ kyrAhead) => melt.glacialMetresAt(kyrAhead, p2Ice, LR.oceanMeanP2);
+  // the deficit is the present interglacial's: weighted 1 at the J2000 state, 0 at the full glacial, and 0 for good once the
+  // first full-glacial regime ahead has rebuilt the sheets (the following interglacials carry them again)
+  const vJ2000 = cfg.iceThreshold.stateJ2000.v;
+  const firstFullGlacial = forecast.runFor(scenarioId).transitions.find((t) => t.to === 'G');
+  const firstFullGlacialKyrAhead = firstFullGlacial ? -firstFullGlacial.tKyrBP : Infinity;
+  const meltWeightAt = (/** @type {number} */ kyrAhead) => (kyrAhead >= firstFullGlacialKyrAhead ? 0 : Math.max(0, Math.min(1, (V_MAX_THRESHOLD - forecast.vAt(scenarioId, -kyrAhead)) / (V_MAX_THRESHOLD - vJ2000))));
   /** the forecast's own grain, kyr — the forcing's grid step; the forecast attaches to the plateau over its first step */
   const forecastStepKyr = histories.tKyrBP[1] - histories.tKyrBP[0];
-  /** the FUTURE load relative to the present, metres, at kyr BP < 0: the threshold model's ice above its J2000 state — joined
-   *  to the plateau C¹ over the forecast's first grain (a 1-kyr-grain forecast says nothing about the first century: the J2000
-   *  rates stay the record's) — and zero beyond the forecast's reach. @param {number} kyr */
+  /** the forecast's ice relative to the J2000 state before the attachment: the threshold model's ice MINUS the committed melt
+   *  in glacial-geometry metres, weighted as above. @param {number} kyrAhead */
+  const forecastLoadRawAt = (kyrAhead) => forecast.loadMetresRelJ2000At(scenarioId, -kyrAhead) - meltWeightAt(kyrAhead) * meltGlacialMetresAt(kyrAhead);
+  /** the FUTURE load relative to the present, metres, at kyr BP < 0: the forecast's ice above the J2000 state — joined to the
+   *  plateau C¹ over the forecast's first grain (a 1-kyr-grain forecast says nothing about the first century: the J2000 rates
+   *  stay the record's) — and held through a one-sided join beyond the forecast's reach. @param {number} kyr */
   const futureLoadAt = (kyr) => {
     const ahead = -kyr;
-    if (ahead <= forecastEndKyrAhead) return smoothstep(ahead / forecastStepKyr) * forecast.loadMetresRelJ2000At(scenarioId, kyr);
+    if (ahead <= forecastEndKyrAhead) return smoothstep(ahead / forecastStepKyr) * forecastLoadRawAt(ahead);
     const w = smoothstep((ahead - forecastEndKyrAhead) / (2 * JOIN));
-    return (1 - w) * forecast.loadMetresRelJ2000At(scenarioId, -forecastEndKyrAhead);
+    return (1 - w) * forecastLoadRawAt(forecastEndKyrAhead);
   };
   /** the load relative to the present, metres, at an age in kyr BP (negative ahead). @param {number} kyr */
   const loadAt = (kyr) => (kyr >= 0 ? pastLoadAt(kyr) : futureLoadAt(kyr));
@@ -211,7 +234,8 @@ function createGiaChannel(cfg) {
   const T = responseOnGrid(loadAt, tableStartKyrBP, tableEndKyrBP, f, tau2);
   const kJ2000 = T.idx(0);
   const jJ2000 = T.J[kJ2000];
-  /** δJ₂/J₂₀ relative to J2000 at an age in kyr BP: the table inside its domain, the quasi-static baseline before it, zero beyond the forecast. @param {number} kyr */
+  /** δJ₂/J₂₀ relative to J2000 at an age in kyr BP: the table inside its domain, the quasi-static baseline before it, the table's
+   *  relaxed end held beyond the forecast (the forecast's load joined to zero and relaxed: today's un-relaxed rebound seen from a relaxed Earth). @param {number} kyr */
   const deltaJ2RelAt = (kyr) => {
     const p = (tableStartKyrBP - kyr) / STEP;
     if (p <= 0) return cPerMetre * (1 + kF) * baselineAt(kyr) - jJ2000;
@@ -259,6 +283,19 @@ function createGiaChannel(cfg) {
     forecastLoadMetresRelJ2000At: (year) => forecast.loadMetresRelJ2000At(scenarioId, yearToKyrBP(year)),
     /** the first glacial inception ahead under the drawn scenario, kyr ahead of J2000 (null inside the reach: none) */
     forecastInceptionKyrAhead: forecast.inceptionKyrAhead(scenarioId),
+    /** the committed melt of the present ice sheets under the drawn scenario: the ice removed since J2000, metres of sea-level equivalent (before the geometry and the glacial weight). @param {number} year */
+    forecastMeltMetresAt: (year) => melt.metresAt(-yearToKyrBP(year)),
+    /** the same in the channel's glacial-geometry metres (each component by its own P₂), before the glacial weight. @param {number} year */
+    forecastMeltGlacialMetresAt: (year) => meltGlacialMetresAt(-yearToKyrBP(year)),
+    /** the melt's own object — the per-component courses and rates (the gate's instrument) */
+    forecastMeltCourse: melt,
+    /** the scenario's committed melt — the cited horizon commitments (Antarctica; Greenland + glaciers), the release they are read at,
+     *  the derived shape numbers, the melt's degree-2 weight and its ratio to the channel's glacial geometry, the weight's end (the first full glacial ahead) */
+    forecastMelt: Object.freeze({ releaseGtC: melt.releaseGtC, horizonKyr: melt.horizonKyr, antarcticHorizonMetres: melt.antarcticHorizonMetres, greenlandAndGlaciersHorizonMetres: melt.greenlandAndGlaciersHorizonMetres, commitmentMetres: melt.commitmentMetres,
+      tauAntarcticKyr: melt.tauAntarcticKyr, greenlandPeakKyr: melt.greenlandPeakKyr, greenlandWidthKyr: melt.greenlandWidthKyr,
+      meanP2: melt.meanP2, geometryRatio: meltGeometryRatio, weightEndsKyrAhead: firstFullGlacialKyrAhead }),
+    /** the melt's weight of date (1 at the J2000 state, 0 at the full glacial and after the first one ahead). @param {number} year */
+    forecastMeltWeightAt: (year) => meltWeightAt(-yearToKyrBP(year)),
     /** the forecast's regime of date under the drawn scenario. @param {number} year */
     forecastRegimeAt: (year) => forecast.regimeAt(scenarioId, yearToKyrBP(year)),
     forecastScenarioId: scenarioId,
