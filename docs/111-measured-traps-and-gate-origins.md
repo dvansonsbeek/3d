@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v28.0
+modelVersion: v29.0
 coefficients: sha256:4dca89cd1a666201
 status: current
 ---
@@ -3398,6 +3398,8 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 **Shipped.** ONE home `packages/physics/src/climate/forward-extrema.cjs`: the formula evaluator (the browser's `cfmEvalRaw` body, the coefficients passed in), the extrema finder and the rule as `CLIMATE_FORWARD_MARKER_RULE`; `computeClimateForwardExtrema(coeffs)` returns both sorted lists on the renderers' own grid loop with the grid, the margin and the curve's two extremes. Both chart renderers in `src/script.js` draw that list (the browser evaluates the formula through the package, no twin left) and their labels take a row stagger (a label takes the first row whose last label ends before it starts); the registry publishes the list as the `climateForward*` keys (the rule's constants, the counts, the two lists, the next / strongest / warmest marked, the unmarked window minimum — 20 keys, model-values 25.24.0), and the website's and the paper's prose cite the keys. The five-row table does not come back: two lists over one curve on two rules is how they drifted. Gate `test:climate-forward` (`test/climate-forward-extrema.test.mjs`): every marker in the forward half, on the grid, outside the margin, at its threshold, a local extremum of the formula over the half width; the window minimum inside the margin and unmarked; the registry's lists ≡ the module's. The `alt` text and a heading still cannot be keyed — the standing blind spot; they carry no dates now.
 
 **Also measured:** the forward figure's dates were quoted from a hand list on another selection rule (62 vs 58.5 kyr; two superlatives with no marker within 16 kyr), its labels collided at 47 px under a 100-px label, and the finder's ±16-kyr margin leaves the window's deepest trough (237 kyr, 1.71 ‰) unmarked.
+
+**The figure's forward markers move to the forecast (plan 69 piece E, 2026-12-19).** With the threshold forecast on the figure (plan 70) its regime switches are the forward markers, read off the fit record's transitions (ONE home); the formula's forward extrema stay the registry's `climateForward*` list, computed by the same module and gated as before, published as the extrapolation's numbers and no longer drawn — two models' events on one curve read as one list (the owner's "how should we read them"). The formula ahead of today is drawn thin: fixed-amplitude lines beating constructively outside their window reached 1.8 ‰ at +239 kyr and 6.0 ‰ at +180 kyr where the record never left 3.1–5.2 ‰ (§1.30's class). The forecast is drawn AS THE CHANNEL USES IT — the model's ice relative to its J2000 state laid on the channel's present level — so the curve ahead of today is the load the day and J₂ run on; the hindcast stays absolute and ends 0.3 ‰ heavier at today, the model's J2000 residual (its deglaciation lags the record by 2–3 kyr), named in the note rather than hidden. The "L1 alone" layer is listed only where a regime ships L2 terms: with the L2 slot empty it coincided with the Total, a legend entry for a line nobody could see.
 
 ### 1.53 A fit reads the EMBED and stamps the JSON — and an age has ONE anchor
 

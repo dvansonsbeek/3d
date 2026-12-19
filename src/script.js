@@ -13,7 +13,7 @@ import { createMoonOriginChapter, ORIGIN_CHAPTER_PHASES, ORIGIN_CHAPTER } from '
 //
 // Generated at build time, not fetched at runtime — the model parameters are
 // read at module scope below, and Phase 15 requires offline === hosted.
-import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, createDeepCalendar, DEEP_MODES_ARTIFACT, createDeepOrbitalHistory, createYearLengths, computeMeanTropicalYearJ2000Days, createChainCycleIntegrator, createMoonArguments, createMoonSeries, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, MOON_DISTANCE_ARTIFACT, deltaTEspenakMeeusCanonSeconds, computeSolarTorqueShare, evalClimateFormulaProxyUnits, computeClimateForwardExtrema, createEclipseFinders, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
+import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, createDeepCalendar, DEEP_MODES_ARTIFACT, createDeepOrbitalHistory, createYearLengths, computeMeanTropicalYearJ2000Days, createChainCycleIntegrator, createMoonArguments, createMoonSeries, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, MOON_DISTANCE_ARTIFACT, deltaTEspenakMeeusCanonSeconds, computeSolarTorqueShare, evalClimateFormulaProxyUnits, createEclipseFinders, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
   // the one-home helpers (time/calendar, math/angles, earth/mass-chain, constants/units)
   calendarToJD, jdToCalendar, jdToDecimalYear, dayFractionToHMS,
   DEG2RAD, RAD2DEG, wrap360, wrap180,
@@ -3083,7 +3083,7 @@ const TOUR_STATIONS = [
   // edge), the scene's Moon hidden while the chapter draws Theia, the debris, the disk, the accreting Moon and the
   // early recession on its own scenario clock (ONE home src/moon-origin-chapter.js); it hands over to the next station
   { ageMa: 4428.985, chapter: true, title: 'The Moon\'s origin', scene: 'A Mars-sized body strikes the young Earth; within a day the debris is in orbit, within a year the Moon has gathered outside the Roche zone, and the early recession carries it to where the measured history begins.', says: 'An ILLUSTRATION after the published simulations (Canup 2004; Ida, Canup & Stewart 1997; Kokubo, Ida & Makino 2000): the times and extents are theirs, the picture is a sketch, and nothing in it is computed by the model except the hand-off — the day, the month and the Moon\'s size when the cited history takes over. The chapter runs on its own clock; the simulator\'s stays at the genesis.' },
-  { ageMa: 4428.985, title: 'The Earth–Moon genesis', scene: 'A magma ocean under a forming steam atmosphere; the Moon at six Earth radii, five degrees across.', says: 'The oldest point the Moon\'s measured distance history reaches (Farhat et al. 2022); the simulator goes no further back. One age, three counts: 4.43 billion years in uniform time, about 4.43 billion orbits, about 2.47 trillion turns of the Earth.', anchor: 'The first solar eclipse the Moon ever cast follows two and a half of those short days later — about thirteen hours of ours.', anchorAction: 'genesis' },
+  { ageMa: 4428.985, title: 'The Earth–Moon genesis', scene: 'A magma ocean under a forming steam atmosphere; the Moon at six Earth radii, five degrees across.', says: 'The oldest point the Moon\'s measured distance history reaches (Farhat et al. 2022); the simulator goes no further back. One age, three counts: 4.43 billion years in uniform time, about 4.43 billion orbits, about 2.47 trillion turns of the Earth.', anchor: 'The first solar eclipse the Moon ever cast follows within a few of those short days; the Jump button finds it on the model of date.', anchorAction: 'genesis' },
   { ageMa: 4415, title: 'The first oceans', scene: 'The steam rains out onto the new crust under a thinning cloud of steam.', says: 'An illustration following Zahnle 2007 and Sleep 2001; the Jack Hills zircons, the oldest crystals on Earth, record liquid water by 4,400 million years ago (Wilde 2001).' },
   { ageMa: 4200, title: 'The Hadean ocean world', scene: 'A global ocean with volcanic islands under an oxygen-free sky.', says: 'The short day and the close Moon go together: as the Moon moves away, the Earth\'s spin slows to pay for it — computed on the Moon\'s measured distance history.' },
   { ageMa: 3800, title: 'The Moon gets its dark seas', scene: 'Lava floods the Moon\'s great impact basins: the dark maria that make its face appear; on Earth the first continental cores grow.', says: 'The dark basalts date 3,900–3,100 million years ago (Hiesinger 2011); the Moon\'s look is derived from today\'s map, an illustration.' },
@@ -11870,21 +11870,28 @@ function cfmThresholdSeries(t_lo, t_hi) {
   const drawnId = g.forecastScenarioId;
   const drawn = fit.forward[drawnId];
   const ids = Object.keys(fit.forward);
+  // The forward is drawn AS THE CHANNEL USES IT: the model's ice relative to its J2000 state, laid on the channel's
+  // present level (the stack at the Holocene plateau through the same line) — so the curve ahead of today IS the
+  // load the day and J₂ run on. The hindcast stays the model's absolute level: where it ends above the forward at
+  // today is the model's J2000 residual (its deglaciation lags the record), reported in the note, never hidden.
+  const presentIce = g.solved.presentMetres;
+  const permilOfIce = (ice) => (ice - b0) / mpp;
   const fwdT = [], fwdV = [], bandLo = [], bandHi = [];
   const kmax = Math.min(drawn.kyrAhead.length - 1, Math.max(0, -t_lo));
   for (let k = 0; k <= kmax; k++) {
     fwdT.push(-k);
-    fwdV.push(permilOfSeaLevel(drawn.seaLevelM[k]));
+    fwdV.push(permilOfIce(presentIce + drawn.loadMetresRelJ2000[k]));
     let lo = Infinity, hi = -Infinity;
-    for (const id of ids) { const v = permilOfSeaLevel(fit.forward[id].seaLevelM[k]); if (v < lo) lo = v; if (v > hi) hi = v; }
+    for (const id of ids) { const v = permilOfIce(presentIce + fit.forward[id].loadMetresRelJ2000[k]); if (v < lo) lo = v; if (v > hi) hi = v; }
     bandLo.push(lo); bandHi.push(hi);
   }
   const hT = [], hV = [];
   for (let i = 0; i < hind.kyrBP.length; i++) if (hind.kyrBP[i] <= t_hi) { hT.push(hind.kyrBP[i]); hV.push(permilOfSeaLevel(hind.seaLevelM[i])); }
+  const residualPermilAtJ2000 = permilOfSeaLevel(hind.seaLevelM[0]) - permilOfIce(presentIce);
   const markers = drawn.transitions
     .filter((x) => x.kyrAhead <= kmax && (x.to === 'g' || x.to === 'i'))
     .map((x) => ({ t: -x.kyrAhead, kyrAhead: x.kyrAhead, kind: x.to === 'g' ? 'inception' : 'termination', label: `${x.to === 'g' ? 'Inception' : 'Termination'} +${x.kyrAhead} kyr` }));
-  return { drawnId, scenarioIds: ids, forward: { t: fwdT, v: fwdV }, band: { t: fwdT, lo: bandLo, hi: bandHi }, hindcast: { t: hT, v: hV }, markers, inceptionKyrAhead: g.forecastInceptionKyrAhead };
+  return { drawnId, scenarioIds: ids, forward: { t: fwdT, v: fwdV }, band: { t: fwdT, lo: bandLo, hi: bandHi }, hindcast: { t: hT, v: hV }, markers, inceptionKyrAhead: g.forecastInceptionKyrAhead, residualPermilAtJ2000 };
 }
 
 async function loadCenco2pipData() {
@@ -11905,6 +11912,18 @@ async function loadCenco2pipData() {
  * regime — without it, layer lines float on the smooth linear trend. */
 function cfmEvalRaw(t_kyr_BP, regimeKey, layer) {
   return evalClimateFormulaProxyUnits(CLIMATE_FORMULA_COEFFS, t_kyr_BP, regimeKey, layer);
+}
+/** Whether the "L1 alone" layer differs from the Total at all: it does only where a regime ships L2 terms. With the
+ *  L2 slot empty the two curves coincide, so a legend entry and a second path would name a line nobody can see. */
+function cfmL1Distinct() {
+  return Object.values(CLIMATE_FORMULA_COEFFS.regimes || {}).some((r) => Array.isArray(r.L2) && r.L2.length > 0);
+}
+/** A series split at today for the forward tab: the fitted window drawn as the fit, the extrapolation ahead as a thin
+ *  line — a fitted line cluster is never read beyond its window as if it were a forecast (doc 111 §1.30). */
+function cfmSplitAtToday(T, V, buildPath) {
+  const pT = [], pV = [], fT2 = [], fV2 = [];
+  for (let i = 0; i < T.length; i++) { if (T[i] >= 0) { pT.push(T[i]); pV.push(V[i]); } if (T[i] <= 0) { fT2.push(T[i]); fV2.push(V[i]); } }
+  return { past: buildPath(pT, pV), future: buildPath(fT2, fV2) };
 }
 
 /** Row per label so neighbouring marker labels never overlap (doc 111
@@ -12220,39 +12239,13 @@ function cfmRenderChart(tabKey) {
   // interglacial = δ¹⁸O trough (warm, labeled near the top). Labels of one
   // kind stagger into rows (cfmLabelRows) so neighbours stay readable.
   let futureMarkers = '';
-  if (tabKey === 'future') {
-    const fwd = computeClimateForwardExtrema(CLIMATE_FORMULA_COEFFS);
-    const adYearOf = (m) => Math.round((2000 + m.kyrFromNow * 1000) / 500) * 500;
-    const plotBot = margin.top + plotH;
-    const LABEL_W = 110, ROW_STEP = 22;   // two 8/7-px text lines per marker
-    for (const [kind, markers] of [['glacial', fwd.glacials], ['interglacial', fwd.interglacials]]) {
-      const shown = markers.filter(m => -m.kyrFromNow >= xmin && -m.kyrFromNow <= xmax);
-      const rows = cfmLabelRows(shown.map(m => sx(-m.kyrFromNow)), LABEL_W);
-      shown.forEach((m, i) => {
-        const isGlacial = kind === 'glacial';
-        const xe = sx(-m.kyrFromNow);
-        const color = isGlacial ? '#8cb4ff' : '#ffb87a';
-        const lbl1 = `${isGlacial ? 'Glacial' : 'Interglacial'} ~${adYearOf(m).toLocaleString('en-US')} AD`;
-        const lbl2 = `δ¹⁸O ${m.permil.toFixed(2)}‰`;
-        const off = rows[i] * ROW_STEP;
-        if (isGlacial) {
-          // Bottom of plot (where high δ¹⁸O sits on the inverted axis); rows step upward
-          futureMarkers += `<line x1="${xe.toFixed(1)}" y1="${(plotBot - 8 - off).toFixed(1)}" x2="${xe.toFixed(1)}" y2="${plotBot.toFixed(1)}" stroke="${color}" stroke-width="0.7" opacity="0.8"/>` +
-                            `<text x="${xe.toFixed(1)}" y="${(plotBot - 14 - off).toFixed(1)}" text-anchor="middle" font-size="8" font-family="Inter,system-ui,sans-serif" fill="${color}">${lbl1}</text>` +
-                            `<text x="${xe.toFixed(1)}" y="${(plotBot - 4 - off).toFixed(1)}" text-anchor="middle" font-size="7" font-family="Inter,system-ui,sans-serif" fill="${color}" opacity="0.75">${lbl2}</text>`;
-        } else {
-          // Top of plot (where low δ¹⁸O = warm sits); rows step downward
-          futureMarkers += `<line x1="${xe.toFixed(1)}" y1="${margin.top.toFixed(1)}" x2="${xe.toFixed(1)}" y2="${(margin.top + 8 + off).toFixed(1)}" stroke="${color}" stroke-width="0.7" opacity="0.8"/>` +
-                            `<text x="${xe.toFixed(1)}" y="${(margin.top + 18 + off).toFixed(1)}" text-anchor="middle" font-size="8" font-family="Inter,system-ui,sans-serif" fill="${color}">${lbl1}</text>` +
-                            `<text x="${xe.toFixed(1)}" y="${(margin.top + 28 + off).toFixed(1)}" text-anchor="middle" font-size="7" font-family="Inter,system-ui,sans-serif" fill="${color}" opacity="0.75">${lbl2}</text>`;
-        }
-      });
-    }
-  }
+  // The formula's forward extrema (ONE home climate/forward-extrema, the registry's climateForward* keys) are NOT drawn
+  // here since the threshold forecast carries the figure's forward markers (plan 69 piece E): two models' events on one
+  // curve read as one list. The registry keeps the formula's list, labelled as the extrapolation's.
 
   // Future-projection note (future tab only)
   const futureNote = showFuture
-    ? `<div class="cfm-future-note"><b>Two lines ahead of today.</b> The formula's extrapolation (white, red) continues the post-MPT line set — a description of the record with no out-of-sample skill (T7, doc 92), kept as the orbital reference; its markers are the registry's. The teal line is the model's forecast: <a href="https://doi.org/10.1038/34891" target="_blank" rel="noopener">Paillard's (1998)</a> three-regime threshold model on the model's own summer-maximum insolation at 65° N, run from the state its hindcast (dashed, against LR04) leaves at J2000, the inception threshold lowered by the cited CO₂ rule (<a href="https://doi.org/10.5194/cp-20-1349-2024" target="_blank" rel="noopener">Talento, Willeit &amp; Ganopolski 2024</a>) under the drawn scenario; the band spans every scenario from natural CO₂ to 5000 Gt C. ${thr ? `Under the drawn scenario the next inception falls ${thr.inceptionKyrAhead === null ? 'beyond the window' : `+${thr.inceptionKyrAhead} kyr ahead`}; the natural one near +50 kyr (the cited model years 50 and, for 1000 Gt C, 130).` : ''} The anthropogenic melt of the next millennia is not in Paillard's form (CO₂ enters the threshold only): the GIA channel carries it as its own cited term — the committed land-ice loss per cumulative emission after 10,000 years (<a href="https://doi.org/10.5194/esd-11-953-2020" target="_blank" rel="noopener">Van Breedam, Goelzer &amp; Huybrechts 2020</a>; Antarctica mostly within the first millennium, <a href="https://doi.org/10.1126/sciadv.1500589" target="_blank" rel="noopener">Winkelmann et al. 2015</a>) — which this figure, drawn in the record's ‰, does not show. The ice behind today is the record, read through the GIA channel.</div>`
+    ? `<div class="cfm-future-note"><b>Two lines ahead of today.</b> The thin white line continues the formula's post-MPT line set — fixed-amplitude orbital lines extrapolated beyond the window they were fitted on, a description of the record with no out-of-sample skill (T7, doc 92); its forward extrema are the registry's numbers and are not marked here. The teal line is the model's forecast: <a href="https://doi.org/10.1038/34891" target="_blank" rel="noopener">Paillard's (1998)</a> three-regime threshold model on the model's own summer-maximum insolation at 65° N, run from the state its hindcast (dashed, against LR04) leaves at J2000, the inception threshold lowered by the cited CO₂ rule (<a href="https://doi.org/10.5194/cp-20-1349-2024" target="_blank" rel="noopener">Talento, Willeit &amp; Ganopolski 2024</a>) under the drawn scenario; the band spans every scenario from natural CO₂ to 5000 Gt C; the markers are its regime switches. It is drawn as the GIA channel uses it — the model's ice relative to its J2000 state, laid on the channel's present level — so the curve ahead of today is the load the day and J₂ run on.${thr ? ` The hindcast ends ${thr.residualPermilAtJ2000.toFixed(2)} ‰ heavier than that at today: the model's own residual at J2000 (its deglaciation lags the record), which the channel removes by construction and this figure keeps visible. Under the drawn scenario the next inception falls ${thr.inceptionKyrAhead === null ? 'beyond the window' : `+${thr.inceptionKyrAhead} kyr ahead`}; the natural one near +50 kyr (the cited model years 50 and, for 1000 Gt C, 130).` : ''} The forecast's swing is the model's, not the record's: the metre line is the hindcast's least-squares calibration, so the forecast's amplitude is √R² of the stack's by construction, and its terminations are gentler than the record's. The anthropogenic melt of the next millennia is not in Paillard's form (CO₂ enters the threshold only): the GIA channel carries it as its own cited term — the committed land-ice loss per cumulative emission after 10,000 years (<a href="https://doi.org/10.5194/esd-11-953-2020" target="_blank" rel="noopener">Van Breedam, Goelzer &amp; Huybrechts 2020</a>; Antarctica mostly within the first millennium, <a href="https://doi.org/10.1126/sciadv.1500589" target="_blank" rel="noopener">Winkelmann et al. 2015</a>) — which this figure, drawn in the record's ‰, does not show. The ice behind today is the record, read through the GIA channel.</div>`
     : '';
 
   // R² breakdown table. Tabs that use a stitched fit (full / postMPText /
@@ -12395,8 +12388,8 @@ function cfmRenderChart(tabKey) {
   // markers (MPT, iNHG, today, etc.) never collide with the legend box.
   const legendItems = [];
   if (cfmLayerVisibility.data)  legendItems.push({ color: '#8cb4ff', label: proxyLabel, kind: 'data' });
-  if (cfmLayerVisibility.total) legendItems.push({ color: '#ffffff', label: 'Total (L1+L3)', kind: 'total' });
-  if (cfmLayerVisibility.l1)    legendItems.push({ color: '#ffe066', label: 'L1 alone (orbital)', kind: 'l1' });
+  if (cfmLayerVisibility.total) legendItems.push({ color: '#ffffff', label: showFuture ? 'Total (L1+L3) — thin ahead of today: the fitted lines extrapolated, no out-of-sample skill' : 'Total (L1+L3)', kind: 'total' });
+  if (cfmLayerVisibility.l1 && cfmL1Distinct()) legendItems.push({ color: '#ffe066', label: 'L1 alone (orbital)', kind: 'l1' });
   if (thr) legendItems.push({ color: '#2dd4bf', label: `Ice threshold forecast (Paillard 1998; ${thr.drawnId.replace('anthropogenic-', '')}) — band: all ${thr.scenarioIds.length} CO₂ scenarios; dashed: the hindcast`, kind: 'threshold' });
   const legendHtml = `
     <div class="cfm-legend">
@@ -12413,8 +12406,16 @@ function cfmRenderChart(tabKey) {
   // Render layer polylines based on visibility flags
   // Order matters for layering: L1 below, Total on top, data on top of all
   let layerPaths = '';
-  if (cfmLayerVisibility.l1) layerPaths += `<path d="${l1Path}" fill="none" stroke="#ff5252" stroke-width="1.2" opacity="0.85"/>`;
-  if (cfmLayerVisibility.total) layerPaths += `<path d="${totalPath}" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.95"/>`;
+  if (cfmLayerVisibility.l1 && cfmL1Distinct()) layerPaths += `<path d="${l1Path}" fill="none" stroke="#ff5252" stroke-width="1.2" opacity="0.85"/>`;
+  if (cfmLayerVisibility.total) {
+    if (showFuture) {
+      const sp = cfmSplitAtToday(fT, totalV, buildPath);
+      layerPaths += `<path d="${sp.past}" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.95"/>` +
+                    `<path d="${sp.future}" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.45"/>`;
+    } else {
+      layerPaths += `<path d="${totalPath}" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.95"/>`;
+    }
+  }
   // the ice threshold forecast (plan 70): the scenario band, the hindcast behind today (dashed), the drawn scenario ahead (solid), its switches
   let thrMarkers = '';
   if (thr) {
@@ -12557,8 +12558,8 @@ function cfmRenderPaperChart(tabKey, opts) {
   // the credit strip under the axis label (the R² caption reads in the panel)
   const legendItems = [];
   if (includeData)              legendItems.push({ name: proxyLabel,                    color: '#1f2937' });
-  if (layers.includes('total')) legendItems.push({ name: 'Total formula (L1+L3)',       color: '#dc2626', bold: true });
-  if (layers.includes('l1'))    legendItems.push({ name: 'L1 only (orbital lines)',     color: '#b45309' });
+  if (layers.includes('total')) legendItems.push({ name: tabKey === 'future' ? 'Total formula (L1+L3) — thin ahead of today: the fitted lines extrapolated, no out-of-sample skill' : 'Total formula (L1+L3)', color: '#dc2626', bold: true });
+  if (layers.includes('l1') && cfmL1Distinct()) legendItems.push({ name: 'L1 only (orbital lines)', color: '#b45309' });
   if (thr)                      legendItems.push({ name: `Ice threshold forecast (Paillard 1998; ${thr.drawnId.replace('anthropogenic-', '')}) — band: all CO₂ scenarios; dashed: the hindcast`, color: '#0f766e' });
   const W = 1000;
   const head = chartExportHeader(title, legendItems, W);
@@ -12708,30 +12709,8 @@ function cfmRenderPaperChart(tabKey, opts) {
   // §1.52; the registry's `climateForward*` keys cite the same markers);
   // labels of one kind stagger into rows so neighbours stay readable.
   let futureMarkers = '';
-  if (tabKey === 'future') {
-    const fwd = computeClimateForwardExtrema(CLIMATE_FORMULA_COEFFS);
-    const plotBot = H - PAD.b;
-    const LABEL_W = 100, ROW_STEP = 11;   // one 9-px bold text line per marker
-    for (const [kind, markers] of [['glacial', fwd.glacials], ['interglacial', fwd.interglacials]]) {
-      const shown = markers.filter(m => -m.kyrFromNow >= xmin && -m.kyrFromNow <= xmax);
-      const rows = cfmLabelRows(shown.map(m => sx(-m.kyrFromNow)), LABEL_W);
-      shown.forEach((m, i) => {
-        const isG = kind === 'glacial';
-        const xe = sx(-m.kyrFromNow).toFixed(1);
-        const kyr = m.kyrFromNow.toFixed(0);
-        const color = isG ? colors.glacial : colors.inter;
-        const lbl1 = `${isG ? 'Glacial' : 'Interglacial'} ${kyr} kyr`;
-        const off = rows[i] * ROW_STEP;
-        if (isG) {
-          futureMarkers += `<line x1="${xe}" y1="${plotBot - 10 - off}" x2="${xe}" y2="${plotBot}" stroke="${color}" stroke-width="0.8"/>` +
-                           `<text x="${xe}" y="${plotBot - 14 - off}" text-anchor="middle" font-size="9" font-family="Inter,Helvetica,Arial,sans-serif" fill="${color}" font-weight="600">${lbl1}</text>`;
-        } else {
-          futureMarkers += `<line x1="${xe}" y1="${PAD.t}" x2="${xe}" y2="${PAD.t + 10 + off}" stroke="${color}" stroke-width="0.8"/>` +
-                           `<text x="${xe}" y="${PAD.t + 22 + off}" text-anchor="middle" font-size="9" font-family="Inter,Helvetica,Arial,sans-serif" fill="${color}" font-weight="600">${lbl1}</text>`;
-        }
-      });
-    }
-  }
+  // The formula's forward extrema are not drawn on the export either (see the modal's note): the threshold forecast's
+  // switches are the figure's forward markers; the registry keeps the formula's list as the extrapolation's.
 
   // Curves
   let curvePaths = '';
@@ -12739,11 +12718,17 @@ function cfmRenderPaperChart(tabKey, opts) {
     const dataPath = buildPath(dT, dV);
     curvePaths += `<path d="${dataPath}" fill="none" stroke="${colors.data}" stroke-width="1.4" opacity="0.9" clip-path="url(#cfm-paper-clip)"/>`;
   }
-  if (layers.includes('l1')) {
+  if (layers.includes('l1') && cfmL1Distinct()) {
     curvePaths += `<path d="${buildPath(fT, l1V)}" fill="none" stroke="${colors.l1}" stroke-width="1.6" clip-path="url(#cfm-paper-clip)"/>`;
   }
   if (layers.includes('total')) {
-    curvePaths += `<path d="${buildPath(fT, totalV)}" fill="none" stroke="${colors.total}" stroke-width="2.2" clip-path="url(#cfm-paper-clip)"/>`;
+    if (tabKey === 'future') {
+      const sp = cfmSplitAtToday(fT, totalV, buildPath);
+      curvePaths += `<path d="${sp.past}" fill="none" stroke="${colors.total}" stroke-width="2.2" clip-path="url(#cfm-paper-clip)"/>` +
+                    `<path d="${sp.future}" fill="none" stroke="${colors.total}" stroke-width="1" opacity="0.45" clip-path="url(#cfm-paper-clip)"/>`;
+    } else {
+      curvePaths += `<path d="${buildPath(fT, totalV)}" fill="none" stroke="${colors.total}" stroke-width="2.2" clip-path="url(#cfm-paper-clip)"/>`;
+    }
   }
   // the ice threshold forecast (plan 70): the scenario band, the hindcast (dashed), the drawn scenario (solid), its switches
   if (thr) {
@@ -14002,8 +13987,9 @@ let lcrProxyData = null;   // { sources: [{name, unit, range, data:[[year,°C],�
 // Stack rate and GIA rate are decomposition-only diagnostics — reachable via
 // the tweakpane dLOD/dt decomposition sub-folder, not needed in this modal.
 const lcrLayerVisibility = {
-  tidal: true,        // Tidal-only reference (+2.12 ms/cy, ~flat) — pure Moon-recession
-  netL2: true,        // Tidal + GIA (secular baseline)
+  tidal: true,        // Tidal-only reference (~flat) — pure Moon-recession (the lunar torque)
+  tidalSolar: true,   // Tidal + the solar tide (plan 69's own term of the budget): the lunisolar reference the GIA term is read against
+  netL2: true,        // Tidal + solar + GIA (secular baseline)
   netL3: true,        // Tidal + GIA + 4-flag cycles (flags only since the joint world); gates the ▲/▼ transition markers
   netL4: true,        // + Core-mantle swing (Resonator) = the shipped observable (Layer 4, joint world)
   bondCurve: false,   // Bond harmonic isolated (thin dashed) — expected 1466-yr sinusoid — opt-in
@@ -14535,6 +14521,8 @@ function lcrComputeSeries(rangeKey) {
 
   const xs = [];
   const tidal = [];
+  const solar = [];        // the solar tide's own term (plan 69)
+  const tidalSolar = [];   // tidal + solar: the lunisolar reference the GIA term subtracts from
   const netL2 = [];
   const netL3 = [];
   const netL4 = [];
@@ -14549,6 +14537,8 @@ function lcrComputeSeries(rangeKey) {
     const d = dLodDtDecompositionAtAge(t_Ma);
     xs.push(year);
     tidal.push(d.tidal);
+    solar.push(d.solar);
+    tidalSolar.push(d.tidal != null && d.solar != null ? d.tidal + d.solar : null);
     netL2.push(d.net_L2);
     netL3.push(d.net_L3);
     netL4.push(d.net_L4);
@@ -14576,7 +14566,7 @@ function lcrComputeSeries(rangeKey) {
     }
   }
 
-  _lcrSeriesCache[rangeKey] = { xs, tidal, netL2, netL3, netL4, resonator, stack, gia, bond, crossings, xLo, xHi, step };
+  _lcrSeriesCache[rangeKey] = { xs, tidal, solar, tidalSolar, netL2, netL3, netL4, resonator, stack, gia, bond, crossings, xLo, xHi, step };
   return _lcrSeriesCache[rangeKey];
 }
 
@@ -14603,6 +14593,7 @@ function lcrRenderChart(rangeKey) {
     }
   };
   if (lcrLayerVisibility.tidal) scan(S.tidal);
+  if (lcrLayerVisibility.tidalSolar) scan(S.tidalSolar);
   if (lcrLayerVisibility.netL2) scan(S.netL2);
   if (lcrLayerVisibility.netL3) scan(S.netL3);
   if (lcrLayerVisibility.netL4) scan(S.netL4);
@@ -14780,6 +14771,10 @@ function lcrRenderChart(rangeKey) {
   // bedrock reference rather than a derived prediction.
   if (lcrLayerVisibility.tidal) {
     paths.push(`<path d="${pathFor(S.tidal)}" fill="none" stroke="#c46a4d" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.9" data-lcr-curve="tidal"/>`);
+  }
+  // Tidal + the solar tide: the lunisolar reference (plan 69's solar term) the GIA curve dips below and rides above.
+  if (lcrLayerVisibility.tidalSolar) {
+    paths.push(`<path d="${pathFor(S.tidalSolar)}" fill="none" stroke="#e8a65d" stroke-width="1.5" stroke-dasharray="7,3" opacity="0.9" data-lcr-curve="tidalSolar"/>`);
   }
   if (lcrLayerVisibility.netL2) {
     paths.push(`<path d="${pathFor(S.netL2)}" fill="none" stroke="#4dd0c8" stroke-width="2" opacity="0.95" data-lcr-curve="netL2"/>`);
@@ -15041,6 +15036,7 @@ function lcrRenderPaperSVG(rangeKey) {
     [/stroke="#ff8c42"/g,                   `stroke="${PRINT.orange}"`],
     [/stroke="#7bd88f"/g,                   `stroke="${PRINT.resGreen}"`],
     [/stroke="#c46a4d"/g,                   `stroke="${PRINT.rust}"`],
+    [/stroke="#e8a65d"/g,                   'stroke="#b7791f"'],   // the lunisolar reference (tidal + solar) on paper
     [/stroke="#ff5978"/g,                   `stroke="${PRINT.pink}"`],
     [/fill="#ff5978"/g,                     `fill="${PRINT.pink}"`],
     [/stroke="#4ade80"/g,                   `stroke="${PRINT.green}"`],
@@ -15075,6 +15071,7 @@ function lcrRenderPaperSVG(rangeKey) {
   const outerW  = chartW + 100;
   const legendEntries = [];
   if (lcrLayerVisibility.tidal)     legendEntries.push({ name: 'Tidal (L1)', color: PRINT.rust, dash: '4,3' });
+  if (lcrLayerVisibility.tidalSolar) legendEntries.push({ name: '+ Solar tide (lunisolar)', color: '#b7791f', dash: '7,3' });
   if (lcrLayerVisibility.netL2)     legendEntries.push({ name: '+ GIA (L2)', color: PRINT.teal, bold: true });
   if (lcrLayerVisibility.netL3)     legendEntries.push({ name: '+ Cycles (L3)', color: PRINT.gold, dash: '6,3' });
   if (lcrLayerVisibility.netL4)     legendEntries.push({ name: '+ Core-mantle (L4)', color: PRINT.orange, bold: true });
@@ -15113,8 +15110,9 @@ async function createLcrPanel() {
 
   const layerToggles = `
     <div class="cfm-layer-toggles">
-      <label class="cfm-layer-check" title="Pure tidal channel = Moon-recession torque only, no GIA compensation, no cycles. At J2000: +2.12 ms/cy. Essentially flat across the Holocene. Provides a physical reference height above which GIA subtracts and the ΔT cycles oscillate."><input type="checkbox" data-lcr-layer="tidal" ${lcrLayerVisibility.tidal ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-tidal"></span>Tidal (L1)</label>
-      <label class="cfm-layer-check" title="Tidal + GIA secular rate = Layer 2 net rate = Moon recession plus the Milankovitch mass response. The GIA term is TWO-SIGNED, not a one-way drag: negative (spin-up) while the mantle rebounds poleward after a deglaciation, positive while ice sheets grow and mantle is displaced equatorward. So this curve dips below the tidal line through a deglaciation and rides above it during ice growth (visible on the 200,000 BC and 27,500 BC tabs; GIA = +0.08 ms/cy at 25,000 BC). At J2000: GIA −0.35, net +1.77 ms/cy, matches IERS +1.75."><input type="checkbox" data-lcr-layer="netL2" ${lcrLayerVisibility.netL2 ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-netL2"></span>+ GIA (L2)</label>
+      <label class="cfm-layer-check" title="Pure tidal channel = the Moon's torque only — no solar tide, no GIA, no cycles. At J2000: ${_lcrRate(_lcrD0.tidal)} ms/cy. Essentially flat across the Holocene: the reference height the solar tide adds to and GIA subtracts from."><input type="checkbox" data-lcr-layer="tidal" ${lcrLayerVisibility.tidal ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-tidal"></span>Tidal (L1)</label>
+      <label class="cfm-layer-check" title="Tidal + the solar tide = the lunisolar reference: the Sun's torque is its own term of the day's budget (the cited share of the braking torque, carried over the record domain by the chain's angular-momentum hook). At J2000: solar ${_lcrRate(_lcrD0.solar)} ms/cy, lunisolar ${_lcrRate(_lcrD0.tidal + _lcrD0.solar)}. The GIA curve dips below this line through a deglaciation and rides above it while ice grows."><input type="checkbox" data-lcr-layer="tidalSolar" ${lcrLayerVisibility.tidalSolar ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-tidalSolar"></span>+ Solar tide</label>
+      <label class="cfm-layer-check" title="Tidal + solar + GIA secular rate = Layer 2 net rate = the lunisolar tides plus the solid Earth's response to the ice load. The GIA term is TWO-SIGNED, not a one-way drag: negative (spin-up) while the mantle rebounds poleward after a deglaciation, positive while ice sheets grow and mantle is displaced equatorward. So this curve dips below the lunisolar line through a deglaciation and rides above it during ice growth (visible on the 200,000 BC and 27,500 BC tabs). At J2000: GIA ${_lcrRate(_lcrD0.gia)}, net ${_lcrRate(_lcrD0.net_L2)} ms/cy — the pre-industrial budget the eclipse era measures (the Framework Verification GIA row names the referee)."><input type="checkbox" data-lcr-layer="netL2" ${lcrLayerVisibility.netL2 ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-netL2"></span>+ GIA (L2)</label>
       <label class="cfm-layer-check" title="Layer 3 net rate = Tidal + GIA + the 4 harmonic cycles (Bond + Hallstatt + Jose5 + Jose4), flags only — cyclic modulation WITHOUT the Core-mantle swing. At J2000: ${_lcrRate(_lcrD0.net_L3)} ms/cy."><input type="checkbox" data-lcr-layer="netL3" ${lcrLayerVisibility.netL3 ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-netL3"></span>+ Cycles (L3)</label>
       <label class="cfm-layer-check" title="The SHIPPED observable (joint world) = Layer 4 = Tidal + GIA + 4-flag cycles + Core-mantle swing (Resonator driver, fitted jointly). At J2000: ${_lcrRate(_lcrD0.net_L4)} ms/cy; the Layer-4 solar day closes the USNO anchor 86400.0021 by construction."><input type="checkbox" data-lcr-layer="netL4" ${lcrLayerVisibility.netL4 ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-netL4"></span>+ Core-mantle (L4)</label>
       <label class="cfm-layer-check" title="Named climate period bands from mainstream literature. Cold = blue; Warm = red."><input type="checkbox" data-lcr-layer="bands" ${lcrLayerVisibility.bands ? 'checked' : ''}/><span class="lcr-swatch lcr-swatch-bands"></span>Periods</label>
@@ -15225,6 +15223,7 @@ async function createLcrPanel() {
     let dataMin = +Infinity, dataMax = -Infinity;
     const scanH = (arr) => { for (const v of arr) if (v != null) { if (v < dataMin) dataMin = v; if (v > dataMax) dataMax = v; } };
     if (lcrLayerVisibility.tidal) scanH(S.tidal);
+    if (lcrLayerVisibility.tidalSolar) scanH(S.tidalSolar);
     if (lcrLayerVisibility.netL2) scanH(S.netL2);
     if (lcrLayerVisibility.netL3) scanH(S.netL3);
     if (lcrLayerVisibility.netL4) scanH(S.netL4);
@@ -16681,7 +16680,7 @@ const VFP_CATEGORIES = [
     get reading() {
       const r = _PC.GIA_FARHAT_2022.stages.map((s) => { const mv = (_tierModelB().lunisolar.ellipticityRatioOfDateAtYear(2000 - s.ageKyr * 1000) - 1) * 1000; return Number.isFinite(mv) && mv !== 0 ? (s.permil / mv).toFixed(1) : '—'; });
       const g = _alphaGia();
-      return 'The sign agrees with the referee: J₂ falls at the glacial maxima (mass moved to the poles reduces the flattening) and rises at the interglacials, so the day is shorter at the glacial maxima. The channel is the solid Earth’s two-mode response to the ice load on the cited load Love numbers; its slow mode (share ' + g.solved.f.toFixed(2) + ', ' + g.solved.tau2Kyr.toFixed(1) + ' kyr) is solved on the referee’s own glacial-peak amplitude and the GIA-only present rate, so the channel’s glacial-peak extremum is the referee’s by the solve; it falls at 24 ka, and at the referee’s 21-ka stage point the table reads the referee ' + r[0] + '× the channel, ' + r[1] + '× at the last interglacial — the Eemian under-read is the recorded finding (the form holds less un-relaxed rebound 5 kyr after the MIS 6 deglaciation than the referee). The satellite line is the observed total with the modern melt; the channel’s J2000 rate is the pre-industrial GIA-only prediction beside it, ' + (86400e3 * (2 / 3) * g.budget.j2RateJ2000PerYr / EARTH_MOI_FACTOR * 100).toFixed(2) + ' ms/cy of the day. Ahead of J2000 the committed melt of the present ice sheets under the drawn CO₂ scenario (' + g.forecastMelt.commitmentMetres.toFixed(1) + ' m of sea level after 10,000 years, Van Breedam et al. 2020; Antarctica’s part a collapse from rest timed on Winkelmann et al. 2015) enters the load from rest, so the curve leaves the GIA-only line within the first millennium and the J2000 rates stay the record’s.';
+      return 'The sign agrees with the referee: J₂ falls at the glacial maxima (mass moved to the poles reduces the flattening) and rises at the interglacials, so the day is shorter at the glacial maxima. The channel is the solid Earth’s two-mode response to the ice load on the cited load Love numbers; its slow mode (share ' + g.solved.f.toFixed(2) + ', ' + g.solved.tau2Kyr.toFixed(1) + ' kyr) is solved on the referee’s own glacial-peak amplitude and the GIA-only present rate, so the channel’s glacial-peak extremum is the referee’s by the solve; it falls at 24 ka, and at the referee’s 21-ka stage point the table reads the referee ' + r[0] + '× the channel, ' + r[1] + '× at the last interglacial — the Eemian under-read is the recorded finding (the form holds less un-relaxed rebound 5 kyr after the MIS 6 deglaciation than the referee). The satellite line is the observed total with the modern melt; the channel’s J2000 rate is the pre-industrial GIA-only prediction beside it, ' + (86400e3 * (2 / 3) * g.budget.j2RateJ2000PerYr / EARTH_MOI_FACTOR * 100).toFixed(2) + ' ms/cy of the day. Ahead of J2000 the committed melt of the present ice sheets under the drawn CO₂ scenario (' + g.forecastMelt.commitmentMetres.toFixed(1) + ' m of sea level after 10,000 years, Van Breedam et al. 2020; Antarctica’s part a collapse from rest timed on Winkelmann et al. 2015) enters the load from rest, so the curve leaves the GIA-only line within the first millennium and the J2000 rates stay the record’s. Ahead of today the swing is the ice model’s, not the record’s: ' + (() => { const w = 800, start = Number.isFinite(g.forecastMelt.weightEndsKyrAhead) ? g.forecastMelt.weightEndsKyrAhead : 0; const sd = (y0, y1) => { let n = 0, s = 0, q = 0; for (let y = y0; y <= y1; y += 1000) { const v = g.j2RatioAt(y) - 1; n++; s += v; q += v * v; } const m = s / n; return Math.sqrt(q / n - m * m); }; const ratio = sd(2000 + start * 1000, 2000 + (start + w) * 1000) / sd(2000 - w * 1000, 2000); const amp = cfmIceThresholdFit ? ' and the hindcast’s metre line is a least-squares calibration, so the forecast’s sea-level swing is √R² = ' + Math.sqrt(cfmIceThresholdFit.scores.r2).toFixed(2) + ' of the stack’s by construction' : ''; return 'over the ' + w + ' kyr past the first full glacial ahead (+' + start + ' kyr, the melt’s weight zero from there) J₂ swings ' + ratio.toFixed(2) + '× the record window’s' + amp + ' — the model’s terminations are gentler than the record’s, the mean the same.'; })();
     },
   },
   {

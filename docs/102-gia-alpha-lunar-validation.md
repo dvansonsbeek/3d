@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v28.0
+modelVersion: v29.0
 coefficients: sha256:4dca89cd1a666201
 status: current
 ---
@@ -149,7 +149,16 @@ source's own parameters, every termination of the record within 6 kyr but
 one (T8, 9 kyr — the ice model's, the forcing agreeing with La2004 within
 1 kyr there), and ahead of today the next inception under natural CO₂ at
 +50 kyr and under 1000 Gt C at +125 kyr, the cited model years being 50 and
-130. The linear ice response of plan 68 (`climate/ice-response.cjs`) stays
+130. The forecast's swing is the model's, not the record's: the metre line is
+the hindcast's least-squares calibration, so the forecast's sea-level
+amplitude is √R² = <!--v:giaForecastAmplitudeRatio-->0.79<!--/v--> of the
+stack's by construction (a line through the model's two reference regimes
+gives the same slope — the shortfall is the model's maxima, not the
+calibration), and with its gentler terminations the J₂ swing over a fit-window
+length ahead of the first full glacial is
+<!--v:giaForecastJ2SwingRatio-->0.73<!--/v--> of the record window's, the mean
+the same — the asymmetry a reader of the ±1-Myr GIA figure sees at today. The
+linear ice response of plan 68 (`climate/ice-response.cjs`) stays
 as the forward's diagnostic: its R² 0.85 on the record was the measured
 CO₂'s — a regressor that is the climate state has no forward — and it
 carries no 100-kyr cycle. The anthropogenic melt of the next millennia is
