@@ -232,22 +232,33 @@ export function createDeepTimeChain(deps) {
   // scaling × cos ε̄(t)/cos ε̄(0); the hybrid keeps integrating on the constant.
   const meanObliquity = createMeanObliquityHistory({ table: deps.moonDistanceArtifact });
 
-  // ── The solar tide's angular-momentum transfer (plan 69) ──
-  // The modern budget's SOLAR share of the braking torque (gia-load-physics.json solarTide, the cited dissipation
-  // budget) applied to the lunar torque's J2000 value from the cited recession's own slope: the Earth–Moon system
-  // loses spin angular momentum to the heliocentric orbit at T_solar, constant over the channel's record domain
-  // (the Sun's tidal forcing moves by < 10⁻⁴ over 5 Myr) and switched off C¹ beyond it through the channel's own
-  // joins — the deep chain's net non-lunar braking is bounded by the paleo record to a few per cent (the
-  // compensation an open item), and the momentum once transferred stays transferred: L_EM(age) = L_EM,0 +
-  // T_solar·τ_eff(age), τ_eff the torque's weight integrated from J2000 (exact: the smoothstep's integral in
-  // closed form). The J2000 day is untouched (τ_eff(0) = 0); the tidal row of the LOD budget gains a solar twin.
+  // ── The solar tide's angular-momentum transfer (plan 69; the cited deceleration since piece F2) ──
+  // The Sun's tidal torque on the Earth takes spin angular momentum into the heliocentric orbit. Its J2000 value is
+  // the tide models' own: the present secular deceleration of the Earth's rotation per tidal constituent (Daher,
+  // Arbic, Williams et al. 2021, Table 6 — gia-load-physics.json solarTide, cited) — the purely solar constituents
+  // S2 and P1 whole, and the solar part of the lunisolar K1 and K2: ONE bulge at one frequency with one lag, each
+  // body's torque on it linear in its own forcing, so the Sun's share is r/(1 + r) with r the solar/lunar
+  // tide-raising ratio (GM_S/GM_M)(a_M/a_S)³ on the model's own masses and distances. The torque is
+  // I_E(J2000) × |dω/dt|, constant over the channel's record domain (the Sun's forcing moves by < 10⁻⁴ over 5 Myr)
+  // and switched off C¹ beyond it through the channel's own joins — the deep chain's net non-lunar braking is
+  // bounded by the paleo record to a few per cent (the compensation an open item), and the momentum once
+  // transferred stays transferred: L_EM(age) = L_EM,0 + T_solar·τ_eff(age), τ_eff the torque's weight integrated
+  // from J2000 (exact: the smoothstep's integral in closed form). The J2000 day is untouched (τ_eff(0) = 0); the
+  // lunar torque from the recession's own slope is kept beside it for the DERIVED share the registry reads.
   const solarTorque = (() => {
-    const share = C.giaLoadPhysics.solarTide.shareOfBrakingTorque;
-    const SEC_PER_YR = 365.25 * 86400;
+    const ST = C.giaLoadPhysics.solarTide;
+    const SEC_PER_YR = 365.25 * 86400, SEC_PER_CY = 100 * SEC_PER_YR;
     const a0 = EPOCH_PARAMS.moonDistanceNowM;
     const daDtMPerS = -(/** @type {number} */ (recession.slopeMetresPerMaAtAge(0))) / 1e6 / SEC_PER_YR;   // forward time, the LLR rate
     const lunarKgM2PerS2 = EPOCH_PARAMS.moonMassKg * 0.5 * Math.sqrt(EPOCH_PARAMS.gmEarthMoonM3S2 / a0) * daDtMPerS * EPOCH_PARAMS.moonEccentricityFactor;
-    const torqueKgM2PerS2 = lunarKgM2PerS2 * share / (1 - share);
+    const tideRaisingRatio = (GM_SUN / GM_MOON_ALONE) * (moonDistanceKm / currentAUDistance) ** 3;   // the Sun's forcing over the Moon's
+    const kSolarFraction = tideRaisingRatio / (1 + tideRaisingRatio);                                  // the Sun's part of the K1 and K2 bulges
+    const D6 = ST.constituentSpinDecelerationArcsecPerCy2;
+    const spinDecelerationArcsecPerCy2 = D6.S2 + D6.P1 + kSolarFraction * (D6.K1 + D6.K2);            // negative: the spin slows
+    const iEarthJ2000KgM2 = earthMoiFactorJ2000 * EPOCH_PARAMS.earthMassKg * EPOCH_PARAMS.earthRadiusM ** 2;
+    const dOmegaDtRadPerS2 = spinDecelerationArcsecPerCy2 * (Math.PI / 648000) / (SEC_PER_CY * SEC_PER_CY);
+    const torqueKgM2PerS2 = -iEarthJ2000KgM2 * dOmegaDtRadPerS2;                                         // the spin's loss rate, positive
+    const share = torqueKgM2PerS2 / (lunarKgM2PerS2 + torqueKgM2PerS2);                                  // DERIVED: the solar fraction of the total braking torque
     const torqueKgM2PerSPerYr = torqueKgM2PerS2 * SEC_PER_YR;
     const D = alphaGia.domain;
     const pastEdgeYr = D.recordEndKyrBP * 1000, futureEdgeYr = -D.forecastEndKyrBP * 1000, joinYr = D.joinKyr * 1000;
@@ -267,7 +278,11 @@ export function createDeepTimeChain(deps) {
     };
     const lEm0 = EPOCH_PARAMS.totalAngularMomentumKgM2S;
     return Object.freeze({
+      /** the solar fraction of the total braking torque at J2000 — DERIVED from the cited deceleration against the lunar torque */
       shareOfBrakingTorque: share,
+      /** the cited solar deceleration of the spin, ″/cy² (S2 + P1 + the Sun's part of K1 and K2) */
+      spinDecelerationArcsecPerCy2,
+      tideRaisingRatio, kSolarFraction,
       lunarTorqueJ2000KgM2PerS2: lunarKgM2PerS2,
       torqueKgM2PerS2,
       /** the deep past's constant: the momentum beyond the record domain, the transfer held (the genesis edge's budget) */

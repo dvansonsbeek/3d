@@ -1736,7 +1736,12 @@ function runJointMode() {
     // (prototype lesson: it accepts solutions whose ancient window collapses to ~400 s).
     if (chi2Red <= CONFIG.joint_guard_chi2_reduced && (!best || rmsEsp < best.rmsEsp)) best = row;
   }
-  if (!best) best = rows.reduce((a, r) => (!a || r.chi2Red < a.chi2Red ? r : a), null);
+  if (!best) {
+    // No row met the guard: the minimum-χ² row is taken and SAID — a silent fallback keeps a surface plausible and
+    // hides a refusal (doc 111 §1.31; plan 69 F2 read χ²_red 4.6 here and recorded it as the finding it is).
+    best = rows.reduce((a, r) => (!a || r.chi2Red < a.chi2Red ? r : a), null);
+    console.log(`  ⚠ the guard χ²_red ≤ ${CONFIG.joint_guard_chi2_reduced} is met by NO row of the USNO sweep — the minimum-χ² row is taken (χ²_red ${best.chi2Red.toFixed(3)}); a FINDING on the secular budget, not a fit`);
+  }
 
   // the RECORDED primaries: the coefficient vector at 1 ms, then every diagnostic
   // re-scored ON the recorded vector and itself recorded (doc 111 §1.32)

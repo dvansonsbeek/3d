@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v29.0
-coefficients: sha256:4dca89cd1a666201
+modelVersion: v30.0
+coefficients: sha256:78ce35d861963502
 status: current
 ---
 
@@ -898,9 +898,9 @@ era-local/deep-global tension the eccentricity story showed, resolved
 the same way. Fourth, **the realized period is gated**: the
 shipped model's own ε(t) over the LR04 record, fitted with the full line
 set p + sᵢ and one free p, reads
-<!--v:obliqCycleRealizedFitLr04Years-->~40,934<!--/v--> yr against the
+<!--v:obliqCycleRealizedFitLr04Years-->~40,936<!--/v--> yr against the
 one-home prediction from the window mean of the pole rate with its
-of-date factors, <!--v:obliqCycleRealizedLr04Years-->~40,941<!--/v--> yr
+of-date factors, <!--v:obliqCycleRealizedLr04Years-->~40,943<!--/v--> yr
 (`createModel().lunisolar.obliquityPeriodRealizedYears`; the generator
 REFUSES beyond 0.1 %, fail-proven), with La2004's series on the same fit
 at <!--v:obliqCycleLa2004FitLr04Years-->~40,900<!--/v--> yr — the J2000
@@ -936,7 +936,7 @@ directly: the composed rate matches the
 Precambrian precession constants
 (<!--v:anchorXiamalingPrec1400Pred-->86.43<!--/v--> vs Meyers &
 Malinverno 2018's 85.79 ± 2.72 ″/yr at 1.4 Ga,
-<!--v:anchorLantinkPrec2460Pred-->109.03<!--/v--> vs Lantink et al.
+<!--v:anchorLantinkPrec2460Pred-->109.02<!--/v--> vs Lantink et al.
 2022's 108.6 ± 8.5 ″/yr at 2.46 Ga — both paleo-anchors gate rows). The
 registry keys `obliqBeat*Kyr` (the
 beat) / `obliqPrecScaled*Kyr` (the pure precession-scaling

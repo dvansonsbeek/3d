@@ -75,11 +75,11 @@ The canonical assembly, wired once inside the package:
 import { createModel, DEFAULT_CONSTANTS } from '@essrt/physics';
 
 const model = createModel();
-model.identity.modelVersion;          // 'v29.0' — the shipped model identity, both content hashes beside it
-model.lunisolar.meanPeriodYearsAtYear(2000 - 380e6); // 21239 — the Devonian precession period
-model.epoch.lodSecondsAtYear(2000 - 380e6);          // 78312 — the Devonian day (Wells 1963's coral count)
+model.identity.modelVersion;          // 'v30.0' — the shipped model identity, both content hashes beside it
+model.lunisolar.meanPeriodYearsAtYear(2000 - 380e6); // 21240 — the Devonian precession period
+model.epoch.lodSecondsAtYear(2000 - 380e6);          // 78316 — the Devonian day (Wells 1963's coral count)
 model.earth.obliquityDeg(2000);       // 23.4393
-model.cardinal.jd(2000, 'SS');        // 2451716.5750 — June solstice 2000, the apparent Sun's crossing (USNO 2451716.575)
+model.cardinal.jd(2000, 'SS');        // 2451716.5751 — June solstice 2000, the apparent Sun's crossing (USNO 2451716.575)
 model.lengths.tropicalYearDays(2000); // 365.24219
 
 // Counterfactual (§2d): inject different constants, get a different solar

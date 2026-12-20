@@ -365,17 +365,29 @@ export const VALUES = {
     get: () => {
       const v = dtl().computeLodRealSecondsAtEpoch(2000);
       // §12h basis-consistency gate: display-basis composite + basis spread
-      // must land exactly on the fit's closure target. Ties the engine, the
-      // 6d anchor (the astro-reference year-length inputs) and the joint fit
-      // (deltaT-4flag-fit.json) together — fires if any is reshipped without
-      // the others. Tolerance covers the fitter's 86400-approx h5 and its
-      // linear-algebra Σ vs the runtime Σ (measured ~8e-10 s). Assumes the
-      // shipped flag set: running docs under DT_*_DISABLED= envs fails here
-      // by design — the doc numbers assert the shipped world.
+      // must land on the fit's closure target TO THE RECORDING GRAIN. Ties the
+      // engine, the 6d anchor (the astro-reference year-length inputs) and the
+      // joint fit (deltaT-4flag-fit.json) together — fires if any is reshipped
+      // without the others. The fitter records every coefficient at 1 ms (doc
+      // 111 §1.32), so its hard closure Σ w_j x_j holds on the RECORDED vector
+      // only to Σ|w_j|·g/2, w_j = ∂δLOD(2000)/∂x_j ≤ 2π/(P_j·365.25) per second
+      // of coefficient — the bound is DERIVED here from the shipped periods (the
+      // stack's cycles, the swing's kicks), plus 1e-8 s for the fitter's
+      // 86400-approx h5 and its Σ against the runtime Σ (measured ~8e-10 s).
+      // A flat 1e-8 had passed on a lucky rounding draw and failed at 2.3e-8
+      // on plan 69 F's re-close. Assumes the shipped flag set: running docs
+      // under DT_*_DISABLED= envs fails here by design — the doc numbers
+      // assert the shipped world.
       const target = dtFit.optimum.usno_target_lod_s;
-      if (Math.abs(v - target) > 1e-8) {
+      const RECORDING_GRAIN_S = 1e-3;                                   // the fitter's RECORDED_DECIMALS.seconds = 3
+      const perCoeff = (/** @type {number} */ periodYr) => 2 * Math.PI / (periodYr * 365.25);
+      let sumW = 0;
+      for (const c of Object.values(dtFit.shipped_coefficients)) sumW += 2 * perCoeff(c.period_yr);   // cos and sin
+      sumW += FITTED_EMBED.DT_RESONATOR.kick_coefficients_s.length * 2 * perCoeff(FITTED_EMBED.DT_RESONATOR.T0_yr);
+      const tolerance = 1e-8 + sumW * RECORDING_GRAIN_S / 2;
+      if (Math.abs(v - target) > tolerance) {
         throw new Error('model-values: lodRealPhysical basis-consistency gate FAILED: '
-          + `composite ${v}, but the joint fit's USNO closure target is ${target}. `
+          + `composite ${v}, but the joint fit's USNO closure target is ${target} (tolerance ${tolerance.toExponential(2)} s from the recording grain). `
           + 'The engine and the ΔT joint fit have desynced (run Step 7c, then constants:generate).');
       }
       return v;
@@ -1327,7 +1339,7 @@ export const VALUES = {
     const signed2 = (v) => fmtSignedPct(v, 2);
     return {
       dLodDtTidalJ2000:      { get: () => dl().tidal, render: signed2, unit: 'ms/cy', note: 'Moon-recession tidal baseline (Farhat 2022 / LLR α₁) — the lunar tide alone' },
-      dLodDtSolarJ2000:      { get: () => dl().solar, render: signed2, unit: 'ms/cy', note: 'the solar tide\'s angular-momentum transfer — the cited share of the braking torque on the lunar torque\'s J2000 value (plan 69)' },
+      dLodDtSolarJ2000:      { get: () => dl().solar, render: signed2, unit: 'ms/cy', note: 'the solar tide\'s angular-momentum transfer — the cited constituents\' deceleration (Daher 2021 Table 6: S2 + P1 + the Sun\'s part of K1 and K2 on the model\'s tide-raising ratio) as a torque on the J2000 moment of inertia (plan 69 F2)' },
       dLodDtGiaJ2000:        { get: () => dl().gia, render: signed2, unit: 'ms/cy', note: 'the GIA channel from load physics: the solid Earth\'s relaxation after the last deglaciation, the slow mode solved on the GIA-only present rate (plan 69)' },
       dLodDtMeltJ2000:       { get: () => 86400e3 * (2 / 3) * phys.REFERENCE_DATA.giaModernMelt.j2RateJ2000PerYr / astro.physicalConstants.earthMoiFactorJ2000 * 100, render: signed2, unit: 'ms/cy', note: 'CITATION, not in the model\'s budget: the 20th-century glacier melt\'s J̇₂ (Mitrovica et al. 2015, +2.0 × 10⁻¹¹ /yr) through the degree-2 identity — the channel\'s J2000 rates are pre-industrial' },
       dLodDtAllCyclesJ2000:  { get: () => dl().stack, render: signed2, unit: 'ms/cy', note: 'Σ d/dt of the 4-flag stack' },
@@ -1525,7 +1537,7 @@ export const VALUES = {
       alphaJ2000:         { get: () => alpha0, render: (v) => String(v), note: 'IERS Conventions 2010 Earth moment-of-inertia factor' },
       giaLoveNumberElasticK2: { get: () => lp().loadResponse.loveNumberElasticK2, render: (v) => String(v), note: 'the degree-2 elastic load Love number — Farhat, Laskar & Boué 2022 (the channel\'s input)' },
       giaLoveNumberFluidK2:   { get: () => lp().loadResponse.loveNumberFluidK2, render: (v) => String(v), note: 'the degree-2 fluid load Love number — Farhat, Laskar & Boué 2022 (the channel\'s input)' },
-      giaIceMeanP2:           { get: () => lp().loadResponse.iceMeanP2, render: (v) => Number(v).toFixed(2), note: 'the ice sheets\' mean degree-2 weight, the band [0.60, 0.80] — the band table\'s, no open regional LGM split (flagged)' },
+      giaIceMeanP2:           { get: () => lp().loadResponse.iceMeanP2, render: (v) => Number(v).toFixed(3), note: 'the ice sheets\' mean degree-2 weight over the ice above present — derived from ICE-6G_C (VM5a)\'s grids, the mean over the LGM window\'s epochs (plan 69 F1; the band its spread)' },
       giaFastModeTau1Kyr:     { get: () => lp().loadResponse.fastModeTau1Kyr, render: (v) => String(v), unit: 'kyr', note: 'the fast relaxation mode — a model choice (plan 67 A\'s one-mode root)' },
       giaSlowModeTau2Kyr:     { get: () => gia().solved.tau2Kyr, render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the slow relaxation mode\'s time — SOLVED at construction on the glacial-peak amplitude (Farhat 2022) and the GIA-only present rate; live from the engine' },
       giaSlowModeShare:       { get: () => gia().solved.f, render: (v) => Number(v).toFixed(3), note: 'the slow mode\'s share of the viscous compensation — solved with τ₂; live from the engine' },
@@ -1585,7 +1597,9 @@ export const VALUES = {
           giaForecastJ2SwingRatio:       { get: () => { const g = gia(); const w = it().shipped.windowKyr[1] - it().shipped.windowKyr[0]; const start = Number.isFinite(g.forecastMelt.weightEndsKyrAhead) ? g.forecastMelt.weightEndsKyrAhead : 0; const sd = (/** @type {number} */ y0, /** @type {number} */ y1) => { let n = 0, s = 0, q = 0; for (let y = y0; y <= y1; y += 1000) { const v = g.j2RatioAt(y) - 1; n++; s += v; q += v * v; } const m = s / n; return Math.sqrt(q / n - m * m); }; return sd(2000 + start * 1000, 2000 + (start + w) * 1000) / sd(2000 - w * 1000, 2000); }, render: (v) => Number(v).toFixed(2), note: 'the J₂ swing (sd) over one fit-window length ahead of the first full glacial ahead — the committed melt\'s weight gone — as a fraction of the swing over the fit window behind J2000: the model\'s amplitude and its gentler terminations (the fast mode\'s overshoot after an abrupt deglaciation), the mean the same' },
         };
       })(),
-      solarTideTorqueShare:   { get: () => dtl().solarTorque.shareOfBrakingTorque, render: (v) => Number(v).toFixed(2), note: 'the solar tide\'s share of the braking torque the chain carries over the record domain (gia-load-physics.json solarTide)' },
+      solarTideTorqueShare:   { get: () => dtl().solarTorque.shareOfBrakingTorque, render: (v) => Number(v).toFixed(3), note: 'the solar fraction of the total braking torque at J2000 — DERIVED: the cited solar deceleration against the lunar torque from the recession\'s slope (plan 69 F2)' },
+      solarTideSpinDecelerationArcsecPerCy2: { get: () => dtl().solarTorque.spinDecelerationArcsecPerCy2, render: (v) => Number(v).toFixed(1), unit: '″/cy²', note: 'the cited solar deceleration of the spin — Daher et al. 2021 Table 6: S2 + P1 + the Sun\'s part of K1 and K2 (gia-load-physics.json solarTide)' },
+      solarTideKSolarFraction: { get: () => dtl().solarTorque.kSolarFraction, render: (v) => Number(v).toFixed(3), note: 'the Sun\'s part of the lunisolar K1 and K2 bulges, r/(1 + r) on the model\'s solar/lunar tide-raising ratio (Doodson\'s harmonic amplitudes: 0.317)' },
       coxChaoDJ2Dt:       { get: () => astro.giaCoxChaoPeltier.dJ2DtPerYr, render: (v) => fmtSci(v, 1), unit: '/yr', note: 'Cox & Chao 2002 satellite gravimetry — citation (the observed total, melt included)' },
       solarAudit26Confirmed:  { get: () => a26.confirmed, render: (v) => thousands(v) },
       solarAudit26OffPeak:    { get: () => a26.offPeak, render: (v) => thousands(v) },
@@ -1838,12 +1852,12 @@ export const VALUES = {
         return {
           paleoDayAnchorsCount: { get: () => reader().anchorCount, render: (v) => String(v), note: 'the day-length (lodHr) and day-count (daysPerYear) anchors of data/paleo-validation-anchors.json — the rows the solar-tide reading re-reads' },
           solarTideShareJ2000PairPct: { get: () => SOLAR_TIDE_SHARES.j2000Pair * 100, render: pct, unit: '%', note: 'the J2000 LOD budget\'s physical pair: the degree-2 identity\'s 1.5 plus a net solar tide of this share of the lunar transfer (doc 99 §"dLOD/dt decomposition at J2000")' },
-          solarTideShareDissipationPct: { get: () => SOLAR_TIDE_SHARES.dissipationBudget * 100, render: (v) => String(Math.round(v)), unit: '%', note: 'today\'s tidal dissipation budget: the solar constituents\' share of the braking torque (~0.5–0.6 TW of ~3.7 TW) — a stated order of magnitude' },
+          solarTideShareDissipationPct: { get: () => SOLAR_TIDE_SHARES.dissipationBudget * 100, render: (v) => Number(v).toFixed(1), unit: '%', note: 'the solar constituents\' share of today\'s braking torque — the chain\'s derived share: the cited constituent decelerations (Daher et al. 2021 Table 6 with the K partition) against the lunar torque (plan 69 F2)' },
           solarTideShareEqualLagsPct: { get: () => SOLAR_TIDE_SHARES.equalLags * 100, render: pct, unit: '%', note: 'the equal-lag solar/lunar tidal torque ratio (M_S/M_M)²·(a_M/a_S)⁶ on the DE440-class masses' },
           solarTideShareLa2004Pct: { get: () => SOLAR_TIDE_SHARES.la2004Measured * 100, render: (v) => String(Math.round(v)), unit: '%', note: 'La2004\'s spin history as measured over the last 10 Myr — its precession-rate excess over the composed law regressed on the law\'s spin share (tools/explore/la2004-precession-attribution.mjs; doc 112 §8)' },
           solarTideAnchorsOutsideShipped: { get: () => reader().readAt(0).filter((x) => !x.shipped.ok).length, render: (v) => String(v), note: 'the anchors outside their expectation on the shipped lunar-only chain (the paleo-anchors gate holds this at 0)' },
           solarTideAnchorsOutsideAtJ2000Pair: { get: () => reader().outsideAt(SOLAR_TIDE_SHARES.j2000Pair), render: (v) => String(v), note: 'the anchors a solar tide of date at the J2000 pair\'s share would put outside their expectations' },
-          solarTideAnchorsOutsideAtDissipation: { get: () => reader().outsideAt(SOLAR_TIDE_SHARES.dissipationBudget), render: (v) => String(v), note: 'the anchors outside at the dissipation budget\'s share' },
+          solarTideAnchorsOutsideAtDissipation: { get: () => reader().outsideAt(SOLAR_TIDE_SHARES.dissipationBudget), render: (v) => String(v), note: 'the anchors outside at the chain\'s solar share (the cited constituents\' against the lunar torque)' },
           solarTideAnchorsOutsideAtEqualLags: { get: () => reader().outsideAt(SOLAR_TIDE_SHARES.equalLags), render: (v) => String(v), note: 'the anchors outside at the equal-lag share' },
           solarTideAnchorsOutsideAtLa2004: { get: () => reader().outsideAt(SOLAR_TIDE_SHARES.la2004Measured), render: (v) => String(v), note: 'the anchors outside at the share La2004\'s spin history carries' },
           netNonLunarBrakingBoundPct: { get: () => reader().boundShare() * 100, render: pct, unit: '%', note: 'the largest solar-tide share (0.1 % steps) at which no anchor leaves its expectation — the record\'s bound on the net non-lunar tidal braking over the Phanerozoic, as a share of the lunar transfer; the Wells 405 Ma count (±0.5 %) is the binding row' },

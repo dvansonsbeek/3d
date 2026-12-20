@@ -14,9 +14,9 @@ installed ship in `MODEL_VALUES_META`.
 ```js
 import { MODEL_VALUES, MODEL_VALUES_META } from '@essrt/model-values';
 
-MODEL_VALUES.usnoLodJ2000;      // "86,400.0016" — a rendered string, display precision included
-MODEL_VALUES_META.modelVersion; // "v29.0" — the shipped model identity
-MODEL_VALUES_META.keyCount;     // 2419 — how many keys this version publishes
+MODEL_VALUES.usnoLodJ2000;      // "86,400.0015" — a rendered string, display precision included
+MODEL_VALUES_META.modelVersion; // "v30.0" — the shipped model identity
+MODEL_VALUES_META.keyCount;     // 2421 — how many keys this version publishes
 ```
 <!-- /generated:model-values-readme-example -->
 

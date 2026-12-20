@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v29.0
-coefficients: sha256:4dca89cd1a666201
+modelVersion: v30.0
+coefficients: sha256:78ce35d861963502
 status: current
 ---
 
@@ -776,16 +776,16 @@ Reading:
    eccentricity of date and J₂(t) from the GIA channel — three factors of
    date, each 1 at J2000, each larger in the past (faster spin, lower mean
    obliquity, higher mean eccentricity). Averaged over the LR04 record that
-   rate reads <!--v:spinAxisInertialRateMeanLr04ArcsecPerYr-->50.506<!--/v--> ″/yr
+   rate reads <!--v:spinAxisInertialRateMeanLr04ArcsecPerYr-->50.504<!--/v--> ″/yr
    (the realized pole rate; one home
    `createModel().lunisolar.spinAxisInertialRateMeanArcsecPerYr`), and the
    dominant obliquity line of the model's OWN ε(t) fitted over the record
-   sits exactly there: <!--v:obliqCycleRealizedFitLr04Years-->~40,934<!--/v--> yr
+   sits exactly there: <!--v:obliqCycleRealizedFitLr04Years-->~40,936<!--/v--> yr
    against the window-mean prediction
-   <!--v:obliqCycleRealizedLr04Years-->~40,941<!--/v--> (gated to 0.1 % in the
+   <!--v:obliqCycleRealizedLr04Years-->~40,943<!--/v--> (gated to 0.1 % in the
    obliquity-hybrid verdict), with La2004's own series on the same fit at
    <!--v:obliqCycleLa2004FitLr04Years-->~40,900<!--/v-->
-   (<!--v:obliqCycleRealizedVsLa2004Pct-->+0.08<!--/v--> %) — and the J2000
+   (<!--v:obliqCycleRealizedVsLa2004Pct-->+0.09<!--/v--> %) — and the J2000
    beat 2π/(ψ̇ᵢₙ − |s₃|) = <!--v:obliqBeatJ2000Kyr-->41.1<!--/v--> kyr is the
    instantaneous limit of that mean. The records' preferred offset WAS this
    mean. The shipped obliquity lines now carry it — on the orbital forcing
@@ -804,7 +804,7 @@ Reading:
    (were +0.009 / +0.059 / +0.069 on the J2000 rate); the pre-iNHG remainder
    is the regime's own window mean sitting
    above the record-wide one
-   (<!--v:spinAxisInertialRateMeanPreInhgArcsecPerYr-->50.560<!--/v--> ″/yr —
+   (<!--v:spinAxisInertialRateMeanPreInhgArcsecPerYr-->50.558<!--/v--> ″/yr —
    a per-regime line set would carry it; the shipped set carries ONE window,
    the record's, the rule "derive over the window the rows are used in"). The
    climatic-precession lines alone want
@@ -820,7 +820,7 @@ Reading:
 record resolves — the formula keeps fixed line periods, measured on the
 right physics (only the p-carrying lines warp) — and the obliquity lines
 carry the window mean of the pole rate over the record they are fitted to,
-<!--v:obliqCycleRealizedLr04Years-->~40,941<!--/v--> yr for the p+s₃ line,
+<!--v:obliqCycleRealizedLr04Years-->~40,943<!--/v--> yr for the p+s₃ line,
 with the published J2000 beat <!--v:obliqBeatJ2000Kyr-->41.1<!--/v--> kyr as its
 instantaneous limit.
 

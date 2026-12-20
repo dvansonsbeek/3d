@@ -70,7 +70,7 @@ check('the J2000 day untouched by the solar term', S.lEmAtAgeKgm2S(0) === DT.EPO
 
 // ── R-G: the inputs ──
 const [p2lo, p2hi] = LP.loadResponse.iceMeanP2Band;
-check('R-G: ⟨P₂⟩ice inside its band', g.solved.iceMeanP2 >= p2lo && g.solved.iceMeanP2 <= p2hi, `${g.solved.iceMeanP2} in [${p2lo}, ${p2hi}] (the band table's — no open regional LGM split, said so)`);
+check('R-G: ⟨P₂⟩ice inside its band', g.solved.iceMeanP2 >= p2lo && g.solved.iceMeanP2 <= p2hi, `${g.solved.iceMeanP2} in [${p2lo}, ${p2hi}] (ICE-6G_C's window spread, plan 69 F1)`);
 check('R-G: the solve\'s amplitude input ≡ the referee stage', Math.abs(LP.referees.glacialPeakAmplitudeRel - FARHAT.stages[0].permil / 1000) < 1e-15, `${LP.referees.glacialPeakAmplitudeRel} vs ${FARHAT.stages[0].permil} ‰`);
 check('R-G: the referee bands bracket the inputs', LP.referees.glacialPeakAmplitudeRelBand[0] <= LP.referees.glacialPeakAmplitudeRel && LP.referees.glacialPeakAmplitudeRel <= LP.referees.glacialPeakAmplitudeRelBand[1] && LP.referees.giaOnlyJ2RateJ2000PerYrBand[0] <= LP.referees.giaOnlyJ2RateJ2000PerYr && LP.referees.giaOnlyJ2RateJ2000PerYr <= LP.referees.giaOnlyJ2RateJ2000PerYrBand[1], '');
 check('the m/‰ line is the record\'s (plan 26 measured ~67)', g.solved.metresPerPermil > 50 && g.solved.metresPerPermil < 85, `${g.solved.metresPerPermil.toFixed(2)} m/‰`);
@@ -99,7 +99,22 @@ check('R-rate: the GIA share inside the literature band', d.gia >= bLo && d.gia 
 check('the GIA row IS the channel\'s solved rate through the identity', Math.abs(d.gia - lodMsPerCyFromJ2dot(g.budget.j2RateJ2000PerYr)) < 1e-6, `${d.gia.toFixed(6)} vs ${lodMsPerCyFromJ2dot(g.budget.j2RateJ2000PerYr).toFixed(6)}`);
 const smh = REF.stephensonMorrisonHohenkerk2016;
 check('R-budget: lunar + solar + GIA within 0.10 ms/cy of the eclipse era\'s secular rate', Math.abs(d.net_L2 - smh.secularLodRateMsPerCy) <= 0.10, `${d.tidal.toFixed(3)} + ${d.solar.toFixed(3)} + ${d.gia.toFixed(3)} = ${d.net_L2.toFixed(3)} vs ${smh.secularLodRateMsPerCy} ± ${smh.secularLodRateSigmaMsPerCy} (SMH 2016); IERS ${DT.EPOCH_PARAMS ? '' : ''}`);
-check('the solar row is the cited share of the lunar one', Math.abs(d.solar / d.tidal - S.shareOfBrakingTorque / (1 - S.shareOfBrakingTorque)) < 1e-6, `${d.solar.toFixed(4)} / ${d.tidal.toFixed(4)} = ${(d.solar / d.tidal).toFixed(4)}`);
+// ── R-tide (plan 69 F2): the tidal half against the literature total and the constituent table ──
+const KS = REF.kianiShahvandi2024, DH = REF.daher2021, ST = LP.solarTide;
+const omegaArcsecPerCy = C.physicalConstants.gmstMeanSiderealRateDegPerDay * 3600 * 36525;
+const msPerCyOf = (/** @type {number} */ arcsecPerCy2) => -86400e3 * arcsecPerCy2 / omegaArcsecPerCy;
+/** @type {Record<string, number>} */
+const d6 = DH.spinDecelerationArcsecPerCy2;
+const tableTotal = Object.values(d6).reduce((s, v) => s + v, 0);
+check('R-tide: the solar input\'s constituents ≡ the referee table\'s rows, and its table total', ['S2', 'P1', 'K1', 'K2'].every((k) => ST.constituentSpinDecelerationArcsecPerCy2[k] === d6[k]) && Math.abs(ST.tableTotalArcsecPerCy2 - tableTotal) < 0.05, `${JSON.stringify(ST.constituentSpinDecelerationArcsecPerCy2)}; Σ ${tableTotal.toFixed(1)} vs ${ST.tableTotalArcsecPerCy2} ″/cy²`);
+check('R-tide: the referee table sums to the literature\'s tidal total — the 2.40 is lunar + solar', Math.abs(msPerCyOf(tableTotal) - KS.tidalLodRateMsPerCy) <= KS.tidalLodRateSigmaMsPerCy, `${msPerCyOf(tableTotal).toFixed(3)} vs ${KS.tidalLodRateMsPerCy} ± ${KS.tidalLodRateSigmaMsPerCy} ms/cy (Williams & Boggs 2016 via Kiani Shahvandi 2024)`);
+check('the solar row IS the cited constituents\' deceleration (S2 + P1 + the Sun\'s part of K1 and K2)', Math.abs(d.solar - msPerCyOf(S.spinDecelerationArcsecPerCy2)) < 0.005 && Math.abs(S.kSolarFraction - 0.315) < 0.01, `${d.solar.toFixed(4)} vs ${msPerCyOf(S.spinDecelerationArcsecPerCy2).toFixed(4)} ms/cy; r ${S.tideRaisingRatio.toFixed(4)}, the K partition ${S.kSolarFraction.toFixed(4)} (Doodson 0.317); the derived share ${S.shareOfBrakingTorque.toFixed(4)}`);
+const sumOf = (/** @type {readonly string[]} */ names) => names.reduce((/** @type {number} */ s, /** @type {string} */ k) => s + d6[k], 0);
+const solarFloor = sumOf(DH.solarOnlyConstituents), solarCeil = solarFloor + S.kSolarFraction * sumOf(DH.lunisolarConstituents);
+const lunarLo = msPerCyOf(tableTotal - solarCeil), lunarHi = msPerCyOf(tableTotal - solarFloor);
+check('R-tide (ii): the lunar row inside the lunar constituents\' sum', d.tidal >= lunarLo - KS.tidalLodRateSigmaMsPerCy && d.tidal <= lunarHi + KS.tidalLodRateSigmaMsPerCy, `${d.tidal.toFixed(3)} in [${lunarLo.toFixed(3)}, ${lunarHi.toFixed(3)}] ± ${KS.tidalLodRateSigmaMsPerCy}`);
+const tidalExcess = d.tidal + d.solar - KS.tidalLodRateMsPerCy;
+check('R-tide (i): lunar + solar against the literature total — the RECORDED FINDING (the lunar chain\'s +0.07: its scalar conservation carries no projection and no K-type braking; plan 69 §10 F2), inside its recorded band', tidalExcess >= 0.03 && tidalExcess <= 0.10, `${(d.tidal + d.solar).toFixed(3)} vs ${KS.tidalLodRateMsPerCy} ± ${KS.tidalLodRateSigmaMsPerCy}: ${tidalExcess >= 0 ? '+' : ''}${tidalExcess.toFixed(3)} ms/cy`);
 
 // ── R-fore ──
 const fw = FIT.forward[g.forecastScenarioId];
@@ -167,7 +182,7 @@ const iceFree = g.j2RatioAt(2000 - 100e6) - g.j2RatioAt(2000 - 10e6);
 check('R-deep: the ice-free Earth sits above the Greenland-free one (the compensated baseline)', iceFree > 0 && iceFree < 2e-4, `${pct(iceFree)}`);
 const tPast = D.recordEndKyrBP / 1000, tHeld = tPast + D.joinKyr / 1000;
 const EP = DT.EPOCH_PARAMS, lSpin0 = EP.totalAngularMomentumKgM2S - EP.moonMassKg * Math.sqrt(EP.gmEarthMoonM3S2 * EP.moonDistanceNowM) * EP.moonEccentricityFactor;
-check('the solar transfer: zero at J2000, grows inside the record domain, held beyond it', S.lEmAtAgeKgm2S(tPast) > S.lEmAtAgeKgm2S(0) && S.lEmAtAgeKgm2S(tHeld + 50) === S.lEmAtAgeKgm2S(tHeld) && S.lEmRateKgm2SPerYrAtAge(tHeld + 1) === 0 && S.lEmRateKgm2SPerYrAtAge(1) === -S.torqueKgM2PerS2 * 365.25 * 86400, `ΔL_EM at the record's end ${(S.lEmAtAgeKgm2S(tPast) - S.lEmAtAgeKgm2S(0)).toExponential(3)} kg m²/s (${((S.lEmAtAgeKgm2S(tPast) - S.lEmAtAgeKgm2S(0)) / lSpin0 * 86400).toFixed(1)} s of the J2000 day's spin)`);
+check('the solar transfer: zero at J2000, grows inside the record domain, held beyond it', S.lEmAtAgeKgm2S(tPast) > S.lEmAtAgeKgm2S(0) && S.lEmAtAgeKgm2S(tHeld + 50) === S.lEmAtAgeKgm2S(tHeld) && S.lEmRateKgm2SPerYrAtAge(tHeld + 1) === 0 && S.lEmRateKgm2SPerYrAtAge(1) === -(S.torqueKgM2PerS2 * (365.25 * 86400)), `ΔL_EM at the record's end ${(S.lEmAtAgeKgm2S(tPast) - S.lEmAtAgeKgm2S(0)).toExponential(3)} kg m²/s (${((S.lEmAtAgeKgm2S(tPast) - S.lEmAtAgeKgm2S(0)) / lSpin0 * 86400).toFixed(1)} s of the J2000 day's spin)`);
 check('the solar transfer is symmetric ahead of J2000 and off beyond the forecast', S.lEmAtAgeKgm2S(-0.5) < S.lEmAtAgeKgm2S(0) && S.lEmRateKgm2SPerYrAtAge(-(1 - D.forecastEndKyrBP / 1000 + D.joinKyr / 1000)) === 0, '');
 
 // ── the joins and purity ──

@@ -172,7 +172,12 @@ export function createDeepTimeChain(deps: {
     j2RatioAtYear: (year: number) => number;
     iEarthAtAge: (tMa: number) => number;
     solarTorque: Readonly<{
-        shareOfBrakingTorque: any;
+        /** the solar fraction of the total braking torque at J2000 — DERIVED from the cited deceleration against the lunar torque */
+        shareOfBrakingTorque: number;
+        /** the cited solar deceleration of the spin, ″/cy² (S2 + P1 + the Sun's part of K1 and K2) */
+        spinDecelerationArcsecPerCy2: any;
+        tideRaisingRatio: number;
+        kSolarFraction: number;
         lunarTorqueJ2000KgM2PerS2: number;
         torqueKgM2PerS2: number;
         /** the deep past's constant: the momentum beyond the record domain, the transfer held (the genesis edge's budget) */

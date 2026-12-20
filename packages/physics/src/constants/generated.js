@@ -38,11 +38,11 @@
  * carry it so a counterfactual is reproducible (§2d).
  * @type {string}
  */
-export const CONSTANTS_HASH = "31543c09dd5bfd43";
+export const CONSTANTS_HASH = "6238547a02e3503a";
 
 /** @type {Readonly<Record<string, unknown>>} */
 export const DEFAULT_CONSTANTS = Object.freeze({
-  hash: "31543c09dd5bfd43",
+  hash: "6238547a02e3503a",
   additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": 90465,
@@ -161,12 +161,12 @@ export const DEFAULT_CONSTANTS = Object.freeze({
       "loveNumberFluidK2": -0.98,
       "seaWaterDensityKgM3": 1000,
       "oceanAreaM2": 361900000000000,
-      "iceMeanP2": 0.7,
+      "iceMeanP2": 0.648,
       "iceMeanP2Band": [
-        0.6,
-        0.8
+        0.641,
+        0.661
       ],
-      "oceanMeanP2": -0.036,
+      "oceanMeanP2": -0.032,
       "fastModeTau1Kyr": 1,
       "holoceneLoadPlateauStartKyr": 4.2,
       "lgmWindowKyr": [
@@ -187,7 +187,13 @@ export const DEFAULT_CONSTANTS = Object.freeze({
       ]
     },
     "solarTide": {
-      "shareOfBrakingTorque": 0.17
+      "constituentSpinDecelerationArcsecPerCy2": {
+        "S2": -147,
+        "P1": -11.4,
+        "K1": -93.7,
+        "K2": -10.9
+      },
+      "tableTotalArcsecPerCy2": -1320.4
     }
   },
   moonMeeus: {
@@ -652,8 +658,7 @@ export const REFERENCE_DATA = Object.freeze({
     "milkywaySpeed": 2160000
   },
   giaCoxChaoPeltier: {
-    "dJ2DtPerYr": -2.7e-11,
-    "j2ToAlphaFactor": 2
+    "dJ2DtPerYr": -2.7e-11
   },
   giaModernMelt: {
     "j2RateJ2000PerYr": 2e-11,

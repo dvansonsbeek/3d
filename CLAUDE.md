@@ -362,7 +362,9 @@ the gate it became.
   Earth's two-mode response to the ice LOAD (ONE home `climate/gia-channel`,
   the records behind J2000, the fitted ice response ahead), its slow mode
   SOLVED on the cited amplitude AND the GIA-only present rate, the solar tide
-  its own term of the budget; gate `test:gia-channel`. (§1.59)
+  the tide models' own cited deceleration (its share DERIVED, never an input);
+  the budget's 0.1 ms/cy shortfall against the eclipse era is one σ of the GIA
+  input, recorded, never closed by a share; gate `test:gia-channel`. (§1.59)
 - **A drawn object has the unit of its OWN scene, a scene centred on a body
   has that body at its origin, and a cap is computed on the field the camera
   has** — the Galaxy from outside (`build-galaxy-disk.js`, an illustration)

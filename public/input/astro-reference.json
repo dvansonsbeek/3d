@@ -305,9 +305,8 @@
     "eotWidthMyr": 0.5
   },
   "giaCoxChaoPeltier": {
-    "_description": "Cox & Chao (2002, Science 297): the satellite-gravimetry dJ2/dt of 1979-2001 — since plan 69 a REFEREE (target class), never a model input: the observed TOTAL, the 20th-century glacier melt included, which the Framework Verification GIA row draws beside the channel's GIA-only J2000 rate and beside the channel plus the cited melt (gia-load-physics.json giaModernMelt). The GIA channel's J2000 rates are no longer derived from this block (the slow mode is solved on gia-load-physics.json's referees: the glacial-peak amplitude and the GIA-only present rate; doc 109 §23.7 records the retirement of the Cox & Chao anchor, the factor 2.0 and the fitted relaxation time). j2ToAlphaFactor is the retired axisymmetric J2-to-alpha factor, read only by the frozen research script tools/explore/gia-load-response.cjs; it leaves this file at the next natural cascade (deleting the key moves the token-fingerprinted embed). The registry keeps coxChaoDJ2Dt as the citation row.",
-    "dJ2DtPerYr": -2.7e-11,
-    "j2ToAlphaFactor": 2
+    "_description": "Cox & Chao (2002, Science 297): the satellite-gravimetry dJ2/dt of 1979-2001 — since plan 69 a REFEREE (target class), never a model input: the observed TOTAL, the 20th-century glacier melt included, which the Framework Verification GIA row draws beside the channel's GIA-only J2000 rate and beside the channel plus the cited melt (gia-load-physics.json giaModernMelt). The GIA channel's J2000 rates are no longer derived from this block (the slow mode is solved on gia-load-physics.json's referees: the glacial-peak amplitude and the GIA-only present rate; doc 109 §23.7 records the retirement of the Cox & Chao anchor, the factor 2.0 and the fitted relaxation time). The retired axisymmetric J2-to-alpha factor 2.0 left this file with plan 69 F3; the frozen research script tools/explore/gia-load-response.cjs carries it as its own literal. The registry keeps coxChaoDJ2Dt as the citation row.",
+    "dJ2DtPerYr": -2.7e-11
   },
   "obliquityChapront2002": {
     "_description": "Chapront, Chapront-Touze & Francou (2002, A&A 387, 700) obliquity citation values at the ±12 kyr comparison epochs. Consumed by the model-values registry (obliqChapront* keys) for the Model-vs-literature obliquity tables; the website previously typed these as literals.",

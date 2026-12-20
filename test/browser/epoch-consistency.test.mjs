@@ -551,9 +551,12 @@ for (const jd of DOMAIN_EDGE_JDS) {
       const lodS = Number.isFinite(gy) ? m.epoch.lodRealSecondsAtYear(gy) : NaN;
       const vShadowKmS = Number.isFinite(gy) ? (2 * Math.PI * m.epoch.moonDistanceKmAtYear(gy)) / (m.moon.siderealMonthDaysAtYear(gy) * lodS) + (2 * Math.PI * 6371) / lodS : NaN;
       const tolSepKm = TOL_GENESIS_UMBRA_SEAM_S * vShadowKmS;
-      const okU = !!u && u.visible && u.tier && u.axis && Number.isFinite(u.sepKm) && Number.isFinite(tolSepKm) && u.sepKm <= tolSepKm;
+      // the drawn shade may be hidden by ITS OWN rule — the axis missing the globe by more than the rim's reach (a partial
+      // eclipse far off the limb, §1.65) — and then the two ground points are still compared; hidden for any other reason fails
+      const hiddenByRule = !!u && u.visible === false && u.touches === false;
+      const okU = !!u && (u.visible || hiddenByRule) && u.tier && u.axis && Number.isFinite(u.sepKm) && Number.isFinite(tolSepKm) && u.sepKm <= tolSepKm;
       if (!okU) fail++;
-      console.log(`${okU ? '  ok ' : 'FAIL '} genesis umbra on the drawn globe: the tier's ground point ${u && u.tier ? `${u.tier.lat.toFixed(3)}° ${u.tier.lon.toFixed(3)}°` : 'null'} vs the rendered axis's ${u && u.axisKind ? u.axisKind : 'piercing'} ${u && u.axis ? `${u.axis.lat.toFixed(3)}° ${u.axis.lon.toFixed(3)}°` : 'null'}  sep ${u && Number.isFinite(u.sepKm) ? u.sepKm.toFixed(1) : 'NaN'} km (≤ ${Number.isFinite(tolSepKm) ? tolSepKm.toFixed(0) : 'NaN'} km = the clocks' ${TOL_GENESIS_UMBRA_SEAM_S} s × the shadow's ${Number.isFinite(vShadowKmS) ? vShadowKmS.toFixed(2) : 'NaN'} km/s of date; visible ${u ? u.visible : 'null'})`);
+      console.log(`${okU ? '  ok ' : 'FAIL '} genesis umbra on the drawn globe: the tier's ground point ${u && u.tier ? `${u.tier.lat.toFixed(3)}° ${u.tier.lon.toFixed(3)}°` : 'null'} vs the rendered axis's ${u && u.axisKind ? u.axisKind : 'piercing'} ${u && u.axis ? `${u.axis.lat.toFixed(3)}° ${u.axis.lon.toFixed(3)}°` : 'null'}  sep ${u && Number.isFinite(u.sepKm) ? u.sepKm.toFixed(1) : 'NaN'} km (≤ ${Number.isFinite(tolSepKm) ? tolSepKm.toFixed(0) : 'NaN'} km = the clocks' ${TOL_GENESIS_UMBRA_SEAM_S} s × the shadow's ${Number.isFinite(vShadowKmS) ? vShadowKmS.toFixed(2) : 'NaN'} km/s of date; visible ${u ? u.visible : 'null'}${hiddenByRule ? ` — hidden by the shade's own rule: the axis misses the globe by ${u.axisMissKm.toFixed(0)} km, the rim reaches ${u.rimKm.toFixed(0)} km` : ''})`);
     }
     console.log(`${okG ? '  ok ' : 'FAIL '} genesis eclipse browser/registry  JD${g ? g.jd.toFixed(5) : 'null'} / ${regJD.toFixed(5)}  Δ ${Number(dJD).toExponential(2)} d · γ Δ ${Number(dGamma).toExponential(2)} · umbra Δ ${Number(dUmbra).toExponential(2)} km`);
     // plan 27 step D: the tour's stations against the Node model at the same engine year

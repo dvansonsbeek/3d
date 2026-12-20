@@ -24,19 +24,34 @@ const LOD_BUDGET_REFEREES = Object.freeze({
     nonTidalLodRateMsPerCy: -0.52, nonTidalLodRateSigmaMsPerCy: 0.14,
   }),
   kianiShahvandi2024: Object.freeze({
-    citation: 'Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S. & Soja, B. (2024), The increasingly dominant role of climate change on length of day variations, PNAS 121, e2318149121',
-    doi: '10.1073/pnas.2318149121',
-    readAt: 'the open full text, Table 1 and §Results',
+    citation: 'Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S. & Soja, B. (2024), The increasingly dominant role of climate change on length of day variations, PNAS 121, e2406930121',
+    doi: '10.1073/pnas.2406930121',
+    readAt: 'the article PDF p. 1 (the introduction\'s budget sentences) and the SI p. 9 (the 1935–2019 closure), re-read 2026-12-19 on the owner\'s copies; the article number and DOI corrected then (e2318149121 was a transcription error — the numbers were right)',
     /** the glacial-isostatic adjustment's day-length share: from the GIA models, and from the eclipse budget */
     giaLodRateModelsMsPerCy: -0.80, giaLodRateModelsSigmaMsPerCy: 0.10,
     giaLodRateEclipseBudgetMsPerCy: -0.70, giaLodRateEclipseBudgetSigmaMsPerCy: 0.10,
-    lunarTidalLodRateMsPerCy: 2.40, lunarTidalLodRateSigmaMsPerCy: 0.01,
+    /** "tidal friction by the moon … a secular trend of +2.40± 0.01 ms/cy (18)", ref. 18 Williams & Boggs 2016 — the paper attributes it to the
+     *  Moon in words and never names the solar tide; Daher 2021's constituent table (below) sums to the same number, so it is the TOTAL, lunar + solar */
+    tidalLodRateMsPerCy: 2.40, tidalLodRateSigmaMsPerCy: 0.01,
     eclipseSecularLodRateMsPerCy: 1.72, eclipseSecularLodRateSigmaMsPerCy: 0.03,
     /** the climate-induced (melt) rate over the 20th century, and since 2000 */
     climateLodRate20thCenturyMsPerCy: Object.freeze([0.3, 1.0]),
     climateLodRateSince2000MsPerCy: 1.33, climateLodRateSince2000SigmaMsPerCy: 0.03,
     /** the literature's spread of the GIA share, as the plan's rule R-rate reads it */
     giaLodRateLiteratureBandMsPerCy: Object.freeze([-1.10, -0.50]),
+  }),
+  daher2021: Object.freeze({
+    citation: 'Daher, H., Arbic, B.K., Williams, J.G., Ansong, J.K., Boggs, D.H., Müller, M., Schindelegger, M., Austermann, J., Cornuelle, B.D., Crawford, E.B., Green, J.A.M., Mitrovica, J.X. & Skiba, A.W. (2021), Long-term Earth–Moon evolution with high-level orbit and ocean tide models, JGR Planets 126, e2021JE006875',
+    doi: '10.1029/2021JE006875',
+    readAt: 'the open full text as Europe PMC serves it (PMC9285098), Table 6 "Present-Day Secular Rates of Change of Earth Rotation Rate ω_E …", the dω_E/dt column in ″/century² for the 14 Earth-tide constituents, and Table 5\'s dissipation — read 2026-12-19 by tools/explore/tidal-lod-budget.cjs from the saved XML (data/.cache/sources/, pinned)',
+    /** dω_E/dt per constituent, ″/cy² (negative: the spin slows); the nodal lines are the lunar 18.6-yr modulations of the constituent they name */
+    spinDecelerationArcsecPerCy2: Object.freeze({ Mf: 0, Mm: 0, K1: -93.7, O1: -73.8, P1: -11.4, Q1: -2.80, K1nodal: -1.72, O1nodal: -2.68, K2: -10.9, M2: -930, S2: -147, N2: -44.2, K2nodal: -0.978, M2nodal: -1.27 }),
+    /** the constituents the Sun alone raises, and the lunisolar pair ("the Cartesian factors of the solar and lunar components are added together", §5.1) */
+    solarOnlyConstituents: Object.freeze(['S2', 'P1']), lunisolarConstituents: Object.freeze(['K1', 'K2']),
+    /** da/dt per constituent, mm/yr — the K constituents and the solar ones move the Moon not at all (their rows read 0) */
+    semiMajorAxisRateMmPerYr: Object.freeze({ M2: 31.3, O1: 4.98, N2: 2.23, Q1: 0.283, O1nodal: 0.181, M2nodal: 0.0429, Mf: -0.161, Mm: -0.0178 }),
+    /** Table 5's dissipation, W (3.67 TW in all; the text's present-day 3.7 TW of Egbert & Ray 2003) */
+    dissipationW: Object.freeze({ Mf: 5.05e8, Mm: 5.58e7, K1: 2.69e11, O1: 1.96e11, P1: 3.26e10, Q1: 7.14e9, K1nodal: 4.92e9, O1nodal: 7.11e9, K2: 3.11e10, M2: 2.57e12, S2: 4.22e11, N2: 1.20e11, K2nodal: 2.80e9, M2nodal: 3.52e9 }),
   }),
   ghelichkhan2020: Object.freeze({
     citation: 'Ghelichkhan, S., Murböck, M., Colli, L., Pail, R. & Bunge, H.-P. (2020), On the observability of epeirogenic movement in current and future gravity missions / the ice-age dynamical ellipticity (EarthArXiv preprint, read 2026-12-14)',

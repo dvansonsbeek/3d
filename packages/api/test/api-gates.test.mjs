@@ -143,7 +143,7 @@ for (const url of SAMPLE_REQUESTS) {
   const ss = dataOf('/v1/cardinal-points?year=2000&types=SS').years[0].points.SS;
   if (Math.abs(ss.jd - 2451716.575) > 0.1) failures.push(`SS 2000 JD: ${ss.jd}`);
   const val = dataOf('/v1/values/usnoLodJ2000');
-  if (val.value !== '86,400.0016') failures.push(`values/usnoLodJ2000: ${val.value}`);   // ω₀ = the SI day; the joint re-close's optimum (its history is the record, doc 109 §23)
+  if (val.value !== '86,400.0015') failures.push(`values/usnoLodJ2000: ${val.value}`);   // ω₀ = the SI day; the joint re-close's optimum (0.0016 → 0.0015 at plan 69 F's re-close on the physical solar torque; its history is the record, doc 109 §23)
   const deriv = dataOf('/v1/derivations/axialPrecession');
   if ('latticeDivisor' in deriv) failures.push('derivations/axialPrecession must not serve a divisor (no H on a published surface)');
   if (Math.abs(deriv.periodYears - 25771.575) > 0.5) failures.push(`derivations/axialPrecession period: ${deriv.periodYears}`);

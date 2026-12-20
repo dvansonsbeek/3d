@@ -217,7 +217,10 @@ export function assembleDeepTimeChain(ctx: import("./derived-constants.js").Ctx)
         j2RatioAtYear: (year: number) => number;
         iEarthAtAge: (tMa: number) => number;
         solarTorque: Readonly<{
-            shareOfBrakingTorque: any;
+            shareOfBrakingTorque: number;
+            spinDecelerationArcsecPerCy2: any;
+            tideRaisingRatio: number;
+            kSolarFraction: number;
             lunarTorqueJ2000KgM2PerS2: number;
             torqueKgM2PerS2: number;
             lEmDeepPastKgm2S: number;

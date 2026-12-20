@@ -1850,8 +1850,8 @@ function meanLodSecondsAtAgeMeanAlpha(t_Ma) {
  *              structure (Bond 1466 yr, Hallstatt 2430 yr, Jose5 897 yr,
  *              Jose4 716 yr) that maps to the Earth dLOD/dt Analysis
  *              (sub-Milankovitch modulation).
- *    net_L2  — Layer 2 net (tidal + gia). Matches IERS +1.75 ms/century at J2000
- *              within ~1% (framework value: +1.77).
+ *    net_L2  — Layer 2 net (lunar + solar tide + gia); at J2000 about 0.1 ms/century under IERS's +1.75 and the eclipse era's +1.78
+ *              (one σ of the GIA input — the recorded finding, plan 69 F2).
  *    net_L3  — Layer 3 net (tidal + gia + stack). Includes millennial modulation.
  *
  *  Uses instantaneous LOD, α, and their time derivatives at the given epoch —
@@ -14662,7 +14662,7 @@ function lcrRenderChart(rangeKey) {
   const zeroLine = `<line x1="${margin.left}" y1="${zeroY}" x2="${margin.left + plotW}" y2="${zeroY}" stroke="#666" stroke-width="1" stroke-dasharray="4,3"/>`;
 
   // (IERS +1.75 reference line removed — Framework baseline (teal) already
-  // sits at ≈ 1.77 ms/cy on the historical view, so an extra dashed reference
+  // sits at ≈ 1.7 ms/cy on the historical view, so an extra dashed reference
   // would be visually redundant. IERS anchor remains documented in the "How
   // to read" panel + Framework baseline tooltip.)
   const iersLine = '';
@@ -23208,7 +23208,7 @@ function setupGUI() {
   }), 'Sum of the 4 sub-Milankovitch harmonic cycles: Bond (1466 yr) + Hallstatt (2430 yr) + Jose5 (897 yr) + Jose4 (716 yr). d/dt of their combined \u03b4LOD contribution. Captures millennial-scale rhythm on top of the Tidal + GIA secular baseline; maps to sub-Milankovitch climate oscillations (Bond events, Hallstatt cycle solar-activity modulation, etc.). Zero-mean over long periods; sign flips on each half-period of each harmonic.');
   addTooltip(dLodDtFolder.addBinding(predictions, 'dLodDtNetL2_msCy', {
     label: 'Tidal + GIA', readonly: true, format: fmt3msCy
-  }), 'Secular baseline = Tidal + GIA. At J2000: +1.77 ms/century, matching IERS observation of +1.75 ms/century within 1%. No parameters fitted to the observed rate \u2014 both channels come from independent literature anchors (LLR + Cox & Chao). The ~17% cancellation between Tidal and GIA at J2000 is what makes the observed Earth-rotation slowdown smaller than the pure-tidal rate.');
+  }), 'Secular baseline = Tidal (lunar + solar) + GIA. No parameter is fitted to the observed rate \u2014 every channel is a literature input: the LLR recession through angular-momentum conservation, the tide models\u2019 solar deceleration (Daher et al. 2021), the cited load physics with its satellite-minus-melt GIA rate. At J2000 the sum falls about 0.1 ms/century short of the eclipse era\u2019s secular rate (Stephenson 2016) and of IERS\u2019s observed rate \u2014 one standard deviation of the GIA input, the same tension the literature carries; a recorded finding (doc 111 \u00a71.59), not a knob. GIA cancels about a third of the tidal slowing.');
   addTooltip(dLodDtFolder.addBinding(predictions, 'dLodDtResonator_msCy', {
     label: 'Core-mantle swing', readonly: true, format: fmt3msCy
   }), 'Resonator driver (4th physical channel): the Core-mantle swing episode — a 2-kick damped oscillation of the core\'s eigenmode (T₀ ≈ 3,916 yr, Q = 1.8, axiMC range) driven through quadratic coupling by the stack cycles\' beat structure (locked bond−hallstatt difference tone). JOINT world: fitted with the 4 flags in one equality-constrained solve; the USNO closure is exact on the total (flags + resonator). kick2 ≈ 0 — the medieval shutdown is carried by flag interference. Default ON; switching it off in the code (RESONATOR_DT_CORRECTION_ENABLED, no UI toggle) breaks the anchors. See docs/104.');
@@ -37129,6 +37129,7 @@ function makeRealisticEarth(pd){
     const _udcEarth     = new THREE.Vector3();
     const _udcMoonGeo   = new THREE.Vector3();
     const _udcSunGeo    = new THREE.Vector3();
+    let _udcAxisMissKm = NaN, _udcRimKm = NaN;   // the shade's own touch rule, for the test hook: the axis's miss beyond the globe and the rim's reach, km
     const _udcHit       = new THREE.Vector3();
     const _udcMoonToHit = new THREE.Vector3();
     const _udcLocal     = new THREE.Vector3();
@@ -37194,6 +37195,7 @@ function makeRealisticEarth(pd){
         _udcAxisDir.copy(_udcMoonGeo).sub(_udcSunGeo).normalize();
         _udcAxisFoot.copy(_udcMoonGeo).addScaledVector(_udcAxisDir, -_udcMoonGeo.dot(_udcAxisDir));
         const dAxis = _udcAxisFoot.length();
+        _udcAxisMissKm = NaN; _udcRimKm = NaN;
         /* The Earth must lie DOWNSTREAM of the Moon on the shadow axis — the axis's foot ahead of
          * the Moon (the Moon between the Sun and the Earth). Behind the Earth (a full Moon, the
          * lunar-eclipse geometry) the Sun → Moon line pierces the globe too, the tier refuses, and
@@ -37265,6 +37267,7 @@ function makeRealisticEarth(pd){
         const umbraR_km    = Math.abs(R_Moon_km * (1 - D_M_at_hit_km / D_apex));
         const umbraR_scene = umbraR_km / km_per_unit;
         const rimOut_scene = UMBRA_HALO_GAP * umbraR_scene + UMBRA_HALO_WIDTH_KM / km_per_unit;
+        _udcAxisMissKm = (dAxis - R_E) * km_per_unit; _udcRimKm = rimOut_scene * km_per_unit;
         if (dAxis > R_E + rimOut_scene) { umbraDisc.visible = false; return; }   // the umbra and its rim no longer touch the globe
 
         /* The cap is a canvas about the hit's outward normal (a unit-sphere
@@ -37466,7 +37469,9 @@ function makeRealisticEarth(pd){
             : (_udcMoonGeo.lengthSq() > 0 ? _udcPierce.copy(_udcMoonGeo).addScaledVector(_udcAxisDir, -md).normalize().multiplyScalar(radius) : null);
           const tier = _udcHit.lengthSq() > 0 ? toLatLon(_udcHit) : null, axis = pierce ? toLatLon(pierce) : null;
           const sepKm = tier && axis ? Math.acos(Math.max(-1, Math.min(1, _udcHit.clone().normalize().dot(pierce.clone().normalize())))) * (diameters.earthDiameter / 2) : null;
-          return { visible: umbraDisc.visible, tier, axis, axisKind, sepKm };
+          // touches: the shade's own rule — false when the axis misses the globe by more than the rim's reach (a partial
+          // eclipse too far off the limb, the disc hidden by design); the test accepts a hidden disc only for that reason
+          return { visible: umbraDisc.visible, tier, axis, axisKind, sepKm, touches: Number.isFinite(_udcAxisMissKm) ? _udcAxisMissKm <= _udcRimKm : null, axisMissKm: _udcAxisMissKm, rimKm: _udcRimKm };
         },
     };
 }

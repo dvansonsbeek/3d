@@ -6,24 +6,24 @@
  },
  "equinox": {
   "unit": "arcsec (model − Vondrák 2011, + = east; the Sun's of-date longitude moves by the negative)",
-  "maxAbsArcsec": 8.397,
-  "maxAbsInnerArcsec": 2.37,
+  "maxAbsArcsec": 7.91,
+  "maxAbsInnerArcsec": 2.339,
   "innerWindow": [
    -500,
    2500
   ],
-  "secularOnlyMaxAbsArcsec": 28.163,
+  "secularOnlyMaxAbsArcsec": 28.168,
   "obliquityMaxAbsArcsec": 5.021,
   "decomposition": {
    "note": "lunisolarPart = the shipped integration on the REFEREE's ecliptic (Vondrák P_A/Q_A) minus Vondrák; planetaryPart = shipped − that: what the model's N-body ecliptic contributes to the residual",
    "atMinus3000": {
-    "total": 8.397,
-    "lunisolarPart": 8.037,
+    "total": 7.91,
+    "lunisolarPart": 7.55,
     "planetaryPart": 0.36
    },
    "atPlus3000": {
-    "total": 0.3,
-    "lunisolarPart": 0.122,
+    "total": 0.261,
+    "lunisolarPart": 0.083,
     "planetaryPart": 0.178
    },
    "planetaryPartMaxAbsArcsec": 0.395
@@ -31,279 +31,279 @@
   "iau2006": {
    "note": "model − IAU 2006 (P03, Capitaine et al. 2003; ERFA p06e) inside ±1000 yr of J2000 — the polynomials' validity class — beside Vondrák − IAU 2006 (the referees against each other)",
    "windowYr": 1000,
-   "modelMaxAbsArcsec": 0.374,
+   "modelMaxAbsArcsec": 0.372,
    "refereesMaxAbsArcsec": 0.06
   },
   "rows": [
    {
     "year": -3000,
-    "equinoxArcsec": 8.397,
-    "secularOnlyArcsec": -28.163,
-    "solarTorqueOnlyArcsec": -24.306,
-    "ellipticityOnlyArcsec": 4.539,
-    "lunisolarPartArcsec": 8.037,
+    "equinoxArcsec": 7.91,
+    "secularOnlyArcsec": -28.168,
+    "solarTorqueOnlyArcsec": -24.311,
+    "ellipticityOnlyArcsec": 4.052,
+    "lunisolarPartArcsec": 7.55,
     "planetaryPartArcsec": 0.36,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": 5.021,
     "eclipticPoleArcsec": 1.276,
     "solarTorqueFactorMinusOne": 0.000029482,
-    "ellipticityFactorMinusOne": 0.000303636
+    "ellipticityFactorMinusOne": 0.000295312
    },
    {
     "year": -2750,
-    "equinoxArcsec": 7.854,
-    "secularOnlyArcsec": -24.673,
-    "solarTorqueOnlyArcsec": -21.174,
-    "ellipticityOnlyArcsec": 4.355,
-    "lunisolarPartArcsec": 7.466,
+    "equinoxArcsec": 7.465,
+    "secularOnlyArcsec": -24.678,
+    "solarTorqueOnlyArcsec": -21.179,
+    "ellipticityOnlyArcsec": 3.966,
+    "lunisolarPartArcsec": 7.077,
     "planetaryPartArcsec": 0.388,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
-    "obliquityArcsec": 3.93,
+    "obliquityArcsec": 3.931,
     "eclipticPoleArcsec": 1.264,
     "solarTorqueFactorMinusOne": 0.000028232,
-    "ellipticityFactorMinusOne": 0.000285777
+    "ellipticityFactorMinusOne": 0.000278491
    },
    {
     "year": -2500,
-    "equinoxArcsec": 7.223,
-    "secularOnlyArcsec": -21.531,
-    "solarTorqueOnlyArcsec": -18.376,
-    "ellipticityOnlyArcsec": 4.067,
-    "lunisolarPartArcsec": 6.828,
+    "equinoxArcsec": 6.918,
+    "secularOnlyArcsec": -21.536,
+    "solarTorqueOnlyArcsec": -18.38,
+    "ellipticityOnlyArcsec": 3.762,
+    "lunisolarPartArcsec": 6.523,
     "planetaryPartArcsec": 0.395,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": 3.087,
     "eclipticPoleArcsec": 1.16,
     "solarTorqueFactorMinusOne": 0.000026953,
-    "ellipticityFactorMinusOne": 0.000264454
+    "ellipticityFactorMinusOne": 0.000258377
    },
    {
     "year": -2250,
-    "equinoxArcsec": 6.566,
-    "secularOnlyArcsec": -18.709,
-    "solarTorqueOnlyArcsec": -15.881,
-    "ellipticityOnlyArcsec": 3.737,
-    "lunisolarPartArcsec": 6.18,
+    "equinoxArcsec": 6.33,
+    "secularOnlyArcsec": -18.713,
+    "solarTorqueOnlyArcsec": -15.884,
+    "ellipticityOnlyArcsec": 3.501,
+    "lunisolarPartArcsec": 5.944,
     "planetaryPartArcsec": 0.386,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
-    "obliquityArcsec": 2.233,
+    "obliquityArcsec": 2.234,
     "eclipticPoleArcsec": 1.151,
     "solarTorqueFactorMinusOne": 0.000025651,
-    "ellipticityFactorMinusOne": 0.000241613
+    "ellipticityFactorMinusOne": 0.000236756
    },
    {
     "year": -2000,
-    "equinoxArcsec": 5.912,
-    "secularOnlyArcsec": -16.178,
-    "solarTorqueOnlyArcsec": -13.661,
-    "ellipticityOnlyArcsec": 3.394,
-    "lunisolarPartArcsec": 5.55,
+    "equinoxArcsec": 5.73,
+    "secularOnlyArcsec": -16.182,
+    "solarTorqueOnlyArcsec": -13.664,
+    "ellipticityOnlyArcsec": 3.213,
+    "lunisolarPartArcsec": 5.368,
     "planetaryPartArcsec": 0.362,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": 1.613,
     "eclipticPoleArcsec": 1.057,
     "solarTorqueFactorMinusOne": 0.000024323,
-    "ellipticityFactorMinusOne": 0.000219936
+    "ellipticityFactorMinusOne": 0.000216119
    },
    {
     "year": -1750,
-    "equinoxArcsec": 5.263,
-    "secularOnlyArcsec": -13.916,
-    "solarTorqueOnlyArcsec": -11.693,
-    "ellipticityOnlyArcsec": 3.04,
-    "lunisolarPartArcsec": 4.939,
+    "equinoxArcsec": 5.124,
+    "secularOnlyArcsec": -13.919,
+    "solarTorqueOnlyArcsec": -11.696,
+    "ellipticityOnlyArcsec": 2.901,
+    "lunisolarPartArcsec": 4.8,
     "planetaryPartArcsec": 0.324,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": 0.983,
     "eclipticPoleArcsec": 1.046,
     "solarTorqueFactorMinusOne": 0.000022968,
-    "ellipticityFactorMinusOne": 0.000200195
+    "ellipticityFactorMinusOne": 0.000197196
    },
    {
     "year": -1500,
-    "equinoxArcsec": 4.629,
-    "secularOnlyArcsec": -11.891,
-    "solarTorqueOnlyArcsec": -9.946,
-    "ellipticityOnlyArcsec": 2.684,
-    "lunisolarPartArcsec": 4.35,
+    "equinoxArcsec": 4.524,
+    "secularOnlyArcsec": -11.894,
+    "solarTorqueOnlyArcsec": -9.949,
+    "ellipticityOnlyArcsec": 2.578,
+    "lunisolarPartArcsec": 4.244,
     "planetaryPartArcsec": 0.28,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": 0.564,
     "eclipticPoleArcsec": 0.958,
     "solarTorqueFactorMinusOne": 0.000021588,
-    "ellipticityFactorMinusOne": 0.000181918
+    "ellipticityFactorMinusOne": 0.000179575
    },
    {
     "year": -1250,
-    "equinoxArcsec": 4.024,
-    "secularOnlyArcsec": -10.074,
-    "solarTorqueOnlyArcsec": -8.39,
-    "ellipticityOnlyArcsec": 2.339,
-    "lunisolarPartArcsec": 3.783,
+    "equinoxArcsec": 3.945,
+    "secularOnlyArcsec": -10.077,
+    "solarTorqueOnlyArcsec": -8.392,
+    "ellipticityOnlyArcsec": 2.26,
+    "lunisolarPartArcsec": 3.704,
     "planetaryPartArcsec": 0.24,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": 0.139,
     "eclipticPoleArcsec": 0.95,
     "solarTorqueFactorMinusOne": 0.000020181,
-    "ellipticityFactorMinusOne": 0.000164938
+    "ellipticityFactorMinusOne": 0.000163111
    },
    {
     "year": -1000,
-    "equinoxArcsec": 3.444,
-    "secularOnlyArcsec": -8.453,
-    "solarTorqueOnlyArcsec": -7.011,
-    "ellipticityOnlyArcsec": 2.002,
-    "lunisolarPartArcsec": 3.245,
+    "equinoxArcsec": 3.386,
+    "secularOnlyArcsec": -8.456,
+    "solarTorqueOnlyArcsec": -7.013,
+    "ellipticityOnlyArcsec": 1.944,
+    "lunisolarPartArcsec": 3.187,
     "planetaryPartArcsec": 0.199,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.103,
     "eclipticPoleArcsec": 0.873,
     "solarTorqueFactorMinusOne": 0.000018751,
-    "ellipticityFactorMinusOne": 0.000148945
+    "ellipticityFactorMinusOne": 0.000147533
    },
    {
     "year": -750,
-    "equinoxArcsec": 2.888,
-    "secularOnlyArcsec": -7.02,
-    "solarTorqueOnlyArcsec": -5.803,
-    "ellipticityOnlyArcsec": 1.671,
-    "lunisolarPartArcsec": 2.74,
+    "equinoxArcsec": 2.846,
+    "secularOnlyArcsec": -7.022,
+    "solarTorqueOnlyArcsec": -5.805,
+    "ellipticityOnlyArcsec": 1.628,
+    "lunisolarPartArcsec": 2.697,
     "planetaryPartArcsec": 0.149,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.356,
     "eclipticPoleArcsec": 0.859,
     "solarTorqueFactorMinusOne": 0.000017301,
-    "ellipticityFactorMinusOne": 0.000133845
+    "ellipticityFactorMinusOne": 0.000132759
    },
    {
     "year": -500,
-    "equinoxArcsec": 2.37,
-    "secularOnlyArcsec": -5.75,
-    "solarTorqueOnlyArcsec": -4.74,
-    "ellipticityOnlyArcsec": 1.359,
-    "lunisolarPartArcsec": 2.271,
+    "equinoxArcsec": 2.339,
+    "secularOnlyArcsec": -5.752,
+    "solarTorqueOnlyArcsec": -4.741,
+    "ellipticityOnlyArcsec": 1.329,
+    "lunisolarPartArcsec": 2.24,
     "planetaryPartArcsec": 0.099,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.459,
     "eclipticPoleArcsec": 0.781,
     "solarTorqueFactorMinusOne": 0.000015829,
-    "ellipticityFactorMinusOne": 0.000119439
+    "ellipticityFactorMinusOne": 0.000118616
    },
    {
     "year": -250,
-    "equinoxArcsec": 1.899,
-    "secularOnlyArcsec": -4.626,
-    "solarTorqueOnlyArcsec": -3.804,
-    "ellipticityOnlyArcsec": 1.078,
-    "lunisolarPartArcsec": 1.842,
+    "equinoxArcsec": 1.878,
+    "secularOnlyArcsec": -4.627,
+    "solarTorqueOnlyArcsec": -3.805,
+    "ellipticityOnlyArcsec": 1.056,
+    "lunisolarPartArcsec": 1.82,
     "planetaryPartArcsec": 0.058,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.58,
     "eclipticPoleArcsec": 0.767,
     "solarTorqueFactorMinusOne": 0.000014329,
-    "ellipticityFactorMinusOne": 0.000105675
+    "ellipticityFactorMinusOne": 0.000105058
    },
    {
     "year": 0,
-    "equinoxArcsec": 1.478,
-    "secularOnlyArcsec": -3.639,
-    "solarTorqueOnlyArcsec": -2.987,
-    "ellipticityOnlyArcsec": 0.826,
-    "lunisolarPartArcsec": 1.456,
+    "equinoxArcsec": 1.464,
+    "secularOnlyArcsec": -3.64,
+    "solarTorqueOnlyArcsec": -2.988,
+    "ellipticityOnlyArcsec": 0.812,
+    "lunisolarPartArcsec": 1.441,
     "planetaryPartArcsec": 0.022,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.585,
     "eclipticPoleArcsec": 0.696,
     "solarTorqueFactorMinusOne": 0.000012809,
-    "ellipticityFactorMinusOne": 0.000092424
+    "ellipticityFactorMinusOne": 0.000091972
    },
    {
     "year": 250,
-    "equinoxArcsec": 1.109,
-    "secularOnlyArcsec": -2.781,
-    "solarTorqueOnlyArcsec": -2.279,
-    "ellipticityOnlyArcsec": 0.607,
-    "lunisolarPartArcsec": 1.114,
+    "equinoxArcsec": 1.099,
+    "secularOnlyArcsec": -2.782,
+    "solarTorqueOnlyArcsec": -2.28,
+    "ellipticityOnlyArcsec": 0.598,
+    "lunisolarPartArcsec": 1.105,
     "planetaryPartArcsec": -0.005,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.604,
     "eclipticPoleArcsec": 0.68,
     "solarTorqueFactorMinusOne": 0.000011276,
-    "ellipticityFactorMinusOne": 0.000079659
+    "ellipticityFactorMinusOne": 0.000079336
    },
    {
     "year": 500,
-    "equinoxArcsec": 0.792,
-    "secularOnlyArcsec": -2.046,
-    "solarTorqueOnlyArcsec": -1.676,
-    "ellipticityOnlyArcsec": 0.422,
-    "lunisolarPartArcsec": 0.818,
+    "equinoxArcsec": 0.786,
+    "secularOnlyArcsec": -2.047,
+    "solarTorqueOnlyArcsec": -1.677,
+    "ellipticityOnlyArcsec": 0.416,
+    "lunisolarPartArcsec": 0.813,
     "planetaryPartArcsec": -0.027,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.538,
     "eclipticPoleArcsec": 0.611,
     "solarTorqueFactorMinusOne": 0.000009723,
-    "ellipticityFactorMinusOne": 0.000067293
+    "ellipticityFactorMinusOne": 0.000067071
    },
    {
     "year": 750,
-    "equinoxArcsec": 0.526,
+    "equinoxArcsec": 0.522,
     "secularOnlyArcsec": -1.432,
-    "solarTorqueOnlyArcsec": -1.174,
-    "ellipticityOnlyArcsec": 0.268,
-    "lunisolarPartArcsec": 0.568,
+    "solarTorqueOnlyArcsec": -1.175,
+    "ellipticityOnlyArcsec": 0.265,
+    "lunisolarPartArcsec": 0.565,
     "planetaryPartArcsec": -0.043,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
     "obliquityArcsec": -0.495,
     "eclipticPoleArcsec": 0.594,
     "solarTorqueFactorMinusOne": 0.000008142,
-    "ellipticityFactorMinusOne": 0.000055315
+    "ellipticityFactorMinusOne": 0.00005517
    },
    {
     "year": 1000,
-    "equinoxArcsec": 0.314,
-    "secularOnlyArcsec": -0.931,
+    "equinoxArcsec": 0.312,
+    "secularOnlyArcsec": -0.932,
     "solarTorqueOnlyArcsec": -0.766,
-    "ellipticityOnlyArcsec": 0.148,
-    "lunisolarPartArcsec": 0.364,
+    "ellipticityOnlyArcsec": 0.146,
+    "lunisolarPartArcsec": 0.363,
     "planetaryPartArcsec": -0.05,
-    "iau2006Arcsec": 0.374,
+    "iau2006Arcsec": 0.372,
     "vondrakMinusIau2006Arcsec": 0.06,
     "obliquityArcsec": -0.397,
     "eclipticPoleArcsec": 0.529,
     "solarTorqueFactorMinusOne": 0.000006543,
-    "ellipticityFactorMinusOne": 0.000043663
+    "ellipticityFactorMinusOne": 0.000043576
    },
    {
     "year": 1250,
-    "equinoxArcsec": 0.163,
+    "equinoxArcsec": 0.162,
     "secularOnlyArcsec": -0.533,
     "solarTorqueOnlyArcsec": -0.439,
     "ellipticityOnlyArcsec": 0.069,
-    "lunisolarPartArcsec": 0.205,
+    "lunisolarPartArcsec": 0.204,
     "planetaryPartArcsec": -0.042,
     "iau2006Arcsec": 0.191,
     "vondrakMinusIau2006Arcsec": 0.028,
     "obliquityArcsec": -0.315,
     "eclipticPoleArcsec": 0.515,
     "solarTorqueFactorMinusOne": 0.000004937,
-    "ellipticityFactorMinusOne": 0.000032336
+    "ellipticityFactorMinusOne": 0.000032289
    },
    {
     "year": 1500,
@@ -318,7 +318,7 @@
     "obliquityArcsec": -0.203,
     "eclipticPoleArcsec": 0.453,
     "solarTorqueFactorMinusOne": 0.000003313,
-    "ellipticityFactorMinusOne": 0.000021287
+    "ellipticityFactorMinusOne": 0.000021267
    },
    {
     "year": 1750,
@@ -333,7 +333,7 @@
     "obliquityArcsec": -0.105,
     "eclipticPoleArcsec": 0.436,
     "solarTorqueFactorMinusOne": 0.000001664,
-    "ellipticityFactorMinusOne": 0.00001052
+    "ellipticityFactorMinusOne": 0.000010515
    },
    {
     "year": 2000,
@@ -353,62 +353,62 @@
    {
     "year": 2250,
     "equinoxArcsec": 0.069,
-    "secularOnlyArcsec": -0.006,
+    "secularOnlyArcsec": -0.007,
     "solarTorqueOnlyArcsec": 0.004,
     "ellipticityOnlyArcsec": 0.058,
-    "lunisolarPartArcsec": 0.026,
+    "lunisolarPartArcsec": 0.025,
     "planetaryPartArcsec": 0.043,
     "iau2006Arcsec": 0.07,
     "vondrakMinusIau2006Arcsec": 0.001,
     "obliquityArcsec": 0.102,
     "eclipticPoleArcsec": 0.364,
     "solarTorqueFactorMinusOne": -0.000001671,
-    "ellipticityFactorMinusOne": -0.000010038
+    "ellipticityFactorMinusOne": -0.000009942
    },
    {
     "year": 2500,
-    "equinoxArcsec": 0.174,
+    "equinoxArcsec": 0.17,
     "secularOnlyArcsec": -0.104,
     "solarTorqueOnlyArcsec": -0.062,
-    "ellipticityOnlyArcsec": 0.132,
-    "lunisolarPartArcsec": 0.081,
+    "ellipticityOnlyArcsec": 0.128,
+    "lunisolarPartArcsec": 0.077,
     "planetaryPartArcsec": 0.093,
-    "iau2006Arcsec": 0.174,
+    "iau2006Arcsec": 0.17,
     "vondrakMinusIau2006Arcsec": 0,
     "obliquityArcsec": 0.191,
     "eclipticPoleArcsec": 0.307,
     "solarTorqueFactorMinusOne": -0.000003355,
-    "ellipticityFactorMinusOne": -0.00001613
+    "ellipticityFactorMinusOne": -0.000015575
    },
    {
     "year": 2750,
-    "equinoxArcsec": 0.25,
+    "equinoxArcsec": 0.234,
     "secularOnlyArcsec": -0.298,
     "solarTorqueOnlyArcsec": -0.202,
-    "ellipticityOnlyArcsec": 0.155,
-    "lunisolarPartArcsec": 0.113,
+    "ellipticityOnlyArcsec": 0.139,
+    "lunisolarPartArcsec": 0.097,
     "planetaryPartArcsec": 0.137,
-    "iau2006Arcsec": 0.242,
+    "iau2006Arcsec": 0.226,
     "vondrakMinusIau2006Arcsec": -0.008,
     "obliquityArcsec": 0.293,
     "eclipticPoleArcsec": 0.298,
     "solarTorqueFactorMinusOne": -0.000005061,
-    "ellipticityFactorMinusOne": -0.000018024
+    "ellipticityFactorMinusOne": -0.000016652
    },
    {
     "year": 3000,
-    "equinoxArcsec": 0.3,
+    "equinoxArcsec": 0.261,
     "secularOnlyArcsec": -0.574,
     "solarTorqueOnlyArcsec": -0.404,
-    "ellipticityOnlyArcsec": 0.129,
-    "lunisolarPartArcsec": 0.122,
+    "ellipticityOnlyArcsec": 0.091,
+    "lunisolarPartArcsec": 0.083,
     "planetaryPartArcsec": 0.178,
-    "iau2006Arcsec": 0.268,
+    "iau2006Arcsec": 0.229,
     "vondrakMinusIau2006Arcsec": -0.032,
     "obliquityArcsec": 0.367,
     "eclipticPoleArcsec": 0.233,
     "solarTorqueFactorMinusOne": -0.00000678,
-    "ellipticityFactorMinusOne": -0.000022722
+    "ellipticityFactorMinusOne": -0.000020646
    }
   ]
  },
@@ -418,40 +418,40 @@
    {
     "fromKyr": -100,
     "toKyr": 0,
-    "modelRmsArcsec": 18.2,
-    "secularOnlyRmsArcsec": 2.45,
+    "modelRmsArcsec": 18.67,
+    "secularOnlyRmsArcsec": 2.46,
     "solarTorqueOnlyRmsArcsec": 1.27
    },
    {
     "fromKyr": -250,
     "toKyr": -100,
-    "modelRmsArcsec": 63.78,
-    "secularOnlyRmsArcsec": 45.71,
-    "solarTorqueOnlyRmsArcsec": 3.37
+    "modelRmsArcsec": 65.21,
+    "secularOnlyRmsArcsec": 45.83,
+    "solarTorqueOnlyRmsArcsec": 3.4
    },
    {
     "fromKyr": -500,
     "toKyr": -250,
-    "modelRmsArcsec": 100.74,
-    "secularOnlyRmsArcsec": 71.28,
-    "solarTorqueOnlyRmsArcsec": 6.75
+    "modelRmsArcsec": 103.12,
+    "secularOnlyRmsArcsec": 71.63,
+    "solarTorqueOnlyRmsArcsec": 6.91
    },
    {
     "fromKyr": -1000,
     "toKyr": -500,
-    "modelRmsArcsec": 149.12,
-    "secularOnlyRmsArcsec": 91.93,
-    "solarTorqueOnlyRmsArcsec": 13.18
+    "modelRmsArcsec": 153.16,
+    "secularOnlyRmsArcsec": 93.05,
+    "solarTorqueOnlyRmsArcsec": 13.86
    },
    {
     "fromKyr": -1000,
     "toKyr": 0,
-    "modelRmsArcsec": 119.63,
-    "secularOnlyRmsArcsec": 76.25,
-    "solarTorqueOnlyRmsArcsec": 10.01
+    "modelRmsArcsec": 122.77,
+    "secularOnlyRmsArcsec": 77.02,
+    "solarTorqueOnlyRmsArcsec": 10.49
    }
   ],
-  "equinoxShiftAtM1MyrDeg": -2.1
+  "equinoxShiftAtM1MyrDeg": -2.238
  },
  "factors": {
   "lastMyr": {
@@ -461,12 +461,12 @@
     "maxMinusOne": 0.001460267
    },
    "ellipticity": {
-    "meanMinusOne": -0.000533918,
-    "minMinusOne": -0.001173187,
-    "maxMinusOne": 0.000569643
+    "meanMinusOne": -0.000544549,
+    "minMinusOne": -0.001165796,
+    "maxMinusOne": 0.000536852
    }
   },
-  "j2RateJ2000PerYr": -4.5212e-11,
+  "j2RateJ2000PerYr": -4.5204e-11,
   "solarTorqueShareJ2000": 0.316457
  },
  "inputs": {
@@ -489,9 +489,9 @@
    "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
    "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
    "packages/reference/src/published-curves.cjs": "sha256-tokens:02f1184f6f39c239568f7fd57826e3593a4c842cf7d1f79aa253a59baca95451",
-   "public/input/astro-reference.json": "sha256-content:6f2b8e9596c3edc0dc3bbd26a0f7bab70481af0629efaad9b96196c591ee1f00",
+   "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
    "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
-   "public/input/gia-load-physics.json": "sha256-content:b2683672d07839c159bcb50b990ee08bc5980fa14fb4502a809c2809fafaf1d8",
+   "public/input/gia-load-physics.json": "sha256-content:e4dabeb63baf20f3059e1dd97fc71c891823a3c7bea195da408915491661a60b",
    "tools/lib/deep-orbital-history.js": "sha256-tokens:5c987766502aac219c1e167484056257c79a9a1690d5011e48cb4207ce515cb9",
    "tools/lib/deep-time.js": "sha256-tokens:9bab9e378e05a8c948dab1ec88c9cc02171c6c78defdcabe46cdc9e01fbda763",
    "tools/verify/equinox-vs-vondrak.js": "sha256-tokens:fbab83b2796e618f3313ee86150af57e0292b94ab4744fd00718df4af9b4100d"
