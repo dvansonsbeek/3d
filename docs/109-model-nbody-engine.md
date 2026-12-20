@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v30.0
-coefficients: sha256:78ce35d861963502
+modelVersion: v31.0
+coefficients: sha256:18640da500c4cd3c
 status: current
 ---
 

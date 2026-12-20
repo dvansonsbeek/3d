@@ -144,6 +144,14 @@ const EXTRA_COEFFICIENT_SOURCES = [
   // stay in the record (the registry and the gate read them there). climate/ice-threshold-model.cjs evaluates it,
   // climate/gia-channel.cjs runs it from the J2000 state on the forecast forcing.
   { dir: 'data', file: 'ice-threshold-fit.json', as: 'ICE_THRESHOLD', pick: (j) => j.shipped },
+
+  // The GIA-only present rate the GIA channel's slow mode is solved on: the POSTERIOR of the satellite-minus-melt
+  // measure (the prior, gia-load-physics.json referees) and the eclipse record's profile likelihood over the ΔT fit
+  // (packages/fitting/src/gia-rate-posterior.cjs; plan 69 F2's follow-up). The shipped block ONLY (the value, its σ);
+  // the scan, the prior, the likelihood and the blind χ² stay in the record for the registry and the gate. OPTIONAL
+  // on a first build: absent, the embed carries null and the chain refuses until the fitter has run (its scan runs the
+  // ΔT fitter with the rate overridden, so it needs no posterior to exist).
+  { dir: 'data', file: 'gia-rate-posterior.json', as: 'GIA_RATE_POSTERIOR', pick: (j) => j.shipped, optional: true },
 ];
 
 /**
@@ -711,10 +719,14 @@ export declare const PREPRINT_DOI: string;
 /** Emit the fitted coefficients verbatim, with their own content hash. */
 function buildCoefficients() {
   const out = {};
-  for (const { dir, file, as, pick } of EXTRA_COEFFICIENT_SOURCES) {
-    const json = dir
-      ? JSON.parse(readFileSync(join(ROOT, dir, file), 'utf8'))
-      : read(file);
+  for (const { dir, file, as, pick, optional } of EXTRA_COEFFICIENT_SOURCES) {
+    let json;
+    try {
+      json = dir ? JSON.parse(readFileSync(join(ROOT, dir, file), 'utf8')) : read(file);
+    } catch (e) {
+      if (optional && e && e.code === 'ENOENT') { console.warn(`  ⚠ ${dir}/${file} absent — ${as} embedded as null (the fitter that writes it has not run)`); out[as] = null; continue; }
+      throw e;
+    }
     out[as] = strip(pick(json));
   }
   const hash = createHash('sha256')

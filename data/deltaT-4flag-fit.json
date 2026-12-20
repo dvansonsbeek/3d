@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "description": "Sub-Milankovitch millennial ΔT correction stack (periods stated in years) fit against the Stephenson 2016 residual, every sample weighted by the record's own standard error (Morrison & Stephenson 2004 Table 1 — public/input/morrison-stephenson-2004-deltaT-uncertainty.json — with the model's telescopic-era residual class in quadrature; plan 69 D). Four cycles — Bond 1,466 yr, Hallstatt 2,430 yr, 5×Jose 897 yr, 4×Jose 716 yr — plus the core-mantle resonator episode, fitted JOINTLY (--joint: one design matrix, the USNO/deltaTStart anchors re-optimised with the coefficients, hard closure at J2000, amplitude caps). The legacy single-shot cascade (Bond solo → +Hallstatt → +Jose5 → +Jose4) survives as a stage-wise diagnostic only (fit_metrics). The periods were selected on a retired divisor set (the records are in each cycle's `structural` string and docs/102); the Eddy (999 yr) and Emp862 (862 yr) candidates were tested as 5th/6th flags and rolled back — see the rollback notes in CONFIG.cycles. Narrative: docs/104; the flag audit: docs/105.",
+    "description": "Sub-Milankovitch millennial ΔT correction stack (periods stated in years) fit against the Addendum 2020 record (Morrison, Stephenson, Hohenkerk & Zawilski 2021 as the IERS long-term series tabulates it — public/input/morrison-2021-addendum-deltaT.json), every sample weighted by the record's own standard error with the model's telescopic-era residual class in quadrature (plan 69 D; the referee's vintage moved from the 2016 spline at plan 69 F2's follow-up). The GIA channel's solve input is the eclipse-constrained posterior (data/gia-rate-posterior.json) — the ONE input informed by the record, declared; the stack and the swing are never fitted to the eclipses. Four cycles — Bond 1,466 yr, Hallstatt 2,430 yr, 5×Jose 897 yr, 4×Jose 716 yr — plus the core-mantle resonator episode, fitted JOINTLY (--joint: one design matrix, the USNO/deltaTStart anchors re-optimised with the coefficients, hard closure at J2000, amplitude caps). The legacy single-shot cascade (Bond solo → +Hallstatt → +Jose5 → +Jose4) survives as a stage-wise diagnostic only (fit_metrics). The periods were selected on a retired divisor set (the records are in each cycle's `structural` string and docs/102); the Eddy (999 yr) and Emp862 (862 yr) candidates were tested as 5th/6th flags and rolled back — see the rollback notes in CONFIG.cycles. Narrative: docs/104; the flag audit: docs/105.",
     "generator": "tools/fit/dt-corrections-fit.js --joint",
     "dt_corrections_disabled": true
   },
@@ -51,8 +51,8 @@
       "year_end": 2017,
       "step_yr": 10
     },
-    "stephenson_source": "public/input/stephenson-2016-deltaT-polynomial.json",
-    "record_uncertainty_source": "public/input/morrison-stephenson-2004-deltaT-uncertainty.json",
+    "referee_source": "public/input/morrison-2021-addendum-deltaT.json",
+    "model_floor_seconds": 10,
     "joint_guard_chi2_reduced": 2,
     "modern_era_weight": {
       "modern_start_year": 1600,
@@ -95,43 +95,38 @@
   },
   "collinearity_warnings": [],
   "optimum": {
-    "usno_target_lod_s": 86400.0015,
-    "deltaTStart": 55.889,
-    "espenak_rms_s": 12.372,
-    "full_window_rms_s": 607.41,
-    "chi2_reduced": 4.5958,
-    "selected_by": "joint mode (--joint --write; flags + resonator, hard closure, caps; σ-weighted on public/input/morrison-stephenson-2004-deltaT-uncertainty.json, the guard χ²_red ≤ 2)",
+    "usno_target_lod_s": 86400.0017,
+    "deltaTStart": 58.022,
+    "espenak_rms_s": 11.272,
+    "full_window_rms_s": 45.59,
+    "chi2_reduced": 0.4132,
+    "selected_by": "joint mode (--joint --write; flags + resonator, hard closure, caps; σ-weighted on the referee's own σ, public/input/morrison-2021-addendum-deltaT.json, the model floor 10 s; the guard χ²_red ≤ 2)",
     "weighting": {
-      "source": {
-        "citation": "Morrison, L.V. & Stephenson, F.R. (2004), J. Hist. Astron. 35, 327–336, Table 1",
-        "doi": "10.1177/002182860403500305",
-        "reproducedAt": "https://eclipse.gsfc.nasa.gov/SEhelp/deltat2004.html",
-        "readAt": "2026-12-15"
-      },
+      "source": "Morrison, L.V., Stephenson, F.R., Hohenkerk, C.Y. & Zawilski, M. (2021), Addendum 2020 to \"Measurement of the Earth's rotation: 720 BC to AD 2015\", Proc. R. Soc. A 477, 20200776 — IERS EOP-PC long-term series hmnao_a_2021.eop (file dated 2021-03-02; header hmnao_a_2021.txt dated 2025-06-17), HMNAO",
       "model_floor_s": 10,
       "sigma_s_at": {
-        "0": 260.19,
-        "500": 140.36,
-        "1000": 55.9,
-        "1500": 22.36,
+        "0": 90.56,
+        "500": 41.23,
+        "1000": 18.03,
+        "1500": 18.03,
         "1700": 11.18,
-        "1900": 10.05,
-        "2000": 10.05,
-        "-720": 430.12,
-        "-500": 430.12
+        "1900": 10,
+        "2000": 10,
+        "-720": 180.41,
+        "-500": 150.34
       }
     }
   },
   "usno_anchor": {
     "enabled": true,
-    "usno_target_lod_s": 86400.0015,
-    "derived_target_offset_s": -0.0019407458054682978,
+    "usno_target_lod_s": 86400.0017,
+    "derived_target_offset_s": -0.0017407458105207227,
     "derivation": {
       "lod_kinematic_at_j2000_s": 86400,
       "fitted_sidereal_days_at_2000": 365.256363004,
       "h5_correction_s": 0.0034407458039548986
     },
-    "shipped_sum_lod_at_j2000_s": -0.0019407224014955393,
+    "shipped_sum_lod_at_j2000_s": -0.0017407394198032037,
     "drift_from_target_s": -6.505213034913027e-19,
     "fit_stage": "D",
     "soft_constraint_weight": 1000000,
@@ -150,11 +145,11 @@
     "bond": {
       "lattice_n": 1830,
       "period_yr": 1465.8666666666666,
-      "cos_coeff_s": 78.018,
-      "sin_coeff_s": 233.759,
-      "raw_at_j2000_s": 124.57946524509849,
-      "amplitude_s": 246.4347345748971,
-      "phase_deg": 71.54336201681262,
+      "cos_coeff_s": 117.946,
+      "sin_coeff_s": 233.262,
+      "raw_at_j2000_s": 97.91728988190596,
+      "amplitude_s": 261.3855764192049,
+      "phase_deg": 63.1771308287095,
       "source": "Stage D anchored fit (USNO LOD constraint active)",
       "joint_mode": true,
       "target_amp_source": "free: no amplitude prior in the joint fit"
@@ -162,34 +157,34 @@
     "hallstatt": {
       "lattice_n": 1104,
       "period_yr": 2429.8333333333335,
-      "cos_coeff_s": -68.693,
-      "sin_coeff_s": 41.003,
-      "raw_at_j2000_s": -67.20711301232807,
-      "amplitude_s": 79.99983911233821,
-      "phase_deg": 149.1669315741849,
+      "cos_coeff_s": -75.352,
+      "sin_coeff_s": 26.872,
+      "raw_at_j2000_s": -57.49282250631835,
+      "amplitude_s": 80.00017679980463,
+      "phase_deg": 160.37276938947167,
       "target_amp_source": "unconstrained: joint-fit amplitude 80.00 s, below the 80 s prior (the legacy cascade stage's free amp 100.73 s)",
       "joint_mode": true
     },
     "jose5": {
       "lattice_n": 2989,
       "period_yr": 897.469387755102,
-      "cos_coeff_s": -45.134,
-      "sin_coeff_s": -21.517,
-      "raw_at_j2000_s": -27.402607452207143,
-      "amplitude_s": 50.00059244649007,
-      "phase_deg": -154.51118432455422,
-      "target_amp_source": "unconstrained: joint-fit amplitude 50.00 s, below the 50 s prior (the legacy cascade stage's free amp 86.44 s)",
+      "cos_coeff_s": -42.737,
+      "sin_coeff_s": -4.133,
+      "raw_at_j2000_s": -9.854160211966953,
+      "amplitude_s": 42.93638151963903,
+      "phase_deg": -174.47623030538006,
+      "target_amp_source": "unconstrained: joint-fit amplitude 42.94 s, below the 50 s prior (the legacy cascade stage's free amp 86.44 s)",
       "joint_mode": true
     },
     "jose4": {
       "lattice_n": 3749,
       "period_yr": 715.5337423312883,
-      "cos_coeff_s": 8.172,
-      "sin_coeff_s": -49.328,
-      "raw_at_j2000_s": 49.6449484014976,
-      "amplitude_s": 50.0003316788999,
-      "phase_deg": -80.59344009019641,
-      "target_amp_source": "unconstrained: joint-fit amplitude 50.00 s, below the 50 s prior (the legacy cascade stage's free amp 47.06 s)",
+      "cos_coeff_s": 10.212,
+      "sin_coeff_s": -28.484,
+      "raw_at_j2000_s": 30.20341300167755,
+      "amplitude_s": 30.259266349335043,
+      "phase_deg": -70.2763770115789,
+      "target_amp_source": "unconstrained: joint-fit amplitude 30.26 s, below the 50 s prior (the legacy cascade stage's free amp 47.06 s)",
       "joint_mode": true
     }
   },
@@ -201,18 +196,19 @@
     "generator": "DT_CORRECTIONS_DISABLED=1 node tools/fit/dt-corrections-fit.js --joint --write <a FIT — re-close by hand, then npm run regen:cascade --run>",
     "files": {
       "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
-      "data/core-mantle-resonator-stage1.json": "sha256-content:6afba78fe94394d7bc5239b420bf5aa79859bf903830a27b82cde3f9c2dce627",
-      "data/ice-threshold-fit.json": "sha256-content:0f5bbbcbcfcaaaa64657b527fb1e30e5e66273bc48a141963ba93dd73ad39267",
-      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:f042ae46ebc8a3b74108914ee2635e60e445e3ea2f7c6c09e97aa28137e6ebe8",
+      "data/core-mantle-resonator-stage1.json": "sha256-content:752e289131a2a40c5421474e66112218aa739c6523d2770190747d1176920306",
+      "data/gia-rate-posterior.json": "sha256-content:8ecc7dd877913acb0458eaa24f00a2da12da8aee533c2c60b0abd00bd5d5a165",
+      "data/ice-threshold-fit.json": "sha256-content:056aa80c3fcf83ac5c8d6efb2038589110cc3f9139683bf2f5eb9e0856cacbfc",
+      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:3d6b09f25dadb1bb7959c35d5b9a23d99197ce76327cf12e95963b3980801d36",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:64161660cc99001cf75622ec5d7954353277681f4ab716378d4775368e49d334",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:86a097a14cee810e08441fea7619b4752c1b3c61e9d50d9f3313a8a31fca4dd9",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
       "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",
       "packages/physics/src/constants/units.cjs": "sha256-tokens:9c637ce8369837337da7789b612edd2d3bed575b3c7b61377c4a46b8128c20f7",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
-      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:c59ec38fa899cd522e01d8ac87cf4fb2e4a99923ef61abe3f5e6e12c6f540292",
+      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:53728379c987e4a0eaf71655846154188bbb385c576f2dbf08b37a786c0e885b",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
       "packages/physics/src/deltat/moon-distance-history.cjs": "sha256-tokens:33140f38ca9ba15ff1a28b4f5d30a714d419c050ae1cc07034b847ef24a5399b",
       "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
@@ -221,12 +217,11 @@
       "packages/physics/src/time/calendar.cjs": "sha256-tokens:1ae31eee4223f8523edde0916a820a969e591cbbccd1b9e7ec13c69e5b6d4d36",
       "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
       "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
-      "public/input/gia-load-physics.json": "sha256-content:e4dabeb63baf20f3059e1dd97fc71c891823a3c7bea195da408915491661a60b",
-      "public/input/morrison-stephenson-2004-deltaT-uncertainty.json": "sha256-content:1acd118d61c0088fa820c936ea4303036808a8df5717a0e4eb3541cb8fa91575",
-      "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
+      "public/input/gia-load-physics.json": "sha256-content:a754c664fdd14fcd8a723d9d3147a10a4a9d9dce2fceb694a0a520db7e980100",
+      "public/input/morrison-2021-addendum-deltaT.json": "sha256-content:14d31977ab406a0b6645594354847783568332a56d12aedfc1e0effe47c5397b",
       "tools/fit/dt-corrections-fit.js": "sha256-tokens:49330ba4c80f78e3bd2bc922b598f2a9cea0b597b80dda04085e98a7568c44a0",
       "tools/lib/constants.js": "sha256-tokens:3a5fee19b6b04449a0784e7933c65ad8f632140b11bc9e64be7ef0283fda6647",
-      "tools/lib/deep-time.js": "sha256-tokens:9bab9e378e05a8c948dab1ec88c9cc02171c6c78defdcabe46cdc9e01fbda763"
+      "tools/lib/deep-time.js": "sha256-tokens:59db197fbcd148ace3ee63aa74be83632f7d5cc87694bc25eb1174cb4a9515d9"
     }
   }
 }

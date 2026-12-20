@@ -41,6 +41,7 @@ const { createGiaChannel, DEFAULT_CONSTANTS: C, FITTED_COEFFICIENTS: F, ICE_LOAD
 const { publishedCurves, lodBudget } = require(join(ROOT, 'packages/reference/src/index.cjs'));
 const { createCommittedMelt } = require(join(ROOT, 'packages/physics/src/climate/committed-melt.cjs'));
 const FIT = JSON.parse((await import('node:fs')).readFileSync(join(ROOT, 'data/ice-threshold-fit.json'), 'utf8'));
+const POST = JSON.parse((await import('node:fs')).readFileSync(join(ROOT, 'data/gia-rate-posterior.json'), 'utf8'));   // the eclipse-constrained GIA-only rate's record
 const INCEPTION = publishedCurves ? require(join(ROOT, 'packages/reference/src/index.cjs')).glacialInception : null;
 const PLANT = process.env.ESSRT_GIA_PLANT === '1';
 
@@ -49,7 +50,9 @@ const ALPHA0 = C.physicalConstants.earthMoiFactorJ2000, J2 = C.physicalConstants
 const lodMsPerCyFromJ2dot = (/** @type {number} */ j2dotPerYr) => 86400e3 * (2 / 3) * j2dotPerYr / ALPHA0 * 100;
 /** a channel on the shipped inputs with overrides (the band edges, the plant) */
 const build = (/** @type {Record<string, any>} */ over = {}) => createGiaChannel({
-  loadResponse: { ...LP.loadResponse, ...(over.loadResponse || {}) }, referees: LP.referees, iceInventory: C.deepTime.iceInventory,
+  loadResponse: { ...LP.loadResponse, ...(over.loadResponse || {}) },
+  // the solve's rate input is the eclipse-constrained POSTERIOR (data/gia-rate-posterior.json), as the chain passes it
+  referees: { ...LP.referees, giaOnlyJ2RateJ2000PerYr: POST.shipped.giaOnlyJ2RateJ2000PerYr, ...(over.referees || {}) }, iceInventory: C.deepTime.iceInventory,
   iceLoad: ICE_LOAD_ARTIFACT, forecast: FORECAST_ARTIFACT, iceThreshold: F.ICE_THRESHOLD,
   j2J2000: J2, alphaJ2000: ALPHA0, earthMassKg: DT.EPOCH_PARAMS.earthMassKg, iceMeanP2: over.iceMeanP2, forecastScenarioId: over.forecastScenarioId,
 });
@@ -72,7 +75,13 @@ check('the J2000 day untouched by the solar term', S.lEmAtAgeKgm2S(0) === DT.EPO
 const [p2lo, p2hi] = LP.loadResponse.iceMeanP2Band;
 check('R-G: ⟨P₂⟩ice inside its band', g.solved.iceMeanP2 >= p2lo && g.solved.iceMeanP2 <= p2hi, `${g.solved.iceMeanP2} in [${p2lo}, ${p2hi}] (ICE-6G_C's window spread, plan 69 F1)`);
 check('R-G: the solve\'s amplitude input ≡ the referee stage', Math.abs(LP.referees.glacialPeakAmplitudeRel - FARHAT.stages[0].permil / 1000) < 1e-15, `${LP.referees.glacialPeakAmplitudeRel} vs ${FARHAT.stages[0].permil} ‰`);
-check('R-G: the referee bands bracket the inputs', LP.referees.glacialPeakAmplitudeRelBand[0] <= LP.referees.glacialPeakAmplitudeRel && LP.referees.glacialPeakAmplitudeRel <= LP.referees.glacialPeakAmplitudeRelBand[1] && LP.referees.giaOnlyJ2RateJ2000PerYrBand[0] <= LP.referees.giaOnlyJ2RateJ2000PerYr && LP.referees.giaOnlyJ2RateJ2000PerYr <= LP.referees.giaOnlyJ2RateJ2000PerYrBand[1], '');
+check('R-G: the referee bands bracket the inputs (the amplitude; the GIA-only rate\'s prior AND its posterior)', LP.referees.glacialPeakAmplitudeRelBand[0] <= LP.referees.glacialPeakAmplitudeRel && LP.referees.glacialPeakAmplitudeRel <= LP.referees.glacialPeakAmplitudeRelBand[1] && LP.referees.giaOnlyJ2RateJ2000PerYrBand[0] <= LP.referees.giaOnlyJ2RatePriorPerYr && LP.referees.giaOnlyJ2RatePriorPerYr <= LP.referees.giaOnlyJ2RateJ2000PerYrBand[1] && LP.referees.giaOnlyJ2RateJ2000PerYrBand[0] <= POST.shipped.giaOnlyJ2RateJ2000PerYr && POST.shipped.giaOnlyJ2RateJ2000PerYr <= LP.referees.giaOnlyJ2RateJ2000PerYrBand[1], `prior ${LP.referees.giaOnlyJ2RatePriorPerYr}, posterior ${POST.shipped.giaOnlyJ2RateJ2000PerYr} in [${LP.referees.giaOnlyJ2RateJ2000PerYrBand}]`);
+// ── the eclipse-constrained input (plan 69 F2's follow-up): the posterior artifact, its two measurements and the blind reading ──
+check('the chain\'s solve input IS the posterior artifact\'s shipped value (FITTED.GIA_RATE_POSTERIOR ≡ data/gia-rate-posterior.json)', F.GIA_RATE_POSTERIOR && F.GIA_RATE_POSTERIOR.giaOnlyJ2RateJ2000PerYr === POST.shipped.giaOnlyJ2RateJ2000PerYr, `${F.GIA_RATE_POSTERIOR && F.GIA_RATE_POSTERIOR.giaOnlyJ2RateJ2000PerYr} vs ${POST.shipped.giaOnlyJ2RateJ2000PerYr}`);
+check('the posterior sits within 2σ of its prior (the independent measure) and is sharper than it', Math.abs(POST.posterior.meanPerYr - LP.referees.giaOnlyJ2RatePriorPerYr) <= 2 * LP.referees.giaOnlyJ2RatePriorSigmaPerYr && POST.posterior.sigmaPerYr < LP.referees.giaOnlyJ2RatePriorSigmaPerYr, `posterior ${POST.posterior.meanPerYr} ± ${POST.posterior.sigmaPerYr} vs prior ${LP.referees.giaOnlyJ2RatePriorPerYr} ± ${LP.referees.giaOnlyJ2RatePriorSigmaPerYr} (pull ${POST.posterior.priorPullSigma} σ)`);
+check('the posterior\'s prior is the input\'s (ONE home)', POST.prior.meanPerYr === LP.referees.giaOnlyJ2RatePriorPerYr && POST.prior.sigmaPerYr === LP.referees.giaOnlyJ2RatePriorSigmaPerYr, `${POST.prior.meanPerYr} ± ${POST.prior.sigmaPerYr}`);
+check('the BLIND reading — the forward model at the prior\'s mean — fails the fit\'s guard (the record\'s verdict on the literature-valued budget, RECORDED, inside its recorded band)', !POST.blindAtPrior.guardMet && POST.blindAtPrior.chi2Red >= 10 && POST.blindAtPrior.chi2Red <= 60, `χ²_red ${POST.blindAtPrior.chi2Red} at ${POST.blindAtPrior.ratePerYr}`);
+check('the ΔT fit at the shipped posterior meets the guard', POST.atShipped.guardMet && POST.atShipped.chi2Red <= 2, `χ²_red ${POST.atShipped.chi2Red}, full rms ${POST.atShipped.rmsFullS} s`);
 check('the m/‰ line is the record\'s (plan 26 measured ~67)', g.solved.metresPerPermil > 50 && g.solved.metresPerPermil < 85, `${g.solved.metresPerPermil.toFixed(2)} m/‰`);
 
 // ── the solve ──
@@ -80,7 +89,7 @@ const sv = g.solved;
 check('the solve found a root with a physical share', sv.root && sv.f >= 0 && sv.f <= 1, `f ${sv.f.toFixed(4)}, root ${sv.root}`);
 check('τ₂ inside the scan, not at an edge', sv.tau2Kyr > 2.2 && sv.tau2Kyr < 450, `τ₂ ${sv.tau2Kyr.toFixed(2)} kyr`);
 check('the glacial-peak amplitude reproduces its input', Math.abs(sv.glacialPeakRel - LP.referees.glacialPeakAmplitudeRel) < 1e-9, `${pct(sv.glacialPeakRel)} vs ${pct(LP.referees.glacialPeakAmplitudeRel)}`);
-check('the GIA-only present rate reproduces its input', Math.abs(g.budget.giaOnlyJ2RateJ2000PerYr / LP.referees.giaOnlyJ2RateJ2000PerYr - 1) < 1e-6, `${g.budget.giaOnlyJ2RateJ2000PerYr.toExponential(4)} vs ${LP.referees.giaOnlyJ2RateJ2000PerYr}`);
+check('the GIA-only present rate reproduces its solve input (the posterior)', Math.abs(g.budget.giaOnlyJ2RateJ2000PerYr / POST.shipped.giaOnlyJ2RateJ2000PerYr - 1) < 1e-6, `${g.budget.giaOnlyJ2RateJ2000PerYr.toExponential(4)} vs ${POST.shipped.giaOnlyJ2RateJ2000PerYr}`);
 check('the J2000 rate is the record\'s: the elastic term on the plateau ≈ 0', Math.abs(g.budget.elasticJ2RateJ2000PerYr) < 1e-12, `${g.budget.elasticJ2RateJ2000PerYr.toExponential(3)} /yr`);
 
 // ── R-amp ──

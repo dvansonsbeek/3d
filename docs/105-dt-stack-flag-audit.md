@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v30.0
-coefficients: sha256:78ce35d861963502
+modelVersion: v31.0
+coefficients: sha256:18640da500c4cd3c
 status: current
 ---
 
@@ -33,7 +33,7 @@ The trap is concrete. The stage metrics show stage_d — adding Jose4 — *raisi
 `rms_post` from 19.75 s to 21.21 s, which reads as Jose4 not earning its place.
 Measured through `--joint`, which re-optimises the USNO/deltaTStart anchors
 together with the coefficients, Jose4 is the single largest contributor:
-Espenak RMS <!--v:dtStackFullWindowEspenakRmsBondHallstattJose5Seconds-->12.70<!--/v--> → <!--v:dtStackFullWindowEspenakRmsAllFourSeconds-->12.4<!--/v--> s.
+Espenak RMS <!--v:dtStackFullWindowEspenakRmsBondHallstattJose5Seconds-->11.93<!--/v--> → <!--v:dtStackFullWindowEspenakRmsAllFourSeconds-->11.3<!--/v--> s.
 
 To compare configurations, use `DT_FLAGS` with `--joint` (§5). Never the stage
 metrics.
@@ -65,11 +65,11 @@ Full −720…2017 window, `--joint`, anchors free to move:
 
 | configuration | Espenak RMS | full RMS |
 |---|---:|---:|
-| bond | <!--v:dtStackFullWindowEspenakRmsBondOnlySeconds-->16.40<!--/v--> s | <!--v:dtStackFullWindowRmsBondOnlySeconds-->552.56<!--/v--> s |
-| bond + hallstatt | <!--v:dtStackFullWindowEspenakRmsBondHallstattSeconds-->11.95<!--/v--> s | <!--v:dtStackFullWindowRmsBondHallstattSeconds-->608.76<!--/v--> s |
-| bond + hallstatt + jose5 (jose4 removed) | <!--v:dtStackFullWindowEspenakRmsBondHallstattJose5Seconds-->12.70<!--/v--> s | <!--v:dtStackFullWindowRmsBondHallstattJose5Seconds-->596.58<!--/v--> s |
-| bond + hallstatt + jose4 (jose5 removed) | <!--v:dtStackFullWindowEspenakRmsWithoutJose5Seconds-->12.5<!--/v--> s | <!--v:dtStackFullWindowRmsWithoutJose5Seconds-->606.0<!--/v--> s |
-| **all four (shipped)** | **<!--v:dtStackFullWindowEspenakRmsAllFourSeconds-->12.4<!--/v--> s** | **<!--v:dtStackFullWindowRmsAllFourSeconds-->607.41<!--/v--> s** |
+| bond | <!--v:dtStackFullWindowEspenakRmsBondOnlySeconds-->21.32<!--/v--> s | <!--v:dtStackFullWindowRmsBondOnlySeconds-->82.36<!--/v--> s |
+| bond + hallstatt | <!--v:dtStackFullWindowEspenakRmsBondHallstattSeconds-->33.74<!--/v--> s | <!--v:dtStackFullWindowRmsBondHallstattSeconds-->69.43<!--/v--> s |
+| bond + hallstatt + jose5 (jose4 removed) | <!--v:dtStackFullWindowEspenakRmsBondHallstattJose5Seconds-->11.93<!--/v--> s | <!--v:dtStackFullWindowRmsBondHallstattJose5Seconds-->41.59<!--/v--> s |
+| bond + hallstatt + jose4 (jose5 removed) | <!--v:dtStackFullWindowEspenakRmsWithoutJose5Seconds-->11.3<!--/v--> s | <!--v:dtStackFullWindowRmsWithoutJose5Seconds-->72.7<!--/v--> s |
+| **all four (shipped)** | **<!--v:dtStackFullWindowEspenakRmsAllFourSeconds-->11.3<!--/v--> s** | **<!--v:dtStackFullWindowRmsAllFourSeconds-->45.59<!--/v--> s** |
 
 The rows are the record's `full_window_in_sample` block (`data/dt-stack-withheld-era.json`).
 
@@ -90,24 +90,24 @@ training window contains the Espenak anchor era, with the shipped swing kicks:
 | configuration | held-out RMS | intercept-only baseline |
 |---|---:|---:|
 | bond | 209.7 s | 114.3 s |
-| bond + hallstatt | <!--v:dtStackWithheldEraRmsBondHallstattSeconds-->1007.9<!--/v--> s | 118.0 s |
-| bond + hallstatt + jose5 (without jose4) | <!--v:dtStackWithheldEraRmsWithoutJose4Seconds-->1025.0<!--/v--> s | 113.8 s |
-| bond + jose5 + jose4 (without hallstatt) | <!--v:dtStackWithheldEraRmsWithoutHallstattSeconds-->929.6<!--/v--> s | 118.0 s |
-| **all four (shipped)** | **<!--v:dtStackWithheldEraRmsFullSetSeconds-->1002.3<!--/v--> s** | <!--v:dtStackWithheldEraRmsInterceptOnlySeconds-->1346.3<!--/v--> s |
+| bond + hallstatt | <!--v:dtStackWithheldEraRmsBondHallstattSeconds-->226.4<!--/v--> s | 118.0 s |
+| bond + hallstatt + jose5 (without jose4) | <!--v:dtStackWithheldEraRmsWithoutJose4Seconds-->88.6<!--/v--> s | 113.8 s |
+| bond + jose5 + jose4 (without hallstatt) | <!--v:dtStackWithheldEraRmsWithoutHallstattSeconds-->186.0<!--/v--> s | 118.0 s |
+| **all four (shipped)** | **<!--v:dtStackWithheldEraRmsFullSetSeconds-->95.3<!--/v--> s** | <!--v:dtStackWithheldEraRmsInterceptOnlySeconds-->119.9<!--/v--> s |
 
 The shipped stack does NOT beat the trend anchor alone on this split;
-<!--v:dtStackWithheldEraReducedSetsBetterThanFull-->3<!--/v--> of the seven reduced sets predict the withheld era
+<!--v:dtStackWithheldEraReducedSetsBetterThanFull-->2<!--/v--> of the seven reduced sets predict the withheld era
 better than the full set. On the record's two halves the full set beats both
-baselines forward (<!--v:dtStackWithheldEraEarlyHalfRmsFullSetSeconds-->403.1<!--/v--> against
-<!--v:dtStackWithheldEraEarlyHalfRmsInterceptOnlySeconds-->416.0<!--/v--> s) and fails backward
-(<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->1643.4<!--/v--> against
-<!--v:dtStackWithheldEraLateHalfRmsInterceptOnlySeconds-->1094.0<!--/v--> s); on the rolling-origin splits (one cut
+baselines forward (<!--v:dtStackWithheldEraEarlyHalfRmsFullSetSeconds-->209.4<!--/v--> against
+<!--v:dtStackWithheldEraEarlyHalfRmsInterceptOnlySeconds-->236.9<!--/v--> s) and fails backward
+(<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->633.6<!--/v--> against
+<!--v:dtStackWithheldEraLateHalfRmsInterceptOnlySeconds-->146.3<!--/v--> s); on the rolling-origin splits (one cut
 every 250 yr from −250 to 1500, forward and backward, <!--v:dtStackRollingSplitsCount-->16<!--/v--> per set) no
 configuration beats the baseline on every split — the shipped four on
-<!--v:dtStackRollingAllFourBeatsBaselineCount-->11<!--/v-->, Bond + Hallstatt on
-<!--v:dtStackRollingBondHallstattBeatsBaselineCount-->12<!--/v-->. With the three harmonic caps lifted the
+<!--v:dtStackRollingAllFourBeatsBaselineCount-->9<!--/v-->, Bond + Hallstatt on
+<!--v:dtStackRollingBondHallstattBeatsBaselineCount-->6<!--/v-->. With the three harmonic caps lifted the
 extrapolation collapses for every set (the full set
-<!--v:dtStackCapsLiftedAllFourRmsLateHalfSeconds-->3564.8<!--/v--> s on the backward half-split): the caps, not the
+<!--v:dtStackCapsLiftedAllFourRmsLateHalfSeconds-->11224.4<!--/v--> s on the backward half-split): the caps, not the
 fit, carry the stack's out-of-sample content.
 
 ### The CE-era century arc — the complementary out-of-sample suite
@@ -134,9 +134,9 @@ centuries the fit never saw), three tests in one:
 ### Jose5 and Jose4 are a coupled pair
 
 Judged singly on split 2, jose5 without jose4 scores
-<!--v:dtStackWithheldEraRmsWithoutJose4Seconds-->1025.0<!--/v--> s, jose4 without jose5
-<!--v:dtStackWithheldEraRmsWithoutJose5Seconds-->1018.7<!--/v--> s and the pair together
-<!--v:dtStackWithheldEraRmsFullSetSeconds-->1002.3<!--/v--> s (§4: the withheld era does not rank
+<!--v:dtStackWithheldEraRmsWithoutJose4Seconds-->88.6<!--/v--> s, jose4 without jose5
+<!--v:dtStackWithheldEraRmsWithoutJose5Seconds-->331.7<!--/v--> s and the pair together
+<!--v:dtStackWithheldEraRmsFullSetSeconds-->95.3<!--/v--> s (§4: the withheld era does not rank
 the stack); in-sample (§3) the pair together is the best configuration on both
 metrics. Their periods are 5×Jose = 897 yr and 4×Jose = 715.5 yr, close
 enough that the fit distributes structure between them. **Testing either alone

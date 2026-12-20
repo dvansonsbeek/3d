@@ -2,7 +2,7 @@
 // The fitted coefficients' shapes for TypeScript consumers (§2g); values live
 // in coefficients.js, emitted VERBATIM from the fit artifacts under data/.
 
-export declare const COEFFICIENTS_HASH: "78ce35d861963502";
+export declare const COEFFICIENTS_HASH: "18640da500c4cd3c";
 
 export declare const FITTED_COEFFICIENTS: {
   readonly CLIMATE_FORMULA_COEFFS: {
@@ -552,6 +552,10 @@ export declare const FITTED_COEFFICIENTS: {
       "target_amp_source": string;
       "joint_mode": boolean;
     };
+  };
+  readonly GIA_RATE_POSTERIOR: {
+    "giaOnlyJ2RateJ2000PerYr": number;
+    "posteriorSigmaPerYr": number;
   };
   readonly ICE_THRESHOLD: {
     "form": string;

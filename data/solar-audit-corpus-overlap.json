@@ -245,7 +245,7 @@
     {
       "label": "-430 Aug 3 Annular",
       "site": "Athens (Thucydides)",
-      "verdict": "dtAndRegional",
+      "verdict": "regional",
       "year": -430,
       "inStephensonSolarTables": false,
       "stephensonSolarRows": 0,
@@ -254,7 +254,7 @@
     {
       "label": "-556 May 19 Total",
       "site": "Babylon (Nabonidus)",
-      "verdict": "dtAndRegional",
+      "verdict": "offPeak",
       "year": -556,
       "inStephensonSolarTables": false,
       "stephensonSolarRows": 0,
@@ -263,7 +263,7 @@
     {
       "label": "-584 May 28 Total",
       "site": "Anatolia (Thales/Halys)",
-      "verdict": "regional",
+      "verdict": "offPeak",
       "year": -584,
       "inStephensonSolarTables": false,
       "stephensonSolarRows": 0,
@@ -272,7 +272,7 @@
     {
       "label": "-647 Apr 6 Total",
       "site": "Babylon (early diary)",
-      "verdict": "dtAndGeo",
+      "verdict": "geographic",
       "year": -647,
       "inStephensonSolarTables": false,
       "stephensonSolarRows": 0,
@@ -281,7 +281,7 @@
     {
       "label": "-708 Jul 17 Total",
       "site": "Lu State (Chinese)",
-      "verdict": "dtAndRegional",
+      "verdict": "offPeak",
       "year": -708,
       "inStephensonSolarTables": false,
       "stephensonSolarRows": 0,
@@ -290,7 +290,7 @@
     {
       "label": "-762 Jun 15 Total",
       "site": "Nineveh (Bur-Sagale)",
-      "verdict": "dtAndOffPeak",
+      "verdict": "offPeak",
       "year": -762,
       "inStephensonSolarTables": false,
       "stephensonSolarRows": 0,
@@ -301,7 +301,7 @@
     "generator": "node tools/verify/solar-audit-corpus-overlap.js --write",
     "runtime_sec": 0,
     "files": {
-      "data/eclipse-audit-summary.json": "sha256-content:efa757f54e3ba2f25280b28fee0824924f5c5849b718d347e1c7eee3d8946120",
+      "data/eclipse-audit-summary.json": "sha256-content:2e306874f8ba33aa87c05a90f337f996c1cc0ed90ae160fad7c0c3a80ba825f7",
       "public/input/solar-eclipses-stephenson-2016.json": "sha256-content:f33f4bd02bd8de89e04e0b87b1ff853d2f5ba709608597208e0e3a3fbcbcb7b2",
       "tools/verify/solar-audit-corpus-overlap.js": "sha256-tokens:3ad1d2d8e2127de3cb4abf2303916144287fd3b181885b69fdfa1ae4620e33fc"
     }

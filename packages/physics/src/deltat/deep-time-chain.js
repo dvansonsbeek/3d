@@ -178,9 +178,18 @@ export function createDeepTimeChain(deps) {
   // model (Paillard 1998) on the model's own forward forcing under the DRAWN CO₂ scenario ahead — on the cited Love numbers
   // and geometry (gia-load-physics.json), the slow mode SOLVED at construction on the cited glacial-peak
   // amplitude and the GIA-only present rate, α from J₂ by the degree-2 identity. Every twin reads this chain.
+  // The GIA-only present rate the slow mode is solved on is the POSTERIOR of two measurements of the same quantity: the
+  // satellite-minus-melt measure (gia-load-physics.json referees: the PRIOR, with its σ) and the eclipse record's profile
+  // likelihood over the ΔT fit — recorded by the posterior fitter (data/gia-rate-posterior.json, embedded as
+  // FITTED.GIA_RATE_POSTERIOR; plan 69 F2's follow-up). ONE eclipse-constrained input, declared; the timings and the ΔT
+  // shape stay the clock's tests. Absent, the chain REFUSES: a fallback to the prior would hide the missing artifact.
+  const giaRatePosterior = F.GIA_RATE_POSTERIOR;
+  if (!giaRatePosterior || !Number.isFinite(giaRatePosterior.giaOnlyJ2RateJ2000PerYr)) {
+    throw new Error('deep-time chain: the GIA-only rate posterior (data/gia-rate-posterior.json → FITTED.GIA_RATE_POSTERIOR) is absent — run `node tools/fit/gia-rate-posterior.js --write`, then `npm run constants:generate`');
+  }
   const alphaGia = createGiaChannel({
     loadResponse: C.giaLoadPhysics.loadResponse,
-    referees: C.giaLoadPhysics.referees,
+    referees: { ...C.giaLoadPhysics.referees, giaOnlyJ2RateJ2000PerYr: giaRatePosterior.giaOnlyJ2RateJ2000PerYr },
     iceInventory: C.deepTime.iceInventory,
     iceLoad: ICE_LOAD_ARTIFACT,
     forecast: FORECAST_ARTIFACT,

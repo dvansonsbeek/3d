@@ -363,8 +363,10 @@ the gate it became.
   the records behind J2000, the fitted ice response ahead), its slow mode
   SOLVED on the cited amplitude AND the GIA-only present rate, the solar tide
   the tide models' own cited deceleration (its share DERIVED, never an input);
-  the budget's 0.1 ms/cy shortfall against the eclipse era is one σ of the GIA
-  input, recorded, never closed by a share; gate `test:gia-channel`. (§1.59)
+  the GIA-only rate is the POSTERIOR of the satellite-minus-melt measure and
+  the eclipse record's profile likelihood (`gia-rate-posterior.js`) — the ONE
+  eclipse-constrained input, declared, the blind reading recorded; never a
+  share and never a knob; gate `test:gia-channel`. (§1.59)
 - **A drawn object has the unit of its OWN scene, a scene centred on a body
   has that body at its origin, and a cap is computed on the field the camera
   has** — the Galaxy from outside (`build-galaxy-disk.js`, an illustration)
@@ -400,11 +402,12 @@ the gate it became.
   the Moon's shade reads ONE home `eclipse/formula` `lunarShadowGeometry` in
   physical units, only behind the Earth on the axis; gate `lunar-eclipse-shade`. (§1.65)
 - **A reference curve carries its own model — a residual against a smoothed
-  record is judged in the record's σ, never in the curve's** — the ΔT spline is a
-  parabola with knots; a physical GIA decay read 158 s against it at uniform
-  weight and χ²_red 0.92 in the record's published standard errors (ONE home
-  `morrison-stephenson-2004-deltaT-uncertainty.json`); a selection guard is
-  written in σ units; the raw eclipse instruments judge the era. (§1.66)
+  record is judged in the record's σ, never in the curve's — and a referee is
+  read at its newest vintage** — the fit's referee is the Addendum 2020 record
+  with its OWN σ column (ONE home `morrison-2021-addendum-deltaT.json`, 2–3×
+  tighter than the 2004 table; the 2016 spline stays a published curve for the
+  L-5b diagnostics); a selection guard is written in σ units; the raw eclipse
+  instruments judge the era. (§1.66)
 - **A regressor that is the climate state has no forward** — the ice ahead of
   J2000 is Paillard's threshold model (ONE home `climate/ice-threshold-model`,
   the source's parameters); the records and the forecast's volume are read C¹;
@@ -574,7 +577,11 @@ derivation history and the retired fourth leg: doc 111 §3):
 2. **Historical-era exactness** — the fail-proven gate suite: eclipses, the
    LOD/ΔT stack, cardinal points, the 45-anchor paleo bands (an unexplained
    *improvement* fails too; the Mesoproterozoic 1.8–2.6σ gap to Zhou 2024's
-   precession constants is the stated open discrepancy).
+   precession constants is the stated open discrepancy). ONE scalar of the
+   budget is informed by the ΔT record and declared — the GIA-only present
+   J̇₂, the posterior of its independent measure and the record (§1.59); the
+   eclipse timings, the ΔT shape and the millennial structure stay the tests,
+   and no tidal or millennial term is ever fitted to them.
 3. **Two-expansions μ-consistency** — the rock-measured long-eccentricity
    period tracks 405.6 kyr / μ^1.262 (the REAL system's measured exponent —
    the 1PN term and the Earth–Moon quadrupole on — two-source since plan 44,
@@ -613,7 +620,7 @@ what actually made corrections stick here.
 | `packages/physics`, `packages/model-values`, `packages/api` | the published npm packages (@essrt scope) and the API/MCP server — the website and world consume these; refits reach them via `values:package:write` + republish. One-home helpers (plan 13 B1–B3): `time/calendar`, `math/angles`, `earth/mass-chain`, `constants/units`, `deltat/deep-time-chain`. `packages/physics/src/model.js` is a COMPOSER: `createModel()`'s assembly runs the named slices of `packages/physics/src/model/` in dependency order on one shared context (plan 15 — a quantity is found by its slice's filename: `one-source-movement`, `lunar-theory`, `sun-mean-longitude`, `sun-and-eclipses`, `surface`, …; the seven forward bindings are the typed `late` set in `model/context.js`). The generators that run on the model hash the composer AND every slice (`modelSourceFiles()` in `tools/lib/artifact-inputs.js`) — except the lunar cumulative bank, which hashes the slices MINUS the eclipse tier, the cardinal instants and the surface (`modelSourceFilesExcluding`), so an eclipse edit no longer costs the 2-hour bank |
 | `tools/explore/` | frozen research one-offs (and the print-only scripts that left `tools/verify/`) — findings live in `docs/`; a script stays only while something names it (its README states the rule) |
 | `tools/docs/export-figures.mjs` | every script-drawn figure of the website and the paper, from ONE manifest (the website repo's `docs/figures.json`) — the simulator's own Export buttons driven headlessly on the built bundle; a figure that is not script-generated goes stale unseen |
-| `data/deltaT-4flag-fit.json`, `data/core-mantle-resonator-stage1.json`, `public/input/climate-formula-coefficients.json`, `data/ice-response-fit.json` | the shipped fitted artifacts, each its fitter's (the last the GIA channel's forecast driver, plan 68 C) — embedded by `generate.mjs`. The ΔT pair is GOVERNED: the joint `--write` stamps an `inputs` block, `check:artifacts` fails when the physics it was fitted on moves, and `regen:cascade` lists the stale fit as a by-hand step — a re-close is a decision, never an automatic regeneration. The anchor `deltaTStart` ships INSIDE the fit artifact (`FIT.DT_ANCHOR`) |
+| `data/deltaT-4flag-fit.json`, `data/core-mantle-resonator-stage1.json`, `public/input/climate-formula-coefficients.json`, `data/ice-response-fit.json`, `data/gia-rate-posterior.json` | the shipped fitted artifacts, each its fitter's (the fourth the GIA channel's forecast driver, plan 68 C; the fifth the GIA-only rate's posterior — `tools/fit/gia-rate-posterior.js`, the ΔT fit profiled over the rate against the Addendum 2020 record `public/input/morrison-2021-addendum-deltaT.json` with the satellite-minus-melt prior, the blind reading recorded) — embedded by `generate.mjs`. The ΔT pair is GOVERNED: the joint `--write` stamps an `inputs` block, `check:artifacts` fails when the physics it was fitted on moves, and `regen:cascade` lists the stale fit as a by-hand step — a re-close is a decision, never an automatic regeneration. The anchor `deltaTStart` ships INSIDE the fit artifact (`FIT.DT_ANCHOR`) |
 | `data/astrogeo22-earth-moon.json` | the CITED Earth–Moon distance history (Farhat et al. 2022, AstroGeo22; `npm run import:astrogeo22`) — embedded as `deltat/moon-distance-artifact.cjs`, read by `deltat/moon-distance-history.cjs` (plan 12 option A) |
 | `public/textures/earth/` and `public/textures/<body>/` | the Earth's day maps by age (Scotese's PaleoAtlas v3, CC BY 4.0, `npm run import:paleoatlas`; the Pleistocene ice blended by the model's OWN ice history; the derived future tiers) and the Moon's, Mercury's, Mars's and Saturn's surface tiers (`npm run build:body-tiers`) — ONE `manifest.json` per body read by the scene's `updateEra` / `makeSurfaceTiers` and the About folder, gated by `check:surface-tiers` |
 | `public/textures/sky/`, `public/textures/galaxy/`, `public/textures/galaxies/`, `public/input/galactic-companions.json` | the Milky Way dome (ESO/S. Brunier's panorama, stars removed, `npm run build:sky-dome`, the Galactic frame through ONE home `sky/galactic-frame`), the Galaxy from outside (a GENERATED face-on map from cited fits, `npm run build:galaxy-disk`, an illustration drawn in the scene's own parsec-unit scene, the zoom-out capped at `CAMERA_MAX_DISTANCE_UNITS`), the nearest galaxies cut from the panorama at their MEASURED place and placed at their cited distances (`npm run build:local-galaxies`), and the Local Volume Database companions (Pace 2025, CC0; `npm run import:galactic-companions`) — each with a STATIC manifest and licence record under `check:surface-tiers`, gated by the browser `sky-of-date` rows and `galactic-companions.js` (§1.47, §1.60–§1.62) |

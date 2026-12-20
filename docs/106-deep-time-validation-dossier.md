@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v30.0
-coefficients: sha256:78ce35d861963502
+modelVersion: v31.0
+coefficients: sha256:18640da500c4cd3c
 status: current
 ---
 
@@ -112,9 +112,9 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
 ## C. Historical era — gate- and artifact-backed
 
 - **Babylonian eclipse case study (−135)** — the model places the
-  totality path <!--v:babylon135BestGapKm-->110<!--/v--> km from Babylon at
-  ΔUT <!--v:babylon135BestDeltaUT-->−0h34<!--/v--> (model
-  <!--v:babylon135FrameworkUT-->06:20<!--/v--> vs documented
+  totality path <!--v:babylon135BestGapKm-->114<!--/v--> km from Babylon at
+  ΔUT <!--v:babylon135BestDeltaUT-->−0h51<!--/v--> (model
+  <!--v:babylon135FrameworkUT-->06:07<!--/v--> vs documented
   <!--v:babylon135DocumentedUT-->06:14<!--/v-->):
   [doc 103](103-babylon-eclipse-bce135.md), eclipse-audit artifacts under
   freshness guard.
@@ -140,9 +140,9 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   sky both place it — doc 102); the −746 Feb 6 Babylonian partial (magnitude
   <!--v:lunarBabylon746MagnitudeUmbral-->0.926<!--/v--> vs canon
   <!--v:lunarBabylon746CanonMagnitudeUmbral-->0.920<!--/v-->, visible from
-  Babylon at <!--v:lunarBabylon746AltitudeDeg-->28.8<!--/v-->°); the
+  Babylon at <!--v:lunarBabylon746AltitudeDeg-->33.9<!--/v-->°); the
   <!--v:lunarDtBandsN-->267<!--/v--> raw Stephenson-2016 timing reductions
-  (model ΔT mean abs <!--v:lunarDtBandsFrameworkMeanAbsSeconds-->1,401<!--/v--> s —
+  (model ΔT mean abs <!--v:lunarDtBandsFrameworkMeanAbsSeconds-->1,212<!--/v--> s —
   statistically identical to Stephenson's own fitted spline at
   <!--v:lunarDtBandsSplineMeanAbsSeconds-->1,211<!--/v--> s, with zero eclipse
   input); the untimed tablets S10–S14 as published ΔT intervals (lunar
@@ -150,13 +150,13 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   contained; the −135 Babylon totality window
   [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->,
   <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s contains the
-  model's <!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,213<!--/v--> s);
+  model's <!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,985<!--/v--> s);
   and the measured framework-vs-ELP lunar-theory drift
-  (Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.22<!--/v--> ″/cy²) with the
+  (Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy²) with the
   PRE-REGISTERED re-reduction prediction pinned before the contact-time
   machinery existed — and now MEASURED against it: the Phase C
   differential re-reduction (<!--v:lunarPhaseCIdentified-->70<!--/v-->/<!--v:lunarPhaseCTotal-->75<!--/v--> Babylonian observations identified)
-  is statistically consistent with the pinned column, χ² = <!--v:lunarPhaseCChi2-->7.7<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v-->
+  is statistically consistent with the pinned column, χ² = <!--v:lunarPhaseCChi2-->7.3<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v-->
   centuries under the E5 basis — the dLOD/dt stack survives its
   falsification test — [doc 102 §Phase C verdict](102-gia-alpha-lunar-validation.md).
 - **The certified Sun** — the eclipse chain's Sun is assembled from the
@@ -165,9 +165,9 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   ϖ(t) (the banked N-body series), and the derived planetary completion
   (the Sun's long inequalities from the model's own engine), shared by
   all three runtimes. Against JPL Horizons over ±3000 yr it reads
-  <!--v:sunVsHorizonsMeanArcsec-->−1.29<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->4.73<!--/v-->″ sd
+  <!--v:sunVsHorizonsMeanArcsec-->0.11<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->3.49<!--/v-->″ sd
   (modern sd <!--v:sunVsHorizonsModernSdArcsec-->0.71<!--/v-->″); the Babylon −135 umbra
-  track sits <!--v:babylon135BestGapKm-->110<!--/v--> km from the documented
+  track sits <!--v:babylon135BestGapKm-->114<!--/v--> km from the documented
   station — [doc 103](103-babylon-eclipse-bce135.md).
 
 ## D. The honesty ledger — what does NOT validate, asserted anyway

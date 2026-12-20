@@ -39,9 +39,20 @@ const { DEEP_MODES_ARTIFACT } = _req('@essrt/physics/moon/deep-modes-artifact');
 const { MOON_DISTANCE_ARTIFACT } = _req('@essrt/physics/deltat/moon-distance-artifact');
 const _planetAuRatios = {};
 for (const k of ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']) _planetAuRatios[k] = C.derived[k].orbitDistance;
+// The GIA-only present rate the channel's slow mode is solved on is the POSTERIOR artifact's (FITTED.GIA_RATE_POSTERIOR,
+// data/gia-rate-posterior.json). The posterior FITTER profiles the ΔT fit over candidate rates by running the ΔT fitter
+// with --gia-only-rate, which sets ESSRT_GIA_ONLY_RATE_OVERRIDE before this module loads — a counterfactual hook for
+// that scan alone (the fitter refuses --write under it); unset, the shipped posterior rides.
+const _fitted = (() => {
+  const v = process.env.ESSRT_GIA_ONLY_RATE_OVERRIDE;
+  if (v === undefined || v === '') return P.FITTED_COEFFICIENTS;
+  const r = Number(v);
+  if (!Number.isFinite(r)) throw new Error(`ESSRT_GIA_ONLY_RATE_OVERRIDE is not a number: ${v}`);
+  return { ...P.FITTED_COEFFICIENTS, GIA_RATE_POSTERIOR: { ...(P.FITTED_COEFFICIENTS.GIA_RATE_POSTERIOR || {}), giaOnlyJ2RateJ2000PerYr: r, overridden: true } };
+})();
 const chain = P.createDeepTimeChain({
   constants: P.DEFAULT_CONSTANTS,
-  fitted: P.FITTED_COEFFICIENTS,
+  fitted: _fitted,
   deepModes: DEEP_MODES_ARTIFACT,
   moonDistanceArtifact: MOON_DISTANCE_ARTIFACT,
   ageAnchorYear: 2000,   // J2000, the chain's own age anchor — the scene epoch 2000.5 read every ΔT half a year deep (doc 111 §1.53)

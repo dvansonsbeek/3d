@@ -116,6 +116,15 @@ const { buildInputsBlock } = require(path.join(TOOLS_LIB, 'artifact-inputs.js'))
 // ─── Guard: DT_CORRECTIONS_DISABLED must be set for --write ───
 const WRITE = process.argv.includes('--write');
 const FIXED_ANCHORS = process.argv.includes('--fixed-anchors');
+// --gia-only-rate <per yr>: the posterior fitter's profile scan (packages/fitting/src/gia-rate-posterior.cjs) — the
+// chain's GIA-only solve input overridden for THIS run through ESSRT_GIA_ONLY_RATE_OVERRIDE, which tools/lib/deep-time.js
+// reads at load (so it is set here, before the chain is required). A scan point is not the shipped world: --write refused.
+const GIA_RATE_OVERRIDE = (() => { const i = process.argv.indexOf('--gia-only-rate'); return i >= 0 ? Number(process.argv[i + 1]) : null; })();
+if (GIA_RATE_OVERRIDE !== null) {
+  if (!Number.isFinite(GIA_RATE_OVERRIDE)) { console.log('✗ --gia-only-rate needs a number (J̇₂ per year, e.g. -4.0e-11)'); process.exit(1); }
+  if (WRITE) { console.log('✗ REFUSING TO WRITE under --gia-only-rate: a scan point is not the shipped world'); process.exit(1); }
+  process.env.ESSRT_GIA_ONLY_RATE_OVERRIDE = String(GIA_RATE_OVERRIDE);
+}
 if (WRITE && process.env.DT_CORRECTIONS_DISABLED !== '1') {
   console.log('✗ REFUSING TO WRITE: DT_CORRECTIONS_DISABLED=1 is not set.');
   console.log('  Without it, the framework model ΔT already includes the currently-shipped');
@@ -158,7 +167,7 @@ const C = require(path.join(TOOLS_LIB, 'constants.js'));
 // The artifact's own description — ONE string for the legacy and the joint
 // writers (the joint ship refreshes `_meta` and `config` from the code, so the
 // record follows the fitter and no fossil field survives a re-close).
-const META_DESCRIPTION = 'Sub-Milankovitch millennial ΔT correction stack (periods stated in years) fit against the Stephenson 2016 residual, every sample weighted by the record\'s own standard error (Morrison & Stephenson 2004 Table 1 — public/input/morrison-stephenson-2004-deltaT-uncertainty.json — with the model\'s telescopic-era residual class in quadrature; plan 69 D). Four cycles — Bond 1,466 yr, Hallstatt 2,430 yr, 5×Jose 897 yr, 4×Jose 716 yr — plus the core-mantle resonator episode, fitted JOINTLY (--joint: one design matrix, the USNO/deltaTStart anchors re-optimised with the coefficients, hard closure at J2000, amplitude caps). The legacy single-shot cascade (Bond solo → +Hallstatt → +Jose5 → +Jose4) survives as a stage-wise diagnostic only (fit_metrics). The periods were selected on a retired divisor set (the records are in each cycle\'s `structural` string and docs/102); the Eddy (999 yr) and Emp862 (862 yr) candidates were tested as 5th/6th flags and rolled back — see the rollback notes in CONFIG.cycles. Narrative: docs/104; the flag audit: docs/105.';
+const META_DESCRIPTION = 'Sub-Milankovitch millennial ΔT correction stack (periods stated in years) fit against the Addendum 2020 record (Morrison, Stephenson, Hohenkerk & Zawilski 2021 as the IERS long-term series tabulates it — public/input/morrison-2021-addendum-deltaT.json), every sample weighted by the record\'s own standard error with the model\'s telescopic-era residual class in quadrature (plan 69 D; the referee\'s vintage moved from the 2016 spline at plan 69 F2\'s follow-up). The GIA channel\'s solve input is the eclipse-constrained posterior (data/gia-rate-posterior.json) — the ONE input informed by the record, declared; the stack and the swing are never fitted to the eclipses. Four cycles — Bond 1,466 yr, Hallstatt 2,430 yr, 5×Jose 897 yr, 4×Jose 716 yr — plus the core-mantle resonator episode, fitted JOINTLY (--joint: one design matrix, the USNO/deltaTStart anchors re-optimised with the coefficients, hard closure at J2000, amplitude caps). The legacy single-shot cascade (Bond solo → +Hallstatt → +Jose5 → +Jose4) survives as a stage-wise diagnostic only (fit_metrics). The periods were selected on a retired divisor set (the records are in each cycle\'s `structural` string and docs/102); the Eddy (999 yr) and Emp862 (862 yr) candidates were tested as 5th/6th flags and rolled back — see the rollback notes in CONFIG.cycles. Narrative: docs/104; the flag audit: docs/105.';
 
 // The fit's PRIMARIES are recorded at their physical precision (doc 111 §1.32, the
 // loop's hand node): the coefficient vector and every seconds-valued field at 1 ms,
@@ -235,15 +244,19 @@ const CONFIG = {
     year_end:   2017,
     step_yr:    10,
   },
-  stephenson_source: 'public/input/stephenson-2016-deltaT-polynomial.json',
-  // The record's own precision (plan 69 D, 2026-12-15): the joint fit weights every sample of the
-  // spline by 1/σ(year)², σ the published standard error of the historical ΔT (Morrison &
-  // Stephenson 2004 Table 1 — the cited input file) with the model's telescopic-era residual
-  // class added in quadrature. A uniform fit judged any term with era curvature at the second
-  // level by a spline whose long-term shape is a parabola (a constant acceleration); the
-  // σ-weighted fit lets the ancient window carry the uncertainty it has (hundreds of seconds)
-  // and the telescopic window the precision it has (seconds). The Espenak scoring is unchanged.
-  record_uncertainty_source: 'public/input/morrison-stephenson-2004-deltaT-uncertainty.json',
+  // THE REFEREE: the Addendum 2020 record (Morrison, Stephenson, Hohenkerk & Zawilski 2021, the same authors' revision
+  // of the 2016 analysis with new observations) as the IERS long-term series tabulates it — ΔT AND its standard error by
+  // year (scripts/import_addendum2020_deltaT.py). It replaced the 2016 spline weighted by Morrison & Stephenson 2004's
+  // σ at plan 69 F2's follow-up: the newer vintage, 2–3× tighter σ (170 s at 700 BC, 15 s over 1000–1600).
+  referee_source: 'public/input/morrison-2021-addendum-deltaT.json',
+  // the model's own telescopic-era residual class, added to the record's σ in quadrature (the decadal core signal the
+  // stack does not carry; doc 111 §1.66) — where the record's σ fall below it, this is the floor
+  model_floor_seconds: 10,
+  // The record's own precision (plan 69 D, 2026-12-15): the joint fit weights every sample by 1/σ(year)², σ the
+  // referee's own standard error (its σ column) with the model's telescopic-era residual class added in quadrature.
+  // A uniform fit judged any term with era curvature at the second level by a curve whose long-term shape is a
+  // parabola (a constant acceleration); the σ-weighted fit lets the ancient window carry the uncertainty it has
+  // (hundreds of seconds) and the telescopic window the precision it has (seconds). The Espenak scoring is unchanged.
   // The ancient-window guard of the USNO sweep, in σ units: a solution is eligible when its
   // reduced χ² over the whole window is at most this (the uniform fit's guard was 40 s of RMS —
   // a number in seconds that could not tell a 400-s collapse of the ancient window from a
@@ -438,44 +451,42 @@ function computeUsnoTargetOffset(usnoTargetLodS) {
   return { targetOffset, lodKinematic, h5At2000, sidDays2000 };
 }
 
-// ─── Stephenson polynomial evaluator (cubic spline over 54 segments) ───
-function loadStephenson() {
-  const p = path.join(ROOT, CONFIG.stephenson_source);
-  const raw = JSON.parse(fs.readFileSync(p, 'utf8'));
-  return raw.segments;
+// ─── The referee: the Addendum 2020 record as a [year, ΔT, σ] table (CONFIG.referee_source) ───
+let _referee = null;
+function loadReferee() {
+  if (!_referee) {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, CONFIG.referee_source), 'utf8'));
+    _referee = { rows: raw.rows, source: raw.source.citation + ' — ' + raw.source.series };
+  }
+  return _referee;
+}
+/** linear interpolation of a [year, …] table's column in year; NaN outside the table */
+function tableColumnAt(rows, year, col) {
+  if (year < rows[0][0] || year > rows[rows.length - 1][0]) return NaN;
+  let lo = 0, hi = rows.length - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (rows[mid][0] <= year) lo = mid; else hi = mid; }
+  const a = rows[lo], b = rows[hi];
+  if (b[0] === a[0]) return a[col];
+  return a[col] + (b[col] - a[col]) * (year - a[0]) / (b[0] - a[0]);
 }
 
-// ─── The record's standard error by epoch (Morrison & Stephenson 2004 Table 1, the cited input) ───
-// σ(year): linear between the table's rows, held at the first row before it and at the last row
-// after it, the model's telescopic-era residual class added in quadrature (the file states both).
+// ─── The record's standard error by epoch: the referee's own σ column, the model's telescopic-era floor in quadrature ───
 function loadRecordUncertainty() {
-  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, CONFIG.record_uncertainty_source), 'utf8'));
-  const rows = raw.sigmaSecondsByYear, floor = raw.modelFloorSeconds;
+  const t = loadReferee(), floor = CONFIG.model_floor_seconds;
   const sigmaAt = (year) => {
-    let s;
-    if (year <= rows[0][0]) s = rows[0][1];
-    else if (year >= rows[rows.length - 1][0]) s = rows[rows.length - 1][1];
-    else {
-      let i = 0;
-      while (rows[i + 1][0] < year) i++;
-      const [y0, s0] = rows[i], [y1, s1] = rows[i + 1];
-      s = s0 + (s1 - s0) * (year - y0) / (y1 - y0);
-    }
+    const y = Math.min(Math.max(year, t.rows[0][0]), t.rows[t.rows.length - 1][0]);
+    const s = tableColumnAt(t.rows, y, 2);
     return Math.sqrt(s * s + floor * floor);
   };
-  return { sigmaAt, floor, rows, source: raw.source };
+  return { sigmaAt, floor, rows: t.rows.map((r) => [r[0], r[2]]), source: t.source };
 }
 
-function stephensonDeltaT(year, segments) {
-  for (const s of segments) {
-    if (year >= s.y0 && year <= s.y1) {
-      const t = (year - s.y0) / (s.y1 - s.y0);
-      const a = s.a;
-      return a[0] + a[1] * t + a[2] * t * t + a[3] * t * t * t;
-    }
-  }
-  return NaN; // outside range
+/** the referee's ΔT at a year (NaN outside the record). @param {number} year @param {{rows: number[][]}} ref */
+function refereeDeltaT(year, ref) {
+  return tableColumnAt(ref.rows, year, 1);
 }
+// (the 2016 spline's evaluator left this fitter with its referee role; the 2016 segments stay a published curve for the
+//  L-5b diagnostics in tools/verify — eclipse-audit, lunar-alignment — never again the fit's referee)
 
 // ─── Framework model ΔT (pure-tidal via DT_CORRECTIONS_DISABLED) — the record's two ages ───
 // The record (Stephenson 2016, Espenak) is tabulated on the CIVIL calendar year — proleptic
@@ -510,7 +521,7 @@ function sampleResidual(segments) {
   const { year_start, year_end, step_yr } = CONFIG.fit_window;
   const years = [], stephenson = [], model = [], residual = [];
   for (let y = year_start; y <= year_end; y += step_yr) {
-    const dt_s = stephensonDeltaT(y, segments);
+    const dt_s = refereeDeltaT(y, segments);
     const dt_m = frameworkModelDeltaT(y, dt_s);
     if (!Number.isFinite(dt_s) || !Number.isFinite(dt_m)) continue;
     years.push(y);
@@ -875,11 +886,11 @@ function runSweepEpoch() {
     console.log('  ✗ REFUSING: DT_CORRECTIONS_DISABLED=1 not set.');
     return;
   }
-  const segments = loadStephenson();
+  const segments = loadReferee();
   const { year_start, year_end, step_yr } = CONFIG.fit_window;
   const years = [], baseModel = [], steph = [];
   for (let y = year_start; y <= year_end; y += step_yr) {
-    const s = stephensonDeltaT(y, segments);
+    const s = refereeDeltaT(y, segments);
     const m = frameworkModelDeltaT(y);
     if (!Number.isFinite(s) || !Number.isFinite(m)) continue;
     years.push(y); steph.push(s); baseModel.push(m);
@@ -970,7 +981,7 @@ function runSweepUsno() {
     process.exit(1);
   }
 
-  const segments = loadStephenson();
+  const segments = loadReferee();
   const { years, residual } = sampleResidual(segments);
   const { best, rows, espenakYears } = findJointOptimum(years, residual);
 
@@ -1023,7 +1034,7 @@ function main() {
   console.log('');
 
   // Sample residual
-  const segments = loadStephenson();
+  const segments = loadReferee();
   const { years, residual } = sampleResidual(segments);
   const rmsResidual = Math.sqrt(residual.reduce((a, r) => a + r * r, 0) / residual.length);
   console.log(`  Residual sampled: n=${residual.length} pts over years ${years[0]}..${years[years.length-1]} AD`);
@@ -1682,15 +1693,16 @@ function runJointMode() {
     console.log('  ✗ Run with DT_CORRECTIONS_DISABLED=1 (raw pure-tidal residual required).');
     process.exit(1);
   }
-  const segments = loadStephenson();
+  const segments = loadReferee();
   const { years, residual } = sampleResidual(segments);
-  // the record's precision per sample (plan 69 D): σ from the cited table + the model floor;
+  // the record's precision per sample (plan 69 D): σ from the referee's own column + the model floor;
   // the weights 1/σ normalised to a mean square of 1 (the closure row's dominance is relative)
   const unc = loadRecordUncertainty();
   const sigma = years.map((y) => unc.sigmaAt(y));
   const meanInvVar = sigma.reduce((a, s) => a + 1 / (s * s), 0) / sigma.length;
   const weights = sigma.map((s) => (1 / s) / Math.sqrt(meanInvVar));
-  console.log('══ JOINT MODE — 4 flags + Core-mantle swing, hard USNO closure, caps — σ-WEIGHTED (Morrison & Stephenson 2004) ══');
+  console.log('══ JOINT MODE — 4 flags + Core-mantle swing, hard USNO closure, caps — σ-WEIGHTED (the Addendum 2020 record, its own σ) ══');
+  console.log(`  REFEREE: ${CONFIG.referee_source} (Morrison, Stephenson, Hohenkerk & Zawilski 2021 as the IERS long-term series tabulates it)${GIA_RATE_OVERRIDE !== null ? `; GIA-only rate OVERRIDDEN to ${GIA_RATE_OVERRIDE} /yr — a scan point of the posterior fitter, not the shipped world` : ''}`);
   console.log(`  weights 1/σ(year): σ ${unc.sigmaAt(years[0]).toFixed(0)} s at ${years[0]}, ${unc.sigmaAt(0).toFixed(0)} s at 0, ${unc.sigmaAt(1000).toFixed(0)} s at 1000, ${unc.sigmaAt(1700).toFixed(1)} s at 1700, ${unc.sigmaAt(1900).toFixed(1)} s at 1900 (the model floor ${unc.floor} s in quadrature); guard χ²_red ≤ ${CONFIG.joint_guard_chi2_reduced}`);
   // Window read from CONFIG so DT_FIT_WINDOW overrides are reported honestly.
   // U+2212 minus preserved so the unset-override output stays byte-identical.
@@ -1764,6 +1776,13 @@ function runJointMode() {
             + (recordedBoundaryDistanceS < RECORDED_BOUNDARY_FLAG_S
               ? ` — WITHIN TEN TIMES THE LOOP'S TURN (${RECORDED_BOUNDARY_FLAG_S} s): a re-close may flip a digit`
               : ''));
+  // the machine-readable line the posterior fitter's profile scan parses (packages/fitting/src/gia-rate-posterior.cjs)
+  console.log('  JOINT-RESULT ' + JSON.stringify({
+    usno: best.usno, deltaTStart: rec.dts, rmsEsp: rec.rmsEsp, rmsFull: rec.rmsFull, chi2Red: rec.chi2Red,
+    n: years.length, guardMet: rows.some((r) => r.chi2Red <= CONFIG.joint_guard_chi2_reduced), floorS: unc.floor,
+    refereeRowsAboveFloor: unc.rows.filter(([y, s]) => y >= CONFIG.fit_window.year_start && y <= CONFIG.fit_window.year_end && s > unc.floor).length,
+    giaOnlyRateOverride: GIA_RATE_OVERRIDE,
+  }));
   console.log(`  closure Σ δLOD(2000) = ${(closure * 1000).toFixed(4)} ms `
             + `(target ${(computeUsnoTargetOffset(best.usno).targetOffset * 1000).toFixed(4)} — hard row, weight 1e10)`);
   console.log('  amplitudes:');
@@ -1783,11 +1802,11 @@ function runJointMode() {
   // Criteria live in doc 105 (the archived stack-flag-audit plan) Stage 2.
   if (process.env.DT_FIT_WINDOW) {
     const FULL_LO = -720, FULL_HI = 2017, FULL_STEP = 10;
-    const segsHo = loadStephenson();
+    const segsHo = loadReferee();
     const te = [];
     for (let y = FULL_LO; y <= FULL_HI; y += FULL_STEP) {
       if (y >= CONFIG.fit_window.year_start && y <= CONFIG.fit_window.year_end) continue;
-      const ds = stephensonDeltaT(y, segsHo);
+      const ds = refereeDeltaT(y, segsHo);
       const dm = frameworkModelDeltaT(y, ds);
       if (Number.isFinite(ds) && Number.isFinite(dm)) te.push({ y, r: ds - dm });
     }
@@ -1904,7 +1923,7 @@ function runJointMode() {
     espenak_rms_s: rec.rmsEsp,
     full_window_rms_s: rec.rmsFull,
     chi2_reduced: rec.chi2Red,
-    selected_by: `joint mode (--joint --write; flags + resonator, hard closure, caps; σ-weighted on ${CONFIG.record_uncertainty_source}, the guard χ²_red ≤ ${CONFIG.joint_guard_chi2_reduced})`,
+    selected_by: `joint mode (--joint --write; flags + resonator, hard closure, caps; σ-weighted on the referee's own σ, ${CONFIG.referee_source}, the model floor ${CONFIG.model_floor_seconds} s; the guard χ²_red ≤ ${CONFIG.joint_guard_chi2_reduced})`,
     weighting: { source: unc.source, model_floor_s: unc.floor, sigma_s_at: Object.fromEntries([-720, -500, 0, 500, 1000, 1500, 1700, 1900, 2000].map((y) => [String(y), Number(unc.sigmaAt(y).toFixed(2))])) },
   };
   fitJson.usno_anchor.usno_target_lod_s = best.usno;
@@ -1988,8 +2007,8 @@ function runJointMode() {
   const COMMON_INPUTS = [
     'packages/fitting/src/dt-corrections-fit.cjs',
     'tools/fit/dt-corrections-fit.js',
-    CONFIG.stephenson_source,
-    CONFIG.record_uncertainty_source,
+    CONFIG.referee_source,
+    'data/gia-rate-posterior.json',
     'public/input/climate-formula-coefficients.json',
     'data/astrogeo22-earth-moon.json',
     'tools/lib/deep-time.js',

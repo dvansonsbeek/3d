@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v30.0
-coefficients: sha256:78ce35d861963502
+modelVersion: v31.0
+coefficients: sha256:18640da500c4cd3c
 status: current
 ---
 
@@ -20,12 +20,12 @@ response to the ice history, the swing
 was re-measured component by component through the joint fitter
 (`DT_RESONATOR_COMPONENTS`, Espenak / full-window RMS on the fitter's full
 window, recorded by the withheld-era ladder's `full_window_swings`): the two
-impulse kicks only — the shipped set — <!--v:dtStackFullWindowEspenakRmsKicksOnlySeconds-->12.37<!--/v--> / <!--v:dtStackFullWindowRmsKicksOnlySeconds-->607.41<!--/v--> s ·
-all three components <!--v:dtStackFullWindowEspenakRmsAllThreeSeconds-->13.28<!--/v--> / <!--v:dtStackFullWindowRmsAllThreeSeconds-->538.43<!--/v--> s (the tone column
+impulse kicks only — the shipped set — <!--v:dtStackFullWindowEspenakRmsKicksOnlySeconds-->11.27<!--/v--> / <!--v:dtStackFullWindowRmsKicksOnlySeconds-->45.59<!--/v--> s ·
+all three components <!--v:dtStackFullWindowEspenakRmsAllThreeSeconds-->12.22<!--/v--> / <!--v:dtStackFullWindowRmsAllThreeSeconds-->30.23<!--/v--> s (the tone column
 fitted jointly, the fitter's composite selection — the best Espenak-era RMS
 subject to a full-window RMS under 40 s — spends the record for the modern
-era: within 0.1 s on the Espenak era, worse on the full window) · no swing <!--v:dtStackFullWindowEspenakRmsNoSwingSeconds-->15.86<!--/v--> / <!--v:dtStackFullWindowRmsNoSwingSeconds-->844.05<!--/v--> s ·
-tone only <!--v:dtStackFullWindowEspenakRmsToneOnlySeconds-->19.43<!--/v--> / <!--v:dtStackFullWindowRmsToneOnlySeconds-->836.73<!--/v--> s. The episode is load-bearing, as
+era: within 0.1 s on the Espenak era, worse on the full window) · no swing <!--v:dtStackFullWindowEspenakRmsNoSwingSeconds-->11.78<!--/v--> / <!--v:dtStackFullWindowRmsNoSwingSeconds-->95.79<!--/v--> s ·
+tone only <!--v:dtStackFullWindowEspenakRmsToneOnlySeconds-->12.21<!--/v--> / <!--v:dtStackFullWindowRmsToneOnlySeconds-->81.60<!--/v--> s. The episode is load-bearing, as
 much as Bond — but only as the impulse-driven damped oscillation (the two
 kicks at −1600 / +1600 through the T₀/Q response). The continuous drive
 tone at the bond−hallstatt difference frequency — the "resonance with the
@@ -193,11 +193,11 @@ Two structurally different models independently select **T₀ ≈ 3.8–3.9 kyr*
 The production episode, as shipped by `tools/fit/dt-corrections-fit.js --joint --write` (constants in `data/core-mantle-resonator-stage1.json` — read directly by `tools/lib/deep-time.js` and, via the generated constants module, `src/script.js`; the website consumes the same block through the published `@essrt/physics` package (`FITTED_COEFFICIENTS.DT_RESONATOR`) since the Phase-14 split):
 
 - **Eigenperiod** T₀ = <!--v:resonatorTZeroYr-->3,916<!--/v--> yr (`T0_yr` in the fit file; the bare axiMC eigenmode is core-material physics — recorded caveat), **Q = <!--v:resonatorQ-->1.8<!--/v-->**.
-- **Impulse-consistent 2-kick episode**: kicks are sin-only (displacement-continuous — ΔT is accumulated angle and must not step; the impulses live in the slope). Excitation at **−1600**, termination at **+1600**; the shipped amplitudes are **sin <!--v:resonatorKickOneSeconds-->773.34<!--/v--> s / sin <!--v:resonatorKickTwoSeconds-->179.32<!--/v--> s** (`DT_RESONATOR.kick_coefficients_s`). The kick epochs are CONVENTION, not data-dated: the record starts at −720 with the swing already at full amplitude (so excitation genuinely predates −720), and the stability box t₁ ∈ [−2350, −750] is flat (the record: `data/core-mantle-resonator-stage3-stability.json` — the coordinate refinement, the ridge map with its 2 % box and the era jackknife, the artifact behind this sentence). A core-flow reorganization of the size the excitation kick implies within <100 yr is documented physics (Dumberry & Finlay-class events).
+- **Impulse-consistent 2-kick episode**: kicks are sin-only (displacement-continuous — ΔT is accumulated angle and must not step; the impulses live in the slope). Excitation at **−1600**, termination at **+1600**; the shipped amplitudes are **sin <!--v:resonatorKickOneSeconds-->309.82<!--/v--> s / sin <!--v:resonatorKickTwoSeconds-->177.28<!--/v--> s** (`DT_RESONATOR.kick_coefficients_s`). The kick epochs are CONVENTION, not data-dated: the record starts at −720 with the swing already at full amplitude (so excitation genuinely predates −720), and the stability box t₁ ∈ [−2350, −750] is flat (the record: `data/core-mantle-resonator-stage3-stability.json` — the coordinate refinement, the ridge map with its 2 % box and the era jackknife, the artifact behind this sentence). A core-flow reorganization of the size the excitation kick implies within <100 yr is documented physics (Dumberry & Finlay-class events).
 - **Drive tone** at the bond−hallstatt difference frequency 3,695 yr, phase LOCKED to the quadratic-mixing prediction φ_bond − φ_hallstatt — **shipped at amplitude 0** (the artifact's `amp_s: 0`, RETIRED: it bought nothing, §6); the switch-on compensation (its displacement at the excitation epoch cancelled by an eigenmode transient) is the recorded design.
 - **Joint fit design**: 4 flags + resonator in ONE equality-constrained solve; the USNO J2000 solar-day closure is a hard anchor row; amplitude caps are FIXED convention constants (never derived from the mutable fit JSON — the cap-creep lesson); resonator phases enter as locked unit shapes (free phases balloon under the cap cascade); composite selection = best Espenak RMS subject to full-window Stephenson RMS ≤ 40 s.
-- **Shipped anchors** (move atomically with the coefficients): USNO <!--v:usnoLodJ2000-->86,400.0015<!--/v--> s / deltaTStart <!--v:deltaTStart-->55.89<!--/v--> s (doc 99 § "The J2000 day basis").
-- **Termination-kick interpretation**: in the joint world the explicit counter-kick is negligible (<!--v:resonatorKickTwoSeconds-->179.32<!--/v--> s against the <!--v:resonatorKickOneSeconds-->773.34<!--/v-->-s excitation) — the medieval shutdown is carried by damping plus flag interference, with the counter-kick as a residual trim. The excitation inversion's push–pull structure survives as the physical reading; the counter-kick's smallness is the joint-fit's restatement of it.
+- **Shipped anchors** (move atomically with the coefficients): USNO <!--v:usnoLodJ2000-->86,400.0017<!--/v--> s / deltaTStart <!--v:deltaTStart-->58.02<!--/v--> s (doc 99 § "The J2000 day basis").
+- **Termination-kick interpretation**: in the joint world the explicit counter-kick is negligible (<!--v:resonatorKickTwoSeconds-->177.28<!--/v--> s against the <!--v:resonatorKickOneSeconds-->309.82<!--/v-->-s excitation) — the medieval shutdown is carried by damping plus flag interference, with the counter-kick as a residual trim. The excitation inversion's push–pull structure survives as the physical reading; the counter-kick's smallness is the joint-fit's restatement of it.
 - **Post-ship validation**: `tools/fit/validate-resonator.js` ALL PASS (ΔT(J2000) = 0, pure LOD untouched, deep time bit-identical ±200 Myr); the L-5b §12–§17 diagnostics in the joint world confirm closure on every axis — anchor drift 6.7 μs/day (was ~730–750), rate-equivalent 0.010 ms/cy (was the ~0.5 ms/cy channel), bump-symmetry structure gone, residual at the Stephenson-fit noise floor (2 s excess).
 
 ### Tested and rejected external drivers

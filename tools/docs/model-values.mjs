@@ -1531,6 +1531,8 @@ export const VALUES = {
     const scanReach = () => alignment() + a26.regional + a26.dtRegional;
     const gia = () => dtl().alphaGia;
     const lp = () => phys.DEFAULT_CONSTANTS.giaLoadPhysics;
+    let _giaPost = null;
+    const giaPost = () => (_giaPost ??= rd('data/gia-rate-posterior.json'));   // the eclipse-constrained GIA-only rate's record (plan 69 F2's follow-up)
     const alpha0 = astro.physicalConstants.earthMoiFactorJ2000;
     const dayMsPerRel = () => 86400e3 * gia().alphaPerDeltaJ2Rel / alpha0;   // ms of day per unit of δJ₂/J₂₀
     return {
@@ -1545,7 +1547,15 @@ export const VALUES = {
       giaMetresPerPermil:     { get: () => gia().solved.metresPerPermil, render: (v) => Number(v).toFixed(1), unit: 'm/‰', note: 'the sea-level stack on LR04 over 0–800 ka — the record\'s own line (plan 26 measured ~67), fitted at construction' },
       giaHolocenePlateauKyr:  { get: () => lp().loadResponse.holoceneLoadPlateauStartKyr, render: (v) => String(v), unit: 'ka', note: 'the ice load held from this age to J2000 — Lambeck et al. 2014 (≤ 1 m since 4.2 ka)' },
       giaGlacialPeakInputPct: { get: () => lp().referees.glacialPeakAmplitudeRel * 100, render: (v) => Number(v).toFixed(2), unit: '%', note: 'δJ₂/J₂ at the glacial maxima relative to present — Farhat 2022, the amplitude the slow mode is solved on (band −0.30 … −0.11 %)' },
-      giaOnlyJ2RateInputPerYr: { get: () => lp().referees.giaOnlyJ2RateJ2000PerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the GIA-only present J̇₂ the slow mode is solved on — the middle of Mitrovica 2015 … Ghelichkhan 2020 (band −3.4 … −5.5 × 10⁻¹¹)' },
+      giaOnlyJ2RateInputPerYr: { get: () => giaPost().shipped.giaOnlyJ2RateJ2000PerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the GIA-only present J̇₂ the slow mode is solved on — the POSTERIOR of the satellite-minus-melt prior and the eclipse record\'s profile likelihood (data/gia-rate-posterior.json; the ONE eclipse-constrained input, declared)' },
+      giaOnlyJ2RatePriorPerYr: { get: () => lp().referees.giaOnlyJ2RatePriorPerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the prior: Kiani Shahvandi 2024\'s independent satellite-minus-melt GIA measure through the degree-2 identity (the band\'s middle)' },
+      giaOnlyJ2RatePriorSigmaPerYr: { get: () => lp().referees.giaOnlyJ2RatePriorSigmaPerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the prior\'s standard error (±0.10 ms/cy through the identity)' },
+      giaOnlyJ2RateLikelihoodPerYr: { get: () => giaPost().likelihood.meanPerYr, render: (v) => fmtSci(v, 3), unit: '/yr', note: 'the eclipse record\'s own reading: the minimum of the ΔT fit\'s profile χ² over the rate (the Addendum 2020 referee)' },
+      giaOnlyJ2RateLikelihoodSigmaPerYr: { get: () => giaPost().likelihood.sigmaPerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the record\'s resolving power on the rate (Δχ² = 1 over the referee rows above the model floor)' },
+      giaOnlyJ2RatePosteriorSigmaPerYr: { get: () => giaPost().posterior.sigmaPerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the posterior\'s standard error' },
+      giaOnlyJ2RatePriorPullSigma: { get: () => giaPost().posterior.priorPullSigma, render: (v) => Number(v).toFixed(2), unit: 'σ', note: 'how far the record\'s reading sits from the prior, in the prior\'s σ' },
+      giaRateBlindChi2Red: { get: () => giaPost().blindAtPrior.chi2Red, render: (v) => Number(v).toFixed(1), note: 'the BLIND reading: the ΔT fit\'s χ²_red with the GIA-only rate at the prior\'s mean — the record\'s verdict on the literature-valued budget (the guard is 2)' },
+      giaRateFitChi2Red: { get: () => giaPost().atShipped.chi2Red, render: (v) => Number(v).toFixed(2), note: 'the ΔT fit\'s χ²_red at the shipped posterior against the Addendum 2020 record' },
       giaJ2RateJ2000PerYr:    { get: () => gia().budget.j2RateJ2000PerYr, render: (v) => fmtSci(v, 2), unit: '/yr', note: 'the channel\'s own J̇₂ at J2000 — the record\'s side (the plateau): the solved viscous rate, a prediction against the observed satellite rate' },
       giaLastInterglacialPct: { get: () => gia().readings.lastInterglacialRel * 100, render: (v) => Number(v).toFixed(3), unit: '%', note: 'δJ₂/J₂ at the last interglacial (123 ka) relative to present — against Farhat 2022\'s +0.10 %: the RECORDED FINDING (the form under-reads the Eemian, ~0.35×)' },
       giaMean3MyrPct:         { get: () => gia().readings.mean3MyrRel * 100, render: (v) => Number(v).toFixed(4), unit: '%', note: 'the mean δJ₂/J₂ over the last 3 Myr — inside Farhat 2022\'s [−0.031, −0.055] %, Lourens 2001\'s sign' },

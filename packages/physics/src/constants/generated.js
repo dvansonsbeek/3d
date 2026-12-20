@@ -38,11 +38,11 @@
  * carry it so a counterfactual is reproducible (§2d).
  * @type {string}
  */
-export const CONSTANTS_HASH = "6238547a02e3503a";
+export const CONSTANTS_HASH = "cb15f51d784410aa";
 
 /** @type {Readonly<Record<string, unknown>>} */
 export const DEFAULT_CONSTANTS = Object.freeze({
-  hash: "6238547a02e3503a",
+  hash: "cb15f51d784410aa",
   additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": 90465,
@@ -180,7 +180,8 @@ export const DEFAULT_CONSTANTS = Object.freeze({
         -0.003,
         -0.0011
       ],
-      "giaOnlyJ2RateJ2000PerYr": -4.5e-11,
+      "giaOnlyJ2RatePriorPerYr": -4.5e-11,
+      "giaOnlyJ2RatePriorSigmaPerYr": 5.7e-12,
       "giaOnlyJ2RateJ2000PerYrBand": [
         -5.5e-11,
         -3.4e-11

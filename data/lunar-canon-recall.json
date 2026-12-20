@@ -9,68 +9,68 @@
   "canonEvents": 12064,
   "modelEvents": 12079,
   "matched": 12001,
-  "matchedTight": 7979,
+  "matchedTight": 11137,
   "typeMismatch": 55,
   "modelOnly": 23,
   "nasaOnly": 8,
   "recallPercent": 99.93,
-  "tightRecallPercent": 66.14,
+  "tightRecallPercent": 92.32,
   "typeAccuracyPercent": 99.54,
   "byEra": {
     "-2000..-1501": {
       "n": 1218,
-      "signedMedianMinutes": -81.73
+      "signedMedianMinutes": -20.56
     },
     "-1500..-1001": {
       "n": 1210,
-      "signedMedianMinutes": -41.44
+      "signedMedianMinutes": -0.5
     },
     "-1000..-501": {
       "n": 1198,
-      "signedMedianMinutes": -26.51
+      "signedMedianMinutes": -2.44
     },
     "-500..-1": {
       "n": 1189,
-      "signedMedianMinutes": -12.85
+      "signedMedianMinutes": 0.21
     },
     "0..499": {
       "n": 1189,
-      "signedMedianMinutes": -12.53
+      "signedMedianMinutes": -3.38
     },
     "500..999": {
       "n": 1205,
-      "signedMedianMinutes": -4.56
+      "signedMedianMinutes": -1.38
     },
     "1000..1499": {
       "n": 1217,
-      "signedMedianMinutes": 0.39
+      "signedMedianMinutes": 1.47
     },
     "1500..1999": {
       "n": 1215,
-      "signedMedianMinutes": -1.51
+      "signedMedianMinutes": -1.59
     },
     "2000..2499": {
       "n": 1208,
-      "signedMedianMinutes": -5.95
+      "signedMedianMinutes": -5.45
     },
     "2500..2999": {
       "n": 1204,
-      "signedMedianMinutes": 1.18
+      "signedMedianMinutes": 2.89
     },
     "3000..3499": {
       "n": 3,
-      "signedMedianMinutes": 11.5
+      "signedMedianMinutes": 14.38
     }
   },
   "formula": {
     "events": 12079,
     "matched": 12001,
-    "matchedTight": 7979,
+    "matchedTight": 11137,
     "typeMismatch": 55,
     "modelOnly": 23,
     "nasaOnly": 8,
     "recallPercent": 99.93,
-    "tightRecallPercent": 66.14,
+    "tightRecallPercent": 92.32,
     "typeAccuracyPercent": 99.54,
     "vsFinder": {
       "matched": 12079,
@@ -84,13 +84,13 @@
   "inputs": {
     "generator": "node tools/verify/lunar-canon-recall.js --write",
     "files": {
-      "data/core-mantle-resonator-stage1.json": "sha256-content:6afba78fe94394d7bc5239b420bf5aa79859bf903830a27b82cde3f9c2dce627",
-      "data/deltaT-4flag-fit.json": "sha256-content:d50774bc17ffa9d3a8ed57977d8d8dca2d8c4a575460215d8b927d934b21d3ce",
-      "data/ice-threshold-fit.json": "sha256-content:0f5bbbcbcfcaaaa64657b527fb1e30e5e66273bc48a141963ba93dd73ad39267",
+      "data/core-mantle-resonator-stage1.json": "sha256-content:752e289131a2a40c5421474e66112218aa739c6523d2770190747d1176920306",
+      "data/deltaT-4flag-fit.json": "sha256-content:5f78537666ebb9dfa9ccaa28e54b7dd5b3ccf660e925e2214e972397da9a3e34",
+      "data/ice-threshold-fit.json": "sha256-content:056aa80c3fcf83ac5c8d6efb2038589110cc3f9139683bf2f5eb9e0856cacbfc",
       "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
       "packages/physics/src/chain-cycles/index.cjs": "sha256-tokens:be6f1ddec40154c86c1e8f2f71b9462a927b992e3cb60a214511f5ffd8d709ea",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:64161660cc99001cf75622ec5d7954353277681f4ab716378d4775368e49d334",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:86a097a14cee810e08441fea7619b4752c1b3c61e9d50d9f3313a8a31fca4dd9",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
@@ -133,7 +133,7 @@
       "packages/physics/src/phase/deep-calendar.cjs": "sha256-tokens:4bc28e3ea899ec4f70f568db3ebd167697b795b9740db3e2fb767d1b87f03259",
       "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
       "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
-      "public/input/gia-load-physics.json": "sha256-content:e4dabeb63baf20f3059e1dd97fc71c891823a3c7bea195da408915491661a60b",
+      "public/input/gia-load-physics.json": "sha256-content:a754c664fdd14fcd8a723d9d3147a10a4a9d9dce2fceb694a0a520db7e980100",
       "public/input/lunar-eclipses-nasa.json": "sha256-content:3a734f6e8f06628f2135f09160c0a2a2ea6441528815ccbed048a61e0118b986",
       "tools/verify/lunar-canon-recall.js": "sha256-tokens:ea1593821faa1fec2968a992e40e856dc6cca34f8633db87f74bb77c2e76e7ac"
     }
