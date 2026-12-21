@@ -3890,6 +3890,44 @@ export const VALUES = {
       },
       tidalLockKm: { get: () => dtl().dayLengthLaw.lockDistanceMetres() / 1000, render: (v) => thousands(Math.round(v)), unit: 'km' },
       tidalLockRE: { get: () => dtl().dayLengthLaw.lockDistanceMetres() / 1000 / astro.physicalConstants.earthParallaxRadiusKm, render: (v) => Number(v).toFixed(1), unit: 'R_E' },
+      // The cited solution's OWN day column against the day-length law on the same distance (Farhat et al. 2022's
+      // lodHours — a CROSS-CHECK, never an input; the law reads the distance and the mean obliquity, not the day).
+      // delta = the law's day MINUS the cited column, hours, over every row of the artifact (the embed carries no
+      // day column, so the artifact is read here). The rows younger than `insideFromMa` differ by the J2000 anchor
+      // alone: the cited column reads 23.999996 h at age 0 (14 ms short of the SI day the law is anchored on) and
+      // its own interval there is narrower than that.
+      ...(() => {
+        const cmp = (() => { /** @type {any} */ let m; return () => {
+          if (!m) {
+            const c = rd('data/astrogeo22-earth-moon.json').columns;
+            const d = dtl();
+            const oursAt = (/** @type {number} */ age) => d.meanLodSecondsAtAge(age) / 3600;
+            const at = (/** @type {number} */ age) => { const i = c.ageMa.indexOf(age); return i < 0 ? null : oursAt(age) - c.lodHours[i]; };
+            let maxAbs = 0, maxAge = null, sum2 = 0, n = 0, lastOutside = -1;
+            for (let i = 0; i < c.ageMa.length; i++) {
+              const ours = oursAt(c.ageMa[i]);
+              const delta = ours - c.lodHours[i];
+              sum2 += delta * delta; n++;
+              if (Math.abs(delta) > maxAbs) { maxAbs = Math.abs(delta); maxAge = c.ageMa[i]; }
+              const lo = Math.min(c.lodMinHours[i], c.lodMaxHours[i]), hi = Math.max(c.lodMinHours[i], c.lodMaxHours[i]);
+              if (!(ours >= lo && ours <= hi)) lastOutside = c.ageMa[i];
+            }
+            const edge = c.ageMa.length - 1;
+            m = { at, maxAbs, maxAge, rms: Math.sqrt(sum2 / n), insideFromMa: lastOutside + 1, edgeTheirs: c.lodHours[edge], edgeDelta: at(c.ageMa[edge]) };
+          }
+          return m;
+        }; })();
+        return {
+          farhatLodAtEdgeHr: { get: () => cmp().edgeTheirs, render: (v) => Number(v).toFixed(2), unit: 'h', note: 'the cited solution\'s own day at the end of its history (Farhat et al. 2022, the lodHours column\'s last row)' },
+          farhatLodDeltaAt100MaHr: { get: () => cmp().at(100), render: (v) => fmtSignedPct(v, 3), unit: 'h', note: 'the day-length law on the cited distance minus the cited solution\'s own day, at 100 Ma' },
+          farhatLodDeltaAt2460MaHr: { get: () => cmp().at(2460), render: (v) => fmtSignedPct(v, 3), unit: 'h', note: 'the day-length law on the cited distance minus the cited solution\'s own day, at 2.46 Ga' },
+          farhatLodDeltaAtEdgeHr: { get: () => cmp().edgeDelta, render: (v) => fmtSignedPct(v, 3), unit: 'h', note: 'the day-length law on the cited distance minus the cited solution\'s own day at the end of the history — the solar tide\'s vertical transfer in the law against the solution\'s own ocean model' },
+          farhatLodDeltaMaxAbsHr: { get: () => cmp().maxAbs, render: (v) => Number(v).toFixed(3), unit: 'h', note: 'the largest |delta| over every row of the cited history' },
+          farhatLodDeltaMaxAbsAgeMa: { get: () => cmp().maxAge, render: (v) => thousands(v), unit: 'Ma', note: 'the age of the largest |delta|' },
+          farhatLodDeltaRmsHr: { get: () => cmp().rms, render: (v) => Number(v).toFixed(3), unit: 'h', note: 'the rms delta over every row of the cited history' },
+          farhatLodInsideIntervalFromMa: { get: () => cmp().insideFromMa, render: (v) => String(v), unit: 'Ma', note: 'from this age to the edge every row of the law\'s day lies inside the cited solution\'s own uncertainty interval; the younger rows differ by the J2000 anchor alone' },
+        };
+      })(),
     };
     for (const [key, tOf] of Object.entries(epochs)) {
       out[`lodAt${key}Hr`] = { get: () => dtl().meanLodSecondsAtAge(tOf()) / 3600, render: (v) => Number(v).toFixed(2), unit: 'hr' };
