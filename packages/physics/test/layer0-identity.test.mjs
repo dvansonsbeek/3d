@@ -37,7 +37,9 @@ const DT = require(`${TOOLS_LIB}deep-time.js`);
 // lattice table) is a Phase C change and is deliberately not applied: this
 // test proves the port is faithful to today's behaviour, today's α convention
 // included.
-const L0 = createEpochPrimitives({ params: DT.EPOCH_PARAMS, alphaAtAgeMa: DT.earthMoiFactorAtAge, moonDistanceMetresAtAge: DT.meanMoonDistanceMetresAtAge, meanObliquityCosRatioAtAge: DT.precessionObliquityFactorAtAge, lunarRegimeFactorAtAge: DT.meanLunarRegimeFactorAtAge, lodSecondsAtAge: DT.dayLengthLaw.lodSecondsAtAge });
+// The layer carries no formula of date — the day and both years arrive by injection (ONE home each); the rows
+// below read the layer's YEAR axis against the chain's AGE axis through the one tMa() conversion.
+const L0 = createEpochPrimitives({ params: DT.EPOCH_PARAMS, moonDistanceMetresAtAge: DT.meanMoonDistanceMetresAtAge, lodSecondsAtAge: DT.dayLengthLaw.lodSecondsAtAge, siderealYearSecondsAtAge: DT.meanSiderealYearSecondsAtAge, tropicalYearSecondsAtAge: DT.meanTropicalYearSecondsAtAge });
 
 const AGES_MA = [-500, -100, -5, -1, -0.3025, 0, 0.3025, 1, 5, 100, 380, 500];
 

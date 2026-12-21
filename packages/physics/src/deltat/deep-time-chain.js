@@ -461,7 +461,9 @@ export function createDeepTimeChain(deps) {
   });
 
   // ── Layer 0 primitives ────────────────────────────────────────────────────
-  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, alphaAtAgeMa: earthMoiFactorAtAge, moonDistanceMetresAtAge: recession.distanceMetresAtAge, meanObliquityCosRatioAtAge: meanObliquity.cosRatioAtAge, /** the day of date — the one-home law (plan 71 B) */ lodSecondsAtAge: dayLengthLaw.lodSecondsAtAge, /** The Laplace-plane regime factor R(t) of the lunar torque term — the coupled spin–orbit precession inside the Laplace radius, 1 at J2000 (ONE home earth/laplace-plane). */ lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa) });
+  // The epoch layer carries no formula of date: the day is the day-length law (plan 71 B), the sidereal and
+  // tropical years are this chain's own deepLod functions (ONE home deltat/deep-time.cjs; plan 71's rider).
+  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, moonDistanceMetresAtAge: recession.distanceMetresAtAge, lodSecondsAtAge: dayLengthLaw.lodSecondsAtAge, siderealYearSecondsAtAge: deepLod.siderealYearSecondsAtAge, tropicalYearSecondsAtAge: deepLod.tropicalYearSecondsAtAge });
 
   // ── The ONE deep e and the lunar month chain ──────────────────────────────
   const deepEcc = createDeepEccChannel(deps.deepModes);

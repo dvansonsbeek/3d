@@ -17,16 +17,17 @@
  * identity gate pins that conclusion with harvested non-round-tripping t
  * values, so a future chain steep enough to break it fails loudly.
  *
- * ── α IS INJECTED, AND THAT IS R2 ─────────────────────────────────────────
- * `alphaAtAgeMa` is a parameter, not an import. The Earth moment-of-inertia
- * factor rides on the climate L1 series, so hard-wiring it would drag the
- * climate formula into Layer 0 — and a table built on α must hold α at its
- * J2000 reference, or the table defines itself in terms of its own output.
- * The browser gets this right today
- * only by accident (a TDZ throw during table build); Node integrates the live
- * α(t) and lands 141.6 d away at cycle 0. Making α an argument turns that
- * accident into a decision the caller states out loud. R2 itself is a Phase C
- * change — nothing here applies it.
+ * ── THE LAWS ARE INJECTED, ONE HOME EACH ──────────────────────────────────
+ * This layer carries NO formula of date: the day is the day-length law
+ * (earth/day-length-law, plan 71 B) and the sidereal and tropical years are
+ * the deep-time chain's own (deltat/deep-time.cjs — the mass-loss law and the
+ * composed precession rate), all three arriving as functions of age. The two
+ * year laws were written here a second time until plan 71's rider collapsed
+ * them (the layer0 identity gate had held the twins bit-identical); the gate
+ * now reads this layer's year axis against the chain's age axis. The Earth
+ * moment-of-inertia factor α(t) enters the day inside the law, never here —
+ * a table built on α must hold α at its J2000 reference, or it defines itself
+ * in terms of its own output (R2, a Phase C change nothing here applies).
  */
 
 /**
@@ -58,25 +59,27 @@
  */
 
 /**
- * @param {{params: EpochParams, alphaAtAgeMa: (tMa: number) => number,
+ * @param {{params: EpochParams,
  *   moonDistanceMetresAtAge: (tMa: number) => number|null,
- *   meanObliquityCosRatioAtAge?: (tMa: number) => number|null,
- *   lunarRegimeFactorAtAge?: (tMa: number) => number|null,
- *   lodSecondsAtAge: (tMa: number) => number|null}} deps —
+ *   lodSecondsAtAge: (tMa: number) => number|null,
+ *   siderealYearSecondsAtAge: (tMa: number) => number,
+ *   tropicalYearSecondsAtAge: (tMa: number) => number}} deps —
  *   moonDistanceMetresAtAge is the engine's cited distance history
  *   (deltat/moon-distance-history: Farhat et al. 2022 as a shape on the
  *   J2000 anchor — the cited input);
- *   meanObliquityCosRatioAtAge the cited mean obliquity's cos ε̄(t)/cos ε̄(0)
- *   (earth/mean-obliquity-history) — OPTIONAL, absent → 1;
- *   lunarRegimeFactorAtAge the Laplace-plane regime factor R(t) on the
- *   composed law's lunar term (earth/laplace-plane) — OPTIONAL, absent → 1;
  *   lodSecondsAtAge the day of date — the one-home law (earth/day-length-law,
- *   plan 71 B), REQUIRED: this layer carries no second formula for the day.
+ *   plan 71 B), REQUIRED;
+ *   siderealYearSecondsAtAge the sidereal year of date — the solar-mass-loss
+ *   law, ONE home deltat/deep-time.cjs, REQUIRED;
+ *   tropicalYearSecondsAtAge the tropical year of date — the sidereal year
+ *   less one equinox turn per the composed precession period on the RATE of
+ *   date, ONE home deltat/deep-time.cjs, REQUIRED.
+ *   This layer carries no second formula for any of the three.
  * @returns {EpochPrimitives}
  */
-export const createEpochPrimitives = ({ params: p, alphaAtAgeMa: _alphaAtAgeMa, moonDistanceMetresAtAge, meanObliquityCosRatioAtAge, lunarRegimeFactorAtAge, lodSecondsAtAge }) => {
-  // α of date is carried by the injected day's law (it enters the day there, nowhere else in this layer)
+export const createEpochPrimitives = ({ params: p, moonDistanceMetresAtAge, lodSecondsAtAge, siderealYearSecondsAtAge, tropicalYearSecondsAtAge }) => {
   if (typeof lodSecondsAtAge !== 'function') throw new Error('layer0: the day of date must be injected (earth/day-length-law through the chain, ONE home) — the epoch layer carries no second formula');
+  if (typeof siderealYearSecondsAtAge !== 'function' || typeof tropicalYearSecondsAtAge !== 'function') throw new Error('layer0: the sidereal and tropical years of date must be injected (deltat/deep-time.cjs through the chain, ONE home) — the epoch layer carries no second formula');
   /**
    * Years before the epoch, in Ma. The ONE place this conversion lives.
    * @param {number} year
@@ -92,22 +95,6 @@ export const createEpochPrimitives = ({ params: p, alphaAtAgeMa: _alphaAtAgeMa, 
   const moonDistanceMetresCore = (t) => moonDistanceMetresAtAge(t);
 
   /**
-   * cos ε̄(t)/cos ε̄(0) of the cited mean obliquity — the precession RATE's
-   * factor on the constant; 1 when no history is injected.
-   * @param {number} t age in Ma
-   * @returns {number|null}
-   */
-  const meanObliquityCosRatioCore = (t) => (meanObliquityCosRatioAtAge ? meanObliquityCosRatioAtAge(t) : 1);
-
-  /**
-   * R(t), the Laplace-plane regime factor on the composed law's lunar term;
-   * 1 when no regime is injected (the product by 1 is exact).
-   * @param {number} t age in Ma
-   * @returns {number|null}
-   */
-  const lunarRegimeFactorCore = (t) => (lunarRegimeFactorAtAge ? lunarRegimeFactorAtAge(t) : 1);
-
-  /**
    * Length of day of date — THE one-home law (earth/day-length-law, plan 71 B):
    * the Earth–Moon system's vertical angular momentum conserved up to the solar
    * tide's transfer, the Moon's recession taking the orbit's share and the spin
@@ -118,53 +105,25 @@ export const createEpochPrimitives = ({ params: p, alphaAtAgeMa: _alphaAtAgeMa, 
   const lodSecondsCore = (t) => lodSecondsAtAge(t);
 
   /**
-   * Sidereal year. Driver 2 alone — solar mass loss via Kepler, `dT/T = -2 dM/M`
-   * under the adiabatic `a*M = const` coupling. Carries NO alpha and NO LOD,
-   * which is why attempt 1 used it as the clean probe for the mass-loss
-   * amplitude (measured 0.9964, i.e. 1.00).
+   * Sidereal year of date — Driver 2 alone, the solar-mass-loss law (Kepler
+   * under the adiabatic a·M = const coupling, T ∝ M⁻²). ONE home
+   * deltat/deep-time.cjs siderealYearSecondsAtAge, injected by the chain.
    * @param {number} t age in Ma
    * @returns {number} seconds
    */
-  const siderealYearSecondsCore = (t) => {
-    if (t === 0) return p.siderealYearJ2000Seconds;
-    // Exact Kepler product form (T ∝ M⁻² under a·M = const, a(t) = a₀·(1−Δm))
-    // — the same Driver-2 law as the planet chains and deltat/deep-time.cjs.
-    // MUST stay the bit-exact twin of siderealYearSecondsAtAge there (the
-    // transparency gate holds the pair at 84/84 round-trip).
-    const dm = p.solarMassLossFracPerYear * t * 1e6;
-    return p.siderealYearJ2000Seconds * (1 - dm) * (1 - dm);
-  };
+  const siderealYearSecondsCore = (t) => siderealYearSecondsAtAge(t);
 
   /**
    * Tropical year of date — the sidereal year less the equinox's own motion
-   * over one year: one turn per the composed lunisolar precession period
-   * T_p(t), i.e. 1/T_trop = 1/T_sid + ψ̇(t)/(1,296,000″ · Julian-year s) with
-   * ψ̇(t) the RATE of date, spelled as (LOD₀/LOD(t))·p₀·[f_S + (1 − f_S)(a₀/a_M)³·R(t)]
-   * × cos ε̄(t)/cos ε̄(0) — the cited mean obliquity's factor and the lunar
-   * term's Laplace-plane regime factor (both injected, 1 when absent). (The
-   * retired calendar convention, doc 109 §23, read 0.086 % slow
-   * on the equinox term — 1.0 s of year at J2000.) The
-   * SAME operations as deltat/deep-time.cjs tropicalYearSecondsFromLod (the
-   * layer0 gate holds the twins bit-identical). Past the tidal chain's
-   * domain the J2000 rate stands in.
-   * (The former anomalistic identity T_sid·(H − 13)/(H − 16) left with it:
-   * the model publishes the anomalistic year of date inside the one-family
-   * window only, from the series' own apsidal rate.)
+   * over one year, one turn per the composed lunisolar precession period on
+   * the RATE of date. ONE home deltat/deep-time.cjs tropicalYearSecondsAtAge,
+   * injected by the chain. (The former anomalistic identity
+   * T_sid·(H − 13)/(H − 16) is retired, doc 109 §23: the model publishes the
+   * anomalistic year of date inside the one-family window only.)
    * @param {number} t age in Ma
    * @returns {number} seconds
    */
-  const tropicalYearSecondsCore = (t) => {
-    const sid = siderealYearSecondsCore(t);
-    const lod = lodSecondsCore(t);
-    const a = moonDistanceMetresCore(t);
-    const lf = (a === null || !(a > 0)) ? null : Math.pow(p.moonDistanceNowM / a, 3);
-    const R = lf === null ? null : lunarRegimeFactorCore(t);
-    const term = (lf === null || R === null) ? null : p.precessionSolarShareJ2000 + (1 - p.precessionSolarShareJ2000) * lf * R;
-    const p0 = p.precessionRateJ2000ArcsecPerYr;
-    const f = meanObliquityCosRatioCore(t);
-    const rate = (lod === null || !(lod > 0) || term === null || f === null) ? p0 : (p.lodNowH13Seconds / lod) * p0 * term * f;
-    return 1 / (1 / sid + rate / (1296000 * 365.25 * 86400));
-  };
+  const tropicalYearSecondsCore = (t) => tropicalYearSecondsAtAge(t);
 
   return Object.freeze({
     tMa,

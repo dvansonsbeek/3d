@@ -176,7 +176,9 @@ function createDeepTimeLod(deps) {
     return composed.obliquityFactorAtAge(t_Ma);
   }
 
-  /** Sidereal year seconds (Kepler under linear mass loss, dT/T = −2 dM/M).
+  /** Sidereal year seconds (Kepler under linear mass loss, dT/T = −2 dM/M) —
+   * THE one home of the sidereal year of date; the epoch layer (layer0) reads
+   * it by injection and carries no copy (plan 71's rider).
    * @param {number} t_Ma @returns {number} */
   function siderealYearSecondsAtAge(t_Ma) {
     if (t_Ma === 0) return K.meanSiderealYearJ2000Seconds;
@@ -193,9 +195,11 @@ function createDeepTimeLod(deps) {
    * own motion over one year: one turn per the composed lunisolar precession
    * period T_p(t), 1/T_trop = 1/T_sid + ψ̇(t)/(1,296,000″ · Julian-year s),
    * ψ̇(t) the RATE of date (with the cited mean obliquity's cosine). The deep
-   * JD↔year calendar integrates THIS. The SAME operations as layer0's
-   * tropicalYearSecondsCore (the layer0 gate holds the twins bit-identical).
-   * Past the tidal chain's domain the J2000 rate stands in.
+   * JD↔year calendar integrates THIS. THE one home of the tropical year of
+   * date: the epoch layer (layer0) reads it by injection and carries no copy
+   * (plan 71's rider; the layer0 gate reads the two surfaces against each
+   * other across the year ↔ age conversion). Past the tidal chain's domain
+   * the J2000 rate stands in.
    * @param {number} t_Ma @returns {number} */
   function tropicalYearSecondsAtAge(t_Ma) {
     return tropicalYearSecondsFromLod(t_Ma, lodSecondsAtAge(t_Ma));
