@@ -222,6 +222,19 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
     cardinal: Readonly<{
         jd: (year: number, type: string) => number;
         jdNearUT: (jdUT: number, type: string) => number;
+        solveDetailNearUT: (jdUT: number, type: string, opts?: {
+            grainScale?: number;
+        }) => {
+            jdUT: number;
+            iterations: number;
+            grainWidthDays: number;
+            grainStepDeg: number;
+            residualDeg: number;
+        };
+        grainAtUT: (jdUT: number) => {
+            widthDays: number;
+            stepDeg: number;
+        };
         raDeg: (year: number, type: string) => number;
         yearLengthDays: (year: number, type: string) => number;
     }>;

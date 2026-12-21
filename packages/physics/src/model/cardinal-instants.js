@@ -64,30 +64,79 @@ export function assembleCardinalInstants(ctx) {
    *  axis, 365.2422-d count from J2000); the two part by 0.0078 d/yr, 114 yr at
    *  −5.34 Myr, where the panel showed the events of −5341772 for a date in
    *  −5341886 (owner). Seeding at the calendar year's midpoint returns that
-   *  year's own events at every epoch. @param {number} jdSeedUT @param {string} type @returns {number} */
-  const cardinalCrossingNearJdUT = (jdSeedUT, type) => {
+   *  year's own events at every epoch. (The solver family below: the grain
+   *  instrument, the detail solve the gate reads, the plain solve every caller reads.) */
+  const wrapDeg = /** @param {number} x */ (x) => ((((x) + 540) % 360 + 360) % 360) - 180;
+  /** One ulp of a double. @param {number} x @returns {number} */
+  const ulpOf = (x) => 2 ** (Math.floor(Math.log2(Math.abs(x))) - 52);
+  /** The apparent-Sun longitude function's GRAIN at a JD — what the double-precision function can
+   *  resolve there, MEASURED on the function itself (never assumed): over the doubling steps k·ulp(JD),
+   *  k = 1 … 64, the largest deviation of the function's change from the linear ramp rate·k·ulp (the
+   *  staircase's step and the last-bit jitter alike; the difference wrapped — a scan may cross 360°),
+   *  floored at one ulp's worth of angle (the function cannot resolve below one ulp of its argument);
+   *  and the plateau — the first k at which the value changes at all — in days. 1 ulp of 0.04 ms and
+   *  ~1 µas at J2000, 4 ulp at −4000, 1 ulp of 0.6–5 ms and 27–215 µas at −100 kyr … −1 Myr (doc 111 §2,
+   *  the cardinal-solver gate).
+   *  @param {number} jdUT @param {number} f0 the function's value at jdUT
+   *  @param {number} rateDegPerDay the function's local slope (the secant's seed slope; the mean rate as the fallback)
+   *  @returns {{ widthDays: number, stepDeg: number }} */
+  const sunLonGrainAtJdUT = (jdUT, f0, rateDegPerDay) => {
+    const u = ulpOf(jdUT);
+    const perUlpDeg = u * rateDegPerDay;
+    let maxDev = 0, firstChangeK = 0;
+    for (let k = 1; k <= 64; k *= 2) {
+      const d = wrapDeg(sunApparentLonDegAtJdUT(jdUT + k * u) - f0);
+      if (d !== 0 && firstChangeK === 0) firstChangeK = k;
+      const dev = Math.abs(d - k * perUlpDeg);
+      if (dev > maxDev) maxDev = dev;
+    }
+    return { widthDays: (firstChangeK || 64) * u, stepDeg: Math.max(maxDev, perUlpDeg) };
+  };
+  /** The crossing nearest a seed, WITH the solve's own record — the instrument the cardinal-solver
+   *  gate reads (iterations, the measured grain, the residual at the landing). `grainScale` widens the
+   *  measured grain the criterion is set on (the gate's plant: a claimed coarser grain must fail the
+   *  residual row); the production path never passes it.
+   *  @param {number} jdSeedUT @param {string} type @param {{ grainScale?: number }} [opts]
+   *  @returns {{ jdUT: number, iterations: number, grainWidthDays: number, grainStepDeg: number, residualDeg: number }} */
+  const cardinalCrossingDetailNearJdUT = (jdSeedUT, type, opts) => {
     const target = cardinalTargetDeg(type);
-    const wrapDeg = /** @param {number} x */ (x) => ((((x) + 540) % 360 + 360) % 360) - 180;
+    const scale = (opts && Number.isFinite(opts.grainScale) && /** @type {number} */ (opts.grainScale) > 0) ? /** @type {number} */ (opts.grainScale) : 1;
     // A secant iteration on the Sun's rate per UT day OF DATE — the slope read from the last two
     // iterates, seeded by two evaluations one UT day apart. A UT day is a solar day of date: the
     // J2000 mean rate (360°/365.2422 per day) the former fixed-slope Newton stepped by is 3.7×
     // too large at the genesis, where its 20 steps stopped unconverged (0.16–0.23° of residual, a
     // day of instant; plan 27 step C, doc 111 §1.31), and even the slope at the seed leaves 1e-3°
-    // there (the rate moves through the year). In the era the root is the same to the 1e-10°
-    // criterion. The mean rate stays the fallback where a slope cannot be read.
+    // there (the rate moves through the year). The mean rate stays the fallback where a slope
+    // cannot be read.
+    // THE CRITERION IS SET ON THE FUNCTION'S GRAIN (plan 71's rider; doc 111 §1.57's class — a
+    // criterion finer than the axis it is read on): the former fixed 1e-10° (0.36 µas) sat below
+    // one ulp of the function everywhere (1.7 µas in the era), so the iteration met it only by
+    // luck and otherwise ran its 40 steps and landed where the last-bit roundings sent it —
+    // 560 ULP apart between two runtimes at the −4000 winter solstice. Now the solve stops when
+    // the residual is within one angular step of the grain, or when the next secant step is
+    // smaller than the plateau the function cannot resolve inside; the landing is then one
+    // plateau's worth of path dependence, named by the cross-engine row's tolerance.
     const MEAN_RATE = 360 / CARDINAL_SI_YEAR_D;
     let jdA = jdSeedUT, dA = wrapDeg(sunApparentLonDegAtJdUT(jdA) - target);
     let jdB = jdSeedUT + 1, dB = wrapDeg(sunApparentLonDegAtJdUT(jdB) - target);
-    for (let i = 0; i < 40; i++) {
-      if (Math.abs(dB) < 1e-10) break;
+    const seedSlope = dB - dA;   // per day (the two seeds one UT day apart)
+    const grain = sunLonGrainAtJdUT(jdA, dA + target, (Number.isFinite(seedSlope) && seedSlope > 0.01) ? seedSlope : MEAN_RATE);
+    const residualTolDeg = scale * grain.stepDeg;
+    const stepTolDays = scale * grain.widthDays;
+    let iterations = 0;
+    for (; iterations < 40; iterations++) {
+      if (Math.abs(dB) <= residualTolDeg) break;
       const slope = (jdB !== jdA) ? (dB - dA) / (jdB - jdA) : NaN;
       const rate = (Number.isFinite(slope) && slope > 0.01) ? slope : MEAN_RATE;
       const jdN = jdB - dB / rate;
+      if (Math.abs(jdN - jdB) <= stepTolDays) break;
       jdA = jdB; dA = dB;
       jdB = jdN; dB = wrapDeg(sunApparentLonDegAtJdUT(jdB) - target);
     }
-    return jdB - F.DT_ANCHOR.deltaTStartSeconds / 86400;
+    return { jdUT: jdB - F.DT_ANCHOR.deltaTStartSeconds / 86400, iterations, grainWidthDays: grain.widthDays, grainStepDeg: grain.stepDeg, residualDeg: dB };
   };
+  /** @param {number} jdSeedUT @param {string} type @returns {number} */
+  const cardinalCrossingNearJdUT = (jdSeedUT, type) => cardinalCrossingDetailNearJdUT(jdSeedUT, type).jdUT;
   /** The TRUE-UT JD at which the APPARENT Sun's longitude of date equals
    *  the cardinal target in the given year — Newton on the crossing (the
    *  Sun's rate 360°/tropical year; a handful of steps from the tropical-year
@@ -107,6 +156,6 @@ export function assembleCardinalInstants(ctx) {
     return cardinalCrossingNearJdUT(seed, type);
   };
 
-  return { cardinalCrossingJdUT, cardinalCrossingNearJdUT, cardinalTargetDeg, sunAberrationArcsecAt, sunApparentLonDegAtJdUT };
+  return { cardinalCrossingDetailNearJdUT, cardinalCrossingJdUT, cardinalCrossingNearJdUT, cardinalTargetDeg, sunAberrationArcsecAt, sunApparentLonDegAtJdUT, sunLonGrainAtJdUT };
 }
 /** @typedef {import('./published-periods.js').Ctx & ReturnType<typeof assembleCardinalInstants>} Ctx */

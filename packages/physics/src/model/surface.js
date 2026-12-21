@@ -11,7 +11,7 @@ export function assembleSurface(ctx) {
   const {
     C, F, EPOCH_PARAMS, GM_EARTH_ALONE, GM_EARTH_MOON_SYSTEM, GM_MOON_ALONE, GM_SUN, GM_SUN_PLUS_EARTH, G_CONSTANT,
     MASS_RATIO_EARTH_MOON, M_SUN, PLANET_KEYS, PUBLISHED_PLANET_RECORDS, anomalisticYearDays, ascendingNodeDeg,
-    besselian, cardinalCrossingJdUT, cardinalCrossingNearJdUT, cardinalTargetDeg, certifiedAxialPrecessionJ2000Years,
+    besselian, cardinalCrossingDetailNearJdUT, cardinalCrossingJdUT, cardinalCrossingNearJdUT, cardinalTargetDeg, certifiedAxialPrecessionJ2000Years,
     chain, dayLengthSeconds, deepCalendar, deepLod, deltaTSeconds, earthMoiFactorAtAge, earthPerihelionDeg, eccentricityAt,
     eclipseFinders, eclipseFormula, engineYearFromJDUT, evalClimateL1, frameworkDeltaTSecondsAtJD, inclinationDeg, j2000JD, jdFromYear, jdTTFromUT,
     julianCenturyDays, lodRealSeconds, meanLengthOfDay, meanSiderealYearDays, moonDistanceCorrected, moonDistanceKm,
@@ -19,7 +19,7 @@ export function assembleSurface(ctx) {
     moonSynodicMonthDays, moonAxialTilt, oneSourceM, recordLunarCumulativeBank, recordSunCumulativeBank, lunarSeatStatus, sunSeatStatus, planetAscNodeDeg, planetEccentricity, planetInclinationDeg, planetPerihelionDeg,
     planetSpin, publishedAxialPrecessionYearsAtYear, publishedTropicalYearSecondsAtYear, s3ArcsecPerYr,
     siTropicalYearDays, siderealDaySeconds, siderealYearDays, spinAxisInertialRateMeanArcsecPerYr, stellarDaySeconds,
-    sunApparentLonDegAtJdUT, sunEccentricityAt, sunL0Deg, sunMeanLongitudeDegAt, sunPerihelionDegAt,
+    sunApparentLonDegAtJdUT, sunEccentricityAt, sunL0Deg, sunLonGrainAtJdUT, sunMeanLongitudeDegAt, sunPerihelionDegAt,
     sunPlanetaryCompletionDeg, sunTropicalRateDegPerCy, tropicalYearDays, yearFromJD, yearLengthsM, yearToTMa,
   } = ctx;
   return Object.freeze({
@@ -294,6 +294,15 @@ export function assembleSurface(ctx) {
       // R4c: the crossing nearest a UT instant (a JD seed — for callers whose
       // year coordinate is not the model year, e.g. a calendar year's midpoint).
       jdNearUT: /** @param {number} jdUT @param {string} type @returns {number} */ (jdUT, type) => cardinalCrossingNearJdUT(jdUT, type),
+      // The solve's own record (the cardinal-solver gate's instrument): the landing, the iterations it
+      // took, the grain the criterion was set on and the residual there; `grainScale` is the gate's plant.
+      solveDetailNearUT: /** @param {number} jdUT @param {string} type @param {{ grainScale?: number }} [opts] */ (jdUT, type, opts) => cardinalCrossingDetailNearJdUT(jdUT, type, opts),
+      // The apparent-Sun longitude function's grain at a JD — the plateau (days) and the step (degrees) it resolves.
+      grainAtUT: /** @param {number} jdUT @returns {{ widthDays: number, stepDeg: number }} */ (jdUT) => {
+        const f0 = sunApparentLonDegAtJdUT(jdUT);
+        const slope = sunApparentLonDegAtJdUT(jdUT + 1) - f0;
+        return sunLonGrainAtJdUT(jdUT, f0, (Number.isFinite(slope) && slope > 0.01) ? slope : 360 / 365.2422);
+      },
       raDeg: /** @param {number} year @param {string} type @returns {number} */ (year, type) => { void year; return cardinalTargetDeg(type); },
       yearLengthDays: /** @param {number} year @param {string} type @returns {number} */ (year, type) => cardinalCrossingJdUT(year + 1, type) - cardinalCrossingJdUT(year, type),
     }),

@@ -438,7 +438,9 @@ band, the day–tilt iteration's fixed point —,
 amplitude, rate and budget rules, the forecast ≡ the fit, the joins —, `test:layer1`,
 `test:observer` — the rise/set tier: the Meeus thresholds, the polar and
 skipped-event states, the era refusal, the moved Moon-altitude function ≡
-its former API body —),
+its former API body —, `test:cardinal-solver` — the cardinal secant
+converges on its function's measured grain at nine epochs, never exhausted,
+path-independent across seeds —),
 `test:constants` (the embed ≡ its sources), `test:counterfactual` (a changed
 input gives a changed, reproducible result with its own hash),
 `test:planet-model` and `test:model` (the planet model and `createModel()` ≡

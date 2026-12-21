@@ -797,9 +797,23 @@ staircase of 3.35-µas steps on 0.08-ms plateaus, one ulp of the quantity it
 rides, the same grain on main — so the iteration converges only by luck and
 otherwise runs its 40 steps and lands where the last-bit roundings send it,
 plateaus apart (§1.57's class: a criterion finer than the axis it is read on).
-The row's tolerance names the landing class (1024 ULP); the solver's
-criterion is the finding, to be set on the function's grain with the next
-natural cascade (a slice edit re-stales the campaign records).
+The solver's criterion is now SET ON THE FUNCTION'S GRAIN (plan 71's rider,
+with the year laws' one-home collapse in the same cascade): the solve
+measures the grain at its seed — the smallest doubling step k·ulp(JD) at
+which the apparent-Sun longitude changes, 1 ulp (0.04 ms, 1.8 µas) at J2000,
+4 ulp (0.01 ms, 1.7 µas) at −4000, 1 ulp of 0.6–5 ms (27–215 µas) at −100 kyr
+to −1 Myr — and stops when the residual is within one angular step of it or
+the next secant step is smaller than the plateau; before, the fixed 1e-10°
+(0.36 µas) sat below one ulp everywhere, met by luck at two of eight probe
+epochs and the 40 steps exhausted at the other six (measured). **Gate
+`test:cardinal-solver`** (`packages/physics/test/cardinal-solver.test.mjs`;
+fail-proven: `ESSRT_CARDINAL_PLANT=1` hands the solve a grain 1000× coarser
+than measured and the on-grain rows fail): at nine epochs × four types the
+solve converges before its bound, lands within two angular steps of the grain
+the test measures itself at the landing, four seeds land within 16 plateaus,
+the same seed is bit-identical, and `cardinal.jdNearUT` ≡ the detail's
+landing. The cross-engine row's tolerance names the landing class that
+remains, re-measured after the change (the constant's comment there).
 
 ---
 
