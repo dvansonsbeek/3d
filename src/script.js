@@ -1700,8 +1700,9 @@ function _earlyRecession() {
   if (_earlyRecessionM === null) {
     const P = _dtc().EPOCH_PARAMS;
     _earlyRecessionM = createEarlyRecession({
-      constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: diameters.moonDiameter / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: _dtc().solarTorque.lEmDeepPastKgm2S, earthMomentOfInertiaKgM2: _dtc().iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor },
-      fns: { moonDistanceMetresAtAge: meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: _dtc().iEarthAtAge },
+      constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: diameters.moonDiameter / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, moonEccentricityFactor: P.moonEccentricityFactor },
+      // the hand-off day is the chain's own law beyond the edge (earth/day-length-law, ONE home; plan 71 B)
+      fns: { moonDistanceMetresAtAge: meanMoonDistanceMetresAtAge, lodSecondsAtDistanceMetres: _dtc().dayLengthLaw.lodSecondsBeyondEdgeAtDistance },
     });
   }
   return _earlyRecessionM;

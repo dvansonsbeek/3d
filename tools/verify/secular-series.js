@@ -915,6 +915,7 @@ const walk = {
     'packages/physics/src/climate/ice-response.cjs',
     'packages/physics/src/climate/ice-threshold-model.cjs',
     'packages/physics/src/climate/committed-melt.cjs',
+    'packages/physics/src/earth/day-length-law.cjs',
     'packages/physics/src/climate/ice-load-artifact.cjs',
     'packages/physics/src/climate/forecast-artifact.cjs',
     'public/input/gia-load-physics.json',

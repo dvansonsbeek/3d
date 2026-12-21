@@ -38,11 +38,11 @@
  * carry it so a counterfactual is reproducible (§2d).
  * @type {string}
  */
-export const CONSTANTS_HASH = "cb15f51d784410aa";
+export const CONSTANTS_HASH = "eebad9971bf1862d";
 
 /** @type {Readonly<Record<string, unknown>>} */
 export const DEFAULT_CONSTANTS = Object.freeze({
-  hash: "cb15f51d784410aa",
+  hash: "eebad9971bf1862d",
   additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": 90465,
@@ -187,12 +187,22 @@ export const DEFAULT_CONSTANTS = Object.freeze({
         -3.4e-11
       ]
     },
+    "earthMoiSpinDependence": {
+      "fluidLoveNumberK2f": 0.93,
+      "sphericalDistortionSf": 0.09
+    },
     "solarTide": {
       "constituentSpinDecelerationArcsecPerCy2": {
         "S2": -147,
         "P1": -11.4,
         "K1": -93.7,
         "K2": -10.9
+      },
+      "constituentObliquityRateMuasPerYr": {
+        "S2": 1.32,
+        "P1": 1.36,
+        "K1": -9.51,
+        "K2": -1.1
       },
       "tableTotalArcsecPerCy2": -1320.4
     }

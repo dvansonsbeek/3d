@@ -2,10 +2,10 @@
 // Gives the TypeScript website full type safety at the boundary (§2g) while
 // packages/physics stays JavaScript.
 
-export declare const CONSTANTS_HASH: "cb15f51d784410aa";
+export declare const CONSTANTS_HASH: "eebad9971bf1862d";
 
 export declare const DEFAULT_CONSTANTS: {
-  readonly hash: "cb15f51d784410aa";
+  readonly hash: "eebad9971bf1862d";
   readonly additionalBodiesReference: {
     "pluto": {
       "orbitalPeriodInputDays": number;
@@ -138,8 +138,18 @@ export declare const DEFAULT_CONSTANTS: {
       "giaOnlyJ2RatePriorSigmaPerYr": number;
       "giaOnlyJ2RateJ2000PerYrBand": [number, number];
     };
+    "earthMoiSpinDependence": {
+      "fluidLoveNumberK2f": number;
+      "sphericalDistortionSf": number;
+    };
     "solarTide": {
       "constituentSpinDecelerationArcsecPerCy2": {
+        "S2": number;
+        "P1": number;
+        "K1": number;
+        "K2": number;
+      };
+      "constituentObliquityRateMuasPerYr": {
         "S2": number;
         "P1": number;
         "K1": number;

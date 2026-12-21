@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v31.0
-coefficients: sha256:18640da500c4cd3c
+modelVersion: v32.0
+coefficients: sha256:f0a6810aa138cd78
 status: current
 ---
 
@@ -43,13 +43,13 @@ cause — see [doc 99 §mid-Precambrian window](99-expanding-solar-system-resona
 
 | Statistic (days/yr anchors) | Phanerozoic (0–500 Ma) | All (0–620 Ma) |
 |:---|:---:|:---:|
-| Mean absolute deviation | **<!--v:paleoMadPhanPct-->0.48<!--/v-->%** | <!--v:paleoMadAllPct-->0.99<!--/v-->% |
-| RMS deviation | <!--v:paleoRmsPhanPct-->0.68<!--/v-->% | <!--v:paleoRmsAllPct-->2.06<!--/v-->% |
+| Mean absolute deviation | **<!--v:paleoMadPhanPct-->0.47<!--/v-->%** | <!--v:paleoMadAllPct-->0.94<!--/v-->% |
+| RMS deviation | <!--v:paleoRmsPhanPct-->0.69<!--/v-->% | <!--v:paleoRmsAllPct-->1.97<!--/v-->% |
 | Within 1% | <!--v:paleoWithin1Phan-->10/12<!--/v--> | <!--v:paleoWithin1All-->11/14<!--/v--> |
 
 Flagship: Wells's Devonian 400 days/yr vs the model's
-<!--v:daysPerYearAtDevonian-->402.91<!--/v--> (the composed precession period at
-380 Ma = <!--v:axialPrecAtDevonian-->21,240<!--/v--> yr) — with **zero free
+<!--v:daysPerYearAtDevonian-->402.19<!--/v--> (the composed precession period at
+380 Ma = <!--v:axialPrecAtDevonian-->21,286<!--/v--> yr) — with **zero free
 parameters** in the composed lunisolar coupling: the Earth–Moon distance
 history is a cited input (Farhat et al. 2022, above), never fitted to the
 fossil data it is tested against.
@@ -66,14 +66,14 @@ fossil data it is tested against.
 - The Hadean endpoint is the input's: the cited history ends at 4,429 Ma
   (Farhat et al. 2022's lunar-age input, 4.425 Ga) with the Moon at
   <!--v:moonDistanceAtHadeanRE-->6.19<!--/v--> R⊕. Inside the
-  Laplace radius (<!--v:laplaceRadiusAtHadeanRE-->15.15<!--/v--> R⊕ at the
+  Laplace radius (<!--v:laplaceRadiusAtHadeanRE-->14.96<!--/v--> R⊕ at the
   edge on the oblateness of date; Touma & Wisdom 1994 — the earliest part of
   the history) the Moon's orbit precesses about the equator and its torque no
   longer precesses the spin about the ecliptic pole: the composed law's lunar
   term carries the Laplace-plane regime factor (plan 31 A, doc 111 §1.42),
   the edge's clock is the coupled spin–orbit precession,
-  <!--v:axialPrecAtHadeanYr-->2024.55<!--/v--> yr (the ecliptic form it
-  replaced read <!--v:axialPrecAtHadeanEclipticFormYr-->8.81<!--/v-->), and
+  <!--v:axialPrecAtHadeanYr-->2042.15<!--/v--> yr (the ecliptic form it
+  replaced read <!--v:axialPrecAtHadeanEclipticFormYr-->9.09<!--/v-->), and
   everything on it (the tropical year of
   <!--v:tropicalYearAtHadeanSiDays-->364.8<!--/v--> SI days, the obliquity
   band, the first eclipse) is the law's value at the edge of its domain —
@@ -86,9 +86,9 @@ fossil data it is tested against.
   time (TT, the clock radiometric ages are in), which is
   <!--v:genesisEdgeOrbitsG-->4.431<!--/v--> billion orbits (tropical years of
   date — 0.06 % more, the last years before the genesis being 328 SI days)
-  and <!--v:genesisEdgeSolarDaysT-->2.471<!--/v--> trillion solar days; a
+  and <!--v:genesisEdgeSolarDaysT-->2.451<!--/v--> trillion solar days; a
   365.25-day calendar laid on that day count prints
-  <!--v:genesisEdgeUtCalendarYearsG-->6.77<!--/v--> billion "years", a day
+  <!--v:genesisEdgeUtCalendarYearsG-->6.71<!--/v--> billion "years", a day
   count in disguise, never an age.
 
 ## B. Cyclostratigraphy and climate spectra — artifact-backed
@@ -96,7 +96,7 @@ fossil data it is tested against.
 The climate formula's orbital lines against the Cenozoic isotope record (the shipped lines are the physical set, doc 92 §2):
 
 - **Devonian obliquity beat** — the composed clock's beat 2π/(ψ̇ − |s₃|)
-  reads <!--v:obliqBeatDevonianKyr-->30.6<!--/v--> kyr at 380 Ma (vs <!--v:obliqBeatJ2000Kyr-->41.1<!--/v--> today), consistent with Berger, Loutre &
+  reads <!--v:obliqBeatDevonianKyr-->30.7<!--/v--> kyr at 380 Ma (vs <!--v:obliqBeatJ2000Kyr-->41.1<!--/v--> today), consistent with Berger, Loutre &
   Laskar 1992's deep-time solution (29 kyr at 500 Ma) and with the Devonian
   cyclostratigraphic values near 29.5 kyr, and 2–8 % off the Wu 2024
   inferences — two thirds of which is the ~50-Myr timing difference between
@@ -112,8 +112,8 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
 ## C. Historical era — gate- and artifact-backed
 
 - **Babylonian eclipse case study (−135)** — the model places the
-  totality path <!--v:babylon135BestGapKm-->114<!--/v--> km from Babylon at
-  ΔUT <!--v:babylon135BestDeltaUT-->−0h51<!--/v--> (model
+  totality path <!--v:babylon135BestGapKm-->113<!--/v--> km from Babylon at
+  ΔUT <!--v:babylon135BestDeltaUT-->−0h50<!--/v--> (model
   <!--v:babylon135FrameworkUT-->06:07<!--/v--> vs documented
   <!--v:babylon135DocumentedUT-->06:14<!--/v-->):
   [doc 103](103-babylon-eclipse-bce135.md), eclipse-audit artifacts under
@@ -150,13 +150,13 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   contained; the −135 Babylon totality window
   [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->,
   <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s contains the
-  model's <!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,985<!--/v--> s);
+  model's <!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,983<!--/v--> s);
   and the measured framework-vs-ELP lunar-theory drift
   (Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy²) with the
   PRE-REGISTERED re-reduction prediction pinned before the contact-time
   machinery existed — and now MEASURED against it: the Phase C
   differential re-reduction (<!--v:lunarPhaseCIdentified-->70<!--/v-->/<!--v:lunarPhaseCTotal-->75<!--/v--> Babylonian observations identified)
-  is statistically consistent with the pinned column, χ² = <!--v:lunarPhaseCChi2-->7.3<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v-->
+  is statistically consistent with the pinned column, χ² = <!--v:lunarPhaseCChi2-->7.1<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v-->
   centuries under the E5 basis — the dLOD/dt stack survives its
   falsification test — [doc 102 §Phase C verdict](102-gia-alpha-lunar-validation.md).
 - **The certified Sun** — the eclipse chain's Sun is assembled from the
@@ -165,17 +165,17 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   ϖ(t) (the banked N-body series), and the derived planetary completion
   (the Sun's long inequalities from the model's own engine), shared by
   all three runtimes. Against JPL Horizons over ±3000 yr it reads
-  <!--v:sunVsHorizonsMeanArcsec-->0.11<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->3.49<!--/v-->″ sd
+  <!--v:sunVsHorizonsMeanArcsec-->0.56<!--/v-->″ mean / <!--v:sunVsHorizonsSdArcsec-->3.14<!--/v-->″ sd
   (modern sd <!--v:sunVsHorizonsModernSdArcsec-->0.71<!--/v-->″); the Babylon −135 umbra
-  track sits <!--v:babylon135BestGapKm-->114<!--/v--> km from the documented
+  track sits <!--v:babylon135BestGapKm-->113<!--/v--> km from the documented
   station — [doc 103](103-babylon-eclipse-bce135.md).
 
 ## D. The honesty ledger — what does NOT validate, asserted anyway
 
 | Item | Status | Where |
 |:---|:---|:---|
-| Williams 2000 (620 Ma rhythmites) | documented <!--v:anchorWilliams620DeltaPct-->+7.28<!--/v-->% miss of the smooth formula at the Snowball boundary; asserted as a band — an unexplained improvement fails the gate. Williams conflicts with Wu's 650 Ma anchor on the cited history | [doc 99 §Williams](99-expanding-solar-system-resonance-theory.md#the-williams-2000-620-ma-discrepancy--honest-discussion) |
-| The mid-Precambrian window (Driver 1½ retired) | the model carries NO thermal-tide pump and no fitted recession regime since plan 12 option A: the distance history is Farhat 2022's ocean-model solution, whose authors' own review concludes the day-length lock "is not supported" once the questionable stromatolite points are dropped. On it the derived precession reads Joffre <!--v:anchorLantinkPrec2460DeltaPct-->+0.39<!--/v--> %, Xiamaling <!--v:anchorXiamalingPrec1400DeltaPct-->+0.75<!--/v--> %, and Zhou 2024's older two sites <!--v:anchorZhouWumishanPrec1480DeltaPct-->−4.87<!--/v--> % / <!--v:anchorZhouChuanlinggouPrec1634DeltaPct-->−5.44<!--/v--> % (1.8–2.6σ) — the OPEN discrepancy, asserted as bands: either the solution lacks the Mesoproterozoic dissipation peak Zhou suspect or the inferred constants are biased; the model states the gap and does not fit it | [doc 99 §mid-Precambrian window](99-expanding-solar-system-resonance-theory.md#the-mid-precambrian-window-135-ga--the-cited-history-and-the-record) |
+| Williams 2000 (620 Ma rhythmites) | documented <!--v:anchorWilliams620DeltaPct-->+6.97<!--/v-->% miss of the smooth formula at the Snowball boundary; asserted as a band — an unexplained improvement fails the gate. Williams conflicts with Wu's 650 Ma anchor on the cited history | [doc 99 §Williams](99-expanding-solar-system-resonance-theory.md#the-williams-2000-620-ma-discrepancy--honest-discussion) |
+| The mid-Precambrian window (Driver 1½ retired) | the model carries NO thermal-tide pump and no fitted recession regime since plan 12 option A: the distance history is Farhat 2022's ocean-model solution, whose authors' own review concludes the day-length lock "is not supported" once the questionable stromatolite points are dropped. On it the derived precession reads Joffre <!--v:anchorLantinkPrec2460DeltaPct-->−0.42<!--/v--> %, Xiamaling <!--v:anchorXiamalingPrec1400DeltaPct-->+0.17<!--/v--> %, and Zhou 2024's older two sites <!--v:anchorZhouWumishanPrec1480DeltaPct-->−5.43<!--/v--> % / <!--v:anchorZhouChuanlinggouPrec1634DeltaPct-->−6.04<!--/v--> % (1.8–2.6σ) — the OPEN discrepancy, asserted as bands: either the solution lacks the Mesoproterozoic dissipation peak Zhou suspect or the inferred constants are biased; the model states the gap and does not fit it | [doc 99 §mid-Precambrian window](99-expanding-solar-system-resonance-theory.md#the-mid-precambrian-window-135-ga--the-cited-history-and-the-record) |
 | Wu 2024 Pangea interval (the 300–500 Ma Moon rows) | CORRECTED in plan 34: the rows had carried a ~5 R⊕ transcription error; against Wu's published Fig. 2A the model sits inside every band, and the one real disagreement is the ~50-Myr timing of the Pangea-era acceleration between the record and the cited history (~0.3 R⊕ over 250–325 Ma) | [doc 99 §Pangea](99-expanding-solar-system-resonance-theory.md#the-pangea-high-tidal-dissipation-interval-a-timing-difference-of-a-third-of-an-earth-radius), doc 111 §1.50 |
 | LOD–climate correlation | fails every null test → open correspondence, not validation | [doc 102](102-gia-alpha-lunar-validation.md) item 7 |
 

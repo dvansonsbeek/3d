@@ -9,23 +9,21 @@ declare const SCENARIO: Readonly<{
 }>;
 /**
  * @param {object} deps
- * @param {{ earthRadiusMetres: number, moonRadiusMetres: number, gmEarthMoonM3S2: number, moonMassKg: number, earthMassKg?: number, totalAngularMomentumKgM2S: number, earthMomentOfInertiaKgM2: number, moonEccentricityFactor?: number }} deps.constants  (earthMassKg accepted, unused: the chain's form carries the Moon's mass alone)
- * @param {{ moonDistanceMetresAtAge: (tMa: number) => number | null, earthMomentOfInertiaKgM2AtAge?: (tMa: number) => number }} deps.fns  the cited history's reader of date; the chain's moment of inertia of date (read at the edge age — the scenario has no age of its own; the J2000 constant otherwise, 2.8e-7 of the day apart)
+ * @param {{ earthRadiusMetres: number, moonRadiusMetres: number, gmEarthMoonM3S2: number, moonMassKg: number, earthMassKg?: number, moonEccentricityFactor?: number }} deps.constants  (earthMassKg accepted, unused: the chain's form carries the Moon's mass alone)
+ * @param {{ moonDistanceMetresAtAge: (tMa: number) => number | null, lodSecondsAtDistanceMetres: (aMetres: number) => number | null }} deps.fns  the cited history's reader of date; the chain's day beyond the edge at a distance (earth/day-length-law, ONE home — the scenario computes no day of its own)
  */
-export function createEarlyRecession({ constants: K0, fns }: {
+export function createEarlyRecession({ constants: K, fns }: {
     constants: {
         earthRadiusMetres: number;
         moonRadiusMetres: number;
         gmEarthMoonM3S2: number;
         moonMassKg: number;
         earthMassKg?: number;
-        totalAngularMomentumKgM2S: number;
-        earthMomentOfInertiaKgM2: number;
         moonEccentricityFactor?: number;
     };
     fns: {
         moonDistanceMetresAtAge: (tMa: number) => number | null;
-        earthMomentOfInertiaKgM2AtAge?: (tMa: number) => number;
+        lodSecondsAtDistanceMetres: (aMetres: number) => number | null;
     };
 }): {
     scenario: Readonly<{
@@ -55,7 +53,7 @@ export function createEarlyRecession({ constants: K0, fns }: {
         monthDays: number;
         moonDiameterDeg: number;
         lockYears: number;
-    };
+    } | null;
 };
 export const SEC_PER_JULIAN_YR: number;
 export { SCENARIO as EARLY_RECESSION_SCENARIO };

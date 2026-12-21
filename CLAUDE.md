@@ -414,6 +414,12 @@ the gate it became.
   a cited course's shape numbers are SOLVED from the source's sentences, never
   typed (`climate/committed-melt`); **a diagnostic that runs on the model lives
   BESIDE the artifact it judges** (`nbody-secular-walk.json`); a settled hand fit is re-closed BEFORE the cascade. (§1.67)
+- **A conservation law conserves a COMPONENT, and a scalar form is the dominant
+  constituent's approximation** — the deep day rides the Earth–Moon system's
+  VERTICAL angular momentum (ONE home `earth/day-length-law`: the reduced mass,
+  the Sun-perturbed mean motion, the spin-dependent moment; the former scalar
+  form the Laplace regime's SEED, the loop cut by iteration), tested ROW BY ROW
+  on the tide models' per-constituent table; gate `test:lunar-braking`. (§1.68)
 
 ---
 
@@ -424,6 +430,9 @@ the gate it became.
 calendar/angle helpers against the legacy bodies), the layer gates
 (`test:layer0`, `test:cited-history`, `test:laplace-regime` — the
 Laplace-plane regime's anchor, era, limits, referees and edge rows —,
+`test:lunar-braking` — the day-length law's closure on the tide models'
+per-constituent table, the scalar form's class, the deep day inside every
+band, the day–tilt iteration's fixed point —,
 `test:solar-scales` — the lunar inequalities' m-family of date —,
 `test:gia-channel` — the GIA channel from load physics: the solve, the
 amplitude, rate and budget rules, the forecast ≡ the fit, the joins —, `test:layer1`,
@@ -572,12 +581,12 @@ derivation history and the retired fourth leg: doc 111 §3):
    prediction. A Precambrian section violating either half falsifies its tier;
    the cut is pre-registered at 3σ of the section's published uncertainty
    (every `precArcsecPerYr` row, σ read from the row's method string, the Zhou
-   rows at 0.9–2.7σ carried as bands inside it; `ESSRT_LEG1_PLANT=1` the
+   rows at 1.2–3.0σ carried as bands inside it; `ESSRT_LEG1_PLANT=1` the
    fail-proof).
 2. **Historical-era exactness** — the fail-proven gate suite: eclipses, the
    LOD/ΔT stack, cardinal points, the 45-anchor paleo bands (an unexplained
-   *improvement* fails too; the Mesoproterozoic 1.8–2.6σ gap to Zhou 2024's
-   precession constants is the stated open discrepancy). ONE scalar of the
+   *improvement* fails too; the Mesoproterozoic 2.1–3.0σ gap to Zhou 2024's
+   precession constants, Chuanlinggou at the cut, is the stated open discrepancy). ONE scalar of the
    budget is informed by the ΔT record and declared — the GIA-only present
    J̇₂, the posterior of its independent measure and the record (§1.59); the
    eclipse timings, the ΔT shape and the millennial structure stay the tests,

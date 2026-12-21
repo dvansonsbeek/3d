@@ -186,9 +186,181 @@ export function createDeepTimeChain(deps: {
         lEmAtAgeKgm2S: (tMa: number) => number;
         /** its rate in FORWARD time, kg m²/s per year (negative: the system loses spin to the orbit). @param {number} tMa */
         lEmRateKgm2SPerYrAtAge: (tMa: number) => number;
+        /** the VERTICAL loss rate the day-length law conserves against, kg m²/s² (positive) — the cited solar rows' dω/dt and dε/dt */
+        torqueZKgM2PerS2: number;
+        /** the vertical momentum's transfer so far relative to J2000, kg m²/s: positive into the past (not yet lost), negative ahead. @param {number} tMa */
+        lZTransferKgm2SAtAge: (tMa: number) => number;
+        /** its FORWARD rate, kg m²/s per year (negative). @param {number} tMa */
+        lZTransferRateKgm2SPerYrAtAge: (tMa: number) => number;
+        /** the transfer held beyond the record domain — the genesis edge's constant */
+        lZTransferDeepPastKgm2S: number;
         weightAtAgeYr: (ageYr: number) => number;
         effectiveYrAtAgeYr: (ageYr: number) => number;
     }>;
+    dayLengthLaw: Readonly<{
+        reducedMassKg: number;
+        orbitalAngularMomentumJ2000Kgm2S: number;
+        sunPerturbationBetaPerM3: number;
+        sunPerturbationSA0: number;
+        spinMomentS: number;
+        spinMomentSq0: number;
+        spinMomentSW0: number;
+        kappaS2: number;
+        siderealSpinRateJ2000RadPerS: number;
+        j2000: () => {
+            g0: number;
+            lZ0: number;
+        };
+        lockDistanceMetres: () => number;
+        orbitalAngularMomentumKgm2S: (a: number) => number;
+        orbitalAngularMomentumSlopePerMetre: (a: number) => number;
+        momentOfInertiaKgm2: (alpha: number, omegaSidRadPerS: number) => number;
+        spinRateFromY: (y: number) => number;
+        lodSecondsFromState: ({ aMetres, lZKgm2S, cosEps, orbitTiltCos, alpha }: {
+            aMetres: number;
+            lZKgm2S: number;
+            cosEps: number;
+            orbitTiltCos: number;
+            alpha: number;
+        }) => number | null;
+        stateAtAge: (tMa: number, alpha?: number) => {
+            aMetres: number;
+            lZKgm2S: number;
+            epsRad: number;
+            cosEps: number;
+            orbitTiltCos: number;
+            alpha: number;
+        } | null;
+        lodSecondsAtAge: (tMa: number) => number | null;
+        lodSecondsAtAgeWithAlpha: (tMa: number, alpha: number) => number | null;
+        spinRateRadPerSAtAge: (tMa: number) => number | null;
+        momentOfInertiaAtAgeKgm2: (tMa: number) => number | null;
+        lodSecondsBeyondEdgeAtDistance: (aMetres: number) => number | null;
+        scalarSeedLodSecondsAtAge: (tMa: number) => number | null;
+        momentOfInertiaOnSeedAtAgeKgm2: (tMa: number) => number;
+        closureSpinDecelerationArcsecPerCy2: (r: {
+            daMmPerYr: number;
+            dePer1e12PerYr: number;
+            diMuasPerYr: number;
+            depsMuasPerYr: number;
+        }) => number;
+        lodRateMsPerCyFromArcsecPerCy2: (arcsecPerCy2: number) => number;
+        spinRatePartialsAtAge: (tMa: number) => {
+            lodSeconds: number;
+            omegaSidRadPerS: number;
+            recession: number;
+            obliquity: number;
+            orbitTilt: number;
+            transfer: number;
+            alpha: number;
+            total: number;
+        } | null;
+    }>;
+    dayLengthLawFirstIterate: Readonly<{
+        reducedMassKg: number;
+        orbitalAngularMomentumJ2000Kgm2S: number;
+        sunPerturbationBetaPerM3: number;
+        sunPerturbationSA0: number;
+        spinMomentS: number;
+        spinMomentSq0: number;
+        spinMomentSW0: number;
+        kappaS2: number;
+        siderealSpinRateJ2000RadPerS: number;
+        j2000: () => {
+            g0: number;
+            lZ0: number;
+        };
+        lockDistanceMetres: () => number;
+        orbitalAngularMomentumKgm2S: (a: number) => number;
+        orbitalAngularMomentumSlopePerMetre: (a: number) => number;
+        momentOfInertiaKgm2: (alpha: number, omegaSidRadPerS: number) => number;
+        spinRateFromY: (y: number) => number;
+        lodSecondsFromState: ({ aMetres, lZKgm2S, cosEps, orbitTiltCos, alpha }: {
+            aMetres: number;
+            lZKgm2S: number;
+            cosEps: number;
+            orbitTiltCos: number;
+            alpha: number;
+        }) => number | null;
+        stateAtAge: (tMa: number, alpha?: number) => {
+            aMetres: number;
+            lZKgm2S: number;
+            epsRad: number;
+            cosEps: number;
+            orbitTiltCos: number;
+            alpha: number;
+        } | null;
+        lodSecondsAtAge: (tMa: number) => number | null;
+        lodSecondsAtAgeWithAlpha: (tMa: number, alpha: number) => number | null;
+        spinRateRadPerSAtAge: (tMa: number) => number | null;
+        momentOfInertiaAtAgeKgm2: (tMa: number) => number | null;
+        lodSecondsBeyondEdgeAtDistance: (aMetres: number) => number | null;
+        scalarSeedLodSecondsAtAge: (tMa: number) => number | null;
+        momentOfInertiaOnSeedAtAgeKgm2: (tMa: number) => number;
+        closureSpinDecelerationArcsecPerCy2: (r: {
+            daMmPerYr: number;
+            dePer1e12PerYr: number;
+            diMuasPerYr: number;
+            depsMuasPerYr: number;
+        }) => number;
+        lodRateMsPerCyFromArcsecPerCy2: (arcsecPerCy2: number) => number;
+        spinRatePartialsAtAge: (tMa: number) => {
+            lodSeconds: number;
+            omegaSidRadPerS: number;
+            recession: number;
+            obliquity: number;
+            orbitTilt: number;
+            transfer: number;
+            alpha: number;
+            total: number;
+        } | null;
+    }>;
+    laplaceRegimeOnDay: (lodFn: (tMa: number) => number | null, iEarthFn: (tMa: number) => number) => {
+        spinRatioAtAge: (tMa: number) => number | null;
+        earthJ2AtAge: (tMa: number) => number | null;
+        laplaceRadiusMetresAtAge: (tMa: number) => number | null;
+        freeInclinationDegAtAge: (tMa: number, kappa?: number) => number | null;
+        freeInclinationBandDegAtAge: (tMa: number) => number | null;
+        coupledStateAtAge: (tMa: number) => CoupledState | null;
+        regimeFactorAtAge: (tMa: number) => number | null;
+        regimeFactorDirectAtAge: (tMa: number) => number | null;
+        laplaceTiltFromEclipticDegAtAge: (tMa: number) => number | null;
+        laplaceTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+        testParticleTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+        rigidLockRateRadPerYrAtAge: (tMa: number) => number | null;
+        nodeEigenRateRadPerYrAtAge: (tMa: number) => number | null;
+        nodePeriodSecondsAtAge: (tMa: number) => number | null;
+        perigeeRateRadPerYrAtAge: (tMa: number) => number | null;
+        perigeePeriodSecondsAtAge: (tMa: number) => number | null;
+        nodePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+        perigeePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+        FREE_INCLINATION_EXPONENT_SHIPPED: number;
+        FREE_INCLINATION_EXPONENT_BAND: number;
+        TABLE_STEP_MA: number;
+    };
+    laplaceRegimeSeed: {
+        spinRatioAtAge: (tMa: number) => number | null;
+        earthJ2AtAge: (tMa: number) => number | null;
+        laplaceRadiusMetresAtAge: (tMa: number) => number | null;
+        freeInclinationDegAtAge: (tMa: number, kappa?: number) => number | null;
+        freeInclinationBandDegAtAge: (tMa: number) => number | null;
+        coupledStateAtAge: (tMa: number) => CoupledState | null;
+        regimeFactorAtAge: (tMa: number) => number | null;
+        regimeFactorDirectAtAge: (tMa: number) => number | null;
+        laplaceTiltFromEclipticDegAtAge: (tMa: number) => number | null;
+        laplaceTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+        testParticleTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+        rigidLockRateRadPerYrAtAge: (tMa: number) => number | null;
+        nodeEigenRateRadPerYrAtAge: (tMa: number) => number | null;
+        nodePeriodSecondsAtAge: (tMa: number) => number | null;
+        perigeeRateRadPerYrAtAge: (tMa: number) => number | null;
+        perigeePeriodSecondsAtAge: (tMa: number) => number | null;
+        nodePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+        perigeePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+        FREE_INCLINATION_EXPONENT_SHIPPED: number;
+        FREE_INCLINATION_EXPONENT_BAND: number;
+        TABLE_STEP_MA: number;
+    };
     recession: {
         distanceMetresAtAge: (tMa: number) => number | null;
         slopeMetresPerMaAtAge: (tMa: number) => number | null;

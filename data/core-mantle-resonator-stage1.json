@@ -186,11 +186,11 @@
       "kick_coefficients_s": [
         {
           "cos": 0,
-          "sin": 309.82
+          "sin": 367.653
         },
         {
           "cos": 0,
-          "sin": 177.28
+          "sin": 134.983
         }
       ],
       "T0_lattice_n": 685,
@@ -207,9 +207,9 @@
           "retired": "RETIRED (2026-09): shipped at amplitude 0 — measured to buy nothing once the GIA channel became the lagged response (kicks-only 11.89 / 21.04 s vs all three 12.04 / 21.34 s); dn/phase kept as the convention for the diagnostic column (DT_RESONATOR_COMPONENTS)."
         }
       ],
-      "rms_s": 45.59,
-      "raw_at_j2000_s": 44.029176950603976,
-      "lod_raw_at_j2000_s_per_day": 0.0006520265369259079,
+      "rms_s": 43.611,
+      "raw_at_j2000_s": 15.775476978853469,
+      "lod_raw_at_j2000_s_per_day": 0.0006010586462874539,
       "regeneration_rule": "drive-tone menu = Δn difference tones of the ACTIVE flag set (any count); refit this script after any stack change (3rd/5th cycle)",
       "status": "JOINT WORLD SHIPPED (--joint --write): the two impulse kicks from the joint equality-constrained fit, the drive tone retired at amplitude 0; phases/epochs/T0/Q remain the Stage-1/3 convention. Default-ON.",
       "impulse_consistent": true
@@ -291,31 +291,32 @@
     "generator": "DT_CORRECTIONS_DISABLED=1 node tools/fit/dt-corrections-fit.js --joint --write <a FIT — re-close by hand, then npm run regen:cascade --run>",
     "files": {
       "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
-      "data/gia-rate-posterior.json": "sha256-content:8ecc7dd877913acb0458eaa24f00a2da12da8aee533c2c60b0abd00bd5d5a165",
-      "data/ice-threshold-fit.json": "sha256-content:056aa80c3fcf83ac5c8d6efb2038589110cc3f9139683bf2f5eb9e0856cacbfc",
-      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:3d6b09f25dadb1bb7959c35d5b9a23d99197ce76327cf12e95963b3980801d36",
+      "data/gia-rate-posterior.json": "sha256-content:a5fcc0eff75871170f898bf5212717a04fa47ddf6964b061c137f9e932606308",
+      "data/ice-threshold-fit.json": "sha256-content:946634bfea12881d1b9c0aefa5b2d2190e8fa3465f089d2024f07a1bbd6cc27e",
+      "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:82023428e9fe91e57cd857f2eda26cf55fe3f5f3abfa7674d987800bbb5bc544",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:86a097a14cee810e08441fea7619b4752c1b3c61e9d50d9f3313a8a31fca4dd9",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:6cab3005db5adc63bebb80ed7a35ca482cf00ee50dce00baa14e78a41809d3c8",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
       "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",
       "packages/physics/src/constants/units.cjs": "sha256-tokens:9c637ce8369837337da7789b612edd2d3bed575b3c7b61377c4a46b8128c20f7",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
-      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:53728379c987e4a0eaf71655846154188bbb385c576f2dbf08b37a786c0e885b",
-      "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
+      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:463a7abb893b237d9275dfbf1c74bba57b5dc9947dedf7d19e66aa5f8692352d",
+      "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:1fc4f96d95a2e5be4e9cf0521a9c2e5e23282c6b42e35f1d8efcb4123ec3adcd",
       "packages/physics/src/deltat/moon-distance-history.cjs": "sha256-tokens:33140f38ca9ba15ff1a28b4f5d30a714d419c050ae1cc07034b847ef24a5399b",
+      "packages/physics/src/earth/day-length-law.cjs": "sha256-tokens:a92a12363d1c9f2694be7bfc8a7e9c5d3db6d75b14d053208b358a600d29085c",
       "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
       "packages/physics/src/earth/mean-obliquity-history.cjs": "sha256-tokens:3f953f52855b3a555bbd8503b49f6c4c1f0e01b9289c7798eac9534e0d38ba74",
       "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
       "packages/physics/src/time/calendar.cjs": "sha256-tokens:1ae31eee4223f8523edde0916a820a969e591cbbccd1b9e7ec13c69e5b6d4d36",
       "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
       "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
-      "public/input/gia-load-physics.json": "sha256-content:a754c664fdd14fcd8a723d9d3147a10a4a9d9dce2fceb694a0a520db7e980100",
+      "public/input/gia-load-physics.json": "sha256-content:801ccc59ff940b6ea1e578645f33aa0ff50299f4c82115b91644281aa41fa4a2",
       "public/input/morrison-2021-addendum-deltaT.json": "sha256-content:14d31977ab406a0b6645594354847783568332a56d12aedfc1e0effe47c5397b",
       "tools/fit/dt-corrections-fit.js": "sha256-tokens:49330ba4c80f78e3bd2bc922b598f2a9cea0b597b80dda04085e98a7568c44a0",
       "tools/lib/constants.js": "sha256-tokens:3a5fee19b6b04449a0784e7933c65ad8f632140b11bc9e64be7ef0283fda6647",
-      "tools/lib/deep-time.js": "sha256-tokens:59db197fbcd148ace3ee63aa74be83632f7d5cc87694bc25eb1174cb4a9515d9"
+      "tools/lib/deep-time.js": "sha256-tokens:e98428133c4afefcbe03f4ed3568ad47b8ad0b2d6c60ed74f41dc7f493cc9a5f"
     }
   }
 }

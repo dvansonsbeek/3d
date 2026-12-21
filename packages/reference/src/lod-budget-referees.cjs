@@ -50,6 +50,12 @@ const LOD_BUDGET_REFEREES = Object.freeze({
     solarOnlyConstituents: Object.freeze(['S2', 'P1']), lunisolarConstituents: Object.freeze(['K1', 'K2']),
     /** da/dt per constituent, mm/yr — the K constituents and the solar ones move the Moon not at all (their rows read 0) */
     semiMajorAxisRateMmPerYr: Object.freeze({ M2: 31.3, O1: 4.98, N2: 2.23, Q1: 0.283, O1nodal: 0.181, M2nodal: 0.0429, Mf: -0.161, Mm: -0.0178 }),
+    /** The same table's other three rate columns (plan 71; read 2026-12-20 from the saved full text by tools/explore/lunar-braking-vertical-am.cjs): de/dt in 10⁻¹²/yr, di/dt and dε/dt in μas/yr — the orbital and tilt rates the vertical angular-momentum law closes each constituent's dω/dt on (earth/day-length-law; test:lunar-braking) */
+    eccentricityRatePer1e12PerYr: Object.freeze({ Mf: 0.0057, Mm: -0.416, K1: 0, O1: -0.176, P1: 0, Q1: 2.20, K1nodal: 0, O1nodal: -0.0064, K2: 0, M2: -1.11, S2: 0, N2: 17.4, K2nodal: 0, M2nodal: -0.0015 }),
+    inclinationRateMuasPerYr: Object.freeze({ Mf: 0.0019, Mm: 0, K1: 0, O1: -0.0596, P1: 0, Q1: -0.0023, K1nodal: -0.172, O1nodal: 0.266, K2: 0, M2: -0.375, S2: 0, N2: -0.0178, K2nodal: -0.0489, M2nodal: 0.0633 }),
+    obliquityRateMuasPerYr: Object.freeze({ Mf: -0.528, Mm: 0, K1: -9.51, O1: 8.83, P1: 1.36, Q1: 0.335, K1nodal: 0.0154, O1nodal: 0.0241, K2: -1.10, M2: 8.37, S2: 1.32, N2: 0.397, K2nodal: -0.0452, M2nodal: -0.0590 }),
+    /** Table 4's parameters the closure's refinements rest on: C(0) = 0.3299 M_E R² (the moment at zero spin), k_2f and s_f (eqs. 16–17), the Sun's and Moon's sidereal mean motions (S_A = 1 + 2n′²/n², eq. 21) */
+    parameters: Object.freeze({ earthMoiZeroSpinFactor: 0.3299, fluidLoveNumberK2f: 0.93, sphericalDistortionSf: 0.09, sunMeanMotionRadPerS: 1.9910e-7, moonMeanMotionRadPerS: 2.6617e-6, earthRotationRateRadPerS: 7.2921e-5, earthMassKg: 5.9726e24, moonMassKg: 7.3463e22 }),
     /** Table 5's dissipation, W (3.67 TW in all; the text's present-day 3.7 TW of Egbert & Ray 2003) */
     dissipationW: Object.freeze({ Mf: 5.05e8, Mm: 5.58e7, K1: 2.69e11, O1: 1.96e11, P1: 3.26e10, Q1: 7.14e9, K1nodal: 4.92e9, O1nodal: 7.11e9, K2: 3.11e10, M2: 2.57e12, S2: 4.22e11, N2: 1.20e11, K2nodal: 2.80e9, M2nodal: 3.52e9 }),
   }),

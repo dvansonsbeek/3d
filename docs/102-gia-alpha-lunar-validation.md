@@ -1,13 +1,13 @@
 ---
 docVersion: 1.0
-modelVersion: v31.0
-coefficients: sha256:18640da500c4cd3c
+modelVersion: v32.0
+coefficients: sha256:f0a6810aa138cd78
 status: current
 ---
 
 # Pure-tidal + the load-physics α(t) GIA channel validates against the historical lunar record
 
-**Status**: Validation complete — <!--v:lunarEventsTotal-->267<!--/v--> primary-source historical lunar observations (Babylonian, Greek, Chinese, Arab; -720 BCE to 1280 CE) cross-validated against the pure-tidal chain on the cited Farhat 2022 Earth–Moon history (AstroGeo22, plan 12 option A) + the load-physics α(t) GIA channel. Under the joint world (4-flag stack + Core-mantle swing, doc 104), model mean |residual| **<!--v:lunarResidualMinutes-->20.2<!--/v--> min (<!--v:lunarResidualMeanAbsSeconds-->1,212<!--/v--> s)**, with **<!--v:lunarEventsBeatingNasa-->119<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> events (<!--v:lunarBeatingNasaPct-->44.6<!--/v-->%)** falling closer to observation than NASA Espenak/Meeus's polynomial. NASA polynomial mean |residual|: <!--v:nasaLunarResidualMinutes-->20.0<!--/v--> min (<!--v:nasaLunarResidualSeconds-->1,199<!--/v--> s); Stephenson 2016 spline polynomial: 20.2 min (1211 s) — both are fit to essentially this exact dataset, so per-event residuals against either index fit quality against a smoothed representation of the observations rather than physical validity; the model's excess over Stephenson's own fit is **2 s** — the dataset noise floor. The model's independent validation is the [26-event solar-eclipse alignment audit](https://holisticuniverse.com/model/historical-eclipse-validation): <!--v:solarAudit26Confirmed-->1<!--/v--> confirmed + <!--v:solarAudit26OffPeak-->15<!--/v--> off-peak, <!--v:solarAudit26Regional-->5<!--/v--> regional, <!--v:solarAudit26DTRegional-->0<!--/v--> with residual ΔT-signal (model agrees with the documented UT on every event), <!--v:solarAudit26Geographic-->5<!--/v--> geographic-class events (umbra-*centerline* >1,000 km from the site — a centerline-distance gate, not visibility: at high γ the shadow strikes the tilted Earth obliquely and the penumbra can still cover the site with a deep partial; the class collects penumbra-only sites and attribution debates — all unrelated to physics).
+**Status**: Validation complete — <!--v:lunarEventsTotal-->267<!--/v--> primary-source historical lunar observations (Babylonian, Greek, Chinese, Arab; -720 BCE to 1280 CE) cross-validated against the pure-tidal chain on the cited Farhat 2022 Earth–Moon history (AstroGeo22, plan 12 option A) + the load-physics α(t) GIA channel. Under the joint world (4-flag stack + Core-mantle swing, doc 104), model mean |residual| **<!--v:lunarResidualMinutes-->20.2<!--/v--> min (<!--v:lunarResidualMeanAbsSeconds-->1,212<!--/v--> s)**, with **<!--v:lunarEventsBeatingNasa-->115<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> events (<!--v:lunarBeatingNasaPct-->43.1<!--/v-->%)** falling closer to observation than NASA Espenak/Meeus's polynomial. NASA polynomial mean |residual|: <!--v:nasaLunarResidualMinutes-->20.0<!--/v--> min (<!--v:nasaLunarResidualSeconds-->1,199<!--/v--> s); Stephenson 2016 spline polynomial: 20.2 min (1211 s) — both are fit to essentially this exact dataset, so per-event residuals against either index fit quality against a smoothed representation of the observations rather than physical validity; the model's excess over Stephenson's own fit is **2 s** — the dataset noise floor. The model's independent validation is the [26-event solar-eclipse alignment audit](https://holisticuniverse.com/model/historical-eclipse-validation): <!--v:solarAudit26Confirmed-->1<!--/v--> confirmed + <!--v:solarAudit26OffPeak-->15<!--/v--> off-peak, <!--v:solarAudit26Regional-->5<!--/v--> regional, <!--v:solarAudit26DTRegional-->0<!--/v--> with residual ΔT-signal (model agrees with the documented UT on every event), <!--v:solarAudit26Geographic-->5<!--/v--> geographic-class events (umbra-*centerline* >1,000 km from the site — a centerline-distance gate, not visibility: at high γ the shadow strikes the tilted Earth obliquely and the penumbra can still cover the site with a deep partial; the class collects penumbra-only sites and attribution debates — all unrelated to physics).
 
 ---
 
@@ -128,8 +128,8 @@ oblateness δJ₂(t)/J₂₀ = c·[(1 + k_e)·L(t) + (k_f − k_e)·((1 − f)·
 f·(L ∗ h_τ₂))] on the cited load Love numbers, L the ice above present in
 metres of sea-level equivalent from the records (and the ice threshold
 model ahead of J2000), the fast mode τ₁ = 1 kyr, the slow mode's share f =
-<!--v:giaSlowModeShare-->0.380<!--/v--> and time τ₂ =
-<!--v:giaSlowModeTau2Kyr-->14.8<!--/v--> kyr SOLVED at construction on
+<!--v:giaSlowModeShare-->0.365<!--/v--> and time τ₂ =
+<!--v:giaSlowModeTau2Kyr-->15.8<!--/v--> kyr SOLVED at construction on
 the cited glacial-peak amplitude (Farhat 2022) and the GIA-only present
 rate; α = α₀ + (2/3)·ΔJ₂ by the degree-2 identity. No parameters are
 fitted to the eclipse data. Detailed in [§ The α(t) physics](#the-αt-physics)
@@ -210,16 +210,18 @@ Earth → Moon angular-momentum transfer that drives Moon recession) is
 self-consistently and superpose in the LOD calculation:
 
 ```
-LOD(t) = 2π / ω(t)
-ω(t) = L_Earth(t) / I_Earth(t)
-L_Earth(t) = L_Total_EM − L_Moon(t)     ← tidal channel: Moon distance evolves
-I_Earth(t) = α(t) · M · R²              ← GIA channel: α evolves
+LOD(t) = 2π / (ω(t) − n′)                                     ω the sidereal spin rate
+C(α(t), ω)·ω·cos ε̄(t) = L_z(t) − L_orb(a(t))·⟨cos⟩(t)        ← the vertical angular-momentum law (plan 71 B)
+L_orb(a) on the reduced mass and the Sun-perturbed mean motion  ← tidal channel: the Moon's distance evolves
+C(α, ω) = α(t)·M·R²·[1 + s q(ω)]/[1 + s q(ω₀)]                ← GIA channel: α evolves (the spin dependence the law's own)
 ```
 
-L_Total_EM is the constant anchor (set at J2000 from current
-observations). L_Moon(t) evolves per Farhat 2022 (tidal). I_Earth(t)
-evolves per α(t) (GIA). The two channels touch only at the ω(t)
-quotient — which is the observable, integrated to ΔT.
+L_z,0 is the constant anchor (set at J2000 from the current state),
+lowered only by the solar tide's transfer over the record domain. L_orb(t)
+evolves per Farhat 2022 (tidal), ε̄(t) per the same history's obliquity
+column, ⟨cos⟩ per the Laplace regime. C(t) evolves per α(t) (GIA) and per
+the spin rate. The two channels touch only at the ω(t) the law solves —
+which is the observable, integrated to ΔT.
 
 ### Physical basis: Maxwell rheology sets the timescale, orbital forcing drives the amplitude
 
@@ -299,13 +301,13 @@ fitted to eclipses or to ΔT):
 **3. The two published GIA quantities the slow mode is solved on**
    the glacial-peak amplitude <!--v:giaGlacialPeakInputPct-->−0.11<!--/v--> %
    of J₂ (Farhat et al. 2022) and the GIA-only present rate
-   <!--v:giaOnlyJ2RateInputPerYr-->−3.77 × 10⁻¹¹<!--/v--> /yr (the middle of
+   <!--v:giaOnlyJ2RateInputPerYr-->−3.53 × 10⁻¹¹<!--/v--> /yr (the middle of
    the published GIA-only band — Mitrovica et al. 2015's pre-1990
    satellite total to the ice-age calculations). The solve gives the slow
-   mode's share f = <!--v:giaSlowModeShare-->0.380<!--/v--> and time
-   τ₂ = <!--v:giaSlowModeTau2Kyr-->14.8<!--/v--> kyr; the channel's J2000
-   rate reads back <!--v:giaJ2RateJ2000PerYr-->−3.79 × 10⁻¹¹<!--/v--> /yr,
-   the GIA share of the day's rate <!--v:dLodDtGiaJ2000-->−0.66<!--/v-->
+   mode's share f = <!--v:giaSlowModeShare-->0.365<!--/v--> and time
+   τ₂ = <!--v:giaSlowModeTau2Kyr-->15.8<!--/v--> kyr; the channel's J2000
+   rate reads back <!--v:giaJ2RateJ2000PerYr-->−3.54 × 10⁻¹¹<!--/v--> /yr,
+   the GIA share of the day's rate <!--v:dLodDtGiaJ2000-->−0.62<!--/v-->
    ms/cy. Cox & Chao 2002's satellite total (−2.7 × 10⁻¹¹/yr, GIA and the
    20th-century glacier melt together) is a referee of the observed total
    beside the channel — never its input.
@@ -318,7 +320,7 @@ glacial-cycle excursions, their timing relative to the deglaciations and the
 C¹ join at J2000 are the records' own through the response. The measured
 consequences — the 3-Myr mean <!--v:giaMean3MyrPct-->−0.0537<!--/v--> %
 inside Farhat's band, the last interglacial
-<!--v:giaLastInterglacialPct-->0.028<!--/v--> % against the referee's
+<!--v:giaLastInterglacialPct-->0.026<!--/v--> % against the referee's
 +0.10 % as the recorded finding — are pinned by `test:gia-channel`
 (doc 111 §1.59).
 
@@ -451,7 +453,7 @@ Type accuracy on matched events <!--v:lunarCanonRecallTypeAccuracyPercent-->99.5
 the <!--v:lunarCanonRecallTypeMismatches-->55<!--/v--> mismatches are boundary-straddlers
 (Total↔Partial with umbral magnitude within ~0.02 of 1.0, or
 Penumbral↔Partial within ~0.03 of 0). Tight (15 min) UT recall
-<!--v:lunarCanonRecallTightPercent-->92.32<!--/v--> % — what remains is the model ↔ NASA
+<!--v:lunarCanonRecallTightPercent-->91.87<!--/v--> % — what remains is the model ↔ NASA
 ΔT divergence, captured quantitatively by the per-century diagnostic. Certified under the framework-native lunar
 argument skeleton (`MOON_ARGS_FRAMEWORK_NATIVE` default ON) with the
 fully-derived e_E fluctuation (doc 66 §1): statistically
@@ -519,7 +521,7 @@ Stephenson 2016 spline polynomial:                 1211                20.2   �
 NASA Espenak/Meeus polynomial:                     <!--v:nasaLunarResidualSeconds-->1,199<!--/v-->                <!--v:nasaLunarResidualMinutes-->20.0<!--/v-->   ← also fit-class
 Model (joint world: tidal + α(t) + stack + swing): <!--v:lunarResidualMeanAbsSeconds-->1,212<!--/v-->               <!--v:lunarResidualMinutes-->20.2<!--/v-->   ← the model, no ΔT polynomial fitting
 
-Events where the model is closer to obs than NASA: <!--v:lunarEventsBeatingNasa-->119<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> (<!--v:lunarBeatingNasaPct-->44.6<!--/v-->%)
+Events where the model is closer to obs than NASA: <!--v:lunarEventsBeatingNasa-->115<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> (<!--v:lunarBeatingNasaPct-->43.1<!--/v-->%)
 Framework excess over NASA on remaining events: <!--v:lunarResidualGapAboveNasaSeconds-->13<!--/v--> s on average
 Framework excess over Stephenson: 2 s (0.0 min — the dataset noise floor)
 ```
@@ -604,7 +606,7 @@ drift in either direction fails the chain:
 | -800…-701 | <!--v:lunarCentury800N-->2<!--/v--> | <!--v:lunarCentury800ObsHours-->5.69<!--/v--> | <!--v:lunarCentury800FrameworkHours-->5.63<!--/v--> | <!--v:lunarCentury800ResidualHours-->−0.06<!--/v--> hr |
 | -700…-601 | <!--v:lunarCentury700N-->8<!--/v--> | <!--v:lunarCentury700ObsHours-->5.42<!--/v--> | <!--v:lunarCentury700FrameworkHours-->5.30<!--/v--> | <!--v:lunarCentury700ResidualHours-->−0.12<!--/v--> hr |
 | -600…-501 | <!--v:lunarCentury600N-->21<!--/v--> | <!--v:lunarCentury600ObsHours-->5.03<!--/v--> | <!--v:lunarCentury600FrameworkHours-->4.92<!--/v--> | <!--v:lunarCentury600ResidualHours-->−0.11<!--/v--> hr |
-| -500…-401 | <!--v:lunarCentury500N-->17<!--/v--> | <!--v:lunarCentury500ObsHours-->4.55<!--/v--> | <!--v:lunarCentury500FrameworkHours-->4.37<!--/v--> | <!--v:lunarCentury500ResidualHours-->−0.18<!--/v--> hr |
+| -500…-401 | <!--v:lunarCentury500N-->17<!--/v--> | <!--v:lunarCentury500ObsHours-->4.55<!--/v--> | <!--v:lunarCentury500FrameworkHours-->4.37<!--/v--> | <!--v:lunarCentury500ResidualHours-->−0.17<!--/v--> hr |
 | -400…-301 | <!--v:lunarCentury400N-->27<!--/v--> | <!--v:lunarCentury400ObsHours-->4.33<!--/v--> | <!--v:lunarCentury400FrameworkHours-->4.12<!--/v--> | <!--v:lunarCentury400ResidualHours-->−0.21<!--/v--> hr |
 
 Three thousand years deep, observations from clay tablets, reproduced
@@ -617,7 +619,7 @@ the tablet reductions there) is recorded and gated rather than tuned
 away; the reductions carry the Stephenson team's conversion assumptions,
 and the assumption-light cross-check agrees with the model — the
 untimed-bounds section of the same gate places the model ΔT at −135
-(<!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,985<!--/v--> s) inside the
+(<!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,983<!--/v--> s) inside the
 tablet's published totality window
 [<!--v:lunarDtBoundsBabylon135LowSeconds-->11,220<!--/v-->, <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s.
 
@@ -630,7 +632,7 @@ month evolution is chain-integrated on the model's own recession history. The `t
 section of the same gate measures the difference directly, on the TT axis
 (model opposition vs the NASA canon's greatest-eclipse instant, era
 bins ±40 yr, modern definitional baseline subtracted): a smooth secular
-drift reaching <!--v:lunarDrift800Minutes-->−2.6<!--/v--> min at the −750 era
+drift reaching <!--v:lunarDrift800Minutes-->−2.5<!--/v--> min at the −750 era
 and vanishing toward the present — an effective
 Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy² between the two
 theories. A re-reduction of the tablets with the model's own Moon
@@ -642,7 +644,7 @@ the one-sided residual column above into sign-mixed, noise-class scatter:
 | -800…-701 | <!--v:lunarCentury800ResidualHours-->−0.06<!--/v--> hr | <!--v:lunarPredictedReduced800Minutes-->−1.0<!--/v--> min |
 | -700…-601 | <!--v:lunarCentury700ResidualHours-->−0.12<!--/v--> hr | <!--v:lunarPredictedReduced700Minutes-->−4.9<!--/v--> min |
 | -600…-501 | <!--v:lunarCentury600ResidualHours-->−0.11<!--/v--> hr | <!--v:lunarPredictedReduced600Minutes-->−4.2<!--/v--> min |
-| -500…-401 | <!--v:lunarCentury500ResidualHours-->−0.18<!--/v--> hr | <!--v:lunarPredictedReduced500Minutes-->−8.8<!--/v--> min |
+| -500…-401 | <!--v:lunarCentury500ResidualHours-->−0.17<!--/v--> hr | <!--v:lunarPredictedReduced500Minutes-->−8.2<!--/v--> min |
 | -400…-301 | <!--v:lunarCentury400ResidualHours-->−0.21<!--/v--> hr | <!--v:lunarPredictedReduced400Minutes-->−10.8<!--/v--> min |
 
 These predictions are recorded in the gate BEFORE the contact-time
@@ -685,7 +687,7 @@ years), so weights must not concentrate a century into one tablet.
 | -500…-401 | 14 | +2.8 ± 10.3 | −9.4 | +1.2 |
 | -400…-301 | 27 | −12.8 ± 2.8 | −12.1 | −0.3 |
 
-**χ² = <!--v:lunarPhaseCChi2-->7.3<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v--> centuries** (the rows are the governed artifact's own `phaseC.perCentury` block, `data/lunar-alignment-summary.json`, written by `tools/verify/lunar-alignment.js`; median-primary. The explore instrument
+**χ² = <!--v:lunarPhaseCChi2-->7.1<!--/v--> over <!--v:lunarPhaseCCenturies-->5<!--/v--> centuries** (the rows are the governed artifact's own `phaseC.perCentury` block, `data/lunar-alignment-summary.json`, written by `tools/verify/lunar-alignment.js`; median-primary. The explore instrument
 `tools/explore/phase-c-rereduction-hardened.mjs` — Stephenson-weighted
 century means, ±1-yr candidate straddle, per-table split, verdict
 against the RECORDED pre-registered column — weights the centuries
@@ -718,17 +720,17 @@ n = <!--v:lunarDenseNPlus1000-->39<!--/v-->; −400: ±<!--v:lunarDenseSeMinus40
 stack, out of sample (the cycle fit window is 1650–2017). The
 per-cycle ablation χ² (<!--v:lunarDenseCenturies-->13<!--/v--> centuries with n ≥ 5), under the certified
 framework-native Sun with the derived torque term, all from the governed
-artifact's `denseTargets.ablationChi2`: full stack <!--v:lunarDenseChi2FullStack-->34.2<!--/v-->
+artifact's `denseTargets.ablationChi2`: full stack <!--v:lunarDenseChi2FullStack-->34.1<!--/v-->
 (the Meeus-basis class, as it must be, since the torque term restores
-Meeus-class BCE timing); **minus resonator <!--v:lunarDenseChi2MinusResonator-->50.1<!--/v--> — the
+Meeus-class BCE timing); **minus resonator <!--v:lunarDenseChi2MinusResonator-->54.0<!--/v--> — the
 Core-mantle swing is confirmed outright by the eclipse record (removing
-it more than doubles the misfit)**; minus bond <!--v:lunarDenseChi2MinusBond-->44.9<!--/v--> — the
+it more than doubles the misfit)**; minus bond <!--v:lunarDenseChi2MinusBond-->45.2<!--/v--> — the
 Bond cycle receives no support from this corpus since the plan-32
 follow-up re-timed the ancient records with the completed lunar
 arguments (removing it leaves the misfit unchanged; before the
-completion it raised it by about a tenth); no cycles <!--v:lunarDenseChi2NoCycles-->50.4<!--/v-->
+completion it raised it by about a tenth); no cycles <!--v:lunarDenseChi2NoCycles-->51.4<!--/v-->
 (the stack takes a quarter off the misfit); minus
-jose5/hallstatt/jose4 = <!--v:lunarDenseChi2MinusJose5-->36.3<!--/v-->/<!--v:lunarDenseChi2MinusHallstatt-->33.7<!--/v-->/<!--v:lunarDenseChi2MinusJose4-->32.0<!--/v--> — the Joses receive
+jose5/hallstatt/jose4 = <!--v:lunarDenseChi2MinusJose5-->36.1<!--/v-->/<!--v:lunarDenseChi2MinusHallstatt-->33.7<!--/v-->/<!--v:lunarDenseChi2MinusJose4-->31.8<!--/v--> — the Joses receive
 no independent support from this corpus (removing either lowers the
 misfit, consistent with their ~179-yr period averaging out in century
 bins), and Hallstatt is supported by it since the plan-32 follow-up
@@ -806,7 +808,7 @@ three parts:
   era-localized millennial core–mantle rotation episode, modelled as
   the Core-mantle swing (Resonator driver, the 4th dLOD/dt channel —
   doc 104). It is an episode, not a rate: its rate-equivalent at J2000
-  in the joint world is <!--v:dLodDtResonatorJ2000-->−0.09<!--/v--> ms/cy
+  in the joint world is <!--v:dLodDtResonatorJ2000-->−0.06<!--/v--> ms/cy
   (a pre-joint linear read of the same residual had called it a
   ~0.5 ms/century window-average channel).
 - **Observation noise + Bond-fit imperfection artifacts** at the
@@ -913,7 +915,7 @@ after the LOD Simpson integration, leaves `meanLodSecondsAtAge`
 pure-physics, and preserves the J2000 LOD anchor at <!--v:usnoLodJ2000-->86,400.0017<!--/v--> s
 exactly. With the full stack shipped default-ON (4 flags + Core-mantle
 swing, joint world), the L-5b headline reaches <!--v:lunarResidualMinutes-->20.2<!--/v--> min mean |residual| with
-<!--v:lunarEventsBeatingNasa-->119<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> events (<!--v:lunarBeatingNasaPct-->44.6<!--/v-->%) beating NASA's
+<!--v:lunarEventsBeatingNasa-->115<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> events (<!--v:lunarBeatingNasaPct-->43.1<!--/v-->%) beating NASA's
 Espenak/Meeus polynomial — the numbers reported in the L-5b Result
 section above.
 
@@ -942,7 +944,7 @@ What this validation establishes:
    (H1 constant-Holme test). What the ΔT residual after Bond correction
    carries is the **Core-mantle swing** (doc 104) — an episode, not a
    rate: its rate-equivalent at J2000 in the joint world is
-   <!--v:dLodDtResonatorJ2000-->−0.09<!--/v--> ms/cy. The non-tidal
+   <!--v:dLodDtResonatorJ2000-->−0.06<!--/v--> ms/cy. The non-tidal
    contribution as a whole — the α(t) GIA channel plus the swing — sits
    at the glacial-rebound scale Stephenson, Morrison & Hohenkerk 2016
    read for the non-tidal remainder (≈ −0.5 ms/century).
@@ -1117,7 +1119,7 @@ What we are NOT claiming:
 
 - **That NASA's polynomial is comprehensively "beaten."** The model
   matches NASA within <!--v:lunarResidualGapAboveNasaSeconds-->13<!--/v--> s on average across L-5b lunar (<!--v:lunarResidualMeanAbsSeconds-->1,212<!--/v--> s vs
-  <!--v:nasaLunarResidualSeconds-->1,199<!--/v--> s), beats NASA on <!--v:lunarEventsBeatingNasa-->119<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> lunar events (<!--v:lunarBeatingNasaPct-->44.6<!--/v-->%), and edges past
+  <!--v:nasaLunarResidualSeconds-->1,199<!--/v--> s), beats NASA on <!--v:lunarEventsBeatingNasa-->115<!--/v-->/<!--v:lunarEventsTotal-->267<!--/v--> lunar events (<!--v:lunarBeatingNasaPct-->43.1<!--/v-->%), and edges past
   NASA on L-7 solar (<!--v:solarResidualSecondsModel-->668<!--/v--> s vs <!--v:solarResidualSecondsNasa-->672<!--/v--> s, <!--v:solarEventsBeatingNasa-->51<!--/v-->/<!--v:solarEventsTotal-->89<!--/v--> events beating).
   NASA's polynomial is FIT to this dataset; ours PREDICTS it. The
   comparison is asymmetric and we acknowledge it openly. The
@@ -1164,7 +1166,7 @@ What we are NOT claiming:
    α(t) does not fully capture. This has been decomposed in detail
    (the stack's audit is [doc 105](105-dt-stack-flag-audit.md), its selection record doc 109 §22) into four millennial harmonics (Bond 1466 yr, Hallstatt
    2430 yr, Jose5 897 yr, Jose4 716 yr), plus the Core-mantle swing (the millennial
-   episode, rate-equivalent <!--v:dLodDtResonatorJ2000-->−0.09<!--/v--> ms/cy at J2000 — doc 104), plus
+   episode, rate-equivalent <!--v:dLodDtResonatorJ2000-->−0.06<!--/v--> ms/cy at J2000 — doc 104), plus
    observation noise. The stack + swing are shipped default-ON,
    calibrated in one joint equality-constrained solve with capped
    fit-derived amplitudes/phases; independent (non-eclipse)

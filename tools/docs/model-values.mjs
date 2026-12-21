@@ -1338,8 +1338,8 @@ export const VALUES = {
     const dl = () => { if (!dlod) dlod = dtl().dLodDtDecompositionAtAge(-5e-7); return dlod; };
     const signed2 = (v) => fmtSignedPct(v, 2);
     return {
-      dLodDtTidalJ2000:      { get: () => dl().tidal, render: signed2, unit: 'ms/cy', note: 'Moon-recession tidal baseline (Farhat 2022 / LLR α₁) — the lunar tide alone' },
-      dLodDtSolarJ2000:      { get: () => dl().solar, render: signed2, unit: 'ms/cy', note: 'the solar tide\'s angular-momentum transfer — the cited constituents\' deceleration (Daher 2021 Table 6: S2 + P1 + the Sun\'s part of K1 and K2 on the model\'s tide-raising ratio) as a torque on the J2000 moment of inertia (plan 69 F2)' },
+      dLodDtTidalJ2000:      { get: () => dl().tidal, render: signed2, unit: 'ms/cy', note: 'the lunar tide: the Earth–Moon system\'s own braking under the day-length law (plan 71 B) — the recession\'s, the mean obliquity\'s and the orbit tilt\'s terms of the vertical angular-momentum budget on the cited histories (Farhat 2022 / LLR α₁); the tide models\' lunar constituents read lunarBrakingRefereeMsPerCy' },
+      dLodDtSolarJ2000:      { get: () => dl().solar, render: signed2, unit: 'ms/cy', note: 'the solar tide\'s vertical angular-momentum transfer out of the Earth–Moon system — the cited constituents\' dω/dt AND dε/dt rows (Daher 2021 Table 6: S2 + P1 + the Sun\'s part of K1 and K2 on the model\'s tide-raising ratio) through the day-length law (plan 69 F2, plan 71 B)' },
       dLodDtGiaJ2000:        { get: () => dl().gia, render: signed2, unit: 'ms/cy', note: 'the GIA channel from load physics: the solid Earth\'s relaxation after the last deglaciation, the slow mode solved on the GIA-only present rate (plan 69)' },
       dLodDtMeltJ2000:       { get: () => 86400e3 * (2 / 3) * phys.REFERENCE_DATA.giaModernMelt.j2RateJ2000PerYr / astro.physicalConstants.earthMoiFactorJ2000 * 100, render: signed2, unit: 'ms/cy', note: 'CITATION, not in the model\'s budget: the 20th-century glacier melt\'s J̇₂ (Mitrovica et al. 2015, +2.0 × 10⁻¹¹ /yr) through the degree-2 identity — the channel\'s J2000 rates are pre-industrial' },
       dLodDtAllCyclesJ2000:  { get: () => dl().stack, render: signed2, unit: 'ms/cy', note: 'Σ d/dt of the 4-flag stack' },
@@ -1610,6 +1610,15 @@ export const VALUES = {
       solarTideTorqueShare:   { get: () => dtl().solarTorque.shareOfBrakingTorque, render: (v) => Number(v).toFixed(3), note: 'the solar fraction of the total braking torque at J2000 — DERIVED: the cited solar deceleration against the lunar torque from the recession\'s slope (plan 69 F2)' },
       solarTideSpinDecelerationArcsecPerCy2: { get: () => dtl().solarTorque.spinDecelerationArcsecPerCy2, render: (v) => Number(v).toFixed(1), unit: '″/cy²', note: 'the cited solar deceleration of the spin — Daher et al. 2021 Table 6: S2 + P1 + the Sun\'s part of K1 and K2 (gia-load-physics.json solarTide)' },
       solarTideKSolarFraction: { get: () => dtl().solarTorque.kSolarFraction, render: (v) => Number(v).toFixed(3), note: 'the Sun\'s part of the lunisolar K1 and K2 bulges, r/(1 + r) on the model\'s solar/lunar tide-raising ratio (Doodson\'s harmonic amplitudes: 0.317)' },
+      // The day-length law (plan 71 B; earth/day-length-law, ONE home): its three refinements, its referee closure and its deep-day shift
+      dayLawReducedMassRatio: { get: () => dtl().dayLengthLaw.reducedMassKg / dtl().EPOCH_PARAMS.moonMassKg, render: (v) => Number(v).toFixed(5), note: 'μ/M_M — the lunar orbit\'s angular momentum on the reduced mass (the exact two-body form)' },
+      dayLawSunPerturbationSA0: { get: () => dtl().dayLengthLaw.sunPerturbationSA0, render: (v) => Number(v).toFixed(5), note: 'S_A = 1 + 2n′²/n² at J2000 — the Sun-perturbed relation between the lunar semi-major axis and the mean motion (Daher et al. 2021 eq. 21)' },
+      dayLawSpinMomentSW0: { get: () => dtl().dayLengthLaw.spinMomentSW0, render: (v) => Number(v).toFixed(5), note: 'S_W = d(Cω)/dω ÷ C at J2000 — the polar moment of inertia\'s spin dependence through the rotational flattening (Daher et al. 2021 eqs. 16–17; k_2f 0.93, s_f 0.09)' },
+      lunarBrakingRefereeMsPerCy: { get: () => { const R = require(join(ROOT, 'packages', 'reference', 'src', 'lod-budget-referees.cjs')).LOD_BUDGET_REFEREES.daher2021, d = dtl(); const k = d.solarTorque.kSolarFraction; let s = 0; for (const [n, v] of Object.entries(R.spinDecelerationArcsecPerCy2)) s += R.solarOnlyConstituents.includes(n) ? 0 : R.lunisolarConstituents.includes(n) ? (1 - k) * v : v; return d.dayLengthLaw.lodRateMsPerCyFromArcsecPerCy2(s); }, render: (v) => fmtSignedPct(v, 2), unit: 'ms/cy', note: 'the tide models\' own lunar braking: Daher et al. 2021 Table 6\'s lunar constituents plus the lunar part of K1 and K2 on the model\'s partition — the referee of the chain\'s lunar row, never its source' },
+      lunarBrakingClosureWorstRowPct: { get: () => { const R = require(join(ROOT, 'packages', 'reference', 'src', 'lod-budget-referees.cjs')).LOD_BUDGET_REFEREES.daher2021, L = dtl().dayLengthLaw; let w = 0; for (const [n, v] of Object.entries(R.spinDecelerationArcsecPerCy2)) { if (R.solarOnlyConstituents.includes(n) || Math.abs(v) < 10) continue; const c = L.closureSpinDecelerationArcsecPerCy2({ daMmPerYr: R.semiMajorAxisRateMmPerYr[n] ?? 0, dePer1e12PerYr: R.eccentricityRatePer1e12PerYr[n], diMuasPerYr: R.inclinationRateMuasPerYr[n], depsMuasPerYr: R.obliquityRateMuasPerYr[n] }); w = Math.max(w, Math.abs(c / v - 1) * 100); } return w; }, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the worst lunar or lunisolar row (|dω/dt| ≥ 10 ″/cy²) of the vertical law\'s closure against the tide models\' table — the law\'s test, row by row (test:lunar-braking)' },
+      tidalBrakingTotalMsPerCy: { get: () => { const d = dtl().dLodDtDecompositionAtAge(-5e-7); return d.tidal + d.solar; }, render: (v) => fmtSignedPct(v, 2), unit: 'ms/cy', note: 'lunar + solar braking at J2000 under the day-length law — against the tide models\' table total (tidalBrakingTableTotalMsPerCy) and the literature\'s +2.40 ± 0.01' },
+      tidalBrakingTableTotalMsPerCy: { get: () => { const R = require(join(ROOT, 'packages', 'reference', 'src', 'lod-budget-referees.cjs')).LOD_BUDGET_REFEREES.daher2021; return dtl().dayLengthLaw.lodRateMsPerCyFromArcsecPerCy2(Object.values(R.spinDecelerationArcsecPerCy2).reduce((s, v) => s + v, 0)); }, render: (v) => fmtSignedPct(v, 2), unit: 'ms/cy', note: 'Daher et al. 2021 Table 6\'s fourteen Earth-tide constituents summed, on the model\'s J2000 day' },
+      dayLawDeepDayShiftAt2460Hr: { get: () => { const d = dtl(); return (d.meanLodSecondsAtAge(2460) - d.dayLengthLaw.scalarSeedLodSecondsAtAge(2460)) / 3600; }, render: (v) => fmtSignedPct(v, 3), unit: 'h', note: 'the day at 2.46 Ga under the vertical law minus the former scalar law\'s (the spin-dependent moment lengthens it) — a quarter of the smallest paleo band' },
       coxChaoDJ2Dt:       { get: () => astro.giaCoxChaoPeltier.dJ2DtPerYr, render: (v) => fmtSci(v, 1), unit: '/yr', note: 'Cox & Chao 2002 satellite gravimetry — citation (the observed total, melt included)' },
       solarAudit26Confirmed:  { get: () => a26.confirmed, render: (v) => thousands(v) },
       solarAudit26OffPeak:    { get: () => a26.offPeak, render: (v) => thousands(v) },
@@ -3710,10 +3719,10 @@ export const VALUES = {
     /** The node family's recurrence the formula names Saros today (ONE home: TODAYS_RECURRENCE_NAMES). @returns {any} */
     const eclipseSaros = (() => { /** @type {any} */ let r; return () => { if (!r) { const m = physModel(); const rec = m.eclipse.formula.recurrencesAt(/** @type {number} */ (m.time.positionYearToJDTT(2000))); r = rec && rec.node.find((/** @type {any} */ x) => /saros/i.test(String(x.name || ''))); if (!r) throw new Error('the Saros is not among the node recurrences at J2000'); } return r; }; })();
     /** The early recession scenario on tools/lib's readers (the Node gates' instrument; the browser builds the same on the chain's). @returns {any} */
-    const earlyRecession = (() => { /** @type {any} */ let er; return () => { if (!er) { const d = dtl(), P = d.EPOCH_PARAMS; const { createEarlyRecession } = require(join(ROOT, 'packages', 'physics', 'src', 'moon', 'early-recession.cjs')); er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: phys.DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, totalAngularMomentumKgM2S: d.solarTorque.lEmDeepPastKgm2S, earthMomentOfInertiaKgM2: d.iEarthAtAge(0), moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: d.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: d.iEarthAtAge } }); } return er; }; })();
+    const earlyRecession = (() => { /** @type {any} */ let er; return () => { if (!er) { const d = dtl(), P = d.EPOCH_PARAMS; const { createEarlyRecession } = require(join(ROOT, 'packages', 'physics', 'src', 'moon', 'early-recession.cjs')); er = createEarlyRecession({ constants: { earthRadiusMetres: P.earthRadiusM, moonRadiusMetres: phys.DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000, gmEarthMoonM3S2: P.gmEarthMoonM3S2, moonMassKg: P.moonMassKg, earthMassKg: P.earthMassKg, moonEccentricityFactor: P.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: d.meanMoonDistanceMetresAtAge, lodSecondsAtDistanceMetres: d.dayLengthLaw.lodSecondsBeyondEdgeAtDistance } }); } return er; }; })();
     const lockLodSeconds = () => {
       const p = P();
-      return 2 * Math.PI * Math.sqrt(p.moonLockDistanceM ** 3 / p.gmEarthMoonM3S2);
+      return 2 * Math.PI * Math.sqrt(dtl().dayLengthLaw.lockDistanceMetres() ** 3 / p.gmEarthMoonM3S2);   // the day-length law's lock (plan 71 B)
     };
     const epochs = { Devonian: () => 380, Hadean: genesisMa, '200MyrFuture': () => -200 };
     /** The first solar eclipse after the navigable domain's past edge, memoised (one ~30-s scan
@@ -3869,18 +3878,18 @@ export const VALUES = {
       // cited history's forward branch) the Moon reaches the tidal-lock distance
       // at (a_lock/a_now − 1)/|α₁|; the chain's own LOD reads null beyond it.
       // The domain runs from the cited history's END (the genesis age).
-      essrtFormulaHorizonGyr: { get: () => (P().moonLockDistanceM / P().moonDistanceNowM - 1) / -P().alpha1PerMa / 1000, render: (v) => Number(v).toFixed(2), unit: 'Gyr', note: 'the LLR rate held constant forward reaches a_lock — a labelled extrapolation' },
-      essrtEffectiveDomainGyr: { get: () => astro.knownValues.moonGenesisAgeGa + (P().moonLockDistanceM / P().moonDistanceNowM - 1) / -P().alpha1PerMa / 1000, render: (v) => Number(v).toFixed(1), unit: 'Gyr', note: 'genesis (the cited history\'s end) → the formula horizon' },
+      essrtFormulaHorizonGyr: { get: () => (dtl().dayLengthLaw.lockDistanceMetres() / P().moonDistanceNowM - 1) / -P().alpha1PerMa / 1000, render: (v) => Number(v).toFixed(2), unit: 'Gyr', note: 'the LLR rate held constant forward reaches a_lock — a labelled extrapolation' },
+      essrtEffectiveDomainGyr: { get: () => astro.knownValues.moonGenesisAgeGa + (dtl().dayLengthLaw.lockDistanceMetres() / P().moonDistanceNowM - 1) / -P().alpha1PerMa / 1000, render: (v) => Number(v).toFixed(1), unit: 'Gyr', note: 'genesis (the cited history\'s end) → the formula horizon' },
       essrtCurrentEpochPct: {
         get: () => {
-          const horizon = (P().moonLockDistanceM / P().moonDistanceNowM - 1) / -P().alpha1PerMa / 1000;
+          const horizon = (dtl().dayLengthLaw.lockDistanceMetres() / P().moonDistanceNowM - 1) / -P().alpha1PerMa / 1000;
           return 100 * astro.knownValues.moonGenesisAgeGa / (astro.knownValues.moonGenesisAgeGa + horizon);
         },
         render: (v) => String(Math.round(v)),
         unit: '%',
       },
-      tidalLockKm: { get: () => P().moonLockDistanceM / 1000, render: (v) => thousands(Math.round(v)), unit: 'km' },
-      tidalLockRE: { get: () => P().moonLockDistanceM / 1000 / astro.physicalConstants.earthParallaxRadiusKm, render: (v) => Number(v).toFixed(1), unit: 'R_E' },
+      tidalLockKm: { get: () => dtl().dayLengthLaw.lockDistanceMetres() / 1000, render: (v) => thousands(Math.round(v)), unit: 'km' },
+      tidalLockRE: { get: () => dtl().dayLengthLaw.lockDistanceMetres() / 1000 / astro.physicalConstants.earthParallaxRadiusKm, render: (v) => Number(v).toFixed(1), unit: 'R_E' },
     };
     for (const [key, tOf] of Object.entries(epochs)) {
       out[`lodAt${key}Hr`] = { get: () => dtl().meanLodSecondsAtAge(tOf()) / 3600, render: (v) => Number(v).toFixed(2), unit: 'hr' };

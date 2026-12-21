@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v31.0
-coefficients: sha256:18640da500c4cd3c
+modelVersion: v32.0
+coefficients: sha256:f0a6810aa138cd78
 status: current
 ---
 
@@ -898,9 +898,9 @@ era-local/deep-global tension the eccentricity story showed, resolved
 the same way. Fourth, **the realized period is gated**: the
 shipped model's own ε(t) over the LR04 record, fitted with the full line
 set p + sᵢ and one free p, reads
-<!--v:obliqCycleRealizedFitLr04Years-->~40,936<!--/v--> yr against the
+<!--v:obliqCycleRealizedFitLr04Years-->~40,938<!--/v--> yr against the
 one-home prediction from the window mean of the pole rate with its
-of-date factors, <!--v:obliqCycleRealizedLr04Years-->~40,943<!--/v--> yr
+of-date factors, <!--v:obliqCycleRealizedLr04Years-->~40,945<!--/v--> yr
 (`createModel().lunisolar.obliquityPeriodRealizedYears`; the generator
 REFUSES beyond 0.1 %, fail-proven), with La2004's series on the same fit
 at <!--v:obliqCycleLa2004FitLr04Years-->~40,900<!--/v--> yr — the J2000
@@ -934,17 +934,17 @@ band therefore follows the BEAT, **2π/(ψ̇(t) − |s₃|)**. The composed
 period T_p(t) is the model's one deep-time clock, and the rock reads it
 directly: the composed rate matches the
 Precambrian precession constants
-(<!--v:anchorXiamalingPrec1400Pred-->86.43<!--/v--> vs Meyers &
+(<!--v:anchorXiamalingPrec1400Pred-->85.93<!--/v--> vs Meyers &
 Malinverno 2018's 85.79 ± 2.72 ″/yr at 1.4 Ga,
-<!--v:anchorLantinkPrec2460Pred-->109.02<!--/v--> vs Lantink et al.
+<!--v:anchorLantinkPrec2460Pred-->108.15<!--/v--> vs Lantink et al.
 2022's 108.6 ± 8.5 ″/yr at 2.46 Ga — both paleo-anchors gate rows). The
 registry keys `obliqBeat*Kyr` (the
 beat) / `obliqPrecScaled*Kyr` (the pure precession-scaling
 reading "obliquity period ∝ T_p" — the J2000 beat held proportional to
 T_p(t)) carry the fork at J2000, 1.4
 and 2.46 Ga: today the readings are degenerate (ψ̇ ≫ s₃), while at 2.46 Ga the beat reads
-<!--v:obliqBeat2460MaKyr-->14.3<!--/v--> kyr against
-<!--v:obliqPrecScaled2460MaKyr-->19.0<!--/v--> for period ∝ T_p — a level
+<!--v:obliqBeat2460MaKyr-->14.5<!--/v--> kyr against
+<!--v:obliqPrecScaled2460MaKyr-->19.1<!--/v--> for period ∝ T_p — a level
 cyclostratigraphy can discriminate. The existing 1.4/2.46-Ga
 confirmations are precession-rate/LOD anchors; the deep-time obliquity
 PERIOD itself is undiscriminated, so this is a pre-registered prediction

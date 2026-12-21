@@ -92,30 +92,30 @@ const { SECONDS_PER_JULIAN_YEAR } = require('../constants/units.cjs');
  * @property {(tMa: number) => number|null} [lunarRegimeFactorAtAge] - OPTIONAL
  *   the Laplace-plane regime factor R(t) on the composed law's lunar term
  *   (earth/laplace-plane, plan 31 A); absent → 1, bit-identical.
+ * @property {import('../earth/day-length-law.cjs').DayLengthLaw} dayLengthLaw - THE
+ *   day's law (earth/day-length-law, ONE home; plan 71 B): the day of date, its
+ *   α-explicit twin and the exact dLOD/dt partials this factory's decomposition
+ *   reads. REQUIRED — the deep day has no second formula.
  */
 
 /** @param {DeepTimeLodDeps} deps */
 function createDeepTimeLod(deps) {
   const K = deps.constants;
-  const lEmAt = deps.lEmAtAgeKgm2S ?? (() => K.lTotalEmKgm2S);
+  const law = deps.dayLengthLaw;
+  if (!law) throw new Error('deep-time: the day-length law (earth/day-length-law, ONE home) must be injected — the deep day has no second formula');
 
-  /** Layer 1/2 mean LOD: LOD = 2π·I(t) / (L_EM(t) − L_moon(t)).
-   * @param {number} t_Ma @returns {number|null} seconds, null past tidal lock */
+  /** Layer 1/2 mean LOD — THE DAY OF DATE of the one-home law: the vertical
+   * angular momentum L_z = C(α, ω) ω cos ε̄ + L_orb(a) ⟨cos⟩ conserved up to the
+   * solar tide's transfer (earth/day-length-law; plan 71 B).
+   * @param {number} t_Ma @returns {number|null} seconds, null past the lock or beyond the histories */
   function lodSecondsAtAge(t_Ma) {
-    const a = deps.moonDistanceMetresAtAge(t_Ma);
-    if (a === null || a <= 0 || a >= K.aLockMetres) return null;
-    return (2 * Math.PI * (deps.moiFactorAtAge(t_Ma) * K.mEarthAloneKg * K.rEarthMetres * K.rEarthMetres)) /
-           (lEmAt(t_Ma) - K.mMoonAloneKg * Math.sqrt(K.gmEmM3PerS2 * a) * K.eFactorMoon);
+    return law.lodSecondsAtAge(t_Ma);
   }
 
   /** Same LOD with an EXPLICIT α (the browser's "α at climate mean" curve).
    * @param {number} t_Ma @param {number} alpha @returns {number|null} */
   function lodSecondsAtAgeWithAlpha(t_Ma, alpha) {
-    const a = deps.moonDistanceMetresAtAge(t_Ma);
-    if (a === null || a <= 0 || a >= K.aLockMetres) return null;
-    const iEarth = alpha * K.mEarthAloneKg * K.rEarthMetres * K.rEarthMetres;
-    return (2 * Math.PI * iEarth) /
-           (lEmAt(t_Ma) - K.mMoonAloneKg * Math.sqrt(K.gmEmM3PerS2 * a) * K.eFactorMoon);
+    return law.lodSecondsAtAgeWithAlpha(t_Ma, alpha);
   }
 
   /** The same mean day of date in hours. @param {number} t_Ma @returns {number|null} */
@@ -379,50 +379,23 @@ function createDeepTimeLod(deps) {
     if (a === null || a <= 0 || a >= K.aLockMetres) return nullResult;
     const lod_s = lodSecondsAtAge(t_Ma);
     if (lod_s === null) return nullResult;
-    const alpha = deps.moiFactorAtAge(t_Ma);
-    const I_E = alpha * K.mEarthAloneKg * K.rEarthMetres * K.rEarthMetres;
     const year = 2000 - t_Ma * 1e6;
 
-    // The cited history's slope: the engine's moonDistanceSlopeMetresPerMaAtAge
-    // when it provides one (the Hermite's analytic derivative — C1, smooth),
-    // else a ±1-kyr central difference on the distance itself. t_Ma > 0 =
-    // past; forward-time sign flip. At J2000 the slope IS the LLR observation
-    // (the history's boundary condition): +3.82 cm/yr ✓
-    let slopePerMa = deps.moonDistanceSlopeMetresPerMaAtAge ? deps.moonDistanceSlopeMetresPerMaAtAge(t_Ma) : null;
-    if (slopePerMa === null || slopePerMa === undefined) {
-      const H_MA = 1e-3;
-      const aPlus = deps.moonDistanceMetresAtAge(t_Ma + H_MA), aMinus = deps.moonDistanceMetresAtAge(t_Ma - H_MA);
-      if (aPlus === null || aMinus === null) return nullResult;
-      slopePerMa = (aPlus - aMinus) / (2 * H_MA);
-    }
-    const da_dt_yr = -slopePerMa / 1e6;
+    // The law's exact time derivative by partials (earth/day-length-law spinRatePartialsAtAge; plan 71 B):
+    // the parts are linear in the input slopes and sum to the total exactly. The rows, each named by what moves it:
+    //   tidal — the Earth–Moon system's own braking on the cited histories: the recession (the LLR slope at J2000,
+    //           the Hermite's analytic derivative at every age), the mean obliquity's rate and the orbit tilt's;
+    //   solar — the Sun's tide's transfer of vertical momentum out of the system (the cited constituents' dω/dt and
+    //           dε/dt rows, plan 69 F2 / plan 71 B), the share the day's budget calls the solar tide;
+    //   gia   — α(t)'s rate (the channel's analytic rate when given — at J2000 the record's side, plan 69).
+    // ms/cy from rad/s²: dLOD/dt = −(LOD²/2π) dω/dt.
+    const parts = law.spinRatePartialsAtAge(t_Ma);
+    if (parts === null) return nullResult;
     const SEC_PER_YR = 365.25 * 86400;
-    const da_dt_s = da_dt_yr / SEC_PER_YR;
-
-    // Tidal channel: dL_M/dt = m_M · ½ · √(GM/a) · da/dt · √(1−e²)
-    const dLm_dt = K.mMoonAloneKg * 0.5 * Math.sqrt(K.gmEmM3PerS2 / a) * da_dt_s * K.eFactorMoon;
-    const domega_dt_tidal = -dLm_dt / I_E;
-    const dLod_dt_tidal_s_per_s = -(lod_s * lod_s) / (2 * Math.PI) * domega_dt_tidal;
-    const dLod_dt_tidal_ms_per_cy = dLod_dt_tidal_s_per_s * SEC_PER_YR * 100 * 1000;
-
-    // Solar channel (plan 69): the spin takes the system's loss, dω/dt = (dL_EM/dt)/I_E
-    // with dL_EM/dt < 0 in forward time; absent → 0 (conservation).
-    const dLem_dt_per_yr = deps.lEmRateKgm2SPerYrAtAge ? deps.lEmRateKgm2SPerYrAtAge(t_Ma) : 0;
-    const dLod_dt_solar_ms_per_cy = -(lod_s * lod_s) / (2 * Math.PI) * (dLem_dt_per_yr / I_E) * 100 * 1000;
-
-    // GIA channel: dLOD/dt = LOD·(dα/dt)/α — the channel's analytic rate of date when
-    // the chain provides it (at J2000 the record's side, plan 69), else α differentiated
-    // numerically (100-yr step).
-    let dalpha_dyr;
-    if (deps.moiFactorRateAtAge) dalpha_dyr = deps.moiFactorRateAtAge(t_Ma);
-    else {
-      const EPS_MA = 1e-4;
-      const alpha_plus = deps.moiFactorAtAge(t_Ma - EPS_MA);
-      const alpha_minus = deps.moiFactorAtAge(t_Ma + EPS_MA);
-      dalpha_dyr = (alpha_plus - alpha_minus) / (2 * EPS_MA * 1e6);
-    }
-    const dLod_dt_gia_s_per_yr = lod_s * dalpha_dyr / alpha;
-    const dLod_dt_gia_ms_per_cy = dLod_dt_gia_s_per_yr * 100 * 1000;
+    const msPerCy = (/** @type {number} */ domega) => -(lod_s * lod_s) / (2 * Math.PI) * domega * SEC_PER_YR * 100 * 1000;
+    const dLod_dt_tidal_ms_per_cy = msPerCy(parts.recession + parts.obliquity + parts.orbitTilt);
+    const dLod_dt_solar_ms_per_cy = msPerCy(parts.transfer);
+    const dLod_dt_gia_ms_per_cy = msPerCy(parts.alpha);
 
     // Flags-only stack rate (sum minus the resonator term), 50-yr window.
     const DYR = 50;

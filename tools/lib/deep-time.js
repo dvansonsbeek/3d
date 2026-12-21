@@ -63,7 +63,7 @@ const chain = P.createDeepTimeChain({
 
 const {
   EPOCH_PARAMS, earthMoiFactorAtAge, earthMoiFactorRateAtAge, iEarthAtAge, withLatticeAlpha: _withLatticeAlpha, withShippedAlpha: _withShippedAlpha,
-  certifiedAxialPrecessionJ2000Years, precessionRateJ2000ArcsecPerYr, j2RatioAtYear, alphaGia, solarTorque,
+  certifiedAxialPrecessionJ2000Years, precessionRateJ2000ArcsecPerYr, j2RatioAtYear, alphaGia, solarTorque, dayLengthLaw, laplaceRegimeOnDay, laplaceRegimeSeed,
   meanMoonDistanceMetresAtAge, meanMoonDistanceAtAge, meanLodSecondsAtAge, meanLodHoursAtAge,
   meanLunisolarPrecessionRateArcsecPerYrAtAge, meanLunisolarPrecessionPeriodYearsAtAge,
   meanLunisolarTorqueRateArcsecPerYrAtAge, meanLunisolarTorquePeriodYearsAtAge, precessionObliquityFactorAtAge, meanObliquityCitedDegAtAge,
@@ -104,7 +104,7 @@ const MEAN_TROPICAL_YEAR_J2000_S = chain.meanTropicalYearJ2000Seconds;
 const LOD_KINEMATIC_J2000_S = chain.meanLengthOfDay;
 const SI_TROPICAL_YEAR_DAYS = chain.siTropicalYearDays;
 const A_MOON_NOW_M = EPOCH_PARAMS.moonDistanceNowM;
-const A_LOCK_M = EPOCH_PARAMS.moonLockDistanceM;
+const A_LOCK_M = dayLengthLaw.lockDistanceMetres();   // the day-length law's lock (L_orb ⟨cos⟩ = L_z on today's geometry; plan 71 B)
 const MOON_APSIDAL_J2000_S = chain.moonApsidalJ2000Seconds;
 const MOON_NODAL_J2000_S = chain.moonNodalJ2000Seconds;
 const MOON_SIDEREAL_MONTH_J2000_S = chain.moonSiderealMonthJ2000Seconds;
@@ -265,6 +265,9 @@ module.exports = {
   dLodDtDecompositionAtAge,
   // the GIA channel from load physics and the solar tide's transfer (plan 69) — the gate and the records read them
   alphaGia, solarTorque, earthMoiFactorRateAtAge,
+  // the day's law (earth/day-length-law, ONE home; plan 71 B) — the gate, the registry and the explore instruments read it;
+  // laplaceRegimeOnDay rebuilds the regime on a given day (the gate's fixed-point instrument)
+  dayLengthLaw, laplaceRegimeOnDay, laplaceRegimeSeed,
   ALPHA_1,
   meanSolarDeltaAAtAge, meanMoonDistanceCorrectedAtAge,
   meanMoonSiderealMonthAtAge, meanSynodicMonthAtAge, meanTropicalMonthAtAge,

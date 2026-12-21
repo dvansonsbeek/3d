@@ -449,7 +449,13 @@ for (const jd of DOMAIN_EDGE_JDS) {
       const nl = F.nextEclipseAfter(r.jd, 'lunar'), ns = F.nextEclipseAfter(r.jd, 'solar');
       const jdTT = r.jd + m.eclipse.deltaTSecondsAtJD(r.jd) / 86400;
       const R = F.recurrencesAt(jdTT), S = F.statisticsAt(jdTT);
-      const same = (/** @type {any} */ x, /** @type {any} */ y) => (x === null || y === null) ? x === y : (x.jdUT === y.jdUT && x.type === y.type && x.regime === y.regime);
+      // the instant bit-exact inside the certified window (|year| ≤ 50 kyr), within 4 ulp of the UT Julian Day beyond:
+      // the two runtimes' transcendental Math differs at the last bit (the runtime fingerprint; test/cross-engine.test.mjs'
+      // rule) — measured 2 ulp on the −2 Gyr solar syzygy under the day-length law's hyperbolic spin solve (plan 71 B)
+      const ulpOf = (/** @type {number} */ x) => 2 ** (Math.floor(Math.log2(Math.abs(x))) - 52);
+      const deep = Math.abs(r.jd - 2451545) > 50000 * 365.25;
+      const sameJD = (/** @type {number} */ x, /** @type {number} */ y) => deep ? Math.abs(x - y) <= 4 * ulpOf(x) : x === y;
+      const same = (/** @type {any} */ x, /** @type {any} */ y) => (x === null || y === null) ? x === y : (sameJD(x.jdUT, y.jdUT) && x.type === y.type && x.regime === y.regime);
       const okF = !!b && !b.error && same(b.lunar, nl) && same(b.solar, ns)
         && JSON.stringify(b.node0) === JSON.stringify(R && R.node[0] ? [R.node[0].synodicMonths, R.node[0].cycles] : null)
         && (S ? Math.abs(b.seasons - S.seasonsPerYear) <= 1e-12 : b.seasons === null);
@@ -571,7 +577,7 @@ for (const jd of DOMAIN_EDGE_JDS) {
     }
     {
       // plan 31 B+C: the chapter's hand-off ≡ the Node twin of the early recession scenario (one home, two runtimes)
-      const erNode = createEarlyRecession({ constants: { earthRadiusMetres: DTn.EPOCH_PARAMS.earthRadiusM, moonRadiusMetres: DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000, gmEarthMoonM3S2: DTn.EPOCH_PARAMS.gmEarthMoonM3S2, moonMassKg: DTn.EPOCH_PARAMS.moonMassKg, earthMassKg: DTn.EPOCH_PARAMS.earthMassKg, totalAngularMomentumKgM2S: DTn.solarTorque.lEmDeepPastKgm2S, earthMomentOfInertiaKgM2: DTn.iEarthAtAge(0), moonEccentricityFactor: DTn.EPOCH_PARAMS.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DTn.meanMoonDistanceMetresAtAge, earthMomentOfInertiaKgM2AtAge: DTn.iEarthAtAge } });
+      const erNode = createEarlyRecession({ constants: { earthRadiusMetres: DTn.EPOCH_PARAMS.earthRadiusM, moonRadiusMetres: DEFAULT_CONSTANTS.bodyDiametersKm.moon / 2 * 1000, gmEarthMoonM3S2: DTn.EPOCH_PARAMS.gmEarthMoonM3S2, moonMassKg: DTn.EPOCH_PARAMS.moonMassKg, earthMassKg: DTn.EPOCH_PARAMS.earthMassKg, moonEccentricityFactor: DTn.EPOCH_PARAMS.moonEccentricityFactor }, fns: { moonDistanceMetresAtAge: DTn.meanMoonDistanceMetresAtAge, lodSecondsAtDistanceMetres: DTn.dayLengthLaw.lodSecondsBeyondEdgeAtDistance } });
       const hN = erNode.handover(), s3N = erNode.stateAt(erNode.scenario.firstStationEarthRadii), hB = domainRows.chapterHandover;
       const rel = (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) / Math.abs(b);
       const ds = hB && hN ? [rel(hB.aOverEarthRadii, hN.aOverEarthRadii), rel(hB.years, hN.years), rel(hB.bandYears[0], hN.bandYears[0]), rel(hB.bandYears[1], hN.bandYears[1]), rel(hB.dayHoursAt3, s3N.dayHours), rel(hB.monthHoursAt3, s3N.monthHours)] : [NaN];

@@ -1,71 +1,71 @@
 {
  "_description": "The hybrid obliquity walk's verdict ON the Earth ζ/z series of data/nbody-secular-series.json (the series generator's second output — the walk runs on the model's embed, so its rows live beside the series, which moves with the dump only): the C-1 era class (ε vs IAU-2006 rms 1900–2100 and 1600–2400, dε/dt at J2000 against the IAU reference), the deep class (ε vs La2004 rms over −200 and −1000 kyr), the span-edge seam, and the α(t) rendering of falsification leg 1 (alphaHt: the in-era no-op bound, the Myr-class bound, the ±500 Myr band and the fork rows). Rows at ten significant digits (seven orders below any gate class, three above the jitter). The obliquity hybrid gates on rateJ2000ArcsecPerCy. Regenerate: node tools/verify/secular-series.js --write",
- "eraRms19002100Arcsec": 0.02808308926,
- "eraMax19002100Arcsec": 0.04608658229,
- "eraRms16002400Arcsec": 0.09165568489,
+ "eraRms19002100Arcsec": 0.02808308784,
+ "eraMax19002100Arcsec": 0.04608657901,
+ "eraRms16002400Arcsec": 0.091655599,
  "rateJ2000ArcsecPerCy": -46.78709372,
  "iauRateArcsecPerCy": -46.836769,
- "deep200KyrRmsDeg": 0.009898471869,
- "deep1000KyrRmsDeg": 0.03450956495,
- "deep1000KyrMaxDeg": 0.09437631963,
+ "deep200KyrRmsDeg": 0.009944726187,
+ "deep1000KyrRmsDeg": 0.0347201007,
+ "deep1000KyrMaxDeg": 0.09490042434,
  "spanEdgeSeamInclDeg": 0.1094515089,
  "alphaHt": {
-  "eraMaxAbsDiffArcsec": 0.000007090801546,
-  "myrMaxAbsDiffDeg": 0.0224208805,
+  "eraMaxAbsDiffArcsec": 0.000006712889444,
+  "myrMaxAbsDiffDeg": 0.02168204721,
   "deepDeepBandDeg": [
-   21.7955899,
-   24.45858569
+   21.6594008,
+   24.4206603
   ],
   "forkRows": [
    {
     "tMa": -500,
-    "epsHybridDeg": 23.21980782,
-    "epsKDeviceDeg": 23.24012559
+    "epsHybridDeg": 23.59474597,
+    "epsKDeviceDeg": 23.53151739
    },
    {
     "tMa": -100,
-    "epsHybridDeg": 23.20961046,
-    "epsKDeviceDeg": 23.49761312
+    "epsHybridDeg": 22.72152579,
+    "epsKDeviceDeg": 23.06921298
    },
    {
     "tMa": -50,
-    "epsHybridDeg": 24.28029412,
-    "epsKDeviceDeg": 22.27511795
+    "epsHybridDeg": 23.13949652,
+    "epsKDeviceDeg": 23.65056641
    },
    {
     "tMa": -10,
-    "epsHybridDeg": 23.20561532,
-    "epsKDeviceDeg": 23.07945442
+    "epsHybridDeg": 23.15300812,
+    "epsKDeviceDeg": 23.12408405
    },
    {
     "tMa": -1,
-    "epsHybridDeg": 23.68453867,
-    "epsKDeviceDeg": 23.26034198
+    "epsHybridDeg": 23.68527751,
+    "epsKDeviceDeg": 23.26079159
    },
    {
     "tMa": 1,
-    "epsHybridDeg": 22.54595158,
-    "epsKDeviceDeg": 22.52678458
+    "epsHybridDeg": 22.54585086,
+    "epsKDeviceDeg": 22.52706484
    },
    {
     "tMa": 10,
-    "epsHybridDeg": 22.68319978,
-    "epsKDeviceDeg": 22.98729742
+    "epsHybridDeg": 22.6909782,
+    "epsKDeviceDeg": 23.01059836
    },
    {
     "tMa": 50,
-    "epsHybridDeg": 23.85518217,
-    "epsKDeviceDeg": 22.55859328
+    "epsHybridDeg": 23.58603107,
+    "epsKDeviceDeg": 23.68127966
    },
    {
     "tMa": 100,
-    "epsHybridDeg": 23.41248962,
-    "epsKDeviceDeg": 23.6055116
+    "epsHybridDeg": 22.42556563,
+    "epsKDeviceDeg": 23.74588719
    },
    {
     "tMa": 500,
-    "epsHybridDeg": 23.65597626,
-    "epsKDeviceDeg": 23.88954317
+    "epsHybridDeg": 23.49926451,
+    "epsKDeviceDeg": 23.61886785
    }
   ],
   "note": "D1-revised: α(t) = ψ̇(t)/cos ε₀ (the model's own composed precession). In-era it is a numerical no-op (gate ≤0.01″); the forkRows are the RENDERED falsification leg 1 — the hybrid beat vs the retired spin-only curve at deep time"
@@ -83,19 +83,20 @@
  },
  "inputs": {
   "generator": "node tools/verify/secular-series.js --write",
-  "runtime_sec": 275,
+  "runtime_sec": 310,
   "files": {
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
    "data/nbody-secular-frequencies.json": "sha256-content:ddca9bdad8149696e3da1f68fa29a3317ff4dab6b76a35d286dc2bf0e12eee85",
    "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:86a097a14cee810e08441fea7619b4752c1b3c61e9d50d9f3313a8a31fca4dd9",
+   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:6cab3005db5adc63bebb80ed7a35ca482cf00ee50dce00baa14e78a41809d3c8",
    "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
    "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
    "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
    "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",
-   "packages/physics/src/constants/coefficients.js": "sha256-tokens:2ae500a9cf3ff2b44afe4fc88f8345b163222724ed62c81626bfae3fede75a1b",
-   "packages/physics/src/constants/generated.js": "sha256-tokens:e9f8cd8f797595e7f5162926018a29aca5345ff30c280661da1caaaf57e86913",
-   "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:83affb13543e3a5947188c386e86cc37661fa5fa87fa4348fce4821340944097",
+   "packages/physics/src/constants/coefficients.js": "sha256-tokens:5724adffde3837035484196c7abc23548d2d61e4f5825c06343e85333399287e",
+   "packages/physics/src/constants/generated.js": "sha256-tokens:3162a2ceaace37f2b56ea8df9599e3db30ee2d0b90207cd22ef36157aaf3361a",
+   "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:1fc4f96d95a2e5be4e9cf0521a9c2e5e23282c6b42e35f1d8efcb4123ec3adcd",
+   "packages/physics/src/earth/day-length-law.cjs": "sha256-tokens:a92a12363d1c9f2694be7bfc8a7e9c5d3db6d75b14d053208b358a600d29085c",
    "packages/physics/src/earth/deep-orbital-history.cjs": "sha256-tokens:48e011f240207f4ee2b5eceef347fc236ffcd3357df7453d803183e1a0a52457",
    "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
    "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
@@ -121,10 +122,10 @@
    "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
    "packages/physics/src/planets/keplerian-chain.cjs": "sha256-tokens:452c07a901b784415811ac020713cdcc68cde9f5049a0571a7349c4e66b72442",
    "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
-   "public/input/gia-load-physics.json": "sha256-content:a754c664fdd14fcd8a723d9d3147a10a4a9d9dce2fceb694a0a520db7e980100",
+   "public/input/gia-load-physics.json": "sha256-content:801ccc59ff940b6ea1e578645f33aa0ff50299f4c82115b91644281aa41fa4a2",
    "tools/explore/nbody-long-window-test.mjs": "sha256-tokens:a71bc4a4efad1c6399e9c78273b002847879a61ac85f23120bfdd21600821b14",
-   "tools/lib/deep-time.js": "sha256-tokens:59db197fbcd148ace3ee63aa74be83632f7d5cc87694bc25eb1174cb4a9515d9",
-   "tools/verify/secular-series.js": "sha256-tokens:1f553ab0f49312ecb83e91f1edb4fd59c69392712e0044ae0621cd9e2d5a359b"
+   "tools/lib/deep-time.js": "sha256-tokens:e98428133c4afefcbe03f4ed3568ad47b8ad0b2d6c60ed74f41dc7f493cc9a5f",
+   "tools/verify/secular-series.js": "sha256-tokens:89aac5459150c489d010fa239d9f8c5f0fba9083773164b969c8438cba8d745f"
   }
  }
 }

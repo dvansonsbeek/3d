@@ -117,6 +117,13 @@ export type DeepTimeLodDeps = {
      * (earth/laplace-plane, plan 31 A); absent → 1, bit-identical.
      */
     lunarRegimeFactorAtAge?: ((tMa: number) => number | null) | undefined;
+    /**
+     * - THE
+     * day's law (earth/day-length-law, ONE home; plan 71 B): the day of date, its
+     * α-explicit twin and the exact dLOD/dt partials this factory's decomposition
+     * reads. REQUIRED — the deep day has no second formula.
+     */
+    dayLengthLaw: import("../earth/day-length-law.cjs").DayLengthLaw;
 };
 /**
  * @typedef {Object} DeepTimeLodConstants
@@ -176,6 +183,10 @@ export type DeepTimeLodDeps = {
  * @property {(tMa: number) => number|null} [lunarRegimeFactorAtAge] - OPTIONAL
  *   the Laplace-plane regime factor R(t) on the composed law's lunar term
  *   (earth/laplace-plane, plan 31 A); absent → 1, bit-identical.
+ * @property {import('../earth/day-length-law.cjs').DayLengthLaw} dayLengthLaw - THE
+ *   day's law (earth/day-length-law, ONE home; plan 71 B): the day of date, its
+ *   α-explicit twin and the exact dLOD/dt partials this factory's decomposition
+ *   reads. REQUIRED — the deep day has no second formula.
  */
 /** @param {DeepTimeLodDeps} deps */
 export function createDeepTimeLod(deps: DeepTimeLodDeps): {

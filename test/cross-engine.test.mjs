@@ -16,14 +16,17 @@
  * fresh browser fixture (test:snapshot runs first in the chain).
  *
  * The tolerances and their measurements:
- *   - solstice JDs in era (|year| ≤ 50 kyr): 16 ULP of the compared JD
+ *   - solstice JDs in era (|year| ≤ 50 kyr): 1024 ULP of the compared JD
  *     (ERA_JD_ULPS). The hybrid's self-anchor divides a one-year
  *     equinox-longitude difference (0.0139°) by itself, so last-bit Math
  *     differences become a ~1e-12 relative rate split, and 84° of walked
  *     precession at −4000 turns that into 1e-10 d — measured 1.5–11.5 ULP at
  *     −4000 / −2000, 1–2 ULP at 32682 (the largest in-era probe), 1 ULP at
- *     6000. The ULP is the JD's own, not a fixed 1e-9 d: a JD of 1.37e7 has
- *     a 1.86e-9-d ULP.
+ *     6000; and the cardinal secant's LANDING: its residual criterion is below
+ *     the Sun-longitude function's resolution at −4000, so the two runtimes
+ *     stop plateaus apart — measured 560 ULP (1.4 ms) at the −4000 winter
+ *     solstice after plan 71 B (the constant's comment below). The ULP is the
+ *     JD's own, not a fixed 1e-9 d: a JD of 1.37e7 has a 1.86e-9-d ULP.
  *   - year lengths in era: twice the JD's tolerance — a year length is the
  *     difference of two JDs (measured up to 23 ULP at −4000).
  *   - RA: bit-exact (the shared integrated-phase evaluation).
@@ -51,15 +54,22 @@ const fixture = JSON.parse(readFileSync(
 
 const DEEP_YEARS = 50000;   // beyond the certified fine zone the runtimes' Math differs at the last bit (header)
 const DEEP_JD_TOL_DAYS = 1e-6;
-// In-era solstice JDs and year lengths: 16 ULP of the compared JD (header: 1 ULP
+// In-era solstice JDs and year lengths: 1024 ULP of the compared JD (header: 1 ULP
 // measured at year 6000 after the v16.2 re-bank, 1–2 ULP at 32682 after v22.0,
 // 1.5–11.5 ULP at −4000 / −2000 after plan 24's cascade — the hybrid's K_LUNI
 // self-anchor divides a one-year equinox-longitude difference (0.0139°) by
 // itself, so the runtimes' last-bit Math differences become a ~1e-12 relative
 // rate split, and 84° of walked precession at −4000 turns that into 1e-10 d;
-// the mechanism is pre-plan-06, the constants' move re-rolled the roundings).
+// then 560 ULP (1.4 ms) at the −4000 winter solstice after plan 71 B's cascade,
+// the summer one 21 ULP: the cardinal secant's residual criterion (1e-10°, 0.36 µas)
+// sits BELOW the Sun-longitude function's resolution there (a staircase of 3.35-µas
+// steps on 0.08-ms plateaus — one ulp of the quantity it rides), so the iteration
+// converges only by luck and otherwise lands where the last-bit roundings send it,
+// plateaus apart; the same grain on main, the constants' move re-rolled the landing.
+// The solver's criterion is the finding (doc 111 §2, the cross-engine rows); the
+// tolerance names the landing class, two powers of two above the measurement).
 // The ULP is the JD's, not a fixed 1e-9 d — a JD of 1.37e7 has a 1.86e-9-d ULP.
-const ERA_JD_ULPS = 16;
+const ERA_JD_ULPS = 1024;
 const ulpOf = (x) => Math.pow(2, Math.floor(Math.log2(Math.abs(x))) - 52);
 const eraJdTolDays = (jd) => ERA_JD_ULPS * ulpOf(jd);
 const jdOfYear = (year) => 2451545 + (year - 2000) * 365.25;

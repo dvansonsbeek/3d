@@ -167,6 +167,7 @@ const INPUT_FILES = [
   'packages/physics/src/climate/forecast-artifact.cjs',
   'packages/physics/src/climate/ice-threshold-model.cjs',
   'packages/physics/src/climate/committed-melt.cjs',
+  'packages/physics/src/earth/day-length-law.cjs',
   'data/ice-threshold-fit.json',
   'public/input/gia-load-physics.json',
   // v23.0 (measured): the tiers run on the SERIES-driven model (createModel with

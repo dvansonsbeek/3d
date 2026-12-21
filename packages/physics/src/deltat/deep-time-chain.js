@@ -47,6 +47,10 @@ import { createMeanObliquityHistory } from '../earth/mean-obliquity-history.cjs'
 // the composed law's lunar term carries its regime factor R(t), the month chain's
 // perigee and node of date carry the oblateness term of date.
 import { createLaplacePlaneRegime } from '../earth/laplace-plane.cjs';
+// The day's law — ONE home earth/day-length-law.cjs (plan 71 B): the vertical angular momentum conserved up to the
+// solar tide's transfer, with the reduced mass, the Sun-perturbed mean motion and the spin-dependent moment; the
+// former scalar form kept as the Laplace regime's seed.
+import { createDayLengthLaw, spinMomentFactors } from '../earth/day-length-law.cjs';
 import { NAVIGABLE_PAST_YEARS, NAVIGABLE_FUTURE_YEARS } from '../time/navigable-domain.cjs';
 import { createDeltaTCycles } from './cycles.cjs';
 import { createDeepTimeLod } from './deep-time.cjs';
@@ -269,6 +273,18 @@ export function createDeepTimeChain(deps) {
     const torqueKgM2PerS2 = -iEarthJ2000KgM2 * dOmegaDtRadPerS2;                                         // the spin's loss rate, positive
     const share = torqueKgM2PerS2 / (lunarKgM2PerS2 + torqueKgM2PerS2);                                  // DERIVED: the solar fraction of the total braking torque
     const torqueKgM2PerSPerYr = torqueKgM2PerS2 * SEC_PER_YR;
+    // The VERTICAL component the Sun's tide carries out of the Earth–Moon system (plan 71 B — the quantity the
+    // day-length law conserves): per solar constituent S_W·C·ω̇·cos ε̄₀ − C·ω·sin ε̄₀·ε̇, the tilt rows the same
+    // table's dε/dt column (the K rows on the same partition), S_W the moment's spin-dependence factor
+    // (earth/day-length-law spinMomentFactors), ω the sidereal rotation rate.
+    const DE = ST.constituentObliquityRateMuasPerYr;
+    const SD = C.giaLoadPhysics.earthMoiSpinDependence;
+    const eps0Rad = (meanObliquity.meanObliquityJ2000Deg * Math.PI) / 180;
+    const wSid0 = (2 * Math.PI) / meanLengthOfDay + (2 * Math.PI) / meanSiderealYearSeconds;
+    const sW0 = spinMomentFactors({ omegaRadPerS: wSid0, earthRadiusM: EPOCH_PARAMS.earthRadiusM, gmEarthAloneM3S2: GM_EARTH_ALONE * 1e9, fluidLoveNumberK2f: SD.fluidLoveNumberK2f, sphericalDistortionSf: SD.sphericalDistortionSf }).sW;
+    const solarObliquityRateRadPerS = ((DE.S2 + DE.P1 + kSolarFraction * (DE.K1 + DE.K2)) * (Math.PI / 648000 / 1e6)) / SEC_PER_YR;
+    const torqueZKgM2PerS2 = -(sW0 * iEarthJ2000KgM2 * dOmegaDtRadPerS2 * Math.cos(eps0Rad) - iEarthJ2000KgM2 * wSid0 * Math.sin(eps0Rad) * solarObliquityRateRadPerS);   // the z-loss rate, positive
+    const torqueZKgM2PerSPerYr = torqueZKgM2PerS2 * SEC_PER_YR;
     const D = alphaGia.domain;
     const pastEdgeYr = D.recordEndKyrBP * 1000, futureEdgeYr = -D.forecastEndKyrBP * 1000, joinYr = D.joinKyr * 1000;
     const smooth = (/** @type {number} */ x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
@@ -300,6 +316,14 @@ export function createDeepTimeChain(deps) {
       lEmAtAgeKgm2S: (tMa) => lEm0 + torqueKgM2PerSPerYr * effectiveYrAtAgeYr(tMa * 1e6),
       /** its rate in FORWARD time, kg m²/s per year (negative: the system loses spin to the orbit). @param {number} tMa */
       lEmRateKgm2SPerYrAtAge: (tMa) => -torqueKgM2PerSPerYr * weightAtAgeYr(tMa * 1e6),
+      /** the VERTICAL loss rate the day-length law conserves against, kg m²/s² (positive) — the cited solar rows' dω/dt and dε/dt */
+      torqueZKgM2PerS2,
+      /** the vertical momentum's transfer so far relative to J2000, kg m²/s: positive into the past (not yet lost), negative ahead. @param {number} tMa */
+      lZTransferKgm2SAtAge: (tMa) => torqueZKgM2PerSPerYr * effectiveYrAtAgeYr(tMa * 1e6),
+      /** its FORWARD rate, kg m²/s per year (negative). @param {number} tMa */
+      lZTransferRateKgm2SPerYrAtAge: (tMa) => -torqueZKgM2PerSPerYr * weightAtAgeYr(tMa * 1e6),
+      /** the transfer held beyond the record domain — the genesis edge's constant */
+      lZTransferDeepPastKgm2S: torqueZKgM2PerSPerYr * effectiveYrAtAgeYr(pastEdgeYr + joinYr),
       weightAtAgeYr, effectiveYrAtAgeYr,
     });
   })();
@@ -352,8 +376,57 @@ export function createDeepTimeChain(deps) {
     return Math.abs((z.omegaRadPerYr * 180) / Math.PI) * 3600;
   })();
 
+  // The Moon's J2000 periods on the IAU inputs — ONE home (B3): the star-referenced
+  // apsidal/nodal anchors the month chain rides, and the days forms the twins publish.
+  const moonPeriods = computeMoonPeriodsJ2000({
+    moonSiderealMonthDays: moonSiderealMonth,
+    moonApsidalPrecessionDaysOfDate: C.moonReference.moonApsidalPrecessionDaysOfDateInput,
+    moonNodalPrecessionDaysOfDate: C.moonReference.moonNodalPrecessionDaysOfDateInput,
+    axialPrecessionJ2000Days, meanSiderealYearDays, meanSolarYearDays,
+  });
+  const { moonApsidalJ2000Seconds, moonNodalJ2000Seconds, moonSiderealMonthJ2000Seconds } = moonPeriods;
+
+  // ── The day's law (plan 71 B) — ONE home earth/day-length-law.cjs ────────
+  // L_z = C(α, ω) ω cos ε̄ + L_orb(a) ⟨cos⟩, conserved up to the solar tide's vertical transfer; the orbit tilt
+  // ⟨cos⟩ = cos θ_L cos i_L is a LAZY read of a Laplace regime assembled below. The regime's hydrostatic J₂ needs
+  // the day, the day needs the regime's tilt: the loop is cut by ITERATION, each iterate a table — the SEED regime
+  // on the former scalar day, a first law on its tilt, the SHIPPED regime on that law's day, and the shipped law on
+  // the shipped regime's tilt. The tilt enters the day at 6e-4 at the genesis edge and the day enters the tilt at
+  // 2 % per 2 % there, so the second iterate is the fixed point to 1e-6° in the tilt and 1e-8 s in the day
+  // (test:lunar-braking pins both; doc 111 §1.68). Every rate is evaluated after assembly.
+  /** @param {(tMa: number) => number|null} orbitTiltCosAtAge */
+  const makeDayLengthLaw = (orbitTiltCosAtAge) => createDayLengthLaw({
+    constants: {
+      earthMassKg: EPOCH_PARAMS.earthMassKg, earthRadiusM: EPOCH_PARAMS.earthRadiusM, moonMassKg: EPOCH_PARAMS.moonMassKg,
+      gmEarthMoonM3S2: EPOCH_PARAMS.gmEarthMoonM3S2, gmEarthAloneM3S2: GM_EARTH_ALONE * 1e9, moonEccentricityFactor: EPOCH_PARAMS.moonEccentricityFactor,
+      lodJ2000Seconds: EPOCH_PARAMS.lodNowH13Seconds, moonDistanceJ2000M: EPOCH_PARAMS.moonDistanceNowM,
+      moonSiderealMonthJ2000Seconds, siderealYearJ2000Seconds: meanSiderealYearSeconds,
+      meanObliquityJ2000Deg: meanObliquity.meanObliquityJ2000Deg, alphaJ2000: earthMoiFactorJ2000,
+      fluidLoveNumberK2f: C.giaLoadPhysics.earthMoiSpinDependence.fluidLoveNumberK2f, sphericalDistortionSf: C.giaLoadPhysics.earthMoiSpinDependence.sphericalDistortionSf,
+      totalAngularMomentumKgM2S: EPOCH_PARAMS.totalAngularMomentumKgM2S, scalarLockDistanceM: EPOCH_PARAMS.moonLockDistanceM,
+      // the hand-over age: the navigable domain's edge (the histories' last sample sits 5 kyr beyond it)
+      historyEdgeMa: NAVIGABLE_PAST_YEARS / 1e6,
+    },
+    fns: {
+      moonDistanceMetresAtAge: recession.distanceMetresAtAge, moonDistanceSlopeMetresPerMaAtAge: recession.slopeMetresPerMaAtAge,
+      alphaAtAge: earthMoiFactorAtAge, alphaRateAtAge: earthMoiFactorRateAtAge,
+      meanObliquityDegAtAge: meanObliquity.meanObliquityDegAtAge,
+      orbitTiltCosAtAge,
+      lZTransferKgm2SAtAge: solarTorque.lZTransferKgm2SAtAge, lZTransferRateKgm2SPerYrAtAge: solarTorque.lZTransferRateKgm2SPerYrAtAge,
+      lZTransferDeepPastKgm2S: solarTorque.lZTransferDeepPastKgm2S, lEmAtAgeKgm2S: solarTorque.lEmAtAgeKgm2S,
+    },
+  });
+  /** ⟨cos⟩ = cos θ_L cos i_L from a regime (a lazy read). @param {() => ReturnType<typeof createLaplacePlaneRegime>} regime */
+  const orbitTiltCosFrom = (regime) => (/** @type {number} */ tMa) => {
+    const th = regime().laplaceTiltFromEclipticDegAtAge(tMa), i = regime().freeInclinationDegAtAge(tMa);
+    return th === null || i === null ? null : Math.cos((th * Math.PI) / 180) * Math.cos((i * Math.PI) / 180);
+  };
+  const dayLengthLawFirstIterate = makeDayLengthLaw(orbitTiltCosFrom(() => laplaceRegimeSeed));
+  const dayLengthLaw = makeDayLengthLaw(orbitTiltCosFrom(() => laplaceRegime));
+
   // ── The LOD/ΔT core ───────────────────────────────────────────────────────
   const deepLod = createDeepTimeLod({
+    dayLengthLaw,
     constants: {
       lTotalEmKgm2S: EPOCH_PARAMS.totalAngularMomentumKgM2S,
       mMoonAloneKg: EPOCH_PARAMS.moonMassKg,
@@ -388,24 +461,16 @@ export function createDeepTimeChain(deps) {
   });
 
   // ── Layer 0 primitives ────────────────────────────────────────────────────
-  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, alphaAtAgeMa: earthMoiFactorAtAge, moonDistanceMetresAtAge: recession.distanceMetresAtAge, meanObliquityCosRatioAtAge: meanObliquity.cosRatioAtAge, lEmAtAgeKgm2S: solarTorque.lEmAtAgeKgm2S, /** The Laplace-plane regime factor R(t) of the lunar torque term — the coupled spin–orbit precession inside the Laplace radius, 1 at J2000 (ONE home earth/laplace-plane). */ lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa) });
+  const l0 = createEpochPrimitives({ params: EPOCH_PARAMS, alphaAtAgeMa: earthMoiFactorAtAge, moonDistanceMetresAtAge: recession.distanceMetresAtAge, meanObliquityCosRatioAtAge: meanObliquity.cosRatioAtAge, /** the day of date — the one-home law (plan 71 B) */ lodSecondsAtAge: dayLengthLaw.lodSecondsAtAge, /** The Laplace-plane regime factor R(t) of the lunar torque term — the coupled spin–orbit precession inside the Laplace radius, 1 at J2000 (ONE home earth/laplace-plane). */ lunarRegimeFactorAtAge: (/** @type {number} */ tMa) => laplaceRegime.regimeFactorAtAge(tMa) });
 
   // ── The ONE deep e and the lunar month chain ──────────────────────────────
   const deepEcc = createDeepEccChannel(deps.deepModes);
   /** [g(t)/g₀]^s — the e_E-channel modulation; ≡ 1 at J2000. @param {number} tMa @param {number} s @returns {number} */
   const eCompModulation = (tMa, s) => deepEcc.modulation(tMa, s);
 
-  // The Moon's J2000 periods on the IAU inputs — ONE home (B3): the star-referenced
-  // apsidal/nodal anchors the month chain rides, and the days forms the twins publish.
-  const moonPeriods = computeMoonPeriodsJ2000({
-    moonSiderealMonthDays: moonSiderealMonth,
-    moonApsidalPrecessionDaysOfDate: C.moonReference.moonApsidalPrecessionDaysOfDateInput,
-    moonNodalPrecessionDaysOfDate: C.moonReference.moonNodalPrecessionDaysOfDateInput,
-    axialPrecessionJ2000Days, meanSiderealYearDays, meanSolarYearDays,
-  });
-  const { moonApsidalJ2000Seconds, moonNodalJ2000Seconds, moonSiderealMonthJ2000Seconds } = moonPeriods;
+  // (the Moon's J2000 periods — moonPeriods — are computed above the day's law, which reads the sidereal month)
 
-  /** The chain's name for the Layer-1/2 mean day of date (deepLod.lodSecondsAtAge): LOD = 2π·I(t)/(L_EM − L_Moon) on the cited history, null beyond its span. @param {number} tMa @returns {number|null} */
+  /** The chain's name for the Layer-1/2 mean day of date (deepLod.lodSecondsAtAge — the day-length law's day: the vertical angular momentum conserved up to the solar transfer, plan 71 B) on the cited histories, null beyond their span. @param {number} tMa @returns {number|null} */
   const meanLodSecondsAtAge = (tMa) => deepLod.lodSecondsAtAge(tMa);
   /** The chain's name for the sidereal year of date (deepLod.siderealYearSecondsAtAge): the J2000 year on the solar-mass law. @param {number} tMa @returns {number} */
   const meanSiderealYearSecondsAtAge = (tMa) => deepLod.siderealYearSecondsAtAge(tMa);
@@ -426,7 +491,10 @@ export function createDeepTimeChain(deps) {
       sPerigee: moonEccSensitivities.perigeePhysical, sNode: moonEccSensitivities.nodePhysical,
     },
     fns: {
-      meanLodSecondsAtAge,
+      // the solar Δa term's day rides the day-length law's SEED: the Laplace regime reads this chain's solar node
+      // and perigee forms, and the law reads the regime's tilt — the seed cuts the cycle (plan 71 B); the term is a
+      // 1e-4 correction whose own day-dependence is below 1e-6 at the genesis edge
+      meanLodSecondsAtAge: dayLengthLaw.scalarSeedLodSecondsAtAge,
       meanSiderealYearSecondsAtAge,
       precessionPeriodYearsAtAge: meanLunisolarPrecessionPeriodYearsAtAge,
       modulation: eCompModulation,
@@ -439,7 +507,9 @@ export function createDeepTimeChain(deps) {
   // Built after the month chain (it reads the chain's SOLAR perigee/node forms); the LOD core,
   // layer0 and the month chain read it lazily. J₂ of date hydrostatic on the conservation LOD,
   // ε̄ the cited mean obliquity, the free inclination derived on the cited distance.
-  const laplaceRegime = createLaplacePlaneRegime({
+  /** The regime on a given day and moment of date — the shipped regime rides the day-length law's SEED (below); the gate
+   *  rebuilds it on the SHIPPED day to pin the seed's fixed point (plan 71 B). @param {(tMa: number) => number|null} lodFn @param {(tMa: number) => number} iEarthFn */
+  const makeLaplaceRegime = (lodFn, iEarthFn) => createLaplacePlaneRegime({
     constants: {
       earthJ2J2000: C.physicalConstants.earthJ2,
       earthRadiusMetres: EPOCH_PARAMS.earthRadiusM,
@@ -462,9 +532,11 @@ export function createDeepTimeChain(deps) {
     },
     fns: {
       moonDistanceMetresAtAge: recession.distanceMetresAtAge,
-      lodSecondsAtAge: meanLodSecondsAtAge,
+      // the regime's hydrostatic J₂ and spin momentum ride the day-length law's SEED (the former scalar form)
+      // and the moment of inertia on it — the law reads the regime's tilt, so the regime cannot read the law
+      lodSecondsAtAge: lodFn,
       meanObliquityDegAtAge: meanObliquity.meanObliquityDegAtAge,
-      iEarthAtAge,
+      iEarthAtAge: iEarthFn,
       lunarNodeSolarPeriodSecondsAtAge: moonChain.nodePrecessionSolarSecondsAtAge,
       lunarPerigeeSolarPeriodSecondsAtAge: moonChain.perigeePrecessionSolarSecondsAtAge,
       p0ArcsecPerYr: precessionRateJ2000ArcsecPerYr,
@@ -473,6 +545,11 @@ export function createDeepTimeChain(deps) {
       underAlphaReferencePin: withLatticeAlpha,
     },
   });
+  // The iterates (plan 71 B, the day-length law's comment above): the SEED regime on the former scalar day feeds the
+  // first law's orbit tilt (no cycle: the seed reads no law); the SHIPPED regime — every published tilt, factor and
+  // period — rides the first law's day and moment; the shipped law reads the shipped regime's tilt.
+  const laplaceRegimeSeed = makeLaplaceRegime(dayLengthLaw.scalarSeedLodSecondsAtAge, dayLengthLaw.momentOfInertiaOnSeedAtAgeKgm2);
+  const laplaceRegime = makeLaplaceRegime(dayLengthLawFirstIterate.lodSecondsAtAge, (/** @type {number} */ tMa) => dayLengthLawFirstIterate.momentOfInertiaAtAgeKgm2(tMa) ?? iEarthAtAge(tMa));
 
   // ── The ΔT integrator with the flag-keyed cache and the SEQUENTIAL adds ───
   /** @type {Map<string, number>} */
@@ -570,6 +647,7 @@ export function createDeepTimeChain(deps) {
     EPOCH_PARAMS, ageAnchorYear,
     // the pieces
     alphaGia, earthMoiFactorAtAge, earthMoiFactorRateAtAge, withLatticeAlpha, withShippedAlpha, j2RatioAtYear, iEarthAtAge, solarTorque,
+    dayLengthLaw, dayLengthLawFirstIterate, laplaceRegimeOnDay: makeLaplaceRegime, laplaceRegimeSeed,
     recession, meanObliquity, dtCycles, s3ArcsecPerYr, deepLod, l0, deepEcc, eCompModulation, moonChain, moonEccSensitivities, laplaceRegime,
     // the family
     meanMoonDistanceMetresAtAge: recession.distanceMetresAtAge,

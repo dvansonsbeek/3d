@@ -2026,6 +2026,7 @@ function runJointMode() {
     'packages/physics/src/climate/forecast-artifact.cjs',
     'packages/physics/src/climate/ice-threshold-model.cjs',
     'packages/physics/src/climate/committed-melt.cjs',
+    'packages/physics/src/earth/day-length-law.cjs',
     'data/ice-threshold-fit.json',
     'public/input/gia-load-physics.json',
     'packages/physics/src/time/calendar.cjs',

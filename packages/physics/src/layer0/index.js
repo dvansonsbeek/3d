@@ -62,7 +62,7 @@
  *   moonDistanceMetresAtAge: (tMa: number) => number|null,
  *   meanObliquityCosRatioAtAge?: (tMa: number) => number|null,
  *   lunarRegimeFactorAtAge?: (tMa: number) => number|null,
- *   lEmAtAgeKgm2S?: (tMa: number) => number}} deps —
+ *   lodSecondsAtAge: (tMa: number) => number|null}} deps —
  *   moonDistanceMetresAtAge is the engine's cited distance history
  *   (deltat/moon-distance-history: Farhat et al. 2022 as a shape on the
  *   J2000 anchor — the cited input);
@@ -70,12 +70,13 @@
  *   (earth/mean-obliquity-history) — OPTIONAL, absent → 1;
  *   lunarRegimeFactorAtAge the Laplace-plane regime factor R(t) on the
  *   composed law's lunar term (earth/laplace-plane) — OPTIONAL, absent → 1;
- *   lEmAtAgeKgm2S the Earth–Moon angular momentum OF DATE (the chain's solar
- *   tide transfer, plan 69) — OPTIONAL, absent → the J2000 constant
- *   (conservation), bit-identical.
+ *   lodSecondsAtAge the day of date — the one-home law (earth/day-length-law,
+ *   plan 71 B), REQUIRED: this layer carries no second formula for the day.
  * @returns {EpochPrimitives}
  */
-export const createEpochPrimitives = ({ params: p, alphaAtAgeMa, moonDistanceMetresAtAge, meanObliquityCosRatioAtAge, lunarRegimeFactorAtAge, lEmAtAgeKgm2S }) => {
+export const createEpochPrimitives = ({ params: p, alphaAtAgeMa: _alphaAtAgeMa, moonDistanceMetresAtAge, meanObliquityCosRatioAtAge, lunarRegimeFactorAtAge, lodSecondsAtAge }) => {
+  // α of date is carried by the injected day's law (it enters the day there, nowhere else in this layer)
+  if (typeof lodSecondsAtAge !== 'function') throw new Error('layer0: the day of date must be injected (earth/day-length-law through the chain, ONE home) — the epoch layer carries no second formula');
   /**
    * Years before the epoch, in Ma. The ONE place this conversion lives.
    * @param {number} year
@@ -107,22 +108,14 @@ export const createEpochPrimitives = ({ params: p, alphaAtAgeMa, moonDistanceMet
   const lunarRegimeFactorCore = (t) => (lunarRegimeFactorAtAge ? lunarRegimeFactorAtAge(t) : 1);
 
   /**
-   * Length of day from the angular-momentum budget: as the Moon recedes it
-   * takes orbital angular momentum and Earth's spin slows to compensate; the
-   * system's own momentum is the one of date when the chain supplies it (the
-   * solar tide's transfer over the record domain, plan 69), else the J2000
-   * constant (conservation).
+   * Length of day of date — THE one-home law (earth/day-length-law, plan 71 B):
+   * the Earth–Moon system's vertical angular momentum conserved up to the solar
+   * tide's transfer, the Moon's recession taking the orbit's share and the spin
+   * slowing by the rest. Injected by the chain; this layer carries no formula.
    * @param {number} t age in Ma
-   * @returns {number|null} seconds; null past the tidal-lock asymptote or the history's span
+   * @returns {number|null} seconds; null past the lock or beyond the histories' span
    */
-  const lodSecondsCore = (t) => {
-    const a = moonDistanceMetresCore(t);
-    if (a === null || a <= 0 || a >= p.moonLockDistanceM) return null;
-    const iEarth = alphaAtAgeMa(t) * p.earthMassKg * p.earthRadiusM * p.earthRadiusM;
-    return (2 * Math.PI * iEarth)
-      / ((lEmAtAgeKgm2S ? lEmAtAgeKgm2S(t) : p.totalAngularMomentumKgM2S)
-         - p.moonMassKg * Math.sqrt(p.gmEarthMoonM3S2 * a) * p.moonEccentricityFactor);
-  };
+  const lodSecondsCore = (t) => lodSecondsAtAge(t);
 
   /**
    * Sidereal year. Driver 2 alone — solar mass loss via Kepler, `dT/T = -2 dM/M`
