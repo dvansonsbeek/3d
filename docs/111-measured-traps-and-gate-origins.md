@@ -812,8 +812,12 @@ than measured and the on-grain rows fail): at nine epochs × four types the
 solve converges before its bound, lands within two angular steps of the grain
 the test measures itself at the landing, four seeds land within 16 plateaus,
 the same seed is bit-identical, and `cardinal.jdNearUT` ≡ the detail's
-landing. The cross-engine row's tolerance names the landing class that
-remains, re-measured after the change (the constant's comment there).
+landing. Re-measured on the cross-engine probes after the change: every
+in-era solstice instant lands ≤ 2 ULP of the JD apart in the two runtimes
+(the −25,000 autumn equinox and the −2000 winter solstice at 2), the year
+lengths ≤ 5 ULP of the JD (the −4000 autumn equinox), the rest bit-exact —
+inside the self-anchor class, so the row's tolerance returns to the 16 ULP
+that named it, the 1024 of the luck-landed solve gone.
 
 ---
 
@@ -4089,6 +4093,7 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_VOCAB_PLANT=1/2` | `tools/check-vocabulary.mjs` | one phantom docs hit (`=1`) / one phantom code hit (`=2`) |
 | `ESSRT_WOBBLE_PLANT=1` | `test/browser/wobble-center.test.mjs` | the tolerances tightened 10,000× |
 | `ESSRT_CROSS_PLANT=1` | `test/cross-engine.test.mjs` | the first planet-chain comparison forced to twice its tolerance |
+| `ESSRT_CARDINAL_PLANT=1` | `packages/physics/test/cardinal-solver.test.mjs` | the solve's measured grain 1000× coarser — the on-grain rows fail (19 of 36) |
 | `ESSRT_EPOCH_PLANT=1` | `test/browser/epoch-consistency.test.mjs` | the first evaluator-vs-anchor difference +1 d |
 | `ESSRT_PACKAGE_PLANT=1` | `test/package-install.test.mjs` | the workspace coefficients hash compared as a wrong literal — the installed copy then fails the identity check |
 | `ESSRT_PERF_TIGHTEN=0.01` | `test/browser/perf-regression.test.mjs` | every limit × 0.01 — the ratio and time rows go red on the build they pass at 1.0 |

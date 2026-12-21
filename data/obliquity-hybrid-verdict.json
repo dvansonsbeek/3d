@@ -119,7 +119,7 @@
  },
  "inputs": {
   "generator": "node tools/verify/obliquity-hybrid.js --write",
-  "runtime_sec": 7,
+  "runtime_sec": 6,
   "files": {
    "data/la2004-earth-51myr-back.asc": "sha256:3f13b9f8e69085baf40bc67a2669e6f6af4148fef9218ed2158772aa91e35f8c",
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
@@ -140,7 +140,7 @@
    "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
    "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
    "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
-   "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:cabd002d09d5195d090d3558a2e28617d685655ca619a77f5fbd6ffa579026d8",
+   "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
    "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
    "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
    "packages/physics/src/model/delta-t.js": "sha256-tokens:68b7cfd341f14e8b5fe517dadac9cdf9d8205899b97a01df678915f63c017c20",
@@ -156,7 +156,7 @@
    "packages/physics/src/model/published-periods.js": "sha256-tokens:cdd7cff538b53baa69839342208ab2cf57c4425e70b4680972e9910615c053c0",
    "packages/physics/src/model/sun-and-eclipses.js": "sha256-tokens:30fdd008a2668afc3cc0d1f30d4efdc3fbfdd782e6ea16bea27237c56fdde05e",
    "packages/physics/src/model/sun-mean-longitude.js": "sha256-tokens:60c491cca306606542d99bba1c3ee31916e67fe1694cd97786cac4dc21082266",
-   "packages/physics/src/model/surface.js": "sha256-tokens:2f3b6e04352401af519d2f1bcc1dca122a80b21dce7397a6dd035356942edb89",
+   "packages/physics/src/model/surface.js": "sha256-tokens:b4ba955d3b8de315c83bc109fcaa88cd800ec40bf59afa718b4726ed4b051284",
    "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
    "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
    "public/input/gia-load-physics.json": "sha256-content:801ccc59ff940b6ea1e578645f33aa0ff50299f4c82115b91644281aa41fa4a2",

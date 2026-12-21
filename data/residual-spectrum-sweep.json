@@ -3811,13 +3811,13 @@
    "tMin": -2999.675990974344,
    "tMax": 2999.19501901892,
    "unit": "min",
-   "rms": 1.3272258519603684,
-   "rmsRaw": 1.3272258519603684,
+   "rms": 1.3272258548632594,
+   "rmsRaw": 1.3272258548632594,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9099411613072146,
-    "tau": 10.595760542340914
+    "rho": 0.9099411615368762,
+    "tau": 10.595760570677578
    },
    "grid": {
     "fMin": 0.00004167450835057724,
@@ -3825,20 +3825,20 @@
     "nFreq": 11997,
     "oversample": 4
    },
-   "floorAr1p99": 0.06321808886073216,
+   "floorAr1p99": 0.06321808899431927,
    "floorWhitep99": 0.00435763421387564,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.1648933303395,
-     "amplitude": 0.6533442294817605,
-     "power": 0.12670162268824448,
-     "overAr1Floor": 2.0041988768019374,
-     "overWhiteFloor": 29.0757820573373,
-     "amplitudeInterior": 0.2893085755523032,
-     "amplitudeFirstHalf": 1.2893759947398162,
-     "amplitudeSecondHalf": 0.6565140056211182,
+     "amplitude": 0.6533442319687695,
+     "power": 0.12670162297341617,
+     "overAr1Floor": 2.0041988770777532,
+     "overWhiteFloor": 29.075782122779163,
+     "amplitudeInterior": 0.2893085858212644,
+     "amplitudeFirstHalf": 1.2893760085313444,
+     "amplitudeSecondHalf": 0.6565140022565806,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3864,13 +3864,13 @@
    "tMin": -2999.41852483802,
    "tMax": 2999.4468377437797,
    "unit": "min",
-   "rms": 1.2683031198098231,
-   "rmsRaw": 1.2683031198098231,
+   "rms": 1.2683031281624706,
+   "rmsRaw": 1.2683031281624706,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.8986563125340484,
-    "tau": 9.358299917521258
+    "rho": 0.8986563127883739,
+    "tau": 9.358299942306882
    },
    "grid": {
     "fMin": 0.00004167454758351247,
@@ -3878,20 +3878,20 @@
     "nFreq": 11997,
     "oversample": 4
    },
-   "floorAr1p99": 0.05717080281755339,
+   "floorAr1p99": 0.05717080294297853,
    "floorWhitep99": 0.004357532387492127,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.1623833696895,
-     "amplitude": 0.6566261534702162,
-     "power": 0.14113594265139132,
-     "overAr1Floor": 2.4686716942176252,
-     "overWhiteFloor": 32.38896010423429,
-     "amplitudeInterior": 0.18504919934772318,
-     "amplitudeFirstHalf": 1.2110009437757017,
-     "amplitudeSecondHalf": 0.8136681612745725,
+     "amplitude": 0.656626167937448,
+     "power": 0.14113594781746985,
+     "overAr1Floor": 2.468671779163871,
+     "overWhiteFloor": 32.38896128978568,
+     "amplitudeInterior": 0.1850492017575107,
+     "amplitudeFirstHalf": 1.2110009431105322,
+     "amplitudeSecondHalf": 0.8136681498220935,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3917,13 +3917,13 @@
    "tMin": -2999.172350027432,
    "tMax": 2999.703974306767,
    "unit": "min",
-   "rms": 1.2561299710608682,
-   "rmsRaw": 1.2561299710608682,
+   "rms": 1.25612995292155,
+   "rmsRaw": 1.25612995292155,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9461197907620749,
-    "tau": 18.054702864471903
+    "rho": 0.9461197893410598,
+    "tau": 18.05470237487102
    },
    "grid": {
     "fMin": 0.000041674471431572126,
@@ -3931,20 +3931,20 @@
     "nFreq": 11997,
     "oversample": 4
    },
-   "floorAr1p99": 0.09643851887149493,
+   "floorAr1p99": 0.09643851628980935,
    "floorWhitep99": 0.004357488175076702,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.167255259644,
-     "amplitude": 0.6458381732462335,
-     "power": 0.1495833463931577,
-     "overAr1Floor": 1.5510746965377875,
-     "overWhiteFloor": 34.327883492311415,
-     "amplitudeInterior": 0.15522010331451014,
-     "amplitudeFirstHalf": 1.1688857293239245,
-     "amplitudeSecondHalf": 0.7719538321469854,
+     "amplitude": 0.6458381577167848,
+     "power": 0.1495833441686136,
+     "overAr1Floor": 1.5510747149935162,
+     "overWhiteFloor": 34.32788298180077,
+     "amplitudeInterior": 0.15522009538457315,
+     "amplitudeFirstHalf": 1.1688857032821804,
+     "amplitudeSecondHalf": 0.7719538342368468,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3970,13 +3970,13 @@
    "tMin": -2999.929691004845,
    "tMax": 2999.9520462713463,
    "unit": "min",
-   "rms": 1.318448588009904,
-   "rmsRaw": 1.318448588009904,
+   "rms": 1.3184486179723625,
+   "rmsRaw": 1.3184486179723625,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.952988322664373,
-    "tau": 20.7668889066325
+    "rho": 0.952988323542861,
+    "tau": 20.76688930418975
    },
    "grid": {
     "fMin": 0.000041667487951769904,
@@ -3984,20 +3984,20 @@
     "nFreq": 11999,
     "oversample": 4
    },
-   "floorAr1p99": 0.11210026786893948,
+   "floorAr1p99": 0.11210026934047913,
    "floorWhitep99": 0.004369298822547068,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.614105456085,
-     "amplitude": 0.6415879394876702,
-     "power": 0.13355342939383724,
-     "overAr1Floor": 1.1913747570164546,
-     "overWhiteFloor": 30.56632993482984,
-     "amplitudeInterior": 0.24515127145077992,
-     "amplitudeFirstHalf": 1.2439092125082487,
-     "amplitudeSecondHalf": 0.6333207018084394,
+     "amplitude": 0.6415879708634434,
+     "power": 0.13355343776324982,
+     "overAr1Floor": 1.191374816037342,
+     "overWhiteFloor": 30.566331850334578,
+     "amplitudeInterior": 0.24515125360748502,
+     "amplitudeFirstHalf": 1.2439092170215382,
+     "amplitudeSecondHalf": 0.63332075615374,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -5396,17 +5396,17 @@
    "split": {
     "VE": {
      "n": 6000,
-     "rmsTotalMin": 1.3272258519603684,
+     "rmsTotalMin": 1.3272258548632594,
      "rmsSunPartMin": 1.2977614146034342,
-     "rmsTierPartMin": 0.034742882454034736,
+     "rmsTierPartMin": 0.034742885497169,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.01073431109443219,
-       "doubletA": 0.008909941601459533,
-       "doubletB": 0.004848276798671487,
-       "venus2V3E": 0.3526526083865014,
-       "venus3V5E": 0.13307569232145214,
-       "dMinusMpAlias": 0.002770137040613664
+       "dAlias": 0.0107343090481611,
+       "doubletA": 0.008909942929296444,
+       "doubletB": 0.004848277648118276,
+       "venus2V3E": 0.35265261457958863,
+       "venus3V5E": 0.13307569361388194,
+       "dMinusMpAlias": 0.0027701336871882236
       },
       "sunPart": {
        "dAlias": 0.010621822579990527,
@@ -5417,28 +5417,28 @@
        "dMinusMpAlias": 0.0026840587728011746
       },
       "tierPart": {
-       "dAlias": 0.0001233849383032281,
-       "doubletA": 0.00013663236795197854,
-       "doubletB": 0.00005220527426391798,
-       "venus2V3E": 0.007696906754604661,
-       "venus3V5E": 0.003630868421410949,
-       "dMinusMpAlias": 0.00008931142415398715
+       "dAlias": 0.00012338338983064972,
+       "doubletA": 0.000136634460914414,
+       "doubletB": 0.00005220243184666469,
+       "venus2V3E": 0.007696912547877845,
+       "venus3V5E": 0.0036308714004740996,
+       "dMinusMpAlias": 0.00008930863468852315
       }
      }
     },
     "SS": {
      "n": 6000,
-     "rmsTotalMin": 1.2683031198098231,
+     "rmsTotalMin": 1.2683031281624706,
      "rmsSunPartMin": 1.239815339965385,
-     "rmsTierPartMin": 0.030613290422945545,
+     "rmsTierPartMin": 0.03061330456899918,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.011169214254437277,
-       "doubletA": 0.00447314380624782,
-       "doubletB": 0.0024804262894336927,
-       "venus2V3E": 0.3996792022183264,
-       "venus3V5E": 0.1812763063778669,
-       "dMinusMpAlias": 0.0019591527003055133
+       "dAlias": 0.011169217970776983,
+       "doubletA": 0.004473140272100695,
+       "doubletB": 0.0024804185698793935,
+       "venus2V3E": 0.3996791967619561,
+       "venus3V5E": 0.18127630976085296,
+       "dMinusMpAlias": 0.0019591537671610503
       },
       "sunPart": {
        "dAlias": 0.010956137822032527,
@@ -5449,28 +5449,28 @@
        "dMinusMpAlias": 0.0019190458179600242
       },
       "tierPart": {
-       "dAlias": 0.00021711740352513026,
-       "doubletA": 0.00007143275373356421,
-       "doubletB": 0.000030320838625595323,
-       "venus2V3E": 0.010145122020756906,
-       "venus3V5E": 0.0042721639687589635,
-       "dMinusMpAlias": 0.00004062088409471245
+       "dAlias": 0.00021711947882587974,
+       "doubletA": 0.00007143077429740618,
+       "doubletB": 0.00003031337885893801,
+       "venus2V3E": 0.010145116665080823,
+       "venus3V5E": 0.004272167026614296,
+       "dMinusMpAlias": 0.000040620907551916275
       }
      }
     },
     "AE": {
      "n": 6000,
-     "rmsTotalMin": 1.2561299710608682,
+     "rmsTotalMin": 1.25612995292155,
      "rmsSunPartMin": 1.2801673586457418,
-     "rmsTierPartMin": 0.029878804621947877,
+     "rmsTierPartMin": 0.02987882732093076,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.018535122121384993,
-       "doubletA": 0.006982201207522934,
-       "doubletB": 0.004712275796071644,
-       "venus2V3E": 0.20968368109387125,
-       "venus3V5E": 0.19708818074096812,
-       "dMinusMpAlias": 0.002409404655638876
+       "dAlias": 0.018535121835364446,
+       "doubletA": 0.0069822009717421755,
+       "doubletB": 0.004712279451436656,
+       "venus2V3E": 0.20968368543729718,
+       "venus3V5E": 0.19708818543907813,
+       "dMinusMpAlias": 0.0024094057611093633
       },
       "sunPart": {
        "dAlias": 0.018869521192876257,
@@ -5481,28 +5481,28 @@
        "dMinusMpAlias": 0.002440432275127986
       },
       "tierPart": {
-       "dAlias": 0.0003359279235707649,
-       "doubletA": 0.00008704142750472274,
-       "doubletB": 0.00004151210299990451,
-       "venus2V3E": 0.003925394742372242,
-       "venus3V5E": 0.00386739783969136,
-       "dMinusMpAlias": 0.00003616613710827468
+       "dAlias": 0.00033592832534719335,
+       "doubletA": 0.00008704100319344069,
+       "doubletB": 0.00004150957323458483,
+       "venus2V3E": 0.0039253914875672456,
+       "venus3V5E": 0.003867392755653613,
+       "dMinusMpAlias": 0.000036165573925409405
       }
      }
     },
     "WS": {
      "n": 6000,
-     "rmsTotalMin": 1.3185283753296506,
+     "rmsTotalMin": 1.318528405353763,
      "rmsSunPartMin": 1.3521199560856907,
-     "rmsTierPartMin": 0.035607156043934815,
+     "rmsTierPartMin": 0.035607120460460356,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.0047664190714820495,
-       "doubletA": 0.005363189150787123,
-       "doubletB": 0.004187525382739811,
-       "venus2V3E": 0.13592239874529707,
-       "venus3V5E": 0.17999333759364441,
-       "dMinusMpAlias": 0.0025175216675946085
+       "dAlias": 0.0047664257300338315,
+       "doubletA": 0.0053631855576551915,
+       "doubletB": 0.004187529937823983,
+       "venus2V3E": 0.13592239169069864,
+       "venus3V5E": 0.17999334568296974,
+       "dMinusMpAlias": 0.0025175289891175494
       },
       "sunPart": {
        "dAlias": 0.004752375743709833,
@@ -5513,12 +5513,12 @@
        "dMinusMpAlias": 0.0025464670145740275
       },
       "tierPart": {
-       "dAlias": 0.0001319842655237174,
-       "doubletA": 0.00013640555194785852,
-       "doubletB": 0.0001131725606562618,
-       "venus2V3E": 0.0028723866507803495,
-       "venus3V5E": 0.004763865328348564,
-       "dMinusMpAlias": 0.0000327939681365843
+       "dAlias": 0.00013197196113548166,
+       "doubletA": 0.00013640924525111983,
+       "doubletB": 0.00011316874477547144,
+       "venus2V3E": 0.0028723933104908565,
+       "venus3V5E": 0.004763857102280981,
+       "dMinusMpAlias": 0.00003278621097577095
       }
      }
     }
@@ -6663,7 +6663,7 @@
  },
  "inputs": {
   "generator": "node tools/explore/residual-spectra/write-sweep.mjs --write",
-  "runtime_sec": 2974,
+  "runtime_sec": 3052,
   "files": {
    "data/deltaT-4flag-fit.json": "sha256-content:a5564c414aae6ef9b5fe34a230f8f869846ce578328605151bc29417b37e51f8",
    "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
@@ -6685,7 +6685,7 @@
    "packages/physics/src/eclipse/finders.cjs": "sha256-tokens:a9a6f1456f5a22f15d65bb3caeb393204d536f5ca50e156271d9c66ce28826fb",
    "packages/physics/src/eclipse/formula.cjs": "sha256-tokens:6b0e1028d8b1eac068a98898e2a8e58cd9105612193cb536215c46f6063456df",
    "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
-   "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:cabd002d09d5195d090d3558a2e28617d685655ca619a77f5fbd6ffa579026d8",
+   "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
    "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
    "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
    "packages/physics/src/model/delta-t.js": "sha256-tokens:68b7cfd341f14e8b5fe517dadac9cdf9d8205899b97a01df678915f63c017c20",
@@ -6701,7 +6701,7 @@
    "packages/physics/src/model/published-periods.js": "sha256-tokens:cdd7cff538b53baa69839342208ab2cf57c4425e70b4680972e9910615c053c0",
    "packages/physics/src/model/sun-and-eclipses.js": "sha256-tokens:30fdd008a2668afc3cc0d1f30d4efdc3fbfdd782e6ea16bea27237c56fdde05e",
    "packages/physics/src/model/sun-mean-longitude.js": "sha256-tokens:60c491cca306606542d99bba1c3ee31916e67fe1694cd97786cac4dc21082266",
-   "packages/physics/src/model/surface.js": "sha256-tokens:2f3b6e04352401af519d2f1bcc1dca122a80b21dce7397a6dd035356942edb89",
+   "packages/physics/src/model/surface.js": "sha256-tokens:b4ba955d3b8de315c83bc109fcaa88cd800ec40bf59afa718b4726ed4b051284",
    "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
    "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
    "packages/physics/src/moon/arguments.cjs": "sha256-tokens:43fb935601b4aaa49e1e89620bc9c844faa3d02a9ebe9ebcacd720ae324d1cc0",
