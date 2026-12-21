@@ -786,7 +786,6 @@
   },
   "inputs": {
     "generator": "node tools/verify/lunar-alignment.js --write",
-    "runtime_sec": 171,
     "files": {
       "data/core-mantle-resonator-stage1.json": "sha256-content:bd3e5765e50ce25791f87caa9377161f353d70b0d9281000a93fad33d1e3467c",
       "data/deltaT-4flag-fit.json": "sha256-content:a5564c414aae6ef9b5fe34a230f8f869846ce578328605151bc29417b37e51f8",
@@ -815,7 +814,6 @@
       "packages/physics/src/eclipse/finders.cjs": "sha256-tokens:a9a6f1456f5a22f15d65bb3caeb393204d536f5ca50e156271d9c66ce28826fb",
       "packages/physics/src/eclipse/formula.cjs": "sha256-tokens:6b0e1028d8b1eac068a98898e2a8e58cd9105612193cb536215c46f6063456df",
       "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
-      "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
       "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
       "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
       "packages/physics/src/model/delta-t.js": "sha256-tokens:68b7cfd341f14e8b5fe517dadac9cdf9d8205899b97a01df678915f63c017c20",
@@ -852,7 +850,7 @@
       "public/input/lunar-eclipses-stephenson-2016.json": "sha256-content:c082918aaa96aed902b7222c1171003493bab3acad37c4f78adacbae3e69ba84",
       "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
       "tools/lib/deep-time.js": "sha256-tokens:e98428133c4afefcbe03f4ed3568ad47b8ad0b2d6c60ed74f41dc7f493cc9a5f",
-      "tools/verify/lunar-alignment.js": "sha256-tokens:8f50c1ee6d9cf032c6cd1fc9045eabf26ee6dcf9e5e675d26cd072d707ed3386"
+      "tools/verify/lunar-alignment.js": "sha256-tokens:8e0b33efc7d961714e38e44a4784b7cb012fd8789c30001e518131d7c0e2c7bc"
     }
   }
 }

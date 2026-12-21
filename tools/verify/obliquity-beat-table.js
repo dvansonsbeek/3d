@@ -23,7 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { ROOT, buildInputsBlock, modelSourceFiles } = require('../lib/artifact-inputs');
+const { ROOT, buildInputsBlock, modelSourceFilesExcluding } = require('../lib/artifact-inputs');
 const { createModel } = require('@essrt/physics');
 const { NAVIGABLE_PAST_YEARS, NAVIGABLE_FUTURE_YEARS } = require('@essrt/physics/time/navigable-domain');
 const { HYBRID_BEAT_TABLE_NODE_YEARS } = require('@essrt/physics/earth/scene-obliquity');
@@ -60,7 +60,10 @@ const INPUT_FILES = [
   'data/spin-axis-checkpoints.json',
   'public/input/astro-reference.json',
   'public/input/climate-formula-coefficients.json',
-  ...modelSourceFiles(),
+  // the model's slices MINUS the eclipse tier and the cardinal solve (plan 72 piece B): the table is the hybrid's beat
+  // on the obliquity, precession and GIA evaluators, assembled by model.js before those two slices; the plain run is
+  // the referee (20 spread nodes reproduced by a fresh model, bit-exact).
+  ...modelSourceFilesExcluding(['sun-and-eclipses.js', 'cardinal-instants.js']),
 ];
 
 const series = require(path.join(ROOT, 'data', 'nbody-secular-series.json'));

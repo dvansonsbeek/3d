@@ -41,7 +41,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { ROOT, buildInputsBlock, modelSourceFiles } = require('../lib/artifact-inputs');
+const { ROOT, buildInputsBlock, modelSourceFilesExcluding } = require('../lib/artifact-inputs');
 const C = require('../lib/constants.js');
 
 const WRITE = process.argv.includes('--write');
@@ -133,7 +133,10 @@ const art = {
     'data/nbody-secular-walk.json',   // the series-integrated rate this artifact gates on (plan 70: the walk beside the series)
     'data/la2004-earth-51myr-back.asc',
     'data/lr04-stack.txt',   // v23.0: the realized window is the record's span
-    ...modelSourceFiles(),   // v23.0: the one-home window-mean pole rate the verdict gates on (the composer plus its slices, plan 15)
+    // v23.0: the one-home window-mean pole rate the verdict gates on (the composer plus its slices, plan 15) — MINUS the
+    // eclipse tier and the cardinal solve (plan 72 piece B): the verdict integrates the hybrid on the obliquity, precession
+    // and GIA evaluators, which model.js assembles before those two slices; the plain run is the referee (bit-exact).
+    ...modelSourceFilesExcluding(['sun-and-eclipses.js', 'cardinal-instants.js']),
     // R4 (measured): the verdict runs the hybrid on these evaluators; they
     // were not inputs, so the banked verdict had gone stale unseen (the
     // fitted-law rows 711″ → 529″, the deep fork rows) until an unrelated

@@ -655,7 +655,6 @@
   },
   "inputs": {
     "generator": "node tools/verify/eclipse-audit.js --write",
-    "runtime_sec": 8,
     "files": {
       "data/core-mantle-resonator-stage1.json": "sha256-content:bd3e5765e50ce25791f87caa9377161f353d70b0d9281000a93fad33d1e3467c",
       "data/deltaT-4flag-fit.json": "sha256-content:a5564c414aae6ef9b5fe34a230f8f869846ce578328605151bc29417b37e51f8",
@@ -680,7 +679,6 @@
       "packages/physics/src/eclipse/formula.cjs": "sha256-tokens:6b0e1028d8b1eac068a98898e2a8e58cd9105612193cb536215c46f6063456df",
       "packages/physics/src/eclipse/sun-planetary-completion.cjs": "sha256-tokens:7c702f2362665c6a1a0721311232c150b5b020a0f2e4fb37e9a42727264ea79c",
       "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
-      "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
       "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
       "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
       "packages/physics/src/model/delta-t.js": "sha256-tokens:68b7cfd341f14e8b5fe517dadac9cdf9d8205899b97a01df678915f63c017c20",
@@ -712,7 +710,7 @@
       "public/input/solar-eclipse-centerlines-nasa.json": "sha256-content:374eef953b9d25df5bb82a1d13a3f44b029e6db17cc7275a0dd5eaaf552796e0",
       "public/input/solar-eclipses-stephenson-2016.json": "sha256-content:f33f4bd02bd8de89e04e0b87b1ff853d2f5ba709608597208e0e3a3fbcbcb7b2",
       "tools/lib/scene-graph.js": "sha256-tokens:a96a6733118679c02ecec1ca68041677ff74d67fe6cd16a5c0772242059aba3d",
-      "tools/verify/eclipse-audit.js": "sha256-tokens:d09e42098dd3ea76bfc9656188602422f3ca4bb07f2e055c073b386eaae042f4"
+      "tools/verify/eclipse-audit.js": "sha256-tokens:c181f035e1b576e714e0ee42498c7846f25c25963b94aac91d19a96c296980f8"
     }
   }
 }

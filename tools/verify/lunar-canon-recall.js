@@ -36,7 +36,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { buildInputsBlock, modelSourceFiles } = require('../lib/artifact-inputs');
+const { buildInputsBlock, modelSourceFilesExcluding } = require('../lib/artifact-inputs');
 
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'data', 'lunar-canon-recall.json');
@@ -56,7 +56,9 @@ const INPUT_FILES = [
   'packages/physics/src/moon/series.cjs',
   'packages/physics/src/moon/plane-of-date.cjs',
   'packages/physics/src/moon/apparent.cjs',
-  ...modelSourceFiles(),
+  // the model's slices MINUS the cardinal solve (plan 72 piece B): the recall runs the eclipse finder, assembled before
+  // cardinal-instants.js and reading nothing from it; the plain run is the referee (REFUSES on divergence).
+  ...modelSourceFilesExcluding(['cardinal-instants.js']),
   'packages/physics/src/earth/deep-orbital-history.cjs',
   'packages/physics/src/earth/year-lengths.cjs',
   'packages/physics/src/earth/sidereal-channel-artifact.cjs',

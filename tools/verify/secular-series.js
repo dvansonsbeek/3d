@@ -50,7 +50,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { ROOT, buildInputsBlock, modelSourceFiles } = require('../lib/artifact-inputs');
+const { ROOT, buildInputsBlock, modelSourceFilesExcluding } = require('../lib/artifact-inputs');
 
 /** The hybrid walk's verdict rows RECORDED at ten significant digits (every finite number, at any depth; strings and
  *  integers as they are). The walk runs on the embed — the torque period of date, the solar share, the GIA channel's
@@ -905,7 +905,13 @@ const walk = {
     'packages/physics/src/earth/laplace-plane.cjs',
     'tools/lib/deep-time.js',
     'data/nbody-deep-secular-modes.json',
-    ...modelSourceFiles(),
+    // the model's slices MINUS the eclipse tier and the cardinal instants (plan 72 piece B, measured by the twins'
+    // instrument and the 2026-12-21 cascade: a token edit in cardinal-instants.js alone re-ran this generator for
+    // bit-identical content). The walk reads the hybrid obliquity, the composed precession period, the solar share
+    // and the GIA channel's J₂ ratio of date through the surface's pass-through wrappers (surface.js stays declared);
+    // the eclipse tier and the cardinal solve are not on that path — model.js's order assembles them after it.
+    // The plain run is the referee: the narrowed set must reproduce the recorded walk bit-exactly.
+    ...modelSourceFilesExcluding(['sun-and-eclipses.js', 'cardinal-instants.js']),
     'packages/physics/src/constants/generated.js',
     'packages/physics/src/constants/coefficients.js',
     'public/input/climate-formula-coefficients.json',
