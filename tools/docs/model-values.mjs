@@ -4110,6 +4110,27 @@ export const VALUES = {
         o.climateForwardNextInterglacialPermil = { get: () => fwd().interglacials[0].permil, render: f2, unit: '‰', note: 'δ¹⁸O at the first marked interglacial peak' };
         o.climateForwardStrongestGlacialKyr = { get: () => strongest().kyrFromNow, render: kyr, unit: 'kyr', note: 'the marked glacial maximum with the highest δ¹⁸O in the forward window' };
         o.climateForwardStrongestGlacialPermil = { get: () => strongest().permil, render: f2, unit: '‰', note: 'δ¹⁸O at the strongest marked glacial maximum' };
+        // The forcing's own reason the forward curves part from the record's sawtooth: the next hundred kyr sit at
+        // the node of the long-eccentricity cycle, so the precession-driven summer insolation never falls far below
+        // the threshold model's inception line. Read from the model's forward orbital history (the rows the ice
+        // fits and the forward figure ride, data/model-orbital-histories-forward.json: e of date at 1 kyr).
+        const ECC_NODE_WINDOW_KYR = 100;
+        const eccNode = (() => { /** @type {{ e: number, kyr: number } | null} */ let m = null; return () => {
+          if (!m) {
+            const rows = rd('data/model-orbital-histories-forward.json');
+            let e = Infinity, kyr = 0;
+            for (let i = 0; i < rows.t_yr_from_j2000.length; i++) {
+              const t = rows.t_yr_from_j2000[i];
+              if (t < 0 || t > ECC_NODE_WINDOW_KYR * 1000) continue;
+              if (rows.e[i] < e) { e = rows.e[i]; kyr = t / 1000; }
+            }
+            m = { e, kyr };
+          }
+          return m;
+        }; })();
+        o.orbitForwardEccentricityWindowKyr = { get: () => ECC_NODE_WINDOW_KYR, render: kyr, unit: 'kyr', note: 'the span after 2000 AD the eccentricity minimum below is searched in' };
+        o.orbitForwardEccentricityMinimum = { get: () => eccNode().e, render: (v) => Number(v).toFixed(3), note: 'the least eccentricity of the model\'s own forward orbit within that span — the node of the long-eccentricity cycle (today\'s value: earthMeanEccentricityJ2000)' };
+        o.orbitForwardEccentricityMinimumKyr = { get: () => eccNode().kyr, render: kyr, unit: 'kyr', note: 'when that minimum falls, kyr after 2000 AD' };
         o.climateForwardWarmestInterglacialKyr = { get: () => warmest().kyrFromNow, render: kyr, unit: 'kyr', note: 'the marked interglacial peak with the lowest δ¹⁸O in the forward window' };
         o.climateForwardWarmestInterglacialPermil = { get: () => warmest().permil, render: f2, unit: '‰', note: 'δ¹⁸O at the warmest marked interglacial peak' };
         o.climateForwardCurveMinimumKyr = { get: () => fwd().curveMinimum.kyrFromNow, render: kyr, unit: 'kyr', note: 'where the forward curve itself is lowest (warmest) inside the window — inside the edge margin, so it carries no marker' };
