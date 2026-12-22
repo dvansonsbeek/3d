@@ -4215,6 +4215,21 @@ export const VALUES = {
         o.muRatioMethodExcessUpper2SigmaPct = { get: () => w2().excessUpper2SigmaPct, render: String, unit: '%', note: 'the early-mass excess the ratio method excludes above, at 2σ' };
         o.muRatioMethodSanityPArcsecPerYr = { get: () => w2().sanity.pAtMuOneArcsecPerYr, render: (v) => Number(v).toFixed(1), unit: '″/yr', note: 'the pipeline check: μ = 1 gives this p against Lantink et al. 2022\'s published 108.6 ± 8.5' };
         o.muRatioMethodDeltaG0ArcsecPerYr = { get: () => w2().model.deltaG0ArcsecPerYr, render: (v) => Number(v).toFixed(4), unit: '″/yr', note: 'Δg₀ = 1,296,000 / the engine\'s own g₂ − g₅ beat period (earthDeepBeatPeriodKyr) — the model input of the inversion' };
+        // The climate-formula analysis statistics the surfaces typed (plan 73 H): the L3 step layer's share of the
+        // fitted variance per CENOGRID window (data/milankovitch-climate-formula.json cenogrid_evaluation — the
+        // site's "~60 % over 67 Myr" was the 23-Myr Neogene window's share; the 67-Myr window's is 99 %), and the
+        // ECS decomposition's four calibration constants (data/climate-ecs-full-forcing.json constants).
+        const cenoEval = (/** @type {string} */ proxy, /** @type {string} */ regime) => { const e = rd('data/milankovitch-climate-formula.json').cenogrid_evaluation.find((x) => x.proxy === proxy && x.regime === regime); if (!e) throw new Error(`cenogrid_evaluation: no ${proxy} ${regime}`); return e; };
+        const l3Share = (/** @type {string} */ proxy, /** @type {string} */ regime) => { const e = cenoEval(proxy, regime); return 100 * e.delta_r2_l3 / e.r2_l1_l2_l3; };
+        o.canonL3ShareCenogrid67MyrPct = { get: () => l3Share('δ¹⁸O', 'cenogrid'), render: (v) => String(Math.round(v)), unit: '%', note: 'the L3 step layer\'s share of the fitted variance (ΔR²_L3 / R²_total) on CENOGRID δ¹⁸O over 0–67 Myr' };
+        o.canonL3ShareNeogene23MyrPct = { get: () => l3Share('δ¹⁸O', 'neogene'), render: (v) => String(Math.round(v)), unit: '%', note: 'the same share on the 0–23 Myr Neogene window of CENOGRID δ¹⁸O' };
+        o.canonL3ShareCenogrid67MyrCarbonPct = { get: () => l3Share('δ¹³C', 'cenogrid'), render: (v) => String(Math.round(v)), unit: '%', note: 'the same share on CENOGRID δ¹³C over 0–67 Myr' };
+        o.canonR2Cenogrid67Myr = { get: () => cenoEval('δ¹⁸O', 'cenogrid').r2_l1_l2_l3, render: (v) => Number(v).toFixed(2), note: 'the total R² (L1+L3) on CENOGRID δ¹⁸O over 0–67 Myr' };
+        const ecsConst = () => rd('data/climate-ecs-full-forcing.json').constants;
+        o.ecsConstIceFractionOfLr04 = { get: () => ecsConst().ice_fraction_of_lr04, render: (v) => Number(v).toFixed(1), note: 'the ECS decomposition\'s ice fraction of LR04 δ¹⁸O over the post-MPT regime (a calibration constant)' };
+        o.ecsConstSeaLevelPerPermilM = { get: () => ecsConst().sea_level_per_permil_ice_m, render: (v) => String(v), unit: 'm/‰', note: 'the sea-level-per-mille conversion (a calibration constant)' };
+        o.ecsConstForcingPerMSeaLevelWm2 = { get: () => ecsConst().forcing_per_m_sea_level_Wm2, render: (v) => Number(v).toFixed(2), unit: 'W/m² per m', note: 'the ice-albedo forcing per metre of sea level (a calibration constant)' };
+        o.ecsConstOtherGhgMultiplier = { get: () => ecsConst().other_ghg_multiplier, render: (v) => Number(v).toFixed(1), note: 'the non-CO₂ greenhouse multiplier on the CO₂ forcing (a calibration constant)' };
         o.climateForwardWarmestInterglacialKyr = { get: () => warmest().kyrFromNow, render: kyr, unit: 'kyr', note: 'the marked interglacial peak with the lowest δ¹⁸O in the forward window' };
         o.climateForwardWarmestInterglacialPermil = { get: () => warmest().permil, render: f2, unit: '‰', note: 'δ¹⁸O at the warmest marked interglacial peak' };
         o.climateForwardCurveMinimumKyr = { get: () => fwd().curveMinimum.kyrFromNow, render: kyr, unit: 'kyr', note: 'where the forward curve itself is lowest (warmest) inside the window — inside the edge margin, so it carries no marker' };
