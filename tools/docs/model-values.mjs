@@ -266,6 +266,10 @@ const seriesVsLa2010a = (() => {
 })();
 
 /** `1234567.89` -> `1,234,567.89` (the form the prose uses for H). */
+/** a planet-name value rendered as the proper name the prose uses — the registry's three planet-valued keys
+ *  (the chain's worst JPL target, the counterfactual's two closure planets) printed "venus" beside a paragraph
+ *  that capitalises Mercury and Saturn (the owner's review, 2026-12-22) */
+const planetName = (/** @type {unknown} */ v) => { const s = String(v); return s.charAt(0).toUpperCase() + s.slice(1); };
 const thousands = (n, dp = 0) => {
   const [i, f] = Number(n).toFixed(dp).split('.');
   return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : '');
@@ -2818,7 +2822,7 @@ export const VALUES = {
     };
     out.chainVsJplWorstCenturyRmsDeg1800to2099 = { get: () => worst().rmsDeg, render: (v) => Number(v).toFixed(3), unit: '°', note: 'the worst joint RA+Dec RMS of any rendered target (the seven chain planets and the Moon) in any century bucket of 1800–2099 against the JPL Horizons cache — the recorded form of "every target inside 0.012° across 1800–2100"; which target and century: chainVsJplWorstCenturyRms1800to2099Target / …Window' };
     out.chainVsJplWorstCenturyRmsArcsec1800to2099 = { get: () => worst().rmsArcsec, render: (v) => Number(v).toFixed(1), unit: '″', note: 'the same in arcseconds' };
-    out.chainVsJplWorstCenturyRms1800to2099Target = { get: () => worst().target, render: (v) => String(v), note: 'the target that sets chainVsJplWorstCenturyRmsDeg1800to2099' };
+    out.chainVsJplWorstCenturyRms1800to2099Target = { get: () => worst().target, render: planetName, note: 'the target that sets chainVsJplWorstCenturyRmsDeg1800to2099 (rendered as a proper name: the prose capitalises the planets)' };
     out.chainVsJplWorstCenturyRms1800to2099Window = { get: () => worst().window, render: (v) => String(v), note: 'the century bucket that sets chainVsJplWorstCenturyRmsDeg1800to2099' };
     return out;
   })(),
@@ -4164,9 +4168,9 @@ export const VALUES = {
         o.counterfactualMercuryFirstOrderShareArcsecCy = { get: () => k6().mercury.firstOrderShareArcsecCy, render: (v) => '+' + Number(v).toFixed(2), unit: '″/cy', note: 'the external label: one percent of Jupiter\'s first-order Laplace–Lagrange share of Mercury\'s precession (≈ 153.6 ″/cy) — a referee, not a model value' };
         o.counterfactualMercuryResponseOverShare = { get: () => k6().mercury.responseOverShare, render: (v) => Number(v).toFixed(3), note: 'the response over the first-order share' };
         o.counterfactualClosureWorstRelPct = { get: () => k6().closure.worstRelPct, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the baseline\'s worst relative departure from the banked window rates (the planet: counterfactualClosureWorstRelPlanet)' };
-        o.counterfactualClosureWorstRelPlanet = { get: () => k6().closure.worstRelPlanet, render: String, note: 'the planet of that worst relative closure' };
+        o.counterfactualClosureWorstRelPlanet = { get: () => k6().closure.worstRelPlanet, render: planetName, note: 'the planet of that worst relative closure' };
         o.counterfactualClosureWorstAbsArcsecCy = { get: () => k6().closure.worstAbsArcsecCy, render: (v) => Number(v).toFixed(2), unit: '″/cy', note: 'the baseline\'s worst absolute departure (the planet: counterfactualClosureWorstAbsPlanet)' };
-        o.counterfactualClosureWorstAbsPlanet = { get: () => k6().closure.worstAbsPlanet, render: String, note: 'the planet of that worst absolute closure' };
+        o.counterfactualClosureWorstAbsPlanet = { get: () => k6().closure.worstAbsPlanet, render: planetName, note: 'the planet of that worst absolute closure' };
         for (const p of ['saturn', 'uranus', 'neptune']) {
           const P = p[0].toUpperCase() + p.slice(1);
           o[`counterfactual${P}ResponseArcsecCy`] = { get: () => k6().windowRatesArcsecCy[p].response, render: signed3, unit: '″/cy', note: `${P}'s signed apsidal-rate response on the window` };
