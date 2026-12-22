@@ -229,6 +229,27 @@ function measure() {
     }
   }
 
+  // The IAU 1976 precession (Lieske 1979 via Meeus Ch. 21) — tools/lib/precession.js. Recorded BEFORE plan 74 B
+  // moved the angles and the matrix to their one package home (sky/precession-iau1976.cjs) and left the
+  // module a re-export: the rows are the swap gate, bit-identical by construction (same polynomial, same
+  // arcsecond constant, same association). Four epochs across the module's validity and beyond it, five
+  // directions including the poles and the equator, the inverse's round trip.
+  {
+    const PR = require(join(ROOT, 'tools/lib/precession.js'));
+    const JDS = [2451545.0, 2415020.5, 2488070.5, 1721423.5];   // J2000, 1900, 2100, 1 AD
+    const DIRS = [[0, 0], [90, 23.4393], [180, -45], [270, 89.9], [41.054, 49.228]];
+    for (const jd of JDS) {
+      const a = PR.precessionAngles(jd);
+      v[`prec.zetaA@${jd}`] = a.zetaA; v[`prec.zA@${jd}`] = a.zA; v[`prec.thetaA@${jd}`] = a.thetaA;
+      for (const [ra, dec] of DIRS) {
+        const p = PR.j2000ToOfDate(ra, dec, jd);
+        v[`prec.ofDate.ra@${ra},${dec},${jd}`] = p.ra; v[`prec.ofDate.dec@${ra},${dec},${jd}`] = p.dec;
+        const b = PR.ofDateToJ2000(p.ra, p.dec, jd);
+        v[`prec.back.ra@${ra},${dec},${jd}`] = b.ra; v[`prec.back.dec@${ra},${dec},${jd}`] = b.dec;
+      }
+    }
+  }
+
   return v;
 }
 

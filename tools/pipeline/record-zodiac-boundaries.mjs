@@ -35,6 +35,7 @@ const modelVersion = JSON.parse(readFileSync(new URL('public/input/model-version
 const INPUT_FILES = [
   'public/input/constellation-boundaries.json',
   'packages/physics/src/sky/ecliptic-constellations.cjs',
+  'packages/physics/src/sky/precession-iau1976.cjs',
   'data/spin-axis-checkpoints.json',
   'data/nbody-secular-series.json',
   'packages/physics/src/constants/coefficients.js',

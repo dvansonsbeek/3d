@@ -97,13 +97,7 @@ export const ECLIPTIC_J2000_EQUATORIAL: Readonly<{
 }>;
 /** B1875.0 as a Julian Date: JD(B) = 2415020.31352 + (B − 1900) × 365.242198781 (the Besselian year). */
 export const JD_B1875: number;
-/**
- * The IAU 1976 precession rotation from J2000 to a Julian date (Lieske et al. 1977, A&A 58, 1): P = R3(−z_A)·R2(θ_A)·R3(−ζ_A),
- * returned as a 3 × 3 matrix applied to an equatorial J2000 unit vector.
- * @param {number} jd
- * @returns {number[][]}
- */
-export function precessionMatrixJ2000To(jd: number): number[][];
+import { precessionMatrixJ2000To } from "./precession-iau1976.cjs";
 export const P_J2000_TO_B1875: number[][];
 /**
  * Load (or set) Roman's box table.
@@ -207,3 +201,4 @@ export function constellationAtLongitude(crossings: Array<{
     name: string;
     lonDeg: number;
 };
+export { precessionMatrixJ2000To };

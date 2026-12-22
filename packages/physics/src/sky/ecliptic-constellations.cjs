@@ -39,34 +39,12 @@ const ECLIPTIC_J2000_EQUATORIAL = Object.freeze({
 
 /** B1875.0 as a Julian Date: JD(B) = 2415020.31352 + (B − 1900) × 365.242198781 (the Besselian year). */
 const JD_B1875 = 2415020.31352 + (1875 - 1900) * 365.242198781;
-const JD_J2000 = 2451545.0;
 
-/**
- * The IAU 1976 precession rotation from J2000 to a Julian date (Lieske et al. 1977, A&A 58, 1): P = R3(−z_A)·R2(θ_A)·R3(−ζ_A),
- * returned as a 3 × 3 matrix applied to an equatorial J2000 unit vector.
- * @param {number} jd
- * @returns {number[][]}
- */
-function precessionMatrixJ2000To(jd) {
-  const T = (jd - JD_J2000) / 36525;
-  const zeta = (2306.2181 * T + 0.30188 * T * T + 0.017998 * T * T * T) * AS2R;
-  const z = (2306.2181 * T + 1.09468 * T * T + 0.018203 * T * T * T) * AS2R;
-  const theta = (2004.3109 * T - 0.42665 * T * T - 0.041833 * T * T * T) * AS2R;
-  const cz = Math.cos(zeta), sz = Math.sin(zeta), ct = Math.cos(theta), st = Math.sin(theta), cZ = Math.cos(z), sZ = Math.sin(z);
-  return [
-    [cZ * ct * cz - sZ * sz, -cZ * ct * sz - sZ * cz, -cZ * st],
-    [sZ * ct * cz + cZ * sz, -sZ * ct * sz + cZ * cz, -sZ * st],
-    [st * cz, -st * sz, ct],
-  ];
-}
+// The IAU 1976 precession rotation from J2000 to a Julian date has ONE home, `sky/precession-iau1976.cjs`
+// (plan 74 B: it lived here and in tools/lib/precession.js, the same polynomial twice); this module keeps
+// its export name for its readers.
+const { precessionMatrixJ2000To, applyMatrix: apply } = require('./precession-iau1976.cjs');
 const P_J2000_TO_B1875 = precessionMatrixJ2000To(JD_B1875);
-
-/**
- * @param {number[][]} M
- * @param {number[]} v
- * @returns {number[]}
- */
-const apply = (M, v) => [M[0][0] * v[0] + M[0][1] * v[1] + M[0][2] * v[2], M[1][0] * v[0] + M[1][1] * v[1] + M[1][2] * v[2], M[2][0] * v[0] + M[2][1] * v[1] + M[2][2] * v[2]];
 
 /** @type {{ raLowHours: number, raUpHours: number, decLowDeg: number, abbr: string }[] | null} */
 let BOXES = null;

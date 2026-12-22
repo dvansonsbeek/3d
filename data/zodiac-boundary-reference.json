@@ -3,7 +3,7 @@
  "generated_by": "tools/pipeline/record-zodiac-boundaries.mjs --write; scripts/zodiac_boundary_reference.py --write",
  "inputs": {
   "generator": "npm run record:zodiac",
-  "runtime_sec": 46,
+  "runtime_sec": 49,
   "files": {
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
    "data/spin-axis-checkpoints.json": "sha256-content:df6fe9df12b3e251050ed2219654f9159bee5bee2c2becd3d71a94153a379494",
@@ -29,7 +29,8 @@
    "packages/physics/src/model/surface.js": "sha256-tokens:b4ba955d3b8de315c83bc109fcaa88cd800ec40bf59afa718b4726ed4b051284",
    "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
    "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
-   "packages/physics/src/sky/ecliptic-constellations.cjs": "sha256-tokens:f2bc2e0b3f855d5ae299be9844412f22e6a854c76de01d4cfde57b0cb0a86c29",
+   "packages/physics/src/sky/ecliptic-constellations.cjs": "sha256-tokens:ae614fc5dcd8ed95f99c9081d613e65b81ab669cbbc804cfdeebd8301b80c81c",
+   "packages/physics/src/sky/precession-iau1976.cjs": "sha256-tokens:0755f4218a2a5b0ed95485794e290ee297ef5a3fc8cfd4b9d52b59809c867a4a",
    "public/input/constellation-boundaries.json": "sha256-content:130ef41c125691d0310ffbc55a60290fd590f950f53c0207a2ac0574424a053b"
   }
  },
