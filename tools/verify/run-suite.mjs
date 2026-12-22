@@ -62,6 +62,8 @@ const MANIFEST = [
     writes: 'data/nbody-deep-secular-modes.json (tracked; --write only — needs the untracked ±10-Myr dump, produced by a separate 3.4-h run named in the header; then decimate + NAFF 18 terms). The two-tier deep-time Earth-z law + the T5c metronome verdict (engine-switch Stage B); NO consumer reads it until its T5d-revised gate passes. A plain run only prints the banked verdict' },
   { n: 'secular-series.js', class: 'generator', slow: true,
     writes: 'data/nbody-secular-series.json (tracked; --write only — needs the same untracked ±10-Myr dump as deep-secular-modes). The Stage-C ONE-SOURCE histories: ALL EIGHT planets\' ζ AND z series (Earth 500-yr/1-kyr boxcar — it drives the obliquity-hybrid integration; planets 1000-yr/4-kyr boxcar — deep-time element display), with the banked quality verdict: hybrid ε vs IAU-2006/La2004, α(H(t)) era-regression + deep-deep band + the leg-1 fork rows, series e/ϖ vs the era-certified chain, and the MEASURED per-planet chain-handover boundaries (the D5 ring-blowup fix). A plain run only prints the banked verdict' },
+  { n: 'w2-mass-bound.js', class: 'generator',
+    writes: 'data/w2-mass-bound.json (tracked; --write only, instant — the ratio-method solar-mass bound at 2.46 Ga on the model\'s own g₂ − g₅ beat and the cited Joffre/Kuruman and rhythmite inputs, plan 73 D; plain run = reproduction check)' },
   { n: 'cardinal-year-drift.js', class: 'generator',
     writes: 'data/cardinal-year-drift.json (tracked; --write only, seconds — the four cardinal points\' tropical-year drift rates at J2000 over 1900–2100, s/century, plan 73 F; plain run = reproduction check)' },
   { n: 'analemma-envelope.js', class: 'generator',

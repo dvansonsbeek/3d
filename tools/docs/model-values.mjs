@@ -4206,6 +4206,15 @@ export const VALUES = {
         }
         o.analemmaEotHalfRangeMinutesFirst = { get: () => epochAt(0).halfRangeMinutes, render: (v) => Number(v).toFixed(1), unit: 'min', note: 'the envelope at the first epoch' };
         o.analemmaEotHalfRangeMinutesLast = { get: () => epochAt(3).halfRangeMinutes, render: (v) => Number(v).toFixed(1), unit: 'min', note: 'the envelope at the last epoch' };
+        // The ratio-method solar-mass bound (plan 73 D): tools/verify/w2-mass-bound.js --write → data/w2-mass-bound.json;
+        // the paper's §Weighing typed "μ = 1.007 ± 0.139 at 2.46 Ga" from the archived script's printout. The
+        // count-bracket inversion (muAt2480*) is the sharper bound; this is the ratio method's beside it.
+        const w2 = () => rd('data/w2-mass-bound.json');
+        o.muRatioMethod2460Ma = { get: () => w2().mu, render: (v) => Number(v).toFixed(3), note: 'μ = M(2.46 Ga)/M₀ by the ratio method on the Joffre/Kuruman thickness ratio with the rhythmite-grade independent p and the model\'s own Δg₀' };
+        o.muRatioMethod2460MaSigma = { get: () => w2().muSigma, render: (v) => Number(v).toFixed(3), note: 'its 1σ (p ±8 %, the ratio ±10 %, ḡ ±1.5 ″/yr, the chaotic-drift allowance 1 %, in quadrature)' };
+        o.muRatioMethodExcessUpper2SigmaPct = { get: () => w2().excessUpper2SigmaPct, render: String, unit: '%', note: 'the early-mass excess the ratio method excludes above, at 2σ' };
+        o.muRatioMethodSanityPArcsecPerYr = { get: () => w2().sanity.pAtMuOneArcsecPerYr, render: (v) => Number(v).toFixed(1), unit: '″/yr', note: 'the pipeline check: μ = 1 gives this p against Lantink et al. 2022\'s published 108.6 ± 8.5' };
+        o.muRatioMethodDeltaG0ArcsecPerYr = { get: () => w2().model.deltaG0ArcsecPerYr, render: (v) => Number(v).toFixed(4), unit: '″/yr', note: 'Δg₀ = 1,296,000 / the engine\'s own g₂ − g₅ beat period (earthDeepBeatPeriodKyr) — the model input of the inversion' };
         o.climateForwardWarmestInterglacialKyr = { get: () => warmest().kyrFromNow, render: kyr, unit: 'kyr', note: 'the marked interglacial peak with the lowest δ¹⁸O in the forward window' };
         o.climateForwardWarmestInterglacialPermil = { get: () => warmest().permil, render: f2, unit: '‰', note: 'δ¹⁸O at the warmest marked interglacial peak' };
         o.climateForwardCurveMinimumKyr = { get: () => fwd().curveMinimum.kyrFromNow, render: kyr, unit: 'kyr', note: 'where the forward curve itself is lowest (warmest) inside the window — inside the edge margin, so it carries no marker' };
