@@ -468,10 +468,13 @@ script-written numbers in docs), `values:package` (the published
 (the model gates), `test:pipeline`. Every gate has been shown to **fail on a
 planted violation**, not merely to pass on clean code — the fixture gates on a
 1-ULP change (~1.6e-16 relative); the plant variables are listed per gate in
-doc 111 §2. Lint covers `packages/`, `test/` and — since plan 20, with the
-recommended correctness set — `src/script.js`; typecheck covers `packages/`
-and `test/`; `tools/` is pre-migration and joins when `tools/lib` collapses to
-adapters.
+doc 111 §2. Lint covers `packages/`, `test/`, `tools/lib/` (the Node adapter
+layer, plan 74: the §4 general rules and the K2/K8 reference wall) and —
+since plan 20, with the recommended correctness set — `src/script.js`;
+typecheck covers `packages/` and `test/` (strict) and `tools/lib/` (its own
+project `jsconfig.tools-lib.json`, strict with untyped parameters allowed);
+the rest of `tools/` and `scripts/` is the frozen research record and the
+generators, outside both.
 
 **Scoped tiers** (measured 2026-12-11 on the 16-core dev box: the chain's 35
 members 636 s serially, 106 s through `run-check.mjs` with the verify suite's

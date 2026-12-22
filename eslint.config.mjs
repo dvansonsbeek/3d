@@ -9,10 +9,12 @@
  * `src/script.js` (~36,500 lines) with the recommended CORRECTNESS set only
  * (plan 20: ESLint's no-undef found two ReferenceErrors on live UI paths
  * that no gate saw, and no-unused-vars 274 dead symbols — the rules that
- * caught them now run in the chain). `tools/` and `scripts/` are
- * pre-migration code — linting them now would produce thousands of findings
- * that say nothing about the architecture and would train everyone to ignore
- * the output; they join when `tools/lib` collapses to adapters.
+ * caught them now run in the chain); `tools/lib/` — the Node ADAPTER layer
+ * (plan 74: every module binds the package to the Node side's artifacts, or
+ * is reference data) — with the §4 general rules and the K2/K8 wall. The
+ * rest of `tools/` and `scripts/` are the frozen research record and the
+ * generators — linting them would produce thousands of findings that say
+ * nothing about the architecture and train everyone to ignore the output.
  *
  * `.cjs` IS IN SCOPE — the physics domain modules are CommonJS. The rules
  * blocks matched only *.js/*.mjs until the post-Phase-14 review found the
@@ -28,7 +30,7 @@ import tseslint from 'typescript-eslint';
 
 export default [
   {
-    // Everything outside packages/ is pre-migration; see SCOPE above.
+    // Everything outside packages/, test/, src/script.js and tools/lib/ is out of scope; see SCOPE above.
     ignores: [
       'node_modules/**', 'dist/**', '.parcel-cache/**',
       // The dev server's own output + the production build's own cache
@@ -39,7 +41,10 @@ export default [
       // the dev-build smoke's own build and cache (test/browser/dev-build-smoke.test.mjs)
       'dist-dev-smoke/**', '.parcel-cache-dev-smoke/**',
       // (src/script.js is IN scope — see SCOPE; a directory pattern cannot be negated, so the other source file is named)
-      'src/framework-images.js', 'tools/**', 'scripts/**', 'public/**',
+      'src/framework-images.js', 'scripts/**', 'public/**',
+      // tools/: the adapter layer tools/lib/ is IN scope (the `!` re-includes the one directory — a `tools/**`
+      // pattern would ignore the directory itself and defeat the negation); every other tools/ entry stays out
+      'tools/*', '!tools/lib/',
       'data/**', 'docs/**', 'web-bundles/**',
       // Harness workspace — a KEPT git worktree under .claude/worktrees/ is a
       // full duplicate tree; without this ignore it swept 46k phantom lint
@@ -299,7 +304,9 @@ export default [
      * passed) — hence core rules: no-restricted-imports for ESM and a
      * require()-selector for CJS. Both directions fail-proven. */
     files: ['packages/fitting/**/*.js', 'packages/fitting/**/*.mjs', 'packages/fitting/**/*.cjs',
-            'packages/data/**/*.js', 'packages/data/**/*.mjs', 'packages/data/**/*.cjs'],
+            'packages/data/**/*.js', 'packages/data/**/*.mjs', 'packages/data/**/*.cjs',
+            // the Node adapter layer feeds the fitters (plan 74): the same wall
+            'tools/lib/**/*.js'],
     rules: {
       'no-restricted-imports': ['error', {
         patterns: [{ group: ['@essrt/reference', '@essrt/reference/*', '**/packages/reference/**'],
@@ -309,6 +316,38 @@ export default [
         selector: 'CallExpression[callee.name="require"][arguments.0.value=/^@essrt\\u002freference|packages\\u002freference/]',
         message: 'ONE-WAY BOUNDARY (K2/K8): the model chain must not consume @essrt/reference — comparison surfaces only.',
       }],
+    },
+  },
+
+  {
+    /* tools/lib — the Node ADAPTER layer (plan 74): CommonJS modules that bind
+     * @essrt/physics to the Node side's artifacts, constants and conventions
+     * (the scene twin, the chain readers, the Horizons client, the reference
+     * evaluators). Node's globals are legitimate here; the §4 general rules
+     * apply; the boundaries matrix does not (the layer is not a package — the
+     * one-way reference wall above is its architectural rule). Typecheck:
+     * jsconfig.tools-lib.json. */
+    files: ['tools/lib/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'commonjs',
+      globals: {
+        require: 'readonly', module: 'writable', exports: 'writable',
+        __dirname: 'readonly', __filename: 'readonly',
+        process: 'readonly', console: 'readonly', Buffer: 'readonly',
+        URL: 'readonly', URLSearchParams: 'readonly', fetch: 'readonly',
+        setTimeout: 'readonly', clearTimeout: 'readonly',
+      },
+    },
+    rules: {
+      'prefer-const': 'error',
+      'no-var': 'error',
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
+      'no-empty': ['error', { allowEmptyCatch: false }],
+      // caughtErrors 'none': three `catch (e)` bindings sit in modules that governed records declare
+      // by their TOKENS (keplerian-chain.js → the N-body record, deep-orbital-history.js → six
+      // records); dropping the binding would re-run a 24-min node and its tree for a style point
+      'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrors: 'none' }],
     },
   },
 

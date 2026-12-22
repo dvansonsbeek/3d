@@ -43,6 +43,9 @@ const GPL_DERIVED = [
   { match: /elp-mpp02/i,  what: 'ytliu0/ElpMpp02 (GPL-3.0) — reference evaluator, belongs in @essrt/reference (private, unpublished)' },
   { match: /elp2000-82b/i, what: 'ELP-2000/82B evaluator — reference material, not framework physics' },
   { match: /\brebound\b/i, what: 'REBOUND (GPL) — N-body integrator, analysis only' },
+  // the Node adapter layer as a whole (plan 74 F): it carries the two ELP evaluators and the
+  // Tychosium scene scaffold (scene-graph.js), so no physics import may reach any of it
+  { match: /tools\/lib\//, what: 'tools/lib — the Node adapter layer carries the GPL-derived evaluators and the Tychosium scaffold; physics imports nothing from it' },
 ];
 
 /** @param {string} dir @returns {string[]} */

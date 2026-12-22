@@ -12,7 +12,7 @@
     "dev": "parcel src/index.html --dist-dir dist-dev",
     "build": "rm -rf dist && parcel build src/index.html --dist-dir dist --public-url ./ --cache-dir .parcel-cache-build && node tools/copy-refdata.mjs dist",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit -p jsconfig.json && node tools/types/emit-physics-types.mjs",
+    "typecheck": "tsc --noEmit -p jsconfig.json && tsc --noEmit -p jsconfig.tools-lib.json && node tools/types/emit-physics-types.mjs",
     "types:physics:write": "node tools/types/emit-physics-types.mjs --write",
     "check:boundaries": "node tools/check-boundaries.mjs",
     "test:purity": "node packages/physics/test/purity.test.mjs",

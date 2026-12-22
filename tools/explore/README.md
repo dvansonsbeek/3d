@@ -18,9 +18,10 @@ script that is itself kept. Everything else moves to the untracked
   labs by path). A few dozen of the scripts require each other; those
   edges stay inside the folder.
 - **Exempt from lint, typecheck and CI** by policy (§2e). `eslint.config.mjs`
-  ignores `tools/**`, and the CI chain (`npm run check`) runs no script here —
-  the three generators in `tools/verify/` that spawn one by path are the
-  only live callers.
+  ignores every `tools/` entry but `tools/lib/` (the adapter layer, lint- and
+  typecheck-covered since plan 74), and the CI chain (`npm run check`) runs no
+  script here — the three generators in `tools/verify/` that spawn one by path
+  are the only live callers.
 - **Read-only against the model.** They consume `tools/lib` and the JSON
   under `public/input/`; they do not define constants and must not be
   edited to. The Python equivalent of that rule is machine-enforced —

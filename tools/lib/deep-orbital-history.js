@@ -36,6 +36,7 @@ function createDeepOrbitalHistory() {
   const C = require('./constants.js');
 
   const { DEEP_MODES_ARTIFACT } = require('../../packages/physics/src/moon/deep-modes-artifact.cjs');
+  // @ts-expect-error the generated embed is typed as a record of unknown; the anchor elements are the artifact's own (a directive, never a cast — this file is a declared record input and its tokens stay)
   const AE = CHAIN_ARTIFACT.j2000AnchorElements.earth;
   // Plan 09: the J2000 precession anchor is the IAU p_A (ONE home, deep-time.js)
   const axial0 = DT.certifiedAxialPrecessionJ2000Years();
@@ -97,6 +98,7 @@ function createOneSourceTier(opts = {}) {
   const C = require('./constants.js');
 
   const { DEEP_MODES_ARTIFACT } = require('../../packages/physics/src/moon/deep-modes-artifact.cjs');
+  // @ts-expect-error the generated embed is typed as a record of unknown; the anchor elements are the artifact's own (a directive, never a cast — this file is a declared record input and its tokens stay)
   const AE = CHAIN_ARTIFACT.j2000AnchorElements.earth;
   const axial0 = DT.certifiedAxialPrecessionJ2000Years();   // plan 09: the IAU p_A anchor
   const eb = seriesArt.bodies.earth;

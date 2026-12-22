@@ -99,7 +99,7 @@ async function queryAPI(targetCode, jdList) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`JPL API HTTP ${res.status}: ${res.statusText}`);
 
-  const json = await res.json();
+  const json = /** @type {{ result?: string }} */ (await res.json());
   const result = json.result || '';
 
   const soeIdx = result.indexOf('$$SOE');
@@ -197,7 +197,7 @@ async function getPositions(target, jdList) {
 
   // Return in original JD order
   const jdOrder = new Map(jdList.map((jd, i) => [jd, i]));
-  results.sort((a, b) => jdOrder.get(a.jd) - jdOrder.get(b.jd));
+  results.sort((a, b) => /** @type {number} */ (jdOrder.get(a.jd)) - /** @type {number} */ (jdOrder.get(b.jd)));   // every result's jd is in the request list
   return results;
 }
 

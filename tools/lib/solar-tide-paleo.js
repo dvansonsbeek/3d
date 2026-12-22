@@ -14,8 +14,6 @@
  */
 'use strict';
 
-const { DEFAULT_CONSTANTS } = require('@essrt/physics');
-
 /** the equal-lag solar/lunar tidal torque ratio (M_S/M_M)²·(a_M/a_S)⁶ on the given masses and distances
  *  @param {{sunMassKg: number, moonMassKg: number, moonDistanceM: number, auM: number}} c */
 function equalLagSolarShare(c) {
@@ -56,10 +54,11 @@ function createSolarTidePaleoReader(model, anchorsFile) {
   /** @param {typeof anchors[number]} r @param {number} value @returns {{ok: boolean, deltaPct?: number, outside?: number, label: string}} */
   const verdict = (r, value) => {
     const e = r.expectation;
-    if (e.type === 'relativePct') { const d = (value / r.observed - 1) * 100; return { ok: Math.abs(d) <= e.tolerancePct, deltaPct: d, label: `${d.toFixed(2)} % (±${e.tolerancePct})` }; }
-    if (e.type === 'deviationBandPct') { const d = (value / r.observed - 1) * 100; return { ok: d >= e.band[0] && d <= e.band[1], deltaPct: d, label: `${d.toFixed(2)} % (band ${e.band[0]}…${e.band[1]})` }; }
-    if (e.type === 'range') { const [lo, hi] = r.observedRange; const out = value < lo ? value - lo : value > hi ? value - hi : 0; return { ok: Math.abs(out) <= e.outsideToleranceAbs, outside: out, label: `${value.toFixed(2)} vs [${lo}, ${hi}] out ${out.toFixed(2)} (±${e.outsideToleranceAbs})` }; }
-    if (e.type === 'deviationBandOutsideRange') { const [lo, hi] = r.observedRange; const out = value < lo ? value - lo : value > hi ? value - hi : 0; return { ok: out >= e.band[0] && out <= e.band[1], outside: out, label: `out ${out.toFixed(2)} (band ${e.band[0]}…${e.band[1]})` }; }
+    const observed = /** @type {number} */ (r.observed), observedRange = /** @type {number[]} */ (r.observedRange);   // each present on the rows its expectation type names
+    if (e.type === 'relativePct') { const d = (value / observed - 1) * 100; return { ok: Math.abs(d) <= e.tolerancePct, deltaPct: d, label: `${d.toFixed(2)} % (±${e.tolerancePct})` }; }
+    if (e.type === 'deviationBandPct') { const d = (value / observed - 1) * 100; return { ok: d >= e.band[0] && d <= e.band[1], deltaPct: d, label: `${d.toFixed(2)} % (band ${e.band[0]}…${e.band[1]})` }; }
+    if (e.type === 'range') { const [lo, hi] = observedRange; const out = value < lo ? value - lo : value > hi ? value - hi : 0; return { ok: Math.abs(out) <= e.outsideToleranceAbs, outside: out, label: `${value.toFixed(2)} vs [${lo}, ${hi}] out ${out.toFixed(2)} (±${e.outsideToleranceAbs})` }; }
+    if (e.type === 'deviationBandOutsideRange') { const [lo, hi] = observedRange; const out = value < lo ? value - lo : value > hi ? value - hi : 0; return { ok: out >= e.band[0] && out <= e.band[1], outside: out, label: `out ${out.toFixed(2)} (band ${e.band[0]}…${e.band[1]})` }; }
     return { ok: true, label: e.type };
   };
   const valueFor = (r, lodS) => (r.quantity === 'lodHr' ? lodS / 3600 : yearSecAt(r.ageMa) / lodS);

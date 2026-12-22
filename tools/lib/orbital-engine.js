@@ -38,8 +38,9 @@ function _planetSpin(planetName) {
     const { createPlanetSpinChannelFromArtifacts } = require('@essrt/physics/planets/spin-channel');
     const deepModes = JSON.parse(require('fs').readFileSync(
       require('path').resolve(__dirname, '..', '..', 'data', 'nbody-deep-secular-modes.json'), 'utf8'));
+    /** @type {Record<string, readonly { omegaRadPerYr: number, re: number, im: number }[]>} */
     const planetZeta = {};
-    for (const [k, m] of Object.entries(deepModes.modes)) planetZeta[k] = m.zeta;
+    for (const [k, m] of Object.entries(deepModes.modes)) planetZeta[k] = /** @type {any} */ (m).zeta;
     ch = createPlanetSpinChannelFromArtifacts({
       key: planetName,
       planetSpinPhysical: C.PLANET_SPIN_PHYSICAL,
@@ -93,7 +94,7 @@ const { MODEL } = require('./model');
  * @param {'SS'|'WS'|'VE'|'AE'} [type='SS'] - cardinal point type
  * @returns {number} RA in degrees
  */
-function computeSolsticeRA(year, type) { return MODEL.cardinal.raDeg(year, type); }
+function computeSolsticeRA(year, type = 'SS') { return MODEL.cardinal.raDeg(year, type); }
 
 /**
  * The Julian Day (UT) of a cardinal point of the calendar year — the model's
@@ -103,7 +104,7 @@ function computeSolsticeRA(year, type) { return MODEL.cardinal.raDeg(year, type)
  * @param {'SS'|'WS'|'VE'|'AE'} [type='SS'] - cardinal point type
  * @returns {number} Julian Day of the cardinal point
  */
-function computeSolsticeJD(year, type) { return MODEL.cardinal.jd(year, type); }
+function computeSolsticeJD(year, type = 'SS') { return MODEL.cardinal.jd(year, type); }
 
 /**
  * The cardinal-point year length — the interval between successive crossings
@@ -113,7 +114,7 @@ function computeSolsticeJD(year, type) { return MODEL.cardinal.jd(year, type); }
  * @param {'SS'|'WS'|'VE'|'AE'} [type='SS'] - cardinal point type
  * @returns {number} year length in days
  */
-function computeSolsticeYearLength(year, type) { return MODEL.cardinal.yearLengthDays(year, type); }
+function computeSolsticeYearLength(year, type = 'SS') { return MODEL.cardinal.yearLengthDays(year, type); }
 
 module.exports = {
   // Obliquity

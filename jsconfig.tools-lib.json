@@ -1,0 +1,18 @@
+{
+  "//": [
+    "The Node ADAPTER layer's typecheck project (plan 74 F): tools/lib/ binds",
+    "@essrt/physics to the Node side's artifacts and conventions, and joins the",
+    "typecheck as its own project because ONE project carries ONE option set —",
+    "the packages stay strict with noImplicitAny; the layer is checked strict",
+    "with noImplicitAny OFF (its 15 modules carry 174 untyped parameters whose",
+    "annotation buys nothing the package's own types do not already give the",
+    "calls). Everything else is the base project's: checkJs, strictNullChecks,",
+    "the @essrt/* paths. Run by `npm run typecheck` after the base project."
+  ],
+  "extends": "./jsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
+  "include": ["tools/lib/**/*.js", "tools/lib/types/*.d.cts"],
+  "exclude": ["node_modules", "dist", "dist-dev", ".parcel-cache-build", "packages/analysis", "tools/lib/python"]
+}

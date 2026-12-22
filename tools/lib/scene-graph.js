@@ -40,6 +40,7 @@ const { createSolarPerturbationScales } = require('@essrt/physics/moon/solar-per
 const _FRAME = require('@essrt/physics/earth/frame-of-date');
 const _PLANE = require('@essrt/physics/moon/plane-of-date');
 const _SCENE_EPS = require('@essrt/physics/earth/scene-obliquity');
+/** @typedef {import('@essrt/physics/moon/series').MeeusTermTable} MeeusTermTable */
 
 // The two A/B toggles (the model hardwires both ON — see the header).
 const MOON_ARGS_FRAMEWORK_NATIVE = !process.env.MOON_ARGS_PURE_MEEUS;
@@ -257,10 +258,11 @@ function _moonSeriesM() {
   if (_moonSeriesMTools === null) {
     _moonSeriesMTools = createMoonSeries({
       constants: {
-        // the Meeus Ch. 47 term tables — the embed's (≡ public/input/meeus-lunar-tables.json, test:constants)
-        moonL: FITTED_COEFFICIENTS.MEEUS_LONGITUDE_TERMS,
-        moonB: FITTED_COEFFICIENTS.MEEUS_LATITUDE_TERMS,
-        moonR: FITTED_COEFFICIENTS.MEEUS_DISTANCE_TERMS.terms,
+        // the Meeus Ch. 47 term tables — the embed's (≡ public/input/meeus-lunar-tables.json, test:constants);
+        // the generated literal types as number[][], the series takes its five-tuples
+        moonL: /** @type {MeeusTermTable} */ (FITTED_COEFFICIENTS.MEEUS_LONGITUDE_TERMS),
+        moonB: /** @type {MeeusTermTable} */ (FITTED_COEFFICIENTS.MEEUS_LATITUDE_TERMS),
+        moonR: /** @type {MeeusTermTable} */ (FITTED_COEFFICIENTS.MEEUS_DISTANCE_TERMS.terms),
         moonRMeanKm: FITTED_COEFFICIENTS.MEEUS_DISTANCE_TERMS.meanKm,
         moonDistanceJ2000Km: C.moonDistance,
         j2000JD: C.j2000JD, julianCenturyDays: C.julianCenturyDays,
@@ -925,7 +927,7 @@ function phiToDecDeg(phi) {
  * Convert Three.js spherical RA (theta) to degrees [0, 360).
  */
 function thetaToRaDeg(theta) {
-  let deg = theta * (180 / Math.PI);
+  const deg = theta * (180 / Math.PI);
   return ((deg % 360) + 360) % 360;
 }
 

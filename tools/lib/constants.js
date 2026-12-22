@@ -130,6 +130,7 @@ const planets = {};
 for (const key of MODEL.planets.keys) {
   const ar = planetAstro[key];
   const rec = MODEL.planets.record(key);
+  if (!rec) throw new Error(`constants: the model publishes no record for planet "${key}"`);
   planets[key] = {
     name: rec.name,
     perihelionEclipticYears: rec.perihelionEclipticYears,
