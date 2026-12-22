@@ -33,9 +33,27 @@
 // J2000 value 1.78 → 1.20 ms, the Wu dots in the genesis chart — none of it seen until the figures were
 // re-exported from the shipped build and compared. A figure that is not script-generated goes stale unseen.
 // This script replaced export-genesis-pictures.mjs, export-dlod-pictures.mjs and export-panel-picture.mjs.
+//
+// THE STAMP (plan 72's close, 2026-12-22): every entry this script writes gets `exported: { modelVersion,
+// coefficients }` — the model label and the embed's COEFFICIENTS_HASH of the build it drew from — written
+// back into the manifest. The website repo's `check:figures` compares each stamp to the @essrt/physics it has
+// installed, so a figure goes stale the moment the embed moves, the way the docs' frontmatter does. Without
+// it the four climate figures sat one cascade behind (exported 2026-12-21, the ice fits re-closed 2026-12-22)
+// while the gate, comparing the paper's copy to the website's copy of the same old bytes, read green.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { openSimulator } from '../../test/browser/harness.mjs';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const hashMatch = readFileSync(join(ROOT, 'packages', 'physics', 'src', 'constants', 'coefficients.js'), 'utf8')
+  .match(/export const COEFFICIENTS_HASH = "([0-9a-f]+)"/);
+if (!hashMatch) { console.error('export-figures: COEFFICIENTS_HASH not found in packages/physics/src/constants/coefficients.js — run npm run constants:generate'); process.exit(2); }
+/** what the pictures are drawn from — stamped on every written entry */
+const STAMP = Object.freeze({
+  modelVersion: JSON.parse(readFileSync(join(ROOT, 'public', 'input', 'model-version.json'), 'utf8')).modelVersion,
+  coefficients: `sha256:${hashMatch[1]}`,
+});
 
 const KV = Object.fromEntries(process.argv.slice(2).filter((a) => a.includes('=')).map((a) => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; }));
 const FLAGS = new Set(process.argv.slice(2).filter((a) => !a.includes('=')));
@@ -55,7 +73,7 @@ const DLOD_LABELS = { glacial: '200,000 BC–2050', deep: '27,500 BC–2050', lg
 const TOOL_BUTTONS = { genesis: 'Earth–Moon Genesis Analysis', dlod: 'Earth dLOD/dt Analysis', climate: 'Earth Climate Analysis', planets: 'Perihelion of Planets Verification' };
 
 const sim = await openSimulator();
-let failed = 0;
+let failed = 0, written = 0;
 try {
   await sim.page.waitForFunction(() => window.__test__ && window.__test__.chartExportForms && window.__test__.openVerificationPanel && window.__test__.hybridSpinProbe, null, { timeout: 90000 });
   // the banked series must have arrived (the one-source movement active) — a picture taken before would show the fallback law
@@ -202,6 +220,8 @@ try {
       const file = join(OUT, f.file);
       writeFileSync(file, buf);
       if (f.paper && PAPER) { mkdirSync(PAPER, { recursive: true }); copyFileSync(file, join(PAPER, f.file)); }
+      f.exported = { ...STAMP };   // the entry object IS the manifest's — the stamp lands in the write-back below
+      written++;
       console.log(`wrote ${f.file.padEnd(52)} ${r.w}×${r.h} ${(buf.length / 1024).toFixed(0)} kB${f.paper && PAPER ? ' (+paper)' : ''}`);
     } catch (e) {
       failed++;
@@ -210,5 +230,11 @@ try {
   }
   if (sim.errors.length) { console.error('page errors:', sim.errors.slice(0, 3).join(' | ')); failed++; }
 } finally { await sim.dispose(); }
+// The manifest is written back with the stamps of the entries that were written (a failed or filtered-out
+// entry keeps its earlier stamp, so a partial run cannot pass a stale figure off as fresh).
+if (written) {
+  writeFileSync(resolve(KV.manifest), `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(`stamped ${written} entr${written === 1 ? 'y' : 'ies'} in ${KV.manifest}: ${STAMP.modelVersion} · ${STAMP.coefficients}`);
+}
 if (failed) process.exit(1);
 console.log(`${entries.length} figure(s) → ${OUT}${PAPER ? ` (paper copies → ${PAPER})` : ''}`);
