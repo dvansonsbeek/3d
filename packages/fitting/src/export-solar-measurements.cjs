@@ -186,10 +186,24 @@ function findDistanceExtremum(type, prevJD) {
 
 // ─── Seed: find initial events near J2000 using wide search ──────────────────
 
+// The cardinal points' seed fractions of the model year from the scene epoch —
+// this exporter's own search seeds. The `VE` seed intentionally stays NEGATIVE
+// (not wrapped positive with `% 1`) so it lands on the CURRENT calendar year's
+// VE (March, ≈92 days before the June-solstice epoch) rather than the following
+// year's; with `seedModelYear = Math.floor(...)` below, the CSV row where
+// `seedModelYear === year` lines up on one calendar year for all four points.
+const _epochOffset = C.startmodelYear % 1;   // 0.5 for the mid-year epoch
+const CARDINAL_POINT_YEAR_FRACTIONS = {
+  SS: 0.47 - _epochOffset,   // June solstice
+  WS: 0.97 - _epochOffset,   // December solstice
+  VE: 0.22 - _epochOffset,   // March equinox (earlier-same-year — do not wrap positive)
+  AE: 0.73 - _epochOffset,   // September equinox
+};
+
 function seedEvent(type) {
   const WIDE_RANGE = 960; // ±20 days for the initial search only
   // Approximate JD for this event type near J2000
-  const frac = C.cardinalPointYearFractions[type] || 0;
+  const frac = CARDINAL_POINT_YEAR_FRACTIONS[type] || 0;
   const approxJD = C.startmodelJD + frac * C.meanSolarYearDays;
 
   if (type === 'SS' || type === 'WS') {
@@ -345,10 +359,10 @@ const t0 = Date.now();
 // Using `Math.floor(2000.5) = 2000` (was `Math.round(...) = 2001`) so that the
 // CSV row labeled `year = seedModelYear` lines up on the same calendar year for
 // ALL six event types (VE 2000-03, SS 2000-06, AE 2000-09, WS 2000-12, PERI
-// 2000-01, APH 2000-07 all share label 2000). Requires the paired change in
-// tools/lib/constants.js cardinalPointYearFractions.VE (kept negative, not
-// wrapped positive) so the VE seed lands on that year's March equinox rather
-// than the following year's.
+// 2000-01, APH 2000-07 all share label 2000). Requires the paired choice in
+// CARDINAL_POINT_YEAR_FRACTIONS.VE above (kept negative, not wrapped positive)
+// so the VE seed lands on that year's March equinox rather than the following
+// year's.
 const seedModelYear = Math.floor(C.startmodelYear);
 
 // ─── Forward pass: seedModelYear → endYear ──────────────────────────────────

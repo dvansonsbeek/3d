@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // UTILITY FUNCTIONS — Date conversion and formatting helpers.
-// Pure functions with no model dependencies (except jdToYear/yearToJD
-// which are created via factory from model constants).
+// Pure functions with no model dependencies. (The JD ↔ model-year axis is the
+// model's own, @essrt/physics createModel().time — constants.js binds it.)
 // ═══════════════════════════════════════════════════════════════════════════
 
 // --- Date conversion ---
@@ -26,21 +26,6 @@ function jdToDateString(jd) {
   const hour = Math.floor(h);
   const min = Math.floor((h - hour) * 60);
   return `${cal.year}-${String(cal.month).padStart(2, '0')}-${String(cal.day).padStart(2, '0')} ${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
-}
-
-/**
- * Create jdToYear/yearToJD functions bound to model constants.
- * @param {{ startmodelYear: number, startmodelJD: number, meanSolarYearDays: number }} config
- */
-function createDateUtils(config) {
-  return {
-    jdToYear(jd) {
-      return config.startmodelYear + (jd - config.startmodelJD) / config.meanSolarYearDays;
-    },
-    yearToJD(year) {
-      return config.startmodelJD + (year - config.startmodelYear) * config.meanSolarYearDays;
-    },
-  };
 }
 
 // --- Formatting helpers ---
@@ -97,7 +82,6 @@ module.exports = {
   jdToCalendar,
   calendarToJD,
   jdToDateString,
-  createDateUtils,
   pad, padLeft, fmt, fmtInt, printTable,
   computeOrbitTilt,
 };

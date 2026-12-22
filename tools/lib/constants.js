@@ -1,11 +1,14 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// SHARED CONSTANTS MODULE — Single source of truth for all tool scripts.
+// SHARED CONSTANTS MODULE — the tools/lib ADAPTER over the model's constants.
 //
 // All input data loaded from the ONE input file in public/input/:
 //   astro-reference.json        — IAU/JPL/Meeus reference data + the scene epoch
-//   (the planets' display names are @essrt/physics planets/display-names; the
-//    shipped fits live under data/ and the deep-time block is read from the
-//    generated constants module, see the Deep-time exports below)
+//   (the shipped fits live under data/ and the deep-time block is read from
+//    the generated constants module, see the Deep-time exports below)
+// Every derived scalar and table here is READ from @essrt/physics — the model
+// (`createModel()`: the SI-year axis, the planet records, the mass chain) and
+// its one-home helpers; this module computes nothing of its own beyond the
+// Node scene twin's placement constants (named where they stand).
 //
 // Sub-modules:
 //   constants/utils.js              — Date conversion, formatting, derivation helpers
@@ -20,7 +23,13 @@ const fs = require('fs');
 // The J2000 mass chain, the Moon's J2000 periods and the unit constants have
 // ONE home in @essrt/physics.
 const { computeMassChainJ2000, computeMoonPeriodsJ2000 } = require('@essrt/physics/earth/mass-chain');
-const { SECONDS_PER_DAY, DAYS_PER_JULIAN_YEAR, JULIAN_CENTURY_DAYS, J2000_JD } = require('@essrt/physics/constants/units');
+const { DAYS_PER_JULIAN_YEAR, JULIAN_CENTURY_DAYS, J2000_JD } = require('@essrt/physics/constants/units');
+const { periodYearsFromArcsecPerYr } = require('@essrt/physics/math/angles');
+// The shipped derivation itself: the model's published surface — the SI-year
+// axis (time), the planet records (planets.record) and the mass chain — is
+// what this twin binds where the model publishes the quantity.
+const { createModel } = require('@essrt/physics');
+const MODEL = createModel();
 const astroRef = JSON.parse(fs.readFileSync(
   path.resolve(__dirname, '..', '..', 'public', 'input', 'astro-reference.json'), 'utf8'));
 // The deep-time block of the generated constants module — the ONE assembly of
@@ -72,9 +81,9 @@ const useVariableSpeed = true;
 // ═══════════════════════════════════════════════════════════════════════════
 
 const currentAUDistance = astroRef.physicalConstants.currentAUDistance;
-// The IAU sidereal year in SI seconds (365.256363004 d × 86,400 s =
-// 31,558,149.7635 s) — the Kepler input for G(M_☉ + M_E) in §9.
-const meanSiderealYearSeconds = astroRef.yearLengthRef.siderealYear * SECONDS_PER_DAY;
+// (The IAU sidereal year in SI seconds, 31,558,149.7635 s — the Kepler input
+// for G(M_☉ + M_E) — is the mass chain's own return, `meanSiderealYearSeconds`
+// below §9.)
 const G_CONSTANT = astroRef.physicalConstants.G_CONSTANT;
 const MASS_RATIO_EARTH_MOON = astroRef.physicalConstants.MASS_RATIO_EARTH_MOON;
 const massRatioDE440 = astroRef.physicalConstants.massRatioDE440;
@@ -101,29 +110,30 @@ const moonObliquityEclipticJ2000 = astroRef.moonReference.moonObliquityEclipticJ
 const moonTilt = astroRef.moonReference.moonTilt;
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 5. PLANET INPUT DATA (astro-reference.json + the chain artifact; the display
-//    names are @essrt/physics planets/display-names)
+// 5. PLANET INPUT DATA (astro-reference.json + the model's published planet
+//    records)
 // Per-planet constants for the 7 non-Earth planets.
 // ═══════════════════════════════════════════════════════════════════════════
 
-// The planets' perihelion period is the N-body chain's inertial apsidal
-// period, 1,296,000/g yr (g the leading secular apsidal eigenfrequency of the
-// governed artifact, ″/yr — the quantity the API and the registry publish;
-// Mercury 232,437 yr).
+// The governed chain artifact — the wobble wheels' g-mode beat reads it below.
 const CHAIN_DATA = JSON.parse(fs.readFileSync(
   path.resolve(__dirname, '..', '..', 'data', 'nbody-secular-frequencies.json'), 'utf8'));
 
 const planetAstro = astroRef.planetOrbitalElements;
 // The seven chain planets, in the one order every runtime iterates — the
-// display-name map is the key set too.
-const { PLANET_DISPLAY_NAMES } = require('../../packages/physics/src/planets/display-names.cjs');
+// model's own key list. The record carries the display name, the chain's
+// inertial apsidal period (1,296,000/g yr, g the leading secular apsidal
+// eigenfrequency — the quantity the API and the registry publish; Mercury
+// 232,437 yr) and the spin channel's derived J2000 obliquity (the IAU pole
+// against the chain's J2000 plane, acute form; the fixtures pin it).
 const planets = {};
-for (const key of Object.keys(PLANET_DISPLAY_NAMES)) {
+for (const key of MODEL.planets.keys) {
   const ar = planetAstro[key];
+  const rec = MODEL.planets.record(key);
   planets[key] = {
-    // Presentation (code, not an input)
-    name: PLANET_DISPLAY_NAMES[key],
-    perihelionEclipticYears: 1296000 / CHAIN_DATA.g[key].arcsecPerYr,   // the chain's inertial apsidal period (R1)
+    name: rec.name,
+    perihelionEclipticYears: rec.perihelionEclipticYears,
+    obliquityMean: rec.obliquityMean,
     // the closed-form verified J2000 node on the invariable plane — a
     // reference derivation (astro-reference; the key name stays for the Python
     // bridge's OMEGA_J2000 and the registry)
@@ -173,16 +183,18 @@ for (const [key, ar] of Object.entries(astroRef.additionalBodiesReference)) {
 // input.
 const { computeMeanTropicalYearJ2000Days } = require('@essrt/physics/earth/year-lengths');
 const meanSolarYearDays = computeMeanTropicalYearJ2000Days(astroRef.yearLengthRef.siderealYear, astroRef.earthOrbital.generalPrecessionJ2000_arcsecPerYr);
-const meanEarthRotationsPerYear = meanSolarYearDays + 1;
 // ≡ startmodelYear; the name stays as an alias for the frozen explore scripts
 // that read it (tools/explore/u2-*).
 const startModelYearWithCorrection = startmodelYear;
 // The phase-origin variable is J2000 (2000 by construction); the name stays
 // for its readers.
 const balancedYear = 2000;
-const perihelionalignmentJD = Math.round(startmodelJD - (meanSolarYearDays * (startModelYearWithCorrection - perihelionalignmentYear)));
-const balancedJD = startmodelJD - (meanSolarYearDays * (startModelYearWithCorrection - balancedYear));
-const yearsFromBalancedToJ2000 = (startmodelJD - balancedJD) / meanSolarYearDays;
+// The JD(TT) ↔ model-year axis is the model's own (time-axis: linear in SI
+// days from the scene epoch on the mean solar year above) — ONE axis; the two
+// anchor JDs are read off it.
+const { jdFromYear: yearToJD, yearFromJD: jdToYear } = MODEL.time;
+const perihelionalignmentJD = Math.round(yearToJD(perihelionalignmentYear));
+const balancedJD = yearToJD(balancedYear);
 // IAU sidereal-year J2000 anchor (365.256363004 d).
 const meanSiderealYearDays = astroRef.yearLengthRef.siderealYear;
 // The J2000 day length ω₀ is the SI day (86,400 s — the IAU day the year
@@ -190,51 +202,34 @@ const meanSiderealYearDays = astroRef.yearLengthRef.siderealYear;
 const meanLengthOfDay = astroRef.yearLengthRef.solarDay;
 // THE J2000 precession anchor p₀ is the IAU 2006 general precession in
 // longitude (astro-reference.json), stated as the period 1,296,000/p_A =
-// 25,771.575 Julian years. ONE home: the composed clock, the hybrid's
-// self-anchor, the registry and the browser read this export.
-const axialPrecessionJ2000Years = 1296000 / astroRef.earthOrbital.generalPrecessionJ2000_arcsecPerYr;
-const axialPrecessionJ2000Days = axialPrecessionJ2000Years * DAYS_PER_JULIAN_YEAR;
-const meanSiderealDay = (meanSolarYearDays / (meanSolarYearDays + 1)) * meanLengthOfDay;
-// Stellar day: the axial precession rate is precession in LONGITUDE (along the
-// ecliptic); the sidereal→stellar offset depends on precession in RIGHT
-// ASCENSION (along the equator), and m = p·cos(ε). MEAN family, so the mean
-// obliquity. Mirrors STELLAR_DAY_RA_PROJECTION in src/script.js — keep in sync.
+// 25,771.575 Julian years (math/angles periodYearsFromArcsecPerYr). ONE home:
+// the composed clock, the hybrid's self-anchor, the registry and the browser
+// read this export.
+const axialPrecessionJ2000Years = periodYearsFromArcsecPerYr(astroRef.earthOrbital.generalPrecessionJ2000_arcsecPerYr);
+const axialPrecessionJ2000Days = axialPrecessionJ2000Years * DAYS_PER_JULIAN_YEAR;   // the Moon's star-referenced periods read it
+// The precession rate's projection onto the equator, m = p·cos ε — MEAN
+// family, the IAU mean obliquity ε₀: the deep-time chain's
+// `stellarDayRaProjection` dep (tools/lib/deep-time.js passes it); its of-date
+// form, cos ε₀ × precessionObliquityFactorAtAge(t), rides the next
+// deep-time-chain.js change (plan 72's rider E). The browser carries its own
+// copy (the two-engine contract; cross-engine is the gate). The J2000 sidereal
+// and stellar DAYS are the chain's `meanSiderealDayAtAge(0)` /
+// `meanStellarDayAtAge(0)` — no constant here.
 const STELLAR_DAY_RA_PROJECTION =
   Math.cos(ASTRO_REFERENCE.obliquityJ2000_deg * Math.PI / 180);   // the IAU ε₀ input
-// The equinox regresses one turn per T_p — the certified p_A period
-// (axialPrecessionJ2000Years).
-const meanStellarDay = (meanSiderealDay / axialPrecessionJ2000Years) / (meanSolarYearDays + 1)
-  * STELLAR_DAY_RA_PROJECTION + meanSiderealDay;
 // (The J2000 anomalistic year is the one-family law of date at 2000,
 // @essrt/physics yearLengths.anomalisticYearSecondsAtYear(2000) — the
 // movement's own apsidal line; no constant here. The cardinal anchors and
-// the IAU obliquity below are the J2000 values.)
-
-// Cardinal point year fractions for initial search (derived from startmodelYear offset)
-// Maps calendar event to approximate year fraction from the model epoch.
-// The `VE` seed intentionally stays NEGATIVE (was previously wrapped positive
-// with `% 1`) so it lands on the CURRENT calendar year's VE (March, ≈92 days
-// before the June-solstice epoch) rather than the following year's. This makes
-// the CSV row where `seedModelYear === year` line up on the same calendar year
-// for all four cardinal points — see export-solar-measurements.js and the
-// `seedModelYear = Math.floor(...)` choice there.
-const _epochOffset = startmodelYear % 1;  // 0.5 for mid-year epoch
-const cardinalPointYearFractions = {
-  SS: 0.47 - _epochOffset,   // June solstice (≈+0.5, next-summer or before-epoch)
-  WS: 0.97 - _epochOffset,   // December solstice (≈+0.47, later-same-year)
-  VE: 0.22 - _epochOffset,   // March equinox (≈-0.28, earlier-same-year — do not wrap positive)
-  AE: 0.73 - _epochOffset,   // September equinox (≈+0.23, later-same-year)
-};
+// the IAU obliquity below are the J2000 values. The cardinal points' search
+// seeds are the solar exporter's own, packages/fitting export-solar-measurements.)
 
 // The IAU obliquity at J2000 (the name keeps its "AtGrid" suffix for its readers)
 const iauObliquityAtGrid = ASTRO_REFERENCE.obliquityJ2000_deg;
 
 // J2000.0 epoch (standard astronomical convention: Jan 1.5, 2000 TT = JD 2451545.0)
 // Julian century = exactly 36525 days by IAU definition (used in Meeus, IAU precession, parallax)
-// Tropical century = 100 model tropical years (used in obliquity rate solver for phase-clean measurement)
 const j2000JD = J2000_JD;
 const julianCenturyDays = JULIAN_CENTURY_DAYS;
-const tropicalCenturyDays = 100 * meanSolarYearDays;
 
 // Equation of center eccentricity — derived, not a free parameter. The wheel's
 // split: the geometry supplies base'·sin M, the EoC term the rest — so the
@@ -242,7 +237,9 @@ const tropicalCenturyDays = 100 * meanSolarYearDays;
 // dynamic split dynEcc.earth − base'/2 at J2000).
 // Unification: the Sun node's EoC eccentricity is HALF the one law's e(t) (the
 // geometric offset −e(t)·û(ϖ), animated every frame, supplies the other half);
-// this const is its J2000 value — the scene overrides it per frame.
+// this const is its J2000 value — the scene overrides it per frame. The Node
+// scene twin's REST POSE (scene-graph.js's Sun wheel before the first engine
+// frame) and the registry read it: placement geometry, not physics.
 const sunNodeEocEccentricityJ2000 = ASTRO_REFERENCE.earthEccentricityJ2000 / 2;
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -316,7 +313,12 @@ const GM_EARTH_ALONE = _mass.gmEarthAloneKm3S2;
 const GM_MOON_ALONE = _mass.gmMoonAloneKm3S2;
 const GM_SUN = _mass.gmSunKm3S2;
 const M_SUN = _mass.sunMassKg;
-massFraction.earth = (GM_EARTH_ALONE / G_CONSTANT) / M_SUN;
+// The IAU sidereal year in SI seconds (365.256363004 d × 86,400 s =
+// 31,558,149.7635 s) — the Kepler input the chain computed from.
+const meanSiderealYearSeconds = _mass.meanSiderealYearSeconds;
+// The Earth's mass fraction of the Sun's: the model's mass chain publishes both
+// masses (the planets' fractions are the DE440 inverse ratios above).
+massFraction.earth = MODEL.massChain.earthMassKg / MODEL.massChain.sunMassKg;
 
 const eccJ2000 = {
   mercury: planets.mercury.orbitalEccentricityJ2000,
@@ -329,36 +331,18 @@ const eccJ2000 = {
   neptune: planets.neptune.orbitalEccentricityJ2000,
 };
 
-const fibonacci = [1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
-
 // The eccentricity-cycle period for each planet: the chain's OWN g-mode beat
 // (dominant mode × largest companion of the planet's eccentricity vector,
 // keplerian-chain computeSecularShape — the panel's "Eccentricity Cycle
 // (g-mode beat)" row); the scene twins read the same artifact, so both
-// wobble wheels turn on one period.
+// wobble wheels turn on one period. (A planet's eccentricity and inclination
+// of date have one home, the N-body chain; its derived J2000 obliquity is on
+// the model's record above.)
 const { computeSecularShape } = require('@essrt/physics/planets/secular-shape');
-const { computeObliquityJ2000Deg } = require('@essrt/physics/planets/spin-channel');
-// (CHAIN_DATA — the governed artifact — is loaded above the planet records,
-// which read their perihelion period from it.)
 for (const [key, p] of Object.entries(planets)) {
   if (CHAIN_DATA.secularModes && CHAIN_DATA.secularModes[key]) {
     p.wobblePeriod = computeSecularShape(CHAIN_DATA, key).beatYears;
   }
-}
-
-// A planet's eccentricity and inclination of date have one home, the N-body
-// chain. The DERIVED J2000 obliquity is the spin channel's reading (the IAU
-// pole against the chain's J2000 plane, acute form), and the fixtures pin it.
-for (const [key, p] of Object.entries(planets)) {
-  if (!massFraction[key]) continue;   // the seven carriers
-  const A = CHAIN_DATA.j2000AnchorElements[key];
-  const eps = computeObliquityJ2000Deg({
-    spin: astroRef.planetSpinPhysical[key],
-    anchorInclEclipticDeg: A.inclEclipticDeg,
-    anchorAscNodeEclipticDeg: A.ascNodeEclipticDeg,
-    obliquityJ2000Deg: ASTRO_REFERENCE.obliquityJ2000_deg,
-  });
-  p.obliquityMean = Math.min(eps, 180 - eps);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -438,14 +422,8 @@ for (const key of Object.keys(additionalBodies)) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
-// 11. BUILD DYNAMIC VALUES
-// ═══════════════════════════════════════════════════════════════════════════
-
-// Date utilities (jdToYear/yearToJD need model constants)
-const { jdToYear, yearToJD } = utils.createDateUtils({ startmodelYear, startmodelJD, meanSolarYearDays });
-
-// ═══════════════════════════════════════════════════════════════════════════
-// EXPORTS — All ~115 items, backward compatible
+// EXPORTS — the names every tools script reads (`jdToYear` / `yearToJD` are
+// the model's time axis, bound in §6)
 // ═══════════════════════════════════════════════════════════════════════════
 
 module.exports = {
@@ -499,23 +477,16 @@ module.exports = {
 
   // Derived model values
   meanSolarYearDays,
-  meanEarthRotationsPerYear,
   startModelYearWithCorrection,
   balancedYear,
   balancedJD,
-  cardinalPointYearFractions,
   iauObliquityAtGrid,
-  yearsFromBalancedToJ2000,
   meanSiderealYearDays,
   meanLengthOfDay,
   axialPrecessionJ2000Years,
-  axialPrecessionJ2000Days,
-  meanSiderealDay,
-  meanStellarDay,
   STELLAR_DAY_RA_PROJECTION,
   j2000JD,
   julianCenturyDays,
-  tropicalCenturyDays,
   sunNodeEocEccentricityJ2000,
 
   // Moon derived
@@ -550,7 +521,6 @@ module.exports = {
   GM_EARTH_MOON_SYSTEM,
   massFraction,
   eccJ2000,
-  fibonacci,
 
   // Physical constants (needed by deep-time chain)
   speedOfLight: astroRef.physicalConstants.speedOfLight,

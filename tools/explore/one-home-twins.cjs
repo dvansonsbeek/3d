@@ -18,7 +18,7 @@
  *   P4 the sidereal day      A `lengths.siderealDaySeconds`          B `meanSiderealDayAtAge`                          → expected TWO
  *   P5 the stellar day       A `lengths.stellarDaySeconds`           B the chain's `meanStellarDayAtAge` (ONE form since piece C: the
  *                            projection by cos ε₀; the unprojected form it read beside in piece A — 758 µs off the IAU referee at
- *                            J2000 — is retired), the J2000 constant tools/lib `meanStellarDay`, the referee `stellarDay` (IAU) → expected TWO
+ *                            J2000 — is retired; tools/lib carries no J2000 day constant since plan 74 C), the referee `stellarDay` (IAU) → expected TWO
  *   P6 the ΔT cycle-flag list — where the literal ['bond','hallstatt','jose5','jose4'] is WRITTEN, by file:line.
  *
  * THE PROBES. The engine years the gates probe (2000, 1900, 1000, 0, −2000, −4000, 6000, 32682) and the deep rows

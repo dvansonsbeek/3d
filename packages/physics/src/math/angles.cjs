@@ -35,4 +35,14 @@ const wrap2pi = (x) => { const tau = 2 * Math.PI; return ((x % tau) + tau) % tau
 /** @param {number} x radians @returns {number} the same angle in [−π, π) */
 const wrapPi = (x) => { const tau = 2 * Math.PI; return ((x + Math.PI) % tau + tau) % tau - Math.PI; };
 
-module.exports = { DEG2RAD, RAD2DEG, ARCSEC_PER_TURN, ARCSEC_PER_RAD, wrap360, wrap180, wrap180Closed, wrap2pi, wrapPi };
+/**
+ * The period of one turn, years, of a rate given in arcseconds per year: 1,296,000 / rate (the J2000 precession
+ * period from p_A, a planet's apsidal period from its secular frequency g).
+ * @param {number} rateArcsecPerYr
+ * @returns {number}
+ */
+function periodYearsFromArcsecPerYr(rateArcsecPerYr) {
+  return ARCSEC_PER_TURN / rateArcsecPerYr;
+}
+
+module.exports = { DEG2RAD, RAD2DEG, ARCSEC_PER_TURN, ARCSEC_PER_RAD, wrap360, wrap180, wrap180Closed, wrap2pi, wrapPi, periodYearsFromArcsecPerYr };

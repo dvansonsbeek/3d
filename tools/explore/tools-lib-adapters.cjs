@@ -51,17 +51,18 @@ const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\
 const TRIG = /Math\.(sin|cos|tan|asin|acos|atan|atan2|sqrt|hypot|pow|exp|log)\b/g;
 const count = (re, s) => (s.match(re) || []).length;
 const churn = (m) => Number(execSync(`git log --since=${SINCE} --oneline -- tools/lib/${m} | wc -l`, { cwd: ROOT, encoding: 'utf8' }).trim());
-const importsOf = (m) => { const b = m.replace(/\.js$/, ''); const re = new RegExp(`lib/${b.replace(/[.-]/g, '\\$&')}(\\.js)?['"\`]`); return consumers.filter((f) => re.test(consumerSrc[f])); };
+// a consumer imports the module by a `…/lib/<name>` path, by `path.join(TOOLS_LIB, '<name>.js')` (the fitting package's
+// form) or by `join(…, 'lib', '<name>.js')` (the registry's and the Python dump's form)
+const importsOf = (m) => { const b = m.replace(/\.js$/, ''); const re = new RegExp(`(?:lib/|TOOLS_LIB,\\s*['"]|'lib',\\s*')${b.replace(/[.-]/g, '\\$&')}(\\.js)?['"\`]`); return consumers.filter((f) => re.test(consumerSrc[f])); };
 
 // ── the module table ──────────────────────────────────────────────────────────────────────────────
 console.log(`tools/lib — ${modules.length} modules, ${modules.reduce((s, m) => s + src[m].split('\n').length, 0)} lines (churn since ${SINCE})\n`);
 console.log('module'.padEnd(38) + 'lines'.padStart(6) + 'pkg'.padStart(5) + 'trig'.padStart(6) + 'consumers'.padStart(11) + 'churn'.padStart(7));
-const table = modules.map((m) => {
+for (const m of modules) {
   const code = stripComments(src[m]);
   const row = { m, lines: src[m].split('\n').length, pkg: count(/@essrt\/physics|packages\/physics/g, code), trig: count(TRIG, code), consumers: importsOf(m), churn: churn(m) };
   console.log(m.padEnd(38) + String(row.lines).padStart(6) + String(row.pkg).padStart(5) + String(row.trig).padStart(6) + String(row.consumers.length).padStart(11) + String(row.churn).padStart(7));
-  return row;
-});
+}
 
 // ── the exports' verdicts (acorn) ─────────────────────────────────────────────────────────────────
 function declarations(code) {
@@ -80,7 +81,7 @@ function declarations(code) {
   return { decls, exportsNode };
 }
 function walkAst(node, fn) { if (!node || typeof node.type !== 'string') return; fn(node); for (const k of Object.keys(node)) { const v = node[k]; if (Array.isArray(v)) v.forEach((c) => c && typeof c.type === 'string' && walkAst(c, fn)); else if (v && typeof v.type === 'string') walkAst(v, fn); } }
-function verdict(node, code) {
+function verdict(node) {
   if (!node) return 'UNRESOLVED';
   if (node.type === 'Destructure') return 'REEXPORT';
   if (node.type === 'Literal') return 'LITERAL';
@@ -108,7 +109,7 @@ for (const m of LOAD_BEARING) {
   const tally = {};
   const users = importsOf(m);
   const rows = names.map(([k, node]) => {
-    const v = verdict(node, code);
+    const v = verdict(node);
     const cls = v.split(' ')[0];
     tally[cls] = (tally[cls] || 0) + 1;
     const used = k === '…spread' ? '?' : users.filter((f) => new RegExp(`\\b${k.replace(/[$]/g, '\\$&')}\\b`).test(consumerSrc[f])).length;

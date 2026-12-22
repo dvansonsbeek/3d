@@ -16,3 +16,10 @@ export function wrap180Closed(x: number): number;
 export function wrap2pi(x: number): number;
 /** @param {number} x radians @returns {number} the same angle in [−π, π) */
 export function wrapPi(x: number): number;
+/**
+ * The period of one turn, years, of a rate given in arcseconds per year: 1,296,000 / rate (the J2000 precession
+ * period from p_A, a planet's apsidal period from its secular frequency g).
+ * @param {number} rateArcsecPerYr
+ * @returns {number}
+ */
+export function periodYearsFromArcsecPerYr(rateArcsecPerYr: number): number;

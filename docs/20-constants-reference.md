@@ -268,12 +268,11 @@ These are computed from foundational constants. The formula is the definition; t
 | Mean Sidereal Year | `meanSiderealYearDays` | the IAU sidereal year, `yearLengthRef.siderealYear` | <!--v:meanSiderealYearDaysFull-->365.256363004<!--/v--> days |
 | Mean Anomalistic Year | (the law of date at 2000) | derived: the one-family anomalistic year at 2000 — the sidereal year and the series' own apsidal rate | <!--v:anomalisticYearDaysFull-->365.259636543<!--/v--> days |
 | Mean Length of Day | `meanLengthOfDay` | the SI day ω₀, `yearLengthRef.solarDay` | ~86,400.0 s |
-| Mean Sidereal Day | `meanSiderealDay` | (meanSolarYearDays/(meanSolarYearDays+1)) × meanLengthOfDay | <!--v:meanSiderealDaySeconds-->86,164.0905329<!--/v--> s |
-| Mean Stellar Day | `meanStellarDay` | (meanSiderealDay/T_p) / (meanSolarYearDays+1) · cos ε + meanSiderealDay — T_p the J2000 precession period 1,296,000/p_A | <!--v:meanStellarDaySeconds-->86,164.0989084<!--/v--> s |
-| Perihelion Alignment JD | `perihelionalignmentJD` | round(startmodelJD - meanSolarYearDays × (startmodelYear - perihelionalignmentYear)) — on the scene epoch itself | ~<!--v:periAlignJD-->2,176,153<!--/v--> |
+| Mean Sidereal Day | `meanSiderealDayAtAge(0)` | the deep-time chain's sidereal day of date read at age 0: T_sid / (T_sid/LOD + 1 + 1/T_p) on the kinematic day and the sidereal year, T_p the J2000 precession period | <!--v:meanSiderealDaySeconds-->86,164.0905330<!--/v--> s |
+| Mean Stellar Day | `meanStellarDayAtAge(0)` | the chain's stellar day of date at age 0: the sidereal day plus the equinox's daily regression projected onto the equator by cos ε₀ (`stellarDayRaProjection`) | <!--v:meanStellarDaySeconds-->86,164.0989083<!--/v--> s |
+| Perihelion Alignment JD | `perihelionalignmentJD` | round(jdFromYear(perihelionalignmentYear)) — the model's SI-year axis from the scene epoch | ~<!--v:periAlignJD-->2,176,153<!--/v--> |
 | J2000.0 epoch JD | `j2000JD` | the input `timeReference.j2000JD` (`const j2000JD = K.timeReference.j2000JD`) — the standard J2000.0 epoch, 2000 Jan 1.5 TT | 2451545.0 |
 | Julian century | `julianCenturyDays` | 36525 (100 × 365.25) | 36,525 days (IAU Julian century) |
-| Earth rotations/year | `meanEarthRotationsPerYear` | meanSolarYearDays + 1 | 366.2422 |
 
 Input constants used in the formulas above:
 

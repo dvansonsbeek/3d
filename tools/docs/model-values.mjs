@@ -1248,9 +1248,10 @@ export const VALUES = {
   // one final digit below the simulator's readout (86,164.098895 vs .098896;
   // fixed website-side, snapshot regenerated).
   ...(() => {
-    // the mean sidereal and stellar day — tools/lib/constants.js's exports, the ONE home
-    const meanSiderealDaySeconds = () => C.meanSiderealDay;
-    const meanStellarDaySeconds = () => C.meanStellarDay;
+    // the mean sidereal and stellar day at J2000 — the deep-time chain's days of date at age 0 (ONE home
+    // deltat/deep-time-chain `meanSiderealDayAtAge` / `meanStellarDayAtAge`; tools/lib carries no J2000 constant)
+    const meanSiderealDaySeconds = () => dtl().meanSiderealDayAtAge(0);
+    const meanStellarDaySeconds = () => dtl().meanStellarDayAtAge(0);
     return {
       meanSolarYearDays:     { get: () => C.meanSolarYearDays, render: (v) => thousands(v, 7), unit: 'd' },
       meanSolarYearDaysFull: { get: () => C.meanSolarYearDays, render: (v) => thousands(v, 12), unit: 'd', note: 'full-precision form for derivation contexts' },
@@ -2292,15 +2293,9 @@ export const VALUES = {
   ...(() => {
     return {
       meanSolarDay: { get: () => C.meanLengthOfDay, render: (v) => '~' + thousands(v, 0), unit: 's', note: 'prose approximation' },
-      siderealDay:  { get: () => (C.meanSolarYearDays / (C.meanSolarYearDays + 1)) * C.meanLengthOfDay, render: (v) => '~' + thousands(v, 2), unit: 's' },
-      stellarDay: {
-        get: () => {
-          const d = (C.meanSolarYearDays / (C.meanSolarYearDays + 1)) * C.meanLengthOfDay;
-          return (d / dtl().certifiedAxialPrecessionJ2000Years()) / (C.meanSolarYearDays + 1) * C.STELLAR_DAY_RA_PROJECTION + d;
-        },
-        render: (v) => '~' + thousands(v, 2),
-        unit: 's',
-      },
+      // the two prose approximations read the same chain functions as meanSiderealDaySeconds / meanStellarDaySeconds
+      siderealDay:  { get: () => dtl().meanSiderealDayAtAge(0), render: (v) => '~' + thousands(v, 2), unit: 's' },
+      stellarDay:   { get: () => dtl().meanStellarDayAtAge(0), render: (v) => '~' + thousands(v, 2), unit: 's' },
       oneAU: { get: () => C.currentAUDistance, render: (v) => thousands(v, 6), unit: 'km', note: 'the model-derived AU' },
       periAlignYear:    { get: () => C.perihelionalignmentYear, render: (v) => String(v), note: 'the perihelion-alignment epoch — Meeus\'s mean-element root of ϖ_of-date = 90° (1246.1); the model\'s own series crosses later: periAlignYearSeries' },
       // the model's OWN perihelion–solstice alignment: the year the published
