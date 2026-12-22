@@ -4186,6 +4186,26 @@ export const VALUES = {
         o.gmstRefereeBoundAuditWindowArcsec = { get: () => refereeRow(-135).boundArcsec, render: String, unit: '″', note: 'the gate\'s bound on the audit-window rows' };
         o.gmstShippedGapAtBabylonSeconds = { get: () => shippedRow('−135 (Babylon)').gapSeconds, render: (v) => Number(v).toFixed(1), unit: 's', note: 'the shipped angle\'s convention gap against the IAU 1982 polynomial at −135, in seconds of time (the mean Sun at the TT instant against the UT1 argument, plus the polynomial\'s own T² and rate terms)' };
         o.gmstShippedGapAtMinus3000Seconds = { get: () => shippedRow('−3000').gapSeconds, render: (v) => Number(v).toFixed(0), unit: 's', note: 'the same gap at −3000' };
+        // The cardinal points' year-drift rates (plan 73 F): tools/verify/cardinal-year-drift.js --write →
+        // data/cardinal-year-drift.json; the Days & Years page typed "SS +0.4, WS −0.4, VE +1.5, AE −1.6 s/century".
+        const cyd = () => rd('data/cardinal-year-drift.json');
+        const signed1 = (/** @type {number} */ v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1);
+        for (const t of ['VE', 'SS', 'AE', 'WS']) {
+          o[`cardinalYearDrift${t}SecPerCy`] = { get: () => cyd().points[t].driftVsMeanSecPerCy, render: signed1, unit: 's/century', note: `the ${t} tropical year's drift rate relative to the common mean over the record's window (cardinalYearDriftWindow)` };
+        }
+        o.cardinalYearDriftWindow = { get: () => cyd().method.windowYearsAD.join('–'), render: String, unit: 'AD', note: 'the two-century window the drift rates are fitted over (an OLS slope of the yearly one-source year lengths)' };
+        o.cardinalYearDriftSumSecPerCy = { get: () => cyd().sumOfDriftsSecPerCy, render: signed1, unit: 's/century', note: 'the four drifts\' sum — the quadrature structure expressed in rates' };
+        o.cardinalYearDriftCommonMeanSecPerCy = { get: () => cyd().commonMeanRateSecPerCy, render: signed1, unit: 's/century', note: 'the common mean year\'s own rate over the window' };
+        // The analemma's equation-of-time envelope (plan 73 E): tools/verify/analemma-envelope.js --write →
+        // data/analemma-envelope.json; the caption and the alt text typed "±15.6 to ±12.2 minutes".
+        const ana = () => rd('data/analemma-envelope.json');
+        const epochAt = (/** @type {number} */ i) => { const r = ana().epochs[i]; if (!r) throw new Error(`analemma-envelope.json: no epoch ${i}`); return r; };
+        for (let i = 0; i < 4; i++) {
+          o[`analemmaEpoch${i + 1}AD`] = { get: () => epochAt(i).yearAD, render: String, unit: 'AD', note: `the analemma figure's epoch ${i + 1} (the perihelion's passage of a cardinal point)` };
+          o[`analemmaEotHalfRangeMinutesEpoch${i + 1}`] = { get: () => epochAt(i).halfRangeMinutes, render: (v) => Number(v).toFixed(1), unit: 'min', note: `the equation of time's half-range over the year at epoch ${i + 1} — the figure's ±` };
+        }
+        o.analemmaEotHalfRangeMinutesFirst = { get: () => epochAt(0).halfRangeMinutes, render: (v) => Number(v).toFixed(1), unit: 'min', note: 'the envelope at the first epoch' };
+        o.analemmaEotHalfRangeMinutesLast = { get: () => epochAt(3).halfRangeMinutes, render: (v) => Number(v).toFixed(1), unit: 'min', note: 'the envelope at the last epoch' };
         o.climateForwardWarmestInterglacialKyr = { get: () => warmest().kyrFromNow, render: kyr, unit: 'kyr', note: 'the marked interglacial peak with the lowest δ¹⁸O in the forward window' };
         o.climateForwardWarmestInterglacialPermil = { get: () => warmest().permil, render: f2, unit: '‰', note: 'δ¹⁸O at the warmest marked interglacial peak' };
         o.climateForwardCurveMinimumKyr = { get: () => fwd().curveMinimum.kyrFromNow, render: kyr, unit: 'kyr', note: 'where the forward curve itself is lowest (warmest) inside the window — inside the edge margin, so it carries no marker' };
