@@ -29,7 +29,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const LIB = path.join(ROOT, 'tools', 'lib');
 const SINCE = '2026-06-01';
 const LOAD_BEARING = ['constants.js', 'deep-time.js', 'orbital-engine.js', 'keplerian-chain.js', 'deep-orbital-history.js'];
-const CONSUMER_DIRS = ['tools', 'packages/fitting', 'packages/api', 'test', 'scripts', 'src'];
+// every directory a reader of the layer lives in — the package's own tests read tools/lib too (the regime
+// and braking gates read the chain through deep-time.js, the identity tests the constants)
+const CONSUMER_DIRS = ['tools', 'packages/fitting', 'packages/api', 'packages/physics/test', 'test', 'scripts', 'src'];
 const FLAGS = new Set(process.argv.slice(2));
 
 const modules = fs.readdirSync(LIB).filter((f) => f.endsWith('.js')).sort();

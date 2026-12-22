@@ -27,9 +27,9 @@ const { DAYS_PER_JULIAN_YEAR, JULIAN_CENTURY_DAYS, J2000_JD } = require('@essrt/
 const { periodYearsFromArcsecPerYr } = require('@essrt/physics/math/angles');
 // The shipped derivation itself: the model's published surface — the SI-year
 // axis (time), the planet records (planets.record) and the mass chain — is
-// what this twin binds where the model publishes the quantity.
-const { createModel } = require('@essrt/physics');
-const MODEL = createModel();
+// what this twin binds where the model publishes the quantity. ONE instance
+// for every Node tool: tools/lib/model.js.
+const { MODEL } = require('./model');
 const astroRef = JSON.parse(fs.readFileSync(
   path.resolve(__dirname, '..', '..', 'public', 'input', 'astro-reference.json'), 'utf8'));
 // The deep-time block of the generated constants module — the ONE assembly of

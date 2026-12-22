@@ -7,16 +7,19 @@
 // LOD/ΔT core and the lunar month chain, from the generated constants and
 // fitted coefficients). This module destructures it and keeps only what is
 // the Node engine's own: the two env gates on the ΔT stack, the deep-time
-// calendar and the scene's pos↔JD grid, and the year lengths of date on the
-// one-source movement. Every export name of the pre-B2 module is kept.
+// calendar and the scene's pos↔JD grid on it; the year lengths of date in
+// days are the shipped model's `lengths` family (tools/lib/model.js). Every
+// export name a consumer reads is kept.
 //
-// Conventions: t_Ma is AGE in Myr (positive = past); every function returns
-// its J2000 anchor bit-exactly at t_Ma = 0; the scene-anchored readers
-// (h5Correction, frameworkDeltaT) convert from the scene epoch startmodelYear
-// (2000.5), the Layer-0 axis from 2000 (the ONE place that conversion lives).
+// Conventions: t_Ma is AGE in Myr (positive = past), anchored at J2000 =
+// 2000.0 (ageAnchorYear; doc 111 §1.53); every function returns its J2000
+// anchor bit-exactly at t_Ma = 0; the ΔT at a UT Julian Date is the package
+// calendar's bridge (frameworkDeltaT ≡ deltaTSecondsAtJdUT where the table is
+// defined).
 // ═══════════════════════════════════════════════════════════════════════════
 
 const C = require('./constants');
+const { MODEL } = require('./model');
 const _modCache = Object.create(null);
 const _req = (p) => _modCache[p] || (_modCache[p] = require(p));
 
@@ -62,13 +65,13 @@ const chain = P.createDeepTimeChain({
 });
 
 const {
-  EPOCH_PARAMS, earthMoiFactorAtAge, earthMoiFactorRateAtAge, iEarthAtAge, withLatticeAlpha: _withLatticeAlpha, withShippedAlpha: _withShippedAlpha,
+  EPOCH_PARAMS, earthMoiFactorAtAge, iEarthAtAge, withLatticeAlpha: _withLatticeAlpha, withShippedAlpha: _withShippedAlpha,
   certifiedAxialPrecessionJ2000Years, precessionRateJ2000ArcsecPerYr, j2RatioAtYear, alphaGia, solarTorque, dayLengthLaw, laplaceRegimeOnDay, laplaceRegimeSeed,
-  meanMoonDistanceMetresAtAge, meanMoonDistanceAtAge, meanLodSecondsAtAge, meanLodHoursAtAge,
+  meanMoonDistanceMetresAtAge, meanMoonDistanceAtAge, meanLodSecondsAtAge,
   meanLunisolarPrecessionRateArcsecPerYrAtAge, meanLunisolarPrecessionPeriodYearsAtAge,
   meanLunisolarTorqueRateArcsecPerYrAtAge, meanLunisolarTorquePeriodYearsAtAge, precessionObliquityFactorAtAge, meanObliquityCitedDegAtAge,
   meanLunarRegimeFactorAtAge, meanLunarRegimeFactorDirectAtAge, meanLunarNodePrecessionDirectAtAge, meanLunarPerigeePrecessionDirectAtAge,
-  meanLaplaceTiltFromEclipticDegAtAge, meanLaplaceTiltFromEquatorDegAtAge, meanLaplaceRadiusMetresAtAge,
+  meanLaplaceTiltFromEclipticDegAtAge, meanLaplaceRadiusMetresAtAge,
   meanLunarFreeInclinationDegAtAge, meanLunarFreeInclinationBandDegAtAge, meanLunarNodeSolarPrecessionAtAge, meanLunarPerigeeSolarPrecessionAtAge,
   meanAuAtAge, meanSiderealYearSecondsAtAge, meanTropicalYearSecondsAtAge, meanTropicalYearDaysAtAge, meanYearInDaysAtAge,
   meanDeltaTSecondsAtAge, meanDeltaTSecondsAtAges,
@@ -76,9 +79,9 @@ const {
   bondCycleLodCorrection, hallstattCycleLodCorrection, jose5CycleLodCorrection, jose4CycleLodCorrection,
   dtCycleLodCorrectionSum, resonatorSwingDeltaTCorrection, resonatorSwingLodCorrection, resonatorSwingLodRate,
   dLodDtDecompositionAtAge, h5Correction, computeLodKinematicSecondsAtEpoch, computeLodRealSecondsAtEpoch,
-  meanSolarDeltaAAtAge, meanMoonDistanceCorrectedAtAge, meanMoonSiderealMonthAtAge, meanSynodicMonthAtAge, meanTropicalMonthAtAge,
+  meanMoonDistanceCorrectedAtAge, meanMoonSiderealMonthAtAge, meanSynodicMonthAtAge, meanTropicalMonthAtAge,
   meanLunarPerigeePrecessionAtAge, meanLunarNodePrecessionAtAge, meanAnomalisticMonthAtAge, meanNodalMonthAtAge,
-  meanApsidalMeetsNodalAtAge, meanLunarLevelingCycleAtAge, meanSiderealDayAtAge, meanStellarDayAtAge, meanPlanetSemiMajorAxisAtAge,
+  meanApsidalMeetsNodalAtAge, meanLunarLevelingCycleAtAge, meanSiderealDayAtAge, meanStellarDayAtAge,
 } = chain;
 
 /** LOD with the corrections stack applied; the pure-tidal LOD under DT_CORRECTIONS_DISABLED=1. */
@@ -87,11 +90,14 @@ function meanLodSecondsWithCorrectionsAtAge(t_Ma) {
   return chain.meanLodSecondsWithCorrectionsAtAge(t_Ma);
 }
 
-/** ΔT in seconds at a JD (0 where the chain is undefined). */
+/** ΔT in seconds at a UT Julian Date — THE ONE bridge: the package calendar's implicit solve on
+ *  this module's chain (≡ the model's `eclipse.deltaTSecondsAtJD`, the parity gate's row at
+ *  tolerance 0); 0 outside the calendar's table. (The former body read the chain at the scene
+ *  epoch's age on the linear year axis — a second ΔT convention, 0.29 s from the bridge at J2000,
+ *  13 s at −3000; retired, plan 74 D.) */
 function frameworkDeltaT(jd) {
-  const t_Ma = (C.startmodelYear - C.jdToYear(jd)) / 1e6;
-  const dT = meanDeltaTSecondsAtAge(t_Ma);
-  return Number.isFinite(dT) ? dT : 0;
+  const dT = _deepCal().deltaTSecondsAtJdUT(jd);
+  return dT !== null && Number.isFinite(dT) ? dT : 0;
 }
 
 // Anchor constants under their pre-B2 names (the chain's scalars).
@@ -103,52 +109,18 @@ const A_MOON_NOW_M = EPOCH_PARAMS.moonDistanceNowM;
 const A_LOCK_M = dayLengthLaw.lockDistanceMetres();   // the day-length law's lock (L_orb ⟨cos⟩ = L_z on today's geometry; plan 71 B)
 const MOON_APSIDAL_J2000_S = chain.moonApsidalJ2000Seconds;
 const MOON_NODAL_J2000_S = chain.moonNodalJ2000Seconds;
-const MOON_SIDEREAL_MONTH_J2000_S = chain.moonSiderealMonthJ2000Seconds;
 const SOLAR_MASS_LOSS_FRAC_PER_YR = EPOCH_PARAMS.solarMassLossFracPerYear;
 const PRECESSION_SOLAR_SHARE_J2000 = EPOCH_PARAMS.precessionSolarShareJ2000;
-const ALPHA_1 = EPOCH_PARAMS.alpha1PerMa;
 const _deepEcc = () => chain.deepEcc;
 
-const meanMercurySemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('mercury', t);
-const meanVenusSemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('venus', t);
-const meanEarthSemiMajorAxisAtAge = (t) => meanAuAtAge(t);
-const meanMarsSemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('mars', t);
-const meanJupiterSemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('jupiter', t);
-const meanSaturnSemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('saturn', t);
-const meanUranusSemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('uranus', t);
-const meanNeptuneSemiMajorAxisAtAge = (t) => meanPlanetSemiMajorAxisAtAge('neptune', t);
-
-// ─── The year lengths of date on the one-source movement ───────────────────
-const ONE_FAMILY_WINDOW_YEARS_DT = _req('@essrt/physics/earth/year-lengths').ONE_FAMILY_WINDOW_YEARS;
-let _oneSourceYearLengthsM = null;
-/** The one-source movement's year-length family (lazy; null when the governed series is absent). */
-function _oneSourceYearLengths() {
-  if (_oneSourceYearLengthsM === null) {
-    const M = require('./deep-orbital-history.js').createOneSourceMovement();
-    _oneSourceYearLengthsM = M ? M.yearLengths : false;
-  }
-  return _oneSourceYearLengthsM || null;
-}
-/** Sidereal year of date in days of the epoch — the published SI sidereal year over the kinematic day of date. */
-function siderealYearDaysOfDate(year) {
-  const M = _oneSourceYearLengths();
-  const s = M && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS_DT ? M.siderealYearSecondsAtYear(year)
-    : (chain.l0.siderealYearSeconds(year) ?? C.meanSiderealYearSeconds);
-  return s / computeLodKinematicSecondsAtEpoch(year);
-}
-/** Tropical year of date in days of the epoch. */
-function tropicalYearDaysOfDate(year) {
-  const M = _oneSourceYearLengths();
-  const s = M && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS_DT ? M.tropicalYearSecondsAtYear(year)
-    : meanTropicalYearSecondsAtAge((C.startmodelYear - year) / 1e6);
-  return s / computeLodKinematicSecondsAtEpoch(year);
-}
-/** Anomalistic year of date in days of the epoch — NaN beyond the one-family window. */
-function anomalisticYearDaysOfDate(year) {
-  const M = _oneSourceYearLengths();
-  const s = M && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS_DT ? M.anomalisticYearSecondsAtYear(year) : NaN;
-  return s / computeLodKinematicSecondsAtEpoch(year);
-}
+// ─── The year lengths of date in days of the epoch — the model's `lengths` family ──────────
+// The published SI year lengths over the kinematic day of date: the one-source movement inside the
+// one-family window, the tidal chain beyond (ONE home, model/year-day-lengths.js and
+// model/one-source-movement.js on the shipped model's series tier). The former local composition
+// of the same two tiers read bit-identical at nine years to −1 Myr (plan 74 D).
+const siderealYearDaysOfDate = (year) => MODEL.lengths.siderealYearDays(year);
+const tropicalYearDaysOfDate = (year) => MODEL.lengths.tropicalYearDays(year);
+const anomalisticYearDaysOfDate = (year) => MODEL.lengths.anomalisticYearDays(year);
 
 // ═══════════════════════════════════════════════════════════════════════════
 // THE DEEP-TIME GRID — the pos table and the deep calendar (the browser's twin)
@@ -197,6 +169,10 @@ function yearToJDDeepTime(year) { return _deepCal().yearToJD(year); }
 // the browser twin and the model's own UT→TT bridge; the former local table integrated SI days
 // per year, so beyond the era its label parted from the age the physics drew by ΔT itself:
 // 123 yr at −1 Myr, 341 Myr at −2 Gyr). Out of domain → null, the caller falls back.
+// The four readers below are the scene coordinate's origin shift (pos = position year −
+// startmodelYear) on that calendar — the Node scene twin's convention, no arithmetic of its own;
+// ≡ the model's `time.positionYearToJDUT` / `…TT` / `jdUTToPositionYear` / `navigableYearRange`
+// at eight positions to the genesis edge (plan 74 D).
 
 /** Scene time coordinate → the UT Julian Date (solar days of date); pos = 0 returns startmodelJD exactly; null out of domain. */
 function jdFromPos(pos) {
@@ -228,22 +204,25 @@ function navigablePosRange() {
   return { posMin: r.yearMin - C.startmodelYear, posMax: r.yearMax - C.startmodelYear };
 }
 
-// ─── Exports (every pre-B2 name kept) ──────────────────────────────────────
+// ─── Exports (every name a consumer reads is kept; the unread re-exports of the chain left in plan 74 D) ──
 module.exports = {
+  // the Node layer's chain instance itself (the env gates applied) — doc 113's renderer walks it for every
+  // function of date the chain exposes by name, so a re-export this module does not carry is still documented
+  chain,
   _deepEcc,
   EPOCH_PARAMS,
   _jdToSIyear, siYearToJD, yearToJDDeepTime, SI_TROPICAL_YEAR_DAYS,
   posFromJD, jdFromPos, jdTTFromPos, navigablePosRange, deltaTSecondsAtJdUT, meanDeltaTSecondsAtAges,
   MEAN_SIDEREAL_YEAR_J2000_S, MEAN_TROPICAL_YEAR_J2000_S, LOD_KINEMATIC_J2000_S, A_MOON_NOW_M, A_LOCK_M,
-  MOON_APSIDAL_J2000_S, MOON_NODAL_J2000_S, MOON_SIDEREAL_MONTH_J2000_S, SOLAR_MASS_LOSS_FRAC_PER_YR,
+  MOON_APSIDAL_J2000_S, MOON_NODAL_J2000_S, SOLAR_MASS_LOSS_FRAC_PER_YR,
   earthMoiFactorAtAge, iEarthAtAge,
   meanMoonDistanceMetresAtAge, meanMoonDistanceAtAge,
-  meanLodSecondsAtAge, meanLodHoursAtAge,
+  meanLodSecondsAtAge,
   meanLunisolarPrecessionRateArcsecPerYrAtAge, meanLunisolarPrecessionPeriodYearsAtAge,
   meanLunisolarTorqueRateArcsecPerYrAtAge, meanLunisolarTorquePeriodYearsAtAge, precessionObliquityFactorAtAge, meanObliquityCitedDegAtAge,
-  // the Laplace-plane regime (plan 31 A)
+  // the Laplace-plane regime (plan 31 A) — the regime gate reads the direct forms beside the shipped ones
   meanLunarRegimeFactorAtAge, meanLunarRegimeFactorDirectAtAge, meanLunarNodePrecessionDirectAtAge, meanLunarPerigeePrecessionDirectAtAge,
-  meanLaplaceTiltFromEclipticDegAtAge, meanLaplaceTiltFromEquatorDegAtAge, meanLaplaceRadiusMetresAtAge,
+  meanLaplaceTiltFromEclipticDegAtAge, meanLaplaceRadiusMetresAtAge,
   meanLunarFreeInclinationDegAtAge, meanLunarFreeInclinationBandDegAtAge, meanLunarNodeSolarPrecessionAtAge, meanLunarPerigeeSolarPrecessionAtAge,
   PRECESSION_SOLAR_SHARE_J2000, precessionRateJ2000ArcsecPerYr, certifiedAxialPrecessionJ2000Years,
   j2RatioAtYear,
@@ -260,20 +239,14 @@ module.exports = {
   meanLodSecondsWithCorrectionsAtAge,
   dLodDtDecompositionAtAge,
   // the GIA channel from load physics and the solar tide's transfer (plan 69) — the gate and the records read them
-  alphaGia, solarTorque, earthMoiFactorRateAtAge,
+  alphaGia, solarTorque,
   // the day's law (earth/day-length-law, ONE home; plan 71 B) — the gate, the registry and the explore instruments read it;
   // laplaceRegimeOnDay rebuilds the regime on a given day (the gate's fixed-point instrument)
   dayLengthLaw, laplaceRegimeOnDay, laplaceRegimeSeed,
-  ALPHA_1,
-  meanSolarDeltaAAtAge, meanMoonDistanceCorrectedAtAge,
+  meanMoonDistanceCorrectedAtAge,
   meanMoonSiderealMonthAtAge, meanSynodicMonthAtAge, meanTropicalMonthAtAge,
   meanLunarPerigeePrecessionAtAge, meanLunarNodePrecessionAtAge,
   meanAnomalisticMonthAtAge, meanNodalMonthAtAge,
   meanApsidalMeetsNodalAtAge, meanLunarLevelingCycleAtAge,
   meanStellarDayAtAge, meanSiderealDayAtAge,
-  meanPlanetSemiMajorAxisAtAge,
-  meanMercurySemiMajorAxisAtAge, meanVenusSemiMajorAxisAtAge,
-  meanEarthSemiMajorAxisAtAge, meanMarsSemiMajorAxisAtAge,
-  meanJupiterSemiMajorAxisAtAge, meanSaturnSemiMajorAxisAtAge,
-  meanUranusSemiMajorAxisAtAge, meanNeptuneSemiMajorAxisAtAge,
 };
