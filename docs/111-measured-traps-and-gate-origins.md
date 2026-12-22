@@ -317,6 +317,29 @@ the embed, the model's slices) through `buildInputsBlock`, its command
 gate reads the table's entry through the stamp's ONE parser; the cascade
 plans the record after the banks (43 governed nodes).
 
+The same class through a SHIM (plan 72, 2026-12-22): the orbital-history
+exporter `tools/explore/t7-export-orbital-histories.mjs` (the Pleistocene
+e, ε, e·sin ϖ and insolation rows the two ice fits are fitted on, forward
+and backward) declared `tools/lib/deep-time.js` as the chain's proxy. The
+shim only re-exports the package's chain, so its tokens did not move when
+the chain's did: plan 71 B's day-length law and its hand re-close left the
+records stale under HEAD — the backward ε off the model's own code by up to
+0.028° at −5.03 Myr, 0.0073° inside the ice window, 0.00076° inside 1 Myr;
+the forward ε by 1 × 10⁻⁴° at +1 Myr — and `check:artifacts` read 45/45,
+because every declared hash still verified. The exporter surfaced only when
+plan 72 C's edit to the shim planned it, and the refreshed rows moved the
+lunar-alignment campaign's two residual means by 6 × 10⁻⁷ min, which
+REFUSED. The exporter now declares the modules the tier runs on (the chain
+assembly, the LOD/ΔT core and cycle stack, Layer 0, the day's law, the
+composed precession, the Laplace regime, the Moon-distance history, the GIA
+channel and the ice forecast, the embed and its two fitted inputs — 28
+files where 8 were); the forecast → J₂ ratio → forward rows → ice fits →
+embed loop it closes was converged BY HAND on its cheap nodes (two rounds)
+before the one cascade, the hand fits re-closed after it bit-identical. The
+rule: a declaration names the MODULES a tier runs on, never a shim that
+re-exports them; after a chain change, a generator outside the cascade's
+plan is run plain once, as the campaigns are.
+
 ### 1.17 A fit-window edge phase-locked to the lattice masquerades as physics
 
 The "e(t)-minimum residual peak" was window-edge divergence — both bracket

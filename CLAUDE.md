@@ -167,7 +167,9 @@ the gate it became.
   named. (§1.15)
 - **A campaign recording hashes what it RUNS ON, or it goes stale unseen** —
   after a model change run the campaign generators plain even when the
-  freshness gate passes. (§1.16)
+  freshness gate passes; a declaration names the MODULES a tier runs on,
+  never a shim that re-exports them (a shim's tokens do not move when the
+  chain's do). (§1.16)
 - **A fit-window edge phase-locked to the lattice masquerades as physics** —
   check the edge/interior split before believing a phase-binned feature. (§1.17)
 - **A structural list has ONE home** — grep for the literal list; a registry key
