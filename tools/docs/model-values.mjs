@@ -4128,9 +4128,32 @@ export const VALUES = {
           }
           return m;
         }; })();
-        o.orbitForwardEccentricityWindowKyr = { get: () => ECC_NODE_WINDOW_KYR, render: kyr, unit: 'kyr', note: 'the span after 2000 AD the eccentricity minimum below is searched in' };
-        o.orbitForwardEccentricityMinimum = { get: () => eccNode().e, render: (v) => Number(v).toFixed(3), note: 'the least eccentricity of the model\'s own forward orbit within that span — the node of the long-eccentricity cycle (today\'s value: earthMeanEccentricityJ2000)' };
+        // La2004's own minimum in the SAME window, from the tracked artifact — the comparison is minimum against
+        // minimum, each at its own epoch, never one series read at the other's epoch (the "27,000 AD" rows of the
+        // eccentricity tables are a sample on the decline, +25 kyr, not the minimum: 0.00263 against 0.00240).
+        const laskarNode = (() => { /** @type {{ e: number, kyr: number } | null} */ let m = null; return () => {
+          if (!m) {
+            const rows = rd('public/input/la2004-orbital-solution.json').data;
+            let e = Infinity, kyr = 0;
+            for (const r of rows) {
+              if (r.year < 0 || r.year > ECC_NODE_WINDOW_KYR * 1000) continue;
+              if (r.eccentricity < e) { e = r.eccentricity; kyr = r.year / 1000; }
+            }
+            m = { e, kyr };
+          }
+          return m;
+        }; })();
+        // Every epoch of the node is published in BOTH frames by the registry, never converted by hand: the
+        // calendar year is kyr × 1000 + 2000 (a "+27 kyr" written as "27,000 AD" moved the minimum two
+        // millennia and read 0.00265 for 0.00237 — the owner's review of 2026-12-22).
+        const adOf = (/** @type {number} */ k) => 2000 + k * 1000;
+        o.orbitForwardEccentricityWindowKyr = { get: () => ECC_NODE_WINDOW_KYR, render: kyr, unit: 'kyr', note: 'the span after 2000 AD the eccentricity minima below are searched in' };
+        o.orbitForwardEccentricityMinimum = { get: () => eccNode().e, render: (v) => Number(v).toFixed(5), note: 'the least eccentricity of the model\'s own forward orbit within that span — the node of the long-eccentricity cycle (today\'s value: earthMeanEccentricityJ2000)' };
         o.orbitForwardEccentricityMinimumKyr = { get: () => eccNode().kyr, render: kyr, unit: 'kyr', note: 'when that minimum falls, kyr after 2000 AD' };
+        o.orbitForwardEccentricityMinimumAD = { get: () => adOf(eccNode().kyr), render: (v) => thousands(v, 0), unit: 'AD', note: 'the same epoch as a calendar year (kyr × 1000 + 2000) — the prose quotes this key, never a hand conversion' };
+        o.eccLaskarForwardMinimum = { get: () => laskarNode().e, render: (v) => Number(v).toFixed(5), note: 'La2004\'s own least eccentricity within the same span, from the tracked artifact' };
+        o.eccLaskarForwardMinimumKyr = { get: () => laskarNode().kyr, render: kyr, unit: 'kyr', note: 'when La2004\'s minimum falls, kyr after 2000 AD' };
+        o.eccLaskarForwardMinimumAD = { get: () => adOf(laskarNode().kyr), render: (v) => thousands(v, 0), unit: 'AD', note: 'La2004\'s minimum as a calendar year' };
         o.climateForwardWarmestInterglacialKyr = { get: () => warmest().kyrFromNow, render: kyr, unit: 'kyr', note: 'the marked interglacial peak with the lowest δ¹⁸O in the forward window' };
         o.climateForwardWarmestInterglacialPermil = { get: () => warmest().permil, render: f2, unit: '‰', note: 'δ¹⁸O at the warmest marked interglacial peak' };
         o.climateForwardCurveMinimumKyr = { get: () => fwd().curveMinimum.kyrFromNow, render: kyr, unit: 'kyr', note: 'where the forward curve itself is lowest (warmest) inside the window — inside the edge margin, so it carries no marker' };
