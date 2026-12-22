@@ -4154,6 +4154,38 @@ export const VALUES = {
         o.eccLaskarForwardMinimum = { get: () => laskarNode().e, render: (v) => Number(v).toFixed(5), note: 'La2004\'s own least eccentricity within the same span, from the tracked artifact' };
         o.eccLaskarForwardMinimumKyr = { get: () => laskarNode().kyr, render: kyr, unit: 'kyr', note: 'when La2004\'s minimum falls, kyr after 2000 AD' };
         o.eccLaskarForwardMinimumAD = { get: () => adOf(laskarNode().kyr), render: (v) => thousands(v, 0), unit: 'AD', note: 'La2004\'s minimum as a calendar year' };
+        // The mass counterfactual (plan 73 B): GM_jupiter × 1.01 on the banked 1800–2100 window, recorded by its
+        // own instrument (tools/explore/k6-mass-counterfactual.mjs --write → data/k6-mass-counterfactual.json);
+        // the paper's §1 and the website's supporting-evidence §12 typed these from the printout before.
+        const k6 = () => rd('data/k6-mass-counterfactual.json');
+        const signed3 = (/** @type {number} */ v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3);
+        o.counterfactualGmScalePct = { get: () => 100 * (k6().scenario.gmScale - 1), render: (v) => String(Math.round(v)), unit: '%', note: 'the perturbation: Jupiter\'s GM scaled by this much' };
+        o.counterfactualMercuryResponseArcsecCy = { get: () => k6().mercury.responseArcsecCy, render: signed3, unit: '″/cy', note: 'Mercury\'s apsidal-rate response on the 1800–2100 window' };
+        o.counterfactualMercuryFirstOrderShareArcsecCy = { get: () => k6().mercury.firstOrderShareArcsecCy, render: (v) => '+' + Number(v).toFixed(2), unit: '″/cy', note: 'the external label: one percent of Jupiter\'s first-order Laplace–Lagrange share of Mercury\'s precession (≈ 153.6 ″/cy) — a referee, not a model value' };
+        o.counterfactualMercuryResponseOverShare = { get: () => k6().mercury.responseOverShare, render: (v) => Number(v).toFixed(3), note: 'the response over the first-order share' };
+        o.counterfactualClosureWorstRelPct = { get: () => k6().closure.worstRelPct, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the baseline\'s worst relative departure from the banked window rates (the planet: counterfactualClosureWorstRelPlanet)' };
+        o.counterfactualClosureWorstRelPlanet = { get: () => k6().closure.worstRelPlanet, render: String, note: 'the planet of that worst relative closure' };
+        o.counterfactualClosureWorstAbsArcsecCy = { get: () => k6().closure.worstAbsArcsecCy, render: (v) => Number(v).toFixed(2), unit: '″/cy', note: 'the baseline\'s worst absolute departure (the planet: counterfactualClosureWorstAbsPlanet)' };
+        o.counterfactualClosureWorstAbsPlanet = { get: () => k6().closure.worstAbsPlanet, render: String, note: 'the planet of that worst absolute closure' };
+        for (const p of ['saturn', 'uranus', 'neptune']) {
+          const P = p[0].toUpperCase() + p.slice(1);
+          o[`counterfactual${P}ResponseArcsecCy`] = { get: () => k6().windowRatesArcsecCy[p].response, render: signed3, unit: '″/cy', note: `${P}'s signed apsidal-rate response on the window` };
+        }
+        // The GMST frame referee (plan 73 C): the gate tools/verify/gmst-of-date.js writes its three readings'
+        // rows (--write → data/gmst-of-date.json); the paper and the website quoted its residuals by hand
+        // (0.12″ / 0.1″ / 0.3″ for one quantity, a 225 s gap) and none was current.
+        const gmst = () => rd('data/gmst-of-date.json');
+        const refereeRow = (/** @type {number} */ y) => { const r = gmst().referee.find((x) => x.yearAD === y); if (!r) throw new Error(`gmst-of-date.json: no referee row at ${y}`); return r; };
+        const shippedRow = (/** @type {string} */ label) => { const r = gmst().shipped.find((x) => x.label === label); if (!r) throw new Error(`gmst-of-date.json: no shipped row "${label}"`); return r; };
+        const abs2 = (/** @type {number} */ v) => Math.abs(v).toFixed(2);
+        o.gmstRefereeWorstAuditWindowArcsec = { get: () => gmst().refereeWorstAuditWindow.diffArcsec, render: abs2, unit: '″', note: 'the largest |model − IAU 2006| of the non-rotating origin\'s GMST − ERA over the audit window −135 … 2026 (the year: gmstRefereeWorstAuditWindowYearAD)' };
+        o.gmstRefereeWorstAuditWindowYearAD = { get: () => gmst().refereeWorstAuditWindow.yearAD, render: String, unit: 'AD', note: 'the epoch of that largest residual' };
+        o.gmstRefereeDiffAtBabylonArcsec = { get: () => refereeRow(-135).diffArcsec, render: abs2, unit: '″', note: '|model − IAU 2006| at −135 (the Babylon eclipse era)' };
+        o.gmstRefereeDiffAt2026Arcsec = { get: () => refereeRow(2026).diffArcsec, render: abs2, unit: '″', note: '|model − IAU 2006| at 2026' };
+        o.gmstRefereeDiffAtMinus3000Arcsec = { get: () => refereeRow(-3000).diffArcsec, render: abs2, unit: '″', note: '|model − IAU 2006| at −3000, outside the audit window' };
+        o.gmstRefereeBoundAuditWindowArcsec = { get: () => refereeRow(-135).boundArcsec, render: String, unit: '″', note: 'the gate\'s bound on the audit-window rows' };
+        o.gmstShippedGapAtBabylonSeconds = { get: () => shippedRow('−135 (Babylon)').gapSeconds, render: (v) => Number(v).toFixed(1), unit: 's', note: 'the shipped angle\'s convention gap against the IAU 1982 polynomial at −135, in seconds of time (the mean Sun at the TT instant against the UT1 argument, plus the polynomial\'s own T² and rate terms)' };
+        o.gmstShippedGapAtMinus3000Seconds = { get: () => shippedRow('−3000').gapSeconds, render: (v) => Number(v).toFixed(0), unit: 's', note: 'the same gap at −3000' };
         o.climateForwardWarmestInterglacialKyr = { get: () => warmest().kyrFromNow, render: kyr, unit: 'kyr', note: 'the marked interglacial peak with the lowest δ¹⁸O in the forward window' };
         o.climateForwardWarmestInterglacialPermil = { get: () => warmest().permil, render: f2, unit: '‰', note: 'δ¹⁸O at the warmest marked interglacial peak' };
         o.climateForwardCurveMinimumKyr = { get: () => fwd().curveMinimum.kyrFromNow, render: kyr, unit: 'kyr', note: 'where the forward curve itself is lowest (warmest) inside the window — inside the edge margin, so it carries no marker' };
