@@ -404,7 +404,7 @@ rings and the perihelion markers are placed every frame from the N-body
 chain; the focused planet's orbit-plane grid is a scene child placed at the
 rendered Sun with its normal along the chain's orbit normal of date (the
 `perihelion-at-sun` gate pins both). The Node twin `tools/lib/scene-graph.js`
-mirrors this wiring. Each planet's perihelion period is the chain's inertial apsidal period
+places the planets from the same chain and carries no planet wheel. Each planet's perihelion period is the chain's inertial apsidal period
 1,296,000/g — the values are in [Constants Reference](20-constants-reference.md).
 
 ---

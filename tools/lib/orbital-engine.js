@@ -11,8 +11,8 @@
 // Earth's e/ε/ϖ of date the one-source movement the scene graph injects; the
 // year lengths of date in days are deep-time.js's *YearDaysOfDate.)
 //
-// Consumers: scene-graph.js (the spin channel), the solar-measurements
-// exporter, the fixtures, the cross-engine test and the explore scripts.
+// Consumers: the solar-measurements exporter, the fixtures, the cross-engine
+// test and the explore scripts.
 // ═══════════════════════════════════════════════════════════════════════════
 
 const C = require('./constants');
@@ -118,7 +118,6 @@ function computeSolsticeYearLength(year, type) { return MODEL.cardinal.yearLengt
 module.exports = {
   // Obliquity
   computePlanetObliquity,
-  planetSpinChannel: _planetSpin,   // the scene twin places each planet's pole from the channel's ŝ(t)
 
   // Cardinal instants (the names say "Solstice"; the type argument covers the equinoxes too)
   computeSolsticeRA,
