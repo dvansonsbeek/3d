@@ -43,7 +43,7 @@ const { spawnSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..', '..');
 const TOOLS_LIB = path.join(ROOT, 'tools', 'lib');
-const { buildInputsBlock, modelSourceFiles } = require(path.join(TOOLS_LIB, 'artifact-inputs.js'));
+const { buildInputsBlock, modelSourceFilesExcluding } = require(path.join(TOOLS_LIB, 'artifact-inputs.js'));
 
 const WRITE = process.argv.includes('--write');
 const OUT = path.join(ROOT, 'data', 'gia-rate-posterior.json');
@@ -192,7 +192,10 @@ function main() {
     'packages/physics/src/climate/ice-threshold-model.cjs',
     'packages/physics/src/climate/committed-melt.cjs',
     'packages/physics/src/earth/day-length-law.cjs',
-    ...modelSourceFiles(),
+    // the model's slices MINUS the cardinal solve (plan 72 piece B's plant: this was the one declarer left that planned
+    // a hand re-close on a cardinal-only edit; the ΔT fit it profiles reads the Addendum record and the chain, never
+    // the cardinal instants — only cardinal-instants.js and surface.js read that context)
+    ...modelSourceFilesExcluding(['cardinal-instants.js']),
   ]);
 
   if (WRITE) {

@@ -55,10 +55,30 @@ const OUT_FWD_REL = 'data/model-orbital-histories-forward.json';
 const SELF_REL = 'tools/explore/t7-export-orbital-histories.mjs';
 // what the one-source tier RUNS ON (CLAUDE.md trap §1.16): the series and the
 // mode tables, the factory, the Node shim and its two input modules, the chain
-// artifact (the J2000 anchor), this script
+// artifact (the J2000 anchor), this script — AND the deep-time chain the shim
+// binds (plan 72 §10 C+D's finding: the shim was declared as the chain's proxy
+// while the chain had moved into the package, so plan 71 B's close left this
+// record stale — the forward ε 1e-4° off its own code — until an unrelated
+// shim edit re-ran it): the chain assembly, the LOD/ΔT core and the cycle stack,
+// the Layer-0 bundle, the day's law, the composed precession and the Laplace
+// regime, the cited Moon-distance history, the GIA channel and the ice forecast
+// the J₂ ratio of date rides, the embed (the generated constants and the fitted
+// coefficients) and the two fitted inputs. The forecast → J₂ ratio → forward ε
+// → ice fit → forecast loop is closed by the cascade's fixed point: the rows are
+// recorded at six decimals and ε moves < 1e-9° per 1e-4 of ice coefficient.
 const INPUTS = ['data/nbody-secular-series.json', 'data/nbody-deep-secular-modes.json',
   'packages/physics/src/earth/deep-orbital-history.cjs', 'packages/physics/src/planets/chain-artifact.js',
-  'tools/lib/deep-orbital-history.js', 'tools/lib/deep-time.js', 'tools/lib/constants.js', SELF_REL];
+  'tools/lib/deep-orbital-history.js', 'tools/lib/deep-time.js', 'tools/lib/constants.js', SELF_REL,
+  'packages/physics/src/deltat/deep-time-chain.js', 'packages/physics/src/deltat/deep-time.cjs',
+  'packages/physics/src/deltat/cycles.cjs', 'packages/physics/src/layer0/index.js',
+  'packages/physics/src/layer0/derive-params.js', 'packages/physics/src/earth/day-length-law.cjs',
+  'packages/physics/src/earth/precession-composed.cjs', 'packages/physics/src/earth/laplace-plane.cjs',
+  'packages/physics/src/deltat/moon-distance-history.cjs', 'packages/physics/src/deltat/moon-distance-artifact.cjs',
+  'packages/physics/src/climate/gia-channel.cjs', 'packages/physics/src/climate/ice-response.cjs',
+  'packages/physics/src/climate/ice-load-artifact.cjs', 'packages/physics/src/climate/forecast-artifact.cjs',
+  'packages/physics/src/climate/ice-threshold-model.cjs', 'packages/physics/src/climate/committed-melt.cjs',
+  'packages/physics/src/constants/generated.js', 'packages/physics/src/constants/coefficients.js',
+  'public/input/gia-load-physics.json', 'public/input/climate-formula-coefficients.json'];
 
 const T_MIN_YR = -5400000, STEP_YR = 1000;
 const T_MAX_FWD_YR = 1000000;   // plan 68 A: the forward artifact's reach (inside the banked ±10-Myr series)

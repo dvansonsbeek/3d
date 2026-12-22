@@ -78,12 +78,8 @@ const {
   dLodDtDecompositionAtAge, h5Correction, computeLodKinematicSecondsAtEpoch, computeLodRealSecondsAtEpoch,
   meanSolarDeltaAAtAge, meanMoonDistanceCorrectedAtAge, meanMoonSiderealMonthAtAge, meanSynodicMonthAtAge, meanTropicalMonthAtAge,
   meanLunarPerigeePrecessionAtAge, meanLunarNodePrecessionAtAge, meanAnomalisticMonthAtAge, meanNodalMonthAtAge,
-  meanApsidalMeetsNodalAtAge, meanLunarLevelingCycleAtAge, meanSiderealDayAtAge, meanPlanetSemiMajorAxisAtAge,
+  meanApsidalMeetsNodalAtAge, meanLunarLevelingCycleAtAge, meanSiderealDayAtAge, meanStellarDayAtAge, meanPlanetSemiMajorAxisAtAge,
 } = chain;
-
-// The Node twin's stellar day projects the precession offset onto the equator
-// (the browser's does not) — the chain carries both; this engine keeps its own.
-const meanStellarDayAtAge = chain.meanStellarDayProjectedAtAge;
 
 /** LOD with the corrections stack applied; the pure-tidal LOD under DT_CORRECTIONS_DISABLED=1. */
 function meanLodSecondsWithCorrectionsAtAge(t_Ma) {

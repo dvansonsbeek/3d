@@ -13,12 +13,12 @@ export function assembleDeltaT(ctx) {
   // 5.6 ms per panel year (8 solves) at modern epochs, values bit-identical.
   /** @type {Map<number, number>} */
   const dtMemo = new Map();
-  /** ΔT of date relative to J2000, seconds — the chain's ONE function (the raw integral of the LOD history plus the five fitted terms, always on: meanDeltaTSecondsAtAges(tMa, tMa) at the default flags) under the Newton solve's exact-argument memo. @param {number} tMa @returns {number} */
+  /** ΔT of date relative to J2000, seconds — the chain's ONE function `meanDeltaTSecondsAtAge` (the raw integral of the LOD history plus the five fitted terms, always on at the model's default flags) under the Newton solve's exact-argument memo; the slice is a READER, not a second spelling (plan 72 piece C: measured bit-identical at 17 probes to 4,000 Ma before the fold). @param {number} tMa @returns {number} */
   const meanDeltaTSecondsAtAge = (tMa) => {
     if (tMa === 0) return 0;
     const hit = dtMemo.get(tMa);
     if (hit !== undefined) return hit;
-    const result = chain.meanDeltaTSecondsAtAges(tMa, tMa);
+    const result = chain.meanDeltaTSecondsAtAge(tMa);
     if (dtMemo.size >= 8192) dtMemo.clear();
     dtMemo.set(tMa, result);
     return result;

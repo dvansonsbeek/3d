@@ -12,8 +12,8 @@
     "unit": "arcsec (model − Horizons)",
     "all": {
       "n": 219152,
-      "mean": 0.555211,
-      "sd": 3.143437
+      "mean": 0.555213,
+      "sd": 3.143435
     },
     "window1970to2049": {
       "n": 2922,
@@ -61,8 +61,8 @@
         "from": 2000,
         "to": 3000,
         "n": 36525,
-        "mean": -0.930977,
-        "sd": 1.263354
+        "mean": -0.930968,
+        "sd": 1.263346
       }
     ],
     "perCentury": [
@@ -375,7 +375,7 @@
       {
         "century": 2100,
         "n": 3653,
-        "mean": 0.327762,
+        "mean": 0.327763,
         "sd": 0.731167
       },
       {
@@ -387,43 +387,43 @@
       {
         "century": 2300,
         "n": 3653,
-        "mean": -0.391163,
+        "mean": -0.391162,
         "sd": 0.707834
       },
       {
         "century": 2400,
         "n": 3652,
-        "mean": -0.743403,
+        "mean": -0.7434,
         "sd": 0.771794
       },
       {
         "century": 2500,
         "n": 3653,
-        "mean": -1.292236,
+        "mean": -1.292231,
         "sd": 0.786614
       },
       {
         "century": 2600,
         "n": 3652,
-        "mean": -1.237799,
+        "mean": -1.237791,
         "sd": 0.712981
       },
       {
         "century": 2700,
         "n": 3653,
-        "mean": -1.64601,
+        "mean": -1.645995,
         "sd": 0.747062
       },
       {
         "century": 2800,
         "n": 3652,
-        "mean": -2.264775,
+        "mean": -2.264753,
         "sd": 0.693189
       },
       {
         "century": 2900,
         "n": 3653,
-        "mean": -2.571198,
+        "mean": -2.571167,
         "sd": 0.609277
       }
     ]
@@ -475,8 +475,8 @@
         "from": 2000,
         "to": 3000,
         "n": 4000,
-        "mean": 0.372138,
-        "sd": 0.525643
+        "mean": 0.372134,
+        "sd": 0.52564
       }
     ],
     "perCentury": [
@@ -801,61 +801,61 @@
       {
         "century": 2300,
         "n": 400,
-        "mean": 0.151822,
+        "mean": 0.151821,
         "sd": 0.304286
       },
       {
         "century": 2400,
         "n": 400,
-        "mean": 0.295453,
+        "mean": 0.295452,
         "sd": 0.331494
       },
       {
         "century": 2500,
         "n": 400,
-        "mean": 0.519473,
+        "mean": 0.519471,
         "sd": 0.346417
       },
       {
         "century": 2600,
         "n": 400,
-        "mean": 0.495062,
+        "mean": 0.495058,
         "sd": 0.323738
       },
       {
         "century": 2700,
         "n": 400,
-        "mean": 0.663644,
+        "mean": 0.663638,
         "sd": 0.332276
       },
       {
         "century": 2800,
         "n": 400,
-        "mean": 0.912752,
+        "mean": 0.912743,
         "sd": 0.312207
       },
       {
         "century": 2900,
         "n": 400,
-        "mean": 1.0388,
+        "mean": 1.038788,
         "sd": 0.27502
       }
     ]
   },
   "inputs": {
     "generator": "node tools/verify/sun-vs-horizons.js --write",
-    "runtime_sec": 48,
+    "runtime_sec": 46,
     "files": {
-      "data/ice-threshold-fit.json": "sha256-content:946634bfea12881d1b9c0aefa5b2d2190e8fa3465f089d2024f07a1bbd6cc27e",
+      "data/ice-threshold-fit.json": "sha256-content:cce58a2bde831524abfaef0090a7cdfd2d92d49e1f71b6547bb57e165bb28e16",
       "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
       "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:6cab3005db5adc63bebb80ed7a35ca482cf00ee50dce00baa14e78a41809d3c8",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:bf00b6e98c9b3a541716f69927f9ca5440929cda54cd74d1554accd0c7b5811c",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
       "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",
-      "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:66928223c5576144705e9dab974dbd35ef0a976605738d3ff56a55b3d75dafce",
+      "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:5d42395a3ae8a5e4a98e9add5ccfdd22cfc2c0df07e5a55913458781cf7037c4",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:1fc4f96d95a2e5be4e9cf0521a9c2e5e23282c6b42e35f1d8efcb4123ec3adcd",
       "packages/physics/src/deltat/moon-distance-artifact.cjs": "sha256-tokens:3d78640bbd5d1a8ef3af25c3a5f60b90609cb855740ee3ae66062e20002c3de1",
       "packages/physics/src/deltat/moon-distance-history.cjs": "sha256-tokens:33140f38ca9ba15ff1a28b4f5d30a714d419c050ae1cc07034b847ef24a5399b",
@@ -871,13 +871,13 @@
       "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
       "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
       "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
-      "packages/physics/src/model/delta-t.js": "sha256-tokens:68b7cfd341f14e8b5fe517dadac9cdf9d8205899b97a01df678915f63c017c20",
+      "packages/physics/src/model/delta-t.js": "sha256-tokens:5a6f5639894936790c7ded9e78d7ce45dfaa90c279080fd9df11cd9d10742640",
       "packages/physics/src/model/derived-constants.js": "sha256-tokens:bea5fcb947fed1629d3475d489ecc19c94a515644eb26c2cd38643a5a8c5c833",
       "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
       "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
       "packages/physics/src/model/lunar-theory.js": "sha256-tokens:be6ccb49f3d2bb3ca440d848e07ffc6c6f42558c30f0120a6caf16c98152db24",
       "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
-      "packages/physics/src/model/one-source-movement.js": "sha256-tokens:49fb1df22f4f8cf558857873b76e1941efd0d4770bf4f1342f2fd891fa732122",
+      "packages/physics/src/model/one-source-movement.js": "sha256-tokens:784419ea28547bea2185e38af80611cbb81f181aa55ed1cfc41a0915074a5da5",
       "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:da875d80d5921080ff1aedfc92ce27ab00147385acbab8505a5f238ed64ab662",
       "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",
       "packages/physics/src/model/planet-spin-channel.js": "sha256-tokens:0ceb6f97254215e8813e2885e2d99de08b888e97ed90e510f693425c458dc231",

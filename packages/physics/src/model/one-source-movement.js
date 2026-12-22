@@ -14,7 +14,7 @@ import { NAVIGABLE_PAST_YEARS, NAVIGABLE_FUTURE_YEARS, DEEP_TIER_GRID_YEARS, dee
 export function assembleOneSourceMovement(ctx) {
   const {
     C, options, secularSeriesArtifact, EPOCH_PARAMS, alphaGia, certifiedAxialPrecessionJ2000Years, dayLengthSeconds,
-    deepLod, dtCycleLodCorrectionSum, meanSolarYearDays, yearToTMa, chain, s3ArcsecPerYr,
+    deepLod, meanSolarYearDays, yearToTMa, chain, s3ArcsecPerYr,
   } = ctx;
   // The cardinal INSTANTS are the crossings of the one Sun the scene renders
   // and the eclipse chain certifies (cardinal-instants.js); the cardinal
@@ -214,25 +214,33 @@ export function assembleOneSourceMovement(ctx) {
 
   /** Tropical year of date in DAYS OF THE EPOCH (the kinematic day,
    *  year-day-lengths.js) — the one-family SI year over the epoch's day
-   *  length, so solarYearSeconds ≡ the one-family year. @param {number} year @returns {number} */
+   *  length, so solarYearSeconds ≡ the one-family year. NOT the chain's
+   *  `yearInDaysAtAge`, which divides the deep law's year by the SOLAR day
+   *  (kinematic + the ecliptic term) — the UT clock's days per year: two
+   *  quantities, measured 1.5 × 10⁻⁵ d apart at J2000 and equal in form
+   *  beyond the one-family window (plan 72 §10 A, P3). @param {number} year @returns {number} */
   const tropicalYearDays = (year) => oneFamilyTropicalYearSeconds(year) / dayLengthSeconds(year);
 
   /** Layer-4 solar day of date in SI seconds — LOD_real, the shipped
    *  observable (the tweakpane Solar Day row, the registry's lodRealPhysical,
    *  the Framework Verification panel's day): the kinematic day of date + the
    *  ecliptic missing-motion term on the nodal period + the calibrated ΔT
-   *  cycle stack incl. the core-mantle swing. Twin of tools/lib
-   *  computeLodRealSecondsAtEpoch and the browser's _vfpSolarDaySecondsOfDate
-   *  (86,400.001780 s at 2000). @param {number} year @returns {number} */
-  const lodRealSeconds = (year) =>
-    dayLengthSeconds(year)
-    + (deepLod.eclipticLodCorrectionSecondsAtAge(yearToTMa(year)) ?? 0)
-    + dtCycleLodCorrectionSum(year);
+   *  cycle stack incl. the core-mantle swing — ONE home, the chain's
+   *  `computeLodRealSecondsAtEpoch` (the slice was a second spelling of the
+   *  same sum, measured bit-identical at 17 probes to 4,000 Ma, plan 72 piece C);
+   *  the browser's _vfpSolarDaySecondsOfDate is the two-engine twin, gated
+   *  bit-exact by the cross-engine rows (86,400.001780 s at 2000).
+   *  @param {number} year @returns {number} */
+  const lodRealSeconds = (year) => chain.computeLodRealSecondsAtEpoch(year);
   /** Mean sidereal day of date in SI seconds — on LOD_real (plan 08 storyline
    *  sweep, 2026-10-09: the published day bases are the SI day of exactly
    *  86,400 s, the IAU constants, and LOD_real; this rode the KINEMATIC day
    *  before, 1.7 ms below the simulator's readout at J2000). One rotation
-   *  more against the equinox than there are solar days in a year.
+   *  more against the equinox than there are solar days in a year — the exact
+   *  identity T_trop/(Y + 1). The chain's `meanSiderealDayAtAge` is the MEAN
+   *  family's day on the KINEMATIC LOD and the sidereal year (two quantities,
+   *  1.7 ms apart at J2000 — the day base; the two forms agree to 1.6 × 10⁻⁷ s
+   *  on one base, plan 72 §10 A, P4).
    *  @param {number} year @returns {number} */
   const siderealDaySeconds = (year) => {
     const Y = tropicalYearDays(year);

@@ -585,7 +585,6 @@ export function createDeepTimeChain(deps: {
     meanApsidalMeetsNodalAtAge: (tMa: number) => number | null;
     meanLunarLevelingCycleAtAge: (tMa: number) => number | null;
     meanStellarDayAtAge: (tMa: number) => number | null;
-    meanStellarDayProjectedAtAge: (tMa: number) => number | null;
     meanSiderealDayAtAge: (tMa: number) => number | null;
     meanPlanetSemiMajorAxisAtAge: (planetName: string, tMa: number) => number | null;
     /** A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */

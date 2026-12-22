@@ -16,9 +16,9 @@
  *   P2 the observable day    A `lengths.lodRealSeconds`              B `computeLodRealSecondsAtEpoch`, C `lodReal@…Ma` → expected TWIN
  *   P3 the year in days      A `lengths.tropicalYearDays`            B `meanYearInDaysAtAge`, `meanTropicalYearDaysAtAge` → expected TWO
  *   P4 the sidereal day      A `lengths.siderealDaySeconds`          B `meanSiderealDayAtAge`                          → expected TWO
- *   P5 the stellar day       A `lengths.stellarDaySeconds`           B the chain's `meanStellarDayProjectedAtAge` (what tools/lib
- *                            exports under the name `meanStellarDayAtAge`, its line 86), B″ the chain's unprojected
- *                            `meanStellarDayAtAge`, the J2000 constant tools/lib `meanStellarDay`, the referee `stellarDay` (IAU) → expected TWO
+ *   P5 the stellar day       A `lengths.stellarDaySeconds`           B the chain's `meanStellarDayAtAge` (ONE form since piece C: the
+ *                            projection by cos ε₀; the unprojected form it read beside in piece A — 758 µs off the IAU referee at
+ *                            J2000 — is retired), the J2000 constant tools/lib `meanStellarDay`, the referee `stellarDay` (IAU) → expected TWO
  *   P6 the ΔT cycle-flag list — where the literal ['bond','hallstatt','jose5','jose4'] is WRITTEN, by file:line.
  *
  * THE PROBES. The engine years the gates probe (2000, 1900, 1000, 0, −2000, −4000, 6000, 32682) and the deep rows
@@ -158,15 +158,14 @@ console.log('  B = T_sid / (T_sid/LOD_kin + 1 + 1/T_p) on the KINEMATIC day and 
 // ── P5 the stellar day ─────────────────────────────────────────────────────────────────────────────────────────────
 const p5 = readPair('P5  the mean stellar day of date', 's', [
   { label: 'A slice stellarDay', fn: (y) => M.lengths.stellarDaySeconds(y) },
-  { label: 'B chain stellarProjected', fn: (y) => CH.meanStellarDayProjectedAtAge(yearToTMa(y)) },
-  { label: 'B″ chain stellar(unproj.)', fn: (y) => CH.meanStellarDayAtAge(yearToTMa(y)) },
+  { label: 'B chain meanStellarDay', fn: (y) => CH.meanStellarDayAtAge(yearToTMa(y)) },
   { label: 'tools/lib meanStellarDayAtAge', fn: (y) => DT.meanStellarDayAtAge(yearToTMa(y)) },
 ], 9);
 expectTwo('P5', p5);
 if (want('P5')) {
   console.log('  what differs: A = the slice\'s sidereal day (on LOD_real, the tropical-year form) + the equinox\'s daily regression projected');
   console.log('  by cos ε(t) (the hybrid ε of date); B = the chain\'s sidereal day (kinematic day, sidereal year) + the same regression projected by');
-  console.log('  the J2000 constant cos ε₀ (deps.stellarDayRaProjection); B″ drops the projection. tools/lib exports B under B″\'s NAME (its line 86).');
+  console.log('  the J2000 constant cos ε₀ (deps.stellarDayRaProjection) — the ONE form since piece C; the unprojected form is retired (R72-4).');
   const findKey = (obj, key, depth = 0) => {
     if (!obj || typeof obj !== 'object' || depth > 4) return undefined;
     if (key in obj) return obj[key];
@@ -176,8 +175,7 @@ if (want('P5')) {
   const referee = findKey(K, 'stellarDay');
   const atJ2000 = {
     'A slice stellarDay(2000)': M.lengths.stellarDaySeconds(2000),
-    'B chain projected(0)': CH.meanStellarDayProjectedAtAge(0),
-    'B″ chain unprojected(0)': CH.meanStellarDayAtAge(0),
+    'B chain meanStellarDayAtAge(0)': CH.meanStellarDayAtAge(0),
     'tools/lib meanStellarDayAtAge(0) (= B)': DT.meanStellarDayAtAge(0),
     'tools/lib meanStellarDay (J2000 const)': C.meanStellarDay,
     'referee K.stellarDay (IAU, on 86,400 s)': referee,

@@ -621,7 +621,6 @@ export function assembleDeepTimeChain(ctx: import("./derived-constants.js").Ctx)
         meanApsidalMeetsNodalAtAge: (tMa: number) => number | null;
         meanLunarLevelingCycleAtAge: (tMa: number) => number | null;
         meanStellarDayAtAge: (tMa: number) => number | null;
-        meanStellarDayProjectedAtAge: (tMa: number) => number | null;
         meanSiderealDayAtAge: (tMa: number) => number | null;
         meanPlanetSemiMajorAxisAtAge: (planetName: string, tMa: number) => number | null;
         meanPlanetOrbitalPeriodAtAge: (tMa: number, periodJ2000Seconds: number) => number;

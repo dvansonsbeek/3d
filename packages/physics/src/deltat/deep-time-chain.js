@@ -26,10 +26,10 @@
  *  - `flagsAt()`: the ΔT stack's five post-integration terms, each
  *    switchable (the browser's research toggles; the Node engine maps its
  *    two env gates onto them; the model runs all ON).
- *  - the stellar day: the Node twin projects the precession offset onto the
- *    equator (`stellarDayRaProjection`), the browser does not — two named
- *    functions, `meanStellarDayAtAge` (unprojected) and
- *    `meanStellarDayProjectedAtAge`.
+ *  - the stellar day: ONE form, the precession offset PROJECTED onto the
+ *    equator (`stellarDayRaProjection`, cos ε₀) — `meanStellarDayAtAge`; the
+ *    browser projects too (by ε of date), the unprojected form is retired
+ *    (plan 72, R72-4: 758 µs off the IAU referee at J2000).
  */
 
 import { deriveEpochParams } from '../layer0/derive-params.js';
@@ -52,7 +52,7 @@ import { createLaplacePlaneRegime } from '../earth/laplace-plane.cjs';
 // former scalar form kept as the Laplace regime's seed.
 import { createDayLengthLaw, spinMomentFactors } from '../earth/day-length-law.cjs';
 import { NAVIGABLE_PAST_YEARS, NAVIGABLE_FUTURE_YEARS } from '../time/navigable-domain.cjs';
-import { createDeltaTCycles } from './cycles.cjs';
+import { createDeltaTCycles, DT_CYCLE_FLAG_NAMES } from './cycles.cjs';
 import { createDeepTimeLod } from './deep-time.cjs';
 import { createDeepEccChannel } from '../moon/deep-ecc-channel.cjs';
 import { createMoonMonthChain } from '../moon/month-chain.cjs';
@@ -96,8 +96,10 @@ import { deriveMoonEccSensitivities } from '../moon/ecc-sensitivities.cjs';
  */
 export function createDeepTimeChain(deps) {
   const C = deps.constants, F = deps.fitted;
+  // the default: every cycle ON (the names from their one home, deltat/cycles.cjs) and the swing ON
+  const defaultFlags = /** @type {DeltaTFlags} */ ({ ...Object.fromEntries(DT_CYCLE_FLAG_NAMES.map((n) => [n, true])), resonator: true });
   /** @type {() => DeltaTFlags} */
-  const flagsAt = deps.flagsAt ?? (() => ({ bond: true, hallstatt: true, jose5: true, jose4: true, resonator: true }));
+  const flagsAt = deps.flagsAt ?? (() => defaultFlags);
   // J2000 — the chain's own age anchor (the Layer-0 rule); the scene epoch 2000.5 that every twin
   // passed here put the scene-anchored reads half a year deep against the fitted stack (doc 111 §1.53).
   const ageAnchorYear = deps.ageAnchorYear ?? 2000;
@@ -619,15 +621,12 @@ export function createDeepTimeChain(deps) {
     const Tp = meanLunisolarPrecessionPeriodYearsAtAge(tMa) ?? certifiedAxialPrecessionJ2000Years();
     return T_sid_s / (T_sid_s / LOD_s + 1 + 1 / Tp);
   };
-  /** The browser's form: no projection of the precession offset. @param {number} tMa @returns {number|null} */
+  /** The mean stellar day of date, seconds: the sidereal day plus the equinox's regression PROJECTED onto the
+   *  equator (cos ε₀, `stellarDayRaProjection`) — ONE form. The unprojected form that sat beside it under this
+   *  name (the header once called it "the browser's form"; the browser projects by ε of date) read 758 µs off
+   *  the IAU stellar day at J2000 where every projected form sits within 5 µs (plan 72 §10 A, P5; R72-4) — retired.
+   *  @param {number} tMa @returns {number|null} */
   const meanStellarDayAtAge = (tMa) => {
-    const T_sid_s = meanSiderealYearSecondsAtAge(tMa);
-    const LOD_s = meanLodSecondsAtAge(tMa);
-    if (LOD_s === null) return null;
-    return T_sid_s / (T_sid_s / LOD_s + 1);
-  };
-  /** The Node twin's form: the precession offset projected onto the equator. @param {number} tMa @returns {number|null} */
-  const meanStellarDayProjectedAtAge = (tMa) => {
     const T_sid_s = meanSiderealYearSecondsAtAge(tMa);
     const LOD_s = meanLodSecondsAtAge(tMa);
     if (LOD_s === null) return null;
@@ -705,7 +704,7 @@ export function createDeepTimeChain(deps) {
     meanNodalMonthAtAge: moonChain.nodalMonthSecondsAtAge,
     meanApsidalMeetsNodalAtAge: moonChain.apsidalMeetsNodalSecondsAtAge,
     meanLunarLevelingCycleAtAge: moonChain.lunarLevelingSecondsAtAge,
-    meanStellarDayAtAge, meanStellarDayProjectedAtAge, meanSiderealDayAtAge,
+    meanStellarDayAtAge, meanSiderealDayAtAge,
     meanPlanetSemiMajorAxisAtAge,
     /** A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. @param {number} tMa @param {number} periodJ2000Seconds @returns {number} */
     meanPlanetOrbitalPeriodAtAge: (tMa, periodJ2000Seconds) => driver2PeriodSecondsAtAge(tMa, periodJ2000Seconds, EPOCH_PARAMS.solarMassLossFracPerYear),

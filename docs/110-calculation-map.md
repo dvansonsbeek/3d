@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
 modelVersion: v32.0
-coefficients: sha256:f0a6810aa138cd78
+coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
 
@@ -304,7 +304,7 @@ kinematic day of date, the tidal chain's mean length of day.
 | 1246 | 86399.98653 | 86164.0839 | 86164.0922 |
 | 2000 | 86400.00000 | 86164.0922 | 86164.1006 |
 | 5000 | 86400.05662 | 86164.1466 | 86164.1550 |
-| 10000 | 86400.17882 | 86164.2744 | 86164.2829 |
+| 10000 | 86400.17883 | 86164.2744 | 86164.2829 |
 <!-- /generated:calcmap-day-lengths -->
 
 ## Chain 4 — the obliquity

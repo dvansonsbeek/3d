@@ -2,7 +2,7 @@
 // The fitted coefficients' shapes for TypeScript consumers (§2g); values live
 // in coefficients.js, emitted VERBATIM from the fit artifacts under data/.
 
-export declare const COEFFICIENTS_HASH: "f0a6810aa138cd78";
+export declare const COEFFICIENTS_HASH: "0f5b5242462ad2eb";
 
 export declare const FITTED_COEFFICIENTS: {
   readonly CLIMATE_FORMULA_COEFFS: {

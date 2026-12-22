@@ -253,4 +253,8 @@ function createDeltaTCycles(deps) {
   };
 }
 
-module.exports = { createDeltaTCycles };
+/** The four fitted cycle terms' names, in the fit's order — ONE home (plan 72 piece C): the chain's default
+ *  flags, the fitter's flag list and its coefficient order read it; a list written elsewhere is a twin. */
+const DT_CYCLE_FLAG_NAMES = Object.freeze(['bond', 'hallstatt', 'jose5', 'jose4']);
+
+module.exports = { createDeltaTCycles, DT_CYCLE_FLAG_NAMES };

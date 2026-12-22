@@ -112,6 +112,8 @@ const TOOLS_LIB = path.join(ROOT, 'tools', 'lib');
 // were fitted on moves (the class of a stack fitted on one engine, shipped on
 // another, unseen for weeks).
 const { buildInputsBlock } = require(path.join(TOOLS_LIB, 'artifact-inputs.js'));
+// the four cycle terms' names and order — ONE home, the cycles module (plan 72 piece C); declared below as an input
+const { DT_CYCLE_FLAG_NAMES } = require(path.join(ROOT, 'packages', 'physics', 'src', 'deltat', 'cycles.cjs'));
 
 // ─── Guard: DT_CORRECTIONS_DISABLED must be set for --write ───
 const WRITE = process.argv.includes('--write');
@@ -348,7 +350,7 @@ if (process.env.DT_FIT_WINDOW) {
 //
 // Refuses --write: the ship path writes resonator coefficients by fixed index
 // and assumes all four flags are present, so a reduced fit must never reach it.
-const _ALL_FLAGS = ['bond', 'hallstatt', 'jose5', 'jose4'];
+const _ALL_FLAGS = [...DT_CYCLE_FLAG_NAMES];
 let ACTIVE_FLAGS = _ALL_FLAGS;
 if (process.env.DT_FLAGS) {
   const want = process.env.DT_FLAGS.split(',').map(s => s.trim()).filter(Boolean);
@@ -1879,7 +1881,7 @@ function runJointMode() {
   // astro-reference deltaTStart. The engines read the JSONs directly; the
   // website consumes the published packages (values:package:write +
   // republish); defaults flip in the same commit.
-  const flagNames = ['bond', 'hallstatt', 'jose5', 'jose4'];
+  const flagNames = DT_CYCLE_FLAG_NAMES;   // the coefficient order IS the one home's order
   const fitPath = path.join(ROOT, 'data', 'deltaT-4flag-fit.json');
   const fitJson = JSON.parse(fs.readFileSync(fitPath, 'utf8'));
   // The record follows the code: `_meta` and `config` are rewritten from this

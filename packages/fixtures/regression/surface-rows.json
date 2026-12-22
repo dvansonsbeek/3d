@@ -162,7 +162,7 @@
      "m2460Myr": "19.642946 | degrees (°)",
      "m4400Myr": "14.034158 | degrees (°)",
      "genesis": "11.867393 | degrees (°)",
-     "p990Myr": "25.600672 | degrees (°)"
+     "p990Myr": "25.613666 | degrees (°)"
     }
    },
    "earth#007 Orbital Eccentricity (e)": {
@@ -684,7 +684,7 @@
      "m2460Myr": "0.997187 | AU",
      "m4400Myr": "0.995275 | AU",
      "genesis": "0.999478 | AU",
-     "p990Myr": "0.986320 | AU"
+     "p990Myr": "0.986207 | AU"
     }
    },
    "earth#036 Semi-latus rectum (p)": {
@@ -756,7 +756,7 @@
      "m2460Myr": "107,539.21 | km/h",
      "m4400Myr": "107,754.73 | km/h",
      "genesis": "107,302.98 | km/h",
-     "p990Myr": "108,696.93 | km/h"
+     "p990Myr": "108,709.19 | km/h"
     }
    },
    "earth#040 Radial velocity (vᵣ)": {
@@ -774,7 +774,7 @@
      "m2460Myr": "-129.54 | km/h",
      "m4400Myr": "67.66 | km/h",
      "genesis": "1,152.86 | km/h",
-     "p990Myr": "867.21 | km/h"
+     "p990Myr": "885.27 | km/h"
     }
    },
    "earth#041 Transverse velocity (vₜ)": {
@@ -792,7 +792,7 @@
      "m2460Myr": "107,994.19 | km/h",
      "m4400Myr": "106,691.13 | km/h",
      "genesis": "107,061.28 | km/h",
-     "p990Myr": "105,644.46 | km/h"
+     "p990Myr": "105,654.44 | km/h"
     }
    },
    "earth#042 Perihelion velocity (vₚ)": {
@@ -864,7 +864,7 @@
      "m2460Myr": "151,869.97 | km/h",
      "m4400Myr": "152,029.48 | km/h",
      "genesis": "151,709.73 | km/h",
-     "p990Myr": "152,679.86 | km/h"
+     "p990Myr": "152,688.59 | km/h"
     }
    },
    "earth#046 Circular velocity (v_circ)": {
@@ -882,7 +882,7 @@
      "m2460Myr": "107,388.29 | km/h",
      "m4400Myr": "107,501.08 | km/h",
      "genesis": "107,274.98 | km/h",
-     "p990Myr": "107,960.97 | km/h"
+     "p990Myr": "107,967.14 | km/h"
     }
    },
    "earth#047 Velocity ratio (v/v_circ)": {
@@ -900,7 +900,7 @@
      "m2460Myr": "1.0014 | ",
      "m4400Myr": "1.0024 | ",
      "genesis": "1.0003 | ",
-     "p990Myr": "1.0068 | "
+     "p990Myr": "1.0069 | "
     }
    },
    "earth#048 Specific Orbital Energy (ε)": {
@@ -936,7 +936,7 @@
      "m2460Myr": "4,455,103,317.72 | km²/s",
      "m4400Myr": "4,454,754,136.70 | km²/s",
      "genesis": "4,454,544,149.98 | km²/s",
-     "p990Myr": "4,455,295,380.19 | km²/s"
+     "p990Myr": "4,455,295,380.15 | km²/s"
     }
    },
    "earth#050 Area Sweep Rate (dA/dt)": {
@@ -972,7 +972,7 @@
      "m2460Myr": "154.11028210 | degrees (°)",
      "m4400Myr": "53.26560016 | degrees (°)",
      "genesis": "266.10050220 | degrees (°)",
-     "p990Myr": "84.44101024 | degrees (°)"
+     "p990Myr": "84.83770048 | degrees (°)"
     }
    },
    "earth#052 Argument of periapsis (ω)": {
@@ -990,7 +990,7 @@
      "m2460Myr": "154.11028210 | degrees (°)",
      "m4400Myr": "53.26560016 | degrees (°)",
      "genesis": "266.10050220 | degrees (°)",
-     "p990Myr": "84.44101024 | degrees (°)"
+     "p990Myr": "84.83770048 | degrees (°)"
     }
    },
    "earth#053 Longitude of ascending node (Ω)": {
@@ -1098,7 +1098,7 @@
      "m2460Myr": "-0.019205 | AU",
      "m4400Myr": "-0.011370 | AU",
      "genesis": "-0.029507 | AU",
-     "p990Myr": "0.047181 | AU"
+     "p990Myr": "0.047021 | AU"
     }
    },
    "earth#059 Position relative to Inv. Plane": {
@@ -1170,7 +1170,7 @@
      "m2460Myr": "350.39 | degrees (°)",
      "m4400Myr": "173.00 | degrees (°)",
      "genesis": "98.23 | degrees (°)",
-     "p990Myr": "150.47 | degrees (°)"
+     "p990Myr": "149.79 | degrees (°)"
     }
    },
    "earth#063 Eccentric Anomaly (E)": {
@@ -1188,7 +1188,7 @@
      "m2460Myr": "350.32 | degrees (°)",
      "m4400Myr": "173.04 | degrees (°)",
      "genesis": "98.84 | degrees (°)",
-     "p990Myr": "150.94 | degrees (°)"
+     "p990Myr": "150.27 | degrees (°)"
     }
    },
    "earth#064 True Anomaly (ν)": {
@@ -1206,7 +1206,7 @@
      "m2460Myr": "350.26 | degrees (°)",
      "m4400Myr": "173.08 | degrees (°)",
      "genesis": "99.46 | degrees (°)",
-     "p990Myr": "151.40 | degrees (°)"
+     "p990Myr": "150.75 | degrees (°)"
     }
    },
    "earth#065 Equation of the Center": {
@@ -1224,7 +1224,7 @@
      "m2460Myr": "-0.14 | degrees (°)",
      "m4400Myr": "0.07 | degrees (°)",
      "genesis": "1.23 | degrees (°)",
-     "p990Myr": "0.94 | degrees (°)"
+     "p990Myr": "0.96 | degrees (°)"
     }
    },
    "earth#066 Mean Longitude (L)": {
@@ -1242,7 +1242,7 @@
      "m2460Myr": "144.5032 | degrees (°)",
      "m4400Myr": "226.2689 | degrees (°)",
      "genesis": "4.3257 | degrees (°)",
-     "p990Myr": "234.9073 | degrees (°)"
+     "p990Myr": "234.6319 | degrees (°)"
     }
    },
    "earth#067 True Longitude (λ)": {
@@ -1260,7 +1260,7 @@
      "m2460Myr": "144.3655 | degrees (°)",
      "m4400Myr": "226.3415 | degrees (°)",
      "genesis": "5.5590 | degrees (°)",
-     "p990Myr": "235.8444 | degrees (°)"
+     "p990Myr": "235.5885 | degrees (°)"
     }
    },
    "earth#068 Argument of Latitude (u)": {
@@ -1278,7 +1278,7 @@
      "m2460Myr": "144.3655 | degrees (°)",
      "m4400Myr": "226.3415 | degrees (°)",
      "genesis": "5.5590 | degrees (°)",
-     "p990Myr": "235.8444 | degrees (°)"
+     "p990Myr": "235.5885 | degrees (°)"
     }
    },
    "earth#069 Flight Path Angle (γ)": {
@@ -1296,7 +1296,7 @@
      "m2460Myr": "-0.0687 | degrees (°)",
      "m4400Myr": "0.0363 | degrees (°)",
      "genesis": "0.6169 | degrees (°)",
-     "p990Myr": "0.4703 | degrees (°)"
+     "p990Myr": "0.4801 | degrees (°)"
     }
    },
    "earth#070 Heliocentric Latitude (β)": {
@@ -1314,7 +1314,7 @@
      "m2460Myr": "-0.1906 | degrees (°)",
      "m4400Myr": "0.2899 | degrees (°)",
      "genesis": "-0.4702 | degrees (°)",
-     "p990Myr": "-0.3927 | degrees (°)"
+     "p990Myr": "-0.4048 | degrees (°)"
     }
    },
    "earth#071 True Anomaly Rate (dν/dt)": {
@@ -1332,7 +1332,7 @@
      "m2460Myr": "1.000140 | °/SI day",
      "m4400Myr": "0.977601 | °/SI day",
      "genesis": "0.983551 | °/SI day",
-     "p990Myr": "0.956840 | °/SI day"
+     "p990Myr": "0.957021 | °/SI day"
     }
    },
    "earth#072 Eccentric Anomaly Rate (dE/dt)": {
@@ -1350,7 +1350,7 @@
      "m2460Myr": "0.993129 | °/SI day",
      "m4400Myr": "0.982693 | °/SI day",
      "genesis": "0.985257 | °/SI day",
-     "p990Myr": "0.971110 | °/SI day"
+     "p990Myr": "0.971202 | °/SI day"
     }
    },
    "earth#073 Radius of Curvature (ρ)": {
@@ -1368,7 +1368,7 @@
      "m2460Myr": "150,608,318 | km",
      "m4400Myr": "148,755,856 | km",
      "genesis": "149,276,710 | km",
-     "p990Myr": "147,365,027 | km"
+     "p990Myr": "147,379,573 | km"
     }
    },
    "earth#074 Time since perihelion": {
@@ -1386,7 +1386,7 @@
      "m2460Myr": "355.32 | SI days",
      "m4400Myr": "175.14 | SI days",
      "genesis": "99.53 | SI days",
-     "p990Myr": "152.69 | SI days"
+     "p990Myr": "152.01 | SI days"
     }
    },
    "earth#075 Time to next perihelion": {
@@ -1404,7 +1404,7 @@
      "m2460Myr": "9.74 | SI days",
      "m4400Myr": "189.31 | SI days",
      "genesis": "265.25 | SI days",
-     "p990Myr": "212.63 | SI days"
+     "p990Myr": "213.31 | SI days"
     }
    },
    "earth#076 Approximate Date of Perihelion": {
@@ -1422,7 +1422,7 @@
      "m2460Myr": "-3060974751-10-29 02:06:55 | D/M/Y, h:m:s",
      "m4400Myr": "-6611057419-02-27 03:54:08 | D/M/Y, h:m:s",
      "genesis": "-6710574450-05-22 02:39:37 | D/M/Y, h:m:s",
-     "p990Myr": "872792971-12-20 21:28:02 | D/M/Y, h:m:s"
+     "p990Myr": "872792973-03-16 02:45:46 | D/M/Y, h:m:s"
     }
    },
    "earth#077 Approximate Date of Aphelion": {
@@ -1440,7 +1440,7 @@
      "m2460Myr": "-3060974751-02-12 14:10:47 | D/M/Y, h:m:s",
      "m4400Myr": "-6611057421-09-21 08:22:44 | D/M/Y, h:m:s",
      "genesis": "-6710574448-06-30 02:26:57 | D/M/Y, h:m:s",
-     "p990Myr": "872792964-02-21 12:34:27 | D/M/Y, h:m:s"
+     "p990Myr": "872792968-09-11 06:45:58 | D/M/Y, h:m:s"
     }
    },
    "earth#078 (sub-row)": {
@@ -1470,13 +1470,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "86,400.0004747645 | SI sec",
+     "today": "86,400.0004747649 | SI sec",
      "m3000": "86,399.9236664857 | SI sec",
      "m400Myr": "78,387.6541903795 | SI sec",
      "m2460Myr": "61,010.1037760350 | SI sec",
      "m4400Myr": "30,001.4539992509 | SI sec",
      "genesis": "20,464.6789046243 | SI sec",
-     "p990Myr": "113,118.2841629926 | SI sec"
+     "p990Myr": "113,118.2841696628 | SI sec"
     }
    },
    "earth#080 Sidereal day (SI seconds)": {
@@ -1488,13 +1488,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "86,164.091005 | 86,164.0924420057",
+     "today": "86,164.091005 | 86,164.0924420061",
      "m3000": "86,164.014615 | 86,164.0200392191",
      "m400Myr": "78,193.405094 | 78,193.4082026336",
      "m2460Myr": "60,892.319415 | 60,892.3218389843",
      "m4400Myr": "29,972.896339 | 29,972.8975805283",
      "genesis": "20,451.399207 | 20,451.4004974799",
-     "p990Myr": "112,714.331055 | 112,713.6284491203"
+     "p990Myr": "112,714.331062 | 112,713.6284557431"
     }
    },
    "earth#081 Stellar day (SI seconds)": {
@@ -1506,13 +1506,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "86,164.099381 | 86,164.1008178013",
+     "today": "86,164.099381 | 86,164.1008178017",
      "m3000": "86,164.022991 | 86,164.0283775023",
      "m400Myr": "78,193.413461 | 78,193.4165899520",
      "m2460Myr": "60,892.328413 | 60,892.3308531125",
      "m4400Myr": "29,972.933031 | 29,972.9343405428",
      "genesis": "20,451.405212 | 20,451.4065123076",
-     "p990Myr": "112,714.339989 | 112,713.6374360760"
+     "p990Myr": "112,714.339996 | 112,713.6374411979"
     }
    },
    "earth#082 Solar year (SI seconds)": {
@@ -1548,7 +1548,7 @@
      "m2460Myr": "516.981360 | 516.98133959503",
      "m4400Myr": "1,049.557131 | 1,049.55708789409",
      "genesis": "1,540.050084 | 1,540.04998681130",
-     "p990Myr": "279.028256 | 279.03000033540"
+     "p990Myr": "279.028256 | 279.03000031895"
     }
    },
    "earth#084 Sidereal year (SI seconds)": {
@@ -1578,13 +1578,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "365.256361 | 365.25635491594",
+     "today": "365.256361 | 365.25635491593",
      "m3000": "365.256685 | 365.25665747722",
      "m400Myr": "402.560869 | 402.56085344971",
      "m2460Myr": "517.024475 | 517.02445404403",
      "m4400Myr": "1,051.027181 | 1,051.02713719310",
      "genesis": "1,540.808930 | 1,540.80883316365",
-     "p990Myr": "279.035007 | 279.03675167421"
+     "p990Myr": "279.035007 | 279.03675165776"
     }
    },
    "earth#086 Anomalistic year (SI seconds)": {
@@ -1638,7 +1638,7 @@
      "m2460Myr": "23.439279 | 19.642945733270",
      "m4400Myr": "23.439279 | 14.034157752665",
      "genesis": "23.439279 | 11.867392656557",
-     "p990Myr": "23.439279 | 25.600672486414"
+     "p990Myr": "23.439279 | 25.613665713722"
     }
    },
    "earth#089 Orbital Eccentricity": {
@@ -1656,7 +1656,7 @@
      "m2460Myr": "0.016710 | 0.0071368069290",
      "m4400Myr": "0.016710 | 0.0052332300235",
      "genesis": "0.016710 | 0.0108970754978",
-     "p990Myr": "0.016710 | 0.0168957406844"
+     "p990Myr": "0.016710 | 0.0168957412576"
     }
    },
    "earth#090 Inclination to Invariable plane (degrees)": {
@@ -1674,7 +1674,7 @@
      "m2460Myr": "0.8659039357888 | ",
      "m4400Myr": "1.1549932446717 | ",
      "genesis": "0.8999022971754 | ",
-     "p990Myr": "1.1355519177728 | "
+     "p990Myr": "1.1355519310241 | "
     }
    },
    "earth#091 Length of AU (km)": {
@@ -1836,7 +1836,7 @@
      "m2460Myr": "-93,951.44 | years",
      "m4400Myr": "-939,323.05 | years",
      "genesis": "-1,217,280.18 | years",
-     "p990Myr": "-190,694.01 | years"
+     "p990Myr": "-190,694.02 | years"
     }
    },
    "earth#100 ┌ Secular base mode — g5 (Jupiter), A 0.0193 · 36 %": {
@@ -2016,7 +2016,7 @@
      "m2460Myr": "5.645319 | degrees (°)",
      "m4400Myr": "7.228970 | degrees (°)",
      "genesis": "18.726729 | degrees (°)",
-     "p990Myr": "4.919772 | degrees (°)"
+     "p990Myr": "4.919773 | degrees (°)"
     }
    },
    "moon#006 Free inclination to the Laplace plane (i_L)": {
@@ -2214,7 +2214,7 @@
      "m2460Myr": "29.5412830237 | solar days of date",
      "m4400Myr": "17.6001521917 | solar days of date",
      "genesis": "3.8190433456 | solar days of date",
-     "p990Myr": "24.0330095054 | solar days of date"
+     "p990Myr": "24.0330095040 | solar days of date"
     }
    },
    "moon#017 Synodic month": {
@@ -2232,7 +2232,7 @@
      "m2460Myr": "31.3314727526 | solar days of date",
      "m4400Myr": "17.8998979392 | solar days of date",
      "genesis": "3.8285327327 | solar days of date",
-     "p990Myr": "26.2980331182 | solar days of date"
+     "p990Myr": "26.2980331166 | solar days of date"
     }
    },
    "moon#018 Anomalistic month": {
@@ -2250,7 +2250,7 @@
      "m2460Myr": "29.6876183408 | solar days of date",
      "m4400Myr": "17.6084847633 | solar days of date",
      "genesis": "3.8242448495 | solar days of date",
-     "p990Myr": "24.3050884743 | solar days of date"
+     "p990Myr": "24.3050884729 | solar days of date"
     }
    },
    "moon#019 Draconic month (a.k.a. nodal period)": {
@@ -2268,7 +2268,7 @@
      "m2460Myr": "29.4721743034 | solar days of date",
      "m4400Myr": "17.5961941751 | solar days of date",
      "genesis": "3.8162849514 | solar days of date",
-     "p990Myr": "23.9055465687 | solar days of date"
+     "p990Myr": "23.9055465673 | solar days of date"
     }
    },
    "moon#020 Tropical month": {
@@ -2286,7 +2286,7 @@
      "m2460Myr": "29.5411421965 | solar days of date",
      "m4400Myr": "17.5997390563 | solar days of date",
      "genesis": "3.8190386776 | solar days of date",
-     "p990Myr": "24.0329594323 | solar days of date"
+     "p990Myr": "24.0329594309 | solar days of date"
     }
    },
    "moon#021 Orbit distance to Earth (Mean)": {
@@ -2430,7 +2430,7 @@
      "m2460Myr": "4,274.53 | km/h",
      "m4400Myr": "6,273.97 | km/h",
      "genesis": "12,031.98 | km/h",
-     "p990Myr": "3,456.61 | km/h"
+     "p990Myr": "3,443.89 | km/h"
     }
    },
    "moon#029 Radial velocity (vᵣ)": {
@@ -2448,7 +2448,7 @@
      "m2460Myr": "-9.47 | km/h",
      "m4400Myr": "259.26 | km/h",
      "genesis": "242.93 | km/h",
-     "p990Myr": "-192.22 | km/h"
+     "p990Myr": "-191.46 | km/h"
     }
    },
    "moon#030 Transverse velocity (vₜ)": {
@@ -2466,7 +2466,7 @@
      "m2460Myr": "4,236.74 | km/h",
      "m4400Myr": "6,253.66 | km/h",
      "genesis": "12,008.36 | km/h",
-     "p990Myr": "3,496.75 | km/h"
+     "p990Myr": "3,484.90 | km/h"
     }
    },
    "moon#031 Perigee velocity (vₚ)": {
@@ -2538,7 +2538,7 @@
      "m2460Myr": "5,861.29 | km/h",
      "m4400Myr": "8,706.95 | km/h",
      "genesis": "16,583.57 | km/h",
-     "p990Myr": "4,917.64 | km/h"
+     "p990Myr": "4,908.71 | km/h"
     }
    },
    "moon#035 Circular velocity (v_circ)": {
@@ -2556,7 +2556,7 @@
      "m2460Myr": "4,144.56 | km/h",
      "m4400Myr": "6,156.74 | km/h",
      "genesis": "11,726.36 | km/h",
-     "p990Myr": "3,477.30 | km/h"
+     "p990Myr": "3,470.98 | km/h"
     }
    },
    "moon#036 Velocity ratio (v/v_circ)": {
@@ -2574,7 +2574,7 @@
      "m2460Myr": "1.0314 | ",
      "m4400Myr": "1.0190 | ",
      "genesis": "1.0261 | ",
-     "p990Myr": "0.9941 | "
+     "p990Myr": "0.9922 | "
     }
    },
    "moon#037 Specific Orbital Energy (ε)": {
@@ -2646,7 +2646,7 @@
      "m2460Myr": "565.8389200632 | solar days of date",
      "m4400Myr": "1,081.5917267259 | solar days of date",
      "genesis": "3,414.5628397815 | solar days of date",
-     "p990Myr": "320.7194056334 | solar days of date"
+     "p990Myr": "320.7194056141 | solar days of date"
     }
    },
    "moon#041 Draconic year (observed — eclipse year)": {
@@ -2664,7 +2664,7 @@
      "m2460Myr": "496.6424979066 | solar days of date",
      "m4400Myr": "1,037.0963981960 | solar days of date",
      "genesis": "1,192.9321308280 | solar days of date",
-     "p990Myr": "262.7679789938 | solar days of date"
+     "p990Myr": "262.7679789784 | solar days of date"
     }
    },
    "moon#042 Apsidal precession (of date)": {
@@ -2682,7 +2682,7 @@
      "m2460Myr": "5,987.3676763346 | solar days of date",
      "m4400Myr": "35,436.4492148343 | solar days of date",
      "genesis": "2,805.3144868869 | solar days of date",
-     "p990Myr": "2,146.4933670477 | solar days of date"
+     "p990Myr": "2,146.4933669390 | solar days of date"
     }
    },
    "moon#043 (sub-row)": {
@@ -2718,7 +2718,7 @@
      "m2460Myr": "5,993.1556741488 | solar days of date",
      "m4400Myr": "37,192.8411888668 | solar days of date",
      "genesis": "2,807.8334571343 | solar days of date",
-     "p990Myr": "2,146.8929581865 | solar days of date"
+     "p990Myr": "2,146.8929580777 | solar days of date"
     }
    },
    "moon#045 (sub-row)": {
@@ -2736,7 +2736,7 @@
      "m2460Myr": "11.5925952758 | tropical years of date",
      "m4400Myr": "35.4366999907 | tropical years of date",
      "genesis": "1.8232091838 | tropical years of date",
-     "p990Myr": "7.6941776069 | tropical years of date"
+     "p990Myr": "7.6941776070 | tropical years of date"
     }
    },
    "moon#046 Nodal precession (of date)": {
@@ -2754,7 +2754,7 @@
      "m2460Myr": "12,623.8582164876 | solar days of date",
      "m4400Myr": "87,353.7617780685 | solar days of date",
      "genesis": "5,292.6540115962 | solar days of date",
-     "p990Myr": "4,509.1292935675 | solar days of date"
+     "p990Myr": "4,509.1292933144 | solar days of date"
     }
    },
    "moon#047 (sub-row)": {
@@ -2790,7 +2790,7 @@
      "m2460Myr": "12,598.2052461569 | solar days of date",
      "m4400Myr": "78,245.1737265169 | solar days of date",
      "genesis": "5,283.7110225179 | solar days of date",
-     "p990Myr": "4,507.3669462151 | solar days of date"
+     "p990Myr": "4,507.3669459622 | solar days of date"
     }
    },
    "moon#049 (sub-row)": {
@@ -2808,7 +2808,7 @@
      "m2460Myr": "24.3687804157 | tropical years of date",
      "m4400Myr": "74.5506570199 | tropical years of date",
      "genesis": "3.4308696039 | tropical years of date",
-     "p990Myr": "16.1538010973 | tropical years of date"
+     "p990Myr": "16.1538010974 | tropical years of date"
     }
    },
    "moon#050 Nodal meets Apsidal precession": {
@@ -2826,7 +2826,7 @@
      "m2460Myr": "4,061.1876440218 | solar days of date",
      "m4400Myr": "25,209.7224847397 | solar days of date",
      "genesis": "1,833.4918165700 | solar days of date",
-     "p990Myr": "1,454.2314991921 | solar days of date"
+     "p990Myr": "1,454.2314991158 | solar days of date"
     }
    },
    "moon#051 (sub-row)": {
@@ -2862,7 +2862,7 @@
      "m2460Myr": "288.78253312 | degrees (°)",
      "m4400Myr": "119.29927565 | degrees (°)",
      "genesis": "345.76208517 | degrees (°)",
-     "p990Myr": "306.18612656 | degrees (°)"
+     "p990Myr": "305.64789728 | degrees (°)"
     }
    },
    "moon#053 Argument of perigee (ω)": {
@@ -2880,7 +2880,7 @@
      "m2460Myr": "47.47174197 | degrees (°)",
      "m4400Myr": "267.14110875 | degrees (°)",
      "genesis": "152.75652935 | degrees (°)",
-     "p990Myr": "158.98019622 | degrees (°)"
+     "p990Myr": "158.82853308 | degrees (°)"
     }
    },
    "moon#054 Longitude of ascending node (Ω)": {
@@ -2898,7 +2898,7 @@
      "m2460Myr": "241.31079115 | degrees (°)",
      "m4400Myr": "212.15816689 | degrees (°)",
      "genesis": "193.00555582 | degrees (°)",
-     "p990Myr": "147.20593034 | degrees (°)"
+     "p990Myr": "146.81936420 | degrees (°)"
     }
    },
    "moon#055 Longitude of descending node": {
@@ -2916,7 +2916,7 @@
      "m2460Myr": "61.31079115 | degrees (°)",
      "m4400Myr": "32.15816689 | degrees (°)",
      "genesis": "13.00555582 | degrees (°)",
-     "p990Myr": "327.20593034 | degrees (°)"
+     "p990Myr": "326.81936420 | degrees (°)"
     }
    },
    "moon#056 Mean Anomaly (M)": {
@@ -2934,7 +2934,7 @@
      "m2460Myr": "357.68 | degrees (°)",
      "m4400Myr": "48.89 | degrees (°)",
      "genesis": "21.57 | degrees (°)",
-     "p990Myr": "271.22 | degrees (°)"
+     "p990Myr": "267.67 | degrees (°)"
     }
    },
    "moon#057 Eccentric Anomaly (E)": {
@@ -2952,7 +2952,7 @@
      "m2460Myr": "357.54 | degrees (°)",
      "m4400Myr": "51.34 | degrees (°)",
      "genesis": "22.78 | degrees (°)",
-     "p990Myr": "268.08 | degrees (°)"
+     "p990Myr": "264.54 | degrees (°)"
     }
    },
    "moon#058 True Anomaly (ν)": {
@@ -2970,7 +2970,7 @@
      "m2460Myr": "357.54 | degrees (°)",
      "m4400Myr": "51.36 | degrees (°)",
      "genesis": "22.78 | degrees (°)",
-     "p990Myr": "268.09 | degrees (°)"
+     "p990Myr": "264.56 | degrees (°)"
     }
    },
    "moon#059 Equation of the Center": {
@@ -2988,7 +2988,7 @@
      "m2460Myr": "-0.14 | degrees (°)",
      "m4400Myr": "2.47 | degrees (°)",
      "genesis": "1.21 | degrees (°)",
-     "p990Myr": "-3.13 | degrees (°)"
+     "p990Myr": "-3.11 | degrees (°)"
     }
    },
    "moon#060 Mean Longitude (L)": {
@@ -3006,7 +3006,7 @@
      "m2460Myr": "286.4584 | degrees (°)",
      "m4400Myr": "168.1845 | degrees (°)",
      "genesis": "7.3276 | degrees (°)",
-     "p990Myr": "217.4060 | degrees (°)"
+     "p990Myr": "213.3166 | degrees (°)"
     }
    },
    "moon#061 True Longitude (λ)": {
@@ -3024,7 +3024,7 @@
      "m2460Myr": "286.3220 | degrees (°)",
      "m4400Myr": "170.6543 | degrees (°)",
      "genesis": "8.5387 | degrees (°)",
-     "p990Myr": "214.2799 | degrees (°)"
+     "p990Myr": "210.2047 | degrees (°)"
     }
    },
    "moon#062 Argument of Latitude (u)": {
@@ -3042,7 +3042,7 @@
      "m2460Myr": "45.0112 | degrees (°)",
      "m4400Myr": "318.4961 | degrees (°)",
      "genesis": "175.5332 | degrees (°)",
-     "p990Myr": "67.0740 | degrees (°)"
+     "p990Myr": "63.3853 | degrees (°)"
     }
    },
    "moon#063 Flight Path Angle (γ)": {
@@ -3060,7 +3060,7 @@
      "m2460Myr": "-0.1280 | degrees (°)",
      "m4400Myr": "2.3740 | degrees (°)",
      "genesis": "1.1589 | degrees (°)",
-     "p990Myr": "-3.1464 | degrees (°)"
+     "p990Myr": "-3.1446 | degrees (°)"
     }
    },
    "moon#064 Ecliptic Latitude (β)": {
@@ -3078,7 +3078,7 @@
      "m2460Myr": "3.6450 | degrees (°)",
      "m4400Myr": "-3.4150 | degrees (°)",
      "genesis": "0.4011 | degrees (°)",
-     "p990Myr": "4.7489 | degrees (°)"
+     "p990Myr": "4.6096 | degrees (°)"
     }
    },
    "moon#065 True Anomaly Rate (dν/dt)": {
@@ -3096,7 +3096,7 @@
      "m2460Myr": "13.554232 | °/solar day of date",
      "m4400Myr": "21.969865 | °/solar day of date",
      "genesis": "104.379234 | °/solar day of date",
-     "p990Myr": "14.824638 | °/solar day of date"
+     "p990Myr": "14.724362 | °/solar day of date"
     }
    },
    "moon#066 Eccentric Anomaly Rate (dE/dt)": {
@@ -3114,7 +3114,7 @@
      "m2460Myr": "12.829992 | °/solar day of date",
      "m4400Myr": "21.170741 | °/solar day of date",
      "genesis": "99.155148 | °/solar day of date",
-     "p990Myr": "14.784463 | °/solar day of date"
+     "p990Myr": "14.734705 | °/solar day of date"
     }
    },
    "moon#067 Radius of Curvature (ρ)": {
@@ -3132,7 +3132,7 @@
      "m2460Myr": "337,797 | km",
      "m4400Myr": "146,526 | km",
      "genesis": "41,570 | km",
-     "p990Myr": "422,085 | km"
+     "p990Myr": "420,653 | km"
     }
    },
    "moon#068 Elongation from Sun": {
@@ -3150,7 +3150,7 @@
      "m2460Myr": "16.97 | degrees (°)",
      "m4400Myr": "41.21 | degrees (°)",
      "genesis": "128.31 | degrees (°)",
-     "p990Myr": "76.64 | degrees (°)"
+     "p990Myr": "73.24 | degrees (°)"
     }
    },
    "moon#069 Lunar Phase Angle": {
@@ -3168,7 +3168,7 @@
      "m2460Myr": "16.89 | degrees (°)",
      "m4400Myr": "40.92 | degrees (°)",
      "genesis": "231.61 | degrees (°)",
-     "p990Myr": "76.51 | degrees (°)"
+     "p990Myr": "73.10 | degrees (°)"
     }
    },
    "moon#070 Current distance from Earth": {
@@ -3186,7 +3186,7 @@
      "m2460Myr": "300,737 | km",
      "m4400Myr": "136,283 | km",
      "genesis": "37,568 | km",
-     "p990Myr": "427,229 | km"
+     "p990Myr": "428,785 | km"
     }
    },
    "moon#071 Time since perigee": {
@@ -3204,7 +3204,7 @@
      "m2460Myr": "29.50 | solar days of date",
      "m4400Myr": "2.39 | solar days of date",
      "genesis": "0.23 | solar days of date",
-     "p990Myr": "18.31 | solar days of date"
+     "p990Myr": "18.07 | solar days of date"
     }
    },
    "moon#072 Time to next perigee": {
@@ -3222,7 +3222,7 @@
      "m2460Myr": "0.19 | solar days of date",
      "m4400Myr": "15.22 | solar days of date",
      "genesis": "3.60 | solar days of date",
-     "p990Myr": "5.99 | solar days of date"
+     "p990Myr": "6.23 | solar days of date"
     }
    },
    "moon#073 Lunar age": {
@@ -3240,7 +3240,7 @@
      "m2460Myr": "1.47 | solar days of date",
      "m4400Myr": "2.03 | solar days of date",
      "genesis": "2.46 | solar days of date",
-     "p990Myr": "5.59 | solar days of date"
+     "p990Myr": "5.34 | solar days of date"
     }
    },
    "moon#074 Lunar phase": {
@@ -3366,7 +3366,7 @@
      "m2460Myr": "-3060974752-10-16 00:57:18 UT · Total · γ -0.025 · reproducible | ",
      "m4400Myr": "-6611057422-09-10 07:43:22 UT · Penumbral · γ 1.303 · reproducible | ",
      "genesis": "-6710574453-06-07 17:15:42 UT · Penumbral · γ 1.287 · reproducible | ",
-     "p990Myr": "872792969-11-08 21:47:22 UT · Total · γ -0.347 · reproducible | "
+     "p990Myr": "872792969-10-21 03:58:32 UT · Total · γ -0.364 · reproducible | "
     }
    },
    "moon#081 Next solar eclipse": {
@@ -3384,7 +3384,7 @@
      "m2460Myr": "-3060974752-09-29 15:11:57 UT · Partial · γ 1.052 · reproducible | ",
      "m4400Myr": "-6611057422-09-18 16:07:30 UT · Partial · γ 1.172 · reproducible | ",
      "genesis": "-6710574453-06-21 01:51:06 UT · Partial · γ 1.322 · reproducible | ",
-     "p990Myr": "872792970-03-07 08:59:13 UT · Partial · γ 1.408 · reproducible | "
+     "p990Myr": "872792970-02-16 15:12:29 UT · Partial · γ 1.389 · reproducible | "
     }
    },
    "moon#082 Eclipses per year (mean elements)": {
@@ -3780,7 +3780,7 @@
      "m2460Myr": "6,491,243,267 | transitions",
      "m4400Myr": "3,192,040,731 | transitions",
      "genesis": "2,177,364,091 | transitions",
-     "p990Myr": "12,035,355,703 | transitions"
+     "p990Myr": "12,035,355,704 | transitions"
     }
    },
    "sun#021 Mass loss — radiation": {
@@ -3888,7 +3888,7 @@
      "m2460Myr": "1,019,330 | km",
      "m4400Myr": "957,290 | km",
      "genesis": "449,483 | km",
-     "p990Myr": "769,591 | km"
+     "p990Myr": "772,639 | km"
     }
    },
    "sun#027 In solar radii": {
@@ -3906,7 +3906,7 @@
      "m2460Myr": "1.464 | R☉",
      "m4400Myr": "1.375 | R☉",
      "genesis": "0.645 | R☉",
-     "p990Myr": "1.105 | R☉"
+     "p990Myr": "1.110 | R☉"
     }
    },
    "sun#028 Direction (inv.-plane λ)": {
@@ -3924,7 +3924,7 @@
      "m2460Myr": "171.62 | °",
      "m4400Myr": "344.59 | °",
      "genesis": "39.63 | °",
-     "p990Myr": "348.02 | °"
+     "p990Myr": "350.68 | °"
     }
    },
    "sun#029 Inside Sun?": {
@@ -4428,7 +4428,7 @@
      "m2460Myr": "0.336205 | AU",
      "m4400Myr": "0.422669 | AU",
      "genesis": "0.419052 | AU",
-     "p990Myr": "0.345417 | AU"
+     "p990Myr": "0.346416 | AU"
     }
    },
    "mercury#025 Semi-latus rectum (p)": {
@@ -4500,7 +4500,7 @@
      "m2460Myr": "196,727.52 | km/h",
      "m4400Myr": "157,200.17 | km/h",
      "genesis": "158,687.54 | km/h",
-     "p990Myr": "192,003.89 | km/h"
+     "p990Myr": "191,503.39 | km/h"
     }
    },
    "mercury#029 Radial velocity (vᵣ)": {
@@ -4518,7 +4518,7 @@
      "m2460Myr": "-40,546.70 | km/h",
      "m4400Myr": "-17,404.95 | km/h",
      "genesis": "-35,484.48 | km/h",
-     "p990Myr": "-24,748.87 | km/h"
+     "p990Myr": "-25,086.79 | km/h"
     }
    },
    "mercury#030 Transverse velocity (vₜ)": {
@@ -4536,7 +4536,7 @@
      "m2460Myr": "192,514.80 | km/h",
      "m4400Myr": "156,235.60 | km/h",
      "genesis": "154,672.74 | km/h",
-     "p990Myr": "190,422.08 | km/h"
+     "p990Myr": "189,873.47 | km/h"
     }
    },
    "mercury#031 Perihelion velocity (vₚ)": {
@@ -4608,7 +4608,7 @@
      "m2460Myr": "261,551.97 | km/h",
      "m4400Myr": "233,291.59 | km/h",
      "genesis": "234,296.59 | km/h",
-     "p990Myr": "257,999.38 | km/h"
+     "p990Myr": "257,627.12 | km/h"
     }
    },
    "mercury#035 Circular velocity (v_circ)": {
@@ -4626,7 +4626,7 @@
      "m2460Myr": "184,945.17 | km/h",
      "m4400Myr": "164,962.06 | km/h",
      "genesis": "165,672.71 | km/h",
-     "p990Myr": "182,433.11 | km/h"
+     "p990Myr": "182,169.88 | km/h"
     }
    },
    "mercury#036 Velocity ratio (v/v_circ)": {
@@ -4644,7 +4644,7 @@
      "m2460Myr": "1.0637 | ",
      "m4400Myr": "0.9529 | ",
      "genesis": "0.9578 | ",
-     "p990Myr": "1.0525 | "
+     "p990Myr": "1.0512 | "
     }
    },
    "mercury#037 Specific Orbital Energy (ε)": {
@@ -4680,7 +4680,7 @@
      "m2460Myr": "2,688,841,283.11 | km²/s",
      "m4400Myr": "2,742,970,596.60 | km²/s",
      "genesis": "2,692,262,985.31 | km²/s",
-     "p990Myr": "2,733,220,254.83 | km²/s"
+     "p990Myr": "2,733,220,254.69 | km²/s"
     }
    },
    "mercury#039 Area Sweep Rate (dA/dt)": {
@@ -4716,7 +4716,7 @@
      "m2460Myr": "121.28259143 | degrees (°)",
      "m4400Myr": "184.33622008 | degrees (°)",
      "genesis": "189.90826763 | degrees (°)",
-     "p990Myr": "215.31104944 | degrees (°)"
+     "p990Myr": "215.31104837 | degrees (°)"
     }
    },
    "mercury#041 Argument of periapsis (ω)": {
@@ -4734,7 +4734,7 @@
      "m2460Myr": "252.24563567 | degrees (°)",
      "m4400Myr": "212.16070541 | degrees (°)",
      "genesis": "241.46197496 | degrees (°)",
-     "p990Myr": "55.88069178 | degrees (°)"
+     "p990Myr": "55.88069012 | degrees (°)"
     }
    },
    "mercury#042 Longitude of ascending node (Ω)": {
@@ -4752,7 +4752,7 @@
      "m2460Myr": "229.03695576 | degrees (°)",
      "m4400Myr": "332.17551468 | degrees (°)",
      "genesis": "308.44629267 | degrees (°)",
-     "p990Myr": "159.43035766 | degrees (°)"
+     "p990Myr": "159.43035824 | degrees (°)"
     }
    },
    "mercury#043 Longitude of descending node": {
@@ -4770,7 +4770,7 @@
      "m2460Myr": "49.03695576 | degrees (°)",
      "m4400Myr": "152.17551468 | degrees (°)",
      "genesis": "128.44629267 | degrees (°)",
-     "p990Myr": "339.43035766 | degrees (°)"
+     "p990Myr": "339.43035824 | degrees (°)"
     }
    },
    "mercury#044 Ascending Node on Inv. Plane (Ω)": {
@@ -4842,7 +4842,7 @@
      "m2460Myr": "0.006922 | AU",
      "m4400Myr": "0.042916 | AU",
      "genesis": "0.041075 | AU",
-     "p990Myr": "-0.008105 | AU"
+     "p990Myr": "-0.008549 | AU"
     }
    },
    "mercury#048 Position relative to Inv. Plane": {
@@ -4914,7 +4914,7 @@
      "m2460Myr": "314.48 | degrees (°)",
      "m4400Myr": "236.51 | degrees (°)",
      "genesis": "262.45 | degrees (°)",
-     "p990Myr": "317.41 | degrees (°)"
+     "p990Myr": "316.39 | degrees (°)"
     }
    },
    "mercury#052 Eccentric Anomaly (E)": {
@@ -4932,7 +4932,7 @@
      "m2460Myr": "302.77 | degrees (°)",
      "m4400Myr": "230.19 | degrees (°)",
      "genesis": "249.68 | degrees (°)",
-     "p990Myr": "310.07 | degrees (°)"
+     "p990Myr": "308.93 | degrees (°)"
     }
    },
    "mercury#053 True Anomaly (ν)": {
@@ -4950,7 +4950,7 @@
      "m2460Myr": "290.09 | degrees (°)",
      "m4400Myr": "224.13 | degrees (°)",
      "genesis": "237.29 | degrees (°)",
-     "p990Myr": "302.26 | degrees (°)"
+     "p990Myr": "301.00 | degrees (°)"
     }
    },
    "mercury#054 Equation of the Center": {
@@ -4968,7 +4968,7 @@
      "m2460Myr": "-24.39 | degrees (°)",
      "m4400Myr": "-12.38 | degrees (°)",
      "genesis": "-25.15 | degrees (°)",
-     "p990Myr": "-15.15 | degrees (°)"
+     "p990Myr": "-15.39 | degrees (°)"
     }
    },
    "mercury#055 Mean Longitude (L)": {
@@ -4986,7 +4986,7 @@
      "m2460Myr": "75.7611 | degrees (°)",
      "m4400Myr": "60.8458 | degrees (°)",
      "genesis": "92.3552 | degrees (°)",
-     "p990Myr": "172.7209 | degrees (°)"
+     "p990Myr": "171.6994 | degrees (°)"
     }
    },
    "mercury#056 True Longitude (λ)": {
@@ -5004,7 +5004,7 @@
      "m2460Myr": "51.3733 | degrees (°)",
      "m4400Myr": "48.4653 | degrees (°)",
      "genesis": "67.2025 | degrees (°)",
-     "p990Myr": "157.5735 | degrees (°)"
+     "p990Myr": "156.3120 | degrees (°)"
     }
    },
    "mercury#057 Argument of Latitude (u)": {
@@ -5022,7 +5022,7 @@
      "m2460Myr": "182.3364 | degrees (°)",
      "m4400Myr": "76.2898 | degrees (°)",
      "genesis": "118.7562 | degrees (°)",
-     "p990Myr": "358.1431 | degrees (°)"
+     "p990Myr": "356.8817 | degrees (°)"
     }
    },
    "mercury#058 Flight Path Angle (γ)": {
@@ -5040,7 +5040,7 @@
      "m2460Myr": "-11.8936 | degrees (°)",
      "m4400Myr": "-6.3567 | degrees (°)",
      "genesis": "-12.9210 | degrees (°)",
-     "p990Myr": "-7.4051 | degrees (°)"
+     "p990Myr": "-7.5265 | degrees (°)"
     }
    },
    "mercury#059 Heliocentric Latitude (β)": {
@@ -5058,7 +5058,7 @@
      "m2460Myr": "1.1798 | degrees (°)",
      "m4400Myr": "5.8276 | degrees (°)",
      "genesis": "5.6252 | degrees (°)",
-     "p990Myr": "-1.3448 | degrees (°)"
+     "p990Myr": "-1.4143 | degrees (°)"
     }
    },
    "mercury#060 Phase Angle to Earth (α)": {
@@ -5076,7 +5076,7 @@
      "m2460Myr": "37.44 | degrees (°)",
      "m4400Myr": "98.20 | degrees (°)",
      "genesis": "109.62 | degrees (°)",
-     "p990Myr": "160.26 | degrees (°)"
+     "p990Myr": "160.87 | degrees (°)"
     }
    },
    "mercury#061 True Anomaly Rate (dν/dt)": {
@@ -5094,7 +5094,7 @@
      "m2460Myr": "5.265555 | °/SI day",
      "m4400Myr": "3.399845 | °/SI day",
      "genesis": "3.394931 | °/SI day",
-     "p990Myr": "5.067240 | °/SI day"
+     "p990Myr": "5.038084 | °/SI day"
     }
    },
    "mercury#062 Eccentric Anomaly Rate (dE/dt)": {
@@ -5112,7 +5112,7 @@
      "m2460Myr": "4.714273 | °/SI day",
      "m4400Myr": "3.751050 | °/SI day",
      "genesis": "3.783481 | °/SI day",
-     "p990Myr": "4.585842 | °/SI day"
+     "p990Myr": "4.572630 | °/SI day"
     }
    },
    "mercury#063 Radius of Curvature (ρ)": {
@@ -5130,7 +5130,7 @@
      "m2460Myr": "62,995,362 | km",
      "m4400Myr": "51,802,715 | km",
      "genesis": "51,410,899 | km",
-     "p990Myr": "62,882,165 | km"
+     "p990Myr": "62,753,252 | km"
     }
    },
    "mercury#064 Time since perihelion": {
@@ -5148,7 +5148,7 @@
      "m2460Myr": "76.81 | SI days",
      "m4400Myr": "57.75 | SI days",
      "genesis": "64.08 | SI days",
-     "p990Myr": "77.58 | SI days"
+     "p990Myr": "77.33 | SI days"
     }
    },
    "mercury#065 Time to next perihelion": {
@@ -5166,7 +5166,7 @@
      "m2460Myr": "11.12 | SI days",
      "m4400Myr": "30.15 | SI days",
      "genesis": "23.82 | SI days",
-     "p990Myr": "10.41 | SI days"
+     "p990Myr": "10.66 | SI days"
     }
    },
    "mercury#066 Perihelion Precession Duration against Ecliptic": {
@@ -5184,7 +5184,7 @@
      "m2460Myr": "341,944.75 | years",
      "m4400Myr": "456,764.86 | years",
      "genesis": "424,794.63 | years",
-     "p990Myr": "148,740.24 | years"
+     "p990Myr": "148,740.23 | years"
     }
    },
    "mercury#067 Axial Precession Period": {
@@ -5796,7 +5796,7 @@
      "m2460Myr": "0.731923 | AU",
      "m4400Myr": "0.706087 | AU",
      "genesis": "0.714664 | AU",
-     "p990Myr": "0.699551 | AU"
+     "p990Myr": "0.699430 | AU"
     }
    },
    "venus#025 Semi-latus rectum (p)": {
@@ -5868,7 +5868,7 @@
      "m2460Myr": "124,599.85 | km/h",
      "m4400Myr": "129,143.06 | km/h",
      "genesis": "127,620.35 | km/h",
-     "p990Myr": "130,283.52 | km/h"
+     "p990Myr": "130,305.37 | km/h"
     }
    },
    "venus#029 Radial velocity (vᵣ)": {
@@ -5886,7 +5886,7 @@
      "m2460Myr": "-946.90 | km/h",
      "m4400Myr": "-1,221.06 | km/h",
      "genesis": "-207.63 | km/h",
-     "p990Myr": "3,041.45 | km/h"
+     "p990Myr": "3,010.96 | km/h"
     }
    },
    "venus#030 Transverse velocity (vₜ)": {
@@ -5904,7 +5904,7 @@
      "m2460Myr": "124,596.38 | km/h",
      "m4400Myr": "129,137.38 | km/h",
      "genesis": "127,620.19 | km/h",
-     "p990Myr": "130,247.42 | km/h"
+     "p990Myr": "130,269.98 | km/h"
     }
    },
    "venus#031 Perihelion velocity (vₚ)": {
@@ -5976,7 +5976,7 @@
      "m2460Myr": "177,266.88 | km/h",
      "m4400Myr": "180,497.15 | km/h",
      "genesis": "179,410.96 | km/h",
-     "p990Myr": "181,292.92 | km/h"
+     "p990Myr": "181,308.62 | km/h"
     }
    },
    "venus#035 Circular velocity (v_circ)": {
@@ -5994,7 +5994,7 @@
      "m2460Myr": "125,346.61 | km/h",
      "m4400Myr": "127,630.76 | km/h",
      "genesis": "126,862.71 | km/h",
-     "p990Myr": "128,193.45 | km/h"
+     "p990Myr": "128,204.56 | km/h"
     }
    },
    "venus#036 Velocity ratio (v/v_circ)": {
@@ -6012,7 +6012,7 @@
      "m2460Myr": "0.9940 | ",
      "m4400Myr": "1.0118 | ",
      "genesis": "1.0060 | ",
-     "p990Myr": "1.0163 | "
+     "p990Myr": "1.0164 | "
     }
    },
    "venus#037 Specific Orbital Energy (ε)": {
@@ -6048,7 +6048,7 @@
      "m2460Myr": "3,788,731,769.56 | km²/s",
      "m4400Myr": "3,787,520,871.08 | km²/s",
      "genesis": "3,788,484,501.45 | km²/s",
-     "p990Myr": "3,786,636,334.62 | km²/s"
+     "p990Myr": "3,786,636,334.60 | km²/s"
     }
    },
    "venus#039 Area Sweep Rate (dA/dt)": {
@@ -6084,7 +6084,7 @@
      "m2460Myr": "148.27015192 | degrees (°)",
      "m4400Myr": "79.65484938 | degrees (°)",
      "genesis": "128.29061050 | degrees (°)",
-     "p990Myr": "218.67059206 | degrees (°)"
+     "p990Myr": "218.67058967 | degrees (°)"
     }
    },
    "venus#041 Argument of periapsis (ω)": {
@@ -6102,7 +6102,7 @@
      "m2460Myr": "292.69804847 | degrees (°)",
      "m4400Myr": "278.84896569 | degrees (°)",
      "genesis": "109.90604308 | degrees (°)",
-     "p990Myr": "144.81067365 | degrees (°)"
+     "p990Myr": "144.81066953 | degrees (°)"
     }
    },
    "venus#042 Longitude of ascending node (Ω)": {
@@ -6120,7 +6120,7 @@
      "m2460Myr": "215.57210344 | degrees (°)",
      "m4400Myr": "160.80588370 | degrees (°)",
      "genesis": "18.38456742 | degrees (°)",
-     "p990Myr": "73.85991841 | degrees (°)"
+     "p990Myr": "73.85992014 | degrees (°)"
     }
    },
    "venus#043 Longitude of descending node": {
@@ -6138,7 +6138,7 @@
      "m2460Myr": "35.57210344 | degrees (°)",
      "m4400Myr": "340.80588370 | degrees (°)",
      "genesis": "198.38456742 | degrees (°)",
-     "p990Myr": "253.85991841 | degrees (°)"
+     "p990Myr": "253.85992014 | degrees (°)"
     }
    },
    "venus#044 Ascending Node on Inv. Plane (Ω)": {
@@ -6210,7 +6210,7 @@
      "m2460Myr": "0.036397 | AU",
      "m4400Myr": "0.003394 | AU",
      "genesis": "0.013538 | AU",
-     "p990Myr": "-0.011586 | AU"
+     "p990Myr": "-0.011339 | AU"
     }
    },
    "venus#048 Position relative to Inv. Plane": {
@@ -6282,7 +6282,7 @@
      "m2460Myr": "213.04 | degrees (°)",
      "m4400Myr": "338.91 | degrees (°)",
      "genesis": "352.36 | degrees (°)",
-     "p990Myr": "34.03 | degrees (°)"
+     "p990Myr": "33.63 | degrees (°)"
     }
    },
    "venus#052 Eccentric Anomaly (E)": {
@@ -6300,7 +6300,7 @@
      "m2460Myr": "212.61 | degrees (°)",
      "m4400Myr": "338.37 | degrees (°)",
      "genesis": "352.27 | degrees (°)",
-     "p990Myr": "35.37 | degrees (°)"
+     "p990Myr": "34.96 | degrees (°)"
     }
    },
    "venus#053 True Anomaly (ν)": {
@@ -6318,7 +6318,7 @@
      "m2460Myr": "212.17 | degrees (°)",
      "m4400Myr": "337.82 | degrees (°)",
      "genesis": "352.17 | degrees (°)",
-     "p990Myr": "36.73 | degrees (°)"
+     "p990Myr": "36.30 | degrees (°)"
     }
    },
    "venus#054 Equation of the Center": {
@@ -6336,7 +6336,7 @@
      "m2460Myr": "-0.87 | degrees (°)",
      "m4400Myr": "-1.09 | degrees (°)",
      "genesis": "-0.19 | degrees (°)",
-     "p990Myr": "2.70 | degrees (°)"
+     "p990Myr": "2.67 | degrees (°)"
     }
    },
    "venus#055 Mean Longitude (L)": {
@@ -6354,7 +6354,7 @@
      "m2460Myr": "1.3133 | degrees (°)",
      "m4400Myr": "58.5677 | degrees (°)",
      "genesis": "120.6507 | degrees (°)",
-     "p990Myr": "252.7028 | degrees (°)"
+     "p990Myr": "252.3029 | degrees (°)"
     }
    },
    "venus#056 True Longitude (λ)": {
@@ -6372,7 +6372,7 @@
      "m2460Myr": "0.4451 | degrees (°)",
      "m4400Myr": "57.4779 | degrees (°)",
      "genesis": "120.4637 | degrees (°)",
-     "p990Myr": "255.3994 | degrees (°)"
+     "p990Myr": "254.9721 | degrees (°)"
     }
    },
    "venus#057 Argument of Latitude (u)": {
@@ -6390,7 +6390,7 @@
      "m2460Myr": "144.8730 | degrees (°)",
      "m4400Myr": "256.6720 | degrees (°)",
      "genesis": "102.0792 | degrees (°)",
-     "p990Myr": "181.5394 | degrees (°)"
+     "p990Myr": "181.1122 | degrees (°)"
     }
    },
    "venus#058 Flight Path Angle (γ)": {
@@ -6408,7 +6408,7 @@
      "m2460Myr": "-0.4354 | degrees (°)",
      "m4400Myr": "-0.5417 | degrees (°)",
      "genesis": "-0.0932 | degrees (°)",
-     "p990Myr": "1.3377 | degrees (°)"
+     "p990Myr": "1.3241 | degrees (°)"
     }
    },
    "venus#059 Heliocentric Latitude (β)": {
@@ -6426,7 +6426,7 @@
      "m2460Myr": "2.8504 | degrees (°)",
      "m4400Myr": "0.2754 | degrees (°)",
      "genesis": "1.0854 | degrees (°)",
-     "p990Myr": "-0.9490 | degrees (°)"
+     "p990Myr": "-0.9289 | degrees (°)"
     }
    },
    "venus#060 Phase Angle to Earth (α)": {
@@ -6444,7 +6444,7 @@
      "m2460Myr": "88.37 | degrees (°)",
      "m4400Myr": "107.22 | degrees (°)",
      "genesis": "162.88 | degrees (°)",
-     "p990Myr": "62.43 | degrees (°)"
+     "p990Myr": "62.21 | degrees (°)"
     }
    },
    "venus#061 True Anomaly Rate (dν/dt)": {
@@ -6462,7 +6462,7 @@
      "m2460Myr": "1.565296 | °/SI day",
      "m4400Myr": "1.682161 | °/SI day",
      "genesis": "1.642452 | °/SI day",
-     "p990Myr": "1.711175 | °/SI day"
+     "p990Myr": "1.711768 | °/SI day"
     }
    },
    "venus#062 Eccentric Anomaly Rate (dE/dt)": {
@@ -6480,7 +6480,7 @@
      "m2460Myr": "1.584047 | °/SI day",
      "m4400Myr": "1.642600 | °/SI day",
      "genesis": "1.622894 | °/SI day",
-     "p990Myr": "1.656276 | °/SI day"
+     "p990Myr": "1.656563 | °/SI day"
     }
    },
    "venus#063 Radius of Curvature (ρ)": {
@@ -6498,7 +6498,7 @@
      "m2460Myr": "106,880,185 | km",
      "m4400Myr": "110,674,578 | km",
      "genesis": "109,443,558 | km",
-     "p990Myr": "111,624,002 | km"
+     "p990Myr": "111,641,491 | km"
     }
    },
    "venus#064 Time since perihelion": {
@@ -6516,7 +6516,7 @@
      "m2460Myr": "132.91 | SI days",
      "m4400Myr": "211.37 | SI days",
      "genesis": "219.75 | SI days",
-     "p990Myr": "21.25 | SI days"
+     "p990Myr": "21.00 | SI days"
     }
    },
    "venus#065 Time to next perihelion": {
@@ -6534,7 +6534,7 @@
      "m2460Myr": "91.68 | SI days",
      "m4400Myr": "13.15 | SI days",
      "genesis": "4.76 | SI days",
-     "p990Myr": "203.50 | SI days"
+     "p990Myr": "203.75 | SI days"
     }
    },
    "venus#066 Perihelion Precession Duration against Ecliptic": {
@@ -6552,7 +6552,7 @@
      "m2460Myr": "197,205.19 | years",
      "m4400Myr": "117,408.00 | years",
      "genesis": "309,081.65 | years",
-     "p990Myr": "53,945.64 | years"
+     "p990Myr": "53,945.56 | years"
     }
    },
    "venus#067 Axial Precession Period (derived, of date)": {
@@ -7218,7 +7218,7 @@
      "m2460Myr": "1.382751 | AU",
      "m4400Myr": "1.641135 | AU",
      "genesis": "1.391500 | AU",
-     "p990Myr": "1.449207 | AU"
+     "p990Myr": "1.449394 | AU"
     }
    },
    "mars#027 Semi-latus rectum (p)": {
@@ -7290,7 +7290,7 @@
      "m2460Myr": "95,319.66 | km/h",
      "m4400Myr": "80,425.32 | km/h",
      "genesis": "94,778.15 | km/h",
-     "p990Myr": "91,216.34 | km/h"
+     "p990Myr": "91,205.09 | km/h"
     }
    },
    "mars#031 Radial velocity (vᵣ)": {
@@ -7308,7 +7308,7 @@
      "m2460Myr": "4,144.31 | km/h",
      "m4400Myr": "-113.70 | km/h",
      "genesis": "-1,577.80 | km/h",
-     "p990Myr": "-4,672.64 | km/h"
+     "p990Myr": "-4,682.73 | km/h"
     }
    },
    "mars#032 Transverse velocity (vₜ)": {
@@ -7326,7 +7326,7 @@
      "m2460Myr": "95,229.23 | km/h",
      "m4400Myr": "80,425.24 | km/h",
      "genesis": "94,765.05 | km/h",
-     "p990Myr": "91,097.03 | km/h"
+     "p990Myr": "91,085.26 | km/h"
     }
    },
    "mars#033 Perihelion velocity (vₚ)": {
@@ -7398,7 +7398,7 @@
      "m2460Myr": "128,969.88 | km/h",
      "m4400Myr": "118,393.35 | km/h",
      "genesis": "128,575.56 | km/h",
-     "p990Myr": "125,957.89 | km/h"
+     "p990Myr": "125,949.75 | km/h"
     }
    },
    "mars#037 Circular velocity (v_circ)": {
@@ -7416,7 +7416,7 @@
      "m2460Myr": "91,195.48 | km/h",
      "m4400Myr": "83,716.74 | km/h",
      "genesis": "90,916.65 | km/h",
-     "p990Myr": "89,065.68 | km/h"
+     "p990Myr": "89,059.92 | km/h"
     }
    },
    "mars#038 Velocity ratio (v/v_circ)": {
@@ -7470,7 +7470,7 @@
      "m2460Myr": "5,470,653,906.51 | km²/s",
      "m4400Myr": "5,482,540,340.64 | km²/s",
      "genesis": "5,477,410,780.60 | km²/s",
-     "p990Myr": "5,486,498,761.89 | km²/s"
+     "p990Myr": "5,486,498,762.03 | km²/s"
     }
    },
    "mars#041 Area Sweep Rate (dA/dt)": {
@@ -7506,7 +7506,7 @@
      "m2460Myr": "325.01745301 | degrees (°)",
      "m4400Myr": "25.13799975 | degrees (°)",
      "genesis": "217.50143269 | degrees (°)",
-     "p990Myr": "70.35321694 | degrees (°)"
+     "p990Myr": "70.35321216 | degrees (°)"
     }
    },
    "mars#043 Argument of periapsis (ω)": {
@@ -7524,7 +7524,7 @@
      "m2460Myr": "256.72194910 | degrees (°)",
      "m4400Myr": "317.09636791 | degrees (°)",
      "genesis": "214.05164738 | degrees (°)",
-     "p990Myr": "280.43961957 | degrees (°)"
+     "p990Myr": "280.43961221 | degrees (°)"
     }
    },
    "mars#044 Longitude of ascending node (Ω)": {
@@ -7542,7 +7542,7 @@
      "m2460Myr": "68.29550391 | degrees (°)",
      "m4400Myr": "68.04163185 | degrees (°)",
      "genesis": "3.44978531 | degrees (°)",
-     "p990Myr": "149.91359737 | degrees (°)"
+     "p990Myr": "149.91359996 | degrees (°)"
     }
    },
    "mars#045 Longitude of descending node": {
@@ -7560,7 +7560,7 @@
      "m2460Myr": "248.29550391 | degrees (°)",
      "m4400Myr": "248.04163185 | degrees (°)",
      "genesis": "183.44978531 | degrees (°)",
-     "p990Myr": "329.91359737 | degrees (°)"
+     "p990Myr": "329.91359996 | degrees (°)"
     }
    },
    "mars#046 Ascending Node on Inv. Plane (Ω)": {
@@ -7632,7 +7632,7 @@
      "m2460Myr": "-0.152323 | AU",
      "m4400Myr": "0.041705 | AU",
      "genesis": "-0.080403 | AU",
-     "p990Myr": "-0.085793 | AU"
+     "p990Myr": "-0.085543 | AU"
     }
    },
    "mars#050 Position relative to Inv. Plane": {
@@ -7704,7 +7704,7 @@
      "m2460Myr": "22.60 | degrees (°)",
      "m4400Myr": "181.13 | degrees (°)",
      "genesis": "350.13 | degrees (°)",
-     "p990Myr": "316.62 | degrees (°)"
+     "p990Myr": "316.49 | degrees (°)"
     }
    },
    "mars#054 Eccentric Anomaly (E)": {
@@ -7722,7 +7722,7 @@
      "m2460Myr": "25.08 | degrees (°)",
      "m4400Myr": "181.05 | degrees (°)",
      "genesis": "349.18 | degrees (°)",
-     "p990Myr": "313.69 | degrees (°)"
+     "p990Myr": "313.56 | degrees (°)"
     }
    },
    "mars#055 True Anomaly (ν)": {
@@ -7740,7 +7740,7 @@
      "m2460Myr": "27.69 | degrees (°)",
      "m4400Myr": "180.97 | degrees (°)",
      "genesis": "348.18 | degrees (°)",
-     "p990Myr": "310.68 | degrees (°)"
+     "p990Myr": "310.54 | degrees (°)"
     }
    },
    "mars#056 Equation of the Center": {
@@ -7758,7 +7758,7 @@
      "m2460Myr": "5.09 | degrees (°)",
      "m4400Myr": "-0.16 | degrees (°)",
      "genesis": "-1.95 | degrees (°)",
-     "p990Myr": "-5.94 | degrees (°)"
+     "p990Myr": "-5.95 | degrees (°)"
     }
    },
    "mars#057 Mean Longitude (L)": {
@@ -7776,7 +7776,7 @@
      "m2460Myr": "347.6201 | degrees (°)",
      "m4400Myr": "206.2663 | degrees (°)",
      "genesis": "207.6287 | degrees (°)",
-     "p990Myr": "26.9777 | degrees (°)"
+     "p990Myr": "26.8469 | degrees (°)"
     }
    },
    "mars#058 True Longitude (λ)": {
@@ -7794,7 +7794,7 @@
      "m2460Myr": "352.7079 | degrees (°)",
      "m4400Myr": "206.1077 | degrees (°)",
      "genesis": "205.6832 | degrees (°)",
-     "p990Myr": "21.0381 | degrees (°)"
+     "p990Myr": "20.8939 | degrees (°)"
     }
    },
    "mars#059 Argument of Latitude (u)": {
@@ -7812,7 +7812,7 @@
      "m2460Myr": "284.4124 | degrees (°)",
      "m4400Myr": "138.0661 | degrees (°)",
      "genesis": "202.2334 | degrees (°)",
-     "p990Myr": "231.1245 | degrees (°)"
+     "p990Myr": "230.9803 | degrees (°)"
     }
    },
    "mars#060 Flight Path Angle (γ)": {
@@ -7830,7 +7830,7 @@
      "m2460Myr": "2.4919 | degrees (°)",
      "m4400Myr": "-0.0810 | degrees (°)",
      "genesis": "-0.9539 | degrees (°)",
-     "p990Myr": "-2.9363 | degrees (°)"
+     "p990Myr": "-2.9430 | degrees (°)"
     }
    },
    "mars#061 Heliocentric Latitude (β)": {
@@ -7848,7 +7848,7 @@
      "m2460Myr": "-6.3245 | degrees (°)",
      "m4400Myr": "1.4562 | degrees (°)",
      "genesis": "-3.3125 | degrees (°)",
-     "p990Myr": "-3.3939 | degrees (°)"
+     "p990Myr": "-3.3836 | degrees (°)"
     }
    },
    "mars#062 Phase Angle to Earth (α)": {
@@ -7866,7 +7866,7 @@
      "m2460Myr": "96.11 | degrees (°)",
      "m4400Myr": "104.15 | degrees (°)",
      "genesis": "111.90 | degrees (°)",
-     "p990Myr": "63.21 | degrees (°)"
+     "p990Myr": "63.71 | degrees (°)"
     }
    },
    "mars#063 True Anomaly Rate (dν/dt)": {
@@ -7884,7 +7884,7 @@
      "m2460Myr": "0.633253 | °/SI day",
      "m4400Myr": "0.450732 | °/SI day",
      "genesis": "0.626378 | °/SI day",
-     "p990Myr": "0.577723 | °/SI day"
+     "p990Myr": "0.577573 | °/SI day"
     }
    },
    "mars#064 Eccentric Anomaly Rate (dE/dt)": {
@@ -7902,7 +7902,7 @@
      "m2460Myr": "0.577704 | °/SI day",
      "m4400Myr": "0.486926 | °/SI day",
      "genesis": "0.574284 | °/SI day",
-     "p990Myr": "0.550864 | °/SI day"
+     "p990Myr": "0.550792 | °/SI day"
     }
    },
    "mars#065 Radius of Curvature (ρ)": {
@@ -7920,7 +7920,7 @@
      "m2460Myr": "246,600,993 | km",
      "m4400Myr": "209,032,303 | km",
      "genesis": "245,713,455 | km",
-     "p990Myr": "238,218,739 | km"
+     "p990Myr": "238,192,252 | km"
     }
    },
    "mars#066 Time since perihelion": {
@@ -7938,7 +7938,7 @@
      "m2460Myr": "43.11 | SI days",
      "m4400Myr": "345.36 | SI days",
      "genesis": "667.59 | SI days",
-     "p990Myr": "604.32 | SI days"
+     "p990Myr": "604.07 | SI days"
     }
    },
    "mars#067 Time to next perihelion": {
@@ -7956,7 +7956,7 @@
      "m2460Myr": "643.55 | SI days",
      "m4400Myr": "341.06 | SI days",
      "genesis": "18.82 | SI days",
-     "p990Myr": "82.79 | SI days"
+     "p990Myr": "83.04 | SI days"
     }
    },
    "mars#068 Perihelion Precession Duration against Ecliptic": {
@@ -7974,7 +7974,7 @@
      "m2460Myr": "174,277.39 | years",
      "m4400Myr": "121,576.99 | years",
      "genesis": "-1,353,292.59 | years",
-     "p990Myr": "-96,032.60 | years"
+     "p990Myr": "-96,032.14 | years"
     }
    },
    "mars#069 Axial Precession Period (derived, of date)": {
@@ -8586,7 +8586,7 @@
      "m2460Myr": "778,121,817.78 | km",
      "m4400Myr": "777,813,769.55 | km",
      "genesis": "778,121,839.95 | km",
-     "p990Myr": "778,280,502.01 | km"
+     "p990Myr": "778,280,580.54 | km"
     }
    },
    "jupiter#023 Semi-minor axis (b)": {
@@ -8622,7 +8622,7 @@
      "m2460Myr": "4.906402 | AU",
      "m4400Myr": "4.896260 | AU",
      "genesis": "4.995218 | AU",
-     "p990Myr": "4.911886 | AU"
+     "p990Myr": "4.911887 | AU"
     }
    },
    "jupiter#025 Aphelion distance (Q)": {
@@ -8640,7 +8640,7 @@
      "m2460Myr": "5.498824 | AU",
      "m4400Myr": "5.506722 | AU",
      "genesis": "5.411915 | AU",
-     "p990Myr": "5.492123 | AU"
+     "p990Myr": "5.492124 | AU"
     }
    },
    "jupiter#026 Current distance from Sun (r)": {
@@ -8658,7 +8658,7 @@
      "m2460Myr": "5.209295 | AU",
      "m4400Myr": "5.455693 | AU",
      "genesis": "5.411549 | AU",
-     "p990Myr": "5.304480 | AU"
+     "p990Myr": "5.304577 | AU"
     }
    },
    "jupiter#027 Semi-latus rectum (p)": {
@@ -8730,7 +8730,7 @@
      "m2460Myr": "46,954.44 | km/h",
      "m4400Myr": "44,779.49 | km/h",
      "genesis": "45,171.74 | km/h",
-     "p990Myr": "46,092.89 | km/h"
+     "p990Myr": "46,092.03 | km/h"
     }
    },
    "jupiter#031 Radial velocity (vᵣ)": {
@@ -8748,7 +8748,7 @@
      "m2460Myr": "-2,672.68 | km/h",
      "m4400Myr": "1,456.27 | km/h",
      "genesis": "107.24 | km/h",
-     "p990Myr": "-2,405.46 | km/h"
+     "p990Myr": "-2,405.09 | km/h"
     }
    },
    "jupiter#032 Transverse velocity (vₜ)": {
@@ -8766,7 +8766,7 @@
      "m2460Myr": "46,878.41 | km/h",
      "m4400Myr": "44,755.79 | km/h",
      "genesis": "45,171.61 | km/h",
-     "p990Myr": "46,030.23 | km/h"
+     "p990Myr": "46,029.40 | km/h"
     }
    },
    "jupiter#033 Perihelion velocity (vₚ)": {
@@ -8784,7 +8784,7 @@
      "m2460Myr": "49,772.32 | km/h",
      "m4400Myr": "49,869.48 | km/h",
      "genesis": "48,936.49 | km/h",
-     "p990Myr": "49,709.14 | km/h"
+     "p990Myr": "49,709.13 | km/h"
     }
    },
    "jupiter#034 Aphelion velocity (vₐ)": {
@@ -8838,7 +8838,7 @@
      "m2460Myr": "66,446.30 | km/h",
      "m4400Myr": "64,934.34 | km/h",
      "genesis": "65,198.75 | km/h",
-     "p990Myr": "65,836.87 | km/h"
+     "p990Myr": "65,836.27 | km/h"
     }
    },
    "jupiter#037 Circular velocity (v_circ)": {
@@ -8856,7 +8856,7 @@
      "m2460Myr": "46,984.63 | km/h",
      "m4400Myr": "45,915.51 | km/h",
      "genesis": "46,102.48 | km/h",
-     "p990Myr": "46,553.70 | km/h"
+     "p990Myr": "46,553.27 | km/h"
     }
    },
    "jupiter#038 Velocity ratio (v/v_circ)": {
@@ -8910,7 +8910,7 @@
      "m2460Myr": "10,145,525,582.10 | km²/s",
      "m4400Myr": "10,142,489,710.31 | km²/s",
      "genesis": "10,153,860,696.40 | km²/s",
-     "p990Myr": "10,147,228,036.36 | km²/s"
+     "p990Myr": "10,147,228,547.93 | km²/s"
     }
    },
    "jupiter#041 Area Sweep Rate (dA/dt)": {
@@ -8928,7 +8928,7 @@
      "m2460Myr": "5,072,762,791 | km²/s",
      "m4400Myr": "5,071,244,855 | km²/s",
      "genesis": "5,076,930,348 | km²/s",
-     "p990Myr": "5,073,614,018 | km²/s"
+     "p990Myr": "5,073,614,274 | km²/s"
     }
    },
    "jupiter#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -8946,7 +8946,7 @@
      "m2460Myr": "8.63905535 | degrees (°)",
      "m4400Myr": "106.65037465 | degrees (°)",
      "genesis": "167.91274047 | degrees (°)",
-     "p990Myr": "212.46461520 | degrees (°)"
+     "p990Myr": "212.46461338 | degrees (°)"
     }
    },
    "jupiter#043 Argument of periapsis (ω)": {
@@ -8964,7 +8964,7 @@
      "m2460Myr": "260.40193351 | degrees (°)",
      "m4400Myr": "348.54774429 | degrees (°)",
      "genesis": "47.06171612 | degrees (°)",
-     "p990Myr": "94.29474495 | degrees (°)"
+     "p990Myr": "94.29474236 | degrees (°)"
     }
    },
    "jupiter#044 Longitude of ascending node (Ω)": {
@@ -8982,7 +8982,7 @@
      "m2460Myr": "108.23712185 | degrees (°)",
      "m4400Myr": "118.10263035 | degrees (°)",
      "genesis": "120.85102435 | degrees (°)",
-     "p990Myr": "118.16987025 | degrees (°)"
+     "p990Myr": "118.16987103 | degrees (°)"
     }
    },
    "jupiter#045 Longitude of descending node": {
@@ -9000,7 +9000,7 @@
      "m2460Myr": "288.23712185 | degrees (°)",
      "m4400Myr": "298.10263035 | degrees (°)",
      "genesis": "300.85102435 | degrees (°)",
-     "p990Myr": "298.16987025 | degrees (°)"
+     "p990Myr": "298.16987103 | degrees (°)"
     }
    },
    "jupiter#046 Ascending Node on Inv. Plane (Ω)": {
@@ -9072,7 +9072,7 @@
      "m2460Myr": "0.008616 | AU",
      "m4400Myr": "0.032805 | AU",
      "genesis": "0.045273 | AU",
-     "p990Myr": "-0.034023 | AU"
+     "p990Myr": "-0.034029 | AU"
     }
    },
    "jupiter#050 Position relative to Inv. Plane": {
@@ -9144,7 +9144,7 @@
      "m2460Myr": "271.97 | degrees (°)",
      "m4400Myr": "144.53 | degrees (°)",
      "genesis": "176.47 | degrees (°)",
-     "p990Myr": "252.31 | degrees (°)"
+     "p990Myr": "252.29 | degrees (°)"
     }
    },
    "jupiter#054 Eccentric Anomaly (E)": {
@@ -9162,7 +9162,7 @@
      "m2460Myr": "268.71 | degrees (°)",
      "m4400Myr": "146.39 | degrees (°)",
      "genesis": "176.60 | degrees (°)",
-     "p990Myr": "249.32 | degrees (°)"
+     "p990Myr": "249.30 | degrees (°)"
     }
    },
    "jupiter#055 True Anomaly (ν)": {
@@ -9180,7 +9180,7 @@
      "m2460Myr": "265.45 | degrees (°)",
      "m4400Myr": "148.21 | degrees (°)",
      "genesis": "176.74 | degrees (°)",
-     "p990Myr": "246.36 | degrees (°)"
+     "p990Myr": "246.34 | degrees (°)"
     }
    },
    "jupiter#056 Equation of the Center": {
@@ -9216,7 +9216,7 @@
      "m2460Myr": "280.6098 | degrees (°)",
      "m4400Myr": "251.1795 | degrees (°)",
      "genesis": "344.3804 | degrees (°)",
-     "p990Myr": "104.7737 | degrees (°)"
+     "p990Myr": "104.7529 | degrees (°)"
     }
    },
    "jupiter#058 True Longitude (λ)": {
@@ -9234,7 +9234,7 @@
      "m2460Myr": "274.0875 | degrees (°)",
      "m4400Myr": "254.8586 | degrees (°)",
      "genesis": "344.6496 | degrees (°)",
-     "p990Myr": "98.8222 | degrees (°)"
+     "p990Myr": "98.8022 | degrees (°)"
     }
    },
    "jupiter#059 Argument of Latitude (u)": {
@@ -9252,7 +9252,7 @@
      "m2460Myr": "165.8504 | degrees (°)",
      "m4400Myr": "136.7560 | degrees (°)",
      "genesis": "223.7986 | degrees (°)",
-     "p990Myr": "340.6523 | degrees (°)"
+     "p990Myr": "340.6324 | degrees (°)"
     }
    },
    "jupiter#060 Flight Path Angle (γ)": {
@@ -9270,7 +9270,7 @@
      "m2460Myr": "-3.2631 | degrees (°)",
      "m4400Myr": "1.8636 | degrees (°)",
      "genesis": "0.1360 | degrees (°)",
-     "p990Myr": "-2.9915 | degrees (°)"
+     "p990Myr": "-2.9911 | degrees (°)"
     }
    },
    "jupiter#061 Heliocentric Latitude (β)": {
@@ -9288,7 +9288,7 @@
      "m2460Myr": "0.0948 | degrees (°)",
      "m4400Myr": "0.3445 | degrees (°)",
      "genesis": "0.4793 | degrees (°)",
-     "p990Myr": "-0.3675 | degrees (°)"
+     "p990Myr": "-0.3676 | degrees (°)"
     }
    },
    "jupiter#062 Phase Angle to Earth (α)": {
@@ -9306,7 +9306,7 @@
      "m2460Myr": "174.73 | degrees (°)",
      "m4400Myr": "55.40 | degrees (°)",
      "genesis": "27.07 | degrees (°)",
-     "p990Myr": "140.99 | degrees (°)"
+     "p990Myr": "141.62 | degrees (°)"
     }
    },
    "jupiter#063 True Anomaly Rate (dν/dt)": {
@@ -9324,7 +9324,7 @@
      "m2460Myr": "0.082782 | °/SI day",
      "m4400Myr": "0.075460 | °/SI day",
      "genesis": "0.076828 | °/SI day",
-     "p990Myr": "0.079773 | °/SI day"
+     "p990Myr": "0.079770 | °/SI day"
     }
    },
    "jupiter#064 Eccentric Anomaly Rate (dE/dt)": {
@@ -9342,7 +9342,7 @@
      "m2460Myr": "0.083022 | °/SI day",
      "m4400Myr": "0.079284 | °/SI day",
      "genesis": "0.079963 | °/SI day",
-     "p990Myr": "0.081471 | °/SI day"
+     "p990Myr": "0.081469 | °/SI day"
     }
    },
    "jupiter#065 Radius of Curvature (ρ)": {
@@ -9360,7 +9360,7 @@
      "m2460Myr": "776,109,465 | km",
      "m4400Myr": "738,037,217 | km",
      "genesis": "745,925,814 | km",
-     "p990Myr": "761,947,717 | km"
+     "p990Myr": "761,933,035 | km"
     }
    },
    "jupiter#066 Time since perihelion": {
@@ -9378,7 +9378,7 @@
      "m2460Myr": "3,271.68 | SI days",
      "m4400Myr": "1,737.99 | SI days",
      "genesis": "2,122.04 | SI days",
-     "p990Myr": "3,037.10 | SI days"
+     "p990Myr": "3,036.85 | SI days"
     }
    },
    "jupiter#067 Time to next perihelion": {
@@ -9396,7 +9396,7 @@
      "m2460Myr": "1,058.95 | SI days",
      "m4400Myr": "2,591.08 | SI days",
      "genesis": "2,207.00 | SI days",
-     "p990Myr": "1,296.30 | SI days"
+     "p990Myr": "1,296.55 | SI days"
     }
    },
    "jupiter#068 Perihelion Precession Duration against Ecliptic": {
@@ -9414,7 +9414,7 @@
      "m2460Myr": "-958,572.33 | years",
      "m4400Myr": "229,294.66 | years",
      "genesis": "358,334.91 | years",
-     "p990Myr": "178,711.41 | years"
+     "p990Myr": "178,708.66 | years"
     }
    },
    "jupiter#069 Axial Precession Period (derived, of date)": {
@@ -9990,7 +9990,7 @@
      "m2460Myr": "9.548872 | AU",
      "m4400Myr": "9.582633 | AU",
      "genesis": "9.538465 | AU",
-     "p990Myr": "9.552658 | AU"
+     "p990Myr": "9.552650 | AU"
     }
    },
    "saturn#022 Semi-major axis (km)": {
@@ -10008,7 +10008,7 @@
      "m2460Myr": "1,428,164,278.38 | km",
      "m4400Myr": "1,432,955,264.41 | km",
      "genesis": "1,426,346,348.64 | km",
-     "p990Myr": "1,429,188,904.44 | km"
+     "p990Myr": "1,429,187,729.99 | km"
     }
    },
    "saturn#023 Semi-minor axis (b)": {
@@ -10026,7 +10026,7 @@
      "m2460Myr": "9.546479 | AU",
      "m4400Myr": "9.579683 | AU",
      "genesis": "9.514665 | AU",
-     "p990Myr": "9.547368 | AU"
+     "p990Myr": "9.547360 | AU"
     }
    },
    "saturn#024 Perihelion distance (q)": {
@@ -10044,7 +10044,7 @@
      "m2460Myr": "9.335106 | AU",
      "m4400Myr": "9.344868 | AU",
      "genesis": "8.865070 | AU",
-     "p990Myr": "9.234782 | AU"
+     "p990Myr": "9.234774 | AU"
     }
    },
    "saturn#025 Aphelion distance (Q)": {
@@ -10062,7 +10062,7 @@
      "m2460Myr": "9.762638 | AU",
      "m4400Myr": "9.820398 | AU",
      "genesis": "10.211860 | AU",
-     "p990Myr": "9.870535 | AU"
+     "p990Myr": "9.870527 | AU"
     }
    },
    "saturn#026 Current distance from Sun (r)": {
@@ -10080,7 +10080,7 @@
      "m2460Myr": "9.632348 | AU",
      "m4400Myr": "9.529187 | AU",
      "genesis": "10.177695 | AU",
-     "p990Myr": "9.596333 | AU"
+     "p990Myr": "9.596371 | AU"
     }
    },
    "saturn#027 Semi-latus rectum (p)": {
@@ -10098,7 +10098,7 @@
      "m2460Myr": "9.544087 | AU",
      "m4400Myr": "9.576734 | AU",
      "genesis": "9.490925 | AU",
-     "p990Myr": "9.542080 | AU"
+     "p990Myr": "9.542073 | AU"
     }
    },
    "saturn#028 Focal distance (c)": {
@@ -10134,7 +10134,7 @@
      "m2460Myr": "34,767.69 | km/h",
      "m4400Myr": "34,896.91 | km/h",
      "genesis": "34,736.16 | km/h",
-     "p990Myr": "34,770.18 | km/h"
+     "p990Myr": "34,770.15 | km/h"
     }
    },
    "saturn#030 Current orbital velocity": {
@@ -10152,7 +10152,7 @@
      "m2460Myr": "34,401.12 | km/h",
      "m4400Myr": "34,838.88 | km/h",
      "genesis": "32,471.13 | km/h",
-     "p990Myr": "34,532.49 | km/h"
+     "p990Myr": "34,532.34 | km/h"
     }
    },
    "saturn#031 Radial velocity (vᵣ)": {
@@ -10170,7 +10170,7 @@
      "m2460Myr": "709.00 | km/h",
      "m4400Myr": "842.32 | km/h",
      "genesis": "-722.54 | km/h",
-     "p990Myr": "-1,138.23 | km/h"
+     "p990Myr": "-1,138.20 | km/h"
     }
    },
    "saturn#032 Transverse velocity (vₜ)": {
@@ -10188,7 +10188,7 @@
      "m2460Myr": "34,393.80 | km/h",
      "m4400Myr": "34,828.69 | km/h",
      "genesis": "32,463.10 | km/h",
-     "p990Myr": "34,513.76 | km/h"
+     "p990Myr": "34,513.61 | km/h"
     }
    },
    "saturn#033 Perihelion velocity (vₚ)": {
@@ -10206,7 +10206,7 @@
      "m2460Myr": "35,488.95 | km/h",
      "m4400Myr": "35,515.66 | km/h",
      "genesis": "37,269.81 | km/h",
-     "p990Myr": "35,864.97 | km/h"
+     "p990Myr": "35,864.99 | km/h"
     }
    },
    "saturn#034 Aphelion velocity (vₐ)": {
@@ -10224,7 +10224,7 @@
      "m2460Myr": "33,934.80 | km/h",
      "m4400Myr": "33,795.90 | km/h",
      "genesis": "32,354.48 | km/h",
-     "p990Myr": "33,554.94 | km/h"
+     "p990Myr": "33,554.95 | km/h"
     }
    },
    "saturn#035 Velocity ratio (vₚ/vₐ)": {
@@ -10260,7 +10260,7 @@
      "m2460Myr": "48,864.58 | km/h",
      "m4400Myr": "49,132.80 | km/h",
      "genesis": "47,541.77 | km/h",
-     "p990Myr": "48,948.34 | km/h"
+     "p990Myr": "48,948.24 | km/h"
     }
    },
    "saturn#037 Circular velocity (v_circ)": {
@@ -10278,7 +10278,7 @@
      "m2460Myr": "34,552.48 | km/h",
      "m4400Myr": "34,742.13 | km/h",
      "genesis": "33,617.11 | km/h",
-     "p990Myr": "34,611.70 | km/h"
+     "p990Myr": "34,611.63 | km/h"
     }
    },
    "saturn#038 Velocity ratio (v/v_circ)": {
@@ -10332,7 +10332,7 @@
      "m2460Myr": "13,763,726,446.23 | km²/s",
      "m4400Myr": "13,786,003,752.96 | km²/s",
      "genesis": "13,724,082,482.92 | km²/s",
-     "p990Myr": "13,764,487,233.26 | km²/s"
+     "p990Myr": "13,764,481,578.79 | km²/s"
     }
    },
    "saturn#041 Area Sweep Rate (dA/dt)": {
@@ -10350,7 +10350,7 @@
      "m2460Myr": "6,881,863,223 | km²/s",
      "m4400Myr": "6,893,001,876 | km²/s",
      "genesis": "6,862,041,241 | km²/s",
-     "p990Myr": "6,882,243,617 | km²/s"
+     "p990Myr": "6,882,240,789 | km²/s"
     }
    },
    "saturn#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -10368,7 +10368,7 @@
      "m2460Myr": "252.38012309 | degrees (°)",
      "m4400Myr": "216.64748021 | degrees (°)",
      "genesis": "225.40594711 | degrees (°)",
-     "p990Myr": "108.56635032 | degrees (°)"
+     "p990Myr": "108.56634485 | degrees (°)"
     }
    },
    "saturn#043 Argument of periapsis (ω)": {
@@ -10386,7 +10386,7 @@
      "m2460Myr": "137.08841425 | degrees (°)",
      "m4400Myr": "144.16129779 | degrees (°)",
      "genesis": "129.04407627 | degrees (°)",
-     "p990Myr": "34.08464172 | degrees (°)"
+     "p990Myr": "34.08463662 | degrees (°)"
     }
    },
    "saturn#044 Longitude of ascending node (Ω)": {
@@ -10404,7 +10404,7 @@
      "m2460Myr": "115.29170884 | degrees (°)",
      "m4400Myr": "72.48618242 | degrees (°)",
      "genesis": "96.36187084 | degrees (°)",
-     "p990Myr": "74.48170860 | degrees (°)"
+     "p990Myr": "74.48170823 | degrees (°)"
     }
    },
    "saturn#045 Longitude of descending node": {
@@ -10422,7 +10422,7 @@
      "m2460Myr": "295.29170884 | degrees (°)",
      "m4400Myr": "252.48618242 | degrees (°)",
      "genesis": "276.36187084 | degrees (°)",
-     "p990Myr": "254.48170860 | degrees (°)"
+     "p990Myr": "254.48170823 | degrees (°)"
     }
    },
    "saturn#046 Ascending Node on Inv. Plane (Ω)": {
@@ -10494,7 +10494,7 @@
      "m2460Myr": "0.153783 | AU",
      "m4400Myr": "-0.129701 | AU",
      "genesis": "-0.027484 | AU",
-     "p990Myr": "0.077220 | AU"
+     "p990Myr": "0.077203 | AU"
     }
    },
    "saturn#050 Position relative to Inv. Plane": {
@@ -10566,7 +10566,7 @@
      "m2460Myr": "111.81 | degrees (°)",
      "m4400Myr": "75.63 | degrees (°)",
      "genesis": "199.60 | degrees (°)",
-     "p990Myr": "263.99 | degrees (°)"
+     "p990Myr": "263.98 | degrees (°)"
     }
    },
    "saturn#054 Eccentric Anomaly (E)": {
@@ -10602,7 +10602,7 @@
      "m2460Myr": "114.16 | degrees (°)",
      "m4400Myr": "78.40 | degrees (°)",
      "genesis": "197.10 | degrees (°)",
-     "p990Myr": "260.22 | degrees (°)"
+     "p990Myr": "260.21 | degrees (°)"
     }
    },
    "saturn#056 Equation of the Center": {
@@ -10638,7 +10638,7 @@
      "m2460Myr": "4.1860 | degrees (°)",
      "m4400Myr": "292.2725 | degrees (°)",
      "genesis": "65.0077 | degrees (°)",
-     "p990Myr": "12.5595 | degrees (°)"
+     "p990Myr": "12.5511 | degrees (°)"
     }
    },
    "saturn#058 True Longitude (λ)": {
@@ -10656,7 +10656,7 @@
      "m2460Myr": "6.5426 | degrees (°)",
      "m4400Myr": "295.0470 | degrees (°)",
      "genesis": "62.5033 | degrees (°)",
-     "p990Myr": "8.7864 | degrees (°)"
+     "p990Myr": "8.7781 | degrees (°)"
     }
    },
    "saturn#059 Argument of Latitude (u)": {
@@ -10674,7 +10674,7 @@
      "m2460Myr": "251.2508 | degrees (°)",
      "m4400Myr": "222.5608 | degrees (°)",
      "genesis": "326.1414 | degrees (°)",
-     "p990Myr": "294.3047 | degrees (°)"
+     "p990Myr": "294.2964 | degrees (°)"
     }
    },
    "saturn#060 Flight Path Angle (γ)": {
@@ -10692,7 +10692,7 @@
      "m2460Myr": "1.1809 | degrees (°)",
      "m4400Myr": "1.3854 | degrees (°)",
      "genesis": "-1.2750 | degrees (°)",
-     "p990Myr": "-1.8889 | degrees (°)"
+     "p990Myr": "-1.8888 | degrees (°)"
     }
    },
    "saturn#061 Heliocentric Latitude (β)": {
@@ -10710,7 +10710,7 @@
      "m2460Myr": "0.9148 | degrees (°)",
      "m4400Myr": "-0.7799 | degrees (°)",
      "genesis": "-0.1547 | degrees (°)",
-     "p990Myr": "0.4611 | degrees (°)"
+     "p990Myr": "0.4610 | degrees (°)"
     }
    },
    "saturn#062 Phase Angle to Earth (α)": {
@@ -10728,7 +10728,7 @@
      "m2460Myr": "82.27 | degrees (°)",
      "m4400Myr": "15.22 | degrees (°)",
      "genesis": "104.92 | degrees (°)",
-     "p990Myr": "50.95 | degrees (°)"
+     "p990Myr": "51.60 | degrees (°)"
     }
    },
    "saturn#063 True Anomaly Rate (dν/dt)": {
@@ -10782,7 +10782,7 @@
      "m2460Myr": "1,420,182,564 | km",
      "m4400Myr": "1,440,388,581 | km",
      "genesis": "1,330,501,353 | km",
-     "p990Myr": "1,426,223,395 | km"
+     "p990Myr": "1,426,216,519 | km"
     }
    },
    "saturn#066 Time since perihelion": {
@@ -10800,7 +10800,7 @@
      "m2460Myr": "3,339.90 | SI days",
      "m4400Myr": "2,258.28 | SI days",
      "genesis": "5,960.37 | SI days",
-     "p990Myr": "7,891.17 | SI days"
+     "p990Myr": "7,890.92 | SI days"
     }
    },
    "saturn#067 Time to next perihelion": {
@@ -10818,7 +10818,7 @@
      "m2460Myr": "7,414.13 | SI days",
      "m4400Myr": "8,491.87 | SI days",
      "genesis": "4,789.71 | SI days",
-     "p990Myr": "2,869.80 | SI days"
+     "p990Myr": "2,870.05 | SI days"
     }
    },
    "saturn#068 Perihelion Precession Duration against Ecliptic": {
@@ -10836,7 +10836,7 @@
      "m2460Myr": "95,972.68 | years",
      "m4400Myr": "72,163.02 | years",
      "genesis": "110,466.29 | years",
-     "p990Myr": "47,299.21 | years"
+     "p990Myr": "47,299.19 | years"
     }
    },
    "saturn#069 Axial Precession Period (derived, of date)": {
@@ -10998,7 +10998,7 @@
      "m2460Myr": "3,196.3 | ″/100yr",
      "m4400Myr": "440.0 | ″/100yr",
      "genesis": "890.0 | ″/100yr",
-     "p990Myr": "8,427.3 | ″/100yr"
+     "p990Myr": "8,425.5 | ″/100yr"
     }
    },
    "saturn#078 └ Perihelion rate of date (secular tier, ±1,000 yr)": {
@@ -11358,7 +11358,7 @@
      "m2460Myr": "43,593.736165 | solar days of date",
      "m4400Myr": "88,502.449406 | solar days of date",
      "genesis": "129,862.587355 | solar days of date",
-     "p990Myr": "23,528.670675 | solar days of date"
+     "p990Myr": "23,528.670674 | solar days of date"
     }
    },
    "uranus#019 Length of Day": {
@@ -11412,7 +11412,7 @@
      "m2460Myr": "19.161219 | AU",
      "m4400Myr": "19.206934 | AU",
      "genesis": "19.161800 | AU",
-     "p990Myr": "19.129182 | AU"
+     "p990Myr": "19.129170 | AU"
     }
    },
    "uranus#022 Semi-major axis (km)": {
@@ -11430,7 +11430,7 @@
      "m2460Myr": "2,865,822,052.13 | km",
      "m4400Myr": "2,872,141,366.89 | km",
      "genesis": "2,865,383,883.88 | km",
-     "p990Myr": "2,861,948,436.52 | km"
+     "p990Myr": "2,861,946,600.78 | km"
     }
    },
    "uranus#023 Semi-minor axis (b)": {
@@ -11448,7 +11448,7 @@
      "m2460Myr": "19.124889 | AU",
      "m4400Myr": "19.191313 | AU",
      "genesis": "19.159855 | AU",
-     "p990Myr": "19.112927 | AU"
+     "p990Myr": "19.112915 | AU"
     }
    },
    "uranus#024 Perihelion distance (q)": {
@@ -11466,7 +11466,7 @@
      "m2460Myr": "17.981837 | AU",
      "m4400Myr": "18.432450 | AU",
      "genesis": "18.888802 | AU",
-     "p990Myr": "18.340739 | AU"
+     "p990Myr": "18.340727 | AU"
     }
    },
    "uranus#025 Aphelion distance (Q)": {
@@ -11484,7 +11484,7 @@
      "m2460Myr": "20.340601 | AU",
      "m4400Myr": "19.981418 | AU",
      "genesis": "19.434799 | AU",
-     "p990Myr": "19.917626 | AU"
+     "p990Myr": "19.917613 | AU"
     }
    },
    "uranus#026 Current distance from Sun (r)": {
@@ -11502,7 +11502,7 @@
      "m2460Myr": "18.825411 | AU",
      "m4400Myr": "19.732834 | AU",
      "genesis": "19.359976 | AU",
-     "p990Myr": "18.647777 | AU"
+     "p990Myr": "18.647732 | AU"
     }
    },
    "uranus#027 Semi-latus rectum (p)": {
@@ -11520,7 +11520,7 @@
      "m2460Myr": "19.088628 | AU",
      "m4400Myr": "19.175704 | AU",
      "genesis": "19.157911 | AU",
-     "p990Myr": "19.096685 | AU"
+     "p990Myr": "19.096673 | AU"
     }
    },
    "uranus#028 Focal distance (c)": {
@@ -11556,7 +11556,7 @@
      "m2460Myr": "24,454.46 | km/h",
      "m4400Myr": "24,517.23 | km/h",
      "genesis": "24,459.69 | km/h",
-     "p990Myr": "24,407.90 | km/h"
+     "p990Myr": "24,407.89 | km/h"
     }
    },
    "uranus#030 Current orbital velocity": {
@@ -11574,7 +11574,7 @@
      "m2460Myr": "24,931.34 | km/h",
      "m4400Myr": "23,810.09 | km/h",
      "genesis": "24,247.96 | km/h",
-     "p990Myr": "25,139.65 | km/h"
+     "p990Myr": "25,139.70 | km/h"
     }
    },
    "uranus#031 Radial velocity (vᵣ)": {
@@ -11592,7 +11592,7 @@
      "m2460Myr": "-1,471.24 | km/h",
      "m4400Myr": "-705.09 | km/h",
      "genesis": "237.62 | km/h",
-     "p990Myr": "820.89 | km/h"
+     "p990Myr": "820.86 | km/h"
     }
    },
    "uranus#032 Transverse velocity (vₜ)": {
@@ -11610,7 +11610,7 @@
      "m2460Myr": "24,887.91 | km/h",
      "m4400Myr": "23,799.66 | km/h",
      "genesis": "24,246.80 | km/h",
-     "p990Myr": "25,126.21 | km/h"
+     "p990Myr": "25,126.26 | km/h"
     }
    },
    "uranus#033 Perihelion velocity (vₚ)": {
@@ -11628,7 +11628,7 @@
      "m2460Myr": "26,055.45 | km/h",
      "m4400Myr": "25,478.69 | km/h",
      "genesis": "24,851.62 | km/h",
-     "p990Myr": "25,546.87 | km/h"
+     "p990Myr": "25,546.88 | km/h"
     }
    },
    "uranus#034 Aphelion velocity (vₐ)": {
@@ -11682,7 +11682,7 @@
      "m2460Myr": "34,953.29 | km/h",
      "m4400Myr": "34,143.24 | km/h",
      "genesis": "34,470.50 | km/h",
-     "p990Myr": "35,113.74 | km/h"
+     "p990Myr": "35,113.78 | km/h"
     }
    },
    "uranus#037 Circular velocity (v_circ)": {
@@ -11700,7 +11700,7 @@
      "m2460Myr": "24,715.71 | km/h",
      "m4400Myr": "24,142.91 | km/h",
      "genesis": "24,374.33 | km/h",
-     "p990Myr": "24,829.16 | km/h"
+     "p990Myr": "24,829.19 | km/h"
     }
    },
    "uranus#038 Velocity ratio (v/v_circ)": {
@@ -11754,7 +11754,7 @@
      "m2460Myr": "19,465,080,126.64 | km²/s",
      "m4400Myr": "19,507,667,665.28 | km²/s",
      "genesis": "19,498,586,428.16 | km²/s",
-     "p990Myr": "19,472,310,909.89 | km²/s"
+     "p990Myr": "19,472,304,664.90 | km²/s"
     }
    },
    "uranus#041 Area Sweep Rate (dA/dt)": {
@@ -11772,7 +11772,7 @@
      "m2460Myr": "9,732,540,063 | km²/s",
      "m4400Myr": "9,753,833,833 | km²/s",
      "genesis": "9,749,293,214 | km²/s",
-     "p990Myr": "9,736,155,455 | km²/s"
+     "p990Myr": "9,736,152,332 | km²/s"
     }
    },
    "uranus#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -11790,7 +11790,7 @@
      "m2460Myr": "193.53285339 | degrees (°)",
      "m4400Myr": "348.86906443 | degrees (°)",
      "genesis": "356.57759095 | degrees (°)",
-     "p990Myr": "65.98070255 | degrees (°)"
+     "p990Myr": "65.98070200 | degrees (°)"
     }
    },
    "uranus#043 Argument of periapsis (ω)": {
@@ -11808,7 +11808,7 @@
      "m2460Myr": "78.18530283 | degrees (°)",
      "m4400Myr": "278.47219025 | degrees (°)",
      "genesis": "261.83723370 | degrees (°)",
-     "p990Myr": "340.32179952 | degrees (°)"
+     "p990Myr": "340.32179951 | degrees (°)"
     }
    },
    "uranus#044 Longitude of ascending node (Ω)": {
@@ -11826,7 +11826,7 @@
      "m2460Myr": "115.34755057 | degrees (°)",
      "m4400Myr": "70.39687418 | degrees (°)",
      "genesis": "94.74035725 | degrees (°)",
-     "p990Myr": "85.65890303 | degrees (°)"
+     "p990Myr": "85.65890249 | degrees (°)"
     }
    },
    "uranus#045 Longitude of descending node": {
@@ -11844,7 +11844,7 @@
      "m2460Myr": "295.34755057 | degrees (°)",
      "m4400Myr": "250.39687418 | degrees (°)",
      "genesis": "274.74035725 | degrees (°)",
-     "p990Myr": "265.65890303 | degrees (°)"
+     "p990Myr": "265.65890249 | degrees (°)"
     }
    },
    "uranus#046 Ascending Node on Inv. Plane (Ω)": {
@@ -11916,7 +11916,7 @@
      "m2460Myr": "-0.061807 | AU",
      "m4400Myr": "-0.268755 | AU",
      "genesis": "0.310431 | AU",
-     "p990Myr": "0.021710 | AU"
+     "p990Myr": "0.021726 | AU"
     }
    },
    "uranus#050 Position relative to Inv. Plane": {
@@ -12024,7 +12024,7 @@
      "m2460Myr": "283.13 | degrees (°)",
      "m4400Myr": "225.56 | degrees (°)",
      "genesis": "137.10 | degrees (°)",
-     "p990Myr": "54.27 | degrees (°)"
+     "p990Myr": "54.26 | degrees (°)"
     }
    },
    "uranus#056 Equation of the Center": {
@@ -12042,7 +12042,7 @@
      "m2460Myr": "-6.79 | degrees (°)",
      "m4400Myr": "-3.37 | degrees (°)",
      "genesis": "1.12 | degrees (°)",
-     "p990Myr": "3.77 | degrees (°)"
+     "p990Myr": "3.76 | degrees (°)"
     }
    },
    "uranus#057 Mean Longitude (L)": {
@@ -12060,7 +12060,7 @@
      "m2460Myr": "123.4568 | degrees (°)",
      "m4400Myr": "217.7978 | degrees (°)",
      "genesis": "132.5613 | degrees (°)",
-     "p990Myr": "116.4816 | degrees (°)"
+     "p990Myr": "116.4787 | degrees (°)"
     }
    },
    "uranus#058 True Longitude (λ)": {
@@ -12078,7 +12078,7 @@
      "m2460Myr": "116.6635 | degrees (°)",
      "m4400Myr": "214.4280 | degrees (°)",
      "genesis": "133.6813 | degrees (°)",
-     "p990Myr": "120.2467 | degrees (°)"
+     "p990Myr": "120.2436 | degrees (°)"
     }
    },
    "uranus#059 Argument of Latitude (u)": {
@@ -12096,7 +12096,7 @@
      "m2460Myr": "1.3160 | degrees (°)",
      "m4400Myr": "144.0312 | degrees (°)",
      "genesis": "38.9409 | degrees (°)",
-     "p990Myr": "34.5878 | degrees (°)"
+     "p990Myr": "34.5847 | degrees (°)"
     }
    },
    "uranus#060 Flight Path Angle (γ)": {
@@ -12132,7 +12132,7 @@
      "m2460Myr": "-0.1881 | degrees (°)",
      "m4400Myr": "-0.7804 | degrees (°)",
      "genesis": "0.9188 | degrees (°)",
-     "p990Myr": "0.0667 | degrees (°)"
+     "p990Myr": "0.0668 | degrees (°)"
     }
    },
    "uranus#062 Phase Angle to Earth (α)": {
@@ -12150,7 +12150,7 @@
      "m2460Myr": "27.85 | degrees (°)",
      "m4400Myr": "95.83 | degrees (°)",
      "genesis": "176.10 | degrees (°)",
-     "p990Myr": "162.41 | degrees (°)"
+     "p990Myr": "163.06 | degrees (°)"
     }
    },
    "uranus#063 True Anomaly Rate (dν/dt)": {
@@ -12204,7 +12204,7 @@
      "m2460Myr": "2,920,429,940 | km",
      "m4400Myr": "2,793,449,000 | km",
      "genesis": "2,845,315,394 | km",
-     "p990Myr": "2,945,902,612 | km"
+     "p990Myr": "2,945,907,416 | km"
     }
    },
    "uranus#066 Time since perihelion": {
@@ -12222,7 +12222,7 @@
      "m2460Myr": "24,708.21 | SI days",
      "m4400Myr": "19,502.98 | SI days",
      "genesis": "11,584.70 | SI days",
-     "p990Myr": "4,306.22 | SI days"
+     "p990Myr": "4,305.97 | SI days"
     }
    },
    "uranus#067 Time to next perihelion": {
@@ -12240,7 +12240,7 @@
      "m2460Myr": "5,972.09 | SI days",
      "m4400Myr": "11,166.27 | SI days",
      "genesis": "19,084.36 | SI days",
-     "p990Myr": "26,391.06 | SI days"
+     "p990Myr": "26,391.31 | SI days"
     }
    },
    "uranus#068 Perihelion Precession Duration against Ecliptic": {
@@ -12258,7 +12258,7 @@
      "m2460Myr": "160,882.59 | years",
      "m4400Myr": "508,823.20 | years",
      "genesis": "598,538.87 | years",
-     "p990Myr": "221,861.32 | years"
+     "p990Myr": "221,861.54 | years"
     }
    },
    "uranus#069 Axial Precession Period (derived, of date)": {
@@ -12420,7 +12420,7 @@
      "m2460Myr": "249.4 | ″/100yr",
      "m4400Myr": "1,647.5 | ″/100yr",
      "genesis": "17,140.4 | ″/100yr",
-     "p990Myr": "7,304.5 | ″/100yr"
+     "p990Myr": "7,305.0 | ″/100yr"
     }
    },
    "uranus#078 └ Perihelion rate of date (secular tier, ±1,000 yr)": {
@@ -12780,7 +12780,7 @@
      "m2460Myr": "85,389.297763 | solar days of date",
      "m4400Myr": "173,354.308896 | solar days of date",
      "genesis": "254,368.542719 | solar days of date",
-     "p990Myr": "46,086.819874 | solar days of date"
+     "p990Myr": "46,086.819871 | solar days of date"
     }
    },
    "neptune#019 Length of Day": {
@@ -12834,7 +12834,7 @@
      "m2460Myr": "30.247685 | AU",
      "m4400Myr": "30.064574 | AU",
      "genesis": "30.265324 | AU",
-     "p990Myr": "30.224324 | AU"
+     "p990Myr": "30.224313 | AU"
     }
    },
    "neptune#022 Semi-major axis (km)": {
@@ -12852,7 +12852,7 @@
      "m2460Myr": "4,523,954,398.86 | km",
      "m4400Myr": "4,495,756,978.04 | km",
      "genesis": "4,525,763,315.60 | km",
-     "p990Myr": "4,521,910,843.27 | km"
+     "p990Myr": "4,521,909,093.26 | km"
     }
    },
    "neptune#023 Semi-minor axis (b)": {
@@ -12870,7 +12870,7 @@
      "m2460Myr": "30.247649 | AU",
      "m4400Myr": "30.063146 | AU",
      "genesis": "30.263776 | AU",
-     "p990Myr": "30.223236 | AU"
+     "p990Myr": "30.223225 | AU"
     }
    },
    "neptune#024 Perihelion distance (q)": {
@@ -12888,7 +12888,7 @@
      "m2460Myr": "30.201014 | AU",
      "m4400Myr": "29.771585 | AU",
      "genesis": "29.959224 | AU",
-     "p990Myr": "29.967909 | AU"
+     "p990Myr": "29.967897 | AU"
     }
    },
    "neptune#025 Aphelion distance (Q)": {
@@ -12906,7 +12906,7 @@
      "m2460Myr": "30.294356 | AU",
      "m4400Myr": "30.357564 | AU",
      "genesis": "30.571424 | AU",
-     "p990Myr": "30.480740 | AU"
+     "p990Myr": "30.480728 | AU"
     }
    },
    "neptune#026 Current distance from Sun (r)": {
@@ -12924,7 +12924,7 @@
      "m2460Myr": "30.293091 | AU",
      "m4400Myr": "30.302715 | AU",
      "genesis": "30.249402 | AU",
-     "p990Myr": "30.422369 | AU"
+     "p990Myr": "30.422361 | AU"
     }
    },
    "neptune#027 Semi-latus rectum (p)": {
@@ -12942,7 +12942,7 @@
      "m2460Myr": "30.247613 | AU",
      "m4400Myr": "30.061719 | AU",
      "genesis": "30.262228 | AU",
-     "p990Myr": "30.222149 | AU"
+     "p990Myr": "30.222137 | AU"
     }
    },
    "neptune#028 Focal distance (c)": {
@@ -12978,7 +12978,7 @@
      "m2460Myr": "19,693.72 | km/h",
      "m4400Myr": "19,578.03 | km/h",
      "genesis": "19,708.82 | km/h",
-     "p990Myr": "19,669.99 | km/h"
+     "p990Myr": "19,669.98 | km/h"
     }
    },
    "neptune#030 Current orbital velocity": {
@@ -13014,7 +13014,7 @@
      "m2460Myr": "6.90 | km/h",
      "m4400Myr": "-110.16 | km/h",
      "genesis": "-197.00 | km/h",
-     "p990Myr": "-104.41 | km/h"
+     "p990Myr": "-104.40 | km/h"
     }
    },
    "neptune#032 Transverse velocity (vₜ)": {
@@ -13068,7 +13068,7 @@
      "m2460Myr": "19,468.35 | km/h",
      "m4400Myr": "19,369.77 | km/h",
      "genesis": "19,298.33 | km/h",
-     "p990Myr": "19,338.05 | km/h"
+     "p990Myr": "19,338.06 | km/h"
     }
    },
    "neptune#035 Velocity ratio (vₚ/vₐ)": {
@@ -13104,7 +13104,7 @@
      "m2460Myr": "27,554.24 | km/h",
      "m4400Myr": "27,552.35 | km/h",
      "genesis": "27,576.66 | km/h",
-     "p990Myr": "27,491.22 | km/h"
+     "p990Myr": "27,491.23 | km/h"
     }
    },
    "neptune#037 Circular velocity (v_circ)": {
@@ -13176,7 +13176,7 @@
      "m2460Myr": "24,502,725,443.23 | km²/s",
      "m4400Myr": "24,425,113,532.20 | km²/s",
      "genesis": "24,506,399,386.33 | km²/s",
-     "p990Myr": "24,496,338,209.07 | km²/s"
+     "p990Myr": "24,496,333,468.95 | km²/s"
     }
    },
    "neptune#041 Area Sweep Rate (dA/dt)": {
@@ -13194,7 +13194,7 @@
      "m2460Myr": "12,251,362,722 | km²/s",
      "m4400Myr": "12,212,556,766 | km²/s",
      "genesis": "12,253,199,693 | km²/s",
-     "p990Myr": "12,248,169,105 | km²/s"
+     "p990Myr": "12,248,166,734 | km²/s"
     }
    },
    "neptune#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -13212,7 +13212,7 @@
      "m2460Myr": "253.13240923 | degrees (°)",
      "m4400Myr": "217.65021755 | degrees (°)",
      "genesis": "91.66879282 | degrees (°)",
-     "p990Myr": "231.93319656 | degrees (°)"
+     "p990Myr": "231.93319621 | degrees (°)"
     }
    },
    "neptune#043 Argument of periapsis (ω)": {
@@ -13230,7 +13230,7 @@
      "m2460Myr": "171.87347393 | degrees (°)",
      "m4400Myr": "93.18230230 | degrees (°)",
      "genesis": "355.94843900 | degrees (°)",
-     "p990Myr": "133.58465847 | degrees (°)"
+     "p990Myr": "133.58465805 | degrees (°)"
     }
    },
    "neptune#044 Longitude of ascending node (Ω)": {
@@ -13248,7 +13248,7 @@
      "m2460Myr": "81.25893530 | degrees (°)",
      "m4400Myr": "124.46791525 | degrees (°)",
      "genesis": "95.72035382 | degrees (°)",
-     "p990Myr": "98.34853809 | degrees (°)"
+     "p990Myr": "98.34853816 | degrees (°)"
     }
    },
    "neptune#045 Longitude of descending node": {
@@ -13266,7 +13266,7 @@
      "m2460Myr": "261.25893530 | degrees (°)",
      "m4400Myr": "304.46791525 | degrees (°)",
      "genesis": "275.72035382 | degrees (°)",
-     "p990Myr": "278.34853809 | degrees (°)"
+     "p990Myr": "278.34853816 | degrees (°)"
     }
    },
    "neptune#046 Ascending Node on Inv. Plane (Ω)": {
@@ -13338,7 +13338,7 @@
      "m2460Myr": "0.333215 | AU",
      "m4400Myr": "-0.422649 | AU",
      "genesis": "-0.217538 | AU",
-     "p990Myr": "0.086190 | AU"
+     "p990Myr": "0.086180 | AU"
     }
    },
    "neptune#050 Position relative to Inv. Plane": {
@@ -13482,7 +13482,7 @@
      "m2460Myr": "59.8332 | degrees (°)",
      "m4400Myr": "73.6020 | degrees (°)",
      "genesis": "5.2302 | degrees (°)",
-     "p990Myr": "91.6732 | degrees (°)"
+     "p990Myr": "91.6718 | degrees (°)"
     }
    },
    "neptune#058 True Longitude (λ)": {
@@ -13500,7 +13500,7 @@
      "m2460Myr": "59.8738 | degrees (°)",
      "m4400Myr": "72.9528 | degrees (°)",
      "genesis": "4.0726 | degrees (°)",
-     "p990Myr": "91.0568 | degrees (°)"
+     "p990Myr": "91.0554 | degrees (°)"
     }
    },
    "neptune#059 Argument of Latitude (u)": {
@@ -13518,7 +13518,7 @@
      "m2460Myr": "338.6149 | degrees (°)",
      "m4400Myr": "308.4849 | degrees (°)",
      "genesis": "268.3523 | degrees (°)",
-     "p990Myr": "352.7082 | degrees (°)"
+     "p990Myr": "352.7068 | degrees (°)"
     }
    },
    "neptune#060 Flight Path Angle (γ)": {
@@ -13572,7 +13572,7 @@
      "m2460Myr": "28.94 | degrees (°)",
      "m4400Myr": "122.69 | degrees (°)",
      "genesis": "46.49 | degrees (°)",
-     "p990Myr": "133.22 | degrees (°)"
+     "p990Myr": "133.88 | degrees (°)"
     }
    },
    "neptune#063 True Anomaly Rate (dν/dt)": {
@@ -13626,7 +13626,7 @@
      "m2460Myr": "4,495,639,067 | km",
      "m4400Myr": "4,465,588,265 | km",
      "genesis": "4,503,724,001 | km",
-     "p990Myr": "4,474,085,695 | km"
+     "p990Myr": "4,474,085,098 | km"
     }
    },
    "neptune#066 Time since perihelion": {
@@ -13644,7 +13644,7 @@
      "m2460Myr": "27,848.01 | SI days",
      "m4400Myr": "36,062.57 | SI days",
      "genesis": "45,682.74 | SI days",
-     "p990Myr": "36,736.11 | SI days"
+     "p990Myr": "36,735.87 | SI days"
     }
    },
    "neptune#067 Time to next perihelion": {
@@ -13662,7 +13662,7 @@
      "m2460Myr": "32,291.37 | SI days",
      "m4400Myr": "24,055.13 | SI days",
      "genesis": "14,434.61 | SI days",
-     "p990Myr": "23,448.64 | SI days"
+     "p990Myr": "23,448.87 | SI days"
     }
    },
    "neptune#068 Perihelion Precession Duration against Ecliptic": {
@@ -13680,7 +13680,7 @@
      "m2460Myr": "1,577,860.71 | years",
      "m4400Myr": "2,417,789.69 | years",
      "genesis": "1,329,777.71 | years",
-     "p990Myr": "-555,380.71 | years"
+     "p990Myr": "-555,381.70 | years"
     }
    },
    "neptune#069 Axial Precession Period (derived, of date)": {
@@ -13842,7 +13842,7 @@
      "m2460Myr": "29,561.9 | ″/100yr",
      "m4400Myr": "30,599.3 | ″/100yr",
      "genesis": "-6,334.7 | ″/100yr",
-     "p990Myr": "8,510.1 | ″/100yr"
+     "p990Myr": "8,506.7 | ″/100yr"
     }
    },
    "neptune#078 └ Perihelion rate of date (secular tier, ±1,000 yr)": {
@@ -13866,31 +13866,31 @@
   },
   "predictions": {
    "lodReal": {
-    "today": 86400.00192067136,
+    "today": 86400.00192067173,
     "m3000": 86399.92894409463,
     "m400Myr": 78387.65731432122,
     "m2460Myr": 61010.10620986057,
     "m4400Myr": 30001.455243495126,
     "genesis": 20464.680196627687,
-    "p990Myr": 113117.57651317665
+    "p990Myr": 113117.576519847
    },
    "siderealDayReal": {
-    "today": 86164.09244200568,
+    "today": 86164.09244200605,
     "m3000": 86164.02003921909,
     "m400Myr": 78193.40820263357,
     "m2460Myr": 60892.32183898427,
     "m4400Myr": 29972.897580528293,
     "genesis": 20451.400497479855,
-    "p990Myr": 112713.62844912033
+    "p990Myr": 112713.62845574314
    },
    "stellarDayReal": {
-    "today": 86164.10081780131,
+    "today": 86164.10081780168,
     "m3000": 86164.02837750227,
     "m400Myr": 78193.41658995202,
     "m2460Myr": 60892.330853112544,
     "m4400Myr": 29972.934340542794,
     "genesis": 20451.406512307552,
-    "p990Myr": 112713.637436076
+    "p990Myr": 112713.63744119785
    },
    "solarYearSeconds": {
     "today": 31556925.11631755,
@@ -13899,7 +13899,7 @@
     "m2460Myr": 31541086.437208675,
     "m4400Myr": 31488239.99794766,
     "genesis": 31516630.46691398,
-    "p990Myr": 31563197.412411816
+    "p990Myr": 31563197.412411842
    },
    "solarYearDays": {
     "today": 365.24218884626794,
@@ -13908,16 +13908,16 @@
     "m2460Myr": 365.05887080102633,
     "m4400Myr": 364.4472221984683,
     "genesis": 364.77581558928216,
-    "p990Myr": 365.3147848658775
+    "p990Myr": 365.3147848658778
    },
    "solarYearLodDays": {
-    "today": 365.24218072693697,
+    "today": 365.24218072693543,
     "m3000": 365.24276217837604,
     "m400Myr": 402.5419088060904,
     "m2460Myr": 516.9813395950283,
     "m4400Myr": 1049.5570878940912,
     "genesis": 1540.0499868113018,
-    "p990Myr": 279.0300003354044
+    "p990Myr": 279.0300003189507
    },
    "siderealYearSeconds": {
     "today": 31558149.766274318,
@@ -13938,13 +13938,13 @@
     "p990Myr": 365.32362392934783
    },
    "siderealYearLodDays": {
-    "today": 365.2563549159363,
+    "today": 365.25635491593476,
     "m3000": 365.256657477219,
     "m400Myr": 402.56085344971126,
     "m2460Myr": 517.024454044033,
     "m4400Myr": 1051.0271371930962,
     "genesis": 1540.8088331636527,
-    "p990Myr": 279.03675167420937
+    "p990Myr": 279.0367516577551
    },
    "anomalisticYearSeconds": {
     "today": 31558432.683882833,
@@ -13965,7 +13965,7 @@
     "p990Myr": null
    },
    "anomalisticYearLodDays": {
-    "today": 365.2596294252213,
+    "today": 365.25962942521977,
     "m3000": 365.25976546911465,
     "m400Myr": null,
     "m2460Myr": null,
@@ -13980,7 +13980,7 @@
     "m2460Myr": 11985.63161941259,
     "m4400Myr": 713.3890680913958,
     "genesis": 2027.8261586851124,
-    "p990Myr": 41337.91115642937
+    "p990Myr": 41337.91115886163
    },
    "perihelionPrecession": {
     "today": 20932.897807808582,
@@ -14007,7 +14007,7 @@
     "m2460Myr": -93951.44224326954,
     "m4400Myr": -939323.050198432,
     "genesis": -1217280.1824074036,
-    "p990Myr": -190694.00924577404
+    "p990Myr": -190694.01639910415
    },
    "lunisolarMeanPeriod": {
     "today": 25768.567333441908,
@@ -14016,7 +14016,7 @@
     "m2460Myr": 11985.63161941259,
     "m4400Myr": 713.3890680913958,
     "genesis": 2027.8261586851124,
-    "p990Myr": 41337.91115642937
+    "p990Myr": 41337.91115886163
    },
    "lunisolarApsidalPeriod": {
     "today": 111548.3148269788,
@@ -14028,13 +14028,13 @@
     "p990Myr": null
    },
    "deltaTCorrectionSeconds": {
-    "today": 75.8767818823446,
+    "today": 75.8767833761666,
     "m3000": 69292.6382231875,
     "m400Myr": 622641696104454.9,
     "m2460Myr": 18986630848109652,
     "m4400Myr": 69848608494978750,
     "genesis": 72001550482279576,
-    "p990Myr": 3701852927585325
+    "p990Myr": 3701852929205354
    },
    "lengthofAU": {
     "today": 149597870.69919458,
@@ -14046,13 +14046,13 @@
     "p990Myr": 149611644.35981956
    },
    "longitudePerihelion": {
-    "today": 103.39856727485528,
+    "today": 103.39856727485562,
     "m3000": 18.08706506748723,
     "m400Myr": 240.66555873254492,
     "m2460Myr": 154.1102821004979,
     "m4400Myr": 53.265600160943734,
     "genesis": 266.1005022011427,
-    "p990Myr": 84.44101024270265
+    "p990Myr": 84.83770047899259
    },
    "earthInvPlaneInclinationDynamic": {
     "today": 1.5770101618216752,
@@ -14061,7 +14061,7 @@
     "m2460Myr": 0.8659039357888265,
     "m4400Myr": 1.154993244671735,
     "genesis": 0.8999022971754467,
-    "p990Myr": 1.1355519177728284
+    "p990Myr": 1.1355519310241349
    }
   }
  }

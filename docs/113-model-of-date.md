@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
 modelVersion: v32.0
-coefficients: sha256:f0a6810aa138cd78
+coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
 
@@ -58,35 +58,34 @@ Two cited histories drive everything deep. The **solar-mass history** (the Sun's
 | `siderealYearSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:183` | age | — | Sidereal year seconds (Kepler under linear mass loss, dT/T = −2 dM/M) — THE one home of the sidereal year of date; the epoch layer (layer0) reads it by injectio | — | 31,558,149.76 · 31,557,562.84 · 31,555,802.08 · 31,543,712.9 (via `meanSiderealYearSecondsAtAge`) |
 | `tropicalYearSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:204` | age | `lodSecondsAtAge` | Tropical year of date, seconds — the sidereal year less the equinox's own motion over one year: one turn per the composed lunisolar precession period T_p(t), 1/ | — | 31,556,925.26 · 31,556,280.57 · 31,554,317.05 · 31,541,082.07 (via `meanTropicalYearSecondsAtAge`) |
 | `tropicalYearDaysAtAge(t_Ma)` | `deltat/deep-time.cjs:218` | age | `tropicalYearSecondsAtAge` | The tropical year of date in SI days (86,400 s), null where the year is. | — | 365.24219 · 365.23473 · 365.212 · 365.05882 (via `meanTropicalYearDaysAtAge`) |
-| `earthMoiFactorAtAge(tMa)` | `deltat/deep-time-chain.js:220` | age | — | Exact-argument memo (pure dedupe, not a grid); the pin bypasses it. | — | 0.3306947 · 0.33069437 · 0.33069437 · 0.33069437 |
+| `earthMoiFactorAtAge(tMa)` | `deltat/deep-time-chain.js:222` | age | — | Exact-argument memo (pure dedupe, not a grid); the pin bypasses it. | — | 0.3306947 · 0.33069437 · 0.33069437 · 0.33069437 |
 | `yearInDaysAtAge(t_Ma)` | `deltat/deep-time.cjs:224` | age | `solarDaySecondsAtAge`, `tropicalYearSecondsAtAge` | tropical seconds / LOD(t) | null outside its span | 365.24218 · 374.08259 · 402.54239 · 517.01297 (via `meanYearInDaysAtAge`) |
-| `earthMoiFactorRateAtAge(tMa)` | `deltat/deep-time-chain.js:231` | age | — | dα/dyear of date (0 under the pin) — the LOD rate decomposition's GIA row, analytic on the channel's table. | — | -2.3623e-11 · 0 · 0 · 0 |
-| `j2RatioAtYear(year)` | `deltat/deep-time-chain.js:233` | year | — | J₂(t)/J₂₀ of the GIA channel at a calendar year — PURE in year. | — | 1 · 1.0001657 · 0.99946398 |
-| `iEarthAtAge(tMa)` | `deltat/deep-time-chain.js:235` | age | `earthMoiFactorAtAge` | The Earth's moment of inertia of date, kg·m²: I(t) = α(t)·M_E·R_E² on the ice/GIA factor of date — what the LOD budget divides the angular momentum by. | — | 80,343,051,296,000,000,000,000,000,000,000,000,000 · 80,342,970,555,000,000,000,000,000,000,000,000,000 · 80,342,970,555,000,000,000,000,000,000,000,000,000 · 80,342,970,555,000,000,000,000,000,000,000,000,000 |
+| `earthMoiFactorRateAtAge(tMa)` | `deltat/deep-time-chain.js:233` | age | — | dα/dyear of date (0 under the pin) — the LOD rate decomposition's GIA row, analytic on the channel's table. | — | -2.3623e-11 · 0 · 0 · 0 |
+| `j2RatioAtYear(year)` | `deltat/deep-time-chain.js:235` | year | — | J₂(t)/J₂₀ of the GIA channel at a calendar year — PURE in year. | — | 1 · 1.0001657 · 0.99946398 |
+| `iEarthAtAge(tMa)` | `deltat/deep-time-chain.js:237` | age | `earthMoiFactorAtAge` | The Earth's moment of inertia of date, kg·m²: I(t) = α(t)·M_E·R_E² on the ice/GIA factor of date — what the LOD budget divides the angular momentum by. | — | 80,343,051,296,000,000,000,000,000,000,000,000,000 · 80,342,970,555,000,000,000,000,000,000,000,000,000 · 80,342,970,555,000,000,000,000,000,000,000,000,000 · 80,342,970,555,000,000,000,000,000,000,000,000,000 |
 | `solarDaySecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:240` | age | `eclipticLodCorrectionSecondsAtAge`, `lodSecondsAtAge` | The mean SOLAR day of date, seconds: the kinematic mean LOD plus the ecliptic missing-motion term below — the day the UT clock counts. | null outside its span | *not exposed by name* |
 | `eclipticLodCorrectionSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:259` | age | `lodSecondsAtAge`, `tropicalYearDaysAtAge` | The solar day's "ecliptic missing motion" correction, seconds: the mean solar day is counted against the Sun on the ECLIPTIC, whose plane turns on the invariabl | null outside its span | *not exposed by name* |
 | `deltaTRawIntegrandAtAge(tau)` | `deltat/deep-time.cjs:285` | age | `lodSecondsAtAge` | The raw ΔT integrand at an age: seconds of ΔT per Myr of TT. | — | *not exposed by name* |
-| `lEmRateKgm2SPerYrAtAge(tMa)` | `deltat/deep-time-chain.js:318` | age | — | its rate in FORWARD time, kg m²/s per year (negative: the system loses spin to the orbit). | — | -236,143,834,470,000,000,000,000 · 0 · 0 · 0 |
-| `lZTransferKgm2SAtAge(tMa)` | `deltat/deep-time-chain.js:322` | age | — | the vertical momentum's transfer so far relative to J2000, kg m²/s: positive into the past (not yet lost), negative ahead. | — | 0 · 1,131,095,335,300,000,000,000,000,000,000 · 1,131,095,335,300,000,000,000,000,000,000 · 1,131,095,335,300,000,000,000,000,000,000 |
-| `lZTransferRateKgm2SPerYrAtAge(tMa)` | `deltat/deep-time-chain.js:324` | age | — | its FORWARD rate, kg m²/s per year (negative). | — | -210,632,278,450,000,000,000,000 · 0 · 0 · 0 |
+| `lEmRateKgm2SPerYrAtAge(tMa)` | `deltat/deep-time-chain.js:320` | age | — | its rate in FORWARD time, kg m²/s per year (negative: the system loses spin to the orbit). | — | -236,143,834,470,000,000,000,000 · 0 · 0 · 0 |
+| `lZTransferKgm2SAtAge(tMa)` | `deltat/deep-time-chain.js:324` | age | — | the vertical momentum's transfer so far relative to J2000, kg m²/s: positive into the past (not yet lost), negative ahead. | — | 0 · 1,131,095,335,300,000,000,000,000,000,000 · 1,131,095,335,300,000,000,000,000,000,000 · 1,131,095,335,300,000,000,000,000,000,000 |
+| `lZTransferRateKgm2SPerYrAtAge(tMa)` | `deltat/deep-time-chain.js:326` | age | — | its FORWARD rate, kg m²/s per year (negative). | — | -210,632,278,450,000,000,000,000 · 0 · 0 · 0 |
 | `deltaTRawSecondsAtAge(t_Ma)` | `deltat/deep-time.cjs:332` | age | — | RAW ΔT integral relative to J2000 (0 at t = 0 by convention) — the cumulative table above plus the partial cell, WITHOUT the cycle corrections. | — | *not exposed by name* |
 | `lodSecondsWithCorrectionsAtAge(t_Ma)` | `deltat/deep-time.cjs:359` | age | `lodSecondsAtAge` | Layer 3/4 LOD: tidal mean + the gated cycle δLOD sum. | null outside its span | 86399.998 · 84356.45 · 78387.56 · 61006.363 (via `meanLodSecondsWithCorrectionsAtAge`) |
 | `alphaOfDate(t)` | `earth/deep-orbital-history.cjs:360` | of date | — | The precession constant of date α(t) the hybrid's integrator reads: the secular law × the solar-torque factor of e(t) × the ellipticity factor J₂(t)/J₂₀ — the t | — | *not exposed by name* |
 | `dLodDtDecompositionAtAge(t_Ma)` | `deltat/deep-time.cjs:379` | age | `lodSecondsAtAge`, `moonDistanceMetresAtAge ⇐ distanceMetresAtAge`, `spinRatePartialsAtAge` | dLOD/dt driver decomposition, ms/century per channel. | null outside its span | {tidal, solar, gia, stack, …} · {tidal, solar, gia, stack, …} · {tidal, solar, gia, stack, …} · {tidal, solar, gia, stack, …} |
-| `lunarRegimeFactorAtAge(tMa)` | `deltat/deep-time-chain.js:449` | age | `regimeFactorAtAge` | the Laplace-plane regime factor on the lunar term (built below, after the month chain | — | *not exposed by name* |
-| `meanLodSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:476` | age | `lodSecondsAtAge` | The chain's name for the Layer-1/2 mean day of date (deepLod.lodSecondsAtAge — the day-length law's day: the vertical angular momentum conserved up to the solar | — | 86400 · 84356.45 · 78387.56 · 61006.363 |
-| `meanSiderealYearSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:478` | age | `siderealYearSecondsAtAge` | The chain's name for the sidereal year of date (deepLod.siderealYearSecondsAtAge): the J2000 year on the solar-mass law. | — | 31,558,149.76 · 31,557,562.84 · 31,555,802.08 · 31,543,712.9 |
-| `meanLunisolarPrecessionPeriodYearsAtAge(tMa)` | `deltat/deep-time-chain.js:480` | age | `lunisolarPrecessionPeriodYearsAtAge` | The chain's name for the mean lunisolar precession period of date T_p(t) = 1,296,000/ψ̇(t) (deepLod.lunisolarPrecessionPeriodYearsAtAge), null beyond the histor | — | 25771.575 · 24609.679 · 21247.059 · 11983.748 |
-| `meanDeltaTSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:562` | age | — | ΔT in SI seconds at age tMa, RELATIVE TO J2000 (0 at tMa = 0); the raw Simpson integral plus the post-integration terms the flags switch, added one by one in th | — | 0 · 39,865,467,651,000 · 622,722,271,050,000 · 18,995,473,848,000,000 |
-| `meanAuAtAge(tMa)` | `deltat/deep-time-chain.js:603` | age | `massLossScaledLinearAtAge` | The astronomical unit of date, km: the J2000 AU on the solar-mass law — Driver 2, a(t) = a₀·(1 − f·t) with f the cited mass-loss fraction per year (a ∝ 1/μ to f | — | 149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63 |
-| `meanPlanetSemiMajorAxisAtAge(planetName, tMa)` | `deltat/deep-time-chain.js:606` | age | `massLossScaledLinearAtAge`, `meanAuAtAge` | A planet's semi-major axis of date, km: its banked J2000 a/AU ratio times the AU on the same solar-mass law; Earth's is the AU of date; null for a planet withou | null outside its span | *needs (planetName, tMa)* |
-| `meanSiderealDayAtAge(tMa)` | `deltat/deep-time-chain.js:615` | age | `meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanSiderealYearSecondsAtAge` | The sidereal day of date, seconds: the sidereal year over its turns per year + 1 + 1/T_p — the stellar day with the equinox's regression projected in; null wher | null outside its span | 86164.091 · 84131.549 · 78193.311 · 60888.593 |
-| `meanStellarDayAtAge(tMa)` | `deltat/deep-time-chain.js:623` | age | `meanLodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | The browser's form: no projection of the precession offset. | null outside its span | 86164.099 · 84131.557 · 78193.32 · 60888.602 |
-| `meanStellarDayProjectedAtAge(tMa)` | `deltat/deep-time-chain.js:630` | age | `meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanSiderealDayAtAge`, `meanSiderealYearSecondsAtAge` | The Node twin's form: the precession offset projected onto the equator. | null outside its span | *not exposed by name* |
-| `meanPlanetOrbitalPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:711` | age | `driver2PeriodSecondsAtAge` | A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. | — | *needs (tMa, periodJ2000Seconds)* |
-| `meanEarthPlanetSynodicPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:713` | age | `driver2PeriodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | The Earth–planet synodic period of date: the planet's Driver-2 period and the sidereal year of date composed as 1/\|1/T_planet − 1/T_Earth\|. | — | *needs (tMa, periodJ2000Seconds)* |
+| `lunarRegimeFactorAtAge(tMa)` | `deltat/deep-time-chain.js:451` | age | `regimeFactorAtAge` | the Laplace-plane regime factor on the lunar term (built below, after the month chain | — | *not exposed by name* |
+| `meanLodSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:478` | age | `lodSecondsAtAge` | The chain's name for the Layer-1/2 mean day of date (deepLod.lodSecondsAtAge — the day-length law's day: the vertical angular momentum conserved up to the solar | — | 86400 · 84356.45 · 78387.56 · 61006.363 |
+| `meanSiderealYearSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:480` | age | `siderealYearSecondsAtAge` | The chain's name for the sidereal year of date (deepLod.siderealYearSecondsAtAge): the J2000 year on the solar-mass law. | — | 31,558,149.76 · 31,557,562.84 · 31,555,802.08 · 31,543,712.9 |
+| `meanLunisolarPrecessionPeriodYearsAtAge(tMa)` | `deltat/deep-time-chain.js:482` | age | `lunisolarPrecessionPeriodYearsAtAge` | The chain's name for the mean lunisolar precession period of date T_p(t) = 1,296,000/ψ̇(t) (deepLod.lunisolarPrecessionPeriodYearsAtAge), null beyond the histor | — | 25771.575 · 24609.679 · 21247.059 · 11983.748 |
+| `meanDeltaTSecondsAtAge(tMa)` | `deltat/deep-time-chain.js:564` | age | — | ΔT in SI seconds at age tMa, RELATIVE TO J2000 (0 at tMa = 0); the raw Simpson integral plus the post-integration terms the flags switch, added one by one in th | — | 0 · 39,865,467,651,000 · 622,722,271,050,000 · 18,995,473,848,000,000 |
+| `meanAuAtAge(tMa)` | `deltat/deep-time-chain.js:605` | age | `massLossScaledLinearAtAge` | The astronomical unit of date, km: the J2000 AU on the solar-mass law — Driver 2, a(t) = a₀·(1 − f·t) with f the cited mass-loss fraction per year (a ∝ 1/μ to f | — | 149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63 |
+| `meanPlanetSemiMajorAxisAtAge(planetName, tMa)` | `deltat/deep-time-chain.js:608` | age | `massLossScaledLinearAtAge`, `meanAuAtAge` | A planet's semi-major axis of date, km: its banked J2000 a/AU ratio times the AU on the same solar-mass law; Earth's is the AU of date; null for a planet withou | null outside its span | *needs (planetName, tMa)* |
+| `meanSiderealDayAtAge(tMa)` | `deltat/deep-time-chain.js:617` | age | `meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanSiderealYearSecondsAtAge` | The sidereal day of date, seconds: the sidereal year over its turns per year + 1 + 1/T_p — the stellar day with the equinox's regression projected in; null wher | null outside its span | 86164.091 · 84131.549 · 78193.311 · 60888.593 |
+| `meanStellarDayAtAge(tMa)` | `deltat/deep-time-chain.js:629` | age | `meanLodSecondsAtAge`, `meanLunisolarPrecessionPeriodYearsAtAge`, `meanSiderealDayAtAge`, `meanSiderealYearSecondsAtAge` | The mean stellar day of date, seconds: the sidereal day plus the equinox's regression PROJECTED onto the equator (cos ε₀, `stellarDayRaProjection`) — ONE form. | null outside its span | 86164.099 · 84131.557 · 78193.32 · 60888.602 |
+| `meanPlanetOrbitalPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:710` | age | `driver2PeriodSecondsAtAge` | A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. | — | *needs (tMa, periodJ2000Seconds)* |
+| `meanEarthPlanetSynodicPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:712` | age | `driver2PeriodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | The Earth–planet synodic period of date: the planet's Driver-2 period and the sidereal year of date composed as 1/\|1/T_planet − 1/T_Earth\|. | — | *needs (tMa, periodJ2000Seconds)* |
 
-48 functions in 7 modules: `deltat/deep-time-chain.js`, `deltat/deep-time.cjs`, `deltat/moon-distance-history.cjs`, `earth/deep-orbital-history.cjs`, `earth/mean-obliquity-history.cjs`, `earth/sidereal-year-channel.cjs`, `earth/year-lengths.cjs`.
+47 functions in 7 modules: `deltat/deep-time-chain.js`, `deltat/deep-time.cjs`, `deltat/moon-distance-history.cjs`, `earth/deep-orbital-history.cjs`, `earth/mean-obliquity-history.cjs`, `earth/sidereal-year-channel.cjs`, `earth/year-lengths.cjs`.
 <!-- /generated:doc113-tier-deep -->
 
 ## 3. The precession clock, the Laplace regime and the frame of date
@@ -266,7 +265,7 @@ The observer tier (plan 66) turns the model's apparent places of date into what 
 
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `meanDeltaTSecondsAtAge(tMa)` | `model/delta-t.js:17` | age | — | ΔT of date relative to J2000, seconds — the chain's ONE function (the raw integral of the LOD history plus the five fitted terms, always on: meanDeltaTSecondsAt | — | 0 · 39,865,467,651,000 · 622,722,271,050,000 · 18,995,473,848,000,000 |
+| `meanDeltaTSecondsAtAge(tMa)` | `model/delta-t.js:17` | age | — | ΔT of date relative to J2000, seconds — the chain's ONE function `meanDeltaTSecondsAtAge` (the raw integral of the LOD history plus the five fitted terms, alway | — | 0 · 39,865,467,651,000 · 622,722,271,050,000 · 18,995,473,848,000,000 |
 
 ### `planet-records`
 
@@ -374,18 +373,18 @@ Aliases (one name standing for another, no computation): `siderealYearSecondsAtY
 <!-- generated:doc113-measures -->
 | measure | value |
 |---|---|
-| of-date function definitions (distinct names) | 162 (159) |
-| by axis | of date 10 · age 95 · year 45 · JD 12 |
-| by form | function 82 · const 34 · property 45 · const (conditional) 1 |
+| of-date function definitions (distinct names) | 161 (158) |
+| by axis | of date 10 · age 94 · year 45 · JD 12 |
+| by form | function 82 · const 33 · property 45 · const (conditional) 1 |
 | aliases | 2 |
-| edges (an of-date body reading an of-date name) | 170 |
+| edges (an of-date body reading an of-date name) | 168 |
 | names read from a deps parameter, resolved through their wiring | 11 |
 | names read and wired nowhere | 1 — `orbitTiltCosAtAge` |
 | one name defined in two files | 3 — `meanDeltaTSecondsAtAge` (deltat/deep-time-chain.js, model/delta-t.js); `lodSecondsAtAge` (deltat/deep-time.cjs, earth/day-length-law.cjs); `stateAtAge` (earth/day-length-law.cjs, moon/cassini-state.cjs) |
 | year/JD-functions reading an age-function | 19 (bridged 19, unbridged 0) |
-| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 162 |
-| functions declaring a window | 48 |
-| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 76 of 162 |
+| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 161 |
+| functions declaring a window | 47 |
+| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 76 of 161 |
 | the epochs | engine years 2000 · −10,000 · −1,000,000; ages 0 · 100 · 400 · 2,460 Ma; JD 2451545.0 (J2000) · 1356182.5 (−1000 CE) |
 | modules with of-date functions and no tier | 2 — `climate/ice-response.cjs`, `earth/day-length-law.cjs` |
 | parse failures | 0 |
@@ -400,7 +399,7 @@ Eight headline quantities, each rendered as the derivation graph's own path: the
 
 the J2000 AU scaled by the solar-mass law on the age — Driver 2. Root `meanAuAtAge`; values at the ages 0 · 100 · 400 · 2,460 Ma, an age-function's values at the ages.
 
-- `meanAuAtAge(tMa)` — `deltat/deep-time-chain.js:603` · age · The astronomical unit of date, km: the J2000 AU on the solar-mass law — Driver 2, a(t) = a₀·(1 − f·t) with f the cited mass-loss fraction per year (a ∝ 1/μ to f · **149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63**
+- `meanAuAtAge(tMa)` — `deltat/deep-time-chain.js:605` · age · The astronomical unit of date, km: the J2000 AU on the solar-mass law — Driver 2, a(t) = a₀·(1 − f·t) with f the cited mass-loss fraction per year (a ∝ 1/μ to f · **149,597,870.7 · 149,596,479.56 · 149,592,306.13 · 149,563,648.63**
   - `massLossScaledLinearAtAge(tMa, valueJ2000, massLossFracPerYear)` — `planets/orbit-chain.cjs:26` · age · The solar-mass law on any heliocentric length: value(t) = value₀·(1 − f·t), f the cited mass-loss fraction per year and t the age in years — Driver 2's first-or · ***needs (tMa, valueJ2000, massLossFracPerYear)***
 
 ### The Moon's distance of date
@@ -458,7 +457,7 @@ the cited mean obliquity history, the cosine factor of the precession rate (the 
 TT − UT: the integral of the day's excess, the stack and the swing on top (the clock and the cardinal points: doc 110 chain 5; the swing: doc 104). Root `frameworkDeltaTSecondsAtJD`; values at the JD 2451545.0 (J2000) · 1356182.5 (−1000 CE), an age-function's values at the ages.
 
 - `frameworkDeltaTSecondsAtJD(jd)` — `model/lunar-theory.js:220` · JD → age · ΔT of date on a UT Julian Day, seconds: the anchor plus the chain's ΔT with its TWO ages named — the raw integral on the TT age, the fitted era corrections on t · **-0.00086857648 · 25208.416 (via `deltaTSecondsAtJD`)**
-  - `meanDeltaTSecondsAtAge(tMa)` — `deltat/deep-time-chain.js:562` · age · ΔT in SI seconds at age tMa, RELATIVE TO J2000 (0 at tMa = 0); the raw Simpson integral plus the post-integration terms the flags switch, added one by one in th · **0 · 39,865,467,651,000 · 622,722,271,050,000 · 18,995,473,848,000,000** · (also defined in `model/delta-t.js:17`)
+  - `meanDeltaTSecondsAtAge(tMa)` — `deltat/deep-time-chain.js:564` · age · ΔT in SI seconds at age tMa, RELATIVE TO J2000 (0 at tMa = 0); the raw Simpson integral plus the post-integration terms the flags switch, added one by one in th · **0 · 39,865,467,651,000 · 622,722,271,050,000 · 18,995,473,848,000,000** · (also defined in `model/delta-t.js:17`)
 
 ### The Sun's mean longitude at an eclipse instant
 

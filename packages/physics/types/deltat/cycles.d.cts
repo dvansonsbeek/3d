@@ -70,3 +70,6 @@ export function createDeltaTCycles(deps: DeltaTCyclesDeps): {
     swingLodSecondsAt: (year: number) => number;
     swingLodRateAt: (year: number) => number;
 };
+/** The four fitted cycle terms' names, in the fit's order — ONE home (plan 72 piece C): the chain's default
+ *  flags, the fitter's flag list and its coefficient order read it; a list written elsewhere is a twin. */
+export const DT_CYCLE_FLAG_NAMES: readonly string[];
