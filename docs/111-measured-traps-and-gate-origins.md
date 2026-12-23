@@ -977,6 +977,23 @@ next model-slice edit.
 
 **Also measured:** the browser's eclipse tier kept a civil-label ΔT of its own until plan 27 step F, and the Earth-focused light read the Sun's longitude through it — the Moon beside a focused Earth lit from a random direction at deep time (168° at −10 Myr), exact in the era. The lunar series read the cited distance history at the SI-linear age, 95 kyr past the engine age at the genesis, where the getter's fallback hid the refusal behind a constant (the eclipse tier's Moon at 366,681 km, the rendered one at 37,834; the umbra ring 49° off).
 
+**A seventh (plan 74 E, 2026-12-22), two "engine year" conventions in two
+homes, both correct for their readers and 58.484 s apart.** The scene's TT is
+UT + (deltaTStart + the calendar's curve) — the browser's `_sceneJdTT` /
+`_engineYearTT` and the Node twin's `_osmYearForJD` compose it from the fit's
+anchor and the package calendar's bridge. The package's own
+`time.engineYearFromJDUT` and its lunar theory's `jdTTFromUT` add the CURVE
+alone — the eclipse finders' certified axis, which the series' truncated forms
+ride by design. Measured on sixteen UT JDs from the Babylonian era to −5 Myr
+(scratch `scene-graph-e-measure.cjs`): the two years differ by exactly
+deltaTStart at every one (58.4840 s; 58.4867 s at −5 Myr, the curve's own
+grain), so the twin keeps its own composition and does not bind to the
+surface's function. The rule's fourth form: a function named for THE engine
+year states which ΔT it adds; the surface's JSDoc now names the finder axis
+and the gap. Open: whether the package should publish the scene's TT as its
+own named function (`sceneYearFromJDUT`) so the browser and the twin bind to
+it — a surface addition, a MINOR, when the next package change lands.
+
 ### 1.32 An artifact that reads the coefficients it feeds is a loop — cut it at the source, never declare it
 
 **Measured** (the vocabulary cascade, 2026-11-01, first read as a run-to-run

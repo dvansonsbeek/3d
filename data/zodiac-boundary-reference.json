@@ -3,10 +3,10 @@
  "generated_by": "tools/pipeline/record-zodiac-boundaries.mjs --write; scripts/zodiac_boundary_reference.py --write",
  "inputs": {
   "generator": "npm run record:zodiac",
-  "runtime_sec": 49,
+  "runtime_sec": 45,
   "files": {
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
-   "data/spin-axis-checkpoints.json": "sha256-content:df6fe9df12b3e251050ed2219654f9159bee5bee2c2becd3d71a94153a379494",
+   "data/spin-axis-checkpoints.json": "sha256-content:fb303b3e3feb37d35137dcf4439bd7526ee00bd2d9cf00ed1f0c3f0fcccae8c5",
    "packages/physics/src/constants/coefficients.js": "sha256-tokens:d3ab9a9ed3efb0c300c2bdce7c0923011d0de14ebd7ffb4674a14e9bc841ae8e",
    "packages/physics/src/constants/generated.js": "sha256-tokens:3162a2ceaace37f2b56ea8df9599e3db30ee2d0b90207cd22ef36157aaf3361a",
    "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",

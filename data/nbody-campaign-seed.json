@@ -151,12 +151,14 @@
   },
   "inputs": {
     "generator": "node tools/verify/nbody-campaign-seed.js --write",
-    "runtime_sec": 0,
+    "runtime_sec": 1,
     "files": {
+      "packages/physics/src/earth/mass-chain.cjs": "sha256-tokens:5903310631f3c1a6841a9240f45061956bc30601982090c475ebf27e49dcff86",
+      "packages/physics/src/math/angles.cjs": "sha256-tokens:7170906fa798ffb1642fc069dba206261e2ea0f82383c34acda5bd3c652db21d",
       "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
       "tools/explore/j2000-state.mjs": "sha256-tokens:e81bfcb5d4748762160e2724c9a6092ab92437c08b9f0f90bf75ce9200bace77",
-      "tools/lib/constants.js": "sha256-tokens:3a5fee19b6b04449a0784e7933c65ad8f632140b11bc9e64be7ef0283fda6647",
-      "tools/verify/nbody-campaign-seed.js": "sha256-tokens:a6e46b19cd472e88eae71c0f1b6b5a31ed149de3536aa3e3c77d1554c715bbfa"
+      "tools/lib/constants.js": "sha256-tokens:e83c5da1467aeec42a86bcd12f2f5eb42ccc95fbb91cfe3c2dc05b4ff88fd3bc",
+      "tools/verify/nbody-campaign-seed.js": "sha256-tokens:061899c792a056b430bfe1088aa8193fa83b3b80b89189eb30caf1267c0c8b33"
     }
   }
 }

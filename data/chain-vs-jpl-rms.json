@@ -9,99 +9,99 @@
     "mercury": {
       "buckets": {
         "<1600": {
-          "rmsDeg": 0.021501,
-          "rmsArcsec": 77.4,
+          "rmsDeg": 0.021612,
+          "rmsArcsec": 77.8,
           "n": 1
         },
         "1600-1699": {
-          "rmsDeg": 0.02328,
-          "rmsArcsec": 83.8,
+          "rmsDeg": 0.023332,
+          "rmsArcsec": 84,
           "n": 2510
         },
         "1700-1799": {
-          "rmsDeg": 0.016428,
-          "rmsArcsec": 59.1,
+          "rmsDeg": 0.01646,
+          "rmsArcsec": 59.3,
           "n": 2514
         },
         "1800-1899": {
-          "rmsDeg": 0.010024,
+          "rmsDeg": 0.010021,
           "rmsArcsec": 36.1,
           "n": 1263
         },
         "1900-1999": {
-          "rmsDeg": 0.00414,
-          "rmsArcsec": 14.9,
+          "rmsDeg": 0.004123,
+          "rmsArcsec": 14.8,
           "n": 1267
         },
         "2000-2099": {
-          "rmsDeg": 0.004266,
-          "rmsArcsec": 15.4,
+          "rmsDeg": 0.004247,
+          "rmsArcsec": 15.3,
           "n": 1379
         },
         "2100-2199": {
-          "rmsDeg": 0.009525,
-          "rmsArcsec": 34.3,
+          "rmsDeg": 0.009445,
+          "rmsArcsec": 34,
           "n": 1283
         },
         "2200-2299": {
-          "rmsDeg": 0.014294,
-          "rmsArcsec": 51.5,
+          "rmsDeg": 0.014161,
+          "rmsArcsec": 51,
           "n": 2501
         },
         "2300-2399": {
-          "rmsDeg": 0.018767,
-          "rmsArcsec": 67.6,
+          "rmsDeg": 0.018597,
+          "rmsArcsec": 67,
           "n": 2500
         }
       },
       "refWindow": "2000-2099",
-      "refRmsArcsec": 15.4
+      "refRmsArcsec": 15.3
     },
     "venus": {
       "buckets": {
         "<1600": {
-          "rmsDeg": 0.109985,
-          "rmsArcsec": 395.9,
+          "rmsDeg": 0.110008,
+          "rmsArcsec": 396,
           "n": 1
         },
         "1600-1699": {
-          "rmsDeg": 0.026772,
-          "rmsArcsec": 96.4,
+          "rmsDeg": 0.026797,
+          "rmsArcsec": 96.5,
           "n": 2501
         },
         "1700-1799": {
-          "rmsDeg": 0.019165,
+          "rmsDeg": 0.01918,
           "rmsArcsec": 69,
           "n": 2503
         },
         "1800-1899": {
-          "rmsDeg": 0.011937,
+          "rmsDeg": 0.011935,
           "rmsArcsec": 43,
           "n": 1252
         },
         "1900-1999": {
-          "rmsDeg": 0.006497,
+          "rmsDeg": 0.006489,
           "rmsArcsec": 23.4,
           "n": 1253
         },
         "2000-2099": {
-          "rmsDeg": 0.008503,
+          "rmsDeg": 0.008495,
           "rmsArcsec": 30.6,
           "n": 3234
         },
         "2100-2199": {
-          "rmsDeg": 0.017985,
-          "rmsArcsec": 64.7,
+          "rmsDeg": 0.017952,
+          "rmsArcsec": 64.6,
           "n": 3162
         },
         "2200-2299": {
-          "rmsDeg": 0.017636,
-          "rmsArcsec": 63.5,
+          "rmsDeg": 0.017583,
+          "rmsArcsec": 63.3,
           "n": 2507
         },
         "2300-2399": {
-          "rmsDeg": 0.023856,
-          "rmsArcsec": 85.9,
+          "rmsDeg": 0.023801,
+          "rmsArcsec": 85.7,
           "n": 2500
         }
       },
@@ -111,29 +111,29 @@
     "moon": {
       "buckets": {
         "1900-1999": {
-          "rmsDeg": 0.003208,
-          "rmsArcsec": 11.5,
+          "rmsDeg": 0.003065,
+          "rmsArcsec": 11,
           "n": 3
         },
         "2000-2099": {
-          "rmsDeg": 0.0045,
-          "rmsArcsec": 16.2,
+          "rmsDeg": 0.004544,
+          "rmsArcsec": 16.4,
           "n": 6264
         }
       },
       "refWindow": "2000-2099",
-      "refRmsArcsec": 16.2
+      "refRmsArcsec": 16.4
     },
     "mars": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.017769,
+          "rmsDeg": 0.017789,
           "rmsArcsec": 64,
           "n": 2458
         },
         "1700-1799": {
-          "rmsDeg": 0.01495,
-          "rmsArcsec": 53.8,
+          "rmsDeg": 0.01496,
+          "rmsArcsec": 53.9,
           "n": 2500
         },
         "1800-1899": {
@@ -142,7 +142,7 @@
           "n": 1251
         },
         "1900-1999": {
-          "rmsDeg": 0.010352,
+          "rmsDeg": 0.01035,
           "rmsArcsec": 37.3,
           "n": 1300
         },
@@ -152,18 +152,18 @@
           "n": 1409
         },
         "2100-2199": {
-          "rmsDeg": 0.010696,
+          "rmsDeg": 0.010688,
           "rmsArcsec": 38.5,
           "n": 1317
         },
         "2200-2299": {
-          "rmsDeg": 0.012374,
+          "rmsDeg": 0.012347,
           "rmsArcsec": 44.5,
           "n": 2501
         },
         "2300-2399": {
-          "rmsDeg": 0.014525,
-          "rmsArcsec": 52.3,
+          "rmsDeg": 0.01448,
+          "rmsArcsec": 52.1,
           "n": 2500
         }
       },
@@ -173,7 +173,7 @@
     "jupiter": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.003002,
+          "rmsDeg": 0.003009,
           "rmsArcsec": 10.8,
           "n": 2465
         },
@@ -188,7 +188,7 @@
           "n": 1256
         },
         "1900-1999": {
-          "rmsDeg": 0.002777,
+          "rmsDeg": 0.002776,
           "rmsArcsec": 10,
           "n": 1262
         },
@@ -198,7 +198,7 @@
           "n": 2577
         },
         "2100-2199": {
-          "rmsDeg": 0.00294,
+          "rmsDeg": 0.002937,
           "rmsArcsec": 10.6,
           "n": 2495
         }
@@ -209,17 +209,17 @@
     "saturn": {
       "buckets": {
         "1700-1799": {
-          "rmsDeg": 0.008231,
+          "rmsDeg": 0.008227,
           "rmsArcsec": 29.6,
           "n": 1253
         },
         "1800-1899": {
-          "rmsDeg": 0.005898,
+          "rmsDeg": 0.005897,
           "rmsArcsec": 21.2,
           "n": 1257
         },
         "1900-1999": {
-          "rmsDeg": 0.004073,
+          "rmsDeg": 0.004074,
           "rmsArcsec": 14.7,
           "n": 1262
         },
@@ -229,13 +229,13 @@
           "n": 2571
         },
         "2100-2199": {
-          "rmsDeg": 0.005547,
+          "rmsDeg": 0.005551,
           "rmsArcsec": 20,
           "n": 2494
         },
         "2200-2299": {
-          "rmsDeg": 0.008257,
-          "rmsArcsec": 29.7,
+          "rmsDeg": 0.008265,
+          "rmsArcsec": 29.8,
           "n": 1257
         }
       },
@@ -245,17 +245,17 @@
     "uranus": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.004897,
+          "rmsDeg": 0.004894,
           "rmsArcsec": 17.6,
           "n": 2451
         },
         "1700-1799": {
-          "rmsDeg": 0.004974,
+          "rmsDeg": 0.004971,
           "rmsArcsec": 17.9,
           "n": 2502
         },
         "1800-1899": {
-          "rmsDeg": 0.005071,
+          "rmsDeg": 0.00507,
           "rmsArcsec": 18.3,
           "n": 1250
         },
@@ -265,22 +265,22 @@
           "n": 1253
         },
         "2000-2099": {
-          "rmsDeg": 0.004572,
+          "rmsDeg": 0.004571,
           "rmsArcsec": 16.5,
           "n": 1359
         },
         "2100-2199": {
-          "rmsDeg": 0.003386,
+          "rmsDeg": 0.003385,
           "rmsArcsec": 12.2,
           "n": 1270
         },
         "2200-2299": {
-          "rmsDeg": 0.005897,
+          "rmsDeg": 0.005893,
           "rmsArcsec": 21.2,
           "n": 2501
         },
         "2300-2399": {
-          "rmsDeg": 0.00526,
+          "rmsDeg": 0.005249,
           "rmsArcsec": 18.9,
           "n": 2450
         }
@@ -291,7 +291,7 @@
     "neptune": {
       "buckets": {
         "1600-1699": {
-          "rmsDeg": 0.003065,
+          "rmsDeg": 0.003063,
           "rmsArcsec": 11,
           "n": 2452
         },
@@ -316,17 +316,17 @@
           "n": 1364
         },
         "2100-2199": {
-          "rmsDeg": 0.002529,
+          "rmsDeg": 0.002528,
           "rmsArcsec": 9.1,
           "n": 1271
         },
         "2200-2299": {
-          "rmsDeg": 0.002775,
+          "rmsDeg": 0.002774,
           "rmsArcsec": 10,
           "n": 2501
         },
         "2300-2399": {
-          "rmsDeg": 0.002666,
+          "rmsDeg": 0.002658,
           "rmsArcsec": 9.6,
           "n": 2500
         }
@@ -337,13 +337,63 @@
   },
   "inputs": {
     "generator": "node tools/verify/measure-rms-by-epoch.js --write",
-    "runtime_sec": 31,
+    "runtime_sec": 29,
     "files": {
       "data/jpl-cache.json": "sha256-content:88bbe51a89636e85188bb678507aca429bd1af0cb75f40e01be7989940a721a2",
+      "data/lunar-cumulative-checkpoints.json": "sha256-content:1e426a31120d9fd8d84069bc6969032e0d579c8081c8446bc60b2cae04961b68",
+      "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
+      "data/nbody-secular-frequencies.json": "sha256-content:ddca9bdad8149696e3da1f68fa29a3317ff4dab6b76a35d286dc2bf0e12eee85",
+      "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
+      "data/obliquity-beat-table.json": "sha256-content:c455949db9acb4dd5ece2e6fe852f29a6c14757684151ed208720671b8c5d317",
+      "data/spin-axis-checkpoints.json": "sha256-content:fb303b3e3feb37d35137dcf4439bd7526ee00bd2d9cf00ed1f0c3f0fcccae8c5",
+      "packages/physics/src/chain-cycles/index.cjs": "sha256-tokens:be6f1ddec40154c86c1e8f2f71b9462a927b992e3cb60a214511f5ffd8d709ea",
+      "packages/physics/src/constants/coefficients.js": "sha256-tokens:d3ab9a9ed3efb0c300c2bdce7c0923011d0de14ebd7ffb4674a14e9bc841ae8e",
+      "packages/physics/src/constants/generated.js": "sha256-tokens:3162a2ceaace37f2b56ea8df9599e3db30ee2d0b90207cd22ef36157aaf3361a",
+      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:41258d24dd6b6b70187b4bb16093e45f35ca1efaca4e4dc5fed8be7d0511685b",
+      "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:1fc4f96d95a2e5be4e9cf0521a9c2e5e23282c6b42e35f1d8efcb4123ec3adcd",
+      "packages/physics/src/earth/deep-orbital-history.cjs": "sha256-tokens:48e011f240207f4ee2b5eceef347fc236ffcd3357df7453d803183e1a0a52457",
+      "packages/physics/src/earth/frame-of-date.cjs": "sha256-tokens:f91c739fe07bb2466cb7e56b76d05909f6c0a61e66aa7723eafbb01aa0eec8f4",
+      "packages/physics/src/earth/scene-obliquity.cjs": "sha256-tokens:7a9ee230f3e34d350538d47ea8d09998256f3be4c46448e3c891251f59048d66",
+      "packages/physics/src/earth/year-lengths.cjs": "sha256-tokens:a2e8cc0dab51dc016a83cba33ca9a3bb3ac898dcf09cd90e519587704101a645",
+      "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
+      "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
+      "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",
+      "packages/physics/src/model/deep-time-chain.js": "sha256-tokens:5e4de7fd59ab7da071ba4899bbbb46aa65bddae37b4c0d3303644ec6721373ad",
+      "packages/physics/src/model/delta-t.js": "sha256-tokens:5a6f5639894936790c7ded9e78d7ce45dfaa90c279080fd9df11cd9d10742640",
+      "packages/physics/src/model/derived-constants.js": "sha256-tokens:bea5fcb947fed1629d3475d489ecc19c94a515644eb26c2cd38643a5a8c5c833",
+      "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
+      "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
+      "packages/physics/src/model/lunar-theory.js": "sha256-tokens:be6ccb49f3d2bb3ca440d848e07ffc6c6f42558c30f0120a6caf16c98152db24",
+      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+      "packages/physics/src/model/one-source-movement.js": "sha256-tokens:784419ea28547bea2185e38af80611cbb81f181aa55ed1cfc41a0915074a5da5",
+      "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:da875d80d5921080ff1aedfc92ce27ab00147385acbab8505a5f238ed64ab662",
+      "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",
+      "packages/physics/src/model/planet-spin-channel.js": "sha256-tokens:0ceb6f97254215e8813e2885e2d99de08b888e97ed90e510f693425c458dc231",
+      "packages/physics/src/model/published-periods.js": "sha256-tokens:cdd7cff538b53baa69839342208ab2cf57c4425e70b4680972e9910615c053c0",
+      "packages/physics/src/model/sun-and-eclipses.js": "sha256-tokens:30fdd008a2668afc3cc0d1f30d4efdc3fbfdd782e6ea16bea27237c56fdde05e",
+      "packages/physics/src/model/sun-mean-longitude.js": "sha256-tokens:60c491cca306606542d99bba1c3ee31916e67fe1694cd97786cac4dc21082266",
+      "packages/physics/src/model/surface.js": "sha256-tokens:b4ba955d3b8de315c83bc109fcaa88cd800ec40bf59afa718b4726ed4b051284",
+      "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
+      "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
+      "packages/physics/src/moon/apparent.cjs": "sha256-tokens:9bc3f09eba62e6f4ee94f3fddc6a2a65864f7c097dc6682ef20e31a8fc1e90b8",
+      "packages/physics/src/moon/arguments.cjs": "sha256-tokens:43fb935601b4aaa49e1e89620bc9c844faa3d02a9ebe9ebcacd720ae324d1cc0",
+      "packages/physics/src/moon/deep-ecc-channel.cjs": "sha256-tokens:ddee4bc66d609cd5ee9f926ea4f995c697d41268cab126a7f985a371ec1d4cc2",
+      "packages/physics/src/moon/month-chain.cjs": "sha256-tokens:debbc01d2ab8fbbd8abf9cba40208dbb45aca9b4deba919d9d48ac247a22330f",
+      "packages/physics/src/moon/plane-of-date.cjs": "sha256-tokens:25741cf0405897c5c9bcab9fb3ada5c91306e4aa726cf2237401774ef7e4c8b7",
+      "packages/physics/src/moon/series.cjs": "sha256-tokens:b041b823733cde00acc23bb9529c64b9d3cb0a9a8c61aed5f02c18c05522e7b6",
+      "packages/physics/src/moon/solar-perturbation-scales.cjs": "sha256-tokens:c868f6b36640da9e0eb72821bfecd8afd1dd45ec4c429630d6dfc0387828638d",
       "packages/physics/src/planets/chain-artifact.js": "sha256-tokens:21459aad95e9b46af13fb77ee5cade3b63d68ba49ac579435965518e768a5610",
       "packages/physics/src/planets/keplerian-chain.cjs": "sha256-tokens:452c07a901b784415811ac020713cdcc68cde9f5049a0571a7349c4e66b72442",
-      "tools/lib/scene-graph.js": "sha256-tokens:a96a6733118679c02ecec1ca68041677ff74d67fe6cd16a5c0772242059aba3d",
-      "tools/verify/measure-rms-by-epoch.js": "sha256-tokens:1505372d5eba8c55cbd9259c158dbdfa50d39b4d029f72dc2ad3153d34685394"
+      "packages/physics/src/planets/secular-series.cjs": "sha256-tokens:90cdad34352bc1a52bc0eaad93c297693d9b2164fd72aef17b99f790116cb1e2",
+      "packages/physics/src/sky/precession-iau1976.cjs": "sha256-tokens:0755f4218a2a5b0ed95485794e290ee297ef5a3fc8cfd4b9d52b59809c867a4a",
+      "tools/lib/constants.js": "sha256-tokens:e83c5da1467aeec42a86bcd12f2f5eb42ccc95fbb91cfe3c2dc05b4ff88fd3bc",
+      "tools/lib/deep-orbital-history.js": "sha256-tokens:5c987766502aac219c1e167484056257c79a9a1690d5011e48cb4207ce515cb9",
+      "tools/lib/deep-time.js": "sha256-tokens:3fad8e2139d48c8437da9421899a066773f8e996c81dd0fcd8d50661094b4a3f",
+      "tools/lib/keplerian-chain.js": "sha256-tokens:5f4e72488a9a3293e1ffa42eeb8f5fb936d2a9f1f55a8dcd7cdeea028c1989ad",
+      "tools/lib/model.js": "sha256-tokens:7077e51b69b41445f54cf68ef9443a1c94857c4f46fa366a1b91a6ca74b4d8f7",
+      "tools/lib/precession.js": "sha256-tokens:6ebb6e904557fa653bbac2b50ff68260d824726d472f3d120dd42fc43b48f01b",
+      "tools/lib/scene-graph.js": "sha256-tokens:45fd3093561a72cf3e46ce0fa6820b0eb8c4cb51023728ba75cd6e5d2cb89fdf",
+      "tools/verify/measure-rms-by-epoch.js": "sha256-tokens:db9671ff15b1cbe696feaa0aabe260ad35cd89ae06fa6d602846c0b4dfdf08d0"
     }
   }
 }

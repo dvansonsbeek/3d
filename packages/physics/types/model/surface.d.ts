@@ -6,7 +6,12 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
         siTropicalYearDays: number;
         /** THE ENGINE YEAR of a UT JD — the TT Julian year of the instant (jdUT + ΔT/86400, Julian years from J2000):
          *  the one axis every of-date read takes (doc 111 §1.31; the besselian's and the GMST's own). NOT the position
-         *  year below — 0.055 % apart, 25 kyr at 400 Ma, 2.4 Myr at the edge (§1.38, §1.51). @param {number} jdUT @returns {number} */
+         *  year below — 0.055 % apart, 25 kyr at 400 Ma, 2.4 Myr at the edge (§1.38, §1.51). THE ΔT HERE IS THE
+         *  FINDERS' CURVE (eclipse.deltaTSecondsAtJD — the calendar's bridge WITHOUT the trend anchor deltaTStart):
+         *  the SCENE's TT (the browser's _sceneJdTT / _engineYearTT, the Node twin's _osmYearForJD) adds the anchor,
+         *  so the scene's engine year sits exactly deltaTStart (58.484 s) later than this one at every epoch
+         *  (measured on sixteen JDs to −5 Myr, plan 74 E). Two conventions, both named; neither is wrong for its
+         *  readers — the finders' axis is this surface's, the scene's is the drawn frame's. @param {number} jdUT @returns {number} */
         engineYearFromJDUT: (jdUT: number) => number;
         positionYearToJDUT: (year: number) => (number | null);
         jdUTToPositionYear: (jdUT: number) => (number | null);

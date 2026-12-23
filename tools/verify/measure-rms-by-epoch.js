@@ -204,7 +204,7 @@ console.log('  • Moon is the prime suspect for ≫1× ratios at extended epoch
 // Registry keys (tools/docs/model-values.mjs) and doc 109 §16 read this file;
 // the freshness gate re-hashes the inputs on every check.
 if (process.argv.includes('--write')) {
-  const { buildInputsBlock } = require('../lib/artifact-inputs.js');
+  const { buildInputsBlock, modelSourceFiles } = require('../lib/artifact-inputs.js');
   const perTarget = {};
   for (const name of TARGET_LIST) {
     const buckets = {};
@@ -229,10 +229,28 @@ if (process.argv.includes('--write')) {
       'tools/verify/measure-rms-by-epoch.js',
       'data/jpl-cache.json',
       'tools/lib/scene-graph.js',
+      // the J2000 → of-date rotation the JPL comparison frames its residuals in — the module read and its home (plan 74 B; §1.16)
+      'tools/lib/precession.js',
+      'packages/physics/src/sky/precession-iau1976.cjs',
       'packages/physics/src/planets/keplerian-chain.cjs',
       'packages/physics/src/planets/chain-artifact.js',
-      // the ONE eccentricity law body — the Moon rows ride its E-factor
-      // (Stage A′ of the engine-switch record):
+      // What the scene twin RUNS ON (plan 74 G: the record had declared the twin's file and the chain's evaluator
+      // only, and sat stale from plan 70 to plan 74 while the day-length law, the ΔT re-close and the banks
+      // moved every century's residual — §1.16): the Node adapter layer, the shipped model and its slices, the
+      // lunar factories the twin wires, the one-source movement's factory, the embed and the banks.
+      'tools/lib/constants.js', 'tools/lib/deep-time.js', 'tools/lib/model.js',
+      'tools/lib/keplerian-chain.js', 'tools/lib/deep-orbital-history.js',
+      ...modelSourceFiles(),
+      'packages/physics/src/earth/deep-orbital-history.cjs', 'packages/physics/src/earth/frame-of-date.cjs',
+      'packages/physics/src/earth/scene-obliquity.cjs', 'packages/physics/src/earth/year-lengths.cjs',
+      'packages/physics/src/deltat/deep-time-chain.js', 'packages/physics/src/deltat/deep-time.cjs',
+      'packages/physics/src/moon/arguments.cjs', 'packages/physics/src/moon/series.cjs', 'packages/physics/src/moon/apparent.cjs',
+      'packages/physics/src/moon/plane-of-date.cjs', 'packages/physics/src/moon/solar-perturbation-scales.cjs',
+      'packages/physics/src/moon/deep-ecc-channel.cjs', 'packages/physics/src/moon/month-chain.cjs',
+      'packages/physics/src/chain-cycles/index.cjs', 'packages/physics/src/planets/secular-series.cjs',
+      'packages/physics/src/constants/generated.js', 'packages/physics/src/constants/coefficients.js',
+      'data/nbody-secular-series.json', 'data/nbody-secular-frequencies.json', 'data/nbody-deep-secular-modes.json',
+      'data/spin-axis-checkpoints.json', 'data/lunar-cumulative-checkpoints.json', 'data/obliquity-beat-table.json',
     ]),
   };
   const outPath = path.resolve(__dirname, '..', '..', 'data', 'chain-vs-jpl-rms.json');

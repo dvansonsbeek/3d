@@ -83,13 +83,16 @@
   },
   "inputs": {
     "generator": "node tools/explore/k6-mass-counterfactual.mjs --write",
+    "runtime_sec": 2,
     "files": {
       "data/nbody-secular-frequencies.json": "sha256-content:ddca9bdad8149696e3da1f68fa29a3317ff4dab6b76a35d286dc2bf0e12eee85",
+      "packages/physics/src/earth/mass-chain.cjs": "sha256-tokens:5903310631f3c1a6841a9240f45061956bc30601982090c475ebf27e49dcff86",
+      "packages/physics/src/math/angles.cjs": "sha256-tokens:7170906fa798ffb1642fc069dba206261e2ea0f82383c34acda5bd3c652db21d",
       "packages/physics/src/planets/keplerian-chain.cjs": "sha256-tokens:452c07a901b784415811ac020713cdcc68cde9f5049a0571a7349c4e66b72442",
       "tools/explore/j2000-state.mjs": "sha256-tokens:e81bfcb5d4748762160e2724c9a6092ab92437c08b9f0f90bf75ce9200bace77",
-      "tools/explore/k6-mass-counterfactual.mjs": "sha256-tokens:560188050fa475ff10c15b222f583c86622454783547df9fbddedca1569d8303",
+      "tools/explore/k6-mass-counterfactual.mjs": "sha256-tokens:0a2718867e4b81803e73e60f894019b324c082693f113329abf19adc36a6191a",
       "tools/explore/nbody-wh.mjs": "sha256-tokens:ac555e857e2553870716ebf687b17371de86a5ca5400ea8a670b7f89158dd618",
-      "tools/lib/constants.js": "sha256-tokens:3a5fee19b6b04449a0784e7933c65ad8f632140b11bc9e64be7ef0283fda6647"
+      "tools/lib/constants.js": "sha256-tokens:e83c5da1467aeec42a86bcd12f2f5eb42ccc95fbb91cfe3c2dc05b4ff88fd3bc"
     }
   }
 }

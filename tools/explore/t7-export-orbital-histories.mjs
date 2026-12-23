@@ -69,6 +69,10 @@ const SELF_REL = 'tools/explore/t7-export-orbital-histories.mjs';
 const INPUTS = ['data/nbody-secular-series.json', 'data/nbody-deep-secular-modes.json',
   'packages/physics/src/earth/deep-orbital-history.cjs', 'packages/physics/src/planets/chain-artifact.js',
   'tools/lib/deep-orbital-history.js', 'tools/lib/deep-time.js', 'tools/lib/constants.js', SELF_REL,
+  'packages/physics/src/earth/mass-chain.cjs', 'packages/physics/src/math/angles.cjs',   // constants.js binds both directly (plan 74 C; §1.16)
+  // the bank the tier SEATS on: a seat is a value when the bank is older than the physics, so the cascade must order
+  // this exporter after the bank (plan 74 G: measured 2.6e-8° in ϖ at +1 Myr between the old and the regenerated bank)
+  'data/spin-axis-checkpoints.json',
   'packages/physics/src/deltat/deep-time-chain.js', 'packages/physics/src/deltat/deep-time.cjs',
   'packages/physics/src/deltat/cycles.cjs', 'packages/physics/src/layer0/index.js',
   'packages/physics/src/layer0/derive-params.js', 'packages/physics/src/earth/day-length-law.cjs',

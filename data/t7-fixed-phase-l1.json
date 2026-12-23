@@ -1472,7 +1472,7 @@
   "script": "scripts/t7_fixed_phase_l1.py",
   "plan": "holisticuniverse plan 06 \u00a74 T7",
   "doc": "docs/92-climate-formula.md",
-  "runtime_sec": 24.527987241744995,
+  "runtime_sec": 26.574363708496094,
   "environment": {
    "python": "3.12.3",
    "numpy": "2.4.1",
@@ -1490,7 +1490,7 @@
    "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
    "scripts/milankovitch_climate_formula.py": "sha256:1aa127a884f893a0d207aec785214c86f4abe5c86a1895444d5bcf61f1ef31be",
    "scripts/t7_fixed_phase_l1.py": "sha256:f10f77e68a3c87ee23cede015ed989e2c8f29c6fd74250cf7fb14d78ed9388ae",
-   "tools/explore/t7-export-orbital-histories.mjs": "sha256-tokens:8ef7b1248c8bcd52024a5caa686d05689d8d0d2553522615f9d05ab77b5e6612"
+   "tools/explore/t7-export-orbital-histories.mjs": "sha256-tokens:bddf4df06c498e8e8a7d79ecd2429006a3c690526a124aea2eda3edb710ede1a"
   }
  }
 }

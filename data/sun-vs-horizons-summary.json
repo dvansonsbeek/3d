@@ -844,13 +844,13 @@
   },
   "inputs": {
     "generator": "node tools/verify/sun-vs-horizons.js --write",
-    "runtime_sec": 46,
+    "runtime_sec": 48,
     "files": {
-      "data/ice-threshold-fit.json": "sha256-content:cce58a2bde831524abfaef0090a7cdfd2d92d49e1f71b6547bb57e165bb28e16",
+      "data/ice-threshold-fit.json": "sha256-content:e4245267123cd7ac6f6c4d4647252b3351fdb4eacf1ee01c02f0591cd5a2d756",
       "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
       "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:bf00b6e98c9b3a541716f69927f9ca5440929cda54cd74d1554accd0c7b5811c",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:b5bef32f720ab07955dce55e72e65fd5b2acf5ca1a22aeb0c7dcc1648a5cba2a",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",

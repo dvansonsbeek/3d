@@ -29,7 +29,8 @@ const REL = 'data/nbody-campaign-seed.json';
 const OUT = path.join(ROOT, REL);
 const SELF = 'tools/verify/nbody-campaign-seed.js';
 const SEED_HOME = 'tools/explore/j2000-state.mjs';
-const INPUT_FILES = [SELF, SEED_HOME, 'tools/lib/constants.js', 'public/input/astro-reference.json'];
+const INPUT_FILES = [SELF, SEED_HOME, 'tools/lib/constants.js', 'public/input/astro-reference.json',
+  'packages/physics/src/earth/mass-chain.cjs', 'packages/physics/src/math/angles.cjs'];   // constants.js binds both directly (plan 74 C; §1.16)
 const WRITE = process.argv.includes('--write');
 
 /** Every value the campaign's three generators read from the seed module and the constants, at full precision. */

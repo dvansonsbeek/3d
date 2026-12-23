@@ -45,10 +45,11 @@
   ],
   "inputs": {
     "generator": "node tools/verify/analemma-envelope.js --write",
+    "runtime_sec": 3,
     "files": {
       "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
-      "data/obliquity-beat-table.json": "sha256-content:455146462665e4a9e465009a8da6bf029e99ad5a8ebf9a90b9e33ebcfc3bb938",
-      "data/spin-axis-checkpoints.json": "sha256-content:df6fe9df12b3e251050ed2219654f9159bee5bee2c2becd3d71a94153a379494",
+      "data/obliquity-beat-table.json": "sha256-content:c455949db9acb4dd5ece2e6fe852f29a6c14757684151ed208720671b8c5d317",
+      "data/spin-axis-checkpoints.json": "sha256-content:fb303b3e3feb37d35137dcf4439bd7526ee00bd2d9cf00ed1f0c3f0fcccae8c5",
       "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
       "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
       "packages/physics/src/model/context.js": "sha256-tokens:8c43ad51678a96803e29ffa127c4c7083d174da8dd66e5762c50390c7615419e",

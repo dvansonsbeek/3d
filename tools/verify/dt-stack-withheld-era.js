@@ -97,6 +97,8 @@ const INPUT_FILES = [
   'public/input/climate-formula-coefficients.json',
   'tools/lib/constants.js',
   'tools/lib/deep-time.js',
+  'packages/physics/src/earth/mass-chain.cjs',   // constants.js binds these two directly (plan 74 C) — declared beside it (§1.16)
+  'packages/physics/src/math/angles.cjs',
 ];
 
 const FLAG_SETS = [

@@ -100,6 +100,17 @@ data/*.json ─────────┤  (the fit artifacts, the N-body artif
   family its delegates; the layer gates and the browser epoch-consistency gate
   pin the twins. A quantity's home is found by its slice's filename under
   `src/model/` or `packages/physics/src/`.
+- **The Node tools read the package through ONE adapter layer**, `tools/lib/`
+  (plan 74): every module there either binds `@essrt/physics` to the Node
+  side's artifacts, constants and conventions (`model.js` the ONE shipped
+  model instance, `constants.js`, `deep-time.js`, `orbital-engine.js`, the
+  Keplerian chain and the one-source movement as Node bindings of the package
+  factories, `scene-graph.js` the scene twin — its own placement geometry,
+  every quantity of date a read) or is reference data (the ELP evaluators,
+  the Horizons client, the Laskar table). Nothing of date is computed in the
+  layer; `tools/lib` is lint- and typecheck-covered, and `check:boundaries`
+  pins that physics imports nothing from it (the layer carries the GPL
+  evaluators and the Tychosium scaffold).
 - **Static files are addressed by their repo-relative path** (`public/…`,
   `data/…`): `fetchRepoJson` reads the local copy first and falls back to the
   repository's `main` branch on a miss. The build ships `public/` and

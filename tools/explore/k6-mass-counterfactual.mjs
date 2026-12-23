@@ -57,6 +57,7 @@ const OUT = path.join(ROOT, 'data', 'k6-mass-counterfactual.json');
 const INPUT_FILES = [
   'tools/explore/k6-mass-counterfactual.mjs', 'tools/explore/nbody-wh.mjs', 'tools/explore/j2000-state.mjs',
   'tools/lib/constants.js', 'packages/physics/src/planets/keplerian-chain.cjs', 'data/nbody-secular-frequencies.json',
+  'packages/physics/src/earth/mass-chain.cjs', 'packages/physics/src/math/angles.cjs',   // constants.js binds both directly (plan 74 C; §1.16)
 ];
 
 const DT_DAYS = 2, SAMPLE_DAYS = 10, HALF_YEARS = 300;   // the pipeline's window-run configuration

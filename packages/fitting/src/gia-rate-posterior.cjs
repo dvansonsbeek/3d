@@ -178,6 +178,8 @@ function main() {
     'data/ice-threshold-fit.json',
     'tools/lib/deep-time.js',
     'tools/lib/constants.js',
+    'packages/physics/src/earth/mass-chain.cjs',   // constants.js binds these two directly (plan 74 C) — declared beside it (§1.16)
+    'packages/physics/src/math/angles.cjs',
     'packages/physics/src/deltat/deep-time-chain.js',
     'packages/physics/src/deltat/deep-time.cjs',
     'packages/physics/src/deltat/cycles.cjs',

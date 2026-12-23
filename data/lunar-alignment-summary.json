@@ -786,10 +786,11 @@
   },
   "inputs": {
     "generator": "node tools/verify/lunar-alignment.js --write",
+    "runtime_sec": 148,
     "files": {
       "data/core-mantle-resonator-stage1.json": "sha256-content:bd3e5765e50ce25791f87caa9377161f353d70b0d9281000a93fad33d1e3467c",
       "data/deltaT-4flag-fit.json": "sha256-content:a5564c414aae6ef9b5fe34a230f8f869846ce578328605151bc29417b37e51f8",
-      "data/ice-threshold-fit.json": "sha256-content:cce58a2bde831524abfaef0090a7cdfd2d92d49e1f71b6547bb57e165bb28e16",
+      "data/ice-threshold-fit.json": "sha256-content:e4245267123cd7ac6f6c4d4647252b3351fdb4eacf1ee01c02f0591cd5a2d756",
       "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
       "data/rspa20160404supp2/Table-S10.txt": "sha256:67a949e3a80574880b3e79338c3527fe9b7be639dd2c06080a098b75610abe7f",
       "data/rspa20160404supp2/Table-S11.txt": "sha256:19538f6ff8889df919da4ed1587296d540c9827d1155b605d9f3da0428916d2c",
@@ -799,7 +800,7 @@
       "packages/api/src/app.js": "sha256-tokens:04a6538d819af4b9dbda1c1796582534624c39ef04b9649f5ef3a457e5681213",
       "packages/physics/src/chain-cycles/index.cjs": "sha256-tokens:be6f1ddec40154c86c1e8f2f71b9462a927b992e3cb60a214511f5ffd8d709ea",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:bf00b6e98c9b3a541716f69927f9ca5440929cda54cd74d1554accd0c7b5811c",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:b5bef32f720ab07955dce55e72e65fd5b2acf5ca1a22aeb0c7dcc1648a5cba2a",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
@@ -849,7 +850,7 @@
       "public/input/lunar-eclipses-nasa.json": "sha256-content:3a734f6e8f06628f2135f09160c0a2a2ea6441528815ccbed048a61e0118b986",
       "public/input/lunar-eclipses-stephenson-2016.json": "sha256-content:c082918aaa96aed902b7222c1171003493bab3acad37c4f78adacbae3e69ba84",
       "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27",
-      "tools/lib/deep-time.js": "sha256-tokens:2df2c4404e3b4e19cf02a5a1f6724fad926c7df5f49371cf938edd0bd90f1b06",
+      "tools/lib/deep-time.js": "sha256-tokens:3fad8e2139d48c8437da9421899a066773f8e996c81dd0fcd8d50661094b4a3f",
       "tools/verify/lunar-alignment.js": "sha256-tokens:8e0b33efc7d961714e38e44a4784b7cb012fd8789c30001e518131d7c0e2c7bc"
     }
   }

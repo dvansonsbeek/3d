@@ -85,6 +85,8 @@ const INPUT_FILES = [
   'tools/lib/deep-orbital-history.js',
   'tools/lib/deep-time.js',
   'tools/lib/constants.js',
+  'packages/physics/src/earth/mass-chain.cjs',   // constants.js binds these two directly (plan 74 C) — declared beside it (§1.16)
+  'packages/physics/src/math/angles.cjs',
   'data/nbody-secular-series.json',
   'data/nbody-deep-secular-modes.json',
   'packages/physics/src/planets/chain-artifact.js',
