@@ -71,27 +71,6 @@ function buildPlanetChainsFromArtifact(opts = {}) {
   return KC.buildPlanetChainsFromArtifactData(loadEngineDArtifact(), opts);
 }
 
-/** Build the per-planet chain inputs: anchors from injected J2000 vectors +
- *  era-typed rates from the governed engine-D artifact.
- *  @param {Object<string,number[]>} hzVectors  {planet: [x,y,z km, vx,vy,vz km/s]}
- *  @param {Object<string,number>} gmPlanets    {planet: GM km³/s²}
- *  @param {Object<string,number>=} windowMeanMotionsDegPerYr  engine-D-measured
- *         window mean motions (until the artifact carries them; default osculating) */
-function buildPlanetChains(hzVectors, gmPlanets, windowMeanMotionsDegPerYr = {}) {
-  const art = loadEngineDArtifact();
-  const chains = {};
-  for (const key of Object.keys(hzVectors)) {
-    const st = hzVectors[key];
-    const anchor = computeOsculatingElements(st.slice(0, 3), st.slice(3, 6), C.GM_SUN + gmPlanets[key]);
-    chains[key] = {
-      anchor,
-      periRateArcsecCy: art.windowRatesArcsecCy.gr[key],
-      meanMotionDegPerYr: windowMeanMotionsDegPerYr[key] ?? null,
-    };
-  }
-  return chains;
-}
-
 module.exports = {
   ANCHOR_EPOCH_YEAR: KC.ANCHOR_EPOCH_YEAR,
   ANCHOR_EPOCH_JD: KC.ANCHOR_EPOCH_JD,
@@ -99,9 +78,6 @@ module.exports = {
   secularSeriesOverride,
   computePoissonArgRad: KC.computePoissonArgRad,
   computeOsculatingElements,
-  solveKeplerRad: KC.solveKeplerRad,
   computeHeliocentricEclipticFromElements: KC.computeHeliocentricEclipticFromElements,
   computePlanetElementsAtYear: KC.computePlanetElementsAtYear,
-  buildPlanetChains,
-  loadEngineDArtifact,
 };

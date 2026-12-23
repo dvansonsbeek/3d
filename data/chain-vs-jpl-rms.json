@@ -337,7 +337,7 @@
   },
   "inputs": {
     "generator": "node tools/verify/measure-rms-by-epoch.js --write",
-    "runtime_sec": 29,
+    "runtime_sec": 32,
     "files": {
       "data/jpl-cache.json": "sha256-content:88bbe51a89636e85188bb678507aca429bd1af0cb75f40e01be7989940a721a2",
       "data/lunar-cumulative-checkpoints.json": "sha256-content:1e426a31120d9fd8d84069bc6969032e0d579c8081c8446bc60b2cae04961b68",
@@ -370,7 +370,7 @@
       "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",
       "packages/physics/src/model/planet-spin-channel.js": "sha256-tokens:0ceb6f97254215e8813e2885e2d99de08b888e97ed90e510f693425c458dc231",
       "packages/physics/src/model/published-periods.js": "sha256-tokens:cdd7cff538b53baa69839342208ab2cf57c4425e70b4680972e9910615c053c0",
-      "packages/physics/src/model/sun-and-eclipses.js": "sha256-tokens:a37dcec3619edf7f1880f065a81fa8d4526dee13ca4467e8eb455ff2980db7a1",
+      "packages/physics/src/model/sun-and-eclipses.js": "sha256-tokens:ed7b12d1b43c4129509b3735de6403da78da2013ba66b503c5ea35d422b3f2bb",
       "packages/physics/src/model/sun-mean-longitude.js": "sha256-tokens:60c491cca306606542d99bba1c3ee31916e67fe1694cd97786cac4dc21082266",
       "packages/physics/src/model/surface.js": "sha256-tokens:9ee737a17ad23841bb70af32aabbc135498db9cb5d94e78783a92c488894fc83",
       "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
@@ -389,7 +389,7 @@
       "tools/lib/constants.js": "sha256-tokens:e83c5da1467aeec42a86bcd12f2f5eb42ccc95fbb91cfe3c2dc05b4ff88fd3bc",
       "tools/lib/deep-orbital-history.js": "sha256-tokens:5c987766502aac219c1e167484056257c79a9a1690d5011e48cb4207ce515cb9",
       "tools/lib/deep-time.js": "sha256-tokens:3fad8e2139d48c8437da9421899a066773f8e996c81dd0fcd8d50661094b4a3f",
-      "tools/lib/keplerian-chain.js": "sha256-tokens:5f4e72488a9a3293e1ffa42eeb8f5fb936d2a9f1f55a8dcd7cdeea028c1989ad",
+      "tools/lib/keplerian-chain.js": "sha256-tokens:b41f20ed0219642045ee087117b6e2ddd8509e05f7623d109904e508c4feb624",
       "tools/lib/model.js": "sha256-tokens:7077e51b69b41445f54cf68ef9443a1c94857c4f46fa366a1b91a6ca74b4d8f7",
       "tools/lib/precession.js": "sha256-tokens:6ebb6e904557fa653bbac2b50ff68260d824726d472f3d120dd42fc43b48f01b",
       "tools/lib/scene-graph.js": "sha256-tokens:c8a774b2435b7b365da666b501d00a98a47cc5b0e3485166c5687dd098b19fec",

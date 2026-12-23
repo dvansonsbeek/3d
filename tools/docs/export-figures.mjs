@@ -49,10 +49,21 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const hashMatch = readFileSync(join(ROOT, 'packages', 'physics', 'src', 'constants', 'coefficients.js'), 'utf8')
   .match(/export const COEFFICIENTS_HASH = "([0-9a-f]+)"/);
 if (!hashMatch) { console.error('export-figures: COEFFICIENTS_HASH not found in packages/physics/src/constants/coefficients.js — run npm run constants:generate'); process.exit(2); }
+// THE STAMP'S SECOND HALF (plan 74's close, the owner's finding of 2026-12-23): the coefficients hash alone is blind
+// to a data cascade — plan 74 G moved the forecast embed (FORECAST_ARTIFACT_HASH 4c25377b → 3c971e25, the forward
+// rows at their last printed digit) while COEFFICIENTS_HASH and the label held, and hu's rule 4 read 74/74 green
+// over forward-drawing figures whose data had moved. Every `*_HASH` the package exports is stamped, so a moved
+// embedded ARTIFACT re-stales the pictures drawn from it exactly as a moved coefficient does.
+const PHYSICS = await import('@essrt/physics');
+const EMBEDS = Object.freeze(Object.fromEntries(
+  Object.entries(PHYSICS).filter(([k, v]) => /_HASH$/.test(k) && typeof v === 'string').sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, `sha256:${v}`]),
+));
+if (EMBEDS.COEFFICIENTS_HASH !== `sha256:${hashMatch[1]}`) { console.error('export-figures: the installed @essrt/physics COEFFICIENTS_HASH differs from the source embed — rebuild the package links (npm ci) before exporting'); process.exit(2); }
 /** what the pictures are drawn from — stamped on every written entry */
 const STAMP = Object.freeze({
   modelVersion: JSON.parse(readFileSync(join(ROOT, 'public', 'input', 'model-version.json'), 'utf8')).modelVersion,
   coefficients: `sha256:${hashMatch[1]}`,
+  embeds: EMBEDS,
 });
 
 const KV = Object.fromEntries(process.argv.slice(2).filter((a) => a.includes('=')).map((a) => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; }));
@@ -234,7 +245,7 @@ try {
 // entry keeps its earlier stamp, so a partial run cannot pass a stale figure off as fresh).
 if (written) {
   writeFileSync(resolve(KV.manifest), `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log(`stamped ${written} entr${written === 1 ? 'y' : 'ies'} in ${KV.manifest}: ${STAMP.modelVersion} · ${STAMP.coefficients}`);
+  console.log(`stamped ${written} entr${written === 1 ? 'y' : 'ies'} in ${KV.manifest}: ${STAMP.modelVersion} · ${STAMP.coefficients} · ${Object.keys(EMBEDS).length} embedded-artifact hashes`);
 }
 if (failed) process.exit(1);
 console.log(`${entries.length} figure(s) → ${OUT}${PAPER ? ` (paper copies → ${PAPER})` : ''}`);

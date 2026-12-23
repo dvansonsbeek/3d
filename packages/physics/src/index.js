@@ -117,6 +117,10 @@ export { computeMassChainJ2000, computeMoonPeriodsJ2000 } from './earth/mass-cha
 export { SECONDS_PER_DAY, DAYS_PER_JULIAN_YEAR, JULIAN_CENTURY_DAYS, SECONDS_PER_JULIAN_YEAR } from './constants/units.cjs';
 // THE NAVIGABLE DOMAIN (time/navigable-domain.cjs, ONE home): how far every deep-jump table is built or banked.
 export { NAVIGABLE_PAST_YEARS, NAVIGABLE_FUTURE_YEARS, deepTierWalkSpanYears } from './time/navigable-domain.cjs';
+// THE SCENE'S CLOCK (time/scene-clock.cjs, ONE home): UT + (deltaTStart + the finders' curve) → the scene TT, and the
+// engine year of a TT instant — the arithmetic the browser's _sceneJdTT / _engineYearTT and the model's own
+// time.sceneJdTTFromJDUT / sceneYearFromJDUT share (plan 74; doc 111 §1.31).
+export { sceneJdTTFromCurve, engineYearFromJdTT } from './time/scene-clock.cjs';
 // D4b: the one-source cardinal structure — the EoC layer (year lengths,
 // crossing offsets, the e(t)-proportional spread) on the movement's own
 // e(t)/ϖ(t). Absolute dates deliberately excluded (per-renderer mean chain).

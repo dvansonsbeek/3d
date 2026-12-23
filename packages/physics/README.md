@@ -44,7 +44,7 @@ subpath export) generated from the sources' JSDoc — `import` from
 The full surface, written from the `exports` map in `package.json`:
 
 <!-- generated:physics-readme-exports -->
-47 subpath exports beside the root (`@essrt/physics`), each a CJS module with its declaration file in `types/`:
+48 subpath exports beside the root (`@essrt/physics`), each a CJS module with its declaration file in `types/`:
 
 - **(top level)** — `chain-cycles`
 - **cardinal** — `cardinal/one-source-structure`
@@ -58,7 +58,7 @@ The full surface, written from the `exports` map in `package.json`:
 - **phase** — `phase/deep-calendar`
 - **planets** — `planets/geometry`, `planets/orbit-chain`, `planets/keplerian-chain`, `planets/spin-channel`, `planets/secular-shape`, `planets/inv-plane-frame`, `planets/secular-series`, `planets/model`, `planets/display-names`
 - **sky** — `sky/galactic-frame`
-- **time** — `time/calendar`, `time/navigable-domain`
+- **time** — `time/calendar`, `time/scene-clock`, `time/navigable-domain`
 <!-- /generated:physics-readme-exports -->
 
 For rendered display values (day/year lengths, precession rates, orbital

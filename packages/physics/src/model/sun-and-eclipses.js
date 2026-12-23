@@ -3,7 +3,8 @@
  *
  * One slice of `assembleModel` (../model.js): receives the context the earlier slices built, returns the bindings the later ones read.
  */
-import { DAYS_PER_JULIAN_YEAR, SECONDS_PER_DAY } from '../constants/units.cjs';
+import { SECONDS_PER_DAY } from '../constants/units.cjs';
+import { engineYearFromJdTT, sceneJdTTFromCurve } from '../time/scene-clock.cjs';
 import { createBesselian } from '../eclipse/besselian.cjs';
 import { createEclipseFinders } from '../eclipse/finders.cjs';
 import { createEclipseFormula } from '../eclipse/formula.cjs';
@@ -189,16 +190,15 @@ export function assembleSunAndEclipses(ctx) {
    *  years from J2000), never the position-COUNT year the deep calendar's `jdUTToYear` returns (0.055 % apart, 2.4 Myr at
    *  the edge — §1.51). The besselian's of-date reads and the GMST take it; published as `time.engineYearFromJDUT`.
    *  @param {number} jdUT @returns {number} */
-  const engineYearFromJDUT = (jdUT) => 2000 + (jdUT + frameworkDeltaTSecondsAtJD(jdUT) / SECONDS_PER_DAY - j2000JD) / DAYS_PER_JULIAN_YEAR;
+  const engineYearFromJDUT = (jdUT) => engineYearFromJdTT(jdUT + frameworkDeltaTSecondsAtJD(jdUT) / SECONDS_PER_DAY);
   /** THE SCENE'S TT of a UT JD — the drawn frame's clock: UT + (deltaTStart + the finders' curve) / 86400, the anchor the
-   *  fit's own (FIT.DT_ANCHOR). The two twins composed this themselves (the browser's _sceneJdTT, the Node twin's
-   *  _jdTTToolsFromUT) until plan 74 H; plan 74 E measured the scene's engine year exactly deltaTStart (58.484 s) later
-   *  than `engineYearFromJDUT`'s at every epoch to −5 Myr — two clocks, both named here (doc 111 §1.31).
-   *  @param {number} jdUT @returns {number} */
-  const sceneJdTTFromJDUT = (jdUT) => jdUT + (F.DT_ANCHOR.deltaTStartSeconds + frameworkDeltaTSecondsAtJD(jdUT)) / SECONDS_PER_DAY;
+   *  fit's own (FIT.DT_ANCHOR); the arithmetic ONE home time/scene-clock.cjs (the browser's _sceneJdTT reads the same).
+   *  Plan 74 E measured the scene's engine year exactly deltaTStart (58.484 s) later than `engineYearFromJDUT`'s at
+   *  every epoch to −5 Myr — two clocks, both named here (doc 111 §1.31). @param {number} jdUT @returns {number} */
+  const sceneJdTTFromJDUT = (jdUT) => sceneJdTTFromCurve(jdUT, frameworkDeltaTSecondsAtJD(jdUT), F.DT_ANCHOR.deltaTStartSeconds);
   /** The scene's engine year — the SCENE TT in Julian years from J2000: the one argument the one-source sample and the
    *  chain planets take in both drawn twins (the browser's _engineYearTT). @param {number} jdUT @returns {number} */
-  const sceneYearFromJDUT = (jdUT) => 2000 + (sceneJdTTFromJDUT(jdUT) - j2000JD) / DAYS_PER_JULIAN_YEAR;
+  const sceneYearFromJDUT = (jdUT) => engineYearFromJdTT(sceneJdTTFromJDUT(jdUT));
   const besselian = createBesselian({
     moonFullAtDaysTT: /** @param {number} dDaysTT */ (dDaysTT) => {
       const ev = moonSeries.sceneEvalAt(dDaysTT);
