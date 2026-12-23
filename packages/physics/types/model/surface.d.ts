@@ -11,8 +11,14 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
          *  the SCENE's TT (the browser's _sceneJdTT / _engineYearTT, the Node twin's _osmYearForJD) adds the anchor,
          *  so the scene's engine year sits exactly deltaTStart (58.484 s) later than this one at every epoch
          *  (measured on sixteen JDs to −5 Myr, plan 74 E). Two conventions, both named; neither is wrong for its
-         *  readers — the finders' axis is this surface's, the scene's is the drawn frame's. @param {number} jdUT @returns {number} */
+         *  readers — the finders' axis is this one's, the drawn frame's is `sceneYearFromJDUT` below. @param {number} jdUT @returns {number} */
         engineYearFromJDUT: (jdUT: number) => number;
+        /** THE SCENE'S TT of a UT JD — the drawn frame's clock, UT + (deltaTStart + the finders' curve) / 86400 (plan 74 H;
+         *  the Node scene twin binds it, the browser's _sceneJdTT is the same ops). @param {number} jdUT @returns {number} */
+        sceneJdTTFromJDUT: (jdUT: number) => number;
+        /** The scene's engine year — the scene TT in Julian years from J2000: the one argument the one-source sample and
+         *  the chain planets take in the drawn twins. @param {number} jdUT @returns {number} */
+        sceneYearFromJDUT: (jdUT: number) => number;
         positionYearToJDUT: (year: number) => (number | null);
         jdUTToPositionYear: (jdUT: number) => (number | null);
         positionYearToJDTT: (year: number) => (number | null);
@@ -167,6 +173,10 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
     }>;
     earth: Readonly<{
         perihelionLongitudeDeg: (year: number) => number;
+        /** The one-source SAMPLE at an engine year — ε, e, ϖ of date and the frame vectors the Earth frame of date is
+         *  placed from (earth/frame-of-date computeEarthFrameOfDate); the drawn twins read THIS (plan 74 H) instead of
+         *  building the movement a second time. Clamped to the navigable domain (doc 111 §1.36). @param {number} year */
+        oneSourceSampleAt: (yearIn: number) => any;
         obliquityDeg: (year: number) => number;
         /** The hybrid's own domain, [yearFrom, yearTo] — the banked ζ series' span, ±10 Myr about J2000 (the published surfaces serve `obliquityDeg` inside it only; null without a series, i.e. a bare createModel()). */
         obliquityHybridDomainYears: [number, number] | null;
@@ -315,6 +325,99 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
             perigeeRateIcrfDegPerCy: number;
             nodeRateIcrfDegPerCy: number;
         }>;
+        arguments: {
+            argsAt: (jdTT: number) => MoonArgsDeg;
+            meanElongationUnwrappedDeg: (jdTT: number) => number | null;
+            fwArgs: (jdTT: number) => MoonArgsDeg;
+            fwArgsDeep: (jd: number) => MoonArgsDeg | null;
+            pureMeeusArgs: (jdTT: number) => MoonArgsDeg;
+            planetaryCarrier: (T: number) => number;
+            obliquityCarrier: (T: number) => number;
+            lpSecularCompletion: (T: number) => number;
+            apsidalNodalSecularCompletion: (T: number) => {
+                w: number;
+                om: number;
+            };
+            bundle: {
+                LP0: number;
+                D0: number;
+                M0: number;
+                MP0: number;
+                F0: number;
+                LPR: 481267.88123421;
+                DR: 445267.1114034;
+                MR: 35999.0502909;
+                WDOT: number;
+                NDOT: number;
+                T2_W: number;
+                T2_N: number;
+                T3_W: number;
+                T3_N: number;
+                T2_LP: number;
+                T2_LP_TIDAL: number;
+                S_W: number;
+                S_N: number;
+                S_W_PHYS: number;
+                S_N_PHYS: number;
+                W_ICRF: number;
+                N_ICRF: number;
+                P0: number;
+                T2F: number;
+            };
+            recordCarrierPrefixes: (limitCy: number | {
+                past: number;
+                future: number;
+            }) => Record<string, {
+                fwd: number[];
+                bwd: number[];
+            }>;
+            carrierSeatStatus: () => Record<string, {
+                fwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+                bwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+            }>;
+            _rateCompletion: () => {
+                rc: {
+                    ok: boolean;
+                    pFix: (dyYears: number) => number;
+                    pdSlopeDegPerCy2: number;
+                };
+                anchors: {
+                    ok: boolean;
+                    Lp: number;
+                    w: number;
+                    om: number;
+                    Lsun: number;
+                    ws: number;
+                    Tq: number;
+                };
+            };
+        };
+        series: {
+            sceneEvalAt: (dDaysTT: number) => {
+                thetaAddRad: number;
+                lonDeg: number;
+                latRad: number;
+                latDeg: number;
+                distKm: number;
+                T: number;
+            };
+            truncatedLonDeg: (jdUT: number) => number;
+            truncatedBetaDeg: (jdUT: number) => number;
+            truncatedDistanceKm: (jdUT: number) => number;
+            additionalArgs: (T: number, dDaysTT: number) => {
+                A1: number;
+                A2: number;
+                A3: number;
+            };
+        };
         lonDegAtJD: (jd: number) => number;
         betaDegAtJD: (jd: number) => number;
         distanceKmAtJD: (jd: number) => number;

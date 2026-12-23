@@ -295,9 +295,9 @@ const allTypes = ['SS', 'WS', 'VE', 'AE', 'PERI', 'APH'];
 // and nothing announced it for a long time because nothing checked.
 const DT = require(path.join(TOOLS_LIB, 'deep-time.js'));
 {
-  const dtOff = process.env.SG_DEEP_TIME === '0';
-  const chainYear = dtOff ? C.meanSolarYearDays : DT.SI_TROPICAL_YEAR_DAYS;
-  console.error(`Deep time: ${dtOff ? 'OFF (SG_DEEP_TIME=0)' : 'ON'}`);
+  // the scene runs deep time, always (the snapshot toggle left with plan 74 H — a snapshot-basis CSV disagreed
+  // with the browser scene by ~118 ms per year)
+  const chainYear = DT.SI_TROPICAL_YEAR_DAYS;
   // One-source movement (Stage C-4b): the standing regeneration mode. A run
   // WITHOUT it produces the legacy K-movement CSV — valid only for
   // baseline-capture comparisons, never for a shipped 6c/6d fit basis.
@@ -312,13 +312,6 @@ const DT = require(path.join(TOOLS_LIB, 'deep-time.js'));
     console.error('');
   }
   console.error(`Chaining year: ${chainYear.toFixed(9)} d`);
-  if (dtOff) {
-    console.error('');
-    console.error('  ⚠  SNAPSHOT MODE. The browser scene runs deep time ON, so this CSV will');
-    console.error('     disagree with it by ~118 ms per year. Only use SG_DEEP_TIME=0 to');
-    console.error('     reproduce a historical snapshot-basis fit.');
-    console.error('');
-  }
 }
 
 // (`Model Year` is a chaining-step counter: a tropical year for SS/WS/VE/AE,

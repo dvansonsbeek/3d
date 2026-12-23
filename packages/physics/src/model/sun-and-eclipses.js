@@ -190,6 +190,15 @@ export function assembleSunAndEclipses(ctx) {
    *  the edge — §1.51). The besselian's of-date reads and the GMST take it; published as `time.engineYearFromJDUT`.
    *  @param {number} jdUT @returns {number} */
   const engineYearFromJDUT = (jdUT) => 2000 + (jdUT + frameworkDeltaTSecondsAtJD(jdUT) / SECONDS_PER_DAY - j2000JD) / DAYS_PER_JULIAN_YEAR;
+  /** THE SCENE'S TT of a UT JD — the drawn frame's clock: UT + (deltaTStart + the finders' curve) / 86400, the anchor the
+   *  fit's own (FIT.DT_ANCHOR). The two twins composed this themselves (the browser's _sceneJdTT, the Node twin's
+   *  _jdTTToolsFromUT) until plan 74 H; plan 74 E measured the scene's engine year exactly deltaTStart (58.484 s) later
+   *  than `engineYearFromJDUT`'s at every epoch to −5 Myr — two clocks, both named here (doc 111 §1.31).
+   *  @param {number} jdUT @returns {number} */
+  const sceneJdTTFromJDUT = (jdUT) => jdUT + (F.DT_ANCHOR.deltaTStartSeconds + frameworkDeltaTSecondsAtJD(jdUT)) / SECONDS_PER_DAY;
+  /** The scene's engine year — the SCENE TT in Julian years from J2000: the one argument the one-source sample and the
+   *  chain planets take in both drawn twins (the browser's _engineYearTT). @param {number} jdUT @returns {number} */
+  const sceneYearFromJDUT = (jdUT) => 2000 + (sceneJdTTFromJDUT(jdUT) - j2000JD) / DAYS_PER_JULIAN_YEAR;
   const besselian = createBesselian({
     moonFullAtDaysTT: /** @param {number} dDaysTT */ (dDaysTT) => {
       const ev = moonSeries.sceneEvalAt(dDaysTT);
@@ -231,6 +240,6 @@ export function assembleSunAndEclipses(ctx) {
     },
   });
 
-  return { besselian, eclipseFinders, eclipseFormula, sunPlanetaryCompletionDeg, engineYearFromJDUT };
+  return { besselian, eclipseFinders, eclipseFormula, sunPlanetaryCompletionDeg, engineYearFromJDUT, sceneJdTTFromJDUT, sceneYearFromJDUT };
 }
 /** @typedef {import('./sun-mean-longitude.js').Ctx & ReturnType<typeof assembleSunAndEclipses>} Ctx */

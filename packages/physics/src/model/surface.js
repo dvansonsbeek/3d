@@ -14,8 +14,8 @@ export function assembleSurface(ctx) {
     besselian, cardinalCrossingDetailNearJdUT, cardinalCrossingJdUT, cardinalCrossingNearJdUT, cardinalTargetDeg, certifiedAxialPrecessionJ2000Years,
     chain, dayLengthSeconds, deepCalendar, deepLod, deltaTSeconds, earthMoiFactorAtAge, earthPerihelionDeg, eccentricityAt,
     eclipseFinders, eclipseFormula, engineYearFromJDUT, evalClimateL1, frameworkDeltaTSecondsAtJD, inclinationDeg, j2000JD, jdFromYear, jdTTFromUT,
-    julianCenturyDays, lodRealSeconds, meanLengthOfDay, meanSiderealYearDays, moonDistanceCorrected, moonDistanceKm,
-    moonDistanceKmAtYearOrNaN, moonOrbitalShift, moonSeries, moonSiderealMonth, moonSiderealMonthDaysAt,
+    julianCenturyDays, lodRealSeconds, meanLengthOfDay, meanSiderealYearDays, moonArgs, moonDistanceCorrected, moonDistanceKm,
+    moonDistanceKmAtYearOrNaN, moonOrbitalShift, moonSeries, moonSiderealMonth, moonSiderealMonthDaysAt, sceneJdTTFromJDUT, sceneYearFromJDUT,
     moonSynodicMonthDays, moonAxialTilt, oneSourceM, recordLunarCumulativeBank, recordSunCumulativeBank, lunarSeatStatus, sunSeatStatus, planetAscNodeDeg, planetEccentricity, planetInclinationDeg, planetPerihelionDeg,
     planetSpin, publishedAxialPrecessionYearsAtYear, publishedTropicalYearSecondsAtYear, s3ArcsecPerYr,
     siTropicalYearDays, siderealDaySeconds, siderealYearDays, spinAxisInertialRateMeanArcsecPerYr, stellarDaySeconds,
@@ -34,8 +34,14 @@ export function assembleSurface(ctx) {
        *  the SCENE's TT (the browser's _sceneJdTT / _engineYearTT, the Node twin's _osmYearForJD) adds the anchor,
        *  so the scene's engine year sits exactly deltaTStart (58.484 s) later than this one at every epoch
        *  (measured on sixteen JDs to −5 Myr, plan 74 E). Two conventions, both named; neither is wrong for its
-       *  readers — the finders' axis is this surface's, the scene's is the drawn frame's. @param {number} jdUT @returns {number} */
+       *  readers — the finders' axis is this one's, the drawn frame's is `sceneYearFromJDUT` below. @param {number} jdUT @returns {number} */
       engineYearFromJDUT,
+      /** THE SCENE'S TT of a UT JD — the drawn frame's clock, UT + (deltaTStart + the finders' curve) / 86400 (plan 74 H;
+       *  the Node scene twin binds it, the browser's _sceneJdTT is the same ops). @param {number} jdUT @returns {number} */
+      sceneJdTTFromJDUT,
+      /** The scene's engine year — the scene TT in Julian years from J2000: the one argument the one-source sample and
+       *  the chain planets take in the drawn twins. @param {number} jdUT @returns {number} */
+      sceneYearFromJDUT,
       // PLAN 27 (doc 111 §1.36) — the ONE deep clock: a POSITION (tropical years of date from
       // the scene epoch, year = startmodelYear + pos — the scene's position axis, NOT the engine year)
       // ↔ its UT Julian Day (solar days of date, the day the UT clock counts) and ↔ its TT instant
@@ -230,6 +236,10 @@ export function assembleSurface(ctx) {
     }),
     earth: Object.freeze({
       perihelionLongitudeDeg: earthPerihelionDeg,
+      /** The one-source SAMPLE at an engine year — ε, e, ϖ of date and the frame vectors the Earth frame of date is
+       *  placed from (earth/frame-of-date computeEarthFrameOfDate); the drawn twins read THIS (plan 74 H) instead of
+       *  building the movement a second time. Clamped to the navigable domain (doc 111 §1.36). @param {number} year */
+      oneSourceSampleAt: oneSourceM.sampleAt,
       // THE published obliquity is the hybrid — one torque law integrated on
       // the dynamical orbit plane of the N-body chain, zero fitted constants
       // (≡ La2004 to ≤ 4″ over ±50 kyr).
@@ -358,6 +368,11 @@ export function assembleSurface(ctx) {
       // pair the record fixes and the PHYSICAL pair the runtime derives from it
       // (moon/ecc-sensitivities.cjs, the ONE home) — the registry's source.
       eccSensitivities: chain.moonEccSensitivities,
+      // THE ONE lunar theory's instances (plan 74 H) — the argument skeleton (argsAt, fwArgs, the carriers) and the
+      // Meeus Ch. 47 series of date (sceneEvalAt, the truncated finder forms), wired once in lunar-theory.js on
+      // the chain; the Node scene twin READS these instead of wiring the factories a second time.
+      arguments: moonArgs,
+      series: moonSeries,
       // The apparent-position chain (truncated Meeus Ch. 47 series on
       // framework-native arguments). JD(UT) axis — UT→TT applied internally.
       lonDegAtJD: /** @param {number} jd @returns {number} */ (jd) => moonSeries.truncatedLonDeg(jd),

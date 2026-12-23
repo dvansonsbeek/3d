@@ -13,7 +13,6 @@
  * enough to re-record deliberately.
  */
 import { createRequire } from 'node:module';
-import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,28 +109,6 @@ function measure() {
   // values moving, and nothing else.
   for (const tYr of [-102000, -27000, -2584, 0, 100, 30000, 102000]) {
   }
-
-  // Mode sections — the toggles are process-env consts in the Node engine, so
-  // each alternate mode records in a child process.
-  const childProbe = (env, jds, prefix) => {
-    const script = `
-      const SG = require(${JSON.stringify(join(ROOT, 'tools/lib/scene-graph.js'))});
-      const out = {};
-      for (const jd of ${JSON.stringify(jds)}) {
-        const p = SG.computePlanetPosition('moon', jd);
-        out['${prefix}.ra@' + jd] = p.ra;
-        out['${prefix}.dec@' + jd] = p.dec;
-        out['${prefix}.meeusDistKm@' + jd] = p.meeusDistKm;
-      }
-      process.stdout.write(JSON.stringify(out));
-    `;
-    return JSON.parse(execFileSync(process.execPath, ['-e', script], {
-      env: { ...process.env, ...env },
-    }).toString());
-  };
-  const IN_WINDOW_JDS = [1671853.759762, 2451545.0, 2460310.5];
-  Object.assign(v, childProbe({ MOON_ARGS_PURE_MEEUS: '1' }, IN_WINDOW_JDS, 'moonPosMeeus'));
-  Object.assign(v, childProbe({ SG_DEEP_TIME: '0' }, IN_WINDOW_JDS, 'moonPosSnap'));
 
   // ─── Planets — the Phase 8.3 extraction safety net ────────────────────────
   // Pins CURRENT Node behaviour, KNOWN divergences from the browser included

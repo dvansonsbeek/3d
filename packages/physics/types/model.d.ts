@@ -19,6 +19,8 @@ export function assembleModel(C: Readonly<Record<string, any>>, F: Readonly<Reco
         jdFromYear: (year: number) => number;
         siTropicalYearDays: number;
         engineYearFromJDUT: (jdUT: number) => number;
+        sceneJdTTFromJDUT: (jdUT: number) => number;
+        sceneYearFromJDUT: (jdUT: number) => number;
         positionYearToJDUT: (year: number) => (number | null);
         jdUTToPositionYear: (jdUT: number) => (number | null);
         positionYearToJDTT: (year: number) => (number | null);
@@ -118,6 +120,7 @@ export function assembleModel(C: Readonly<Record<string, any>>, F: Readonly<Reco
     }>;
     earth: Readonly<{
         perihelionLongitudeDeg: (year: number) => number;
+        oneSourceSampleAt: (yearIn: number) => any;
         obliquityDeg: (year: number) => number;
         obliquityHybridDomainYears: [number, number] | null;
         obliquityBandAt: (year: number) => {
@@ -247,6 +250,99 @@ export function assembleModel(C: Readonly<Record<string, any>>, F: Readonly<Reco
             perigeeRateIcrfDegPerCy: number;
             nodeRateIcrfDegPerCy: number;
         }>;
+        arguments: {
+            argsAt: (jdTT: number) => MoonArgsDeg;
+            meanElongationUnwrappedDeg: (jdTT: number) => number | null;
+            fwArgs: (jdTT: number) => MoonArgsDeg;
+            fwArgsDeep: (jd: number) => MoonArgsDeg | null;
+            pureMeeusArgs: (jdTT: number) => MoonArgsDeg;
+            planetaryCarrier: (T: number) => number;
+            obliquityCarrier: (T: number) => number;
+            lpSecularCompletion: (T: number) => number;
+            apsidalNodalSecularCompletion: (T: number) => {
+                w: number;
+                om: number;
+            };
+            bundle: {
+                LP0: number;
+                D0: number;
+                M0: number;
+                MP0: number;
+                F0: number;
+                LPR: 481267.88123421;
+                DR: 445267.1114034;
+                MR: 35999.0502909;
+                WDOT: number;
+                NDOT: number;
+                T2_W: number;
+                T2_N: number;
+                T3_W: number;
+                T3_N: number;
+                T2_LP: number;
+                T2_LP_TIDAL: number;
+                S_W: number;
+                S_N: number;
+                S_W_PHYS: number;
+                S_N_PHYS: number;
+                W_ICRF: number;
+                N_ICRF: number;
+                P0: number;
+                T2F: number;
+            };
+            recordCarrierPrefixes: (limitCy: number | {
+                past: number;
+                future: number;
+            }) => Record<string, {
+                fwd: number[];
+                bwd: number[];
+            }>;
+            carrierSeatStatus: () => Record<string, {
+                fwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+                bwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+            }>;
+            _rateCompletion: () => {
+                rc: {
+                    ok: boolean;
+                    pFix: (dyYears: number) => number;
+                    pdSlopeDegPerCy2: number;
+                };
+                anchors: {
+                    ok: boolean;
+                    Lp: number;
+                    w: number;
+                    om: number;
+                    Lsun: number;
+                    ws: number;
+                    Tq: number;
+                };
+            };
+        };
+        series: {
+            sceneEvalAt: (dDaysTT: number) => {
+                thetaAddRad: number;
+                lonDeg: number;
+                latRad: number;
+                latDeg: number;
+                distKm: number;
+                T: number;
+            };
+            truncatedLonDeg: (jdUT: number) => number;
+            truncatedBetaDeg: (jdUT: number) => number;
+            truncatedDistanceKm: (jdUT: number) => number;
+            additionalArgs: (T: number, dDaysTT: number) => {
+                A1: number;
+                A2: number;
+                A3: number;
+            };
+        };
         lonDegAtJD: (jd: number) => number;
         betaDegAtJD: (jd: number) => number;
         distanceKmAtJD: (jd: number) => number;

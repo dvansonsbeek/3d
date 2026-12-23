@@ -324,8 +324,9 @@ the gate it became.
   Newcomb's definition on the model's own Sun table, the rate the published
   sidereal day of date, the frame referee Guinot's non-rotating origin; gate
   `gmst-of-date.js`. **A year accessor carries its axis in its name**:
-  `time.engineYearFromJDUT` is the instant's year, `jdUTToPositionYear` the
-  position's. (§1.51)
+  `time.engineYearFromJDUT` is the instant's year on the finders' axis,
+  `sceneYearFromJDUT` the drawn frame's (UT + deltaTStart + the curve, 58.484 s
+  later), `jdUTToPositionYear` the position's. (§1.51)
 - **Two lists over one curve drift apart — a figure's markers are the ONE
   list, keyed, and a finder's edge margin is published beside it** (ONE home
   `climate/forward-extrema`, gate `test:climate-forward`). (§1.52)

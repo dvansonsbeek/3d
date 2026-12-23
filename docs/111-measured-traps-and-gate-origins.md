@@ -989,10 +989,11 @@ ride by design. Measured on sixteen UT JDs from the Babylonian era to −5 Myr
 deltaTStart at every one (58.4840 s; 58.4867 s at −5 Myr, the curve's own
 grain), so the twin keeps its own composition and does not bind to the
 surface's function. The rule's fourth form: a function named for THE engine
-year states which ΔT it adds; the surface's JSDoc now names the finder axis
-and the gap. Open: whether the package should publish the scene's TT as its
-own named function (`sceneYearFromJDUT`) so the browser and the twin bind to
-it — a surface addition, a MINOR, when the next package change lands.
+year states which ΔT it adds; the surface's JSDoc names the finder axis and
+the gap, and since plan 74 H the package publishes the scene's clock as its
+own named pair, `time.sceneJdTTFromJDUT` / `time.sceneYearFromJDUT`
+(@essrt/physics 33.1.0), which the Node twin binds; the browser's `_sceneJdTT`
+/ `_engineYearTT` are the same ops and bind on their next edit.
 
 ### 1.32 An artifact that reads the coefficients it feeds is a loop — cut it at the source, never declare it
 

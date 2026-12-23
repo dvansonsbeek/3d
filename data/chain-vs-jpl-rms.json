@@ -370,9 +370,9 @@
       "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",
       "packages/physics/src/model/planet-spin-channel.js": "sha256-tokens:0ceb6f97254215e8813e2885e2d99de08b888e97ed90e510f693425c458dc231",
       "packages/physics/src/model/published-periods.js": "sha256-tokens:cdd7cff538b53baa69839342208ab2cf57c4425e70b4680972e9910615c053c0",
-      "packages/physics/src/model/sun-and-eclipses.js": "sha256-tokens:30fdd008a2668afc3cc0d1f30d4efdc3fbfdd782e6ea16bea27237c56fdde05e",
+      "packages/physics/src/model/sun-and-eclipses.js": "sha256-tokens:a37dcec3619edf7f1880f065a81fa8d4526dee13ca4467e8eb455ff2980db7a1",
       "packages/physics/src/model/sun-mean-longitude.js": "sha256-tokens:60c491cca306606542d99bba1c3ee31916e67fe1694cd97786cac4dc21082266",
-      "packages/physics/src/model/surface.js": "sha256-tokens:b4ba955d3b8de315c83bc109fcaa88cd800ec40bf59afa718b4726ed4b051284",
+      "packages/physics/src/model/surface.js": "sha256-tokens:9ee737a17ad23841bb70af32aabbc135498db9cb5d94e78783a92c488894fc83",
       "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
       "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
       "packages/physics/src/moon/apparent.cjs": "sha256-tokens:9bc3f09eba62e6f4ee94f3fddc6a2a65864f7c097dc6682ef20e31a8fc1e90b8",
@@ -392,7 +392,7 @@
       "tools/lib/keplerian-chain.js": "sha256-tokens:5f4e72488a9a3293e1ffa42eeb8f5fb936d2a9f1f55a8dcd7cdeea028c1989ad",
       "tools/lib/model.js": "sha256-tokens:7077e51b69b41445f54cf68ef9443a1c94857c4f46fa366a1b91a6ca74b4d8f7",
       "tools/lib/precession.js": "sha256-tokens:6ebb6e904557fa653bbac2b50ff68260d824726d472f3d120dd42fc43b48f01b",
-      "tools/lib/scene-graph.js": "sha256-tokens:45fd3093561a72cf3e46ce0fa6820b0eb8c4cb51023728ba75cd6e5d2cb89fdf",
+      "tools/lib/scene-graph.js": "sha256-tokens:c8a774b2435b7b365da666b501d00a98a47cc5b0e3485166c5687dd098b19fec",
       "tools/verify/measure-rms-by-epoch.js": "sha256-tokens:db9671ff15b1cbe696feaa0aabe260ad35cd89ae06fa6d602846c0b4dfdf08d0"
     }
   }
