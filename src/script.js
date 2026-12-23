@@ -13,7 +13,7 @@ import { createMoonOriginChapter, ORIGIN_CHAPTER_PHASES, ORIGIN_CHAPTER } from '
 //
 // Generated at build time, not fetched at runtime — the model parameters are
 // read at module scope below, and Phase 15 requires offline === hosted.
-import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, createDeepCalendar, DEEP_MODES_ARTIFACT, createDeepOrbitalHistory, createYearLengths, computeMeanTropicalYearJ2000Days, createChainCycleIntegrator, createMoonArguments, createMoonSeries, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, MOON_DISTANCE_ARTIFACT, deltaTEspenakMeeusCanonSeconds, computeSolarTorqueShare, evalClimateFormulaProxyUnits, createEclipseFinders, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
+import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, createDeepCalendar, sceneJdTTFromCurve, engineYearFromJdTT, DEEP_MODES_ARTIFACT, createDeepOrbitalHistory, createYearLengths, computeMeanTropicalYearJ2000Days, createChainCycleIntegrator, createMoonArguments, createMoonSeries, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, MOON_DISTANCE_ARTIFACT, deltaTEspenakMeeusCanonSeconds, computeSolarTorqueShare, evalClimateFormulaProxyUnits, createEclipseFinders, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
   // the one-home helpers (time/calendar, math/angles, earth/mass-chain, constants/units)
   calendarToJD, jdToCalendar, jdToDecimalYear, dayFractionToHMS,
   DEG2RAD, RAD2DEG, wrap360, wrap180,
@@ -3942,12 +3942,12 @@ function _sceneJdTT(jdUT) {
   let jdTT = jdUT;
   if (DEEP_TIME_MODE_ENABLED) {
     const dT = _sceneDeltaTSeconds(jdUT);
-    if (Number.isFinite(dT)) jdTT = jdUT + (deltaTStart + dT) / SECONDS_PER_DAY;
+    if (Number.isFinite(dT)) jdTT = sceneJdTTFromCurve(jdUT, dT, deltaTStart);   // ONE home time/scene-clock (plan 74)
   }
   return jdTT;
 }
 function _engineYearTT(jdUT) {
-  return 2000 + (_sceneJdTT(jdUT) - j2000JD) / DAYS_PER_JULIAN_YEAR;
+  return engineYearFromJdTT(_sceneJdTT(jdUT));
 }
 /** The engine year for a SCENE calendar year (o.currentYear's axis):
  *  julianDateToDecimalYear's exact inverse (Jan 1 of that year + the
