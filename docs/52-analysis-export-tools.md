@@ -15,7 +15,7 @@ This document describes all data export, report generation, and validation syste
 - [21 - Orbital Formulas Reference](21-orbital-formulas-reference.md) - Calculations used in exports
 - [99 - Expanding Solar System Resonance Theory (ESSRT)](99-expanding-solar-system-resonance-theory.md) - Deep-time scaling of the precession clock T_p(t) and epoch helpers
 
-> **Scope note (ESSRT).** The export tooling and detection methods (declination-based cardinal-point detection, parabolic/linear interpolation, RA/Dec column generation) are scale-invariant — they operate against whatever simulation state is active at each date sample. When users scrub the report date range into deep time (millions of years), the simulation auto-applies ESSRT scaling per `DEEP_TIME_MODE_ENABLED` (LOD, year length, Moon distance, orbit periods), so exports remain consistent at any epoch. The IAU reference values catalogued in §"IAU Reference Values" are J2000-anchored.
+> **Scope note (ESSRT).** The export tooling and detection methods (declination-based cardinal-point detection, parabolic/linear interpolation, RA/Dec column generation) are scale-invariant — they operate against whatever simulation state is active at each date sample. When users scrub the report date range into deep time (millions of years), the simulation auto-applies ESSRT scaling at every epoch (LOD, year length, Moon distance, orbit periods), so exports remain consistent at any epoch. The IAU reference values catalogued in §"IAU Reference Values" are J2000-anchored.
 
 ---
 

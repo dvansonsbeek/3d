@@ -59,10 +59,11 @@ E  = 1 - 0.002516*T                  (Earth eccentricity correction)
 
 ### Fundamental Arguments — framework-native form (shipped default)
 
-The polynomials above are the A/B reference. The shipped default
-(`MOON_ARGS_FRAMEWORK_NATIVE = true`, declared in the toggle block at the top
-of script.js) computes the same five arguments framework-natively in
-`_fwMoonArgs()`, dispatched through `_moonArgsAt()`. Every Meeus quantity it
+The polynomials above are the reference evaluator the package keeps
+(`moon.arguments.pureMeeusArgs`, pinned by the tools-lib fixture). The shipped
+form computes the same five arguments framework-natively in the model's
+lunar-theory slice (`moon.arguments.argsAt`), which the browser reads through
+`_moonArgsAt()`. Every Meeus quantity it
 replaces is either derived from model primitives or anchored to a single
 classical constant:
 

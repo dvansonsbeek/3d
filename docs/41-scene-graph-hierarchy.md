@@ -462,23 +462,19 @@ For current values, see [Constants Reference](20-constants-reference.md).
 
 ---
 
-## Part 15: Deep-Time Mode (DEEP_TIME_MODE_ENABLED)
+## Part 15: Deep time — the one shipped mode
 
-The scene graph described above operates in two rendering modes, selected by the `DEEP_TIME_MODE_ENABLED` flag in `src/script.js`.
-
-### 15.1 Snapshot mode (`DEEP_TIME_MODE_ENABLED = false`)
-
-Modern-era / J2000-anchored simulation. Each frame's rotation is the standard snapshot multiplication described in §2.2:
+The scene graph described above renders in ONE mode; no flag selects it (plan 75 B took the former switch out). An untagged node's rotation is the snapshot multiplication described in §2.2:
 
 ```
 θ = obj.speed × pos − obj.startPos × (π/180)
 ```
 
-This is correct when the rate `obj.speed` has been constant since simulation start — i.e., across the modern era (~±10 millennia around J2000). The per-planet periods are held at their J2000-anchored values.
+which is exact only while the rate `obj.speed` is the one at the scene epoch. A tagged node's rotation is the integral below.
 
-### 15.2 Integrator mode (`DEEP_TIME_MODE_ENABLED = true` — the shipped default)
+### 15.1 The integrator tags
 
-Deep-time / Phanerozoic / Hadean simulation. The same scene graph is rendered, but each frame's rotation is computed via **per-node integrator tags** that account for the epoch-dependent evolution of the precession period T_p(t), LOD(t), and planet orbital periods per the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-system-resonance-theory.md) — and the Earth frame itself is engine-placed every frame (Part 5). The tag families:
+Deep-time / Phanerozoic / Hadean simulation. Each tagged node's rotation is computed via **per-node integrator tags** that account for the epoch-dependent evolution of the precession period T_p(t), LOD(t), and planet orbital periods per the [Expanding Solar System Resonance Theory (Doc 99)](99-expanding-solar-system-resonance-theory.md) — and the Earth frame itself is engine-placed every frame (Part 5). The tag families:
 
 | Tag | Time base | Used for | Integrator |
 |---|---|---|---|
@@ -492,16 +488,16 @@ axis carry no tag: they are engine-placed every frame from the engine year
 
 **The one deep clock (plan 27, doc 111 §1.36).** The scene's time coordinate `pos` is a tropical-year count of date from the scene epoch; its TT instant is the package calendar's position table (`phase/deep-calendar`, SI days per tropical year of date, one home with the Node twin and the model's own bridge); the UT Julian Day the scene navigates and labels by — the solar-day count the UT clock keeps — is that instant minus the engine's full ΔT, and a UT→position read solves that bridge implicitly (`jdUTToYear`). Each of the three reads its own axis (doc 111 §1.37): the position table's integrand is the tropical year of date at the age of the INSTANT (never at the count: dJD/dcount = D(age(JD)), an implicit trapezoid per cell with a closed-form inverse), the raw ΔT integral counts solar days per JULIAN year of its age axis, and its age is Julian years of TT ahead of the scene epoch (the civil year there is Gregorian) — so the UT day is the chain's day and a count year is a tropical year of date from +1 Gyr to the genesis (gate `deep-clock-axes.js`). So a label's age IS the age the physics draws: the epoch anchors, the Moon's ring and the Predictions rows read one age with the rendered Moon, Sun and frame. **The label — ONE clock, the calendar everywhere, the year of date beside it (plan 29, doc 111 §1.40).** Every label is written on the UT clock, the solar-day count the Earth's own rotation keeps and the records' axis, and the Date is the civil calendar date of the UT Julian Day at every position (`daysToDate`: Julian before 1582-10-15, Gregorian from it) — one format, one clock, no seam a visitor sees. A calendar year is 365.25 of today's days while a year of date holds 403 solar days at 400 Ma and 1,430 at the genesis, so far back the Date field counts days, not orbits: −6.76 billion at the 4.43-Ga edge, where the Earth has made 4.43 billion orbits. The **Year of date** field beside it counts those orbits — the tropical years of date from the calendar year 2000 (year 2000 · day 1 is 2000-01-01; `_orbitYearZeroPos`), the position's own unit — and the solar day of date within the current one, with the days that year holds: `−399998000 · day 217/403` (`yearOfDateLabel`; the day grid decides the year, the day holding the year's first instant being day 1). Typing a year, with `d217` or `day 217` for the day, lands on it at the Time shown (`posFromYearOfDate`); the two fields agree in the era (the count parts from the calendar by a day per ~3,300 yr today, 7.8 days per millennium under the Julian calendar) and the orbit count is the age in uniform time to 0.06 % at the genesis. The Time is the fraction of the solar day of date in 24 "hours" at every epoch, so 12:00 is Greenwich mean noon and the globe turns 15° per hour; a whole-year step moves the civil date by N years at the same time of day — a whole number of solar days, the globe's lit face staying put. The Date, the Time and the Year of date are read off ONE instant rounded to the second, or to twice the double's ulp where that is coarser (`_labelJdOfPos`; a 24:00:00 carries into the next date, a typed midnight at depth stays a grid point). The ENGINE-facing scene year (`o.currentYear`, `sceneYearOfDate`: the civil year of the TT instant beyond ±3,000 yr) is untouched — it is the age every physics read and the epoch sync take; beyond that seam the per-year solves (the cardinal rows, the perihelion-date rows, the Orbit Analysis paper) run in the ORBIT year (`_sceneLabelYear`, `_labelYearMidJD`, `_labelYearDayJD`), where a calendar year of 365.25 UT days may hold a cardinal point twice or not at all. A read-only "Engine age (TT)" row under About gives the instant in Julian years of uniform time, the axis radiometric ages are on: one instant, three counts (4,429 Myr of TT, 4.432 billion orbits, 2.471 trillion solar days at the genesis edge — the registry's `genesisEdge*` keys). The two earlier label forms and their measurements: doc 111 §1.40. The navigable domain is the engine's (the civil TT year 2000 ∓ the navigable years); the position table carries its own margin beyond it, and every entry (the Julian Day, Date/Time and Year of date fields, a jump, a whole-year step, Play) lands on the edge, never past it. The render loop derives `o.julianDay` from the position (`jdFromPos`), never from the strings.
 
-### 15.3 Both modes use the same scene graph
+### 15.2 Tagged and untagged nodes share the scene graph
 
-The scene-graph hierarchy from Parts 3, 7, and 8 is identical in both modes. The only difference is **how each node's rotation is computed each frame**:
+The scene-graph hierarchy from Parts 3, 7, and 8 is one graph. The only difference between its nodes is **how each node's rotation is computed each frame**:
 
-- **Snapshot mode** reads `obj.speed` and `obj.startPos` directly (the J2000-anchored values mutated by `setEpoch()` if needed; the engine-placed nodes rest at 0/0 in both modes)
-- **Integrator mode** reads the `_dt*` tags and computes the integrated cycle count via the appropriate epoch-dependent helper (`meanLodSecondsAtAge`, `lunisolarPrecessionPeriodYearsAtAge`, `meanPlanetOrbitalPeriodAtAge`, etc. — see [Doc 20 § "ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the full helper map)
+- an **untagged node** reads `obj.speed` and `obj.startPos` directly (the values `setEpoch()` mutates for the epoch; the engine-placed nodes rest at 0/0)
+- a **tagged node** reads its `_dt*` tag and computes the integrated cycle count via the appropriate epoch-dependent helper (`meanLodSecondsAtAge`, `lunisolarPrecessionPeriodYearsAtAge`, `meanPlanetOrbitalPeriodAtAge`, etc. — see [Doc 20 § "ESSRT epoch dependence"](20-constants-reference.md#essrt-epoch-dependence--most-tabulated-values-are-j2000-anchored) for the full helper map)
 
-Integrator mode preserves bit-equivalence to snapshot mode at the J2000 anchor (`anchor === STARTMODEL_YEAR_SI` → integrator returns 0 cycles → composition reduces to the snapshot path). At deep time, integrator mode produces physically-correct positions while snapshot mode would silently apply the J2000 rate retroactively to the full simulated interval.
+The integral is bit-equivalent to the snapshot multiplication at the J2000 anchor (`anchor === STARTMODEL_YEAR_SI` → the integrator returns 0 cycles → the composition reduces to the snapshot path). At deep time the integral gives the physically correct position where the snapshot multiplication would silently apply the J2000 rate retroactively to the full simulated interval.
 
-### 15.4 Earth's daily spin and the ΔT / LOD layering — three consumers
+### 15.3 Earth's daily spin and the ΔT / LOD layering — three consumers
 
 The dLOD/dt layers (L1 tidal baseline · L2 + GIA α(t) · L3 + 4-flag ΔT stack · L4 + Core-mantle swing) are consumed at three distinct places in `src/script.js`, each deliberately using a different depth:
 

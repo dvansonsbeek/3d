@@ -29,7 +29,7 @@ The simulation includes several interactive panels for inspecting planetary data
 | **Framework Verification** | Model vs published celestial-mechanics formulas — 28 categories in six groups on four standard windows (1000–2500 AD to ±1 Myr) — its section below |
 | **Framework Images** | The website's twelve explanatory figures drawn from the model — every printed number a model surface, every date a computed crossing; exported one at a time through the standard export modal |
 
-> **Scope note (ESSRT).** Each panel is intrinsically a present-epoch UI that reads from the live simulation state — what users see at any time reflects whatever date is currently active. When users scrub the simulation date by millions of years, the panels reflect ESSRT-evolved values automatically (per `DEEP_TIME_MODE_ENABLED` in `src/script.js`). The Earth–Moon Genesis Analysis is the dedicated visualization for how the clock, the day, the year and the Moon's distance evolve at deep time. See [doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) for the formalism.
+> **Scope note (ESSRT).** Each panel is intrinsically a present-epoch UI that reads from the live simulation state — what users see at any time reflects whatever date is currently active. When users scrub the simulation date by millions of years, the panels reflect ESSRT-evolved values automatically (the epoch sync in `src/script.js`). The Earth–Moon Genesis Analysis is the dedicated visualization for how the clock, the day, the year and the Moon's distance evolve at deep time. See [doc 99 — ESSRT](99-expanding-solar-system-resonance-theory.md) for the formalism.
 
 ---
 

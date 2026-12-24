@@ -197,8 +197,7 @@ const measured = await s.page.evaluate(({ YEARS, EPOCHS_MA, MOON_JDS, MOON_DEEP_
     v[`lodReal@${t}Ma`] = T.computeLodRealSecondsAtEpoch(2000 - t * 1e6);
   }
 
-  // ── Phase 8.2-0: the lunar surface, three mode sections ───────────────────
-  // Section 1 — shipped defaults (framework-native args, deep time ON).
+  // ── Phase 8.2-0: the lunar surface (the shipped defaults) ─────────────────
   for (const jd of [...MOON_JDS, ...MOON_DEEP_JDS]) {
     for (const [k, n] of Object.entries(T.moonArgsAt(jd))) v[`moonArgs.${k}@${jd}`] = n;
     v[`moonEclLon@${jd}`] = T.eclMoonLon(jd);
@@ -220,23 +219,6 @@ const measured = await s.page.evaluate(({ YEARS, EPOCHS_MA, MOON_JDS, MOON_DEEP_
   for (const jd of [2451545.0, 1671853.759762, 2460310.5, MOON_DEEP_JDS[1]]) {
     for (const [k, n] of Object.entries(T.moonSceneState(jd))) v[`moonScene.${k}@${jd}`] = n;
   }
-
-  // Section 2 — pure-Meeus A/B reference args (the doc 66 §1 comparison side).
-  T.setMoonArgsFrameworkNative(false);
-  for (const jd of [...MOON_JDS, MOON_DEEP_JDS[1]]) {
-    for (const [k, n] of Object.entries(T.moonArgsAt(jd))) v[`moonArgsMeeus.${k}@${jd}`] = n;
-    v[`moonEclLonMeeus@${jd}`] = T.eclMoonLon(jd);
-    v[`moonEclBetaMeeus@${jd}`] = T.eclMoonBeta(jd);
-    v[`moonEFactorMeeus@${jd}`] = T.fwEFactor(jd);
-  }
-  T.setMoonArgsFrameworkNative(true);
-
-  // Section 3 — snapshot mode (deep time OFF): the polynomial-skeleton branch.
-  T.setDeepTimeMode(false);
-  for (const jd of MOON_JDS) {
-    for (const [k, n] of Object.entries(T.moonArgsAt(jd))) v[`moonArgsSnap.${k}@${jd}`] = n;
-  }
-  T.setDeepTimeMode(true);
 
   // ── Phase 8.3-0: the planet surface (shipped defaults) ────────────────────
   const P7 = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];

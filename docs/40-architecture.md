@@ -25,8 +25,8 @@ The simulator is one ES module, `src/script.js` (~38,900 lines), on Three.js
 and Tweakpane, bundled by Parcel and served as a static page. It renders the
 Sun, the Earth, the Moon and the seven planets Mercury–Neptune, places every
 body of date from the model's own engine, and navigates the one navigable
-domain from the Earth–Moon genesis (4.43 Ga) to +1 Gyr — deep-time mode
-(`DEEP_TIME_MODE_ENABLED`, on by default) is the shipped mode, not an option.
+domain from the Earth–Moon genesis (4.43 Ga) to +1 Gyr — deep time is the
+shipped mode, not an option (no flag selects it).
 
 **Two engines, one clock.** Every placement reads the one engine year —
 `_engineYearTT(jdUT)`, true TT in Julian years from J2000 — and two

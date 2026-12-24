@@ -455,7 +455,7 @@ the <!--v:lunarCanonRecallTypeMismatches-->55<!--/v--> mismatches are boundary-s
 Penumbral↔Partial within ~0.03 of 0). Tight (15 min) UT recall
 <!--v:lunarCanonRecallTightPercent-->91.87<!--/v--> % — what remains is the model ↔ NASA
 ΔT divergence, captured quantitatively by the per-century diagnostic. Certified under the framework-native lunar
-argument skeleton (`MOON_ARGS_FRAMEWORK_NATIVE` default ON) with the
+argument skeleton (the shipped form, `moon.arguments.argsAt`) with the
 fully-derived e_E fluctuation (doc 66 §1): statistically
 indistinguishable from the pure-Meeus skeleton while bounded at deep time
 with zero fitted values.
