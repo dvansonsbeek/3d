@@ -105,6 +105,19 @@ function measure() {
     for (const fn of MOON_ATAGE) v[`moonAtAge.${fn}@${t}Ma`] = DT[fn](t);
   }
 
+  // The pure Meeus Ch. 47 argument polynomials — the package's REFERENCE evaluator
+  // (moon/arguments.cjs pureMeeusArgs; two research scripts read it on the model's
+  // instance), pinned on the shipped model at the six JDs the browser goldens pin
+  // the arguments at (plan 75 R75-7: this is the polynomial's ONE pin; measured
+  // 2026-12-24 ≡ the browser's pure-Meeus rows 30/30 before piece B took them).
+  {
+    const { MODEL } = require(join(ROOT, 'tools/lib/model.js'));
+    const MEEUS_JDS = [1608421.835171, 1671853.759762, 2451545.0, 2451716.575, 2460310.5, 2451545.0 + 100000 * 365.25];
+    for (const jd of MEEUS_JDS) {
+      for (const [k, n] of Object.entries(MODEL.moon.arguments.pureMeeusArgs(jd))) v[`moonArgsMeeus.${k}@${jd}`] = n;
+    }
+  }
+
   // The e_E channel — pinned so an alignment commit shows exactly these
   // values moving, and nothing else.
   for (const tYr of [-102000, -27000, -2584, 0, 100, 30000, 102000]) {

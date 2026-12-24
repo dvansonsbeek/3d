@@ -82,6 +82,9 @@ console.log(`  twin comments: "Twins:" ${count('Twins:')} · "MATCHED TRIPLE" ${
 const J2000 = 2451545.0;
 const MOON_JDS = [1608421.835171, 1671853.759762, J2000, 2460310.5];                   // the goldens' era JDs
 const MOON_DEEP_JDS = [J2000 - 100000 * 365.25, J2000 + 100000 * 365.25, J2000 + 275000 * 365.25];
+const MOON_CHAIN_PAIRS = [[2000, 2100], [2000, -584], [2000, -100000], [2000, 251000], [2000, 300000]];   // the goldens' count pairs
+/** Two-year eclipse windows at −1 Myr, −400 Myr and +1 Myr (AFTER-only: unseated they walk for minutes). */
+const ECLIPSE_DEEP_WINDOWS = [-1e6, -400e6, 1e6].map((yr) => [J2000 + yr * 365.25, J2000 + yr * 365.25 + 730]);
 const YEARS = [-4998000, -998000, -302635, -25000, -4000, 0, 2000, 2025, 6000, 32682, 1002000];
 const AGES_MA = [5, 1, 0.3, 0, -0.3, -1];                                               // Myr before J2000 (negative = future)
 const DEEP_SCENE_JDS = [J2000, J2000 - 50e6 * 365.25, J2000 - 400e6 * 365.25, J2000 - 2000e6 * 365.25];
@@ -119,6 +122,11 @@ const PAIRS = [
     model: '({ distCorrectedKm: M.moon.distanceCorrectedKmAtYear(2000 - a[0] * 1e6), siderealMonthS: M.moon.siderealMonthDaysAtYear(2000 - a[0] * 1e6) * M.epoch.lodSecondsAtYear(2000 - a[0] * 1e6) })',
     clock: 'age in Myr before J2000 on both sides (the model\'s yearToTMa = (2000 − year)/1e6); the month in SI seconds — the model\'s days OF DATE × the Layer-2 day of date it divided by',
     note: 'distCorrectedKm: the chain\'s solar-tide-CORRECTED distance of date on both sides — the hook\'s meanMoonDistanceCorrectedAtAge, the surface\'s moon.distanceCorrectedKmAtYear (published in plan 75 F; before it the surface had the uncorrected distance of date only, and this row read NAMED)' },
+  { group: 'lunar', name: 'moonChain', args: MOON_CHAIN_PAIRS, before: MOON_CHAIN_PAIRS.slice(0, 3),
+    browser: 'T.moonChainCycles(a[0], a[1])',
+    model: '({ orbits: M.moon.cycles.tropical(a[0], a[1]), apsidal: M.moon.cycleIntegrator.cyclesBetween(M.deepTimeChain.moonChain.perigeePrecessionSecondsAtAge, a[0], a[1]), nodal: M.moon.cycleIntegrator.cyclesBetween(M.deepTimeChain.moonChain.nodePrecessionSecondsAtAge, a[0], a[1]), apsidalOfDate: M.moon.cycles.apsidalOfDate(a[0], a[1]), nodalOfDate: M.moon.cycles.nodalOfDate(a[0], a[1]), draconic: M.moon.cycles.draconic(a[0], a[1]) })',
+    clock: 'the integrator\'s tick years on both sides (SI tropical years from the age anchor 2000.5); the leaves are cycle COUNTS between the two instants, the relative on the count itself',
+    note: 'the named counts (tropical, draconic, the two of-date composites) read the model\'s bank-seated chains; apsidal and nodal (the perigee and node precession periods, named in neither runtime) read the model\'s integrator on the model\'s chain functions — the integrator keys its tables by period-function IDENTITY, so piece B binds the wrappers to the model\'s named counts, never to the model\'s integrator with the browser\'s own period functions; the two pairs beyond the ±250-kyr table are AFTER-only (unseated, a Simpson walk)' },
   { group: 'lunar', name: 'moonAxialTiltBand', args: AGES_MA.filter((t) => t >= 0).map((t) => [t]),
     browser: '(b => ({ min: b.min, max: b.max }))(T.moonObliquityAtAge(a[0]))',
     model: '(s => s === null ? { min: null, max: null } : ({ min: s.band.minDeg, max: s.band.maxDeg }))(M.moon.axialTiltAtYear(2000 - a[0] * 1e6))',
@@ -153,10 +161,15 @@ const PAIRS = [
   { group: 'eclipse', name: 'sunLon', args: [...MOON_JDS, MOON_DEEP_JDS[0]].map((jd) => [jd]),
     browser: 'T.eclSunLonAt(a[0])', model: 'M.eclipse.sunLonDegAtJD(a[0])', scale: PHASE_SCALE,
     clock: 'JD UT on both sides — the finders\' Sun; the browser\'s finders inject _eclDeltaT, the model\'s the slice\'s curve; the relative is on the integrated phase' },
-  { group: 'eclipse', name: 'lunarEclipses', args: [[J2000, J2000 + 730], [1671500, 1672230]],
-    browser: 'T.eclFindLunar(a[0], a[1]).map(e => ({ jd: e.jd, gamma: e.gamma }))',
-    model: 'M.eclipse.findLunarInRange(a[0], a[1]).map(e => ({ jd: e.jd, gamma: e.gamma }))',
-    clock: 'JD UT windows; the events\' UT instants and γ' },
+  { group: 'eclipse', name: 'lunarEclipses', args: [[J2000, J2000 + 730], [1671500, 1672230], ...ECLIPSE_DEEP_WINDOWS], before: [[J2000, J2000 + 730], [1671500, 1672230]],
+    browser: 'T.eclFindLunar(a[0], a[1]).map(e => ({ jd: e.jd, gamma: e.gamma, type: e.type }))',
+    model: 'M.eclipse.findLunarInRange(a[0], a[1]).map(e => ({ jd: e.jd, gamma: e.gamma, type: e.type }))',
+    clock: 'JD UT windows; the events\' UT instants, γ and class',
+    note: 'the two finders differ in what they read for the Sun distance and the scan step: the browser\'s the epoch-mutable globals of date (currentAUDistance = meanAuAtAge, moonSynodicMonth in LOD days of date), the model\'s the J2000 constants (derived-constants currentAUDistance, lunar-theory moonSynodicMonthDays) — the deep windows measure whether that moves an instant or a class (piece B binds _eclipse() to the model\'s finders)' },
+  { group: 'eclipse', name: 'solarEclipses', args: [[J2000, J2000 + 730], ...ECLIPSE_DEEP_WINDOWS], before: [[J2000, J2000 + 730]],
+    browser: 'T.eclFindSolar(a[0], a[1]).map(e => ({ jd: e.jd, type: e.type, ratio: e.moonSunRatio }))',
+    model: 'M.eclipse.findSolarInRange(a[0], a[1]).map(e => ({ jd: e.jd, type: e.type, ratio: e.moonSunRatio }))',
+    clock: 'JD UT windows; the conjunction instants, the class and the topocentric Moon/Sun size ratio (the Sun distance enters here)' },
   { group: 'planets', name: 'planetEccAtJD', args: PLANET_JDS.map((jd) => [jd]),
     browser: '(p => ({ mercury: p.planets.mercury.e, venus: p.planets.venus.e, mars: p.planets.mars.e, jupiter: p.planets.jupiter.e }))(T.hybridSpinProbe(a[0]))',
     model: '(y => ({ mercury: M.planets.eccentricity("mercury", y), venus: M.planets.eccentricity("venus", y), mars: M.planets.eccentricity("mars", y), jupiter: M.planets.eccentricity("jupiter", y) }))(M.time.sceneYearFromJDUT(a[0]))',
