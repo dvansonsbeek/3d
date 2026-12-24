@@ -92,6 +92,555 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
         axialPrecessionYearsAtYear: (year: number) => number;
         tropicalYearSecondsAtYear: (year: number) => number;
     }>;
+    /** THE DEEP-TIME CHAIN — the one assembly the quantities of date above are read from (deltat/deep-time-chain:
+     *  the GIA α channel, the Layer-0 bundle, the cited Earth–Moon history, the ΔT cycle stack, |s₃|, the LOD/ΔT
+     *  core, the ONE deep e, the lunar month chain, the day-length law), on the AGE axis (tMa, Myr before J2000).
+     *  Published so the browser and the Node twin READ this instance instead of destructuring the factory a second
+     *  time (plan 75 F). */
+    deepTimeChain: Readonly<{
+        meanSolarYearDays: number;
+        meanSiderealYearDays: any;
+        meanSiderealYearSeconds: number;
+        meanLengthOfDay: any;
+        meanTropicalYearJ2000Seconds: number;
+        siTropicalYearDays: number;
+        axialPrecessionJ2000Years: number;
+        axialPrecessionJ2000Days: number;
+        G_CONSTANT: any;
+        MASS_RATIO_EARTH_MOON: any;
+        currentAUDistance: any;
+        earthMoiFactorJ2000: any;
+        moonDistanceKm: any;
+        moonSiderealMonthInput: any;
+        moonOrbitalShift: number;
+        moonDistanceCorrected: number;
+        GM_EARTH_MOON_SYSTEM: number;
+        GM_EARTH_ALONE: number;
+        GM_MOON_ALONE: number;
+        GM_SUN_PLUS_EARTH: number;
+        GM_SUN: number;
+        M_SUN: number;
+        moonApsidalJ2000Seconds: number;
+        moonNodalJ2000Seconds: number;
+        moonSiderealMonthJ2000Seconds: number;
+        moonPeriods: {
+            moonApsidalPrecessionDaysInertial: number;
+            moonNodalPrecessionDaysInertial: number;
+            moonApsidalJ2000Seconds: number;
+            moonNodalJ2000Seconds: number;
+            moonSiderealMonthJ2000Seconds: number;
+            moonAnomalisticMonthDays: number;
+            moonNodalMonthDays: number;
+            moonSynodicMonthDays: number;
+            moonTropicalMonthDays: number;
+            moonFullMoonCycleEarthDays: number;
+            moonFullMoonCycleICRFDays: number;
+            moonApsidalMeetsNodalDays: number;
+            moonLunarLevelingCycleDays: number;
+            moonDraconicYearICRFDays: number;
+            moonDraconicYearEarthDays: number;
+        };
+        certifiedAxialPrecessionJ2000Years: () => number;
+        precessionRateJ2000ArcsecPerYr: () => number;
+        EPOCH_PARAMS: import("../layer0/index.js").EpochParams;
+        ageAnchorYear: number;
+        alphaGia: Readonly<{
+            alphaAt: (year: number) => number;
+            j2RatioAt: (year: number) => number;
+            alphaRateAt: (year: number) => number;
+            j2RatioRateAt: (year: number) => number;
+            loadMetresAt: (year: number) => number;
+            forecastPermilAt: (year: number) => number;
+            forecastLoadMetresRelJ2000At: (year: number) => number;
+            forecastInceptionKyrAhead: number | null;
+            forecastMeltMetresAt: (year: number) => number;
+            forecastMeltGlacialMetresAt: (year: number) => number;
+            forecastMeltCourse: Readonly<{
+                releaseGtC: number;
+                horizonKyr: number;
+                antarcticHorizonMetres: number;
+                greenlandAndGlaciersHorizonMetres: number;
+                commitmentMetres: number;
+                tauAntarcticKyr: number;
+                antarcticFirstMillenniumFraction: number;
+                greenlandPeakKyr: number;
+                greenlandWidthKyr: number;
+                meanP2: number;
+                antarcticP2: number;
+                greenlandP2: number;
+                antarcticMetresAt: (kyrAhead: number) => number;
+                greenlandAndGlaciersMetresAt: (kyrAhead: number) => number;
+                metresAt: (kyrAhead: number) => number;
+                rateMetresPerKyrAt: (kyrAhead: number) => number;
+                glacialMetresAt: (kyrAhead: number, iceMeanP2: number, oceanMeanP2: number) => number;
+            }>;
+            forecastMelt: Readonly<{
+                releaseGtC: number;
+                horizonKyr: number;
+                antarcticHorizonMetres: number;
+                greenlandAndGlaciersHorizonMetres: number;
+                commitmentMetres: number;
+                tauAntarcticKyr: number;
+                greenlandPeakKyr: number;
+                greenlandWidthKyr: number;
+                meanP2: number;
+                geometryRatio: number;
+                weightEndsKyrAhead: number;
+            }>;
+            forecastMeltWeightAt: (year: number) => number;
+            forecastRegimeAt: (year: number) => string;
+            forecastScenarioId: string;
+            scenarioIds: string[];
+            bandEdgeScenarioIds: string[];
+            solved: Readonly<{
+                f: number;
+                tau2Kyr: number;
+                root: boolean;
+                cPerMetre: number;
+                metresPerPermil: number;
+                lineInterceptMetres: number;
+                presentMetres: number;
+                iceMeanP2: number;
+                glacialPeakRel: number;
+            }>;
+            budget: Readonly<{
+                giaOnlyJ2RateJ2000PerYr: number;
+                j2RateJ2000PerYr: number;
+                elasticJ2RateJ2000PerYr: number;
+            }>;
+            readings: Readonly<{
+                lastInterglacialRel: number;
+                last800KyrMinRel: number;
+                last800KyrMaxRel: number;
+                mean3MyrRel: number;
+            }>;
+            domain: Readonly<{
+                recordEndKyrBP: number;
+                forecastEndKyrBP: number;
+                joinKyr: number;
+                tableStartKyrBP: number;
+                tableEndKyrBP: number;
+                stepKyr: 0.1;
+                plateauStartKyr: number;
+            }>;
+            alphaPerDeltaJ2Rel: number;
+        }>;
+        earthMoiFactorAtAge: (tMa: number) => number;
+        earthMoiFactorRateAtAge: (tMa: number) => number;
+        withLatticeAlpha: (build: () => void) => void;
+        withShippedAlpha: (build: () => void) => void;
+        j2RatioAtYear: (year: number) => number;
+        iEarthAtAge: (tMa: number) => number;
+        solarTorque: Readonly<{
+            shareOfBrakingTorque: number;
+            spinDecelerationArcsecPerCy2: any;
+            tideRaisingRatio: number;
+            kSolarFraction: number;
+            lunarTorqueJ2000KgM2PerS2: number;
+            torqueKgM2PerS2: number;
+            lEmDeepPastKgm2S: number;
+            lEmAtAgeKgm2S: (tMa: number) => number;
+            lEmRateKgm2SPerYrAtAge: (tMa: number) => number;
+            torqueZKgM2PerS2: number;
+            lZTransferKgm2SAtAge: (tMa: number) => number;
+            lZTransferRateKgm2SPerYrAtAge: (tMa: number) => number;
+            lZTransferDeepPastKgm2S: number;
+            weightAtAgeYr: (ageYr: number) => number;
+            effectiveYrAtAgeYr: (ageYr: number) => number;
+        }>;
+        dayLengthLaw: Readonly<{
+            reducedMassKg: number;
+            orbitalAngularMomentumJ2000Kgm2S: number;
+            sunPerturbationBetaPerM3: number;
+            sunPerturbationSA0: number;
+            spinMomentS: number;
+            spinMomentSq0: number;
+            spinMomentSW0: number;
+            kappaS2: number;
+            siderealSpinRateJ2000RadPerS: number;
+            j2000: () => {
+                g0: number;
+                lZ0: number;
+            };
+            lockDistanceMetres: () => number;
+            orbitalAngularMomentumKgm2S: (a: number) => number;
+            orbitalAngularMomentumSlopePerMetre: (a: number) => number;
+            momentOfInertiaKgm2: (alpha: number, omegaSidRadPerS: number) => number;
+            spinRateFromY: (y: number) => number;
+            lodSecondsFromState: ({ aMetres, lZKgm2S, cosEps, orbitTiltCos, alpha }: {
+                aMetres: number;
+                lZKgm2S: number;
+                cosEps: number;
+                orbitTiltCos: number;
+                alpha: number;
+            }) => number | null;
+            stateAtAge: (tMa: number, alpha?: number) => {
+                aMetres: number;
+                lZKgm2S: number;
+                epsRad: number;
+                cosEps: number;
+                orbitTiltCos: number;
+                alpha: number;
+            } | null;
+            lodSecondsAtAge: (tMa: number) => number | null;
+            lodSecondsAtAgeWithAlpha: (tMa: number, alpha: number) => number | null;
+            spinRateRadPerSAtAge: (tMa: number) => number | null;
+            momentOfInertiaAtAgeKgm2: (tMa: number) => number | null;
+            lodSecondsBeyondEdgeAtDistance: (aMetres: number) => number | null;
+            scalarSeedLodSecondsAtAge: (tMa: number) => number | null;
+            momentOfInertiaOnSeedAtAgeKgm2: (tMa: number) => number;
+            closureSpinDecelerationArcsecPerCy2: (r: {
+                daMmPerYr: number;
+                dePer1e12PerYr: number;
+                diMuasPerYr: number;
+                depsMuasPerYr: number;
+            }) => number;
+            lodRateMsPerCyFromArcsecPerCy2: (arcsecPerCy2: number) => number;
+            spinRatePartialsAtAge: (tMa: number) => {
+                lodSeconds: number;
+                omegaSidRadPerS: number;
+                recession: number;
+                obliquity: number;
+                orbitTilt: number;
+                transfer: number;
+                alpha: number;
+                total: number;
+            } | null;
+        }>;
+        dayLengthLawFirstIterate: Readonly<{
+            reducedMassKg: number;
+            orbitalAngularMomentumJ2000Kgm2S: number;
+            sunPerturbationBetaPerM3: number;
+            sunPerturbationSA0: number;
+            spinMomentS: number;
+            spinMomentSq0: number;
+            spinMomentSW0: number;
+            kappaS2: number;
+            siderealSpinRateJ2000RadPerS: number;
+            j2000: () => {
+                g0: number;
+                lZ0: number;
+            };
+            lockDistanceMetres: () => number;
+            orbitalAngularMomentumKgm2S: (a: number) => number;
+            orbitalAngularMomentumSlopePerMetre: (a: number) => number;
+            momentOfInertiaKgm2: (alpha: number, omegaSidRadPerS: number) => number;
+            spinRateFromY: (y: number) => number;
+            lodSecondsFromState: ({ aMetres, lZKgm2S, cosEps, orbitTiltCos, alpha }: {
+                aMetres: number;
+                lZKgm2S: number;
+                cosEps: number;
+                orbitTiltCos: number;
+                alpha: number;
+            }) => number | null;
+            stateAtAge: (tMa: number, alpha?: number) => {
+                aMetres: number;
+                lZKgm2S: number;
+                epsRad: number;
+                cosEps: number;
+                orbitTiltCos: number;
+                alpha: number;
+            } | null;
+            lodSecondsAtAge: (tMa: number) => number | null;
+            lodSecondsAtAgeWithAlpha: (tMa: number, alpha: number) => number | null;
+            spinRateRadPerSAtAge: (tMa: number) => number | null;
+            momentOfInertiaAtAgeKgm2: (tMa: number) => number | null;
+            lodSecondsBeyondEdgeAtDistance: (aMetres: number) => number | null;
+            scalarSeedLodSecondsAtAge: (tMa: number) => number | null;
+            momentOfInertiaOnSeedAtAgeKgm2: (tMa: number) => number;
+            closureSpinDecelerationArcsecPerCy2: (r: {
+                daMmPerYr: number;
+                dePer1e12PerYr: number;
+                diMuasPerYr: number;
+                depsMuasPerYr: number;
+            }) => number;
+            lodRateMsPerCyFromArcsecPerCy2: (arcsecPerCy2: number) => number;
+            spinRatePartialsAtAge: (tMa: number) => {
+                lodSeconds: number;
+                omegaSidRadPerS: number;
+                recession: number;
+                obliquity: number;
+                orbitTilt: number;
+                transfer: number;
+                alpha: number;
+                total: number;
+            } | null;
+        }>;
+        laplaceRegimeOnDay: (lodFn: (tMa: number) => number | null, iEarthFn: (tMa: number) => number) => {
+            spinRatioAtAge: (tMa: number) => number | null;
+            earthJ2AtAge: (tMa: number) => number | null;
+            laplaceRadiusMetresAtAge: (tMa: number) => number | null;
+            freeInclinationDegAtAge: (tMa: number, kappa?: number) => number | null;
+            freeInclinationBandDegAtAge: (tMa: number) => number | null;
+            coupledStateAtAge: (tMa: number) => CoupledState | null;
+            regimeFactorAtAge: (tMa: number) => number | null;
+            regimeFactorDirectAtAge: (tMa: number) => number | null;
+            laplaceTiltFromEclipticDegAtAge: (tMa: number) => number | null;
+            laplaceTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+            testParticleTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+            rigidLockRateRadPerYrAtAge: (tMa: number) => number | null;
+            nodeEigenRateRadPerYrAtAge: (tMa: number) => number | null;
+            nodePeriodSecondsAtAge: (tMa: number) => number | null;
+            perigeeRateRadPerYrAtAge: (tMa: number) => number | null;
+            perigeePeriodSecondsAtAge: (tMa: number) => number | null;
+            nodePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+            perigeePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+            FREE_INCLINATION_EXPONENT_SHIPPED: number;
+            FREE_INCLINATION_EXPONENT_BAND: number;
+            TABLE_STEP_MA: number;
+        };
+        laplaceRegimeSeed: {
+            spinRatioAtAge: (tMa: number) => number | null;
+            earthJ2AtAge: (tMa: number) => number | null;
+            laplaceRadiusMetresAtAge: (tMa: number) => number | null;
+            freeInclinationDegAtAge: (tMa: number, kappa?: number) => number | null;
+            freeInclinationBandDegAtAge: (tMa: number) => number | null;
+            coupledStateAtAge: (tMa: number) => CoupledState | null;
+            regimeFactorAtAge: (tMa: number) => number | null;
+            regimeFactorDirectAtAge: (tMa: number) => number | null;
+            laplaceTiltFromEclipticDegAtAge: (tMa: number) => number | null;
+            laplaceTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+            testParticleTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+            rigidLockRateRadPerYrAtAge: (tMa: number) => number | null;
+            nodeEigenRateRadPerYrAtAge: (tMa: number) => number | null;
+            nodePeriodSecondsAtAge: (tMa: number) => number | null;
+            perigeeRateRadPerYrAtAge: (tMa: number) => number | null;
+            perigeePeriodSecondsAtAge: (tMa: number) => number | null;
+            nodePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+            perigeePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+            FREE_INCLINATION_EXPONENT_SHIPPED: number;
+            FREE_INCLINATION_EXPONENT_BAND: number;
+            TABLE_STEP_MA: number;
+        };
+        recession: {
+            distanceMetresAtAge: (tMa: number) => number | null;
+            slopeMetresPerMaAtAge: (tMa: number) => number | null;
+            ratioAtAge: (tMa: number) => number | null;
+            spanMa: number;
+        };
+        meanObliquity: {
+            meanObliquityDegAtAge: (tMa: number) => number | null;
+            cosRatioAtAge: (tMa: number) => number | null;
+            meanObliquityJ2000Deg: number;
+            spanMa: number;
+        };
+        dtCycles: {
+            taperAt: (year: number) => number;
+            taperDerivativeAt: (year: number) => number;
+            cycleDeltaTSecondsAt: (cycleKey: string, year: number) => number;
+            cycleLodSecondsAt: (cycleKey: string, year: number) => number;
+            swingDeltaTSecondsAt: (year: number) => number;
+            swingLodSecondsAt: (year: number) => number;
+            swingLodRateAt: (year: number) => number;
+        };
+        s3ArcsecPerYr: number;
+        deepLod: {
+            lodSecondsAtAge: (t_Ma: number) => number | null;
+            lodSecondsAtAgeWithAlpha: (t_Ma: number, alpha: number) => number | null;
+            lodHoursAtAge: (t_Ma: number) => number | null;
+            lunisolarPrecessionRateArcsecPerYrAtAge: (t_Ma: number) => number | null;
+            lunisolarPrecessionPeriodYearsAtAge: (t_Ma: number) => number | null;
+            lunisolarTorqueRateArcsecPerYrAtAge: (t_Ma: number) => number | null;
+            lunisolarTorquePeriodYearsAtAge: (t_Ma: number) => number | null;
+            precessionObliquityFactorAtAge: (t_Ma: number) => number | null;
+            lunarTorqueFactorAtAge: (tMa: number) => (number | null);
+            precessionTorqueTermAtAge: (tMa: number) => (number | null);
+            siderealYearSecondsAtAge: (t_Ma: number) => number;
+            tropicalYearSecondsAtAge: (t_Ma: number) => number;
+            tropicalYearDaysAtAge: (t_Ma: number) => number | null;
+            tropicalYearSecondsFromLod: (t_Ma: number, LOD_s: number | null) => number;
+            eclipticLodCorrectionSecondsAtAge: (t_Ma: number) => number | null;
+            solarDaySecondsAtAge: (t_Ma: number) => number | null;
+            yearInDaysAtAge: (t_Ma: number) => number | null;
+            deltaTRawSecondsAtAge: (t_Ma: number) => number;
+            lodSecondsWithCorrectionsAtAge: (t_Ma: number) => number | null;
+            dLodDtDecompositionAtAge: (t_Ma: number) => {
+                tidal: number | null;
+                solar: number | null;
+                gia: number | null;
+                stack: number | null;
+                resonator: number | null;
+                net_L2: number | null;
+                net_L3: number | null;
+                net_L4: number | null;
+            };
+        };
+        l0: import("../layer0/index.js").EpochPrimitives;
+        deepEcc: {
+            eccAt: (tYr: number) => number;
+            eccRateAt: (tYr: number) => number;
+            modulation: (tMa: number, s: number) => number;
+            channelIntegral: (T: number, s: number) => number;
+            eFactorAt: (tYr: number) => number;
+            e0: number;
+            g0: number;
+            seatPrefixes: (bank: {
+                exponents?: {
+                    s: number;
+                    edge: {
+                        fwd: number;
+                        bwd: number;
+                    };
+                    fwd: number[];
+                    bwd: number[];
+                }[];
+            } | null | undefined) => void;
+            recordPrefixes: (limitCy: number | {
+                past: number;
+                future: number;
+            }, exponents: number[]) => {
+                windowCenturies: number;
+                segmentCenturies: number;
+                exponents: {
+                    s: number;
+                    edge: {
+                        fwd: number;
+                        bwd: number;
+                    };
+                    fwd: number[];
+                    bwd: number[];
+                }[];
+            };
+            seatStatus: (exponents: number[]) => {
+                s: number;
+                fwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+                bwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+            }[];
+        };
+        eCompModulation: (tMa: number, s: number) => number;
+        moonChain: {
+            distanceMetresAtAge: (tMa: number) => number | null;
+            distanceKmAtAge: (tMa: number) => number | null;
+            solarDeltaAKmAtAge: (tMa: number, aApparentKm: number) => number | null;
+            distanceCorrectedKmAtAge: (tMa: number) => number | null;
+            siderealMonthSecondsAtAge: (tMa: number) => number | null;
+            synodicMonthSecondsAtAge: (tMa: number) => number | null;
+            tropicalMonthSecondsAtAge: (tMa: number) => number | null;
+            perigeePrecessionSecondsAtAge: (tMa: number) => number | null;
+            nodePrecessionSecondsAtAge: (tMa: number) => number | null;
+            perigeePrecessionSolarSecondsAtAge: (tMa: number) => number | null;
+            nodePrecessionSolarSecondsAtAge: (tMa: number) => number | null;
+            anomalisticMonthSecondsAtAge: (tMa: number) => number | null;
+            nodalMonthSecondsAtAge: (tMa: number) => number | null;
+            apsidalMeetsNodalSecondsAtAge: (tMa: number) => number | null;
+            lunarLevelingSecondsAtAge: (tMa: number) => number | null;
+        };
+        moonEccSensitivities: Readonly<{
+            perigeeEffective: number;
+            nodeEffective: number;
+            perigeePhysical: number;
+            nodePhysical: number;
+            kappaPerCy: number;
+            frameT2DegPerCy2: number;
+            generalPrecessionDegPerCy: number;
+            perigeeRateOfDateDegPerCy: number;
+            nodeRateOfDateDegPerCy: number;
+            perigeeRateIcrfDegPerCy: number;
+            nodeRateIcrfDegPerCy: number;
+        }>;
+        laplaceRegime: {
+            spinRatioAtAge: (tMa: number) => number | null;
+            earthJ2AtAge: (tMa: number) => number | null;
+            laplaceRadiusMetresAtAge: (tMa: number) => number | null;
+            freeInclinationDegAtAge: (tMa: number, kappa?: number) => number | null;
+            freeInclinationBandDegAtAge: (tMa: number) => number | null;
+            coupledStateAtAge: (tMa: number) => CoupledState | null;
+            regimeFactorAtAge: (tMa: number) => number | null;
+            regimeFactorDirectAtAge: (tMa: number) => number | null;
+            laplaceTiltFromEclipticDegAtAge: (tMa: number) => number | null;
+            laplaceTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+            testParticleTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+            rigidLockRateRadPerYrAtAge: (tMa: number) => number | null;
+            nodeEigenRateRadPerYrAtAge: (tMa: number) => number | null;
+            nodePeriodSecondsAtAge: (tMa: number) => number | null;
+            perigeeRateRadPerYrAtAge: (tMa: number) => number | null;
+            perigeePeriodSecondsAtAge: (tMa: number) => number | null;
+            nodePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+            perigeePeriodDirectSecondsAtAge: (tMa: number) => number | null;
+            FREE_INCLINATION_EXPONENT_SHIPPED: number;
+            FREE_INCLINATION_EXPONENT_BAND: number;
+            TABLE_STEP_MA: number;
+        };
+        meanMoonDistanceMetresAtAge: (tMa: number) => number | null;
+        meanMoonDistanceAtAge: (tMa: number) => number | null;
+        meanLodSecondsAtAge: (tMa: number) => number | null;
+        meanLodHoursAtAge: (t_Ma: number) => number | null;
+        meanLunisolarPrecessionRateArcsecPerYrAtAge: (t_Ma: number) => number | null;
+        meanLunisolarPrecessionPeriodYearsAtAge: (tMa: number) => number | null;
+        meanLunisolarTorqueRateArcsecPerYrAtAge: (t_Ma: number) => number | null;
+        meanLunisolarTorquePeriodYearsAtAge: (t_Ma: number) => number | null;
+        precessionObliquityFactorAtAge: (t_Ma: number) => number | null;
+        meanObliquityCitedDegAtAge: (tMa: number) => number | null;
+        meanLunarRegimeFactorAtAge: (tMa: number) => number | null;
+        meanLunarRegimeFactorDirectAtAge: (tMa: number) => number | null;
+        meanLunarNodePrecessionDirectAtAge: (tMa: number) => number | null;
+        meanLunarPerigeePrecessionDirectAtAge: (tMa: number) => number | null;
+        meanLaplaceTiltFromEclipticDegAtAge: (tMa: number) => number | null;
+        meanLaplaceTiltFromEquatorDegAtAge: (tMa: number) => number | null;
+        meanLaplaceRadiusMetresAtAge: (tMa: number) => number | null;
+        meanLunarFreeInclinationDegAtAge: (tMa: number, kappa?: number) => number | null;
+        meanLunarFreeInclinationBandDegAtAge: (tMa: number) => number | null;
+        meanLunarNodeSolarPrecessionAtAge: (tMa: number) => number | null;
+        meanLunarPerigeeSolarPrecessionAtAge: (tMa: number) => number | null;
+        meanAuAtAge: (tMa: number) => number;
+        meanSiderealYearSecondsAtAge: (tMa: number) => number;
+        meanTropicalYearSecondsAtAge: (t_Ma: number) => number;
+        meanTropicalYearDaysAtAge: (t_Ma: number) => number | null;
+        meanYearInDaysAtAge: (t_Ma: number) => number | null;
+        meanSolarDaySecondsAtAge: (t_Ma: number) => number | null;
+        meanDeltaTSecondsAtAge: (tMa: number) => number;
+        meanDeltaTSecondsAtAges: (tMaRaw: number, tMaCorrections: number) => number;
+        bondCycleDeltaTCorrection: (year: number) => number;
+        hallstattCycleDeltaTCorrection: (year: number) => number;
+        jose5CycleDeltaTCorrection: (year: number) => number;
+        jose4CycleDeltaTCorrection: (year: number) => number;
+        bondCycleLodCorrection: (year: number) => number;
+        hallstattCycleLodCorrection: (year: number) => number;
+        jose5CycleLodCorrection: (year: number) => number;
+        jose4CycleLodCorrection: (year: number) => number;
+        dtCycleLodCorrectionSum: (year: number) => number;
+        resonatorSwingDeltaTCorrection: (year: number) => number;
+        resonatorSwingLodCorrection: (year: number) => number;
+        resonatorSwingLodRate: (year: number) => number;
+        meanLodSecondsWithCorrectionsAtAge: (t_Ma: number) => number | null;
+        dLodDtDecompositionAtAge: (t_Ma: number) => {
+            tidal: number | null;
+            solar: number | null;
+            gia: number | null;
+            stack: number | null;
+            resonator: number | null;
+            net_L2: number | null;
+            net_L3: number | null;
+            net_L4: number | null;
+        };
+        h5Correction: (year: number) => number;
+        computeLodKinematicSecondsAtEpoch: (year: number) => number;
+        computeLodRealSecondsAtEpoch: (year: number) => number;
+        meanSolarDeltaAAtAge: (tMa: number, aApparentKm: number) => number | null;
+        meanMoonDistanceCorrectedAtAge: (tMa: number) => number | null;
+        meanMoonSiderealMonthAtAge: (tMa: number) => number | null;
+        meanSynodicMonthAtAge: (tMa: number) => number | null;
+        meanTropicalMonthAtAge: (tMa: number) => number | null;
+        meanLunarPerigeePrecessionAtAge: (tMa: number) => number | null;
+        meanLunarNodePrecessionAtAge: (tMa: number) => number | null;
+        meanAnomalisticMonthAtAge: (tMa: number) => number | null;
+        meanNodalMonthAtAge: (tMa: number) => number | null;
+        meanApsidalMeetsNodalAtAge: (tMa: number) => number | null;
+        meanLunarLevelingCycleAtAge: (tMa: number) => number | null;
+        meanStellarDayAtAge: (tMa: number) => number | null;
+        meanSiderealDayAtAge: (tMa: number) => number | null;
+        meanPlanetSemiMajorAxisAtAge: (planetName: string, tMa: number) => number | null;
+        meanPlanetOrbitalPeriodAtAge: (tMa: number, periodJ2000Seconds: number) => number;
+        meanEarthPlanetSynodicPeriodAtAge: (tMa: number, periodJ2000Seconds: number) => number;
+    }>;
     lunisolar: Readonly<{
         /** The mean lunisolar precession period T_p(t), years — 1,296,000/the precession RATE of date (25,771.6 at J2000): THE published deep-time clock. @param {number} year @returns {number} */
         meanPeriodYearsAtYear: (year: number) => number;
@@ -289,6 +838,10 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
     }>;
     moon: Readonly<{
         distanceKmAtYear: (year: number) => number;
+        /** The Kepler-effective distance of date, km — the cited distance plus the solar tidal shift Δa of date
+         *  (moon/month-chain distanceCorrectedKmAtAge; massChain.moonDistanceCorrectedKm is its J2000 value); NaN
+         *  beyond the cited history. @param {number} year @returns {number} */
+        distanceCorrectedKmAtYear: (year: number) => number;
         siderealMonthDaysAtYear: (year: number) => number;
         synodicMonthDays: number;
         axialTiltAtYear: (year: number) => {
@@ -418,6 +971,141 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
                 A3: number;
             };
         };
+        /** The Moon's axial-tilt instance — the Cassini state on the regime of date (moon/cassini-state: stateAtAge,
+         *  bandAtAge, transition, figure; tMa in), the instance axialTiltAtYear reads (plan 75 F). */
+        axialTilt: {
+            stateAtAge: (tMa: number, reading?: CassiniReading) => {
+                ageMa: number;
+                aOverEarthRadii: number;
+                state: number;
+                thetaDeg: number;
+                inclinationDeg: number;
+                obliquityToOrbitEqDeg: number;
+                obliquityToOrbitDeg: number;
+                obliquityToLaplacePoleDeg: number;
+                anchorScale: number;
+                transition: {
+                    aOverEarthRadii: number;
+                    ageMa: number;
+                    lastState1Deg: number;
+                    state2Deg: number;
+                } | null;
+                nodePeriodYears: number;
+            } | null;
+            bandAtAge: (tMa: number) => {
+                shipped: {
+                    ageMa: number;
+                    aOverEarthRadii: number;
+                    state: number;
+                    thetaDeg: number;
+                    inclinationDeg: number;
+                    obliquityToOrbitEqDeg: number;
+                    obliquityToOrbitDeg: number;
+                    obliquityToLaplacePoleDeg: number;
+                    anchorScale: number;
+                    transition: {
+                        aOverEarthRadii: number;
+                        ageMa: number;
+                        lastState1Deg: number;
+                        state2Deg: number;
+                    } | null;
+                    nodePeriodYears: number;
+                } | null;
+                readings: {
+                    name: string;
+                    state: {
+                        ageMa: number;
+                        aOverEarthRadii: number;
+                        state: number;
+                        thetaDeg: number;
+                        inclinationDeg: number;
+                        obliquityToOrbitEqDeg: number;
+                        obliquityToOrbitDeg: number;
+                        obliquityToLaplacePoleDeg: number;
+                        anchorScale: number;
+                        transition: {
+                            aOverEarthRadii: number;
+                            ageMa: number;
+                            lastState1Deg: number;
+                            state2Deg: number;
+                        } | null;
+                        nodePeriodYears: number;
+                    } | null;
+                }[];
+                minObliquityToOrbitDeg: number | null;
+                maxObliquityToOrbitDeg: number | null;
+            };
+            transition: (reading?: CassiniReading) => {
+                aOverEarthRadii: number;
+                ageMa: number;
+                lastState1Deg: number;
+                state2Deg: number;
+            } | null;
+            rawAtAge: (tMa: number, reading?: CassiniReading) => CassiniRaw | null;
+            figure: Readonly<{
+                cMinusAOverC: 0.00063;
+                bMinusAOverC: 0.000228;
+                hydrostaticRadiusEarthRadii: 15;
+                hydrostaticRadiusBandEarthRadii: 21;
+                sources: "Peale 1969 (AJ 74, 483); Ward 1975 (Science 189, 377); Yoder 1995; Williams et al. 2001, 2014; Ćuk, Hamilton & Stewart 2021 (PSJ 2, 221)";
+            }>;
+            edgeMa: number;
+        };
+        /** THE CHAIN-CYCLE INTEGRATOR — the one instance the five bank chains are named on (chain-cycles:
+         *  cyclesBetween(periodFn, yearA, yearB), nameChain, seatStatus); a caller's own period function builds its
+         *  own table in it (plan 75 F). */
+        cycleIntegrator: {
+            cyclesBetween: (periodFnSeconds: PeriodSecondsAtAge, yearA: number, yearB: number) => number | null;
+            nameChain: (name: string, periodFnSeconds: PeriodSecondsAtAge) => void;
+            recordSegmentPrefixes: (periodFnSeconds: PeriodSecondsAtAge, limitYears: number | {
+                past: number;
+                future: number;
+            }) => {
+                fwd: number[];
+                bwd: number[];
+                segmentYears: number;
+            } | null;
+            seatStatus: () => Record<string, {
+                fwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+                bwd: {
+                    banked: number;
+                    edge: number;
+                    bankEdge: number | null;
+                };
+            } | null>;
+            coarseSegmentYears: number;
+            coarseLimitYears: number;
+        };
+        /** The named cycle counts between two engine years — the arguments' own: draconic, tropical, anomalistic,
+         *  sidereal, jupiter (the five bank chains) and the composed apsidalOfDate (tropical − anomalistic) and
+         *  nodalOfDate (draconic − tropical); null beyond the chain's domain. */
+        cycles: Readonly<{
+            draconic: (a: number, b: number) => number | null;
+            tropical: (a: number, b: number) => number | null;
+            anomalistic: (a: number, b: number) => number | null;
+            sidereal: (a: number, b: number) => number | null;
+            jupiter: (a: number, b: number) => number | null;
+            apsidalOfDate: (a: number, b: number) => number | null;
+            nodalOfDate: (a: number, b: number) => number | null;
+        }>;
+        /** The lunar plane of date's shapes at an age — {tiltShape, sinScale, tanHalfSqScale} on the chain's regime
+         *  readers (moon/plane-of-date), null beyond the histories. @param {number} tMa */
+        planeScalesAtAge: (tMa: number) => ({
+            tiltShape: number;
+            sinScale: number;
+            tanHalfSqScale: number;
+        } | null);
+        /** The solar perturbation of date at an age — {mRatio, aRatio}: m = n_S/n_M and a_M/a_S over their J2000
+         *  values on the chain's month, year, distance and AU of date (moon/solar-perturbation-scales), null beyond
+         *  the histories. @param {number} tMa */
+        solarScalesAtAge: (tMa: number) => ({
+            mRatio: number;
+            aRatio: number;
+        } | null);
         lonDegAtJD: (jd: number) => number;
         betaDegAtJD: (jd: number) => number;
         distanceKmAtJD: (jd: number) => number;

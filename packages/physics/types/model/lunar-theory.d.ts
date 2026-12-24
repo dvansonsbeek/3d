@@ -1,10 +1,50 @@
 /** @param {import('./time-axis.js').Ctx} ctx @returns the bindings the later slices read */
 export function assembleLunarTheory(ctx: import("./time-axis.js").Ctx): {
+    chainCounts: Readonly<{
+        draconic: (a: number, b: number) => number | null;
+        tropical: (a: number, b: number) => number | null;
+        anomalistic: (a: number, b: number) => number | null;
+        sidereal: (a: number, b: number) => number | null;
+        jupiter: (a: number, b: number) => number | null;
+        apsidalOfDate: (a: number, b: number) => number | null;
+        nodalOfDate: (a: number, b: number) => number | null;
+    }>;
+    chainCycles: {
+        cyclesBetween: (periodFnSeconds: PeriodSecondsAtAge, yearA: number, yearB: number) => number | null;
+        nameChain: (name: string, periodFnSeconds: PeriodSecondsAtAge) => void;
+        recordSegmentPrefixes: (periodFnSeconds: PeriodSecondsAtAge, limitYears: number | {
+            past: number;
+            future: number;
+        }) => {
+            fwd: number[];
+            bwd: number[];
+            segmentYears: number;
+        } | null;
+        seatStatus: () => Record<string, {
+            fwd: {
+                banked: number;
+                edge: number;
+                bankEdge: number | null;
+            };
+            bwd: {
+                banked: number;
+                edge: number;
+                bankEdge: number | null;
+            };
+        } | null>;
+        coarseSegmentYears: number;
+        coarseLimitYears: number;
+    };
     deepCalendar: import("../phase/deep-calendar.cjs").DeepCalendar;
     frameworkDeltaTSecondsAtJD: (jd: number) => number;
     j2000JD: number;
     jdTTFromUT: (jd: number) => number;
     julianCenturyDays: number;
+    lunarPlaneScalesAtAge: (tMa: number) => ({
+        tiltShape: number;
+        sinScale: number;
+        tanHalfSqScale: number;
+    } | null);
     moonArgs: {
         argsAt: (jdTT: number) => MoonArgsDeg;
         meanElongationUnwrappedDeg: (jdTT: number) => number | null;
@@ -267,5 +307,9 @@ export function assembleLunarTheory(ctx: import("./time-axis.js").Ctx): {
         }>;
         edgeMa: number;
     };
+    solarPerturbationScalesAtAge: (tMa: number) => ({
+        mRatio: number;
+        aRatio: number;
+    } | null);
 };
 export type Ctx = import("./time-axis.js").Ctx & ReturnType<typeof assembleLunarTheory>;

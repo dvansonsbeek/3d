@@ -325,6 +325,11 @@ export function assembleLunarTheory(ctx) {
       freeInclinationDegAtAge: chain.meanLunarFreeInclinationDegAtAge, freeInclinationBandDegAtAge: chain.meanLunarFreeInclinationBandDegAtAge,
     },
   });
-  return { deepCalendar, frameworkDeltaTSecondsAtJD, j2000JD, jdTTFromUT, julianCenturyDays, moonArgs, moonSeries, moonSynodicMonthDays, recordLunarCumulativeBank, lunarSeatStatus, moonAxialTilt };
+  /** PLAN 75 F — the lunar theory's instances the surface publishes beside moonArgs / moonSeries (ONE home: the
+   *  browser and the Node twin READ them instead of wiring the factories a second time): the chain-cycle integrator,
+   *  the seven named counts the arguments ride (engine years in, cycles out; null beyond the chain's domain) and the
+   *  two of-date scale readers (tMa in; null beyond the histories). */
+  const chainCounts = Object.freeze({ draconic: mcDraconic, tropical: mcTropical, anomalistic: mcAnomalistic, sidereal: mcSidereal, jupiter: mcJupiter, apsidalOfDate: mcApsidalOfDate, nodalOfDate: mcNodalOfDate });
+  return { chainCounts, chainCycles, deepCalendar, frameworkDeltaTSecondsAtJD, j2000JD, jdTTFromUT, julianCenturyDays, lunarPlaneScalesAtAge, moonArgs, moonSeries, moonSynodicMonthDays, recordLunarCumulativeBank, lunarSeatStatus, moonAxialTilt, solarPerturbationScalesAtAge };
 }
 /** @typedef {import('./time-axis.js').Ctx & ReturnType<typeof assembleLunarTheory>} Ctx */

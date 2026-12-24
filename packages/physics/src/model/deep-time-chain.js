@@ -21,6 +21,11 @@ export function assembleDeepTimeChain(ctx) {
   const chain = createDeepTimeChain({
     constants: C, fitted: F, deepModes: DEEP_MODES_ARTIFACT, moonDistanceArtifact: MOON_DISTANCE_ARTIFACT,
     ageAnchorYear: 2000,   // J2000, the chain's own age anchor — the scene epoch read every ΔT half a year deep (doc 111 §1.53)
+    // The stellar day's projection onto the equator, cos ε₀ on the IAU mean-obliquity input — the factor the Node
+    // adapter passes (tools/lib/constants.js STELLAR_DAY_RA_PROJECTION; plan 72 R72-4: the projected form sits within
+    // 5 µs of the IAU referee, the unprojected 758 µs off). Measured 2026-12-24 (plan 75 F): with this the model's
+    // chain ≡ the adapter's on every age function; its of-date form rides the next deep-time-chain.js change.
+    stellarDayRaProjection: Math.cos(C.earthOrbital.obliquityJ2000_deg * Math.PI / 180),
   });
   const { alphaGia, earthMoiFactorAtAge, EPOCH_PARAMS, recession, dtCycles, dtCycleLodCorrectionSum, s3ArcsecPerYr, deepLod, deepEcc, moonChain } = chain;
   const CLIMATE_REGIME = F.CLIMATE_FORMULA_COEFFS.regimes['lr04-post-mpt'];

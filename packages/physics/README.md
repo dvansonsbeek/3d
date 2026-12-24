@@ -96,7 +96,7 @@ cf.identity.counterfactual;           // true
 The values in the comments are written by the repository's `render-package-readmes.mjs` from this package at the version you are reading; they are not typed.
 
 <!-- generated:physics-readme-groups -->
-`createModel()` returns 18 groups: `constants`, `hash`, `eccentricity`, `identity`, `time`, `massChain`, `sun`, `epoch`, `lunisolar`, `earth`, `lengths`, `cardinal`, `cardinalStructure`, `yearLengths`, `moon`, `eclipse`, `climate`, `planets`.
+`createModel()` returns 19 groups: `constants`, `hash`, `eccentricity`, `identity`, `time`, `massChain`, `sun`, `epoch`, `deepTimeChain`, `lunisolar`, `earth`, `lengths`, `cardinal`, `cardinalStructure`, `yearLengths`, `moon`, `eclipse`, `climate`, `planets`.
 <!-- /generated:physics-readme-groups -->
 
 The main groups: `time` (exact JD ↔ model-year conversion on the SI

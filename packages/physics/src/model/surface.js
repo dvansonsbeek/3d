@@ -12,13 +12,13 @@ export function assembleSurface(ctx) {
     C, F, EPOCH_PARAMS, GM_EARTH_ALONE, GM_EARTH_MOON_SYSTEM, GM_MOON_ALONE, GM_SUN, GM_SUN_PLUS_EARTH, G_CONSTANT,
     MASS_RATIO_EARTH_MOON, M_SUN, PLANET_KEYS, PUBLISHED_PLANET_RECORDS, anomalisticYearDays, ascendingNodeDeg,
     besselian, cardinalCrossingDetailNearJdUT, cardinalCrossingJdUT, cardinalCrossingNearJdUT, cardinalTargetDeg, certifiedAxialPrecessionJ2000Years,
-    chain, dayLengthSeconds, deepCalendar, deepLod, deltaTSeconds, earthMoiFactorAtAge, earthPerihelionDeg, eccentricityAt,
+    chain, chainCounts, chainCycles, dayLengthSeconds, deepCalendar, deepLod, deltaTSeconds, earthMoiFactorAtAge, earthPerihelionDeg, eccentricityAt,
     eclipseFinders, eclipseFormula, engineYearFromJDUT, evalClimateL1, frameworkDeltaTSecondsAtJD, inclinationDeg, j2000JD, jdFromYear, jdTTFromUT,
-    julianCenturyDays, lodRealSeconds, meanLengthOfDay, meanSiderealYearDays, moonArgs, moonDistanceCorrected, moonDistanceKm,
+    julianCenturyDays, lodRealSeconds, lunarPlaneScalesAtAge, meanLengthOfDay, meanSiderealYearDays, moonArgs, moonDistanceCorrected, moonDistanceKm,
     moonDistanceKmAtYearOrNaN, moonOrbitalShift, moonSeries, moonSiderealMonth, moonSiderealMonthDaysAt, sceneJdTTFromJDUT, sceneYearFromJDUT,
     moonSynodicMonthDays, moonAxialTilt, oneSourceM, recordLunarCumulativeBank, recordSunCumulativeBank, lunarSeatStatus, sunSeatStatus, planetAscNodeDeg, planetEccentricity, planetInclinationDeg, planetPerihelionDeg,
     planetSpin, publishedAxialPrecessionYearsAtYear, publishedTropicalYearSecondsAtYear, s3ArcsecPerYr,
-    siTropicalYearDays, siderealDaySeconds, siderealYearDays, spinAxisInertialRateMeanArcsecPerYr, stellarDaySeconds,
+    siTropicalYearDays, siderealDaySeconds, siderealYearDays, solarPerturbationScalesAtAge, spinAxisInertialRateMeanArcsecPerYr, stellarDaySeconds,
     sunApparentLonDegAtJdUT, sunEccentricityAt, sunL0Deg, sunLonGrainAtJdUT, sunMeanLongitudeDegAt, sunPerihelionDegAt,
     sunPlanetaryCompletionDeg, sunTropicalRateDegPerCy, tropicalYearDays, yearFromJD, yearLengthsM, yearToTMa,
   } = ctx;
@@ -131,6 +131,12 @@ export function assembleSurface(ctx) {
       // one-family inside the window, the tidal-chain mean beyond.
       tropicalYearSecondsAtYear: publishedTropicalYearSecondsAtYear,
     }),
+    /** THE DEEP-TIME CHAIN — the one assembly the quantities of date above are read from (deltat/deep-time-chain:
+     *  the GIA α channel, the Layer-0 bundle, the cited Earth–Moon history, the ΔT cycle stack, |s₃|, the LOD/ΔT
+     *  core, the ONE deep e, the lunar month chain, the day-length law), on the AGE axis (tMa, Myr before J2000).
+     *  Published so the browser and the Node twin READ this instance instead of destructuring the factory a second
+     *  time (plan 75 F). */
+    deepTimeChain: chain,
     // The lunisolar precession clock as a
     // first-class surface: Earth's spin clock, ONE home for its published
     // faces, spoken in PERIODS and their RATIOS — no unit, no integer.
@@ -339,6 +345,10 @@ export function assembleSurface(ctx) {
     moon: Object.freeze({
       // The same distance of date under the Moon's own key — the cited history on the engine year; NaN beyond its span.
       distanceKmAtYear: /** @param {number} year @returns {number} */ (year) => moonDistanceKmAtYearOrNaN(year),
+      /** The Kepler-effective distance of date, km — the cited distance plus the solar tidal shift Δa of date
+       *  (moon/month-chain distanceCorrectedKmAtAge; massChain.moonDistanceCorrectedKm is its J2000 value); NaN
+       *  beyond the cited history. @param {number} year @returns {number} */
+      distanceCorrectedKmAtYear: (year) => { const d = chain.meanMoonDistanceCorrectedAtAge(yearToTMa(year)); return d === null ? NaN : d; },
       siderealMonthDaysAtYear: moonSiderealMonthDaysAt,
       synodicMonthDays: moonSynodicMonthDays,
       // PLAN 31 B — the Moon's axial tilt OF DATE: the Cassini state on the regime of date (ONE home
@@ -373,6 +383,24 @@ export function assembleSurface(ctx) {
       // the chain; the Node scene twin READS these instead of wiring the factories a second time.
       arguments: moonArgs,
       series: moonSeries,
+      /** The Moon's axial-tilt instance — the Cassini state on the regime of date (moon/cassini-state: stateAtAge,
+       *  bandAtAge, transition, figure; tMa in), the instance axialTiltAtYear reads (plan 75 F). */
+      axialTilt: moonAxialTilt,
+      /** THE CHAIN-CYCLE INTEGRATOR — the one instance the five bank chains are named on (chain-cycles:
+       *  cyclesBetween(periodFn, yearA, yearB), nameChain, seatStatus); a caller's own period function builds its
+       *  own table in it (plan 75 F). */
+      cycleIntegrator: chainCycles,
+      /** The named cycle counts between two engine years — the arguments' own: draconic, tropical, anomalistic,
+       *  sidereal, jupiter (the five bank chains) and the composed apsidalOfDate (tropical − anomalistic) and
+       *  nodalOfDate (draconic − tropical); null beyond the chain's domain. */
+      cycles: chainCounts,
+      /** The lunar plane of date's shapes at an age — {tiltShape, sinScale, tanHalfSqScale} on the chain's regime
+       *  readers (moon/plane-of-date), null beyond the histories. @param {number} tMa */
+      planeScalesAtAge: lunarPlaneScalesAtAge,
+      /** The solar perturbation of date at an age — {mRatio, aRatio}: m = n_S/n_M and a_M/a_S over their J2000
+       *  values on the chain's month, year, distance and AU of date (moon/solar-perturbation-scales), null beyond
+       *  the histories. @param {number} tMa */
+      solarScalesAtAge: solarPerturbationScalesAtAge,
       // The apparent-position chain (truncated Meeus Ch. 47 series on
       // framework-native arguments). JD(UT) axis — UT→TT applied internally.
       lonDegAtJD: /** @param {number} jd @returns {number} */ (jd) => moonSeries.truncatedLonDeg(jd),
