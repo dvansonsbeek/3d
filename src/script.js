@@ -4477,6 +4477,9 @@ if (typeof window !== 'undefined') {
     // Mode toggles — mutable `let`s, flipped per probe section and restored.
     setMoonArgsFrameworkNative: (on) => { MOON_ARGS_FRAMEWORK_NATIVE = !!on; },
     setDeepTimeMode: (on) => { DEEP_TIME_MODE_ENABLED = !!on; },
+    // plan 75 piece A: the page's own model instance (the seated tier model), for the twins probe
+    // (test/browser/model-twins-probe.mjs) — the browser's factory twins read beside it in ONE runtime.
+    tierModel: () => _tierModelB(),
 
     // ── planet probe surface ─────────────────────────────────────────────────
     // Pins the planet behaviour: the derived families, the wobble/obliquity

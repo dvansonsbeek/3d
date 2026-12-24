@@ -59,7 +59,7 @@ export async function serveDist() {
  * Launch Chromium, load the bundle, and assert the test surface is present.
  * Returns `{ page, browser, server, errors }`; call `dispose()` when done.
  */
-export async function openSimulator({ timeout = 90_000 } = {}) {
+export async function openSimulator({ timeout = 90_000, onPage = null } = {}) {
   const pw = await import('playwright');
   const chromium = (pw.default ?? pw).chromium;
 
@@ -105,6 +105,11 @@ export async function openSimulator({ timeout = 90_000 } = {}) {
     }
     return route.abort();
   });
+
+  // A caller's hook before navigation — a route it registers HERE is consulted before the
+  // catch-all above (Playwright asks the last-registered handler first), so a probe can hold the
+  // shipped data files back and read the page before the artifacts land (plan 75 piece A).
+  if (onPage) await onPage(page);
 
   // `domcontentloaded` + an explicit wait for the surface, rather than `load`:
   // the values under test exist as soon as module scope finishes, and nothing
