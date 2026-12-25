@@ -13,7 +13,7 @@ import { createMoonOriginChapter, ORIGIN_CHAPTER_PHASES, ORIGIN_CHAPTER } from '
 //
 // Generated at build time, not fetched at runtime — the model parameters are
 // read at module scope below, and Phase 15 requires offline === hosted.
-import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, createDeepCalendar, sceneJdTTFromCurve, engineYearFromJdTT, DEEP_MODES_ARTIFACT, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, MOON_DISTANCE_ARTIFACT, deltaTEspenakMeeusCanonSeconds, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
+import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, engineYearFromJdTT, DEEP_MODES_ARTIFACT, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, deltaTEspenakMeeusCanonSeconds, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
   // the one-home helpers (time/calendar, math/angles, earth/mass-chain, constants/units)
   calendarToJD, jdToCalendar, jdToDecimalYear, dayFractionToHMS,
   DEG2RAD, RAD2DEG, wrap360, wrap180,
@@ -23,9 +23,6 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   // the one-source family's published window (earth/year-lengths): ±2 Myr of J2000 — inside it
   // the measured one-source years, beyond it the deep chain's law (plan 30 item A; ONE home)
   ONE_FAMILY_WINDOW_YEARS,
-  // THE deep-time chain (the six browser factories it replaces: the GIA α channel,
-  // the Layer-0 primitives, the recession history, the ΔT cycles, the deep e, the month chain)
-  createDeepTimeChain,
   // the lunar plane of date (plan 31 A2): the Laplace tilt's shape and the free inclination's
   // F-class scales the lunar series rides, on the chain's regime readers (ONE home moon/plane-of-date)
   composeEclipticInclinationDeg, LUNAR_PLANE_TILT_ANCHOR_DEG, createEarlyRecession,
@@ -191,6 +188,37 @@ const AU_J2000_KM = currentAUDistance;                    // J2000 reference sna
 const speedOfLight = K.physicalConstants.speedOfLight;    // Speed of light in km/s (CODATA)
 const perihelionalignmentYear = K.earthOrbital.perihelionalignmentYear;  // Year when perihelion longitude = 90° (Meeus)
 const deltaTStart = FIT.DT_ANCHOR.deltaTStartSeconds;                 // Delta-T at model epoch (seconds) — the joint fit's own artifact (plan 14); joint-world optimum (dt-corrections-fit.js --joint --write) with hard USNO closure 86400.0021 s; Espenak RMS 13.4 s across 20 reference years 1650-2017, Stephenson full-window 28.8 s. Distinct from IERS instantaneous ~63.6 s (~8.4-s trend/instantaneous offset). Moves atomically with the fit coefficients.
+
+// ─── THE model instance and its four artifact holders ─────────────────────
+// THE package tier model — the ONE model instance the browser reads its lunar theory, one-source
+// movement, year lengths, eclipse finders, deep-time chain and deep calendar from (plan 75). The
+// four shipped artifacts (the secular series, the beat table, the spin bank, the lunar bank) land by
+// fetch far below and each landing resets the memo, so the model is rebuilt seated on what has
+// arrived. Declared HERE, before every reader: a reader that runs at module init (a body's spin
+// rate, a panel row's first value, a chart's first sample) must find the memo and the holders
+// initialised — a declaration anywhere later is a temporal dead zone for the readers above it
+// (plan 75 C caught the one-source readers, D the Earth texture's precession spin).
+let _planetSeriesData = null;        // D5: per-planet {t0Yr, stepYr, zetaQ.., pastYr, futureYr, _R*}
+let _beatTableData = null;   // {nodeYears, kMin, kMax, nodes:[[mean, min, max], …]}
+let _spinBankData = null;   // {spacingYr, checkpoints:[{t, s:[x,y,z]}]}
+let _lunarBankData = null;   // {chains:{name:{fwd,bwd}}, carriers:{name:{fwd,bwd}}, sun, channel:{exponents:[{s,edge,fwd,bwd}]}, meta}
+let _tierUmbraModel = null;
+/** The package tier model — built on the SHIPPED secular-series artifact once
+ *  it has arrived (an artifact-less createModel() is a different
+ *  hybrid — its certified Sun parts from the API's by 75″ at 0 AD and 377″ at
+ *  −2500; the fetch resets the memo so the model is rebuilt on arrival). */
+function _tierModelB() {
+  if (_tierUmbraModel === null) {
+    // PLAN 24: seated on the checkpoint bank once it lands (the fetch resets this memo
+    // too) — otherwise the package model's own walk to −400 Myr is 8 M steps (~200 s)
+    // beside the scene factory's seated one (measured: the perf row read 220 s).
+    _tierUmbraModel = createModel(undefined, _planetSeriesData
+      ? { secularSeriesArtifact: _planetSeriesData, spinCheckpointsArtifact: _spinBankData ?? undefined, obliquityBeatTableArtifact: _beatTableData ?? undefined,
+          lunarCheckpointsArtifact: _lunarBankData ?? undefined }   // plan 25: its own lunar tables seat too
+      : undefined);
+  }
+  return _tierUmbraModel;
+}
 
 // ─── E1. Early derived (needed before ASTRO_REFERENCE) ───────────────────
 // The J2000 mean tropical year (the calendar's year axis) is DERIVED in one
@@ -1602,27 +1630,15 @@ const R_EARTH_M        = (diameters.earthDiameter / 2) * 1000;        // km → 
 // ───── THE deep-time chain — ONE home ─────
 // @essrt/physics deltat/deep-time-chain assembles, from the generated
 // constants, the fitted coefficients, the deep-mode table and the cited
-// Moon-distance history, everything the browser used to assemble here in six
-// lazy factories: the GIA α channel with its memo and its α pin, the Layer-0
-// bundle, the recession history, the ΔT cycle stack, |s₃|, the LOD/ΔT core,
-// the ONE deep e and the lunar month chain. tools/lib/deep-time.js and the
-// package model destructure the same chain. The browser's factory getters
-// below (_alphaGia, _recessionHistory, _deepLod, _dtCycles, _deepEcc,
-// _moonChain) keep their names as delegates for their ~60 readers; the
-// research toggles reach the chain through flagsAt (a cycle's ΔT and δLOD
-// terms switch together here — cycleLodFollowsFlags). Lazy: the flags and
-// FIT are read at first use, after module evaluation.
-let _dtcM = null;
-function _dtc() {
-  if (_dtcM === null) {
-    _dtcM = createDeepTimeChain({
-      constants: K, fitted: FIT, deepModes: DEEP_MODES_ARTIFACT, moonDistanceArtifact: MOON_DISTANCE_ARTIFACT,
-      // every ΔT term ON — the browser has no switch for them (the ablation is the Node twin's)
-      flagsAt: () => ({ bond: true, hallstatt: true, jose5: true, jose4: true, resonator: true, cycleLodFollowsFlags: true }),
-    });
-  }
-  return _dtcM;
-}
+// Moon-distance history, the GIA α channel with its memo and its α pin, the
+// Layer-0 bundle, the recession history, the ΔT cycle stack, |s₃|, the LOD/ΔT
+// core, the ONE deep e and the lunar month chain. The ONE assembly is the
+// model's (model/deep-time-chain.js, every ΔT term ON — the ablation switches
+// are the Node twin's), published as `deepTimeChain` (plan 75 F); the browser
+// READS that instance (plan 75 D). The delegate getters below (_alphaGia,
+// _deepLod, _dtCycles, _deepEcc, _moonChain) keep their names as one-line
+// reads for their ~60 readers.
+function _dtc() { return _tierModelB().deepTimeChain; }
 /** The GIA channel from load physics (climate/gia-channel, plan 69) — the chain's. */
 function _alphaGia() { return _dtc().alphaGia; }
 /** PLAN 31 A2 — the lunar plane of date's shapes: the model's instance (moon.planeScalesAtAge, ONE home
@@ -1695,7 +1711,6 @@ function _moonEclipticInclinationOfDateDegAtJD(jdUT) {
 // try/finally, so a throw mid-build cannot leave every α consumer pinned.
 // The pin, the exact-argument memo (35 % of deep-time frame cost in α(t)
 // before it) and the channel read are the chain's (B2).
-function _withLatticeAlpha(build) { return _dtc().withLatticeAlpha(build); }
 function earthMoiFactorAtAge(t_Ma) { return _dtc().earthMoiFactorAtAge(t_Ma); }
 
 
@@ -2384,9 +2399,6 @@ function findSolarEclipsesInRange(jdStart, jdEnd) {
  *  (mass-loss correction only; essentially constant). */
 function meanTropicalYearDaysAtAge(t_Ma) { return _deepLod().tropicalYearDaysAtAge(t_Ma); }
 
-/** Diagnostic: days/year at epoch (tropical year ÷ LOD at epoch). */
-function meanYearInDaysAtAge(t_Ma) { return _deepLod().yearInDaysAtAge(t_Ma); }
-
 
 /** Moon apparent distance in km (Layer-2 output, geometric Earth-Moon). */
 function meanMoonDistanceAtAge(t_Ma) { return _moonChain().distanceKmAtAge(t_Ma); }
@@ -2587,63 +2599,18 @@ function recomputeDerivedAnchorsForEpoch(t_Ma) {
 }
 
 // ═════════════════════════════════════════════════════════════════
-// THE DEEP-TIME GRID — the cumulative tables (the deep calendar's
-// ∫ daysPerYear dt and the pos↔JD table): trapezoidal on a 10,000-year grid
-// over ±500 Myr (50,101 cells ≈ 400 KB), built once on first use, O(1)
-// interpolated lookups thereafter. Per-step local error ~10⁻¹⁵, cumulative
-// over 500 Myr ~10⁻¹¹ in the integral — below any visible or doc-99 quantity.
+// THE DEEP-TIME GRID AND THE DEEP CALENDAR — the package's own (ONE home
+// `@essrt/physics/phase/deep-calendar`, wired once in model/lunar-theory.js and
+// published as the `time.*` position-year reads): the pos↔JD position table on a
+// 10,000-year grid over the navigable domain plus its margin (`time/navigable-domain`,
+// plan 27, doc 111 §1.36), built on first use under the α reference. The browser
+// READS it through the model instance (plan 75 D). Beyond the former ±500 Myr edge
+// a local table once extrapolated by one trapezoid and a linear count, so a jump to
+// −700 Myr sat 44 kyr off, to −2 Gyr 817 kyr off (doc 111 §1.33). The module header
+// carries the calendar chord's 0.6-d zero-point offset and why it must not be
+// "fixed" in isolation (9.12.5 / 9.12.7 tried Julian-linear 365.25 and broke
+// navigation past JD ≈ −721M).
 // ═════════════════════════════════════════════════════════════════
-// The range is ±500 Myr SYMMETRIC: the LOD/month chains are smooth and
-// physical to +500 Myr (LOD 24 → 27.4 hr, month 27.32 → 29.42 d; the true lock
-// asymptote is Gyr-scale). A shorter future cutoff once dropped the Moon
-// arguments to the Meeus polynomial skeleton past +1 Myr, whose fitted T⁴ tail
-// cancels the lunar mean motion at year ~1,989,000 and REVERSES it beyond
-// (user-visible: Moon stationary at +2.0 Myr, retrograde at +2.1 Myr).
-// The grid's span is the package calendar's own (ONE home, phase/deep-calendar: the navigable
-// domain on the ENGINE axis plus the position table's margin — plan 27, doc 111 §1.36). Beyond the
-// former ±500 Myr edge posFromJD once extrapolated by one trapezoid from the edge cell and jdFromPos
-// by a linear count, so a jump to −700 Myr sat 44 kyr off, to −2 Gyr 817 kyr off (doc 111 §1.33).
-const _CUMUL_INTEGRAL_STEP     = 10000;
-// Grid geometry for the pos table below (the deep calendar computes the same
-// two numbers for its own table).
-
-// ───── The deep-time calendar — ONE home (year/day collapse) ─────
-// year → JD by the ∫ daysPerYear dt table on the deep-time grid and the
-// SI-year label: `@essrt/physics/phase/deep-calendar` (ONE home, both twins).
-// Built lazily from this engine's grid, days-per-year source and α pin; the
-// table itself is built on first use, under the α reference (R2).
-//
-// History kept with the code: 9.12.5 / 9.12.7 attempted Julian linear 365.25
-// to make `yearToJD ↔ jdToYearLinear` a round-trip identity (which would fix
-// the ~130-yr e_min offset at deep past) but broke navigation past
-// JD ≈ −721M; reverted to the deep-time-aware integration, which allows
-// navigation across the full table range at a ~1e-6 eccentricity drift at
-// the extreme deep past. The module header carries the 0.6-d
-// zero-point offset and why it must not be "fixed" in isolation.
-let _deepCalM = null;
-function _deepCal() {
-  if (_deepCalM !== null) return _deepCalM;
-  _deepCalM = createDeepCalendar({
-    meanYearInDaysAtAgeMa: meanYearInDaysAtAge,
-    meanTropicalYearDaysAtAgeMa: meanTropicalYearDaysAtAge,
-    withLatticeAlpha: _withLatticeAlpha,
-    withShippedAlpha: (build) => _dtc().withShippedAlpha(build),
-    deltaTSecondsAtAges: (tMaRaw, tMaCorrections) => _dtc().meanDeltaTSecondsAtAges(tMaRaw, tMaCorrections),
-    startModelJD: startmodelJD,
-    startModelYear: startmodelYear,
-    startModelYearWithCorrection: startmodelYear,   // the SI-year label anchors on the epoch itself
-    siTropicalYearDays: SI_TROPICAL_YEAR_DAYS,
-    stepYears: _CUMUL_INTEGRAL_STEP,
-  });
-  return _deepCalM;
-}
-
-/** Convert a decimal calendar year to a Julian Date, integrating the
- *  deep-time-aware days-per-year function from startmodelYear (2000.5)
- *  to `year`. Returns null if `year` is outside the precomputed table
- *  domain or past the tidal-lock asymptote. At year = startmodelYear
- *  returns startmodelJD exactly. */
-function yearToJD(year) { return _deepCal().yearToJD(year); }
 
 // ───── Scene time coordinate ↔ JD (R4) ─────────────────────────────────────
 // `pos` counts tropical years since startmodelJD; the Sun advances 2π per
@@ -2670,21 +2637,21 @@ function yearToJD(year) { return _deepCal().yearToJD(year); }
 /** Scene time coordinate → the UT Julian Date. pos = 0 returns startmodelJD exactly. */
 function jdFromPos(pos) {
   if (!Number.isFinite(pos)) return null;
-  const jd = _deepCal().yearToJDUT(startmodelYear + pos);
+  const jd = _tierModelB().time.positionYearToJDUT(startmodelYear + pos);
   return jd === null ? startmodelJD + pos / sDay : jd;
 }
 
 /** The TT instant of a scene time coordinate (SI days of the same position). */
 function jdTTFromPos(pos) {
   if (!Number.isFinite(pos)) return null;
-  const jd = _deepCal().yearToJDTT(startmodelYear + pos);
+  const jd = _tierModelB().time.positionYearToJDTT(startmodelYear + pos);
   return jd === null ? startmodelJD + pos / sDay : jd;
 }
 
 /** UT Julian Date → scene time coordinate. Exact inverse of jdFromPos. */
 function posFromJD(jd) {
   if (!Number.isFinite(jd)) return null;
-  const year = _deepCal().jdUTToYear(jd);
+  const year = _tierModelB().time.jdUTToPositionYear(jd);
   return year === null ? sDay * (jd - startmodelJD) : year - startmodelYear;
 }
 
@@ -2692,7 +2659,7 @@ function posFromJD(jd) {
 let _navigablePosRangeCache = null;
 function navigablePosRange() {
   if (_navigablePosRangeCache === null) {
-    const r = _deepCal().navigableYearRange();
+    const r = _tierModelB().time.navigableYearRange();
     _navigablePosRangeCache = { posMin: r.yearMin - startmodelYear, posMax: r.yearMax - startmodelYear };
   }
   return _navigablePosRangeCache;
@@ -3341,7 +3308,7 @@ function posFromDateTime(dateStr, timeStr) {
  *  rows are the package model at that year) — the edge it lies past when beyond the table. */
 function _posOfEngineYearStart(year) {
   const jdTT = startmodelJD + dateToDays(`${year}-01-01`);
-  const y = _deepCal().jdTTToYear(jdTT);
+  const y = _tierModelB().time.jdTTToPositionYear(jdTT);
   if (y !== null && Number.isFinite(y)) return clampPosToNavigable(y - startmodelYear);
   const r = navigablePosRange();
   noteNavigableEdge(year < 2000 ? 'past' : 'future');
@@ -3639,8 +3606,10 @@ const J2000_CALENDAR_YEAR = startmodelYear;   // 2000.5
 // the model start (NOT at J2000 — the J2000 anchor would label the same axis
 // with a constant 0.0281-yr offset against the calendar-year coordinate). Both
 // the anchor and the current year MUST use this same conversion.
-const _jdToSIyear = (jd) => _deepCal().jdToSIyear(jd);   // ONE home: the deep calendar
-const STARTMODEL_YEAR_SI = _jdToSIyear(startmodelJD);
+const _jdToSIyear = (jd) => _tierModelB().time.yearFromJD(jd);   // ONE home: the model's SI axis (model/time-axis.js)
+// The SI axis anchors on the epoch itself: yearFromJD(startmodelJD) ≡ startmodelYear + 0. Read
+// directly — this line runs at module init, before the model's artifact holders are declared.
+const STARTMODEL_YEAR_SI = startmodelYear;
 // R4b (plan 06, owner): THE ENGINE'S YEAR at a true-UT instant — the one
 // argument every read of the one-source sample (ε, e, ϖ, the frame of date)
 // takes in both twins. Dynamical time (the Moon block's true TT: bridge +
@@ -3661,15 +3630,13 @@ const STARTMODEL_YEAR_SI = _jdToSIyear(startmodelJD);
  *  integral at the TT age the UT count has reached, the era corrections at the civil year), the
  *  function the model's finders, the besselian tier and the Node twin read; the civil reading
  *  outside the table, as before. Every ΔT read in the browser goes through here — the eclipse
- *  tier's _eclDeltaT included (doc 111 §1.31: a clock has ONE age axis). NaN where undefined. */
+ *  tier's _eclDeltaT included (doc 111 §1.31: a clock has ONE age axis). The model's reading
+ *  (eclipse.deltaTSecondsAtJD — plan 75 D): 0 where the law is undefined. */
 function _sceneDeltaTSeconds(jdUT) {
-  const bridged = _deepCal().deltaTSecondsAtJdUT(jdUT);
-  return (bridged !== null && Number.isFinite(bridged)) ? bridged
-    : meanDeltaTSecondsAtAge((J2000_CALENDAR_YEAR - julianDateToDecimalYear(jdUT)) / 1e6);
+  return _tierModelB().eclipse.deltaTSecondsAtJD(jdUT);
 }
 function _sceneJdTT(jdUT) {
-  const dT = _sceneDeltaTSeconds(jdUT);
-  return Number.isFinite(dT) ? sceneJdTTFromCurve(jdUT, dT, deltaTStart) : jdUT;   // ONE home time/scene-clock (plan 74)
+  return _tierModelB().time.sceneJdTTFromJDUT(jdUT);   // ONE home time/scene-clock, the model's ops (plan 74, 75 D)
 }
 function _engineYearTT(jdUT) {
   return engineYearFromJdTT(_sceneJdTT(jdUT));
@@ -4157,12 +4124,14 @@ if (typeof window !== 'undefined') {
       neptune: [neptuneWobblePeriod, neptuneObliquityMean],
     })[k],
     // The planets' eccentricity of date is the chain's;
-    // the probe reads it through the deep calendar's year→JD, and
+    // the probe reads it through the position clock's year→JD, and
     // _chainElementsOfDate resolves the engine year (true TT) internally (R4b).
-    planetEccAt: (k, year) => _chainElementsOfDate(k, yearToJD(year)).e,
+    // the year label's instant is the scene's own position clock (plan 27's ONE deep clock; plan 75 D —
+    // the former calendar chord carried a 0.6-d zero-point convention)
+    planetEccAt: (k, year) => _chainElementsOfDate(k, _tierModelB().time.positionYearToJDUT(year)).e,
     planetObliquityAt: (k, year) => computePlanetObliquity(k, year),
     // The chain's inclination of date to the engine's own invariable plane.
-    planetInvPlaneInclAt: (k, year) => _chainElementsOfDate(k, yearToJD(year)).inclInvPlaneDeg,
+    planetInvPlaneInclAt: (k, year) => _chainElementsOfDate(k, _tierModelB().time.positionYearToJDUT(year)).inclInvPlaneDeg,
     planetCyclesBetween: (k, yearA, yearB) => ({
       mercury: meanMercuryOrbitalCyclesBetween, venus: meanVenusOrbitalCyclesBetween,
       mars: meanMarsOrbitalCyclesBetween, jupiter: meanJupiterOrbitalCyclesBetween,
@@ -4172,7 +4141,7 @@ if (typeof window !== 'undefined') {
     // The planet's ecliptic ascending node of date is the chain's element (the
     // ζ-vector secular skeleton + derived terms, J2000 ecliptic) — the value
     // updateAscendingNodes writes to o.<planet>AscendingNode.
-    planetAscNodeEclAt: (k, year) => _chainElementsOfDate(k, yearToJD(year)).ascNodeEclipticDeg,
+    planetAscNodeEclAt: (k, year) => _chainElementsOfDate(k, _tierModelB().time.positionYearToJDUT(year)).ascNodeEclipticDeg,
     // ── ΔT/LOD probe surface ─────────────────────────────────────────────────
     // Pins the ΔT/LOD behaviour — including the browser flag gates and taper
     // wiring, and the _eclDeltaT year convention (KNOWN divergence from Node
@@ -5604,7 +5573,7 @@ const moon = {
 // −10 kyr, 81° at −30 kyr (measured on the Node twin). Identical ops in
 // tools/lib/scene-graph.js (_mcArgF).
 function moonArgumentOfLatitudeCyclesBetween(anchorYearSI, yearSI) {
-  const F = (y) => _moonArgsAt(_deepCal().siYearToJD(y)).F;
+  const F = (y) => _moonArgsAt(_tierModelB().time.jdFromYear(y)).F;
   return wrap360(F(yearSI) - F(anchorYearSI)) / 360;
 }
 moon._dtMoonIntegrator = moonArgumentOfLatitudeCyclesBetween;  // the arguments' F (was the draconitic-month count)
@@ -15141,7 +15110,8 @@ function ascNodeLa2010(year) { return _la2010Interp(year - 2000, 4); }
 // the earliest module-init consumer; a declaration here would be a TDZ.)
 let _zetaSeriesData = null;          // {t0Yr, stepYr, q, p} once fetched (Earth ζ)
 let _zSeriesData = null;             // {t0Yr, stepYr, q, p} once fetched (Earth z, C-4a)
-let _planetSeriesData = null;        // D5: per-planet {t0Yr, stepYr, zetaQ.., pastYr, futureYr, _R*}
+// (_planetSeriesData — the per-planet series holder — is declared at the top of the file beside the
+// model memo it seats; plan 75 D.)
 let _zetaSeriesEndYr = 0;
 // THE EARLY PLANET FLIP (owner, 2026-09-13): the artifact loads on EVERY
 // page (the build ships it in dist/data), and the PLANET element override
@@ -15247,7 +15217,7 @@ let _oscWobbleData = null;   // {t[], oscE[], oscPomOfDateDeg[]} — decimal yea
 // beyond ±10 Myr), the eclipse tier's ground mapping and the Obliquity Earth tab read it; without
 // it a node is computed live — a seat on the nearest bank checkpoint and a walk, 20–30 ms per
 // region (the same numbers, one wait per new node). Loaded like the banks.
-let _beatTableData = null;   // {nodeYears, kMin, kMax, nodes:[[mean, min, max], …]}
+// (_beatTableData is declared at the top of the file beside the model memo it seats; plan 75 D.)
 {
   (async () => {
     const candidates = ['data/obliquity-beat-table.json', REPO_RAW_URL + 'data/obliquity-beat-table.json'];
@@ -15278,7 +15248,7 @@ let _beatTableData = null;   // {nodeYears, kMin, kMax, nodes:[[mean, min, max],
 // identical to the full walk's (the sampler-purity gate's bank row). Loaded like
 // the series; until it lands (or without it) the factory walks from J2000 at the
 // same converged schedule, so the numbers never depend on the bank, only the wait.
-let _spinBankData = null;   // {spacingYr, checkpoints:[{t, s:[x,y,z]}]}
+// (_spinBankData is declared at the top of the file beside the model memo it seats; plan 75 D.)
 {
   (async () => {
     const candidates = ['data/spin-axis-checkpoints.json', REPO_RAW_URL + 'data/spin-axis-checkpoints.json'];
@@ -15315,29 +15285,8 @@ let _spinBankData = null;   // {spacingYr, checkpoints:[{t, s:[x,y,z]}]}
 // tables sum one segment at most and read the SAME doubles in the SAME order
 // as without the bank (a seat, never a value; the purity gate's lunar rows).
 // Loaded like the series; until it lands the tables integrate from J2000.
-let _lunarBankData = null;   // {chains:{name:{fwd,bwd}}, carriers:{name:{fwd,bwd}}, sun, channel:{exponents:[{s,edge,fwd,bwd}]}, meta}
-// THE package tier model — the ONE model instance the browser reads its lunar theory, one-source
-// movement, year lengths, eclipse finders and (plan 75 D, E) its chain and planets from. Declared
-// here, after the four artifact holders it seats on, so a reader that runs at module init (a panel
-// row's first value, a chart's first sample) finds the memo initialised (plan 75 C: the memo's former
-// place far below left it in its temporal dead zone for the one-source readers above).
-let _tierUmbraModel = null;
-/** The package tier model — built on the SHIPPED secular-series artifact once
- *  it has arrived (an artifact-less createModel() is a different
- *  hybrid — its certified Sun parts from the API's by 75″ at 0 AD and 377″ at
- *  −2500; the fetch resets the memo so the model is rebuilt on arrival). */
-function _tierModelB() {
-  if (_tierUmbraModel === null) {
-    // PLAN 24: seated on the checkpoint bank once it lands (the fetch resets this memo
-    // too) — otherwise the package model's own walk to −400 Myr is 8 M steps (~200 s)
-    // beside the scene factory's seated one (measured: the perf row read 220 s).
-    _tierUmbraModel = createModel(undefined, _planetSeriesData
-      ? { secularSeriesArtifact: _planetSeriesData, spinCheckpointsArtifact: _spinBankData ?? undefined, obliquityBeatTableArtifact: _beatTableData ?? undefined,
-          lunarCheckpointsArtifact: _lunarBankData ?? undefined }   // plan 25: its own lunar tables seat too
-      : undefined);
-  }
-  return _tierUmbraModel;
-}
+// (_lunarBankData, the model memo _tierUmbraModel and _tierModelB() are declared at the top of the
+// file, before every reader; plan 75 D.)
 {
   (async () => {
     const candidates = ['data/lunar-cumulative-checkpoints.json', REPO_RAW_URL + 'data/lunar-cumulative-checkpoints.json'];
