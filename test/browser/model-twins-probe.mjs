@@ -216,6 +216,13 @@ const PAIRS = [
     browser: '(() => { T.jumpJD(a[0]); const p = T.predictionsProbe(["deltaTCorrectionSeconds", "lodReal"]); return { deltaT: p.deltaTCorrectionSeconds, lodReal: p.lodReal }; })()',
     model: '((y) => ({ deltaT: M.epoch.deltaTSecondsAtYear(y), lodReal: M.epoch.lodRealSecondsAtYear(y) }))(M.time.sceneYearFromJDUT(a[0]))',
     clock: 'JD UT → the scene jump → the panel\'s engine year on the browser side; time.sceneYearFromJDUT of the same JD on the model side; ΔT absolute (deltaTStart included on both), the solar day of date in SI s' },
+  // ── H2: the four epoch-synced globals (recomputeEpochAnchors fills them from Layer 0 at the epoch sync's age —
+  //    (2000.5 − o.currentYear)/1e6 on the CIVIL year, then _epochYear = 2000 − t·1e6: the civil year half a year
+  //    early) against Layer 0 at the instant's ENGINE year — the anchor AND the axis, measured together
+  { group: 'anchor', name: 'epochSyncGlobals', args: [J2000, 2415020.5, 1721057.5, J2000 - 25000 * 365.25, J2000 - 1e6 * 365.25, J2000 - 400e6 * 365.25, J2000 + 275000 * 365.25].map((jd) => [jd]),
+    browser: '(async () => { T.jumpJD(a[0]); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); return T.anchors(); })()',
+    model: '((y, c) => ({ meanlengthofday: c.l0.lodSeconds(y), meansiderealyearlengthinSeconds: c.l0.siderealYearSeconds(y), meansiderealyearlengthinDays: c.l0.siderealYearSeconds(y) / c.l0.lodSeconds(y), meansolaryearlengthinDays: c.l0.tropicalYearSeconds(y) / c.l0.lodSeconds(y) }))(M.time.sceneYearFromJDUT(a[0]), M.deepTimeChain)',
+    clock: 'JD UT → the scene jump → the epoch sync on o.currentYear (the civil year of date, anchor 2000.5) on the browser side; Layer 0 at time.sceneYearFromJDUT (the engine year) on the model side' },
   { group: 'planets', name: 'planetEccAtJD', args: PLANET_JDS.map((jd) => [jd]),
     browser: '(p => ({ mercury: p.planets.mercury.e, venus: p.planets.venus.e, mars: p.planets.mars.e, jupiter: p.planets.jupiter.e }))(T.hybridSpinProbe(a[0]))',
     model: '(y => ({ mercury: M.planets.eccentricity("mercury", y), venus: M.planets.eccentricity("venus", y), mars: M.planets.eccentricity("mars", y), jupiter: M.planets.eccentricity("jupiter", y) }))(M.time.sceneYearFromJDUT(a[0]))',
@@ -282,7 +289,7 @@ async function evaluatePairs(inPageModel, pass) {
   /** @type {Row[]} */
   const out = [];
   for (const p of PAIRS) {
-    const rows = await s.page.evaluate(({ p, E, inPageModel, pass }) => {
+    const rows = await s.page.evaluate(async ({ p, E, inPageModel, pass }) => {
       const T = window.__test__;
       const M = inPageModel ? T.tierModel() : null;
       T.resetEpochToJ2000();
@@ -291,15 +298,18 @@ async function evaluatePairs(inPageModel, pass) {
       const args = pass === 'before' && p.before ? p.before : p.args;
       const fb = new Function('T', 'M', 'a', 'E', 'b', `return (${p.browser});`);
       const fm = inPageModel ? new Function('T', 'M', 'a', 'E', 'b', `return (${p.model});`) : null;
-      args.forEach((a, i) => {
+      // A pair's expression may return a Promise (a read that must wait for a render frame — the
+      // epoch sync runs in the loop, not in a synchronous jump); awaited here, the row is the settled value.
+      for (let i = 0; i < args.length; i++) {
+        const a = args[i];
         try {
-          const b = fb(T, M, a, E, null);
-          const m = fm ? fm(T, M, a, E, b) : undefined;
+          const b = await fb(T, M, a, E, null);
+          const m = fm ? await fm(T, M, a, E, b) : undefined;
           o.push({ name: p.name, i, b: JSON.parse(JSON.stringify(b ?? null)), m: fm ? JSON.parse(JSON.stringify(m ?? null)) : undefined, err: null });
         } catch (e) {
           o.push({ name: p.name, i, b: null, m: undefined, err: String(e && /** @type {Error} */ (e).message || e) });
         }
-      });
+      }
       return o;
     }, { p, E, inPageModel, pass });
     out.push(...rows);

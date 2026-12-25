@@ -256,8 +256,10 @@ const _chainOrbEl = (k) => {
 // lamRel → 1.
 let _chainMassLossJ2000S = 0;
 function _chainMassLossPeriodRatio(year) {
-  if (!_chainMassLossJ2000S) _chainMassLossJ2000S = meanSiderealYearSecondsAtAge((startmodelYear - 2000) / 1e6);
-  return meanSiderealYearSecondsAtAge((startmodelYear - year) / 1e6) / _chainMassLossJ2000S;
+  // the ratio's J2000 denominator is the age-0 value and the age is the model's (epoch.yearToTMa,
+  // Myr before J2000 = 2000.0 — plan 75 H5; the former scene-epoch anchor read both half a year deep)
+  if (!_chainMassLossJ2000S) _chainMassLossJ2000S = meanSiderealYearSecondsAtAge(0);
+  return meanSiderealYearSecondsAtAge(_tierModelB().epoch.yearToTMa(year)) / _chainMassLossJ2000S;
 }
 function _chainLamRel(k, year) {
   const A = _planetSeriesData;
@@ -1711,7 +1713,6 @@ function _moonEclipticInclinationOfDateDegAtJD(jdUT) {
 // try/finally, so a throw mid-build cannot leave every α consumer pinned.
 // The pin, the exact-argument memo (35 % of deep-time frame cost in α(t)
 // before it) and the channel read are the chain's (B2).
-function earthMoiFactorAtAge(t_Ma) { return _dtc().earthMoiFactorAtAge(t_Ma); }
 
 
 // ───── Solar physics constants (Driver 2 — mass loss) ─────
@@ -3745,10 +3746,10 @@ function setEpochByAge(t_Ma) {
   return true;
 }
 
-/** Apply the deep-time chain by calendar year (J2000 anchor = 2000.5). */
+/** Apply the deep-time chain by calendar year — the age is the model's (epoch.yearToTMa: Myr before
+ *  J2000 = 2000.0, the fitters' and the API's anchor; plan 75 H2). */
 function setEpoch(calendar_year) {
-  const t_Ma = (J2000_CALENDAR_YEAR - calendar_year) / 1e6;
-  return setEpochByAge(t_Ma);
+  return setEpochByAge(_tierModelB().epoch.yearToTMa(calendar_year));
 }
 
 /**
@@ -15504,17 +15505,16 @@ function ascNodeInvPlaneModel(year) {
  *  that anchors it to the Days & Years rows at J2000 (see the panel's
  *  comment block). null outside the stack's domain. */
 function _vfpSolarDaySecondsOfDate(year) {
-  const t_Ma = (startmodelYear - year) / 1e6;
-  const layer3 = meanLodSecondsWithCorrectionsAtAge(t_Ma);
-  if (layer3 === null) return null;
-  // The kinematic day of date IS the Layer-0 tidal mean (ω₀ at J2000), so the
-  // "kinematic offset" is identically zero.
-  return layer3 + h5Correction(year);
+  // The model's LOD_real of date (epoch.lodRealSecondsAtYear — plan 75 H4): measured ≡ the former
+  // composition (the Layer-3 day at the age + the ecliptic term) once the age anchored on J2000,
+  // exactly at every probe year; the chain's day past the tidal-lock asymptote (the J2000 day) where
+  // the former form returned null.
+  return _tierModelB().epoch.lodRealSecondsAtYear(year);
 }
 /** The Solar Day panel's dashed "long-term mean" line — the tidal mean with
  *  α at its climate mean, plus the nodal-period term (no cycle stack). */
 function _vfpSolarDayLongTermMeanSeconds(year) {
-  const t_Ma = (startmodelYear - year) / 1e6;
+  const t_Ma = _tierModelB().epoch.yearToTMa(year);
   const layer1 = meanLodSecondsAtAgeMeanAlpha(t_Ma);
   return (layer1 !== null) ? layer1 + h5Correction(year) : null;
 }
@@ -15958,7 +15958,7 @@ const VFP_CATEGORIES = [
           const os = _siderealYearOneSourceSeconds(year);
           if (os !== null) return os / SECONDS_PER_DAY;
         }
-        return meanSiderealYearSecondsAtAge((startmodelYear - year) / 1e6) / SECONDS_PER_DAY;
+        return meanSiderealYearSecondsAtAge(_tierModelB().epoch.yearToTMa(year)) / SECONDS_PER_DAY;
       }},
     references: [
       { name: 'Chapront (2002)', color: '#4fc3f7', fn: siderealYearChapront, validYears: [-10000, 10000], sourceUrl: 'https://ui.adsabs.harvard.edu/abs/2003A%26A...412..567C' },
@@ -16066,7 +16066,7 @@ const VFP_CATEGORIES = [
     // NASA's Five Millennium Canon piecewise polynomial fit to observed eclipse
     // timings (~5-millennia validity).
     model: { name: 'This model', color: '#f0b040',
-      fn: year => deltaTStart + meanDeltaTSecondsAtAge((startmodelYear - year) / 1e6) },
+      fn: year => _tierModelB().epoch.deltaTSecondsAtYear(year) },   // the API's ΔT of date (deltaTStart + the mean law at the model's age — plan 75 H4)
     references: [
       { name: 'Espenak & Meeus (NASA Canon)', color: '#4fc3f7', fn: deltaTEspenakMeeusRaw, validYears: [CANON_WINDOW_YEARS.min, CANON_WINDOW_YEARS.max],
         sourceUrl: 'https://eclipse.gsfc.nasa.gov/SEcat5/deltatpoly.html' },
@@ -16362,7 +16362,7 @@ const VFP_CATEGORIES = [
     references: [
       { name: 'Meeus (1998), Ch. 47 rates', color: '#4fc3f7', fn: year => moonPerigeePrecessionYearsMeeus(year) * DAYS_PER_JULIAN_YEAR, validYears: [-1999, 3000], sourceUrl: 'https://en.wikipedia.org/wiki/Lunar_precession' },
       { name: 'This model — dynamical chain (Brouwer–Clemence), bridged to date', color: '#ce93d8',
-        fn: year => 1 / (SECONDS_PER_DAY / meanLunarPerigeePrecessionAtAge((startmodelYear - year) / 1e6) + 1 / (_vfpAxialPrecessionYears(year) * DAYS_PER_JULIAN_YEAR)) },
+        fn: year => 1 / (SECONDS_PER_DAY / meanLunarPerigeePrecessionAtAge(_tierModelB().epoch.yearToTMa(year)) + 1 / (_vfpAxialPrecessionYears(year) * DAYS_PER_JULIAN_YEAR)) },
     ],
     j2000extras: [
       { name: 'Registry anchor (Meeus/IERS, of date)', color: '#ef5350',
@@ -16386,7 +16386,7 @@ const VFP_CATEGORIES = [
     references: [
       { name: 'Meeus (1998), Ch. 47 rates', color: '#4fc3f7', fn: year => moonNodeRegressionYearsMeeus(year) * DAYS_PER_JULIAN_YEAR, validYears: [-1999, 3000], sourceUrl: 'https://en.wikipedia.org/wiki/Lunar_precession' },
       { name: 'This model — dynamical chain (Brouwer–Clemence), bridged to date', color: '#ce93d8',
-        fn: year => 1 / (SECONDS_PER_DAY / meanLunarNodePrecessionAtAge((startmodelYear - year) / 1e6) - 1 / (_vfpAxialPrecessionYears(year) * DAYS_PER_JULIAN_YEAR)) },
+        fn: year => 1 / (SECONDS_PER_DAY / meanLunarNodePrecessionAtAge(_tierModelB().epoch.yearToTMa(year)) - 1 / (_vfpAxialPrecessionYears(year) * DAYS_PER_JULIAN_YEAR)) },
     ],
     j2000extras: [
       { name: 'Registry anchor (Meeus/IERS, of date)', color: '#ef5350',
@@ -23584,11 +23584,13 @@ function render(now) {
     }
 
     // ───── deep-time auto-sync ─────
-    // Mutate every deep-time global to the epoch implied by o.currentYear.
+    // Mutate every deep-time global to the epoch of the scene's instant — its age on the
+    // model's axis (epoch.yearToTMa of the engine year, Myr before J2000; plan 75 H2 — the
+    // former form took the civil year of date from the scene epoch 2000.5, half a year deep).
     // The threshold check skips redundant work when scrubbing within the
     // same epoch by less than ~1 year.
     {
-      const _t_Ma_now = (J2000_CALENDAR_YEAR - o.currentYear) / 1e6;
+      const _t_Ma_now = _tierModelB().epoch.yearToTMa(_engineYearTT(o.julianDay));
       if (Math.abs(_t_Ma_now - currentEpoch_t_Ma) > 1e-6) {
         setEpochByAge(_t_Ma_now);
       }
@@ -28439,11 +28441,11 @@ const planetStats = {
        hover : () => [`Earth's mean tropical year OF DATE in SI days — the ONE displayed family, the Predictions panel's Model (sec) row over 86,400 s (so the two surfaces read one value by construction): the one-source evaluator inside ±2 Myr of J2000, the deep-time chain's tropical year beyond — the package's published form, since the one-source sampler is not resolved there (it read 384.6 SI days at the genesis for the law's 328.2). The equinox-to-equinox interval of a single year wobbles ±minutes about this mean. Scene-measured this year: ${fmtNum(o.solarYearDays,8,',')} d in the scene day basis (the measured mean solar day, doc 11 §Day bases) — the ~0.5-s split is of-date drift + measurement route + day basis, kept visible here.`],
        tpLink: true},
       {label : () => `Orbital period (sidereal)`,
-       value : [ { v: () => { const os = _hybridSpinActive() ? _siderealYearOneSourceSeconds(o.currentYear) : null; return os !== null && Number.isFinite(os) ? os / SECONDS_PER_DAY : meanSiderealYearSecondsAtAge((startmodelYear - o.currentYear) / 1e6) / SECONDS_PER_DAY; }, dec:8, sep:',' },{ small : UNIT_SI_DAYS }],
+       value : [ { v: () => { const os = _hybridSpinActive() ? _siderealYearOneSourceSeconds(o.currentYear) : null; return os !== null && Number.isFinite(os) ? os / SECONDS_PER_DAY : meanSiderealYearSecondsAtAge(_tierModelB().epoch.yearToTMa(o.currentYear)) / SECONDS_PER_DAY; }, dec:8, sep:',' },{ small : UNIT_SI_DAYS }],
        hover : () => [`Earth's sidereal year OF DATE in SI days — the one-source D6 channel (the IAU-anchored mass-loss law ÷ the banked λ̇ ratio; J2000 anchor ${fmtNum(meansiderealyearlengthinSeconds/86400,8,',')} d = ${fmtNum(meansiderealyearlengthinSeconds,4,',')} s). ~20 min longer than the tropical year (axial precession). The frozen clock's kinematic identity composes to ${fmtNum(meansiderealyearlengthinDays_kinematic,8,',')} d — the device's second route, kept visible. Scene-measured this year: ${fmtNum(o.siderealYearDays,8,',')} d in the scene day basis (doc 11 §Day bases).`],
        tpLink: true},
       {label : () => `Mean Motion (n)`,
-       value : [ { v: () => { const os = _hybridSpinActive() ? _siderealYearOneSourceSeconds(o.currentYear) : null; const d = os !== null && Number.isFinite(os) ? os / SECONDS_PER_DAY : meanSiderealYearSecondsAtAge((startmodelYear - o.currentYear) / 1e6) / SECONDS_PER_DAY; return 360 / d; }, dec:6, sep:',' },{ small: UNIT_DEG_PER_SI_DAY }],
+       value : [ { v: () => { const os = _hybridSpinActive() ? _siderealYearOneSourceSeconds(o.currentYear) : null; const d = os !== null && Number.isFinite(os) ? os / SECONDS_PER_DAY : meanSiderealYearSecondsAtAge(_tierModelB().epoch.yearToTMa(o.currentYear)) / SECONDS_PER_DAY; return 360 / d; }, dec:6, sep:',' },{ small: UNIT_DEG_PER_SI_DAY }],
        hover : [`Mean angular motion relative to the fixed stars: n = 360°/P_sidereal (SI days), of date via the one-source channel. (360°/P_tropical would be the equinox-referenced rate — a different frame; the frame is named because the two split by ~20 min/yr of axial precession.)`]},
       {label : () => `Period (Kepler verification)`,
        value : [ { v: () => OrbitalFormulas.keplerPeriod(currentAUDistance), dec:6, sep:',' },{ small: UNIT_SOLAR_DAYS_OF_DATE }],
@@ -34597,12 +34599,12 @@ function moveModel(pos) {
     // ~163°, the visible Moon-off-ring detachment); in-window the shift is
     // arcsecond-scale. Only the untagged snapshot objects remain on UT — they
     // drive frames the UT-based cardinal-point machinery is calibrated against. The
-    // convention meanDeltaTSecondsAtAge(0) = 0 means the anchor identity holds
-    // at J2000 with no separate TT anchor — _currentYearSI_TT ===
-    // STARTMODEL_YEAR_SI at startmodelJD, so the integrators return 0 there →
-    // bit-equivalent to the snapshot path at the modern epoch.
-    const _decYear_TT = sceneYearOfDate(o.julianDay);
-    const _dT_s_TT    = meanDeltaTSecondsAtAge((J2000_CALENDAR_YEAR - _decYear_TT) / 1e6);
+    // ΔT here is the ONE bridge solved on the instant (_sceneDeltaTSeconds — the mean law
+    // without the deltaTStart anchor, 0 at J2000.0; plan 75 H3): the former form read the
+    // mean law at the civil year's age from the scene epoch 2000.5, so the integrators'
+    // TT sat 0.3 s off at J2000 and 5.5 s at year 0 (the anchor identity it claimed held
+    // at the scene epoch, not at J2000).
+    const _dT_s_TT    = _sceneDeltaTSeconds(o.julianDay);
     const _currentYearSI_TT = Number.isFinite(_dT_s_TT)
       ? _currentYearSI + _dT_s_TT / (SI_TROPICAL_YEAR_DAYS * SECONDS_PER_DAY)
       : _currentYearSI;
@@ -35805,7 +35807,7 @@ function updatePredictions() {
   // Layer 1 and Layer 2 keep their physics baselines because they represent the
   // physics stack; Layers 3 and 4 are IAU-anchored on top.
   {
-    const _tMa = (J2000_CALENDAR_YEAR - engineYear) / 1e6;
+    const _tMa = _tierModelB().epoch.yearToTMa(engineYear);   // the model's age of the engine year (plan 75 H1)
     const _h5 = h5Correction(engineYear);
     const _tidal = meanLodSecondsAtAgeMeanAlpha(_tMa);
     const _gia = meanLodSecondsAtAge(_tMa);
@@ -36011,20 +36013,21 @@ function updatePredictions() {
   // Espenak/Meeus at J2000. α is the climate-driven refinement (doc 99
   // §prediction-7), anchored at IERS 2010 at J2000.
   {
-    // t_Ma on the engine year — one axis with the frame and the year rows above.
-    const t_Ma_now = (J2000_CALENDAR_YEAR - engineYear) / 1e6;
-    // ΔT (TT − UT1), the single model-calibrated value shown to the user.
+    // ΔT (TT − UT1), the single model-calibrated value shown to the user — the API's own read
+    // (epoch.deltaTSecondsAtYear on the engine year; plan 75 H1):
     //   = deltaTStart (the joint fit's J2000 trend anchor — FIT.DT_ANCHOR)
-    //     + meanDeltaTSecondsAtAge(t_Ma_now)
-    // meanDeltaTSecondsAtAge = Simpson integral of the raw LOD (kinematic + ecliptic term)
+    //     + the mean ΔT at the model's age of the year (Myr before J2000 = 2000.0)
+    // The mean ΔT = Simpson integral of the raw LOD (kinematic + ecliptic term)
     // + 4-flag stack + Core-mantle swing, fitted jointly against the Stephenson-2016
     // residual under the hard USNO closure. 0 at J2000; the deltaTStart anchor lifts
     // it onto the Espenak/IERS observational scale so the displayed value reads
-    // deltaTStart at J2000 and follows the Espenak history trend.
-    // The raw-physics variant `deltaTStart + pureDeltaTAtAge(t_Ma_now)` is still
+    // deltaTStart at J2000 and follows the Espenak history trend. (The former form took
+    // the age from the scene epoch 2000.5 — half a year of the cumulative ΔT: 0.31 s at
+    // J2000, 5.5 s at year 0, 147 s at −25000 against this read.)
+    // The raw-physics variant `deltaTStart + pureDeltaTAtAge(age)` is still
     // available on the Framework Verification panel (Tools → Verification), the ΔT category.
-    predictions.deltaTCorrectionSeconds = o.deltaTCorrectionSeconds = deltaTStart + meanDeltaTSecondsAtAge(t_Ma_now);
-    predictions.alphaMoiFactor = o.alphaMoiFactor = earthMoiFactorAtAge(t_Ma_now);
+    predictions.deltaTCorrectionSeconds = o.deltaTCorrectionSeconds = _tierModelB().epoch.deltaTSecondsAtYear(engineYear);
+    predictions.alphaMoiFactor = o.alphaMoiFactor = _tierModelB().epoch.alphaAtYear(engineYear);
   }
 
   // Cardinal point predictions (solstices & equinoxes) — the four events of
@@ -36134,7 +36137,7 @@ function updatePredictions() {
 function tropicalYearDaysOfDate(year) {
   const s = _hybridSpinActive() && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS
     ? _yearLengthsM().tropicalYearSecondsAtYear(year)
-    : meanTropicalYearSecondsAtAge((J2000_CALENDAR_YEAR - year) / 1e6);
+    : meanTropicalYearSecondsAtAge(_tierModelB().epoch.yearToTMa(year));   // the model's age (plan 75 H1)
   return s / _lodKinematicSecondsOfDate(year);
 }
 function siderealYearDaysOfDate(year) {
@@ -36184,7 +36187,7 @@ function computeSolarYearDaysFromCardinals(currentYear) {
  *  Deep-time: increases as Moon recedes (the history's end ~19.8k s → today 86400 s → +1Gyr ~114k s).
  */
 function absoluteMeanLodSec(year) {
-  const t_Ma = (J2000_CALENDAR_YEAR - year) / 1e6;
+  const t_Ma = _tierModelB().epoch.yearToTMa(year);   // the model's age (plan 75 H4)
   if (typeof meanLodSecondsAtAgeMeanAlpha !== 'function') return MEAN_LOD_SEC;
   const v = meanLodSecondsAtAgeMeanAlpha(t_Ma);
   return (v === null) ? MEAN_LOD_SEC : v;
@@ -36207,8 +36210,9 @@ function absoluteMeanLodSec(year) {
  *  matches observed ~1.5 ms/century within 20%.
  */
 function epochSpecificMeanLodSec(year) {
-  const t_Ma = (J2000_CALENDAR_YEAR - year) / 1e6;
-  const physicsLod = (typeof meanLodSecondsAtAge === 'function') ? meanLodSecondsAtAge(t_Ma) : null;
+  // the model's Layer-2 day of date (epoch.lodSecondsAtYear — plan 75 H4; the same chain read at the
+  // model's age), the mean-α line where the law is undefined
+  const physicsLod = _tierModelB().epoch.lodSecondsAtYear(year);
   return (physicsLod !== null) ? physicsLod : absoluteMeanLodSec(year);
 }
 
@@ -36800,7 +36804,7 @@ function makeRealisticEarth(pd){
       o.earthSurfaceHover = `The map drawn on the Earth at this date and where it comes from. Now showing: ${t.label}, ${span}${what}. The model does not model continents`
         + (ahead && ageMaNow() < 0 ? '; ahead of today the continents follow today\'s measured plate motions (DeMets et al. 2010) for 100 Myr and Scotese\'s Pangaea Proxima scenario beyond — one reading of several (Amasia, Novopangaea and Aurica are the others) — in steps of 5 Myr; today\'s city lights fade out with today\'s map, over the first 2.5 Myr.' : '.');
     };
-    const ageMaNow = () => (J2000_CALENDAR_YEAR - o.currentYear) / 1e6;
+    const ageMaNow = () => _tierModelB().epoch.yearToTMa(_engineYearTT(o.julianDay));   // the instant's age on the model's axis (plan 75 H2)
 
     /** The Pleistocene row (plan 27 step G1 / H4): the ice fraction of date from the model's own
      *  ice history — the value column and the hover. @param {number} pct @param {number} ageMa */
@@ -36817,7 +36821,7 @@ function makeRealisticEarth(pd){
       U.u_niteMix.value = THREE.MathUtils.clamp(t, 0, 1);
 
       // day side: the tier table on the TT age of the epoch
-      const ageMa = (J2000_CALENDAR_YEAR - o.currentYear) / 1e6;
+      const ageMa = _tierModelB().epoch.yearToTMa(_engineYearTT(o.julianDay));   // the instant's age on the model's axis (plan 75 H2)
       const at = tierAtAge(ageMa);
       if (!at) return;   // the table has not loaded yet: the present-day map stays
       // plan 27 step G1: inside the Pleistocene the two maps (today's, the LGM's) blend by the
@@ -37009,7 +37013,7 @@ function makeSurfaceTiers(pd) {
 /** Every tiered body's map and rings for the epoch's TT age, and the root read-out. */
 function updateSurfaceTiers() {
   if (_surfaceTierBodies.length === 0) return;
-  const ageMa = (J2000_CALENDAR_YEAR - o.currentYear) / 1e6;
+  const ageMa = _tierModelB().epoch.yearToTMa(_engineYearTT(o.julianDay));   // the instant's age on the model's axis (plan 75 H2)
   let label = '', hover = '';
   for (const pd of _surfaceTierBodies) {
     pd._surfaceTiers.update(ageMa);

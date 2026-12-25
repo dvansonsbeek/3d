@@ -324,7 +324,7 @@
      "m2460Myr": "3,902.75 | km",
      "m4400Myr": "1,722.13 | km",
      "genesis": "481.92 | km",
-     "p990Myr": "5,130.23 | km"
+     "p990Myr": "5,130.22 | km"
     }
    },
    "earth#016 Barycenter (% of Earth radius)": {
@@ -538,9 +538,9 @@
      "m3000": "365.242513 | solar days of date",
      "m400Myr": "402.541925 | solar days of date",
      "m2460Myr": "516.981360 | solar days of date",
-     "m4400Myr": "1,049.557131 | solar days of date",
-     "genesis": "1,540.050084 | solar days of date",
-     "p990Myr": "279.028256 | solar days of date"
+     "m4400Myr": "1,049.557130 | solar days of date",
+     "genesis": "1,540.050048 | solar days of date",
+     "p990Myr": "279.030011 | solar days of date"
     }
    },
    "earth#028 Length of Day": {
@@ -606,13 +606,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "149,597,870.699195 | km",
-     "m3000": "149,597,870.629271 | km",
-     "m400Myr": "149,592,306.481715 | km",
-     "m2460Myr": "149,563,657.992653 | km",
-     "m4400Myr": "149,536,692.615354 | km",
-     "genesis": "149,536,257.265844 | km",
-     "p990Myr": "149,611,644.359820 | km"
+     "today": "149,597,870.699202 | km",
+     "m3000": "149,597,870.629279 | km",
+     "m400Myr": "149,592,306.481723 | km",
+     "m2460Myr": "149,563,657.992660 | km",
+     "m4400Myr": "149,536,692.615362 | km",
+     "genesis": "149,536,257.265851 | km",
+     "p990Myr": "149,611,644.077000 | km"
     }
    },
    "earth#032 Semi-minor axis (b)": {
@@ -936,7 +936,7 @@
      "m2460Myr": "4,455,103,317.72 | km²/s",
      "m4400Myr": "4,454,754,136.70 | km²/s",
      "genesis": "4,454,544,149.98 | km²/s",
-     "p990Myr": "4,455,295,380.14 | km²/s"
+     "p990Myr": "4,455,295,375.93 | km²/s"
     }
    },
    "earth#050 Area Sweep Rate (dA/dt)": {
@@ -954,7 +954,7 @@
      "m2460Myr": "2,227,551,659 | km²/s",
      "m4400Myr": "2,227,377,068 | km²/s",
      "genesis": "2,227,272,075 | km²/s",
-     "p990Myr": "2,227,647,690 | km²/s"
+     "p990Myr": "2,227,647,688 | km²/s"
     }
    },
    "earth#051 Longitude of perihelion (ϖ), ecliptic": {
@@ -1368,7 +1368,7 @@
      "m2460Myr": "150,608,318 | km",
      "m4400Myr": "148,755,856 | km",
      "genesis": "149,276,710 | km",
-     "p990Myr": "147,380,352 | km"
+     "p990Myr": "147,380,351 | km"
     }
    },
    "earth#074 Time since perihelion": {
@@ -1440,7 +1440,7 @@
      "m2460Myr": "-3060974751-02-12 14:10:47 | D/M/Y, h:m:s",
      "m4400Myr": "-6611057421-09-21 08:22:44 | D/M/Y, h:m:s",
      "genesis": "-6710574448-06-30 02:26:57 | D/M/Y, h:m:s",
-     "p990Myr": "872792964-09-08 11:31:16 | D/M/Y, h:m:s"
+     "p990Myr": "872792964-09-08 11:31:00 | D/M/Y, h:m:s"
     }
    },
    "earth#078 (sub-row)": {
@@ -1470,13 +1470,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "86,400.0004747649 | SI sec",
-     "m3000": "86,399.9236664857 | SI sec",
-     "m400Myr": "78,387.6541903795 | SI sec",
-     "m2460Myr": "61,010.1037760350 | SI sec",
-     "m4400Myr": "30,001.4539992509 | SI sec",
-     "genesis": "20,464.6789046243 | SI sec",
-     "p990Myr": "113,118.2841696545 | SI sec"
+     "today": "86,400.0004837738 | SI sec",
+     "m3000": "86,399.9236738532 | SI sec",
+     "m400Myr": "78,387.6541922670 | SI sec",
+     "m2460Myr": "61,010.1037788087 | SI sec",
+     "m4400Myr": "30,001.4540429870 | SI sec",
+     "genesis": "20,464.6793501183 | SI sec",
+     "p990Myr": "113,118.2841871691 | SI sec"
     }
    },
    "earth#080 Sidereal day (SI seconds)": {
@@ -1488,13 +1488,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "86,164.091005 | 86,164.0924420061",
-     "m3000": "86,164.014615 | 86,164.0200392191",
-     "m400Myr": "78,193.405094 | 78,193.4082026336",
-     "m2460Myr": "60,892.319415 | 60,892.3218389843",
-     "m4400Myr": "29,972.896339 | 29,972.8975805283",
-     "genesis": "20,451.399207 | 20,451.4004974799",
-     "p990Myr": "112,714.331062 | 112,713.6284557346"
+     "today": "86,164.091014 | 86,164.0924420061",
+     "m3000": "86,164.014623 | 86,164.0200392191",
+     "m400Myr": "78,193.405096 | 78,193.4082026336",
+     "m2460Myr": "60,892.319418 | 60,892.3218389843",
+     "m4400Myr": "29,972.896385 | 29,972.8975805283",
+     "genesis": "20,451.399683 | 20,451.4004974799",
+     "p990Myr": "112,713.623984 | 112,713.6284557346"
     }
    },
    "earth#081 Stellar day (SI seconds)": {
@@ -1506,13 +1506,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "86,164.099381 | 86,164.1008178017",
-     "m3000": "86,164.022991 | 86,164.0283775023",
-     "m400Myr": "78,193.413461 | 78,193.4165899520",
-     "m2460Myr": "60,892.328413 | 60,892.3308531125",
-     "m4400Myr": "29,972.933031 | 29,972.9343405428",
-     "genesis": "20,451.405212 | 20,451.4065123076",
-     "p990Myr": "112,714.339996 | 112,713.6374411675"
+     "today": "86,164.099390 | 86,164.1008178017",
+     "m3000": "86,164.022999 | 86,164.0283775023",
+     "m400Myr": "78,193.413463 | 78,193.4165899520",
+     "m2460Myr": "60,892.328416 | 60,892.3308531125",
+     "m4400Myr": "29,972.933078 | 29,972.9343405428",
+     "genesis": "20,451.405687 | 20,451.4065123076",
+     "p990Myr": "112,713.632917 | 112,713.6374411675"
     }
    },
    "earth#082 Solar year (SI seconds)": {
@@ -1524,13 +1524,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "31,556,925.256691 | 31,556,925.116320",
-     "m3000": "31,556,925.224734 | 31,556,948.699559",
-     "m400Myr": "31,554,317.202141 | 31,554,317.202145",
-     "m2460Myr": "31,541,086.437205 | 31,541,086.437209",
-     "m4400Myr": "31,488,239.997560 | 31,488,239.997948",
-     "genesis": "31,516,630.470766 | 31,516,630.466914",
-     "p990Myr": "31,563,197.539491 | 31,563,197.412412"
+     "today": "31,556,925.256694 | 31,556,925.116320",
+     "m3000": "31,556,925.224737 | 31,556,948.699559",
+     "m400Myr": "31,554,317.202145 | 31,554,317.202145",
+     "m2460Myr": "31,541,086.437209 | 31,541,086.437209",
+     "m4400Myr": "31,488,239.997948 | 31,488,239.997948",
+     "genesis": "31,516,630.466914 | 31,516,630.466914",
+     "p990Myr": "31,563,197.412412 | 31,563,197.412412"
     }
    },
    "earth#083 Solar year (solar days of date)": {
@@ -1546,9 +1546,9 @@
      "m3000": "365.242513 | 365.24276217841",
      "m400Myr": "402.541925 | 402.54190880609",
      "m2460Myr": "516.981360 | 516.98133959503",
-     "m4400Myr": "1,049.557131 | 1,049.55708789409",
-     "genesis": "1,540.050084 | 1,540.04998681130",
-     "p990Myr": "279.028256 | 279.03000031897"
+     "m4400Myr": "1,049.557130 | 1,049.55708789409",
+     "genesis": "1,540.050048 | 1,540.04998681130",
+     "p990Myr": "279.030011 | 279.03000031897"
     }
    },
    "earth#084 Sidereal year (SI seconds)": {
@@ -1560,13 +1560,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "31,558,149.763700 | 31,558,149.766277",
-     "m3000": "31,558,149.734199 | 31,558,149.252392",
-     "m400Myr": "31,555,802.228376 | 31,555,802.228380",
-     "m2460Myr": "31,543,716.854321 | 31,543,716.854325",
-     "m4400Myr": "31,532,343.616197 | 31,532,343.616200",
-     "genesis": "31,532,160.014833 | 31,532,160.014836",
-     "p990Myr": "31,563,961.226833 | 31,563,961.107499"
+     "today": "31,558,149.763703 | 31,558,149.766277",
+     "m3000": "31,558,149.734202 | 31,558,149.252392",
+     "m400Myr": "31,555,802.228380 | 31,555,802.228380",
+     "m2460Myr": "31,543,716.854325 | 31,543,716.854325",
+     "m4400Myr": "31,532,343.616200 | 31,532,343.616200",
+     "genesis": "31,532,160.014836 | 31,532,160.014836",
+     "p990Myr": "31,563,961.107499 | 31,563,961.107499"
     }
    },
    "earth#085 Sidereal year (solar days of date)": {
@@ -1582,9 +1582,9 @@
      "m3000": "365.256685 | 365.25665747725",
      "m400Myr": "402.560869 | 402.56085344975",
      "m2460Myr": "517.024475 | 517.02445404408",
-     "m4400Myr": "1,051.027181 | 1,051.02713719319",
-     "genesis": "1,540.808930 | 1,540.80883316379",
-     "p990Myr": "279.035007 | 279.03675165780"
+     "m4400Myr": "1,051.027179 | 1,051.02713719319",
+     "genesis": "1,540.808895 | 1,540.80883316379",
+     "p990Myr": "279.036763 | 279.03675165780"
     }
    },
    "earth#086 Anomalistic year (SI seconds)": {
@@ -1686,13 +1686,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "149,597,870.698828 | 149,597,870.69919",
-     "m3000": "149,597,870.698828 | 149,597,870.62927",
+     "today": "149,597,870.698828 | 149,597,870.69920",
+     "m3000": "149,597,870.698828 | 149,597,870.62928",
      "m400Myr": "149,597,870.698828 | 149,592,306.48172",
-     "m2460Myr": "149,597,870.698828 | 149,563,657.99265",
-     "m4400Myr": "149,597,870.698828 | 149,536,692.61535",
-     "genesis": "149,597,870.698828 | 149,536,257.26584",
-     "p990Myr": "149,597,870.698828 | 149,611,644.35982"
+     "m2460Myr": "149,597,870.698828 | 149,563,657.99266",
+     "m4400Myr": "149,597,870.698828 | 149,536,692.61536",
+     "genesis": "149,597,870.698828 | 149,536,257.26585",
+     "p990Myr": "149,597,870.698828 | 149,611,644.07700"
     }
    },
    "earth#092 Perihelion Precession Duration against Ecliptic": {
@@ -2088,7 +2088,7 @@
      "m2460Myr": "55,301 | km",
      "m4400Myr": "24,402 | km",
      "genesis": "6,829 | km",
-     "p990Myr": "72,695 | km"
+     "p990Myr": "72,694 | km"
     }
    },
    "moon#010 Schwarzschild Radius (r_s)": {
@@ -2124,7 +2124,7 @@
      "m2460Myr": "317,295.62 | km",
      "m4400Myr": "140,009.86 | km",
      "genesis": "39,180.45 | km",
-     "p990Myr": "417,090.59 | km"
+     "p990Myr": "417,089.82 | km"
     }
    },
    "moon#012 Surface Gravity (g)": {
@@ -2208,13 +2208,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "27.3216615174 | solar days of date",
-     "m3000": "27.3216653001 | solar days of date",
-     "m400Myr": "28.2498907336 | solar days of date",
+     "today": "27.3216615166 | solar days of date",
+     "m3000": "27.3216652998 | solar days of date",
+     "m400Myr": "28.2498907334 | solar days of date",
      "m2460Myr": "29.5412830237 | solar days of date",
-     "m4400Myr": "17.6001521917 | solar days of date",
-     "genesis": "3.8190433456 | solar days of date",
-     "p990Myr": "24.0330095040 | solar days of date"
+     "m4400Myr": "17.6001522473 | solar days of date",
+     "genesis": "3.8190440465 | solar days of date",
+     "p990Myr": "24.0330942327 | solar days of date"
     }
    },
    "moon#017 Synodic month": {
@@ -2226,13 +2226,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "29.5305888315 | solar days of date",
-     "m3000": "29.5305911304 | solar days of date",
-     "m400Myr": "30.3819583773 | solar days of date",
+     "today": "29.5305888308 | solar days of date",
+     "m3000": "29.5305911303 | solar days of date",
+     "m400Myr": "30.3819583771 | solar days of date",
      "m2460Myr": "31.3314727526 | solar days of date",
-     "m4400Myr": "17.8998979392 | solar days of date",
-     "genesis": "3.8285327327 | solar days of date",
-     "p990Myr": "26.2980331166 | solar days of date"
+     "m4400Myr": "17.8998979971 | solar days of date",
+     "genesis": "3.8285334374 | solar days of date",
+     "p990Myr": "26.2981189742 | solar days of date"
     }
    },
    "moon#018 Anomalistic month": {
@@ -2244,13 +2244,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "27.5545497224 | solar days of date",
-     "m3000": "27.5546139972 | solar days of date",
-     "m400Myr": "28.4614718789 | solar days of date",
-     "m2460Myr": "29.6876183408 | solar days of date",
-     "m4400Myr": "17.6084847633 | solar days of date",
-     "genesis": "3.8242448495 | solar days of date",
-     "p990Myr": "24.3050884729 | solar days of date"
+     "today": "27.5545497155 | solar days of date",
+     "m3000": "27.5546139907 | solar days of date",
+     "m400Myr": "28.4614718738 | solar days of date",
+     "m2460Myr": "29.6876183362 | solar days of date",
+     "m4400Myr": "17.6084848189 | solar days of date",
+     "genesis": "3.8242455499 | solar days of date",
+     "p990Myr": "24.3052472499 | solar days of date"
     }
    },
    "moon#019 Draconic month (a.k.a. nodal period)": {
@@ -2262,13 +2262,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "27.2122207831 | solar days of date",
-     "m3000": "27.2122148597 | solar days of date",
-     "m400Myr": "28.1502846475 | solar days of date",
-     "m2460Myr": "29.4721743034 | solar days of date",
-     "m4400Myr": "17.5961941751 | solar days of date",
-     "genesis": "3.8162849514 | solar days of date",
-     "p990Myr": "23.9055465673 | solar days of date"
+     "today": "27.2122207833 | solar days of date",
+     "m3000": "27.2122148604 | solar days of date",
+     "m400Myr": "28.1502846481 | solar days of date",
+     "m2460Myr": "29.4721743041 | solar days of date",
+     "m4400Myr": "17.5961942306 | solar days of date",
+     "genesis": "3.8162856527 | solar days of date",
+     "p990Myr": "23.9056195446 | solar days of date"
     }
    },
    "moon#020 Tropical month": {
@@ -2280,13 +2280,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "27.3215822170 | solar days of date",
-     "m3000": "27.3215859996 | solar days of date",
-     "m400Myr": "28.2497974293 | solar days of date",
-     "m2460Myr": "29.5411421965 | solar days of date",
-     "m4400Myr": "17.5997390563 | solar days of date",
-     "genesis": "3.8190386776 | solar days of date",
-     "p990Myr": "24.0329594309 | solar days of date"
+     "today": "27.3215822162 | solar days of date",
+     "m3000": "27.3215859993 | solar days of date",
+     "m400Myr": "28.2497974290 | solar days of date",
+     "m2460Myr": "29.5411421964 | solar days of date",
+     "m4400Myr": "17.5997391118 | solar days of date",
+     "genesis": "3.8190393785 | solar days of date",
+     "p990Myr": "24.0330441590 | solar days of date"
     }
    },
    "moon#021 Orbit distance to Earth (Mean)": {
@@ -2304,7 +2304,7 @@
      "m2460Myr": "321,198.37 | km",
      "m4400Myr": "141,731.99 | km",
      "genesis": "39,662.37 | km",
-     "p990Myr": "422,220.82 | km"
+     "p990Myr": "422,220.04 | km"
     }
    },
    "moon#022 Semi-minor axis (b)": {
@@ -2321,8 +2321,8 @@
      "m400Myr": "367,840.69 | km",
      "m2460Myr": "320,713.94 | km",
      "m4400Myr": "141,518.23 | km",
-     "genesis": "39,602.55 | km",
-     "p990Myr": "421,584.04 | km"
+     "genesis": "39,602.56 | km",
+     "p990Myr": "421,583.26 | km"
     }
    },
    "moon#023 Perigee distance (q)": {
@@ -2339,8 +2339,8 @@
      "m400Myr": "348,171.16 | km",
      "m2460Myr": "303,564.42 | km",
      "m4400Myr": "133,950.83 | km",
-     "genesis": "37,484.88 | km",
-     "p990Myr": "399,040.69 | km"
+     "genesis": "37,484.89 | km",
+     "p990Myr": "399,039.95 | km"
     }
    },
    "moon#024 Apogee distance (Q)": {
@@ -2357,8 +2357,8 @@
      "m400Myr": "388,621.43 | km",
      "m2460Myr": "338,832.31 | km",
      "m4400Myr": "149,513.14 | km",
-     "genesis": "41,839.85 | km",
-     "p990Myr": "445,400.95 | km"
+     "genesis": "41,839.86 | km",
+     "p990Myr": "445,400.13 | km"
     }
    },
    "moon#025 Semi-latus rectum (p)": {
@@ -2375,8 +2375,8 @@
      "m400Myr": "367,285.92 | km",
      "m2460Myr": "320,230.25 | km",
      "m4400Myr": "141,304.80 | km",
-     "genesis": "39,542.82 | km",
-     "p990Myr": "420,948.22 | km"
+     "genesis": "39,542.83 | km",
+     "p990Myr": "420,947.44 | km"
     }
    },
    "moon#026 Focal distance (c)": {
@@ -2394,7 +2394,7 @@
      "m2460Myr": "17,633.95 | km",
      "m4400Myr": "7,781.16 | km",
      "genesis": "2,177.48 | km",
-     "p990Myr": "23,180.13 | km"
+     "p990Myr": "23,180.09 | km"
     }
    },
    "moon#027 Mean orbital speed": {
@@ -2412,7 +2412,7 @@
      "m2460Myr": "4,031.11 | km/h",
      "m4400Myr": "6,071.44 | km/h",
      "genesis": "11,478.93 | km/h",
-     "p990Myr": "3,513.02 | km/h"
+     "p990Myr": "3,513.03 | km/h"
     }
    },
    "moon#028 Current orbital velocity": {
@@ -2609,8 +2609,8 @@
      "m400Myr": "382,623.68 | km²/s",
      "m2460Myr": "357,273.56 | km²/s",
      "m4400Myr": "237,327.55 | km²/s",
-     "genesis": "125,546.19 | km²/s",
-     "p990Myr": "409,622.72 | km²/s"
+     "genesis": "125,546.20 | km²/s",
+     "p990Myr": "409,622.34 | km²/s"
     }
    },
    "moon#039 Area Sweep Rate (dA/dt)": {
@@ -2640,13 +2640,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "411.7843996860 | solar days of date",
-     "m3000": "411.7983078051 | solar days of date",
-     "m400Myr": "450.2584395799 | solar days of date",
-     "m2460Myr": "565.8389200632 | solar days of date",
-     "m4400Myr": "1,081.5917267259 | solar days of date",
-     "genesis": "3,414.5628397815 | solar days of date",
-     "p990Myr": "320.7194056141 | solar days of date"
+     "today": "411.7843982784 | solar days of date",
+     "m3000": "411.7983063721 | solar days of date",
+     "m400Myr": "450.2584383549 | solar days of date",
+     "m2460Myr": "565.8389183884 | solar days of date",
+     "m4400Myr": "1,081.5917249014 | solar days of date",
+     "genesis": "3,414.5606388725 | solar days of date",
+     "p990Myr": "320.7342831412 | solar days of date"
     }
    },
    "moon#041 Draconic year (observed — eclipse year)": {
@@ -2658,13 +2658,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "346.6200734197 | solar days of date",
-     "m3000": "346.6187956315 | solar days of date",
-     "m400Myr": "383.2373725004 | solar days of date",
-     "m2460Myr": "496.6424979066 | solar days of date",
-     "m4400Myr": "1,037.0963981960 | solar days of date",
-     "genesis": "1,192.9321308280 | solar days of date",
-     "p990Myr": "262.7679789784 | solar days of date"
+     "today": "346.6200735435 | solar days of date",
+     "m3000": "346.6187957632 | solar days of date",
+     "m400Myr": "383.2373726364 | solar days of date",
+     "m2460Myr": "496.6424980926 | solar days of date",
+     "m4400Myr": "1,037.0963965707 | solar days of date",
+     "genesis": "1,192.9322434209 | solar days of date",
+     "p990Myr": "262.7682243803 | solar days of date"
     }
    },
    "moon#042 Apsidal precession (of date)": {
@@ -2676,13 +2676,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "3,231.4974163831 | solar days of date",
-     "m3000": "3,230.6665293387 | solar days of date",
-     "m400Myr": "3,798.4312133318 | solar days of date",
-     "m2460Myr": "5,987.3676763346 | solar days of date",
-     "m4400Myr": "35,436.4492148343 | solar days of date",
-     "genesis": "2,805.3144868869 | solar days of date",
-     "p990Myr": "2,146.4933669408 | solar days of date"
+     "today": "3,231.4975000910 | solar days of date",
+     "m3000": "3,230.6666149360 | solar days of date",
+     "m400Myr": "3,798.4312995923 | solar days of date",
+     "m2460Myr": "5,987.3678604791 | solar days of date",
+     "m4400Myr": "35,436.4493186736 | solar days of date",
+     "genesis": "2,805.3158529847 | solar days of date",
+     "p990Myr": "2,145.9310285376 | solar days of date"
     }
    },
    "moon#043 (sub-row)": {
@@ -2694,13 +2694,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "8.8475469660 | tropical years of date",
-     "m3000": "8.8452642182 | tropical years of date",
-     "m400Myr": "9.4361133061 | tropical years of date",
-     "m2460Myr": "11.5813995186 | tropical years of date",
-     "m4400Myr": "33.7632398984 | tropical years of date",
-     "genesis": "1.8215735421 | tropical years of date",
-     "p990Myr": "7.6927455257 | tropical years of date"
+     "today": "8.8475471961 | tropical years of date",
+     "m3000": "8.8452644534 | tropical years of date",
+     "m400Myr": "9.4361135206 | tropical years of date",
+     "m2460Myr": "11.5813998753 | tropical years of date",
+     "m4400Myr": "33.7632400497 | tropical years of date",
+     "genesis": "1.8215744717 | tropical years of date",
+     "p990Myr": "7.6906817928 | tropical years of date"
     }
    },
    "moon#044 Apsidal precession (fixed stars)": {
@@ -2712,13 +2712,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "3,232.6071673982 | solar days of date",
-     "m3000": "3,231.7757108887 | solar days of date",
-     "m400Myr": "3,800.1187188914 | solar days of date",
-     "m2460Myr": "5,993.1556741488 | solar days of date",
-     "m4400Myr": "37,192.8411888668 | solar days of date",
-     "genesis": "2,807.8334571343 | solar days of date",
-     "p990Myr": "2,146.8929580795 | solar days of date"
+     "today": "3,232.6072511635 | solar days of date",
+     "m3000": "3,231.7757965446 | solar days of date",
+     "m400Myr": "3,800.1188052286 | solar days of date",
+     "m2460Myr": "5,993.1558586490 | solar days of date",
+     "m4400Myr": "37,192.8412900236 | solar days of date",
+     "genesis": "2,807.8348263713 | solar days of date",
+     "p990Myr": "2,146.3304118538 | solar days of date"
     }
    },
    "moon#045 (sub-row)": {
@@ -2730,13 +2730,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "8.8505853636 | tropical years of date",
-     "m3000": "8.8483010540 | tropical years of date",
-     "m400Myr": "9.4403054299 | tropical years of date",
-     "m2460Myr": "11.5925952758 | tropical years of date",
-     "m4400Myr": "35.4366999907 | tropical years of date",
-     "genesis": "1.8232091838 | tropical years of date",
-     "p990Myr": "7.6941776070 | tropical years of date"
+     "today": "8.8505855939 | tropical years of date",
+     "m3000": "8.8483012894 | tropical years of date",
+     "m400Myr": "9.4403056446 | tropical years of date",
+     "m2460Myr": "11.5925956332 | tropical years of date",
+     "m4400Myr": "35.4367001420 | tropical years of date",
+     "genesis": "1.8232101156 | tropical years of date",
+     "p990Myr": "7.6921131202 | tropical years of date"
     }
    },
    "moon#046 Nodal precession (of date)": {
@@ -2748,13 +2748,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "6,798.3832062310 | solar days of date",
-     "m3000": "6,797.7793490446 | solar days of date",
-     "m400Myr": "7,991.3331746457 | solar days of date",
-     "m2460Myr": "12,623.8582164876 | solar days of date",
-     "m4400Myr": "87,353.7617780685 | solar days of date",
-     "genesis": "5,292.6540115962 | solar days of date",
-     "p990Myr": "4,509.1292933161 | solar days of date"
+     "today": "6,798.3832670014 | solar days of date",
+     "m3000": "6,797.7794112484 | solar days of date",
+     "m400Myr": "7,991.3332378806 | solar days of date",
+     "m2460Myr": "12,623.8583516695 | solar days of date",
+     "m4400Myr": "87,353.7615174256 | solar days of date",
+     "genesis": "5,292.6566531727 | solar days of date",
+     "p990Myr": "4,508.7431309834 | solar days of date"
     }
    },
    "moon#047 (sub-row)": {
@@ -2766,13 +2766,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "18.6133568929 | tropical years of date",
-     "m3000": "18.6116870600 | tropical years of date",
-     "m400Myr": "19.8521760874 | tropical years of date",
-     "m2460Myr": "24.4184011028 | tropical years of date",
-     "m4400Myr": "83.2291632003 | tropical years of date",
-     "genesis": "3.4366765508 | tropical years of date",
-     "p990Myr": "16.1601171149 | tropical years of date"
+     "today": "18.6133570612 | tropical years of date",
+     "m3000": "18.6116872320 | tropical years of date",
+     "m400Myr": "19.8521762450 | tropical years of date",
+     "m2460Myr": "24.4184013655 | tropical years of date",
+     "m4400Myr": "83.2291630810 | tropical years of date",
+     "genesis": "3.4366783465 | tropical years of date",
+     "p990Myr": "16.1586314959 | tropical years of date"
     }
    },
    "moon#048 Nodal precession (fixed stars)": {
@@ -2784,13 +2784,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "6,793.4767656727 | solar days of date",
-     "m3000": "6,792.8737742668 | solar days of date",
-     "m400Myr": "7,983.8742416328 | solar days of date",
-     "m2460Myr": "12,598.2052461569 | solar days of date",
-     "m4400Myr": "78,245.1737265169 | solar days of date",
-     "genesis": "5,283.7110225179 | solar days of date",
-     "p990Myr": "4,507.3669459639 | solar days of date"
+     "today": "6,793.4768263560 | solar days of date",
+     "m3000": "6,792.8738363814 | solar days of date",
+     "m400Myr": "7,983.8743047499 | solar days of date",
+     "m2460Myr": "12,598.2053807920 | solar days of date",
+     "m4400Myr": "78,245.1735759546 | solar days of date",
+     "genesis": "5,283.7136527498 | solar days of date",
+     "p990Myr": "4,506.9810786270 | solar days of date"
     }
    },
    "moon#049 (sub-row)": {
@@ -2802,13 +2802,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "18.5999235035 | tropical years of date",
-     "m3000": "18.5982560529 | tropical years of date",
-     "m400Myr": "19.8336465069 | tropical years of date",
-     "m2460Myr": "24.3687804157 | tropical years of date",
-     "m4400Myr": "74.5506570199 | tropical years of date",
-     "genesis": "3.4308696039 | tropical years of date",
-     "p990Myr": "16.1538010974 | tropical years of date"
+     "today": "18.5999236716 | tropical years of date",
+     "m3000": "18.5982562247 | tropical years of date",
+     "m400Myr": "19.8336466642 | tropical years of date",
+     "m2460Myr": "24.3687806773 | tropical years of date",
+     "m4400Myr": "74.5506569920 | tropical years of date",
+     "genesis": "3.4308713920 | tropical years of date",
+     "p990Myr": "16.1523165754 | tropical years of date"
     }
    },
    "moon#050 Nodal meets Apsidal precession": {
@@ -2820,13 +2820,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "2,190.3508718723 | solar days of date",
-     "m3000": "2,189.9064404512 | solar days of date",
-     "m400Myr": "2,574.6510589865 | solar days of date",
-     "m2460Myr": "4,061.1876440218 | solar days of date",
-     "m4400Myr": "25,209.7224847397 | solar days of date",
-     "genesis": "1,833.4918165700 | solar days of date",
-     "p990Myr": "1,454.2314991169 | solar days of date"
+     "today": "2,190.3509166385 | solar days of date",
+     "m3000": "2,189.9064862370 | solar days of date",
+     "m400Myr": "2,574.6511051818 | solar days of date",
+     "m2460Myr": "4,061.1877427339 | solar days of date",
+     "m4400Myr": "25,209.7225155801 | solar days of date",
+     "genesis": "1,833.4927171289 | solar days of date",
+     "p990Myr": "1,453.9332133400 | solar days of date"
     }
    },
    "moon#051 (sub-row)": {
@@ -2838,13 +2838,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "5.9969821150 | tropical years of date",
-     "m3000": "5.9957599780 | tropical years of date",
-     "m400Myr": "6.3959823811 | tropical years of date",
-     "m2460Myr": "7.8555784725 | tropical years of date",
-     "m4400Myr": "24.0193903984 | tropical years of date",
-     "genesis": "1.1905403826 | tropical years of date",
-     "p990Myr": "5.2117714550 | tropical years of date"
+     "today": "5.9969822382 | tropical years of date",
+     "m3000": "5.9957601039 | tropical years of date",
+     "m400Myr": "6.3959824960 | tropical years of date",
+     "m2460Myr": "7.8555786638 | tropical years of date",
+     "m4400Myr": "24.0193904650 | tropical years of date",
+     "genesis": "1.1905409952 | tropical years of date",
+     "p990Myr": "5.2106696548 | tropical years of date"
     }
    },
    "moon#052 Longitude of perigee (ϖ)": {
@@ -3095,8 +3095,8 @@
      "m400Myr": "12.303874 | °/solar day of date",
      "m2460Myr": "13.554232 | °/solar day of date",
      "m4400Myr": "21.969865 | °/solar day of date",
-     "genesis": "104.379234 | °/solar day of date",
-     "p990Myr": "14.717515 | °/solar day of date"
+     "genesis": "104.379215 | °/solar day of date",
+     "p990Myr": "14.717419 | °/solar day of date"
     }
    },
    "moon#066 Eccentric Anomaly Rate (dE/dt)": {
@@ -3113,8 +3113,8 @@
      "m400Myr": "12.450465 | °/solar day of date",
      "m2460Myr": "12.829992 | °/solar day of date",
      "m4400Myr": "21.170741 | °/solar day of date",
-     "genesis": "99.155148 | °/solar day of date",
-     "p990Myr": "14.731314 | °/solar day of date"
+     "genesis": "99.155130 | °/solar day of date",
+     "p990Myr": "14.731217 | °/solar day of date"
     }
    },
    "moon#067 Radius of Curvature (ρ)": {
@@ -3132,7 +3132,7 @@
      "m2460Myr": "337,797 | km",
      "m4400Myr": "146,526 | km",
      "genesis": "41,570 | km",
-     "p990Myr": "420,555 | km"
+     "p990Myr": "420,554 | km"
     }
    },
    "moon#068 Elongation from Sun": {
@@ -3204,7 +3204,7 @@
      "m2460Myr": "29.50 | solar days of date",
      "m4400Myr": "2.39 | solar days of date",
      "genesis": "0.23 | solar days of date",
-     "p990Myr": "18.05 | solar days of date"
+     "p990Myr": "18.06 | solar days of date"
     }
    },
    "moon#072 Time to next perigee": {
@@ -3689,8 +3689,8 @@
      "m400Myr": "13,765,231,076 | years",
      "m2460Myr": "13,771,005,276 | years",
      "m4400Myr": "13,794,117,034 | years",
-     "genesis": "13,781,691,166 | years",
-     "p990Myr": "13,761,358,214 | years"
+     "genesis": "13,781,691,167 | years",
+     "p990Myr": "13,761,358,270 | years"
     }
    },
    "sun#016 NEW-AU": {
@@ -3761,8 +3761,8 @@
      "m400Myr": "0.90726452 | SI second",
      "m2460Myr": "0.70613546 | SI second",
      "m4400Myr": "0.34723905 | SI second",
-     "genesis": "0.23685971 | SI second",
-     "p990Myr": "1.30923940 | SI second"
+     "genesis": "0.23685972 | SI second",
+     "p990Myr": "1.30923116 | SI second"
     }
    },
    "sun#020 (sub-row)": {
@@ -3775,12 +3775,12 @@
     },
     "values": {
      "today": "9,192,631,821 | transitions",
-     "m3000": "9,192,623,648 | transitions",
-     "m400Myr": "8,340,148,614 | transitions",
+     "m3000": "9,192,623,649 | transitions",
+     "m400Myr": "8,340,148,615 | transitions",
      "m2460Myr": "6,491,243,267 | transitions",
-     "m4400Myr": "3,192,040,731 | transitions",
-     "genesis": "2,177,364,091 | transitions",
-     "p990Myr": "12,035,355,704 | transitions"
+     "m4400Myr": "3,192,040,736 | transitions",
+     "genesis": "2,177,364,142 | transitions",
+     "p990Myr": "12,035,279,934 | transitions"
     }
    },
    "sun#021 Mass loss — radiation": {
@@ -4283,8 +4283,8 @@
      "m400Myr": "96.948903 | solar days of date",
      "m2460Myr": "124.510697 | solar days of date",
      "m4400Myr": "252.777179 | solar days of date",
-     "genesis": "370.908362 | solar days of date",
-     "p990Myr": "67.201654 | solar days of date"
+     "genesis": "370.908353 | solar days of date",
+     "p990Myr": "67.202077 | solar days of date"
     }
    },
    "mercury#017 Length of Day": {
@@ -4356,7 +4356,7 @@
      "m2460Myr": "57,895,843.36 | km",
      "m4400Myr": "57,885,405.11 | km",
      "genesis": "57,885,236.59 | km",
-     "p990Myr": "57,914,418.78 | km"
+     "p990Myr": "57,914,418.67 | km"
     }
    },
    "mercury#021 Semi-minor axis (b)": {
@@ -4680,7 +4680,7 @@
      "m2460Myr": "2,688,841,283.11 | km²/s",
      "m4400Myr": "2,742,970,596.60 | km²/s",
      "genesis": "2,692,262,985.31 | km²/s",
-     "p990Myr": "2,733,220,254.68 | km²/s"
+     "p990Myr": "2,733,220,252.10 | km²/s"
     }
    },
    "mercury#039 Area Sweep Rate (dA/dt)": {
@@ -4698,7 +4698,7 @@
      "m2460Myr": "1,344,420,642 | km²/s",
      "m4400Myr": "1,371,485,298 | km²/s",
      "genesis": "1,346,131,493 | km²/s",
-     "p990Myr": "1,366,610,127 | km²/s"
+     "p990Myr": "1,366,610,126 | km²/s"
     }
    },
    "mercury#040 Longitude of perihelion (ϖ), ecliptic": {
@@ -5650,9 +5650,9 @@
      "m3000": "224.689780 | solar days of date",
      "m400Myr": "247.635621 | solar days of date",
      "m2460Myr": "318.036439 | solar days of date",
-     "m4400Myr": "645.666243 | solar days of date",
-     "genesis": "947.407551 | solar days of date",
-     "p990Myr": "171.652519 | solar days of date"
+     "m4400Myr": "645.666242 | solar days of date",
+     "genesis": "947.407529 | solar days of date",
+     "p990Myr": "171.653599 | solar days of date"
     }
    },
    "venus#017 Length of Day": {
@@ -5724,7 +5724,7 @@
      "m2460Myr": "108,183,862.60 | km",
      "m4400Myr": "108,164,357.74 | km",
      "genesis": "108,164,042.83 | km",
-     "p990Myr": "108,218,572.95 | km"
+     "p990Myr": "108,218,572.75 | km"
     }
    },
    "venus#021 Semi-minor axis (b)": {
@@ -6048,7 +6048,7 @@
      "m2460Myr": "3,788,731,769.56 | km²/s",
      "m4400Myr": "3,787,520,871.08 | km²/s",
      "genesis": "3,788,484,501.45 | km²/s",
-     "p990Myr": "3,786,636,334.60 | km²/s"
+     "p990Myr": "3,786,636,331.02 | km²/s"
     }
    },
    "venus#039 Area Sweep Rate (dA/dt)": {
@@ -6066,7 +6066,7 @@
      "m2460Myr": "1,894,365,885 | km²/s",
      "m4400Myr": "1,893,760,436 | km²/s",
      "genesis": "1,894,242,251 | km²/s",
-     "p990Myr": "1,893,318,167 | km²/s"
+     "p990Myr": "1,893,318,166 | km²/s"
     }
    },
    "venus#040 Longitude of perihelion (ϖ), ecliptic": {
@@ -7072,9 +7072,9 @@
      "m3000": "686.944416 | solar days of date",
      "m400Myr": "757.096772 | solar days of date",
      "m2460Myr": "972.333302 | solar days of date",
-     "m4400Myr": "1,973.996415 | solar days of date",
-     "genesis": "2,896.510589 | solar days of date",
-     "p990Myr": "524.793516 | solar days of date"
+     "m4400Myr": "1,973.996412 | solar days of date",
+     "genesis": "2,896.510521 | solar days of date",
+     "p990Myr": "524.796817 | solar days of date"
     }
    },
    "mars#019 Length of Day": {
@@ -7146,7 +7146,7 @@
      "m2460Myr": "227,887,060.72 | km",
      "m4400Myr": "227,845,974.13 | km",
      "genesis": "227,845,310.80 | km",
-     "p990Myr": "227,960,204.63 | km"
+     "p990Myr": "227,960,204.20 | km"
     }
    },
    "mars#023 Semi-minor axis (b)": {
@@ -7470,7 +7470,7 @@
      "m2460Myr": "5,470,653,906.51 | km²/s",
      "m4400Myr": "5,482,540,340.64 | km²/s",
      "genesis": "5,477,410,780.60 | km²/s",
-     "p990Myr": "5,486,498,762.05 | km²/s"
+     "p990Myr": "5,486,498,756.86 | km²/s"
     }
    },
    "mars#041 Area Sweep Rate (dA/dt)": {
@@ -7488,7 +7488,7 @@
      "m2460Myr": "2,735,326,953 | km²/s",
      "m4400Myr": "2,741,270,170 | km²/s",
      "genesis": "2,738,705,390 | km²/s",
-     "p990Myr": "2,743,249,381 | km²/s"
+     "p990Myr": "2,743,249,378 | km²/s"
     }
    },
    "mars#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -7920,7 +7920,7 @@
      "m2460Myr": "246,600,993 | km",
      "m4400Myr": "209,032,303 | km",
      "genesis": "245,713,455 | km",
-     "p990Myr": "238,189,765 | km"
+     "p990Myr": "238,189,764 | km"
     }
    },
    "mars#066 Time since perihelion": {
@@ -8508,13 +8508,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "4,336.309740 | solar days of date",
+     "today": "4,336.309739 | solar days of date",
      "m3000": "4,336.313590 | solar days of date",
      "m400Myr": "4,779.147986 | solar days of date",
-     "m2460Myr": "6,137.821365 | solar days of date",
-     "m4400Myr": "12,460.786172 | solar days of date",
-     "genesis": "18,284.125961 | solar days of date",
-     "p990Myr": "3,312.741468 | solar days of date"
+     "m2460Myr": "6,137.821364 | solar days of date",
+     "m4400Myr": "12,460.786153 | solar days of date",
+     "genesis": "18,284.125533 | solar days of date",
+     "p990Myr": "3,312.762311 | solar days of date"
     }
    },
    "jupiter#019 Length of Day": {
@@ -8586,7 +8586,7 @@
      "m2460Myr": "778,121,817.78 | km",
      "m4400Myr": "777,813,769.55 | km",
      "genesis": "778,121,839.95 | km",
-     "p990Myr": "778,280,587.91 | km"
+     "p990Myr": "778,280,586.44 | km"
     }
    },
    "jupiter#023 Semi-minor axis (b)": {
@@ -8910,7 +8910,7 @@
      "m2460Myr": "10,145,525,582.10 | km²/s",
      "m4400Myr": "10,142,489,710.31 | km²/s",
      "genesis": "10,153,860,696.40 | km²/s",
-     "p990Myr": "10,147,228,595.90 | km²/s"
+     "p990Myr": "10,147,228,586.31 | km²/s"
     }
    },
    "jupiter#041 Area Sweep Rate (dA/dt)": {
@@ -8928,7 +8928,7 @@
      "m2460Myr": "5,072,762,791 | km²/s",
      "m4400Myr": "5,071,244,855 | km²/s",
      "genesis": "5,076,930,348 | km²/s",
-     "p990Myr": "5,073,614,298 | km²/s"
+     "p990Myr": "5,073,614,293 | km²/s"
     }
    },
    "jupiter#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -9360,7 +9360,7 @@
      "m2460Myr": "776,109,465 | km",
      "m4400Myr": "738,037,217 | km",
      "genesis": "745,925,814 | km",
-     "p990Myr": "761,931,657 | km"
+     "p990Myr": "761,931,656 | km"
     }
    },
    "jupiter#066 Time since perihelion": {
@@ -9930,13 +9930,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "10,833.440562 | solar days of date",
-     "m3000": "10,833.450182 | solar days of date",
+     "today": "10,833.440561 | solar days of date",
+     "m3000": "10,833.450181 | solar days of date",
      "m400Myr": "11,939.787227 | solar days of date",
      "m2460Myr": "15,334.172816 | solar days of date",
-     "m4400Myr": "31,130.891115 | solar days of date",
-     "genesis": "45,679.391859 | solar days of date",
-     "p990Myr": "8,276.250994 | solar days of date"
+     "m4400Myr": "31,130.891067 | solar days of date",
+     "genesis": "45,679.390791 | solar days of date",
+     "p990Myr": "8,276.303065 | solar days of date"
     }
    },
    "saturn#019 Length of Day": {
@@ -10008,7 +10008,7 @@
      "m2460Myr": "1,428,164,278.38 | km",
      "m4400Myr": "1,432,955,264.41 | km",
      "genesis": "1,426,346,348.64 | km",
-     "p990Myr": "1,429,187,619.94 | km"
+     "p990Myr": "1,429,187,617.24 | km"
     }
    },
    "saturn#023 Semi-minor axis (b)": {
@@ -10332,7 +10332,7 @@
      "m2460Myr": "13,763,726,446.23 | km²/s",
      "m4400Myr": "13,786,003,752.96 | km²/s",
      "genesis": "13,724,082,482.92 | km²/s",
-     "p990Myr": "13,764,481,048.98 | km²/s"
+     "p990Myr": "13,764,481,035.97 | km²/s"
     }
    },
    "saturn#041 Area Sweep Rate (dA/dt)": {
@@ -10350,7 +10350,7 @@
      "m2460Myr": "6,881,863,223 | km²/s",
      "m4400Myr": "6,893,001,876 | km²/s",
      "genesis": "6,862,041,241 | km²/s",
-     "p990Myr": "6,882,240,524 | km²/s"
+     "p990Myr": "6,882,240,518 | km²/s"
     }
    },
    "saturn#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -10782,7 +10782,7 @@
      "m2460Myr": "1,420,182,564 | km",
      "m4400Myr": "1,440,388,581 | km",
      "genesis": "1,330,501,353 | km",
-     "p990Myr": "1,426,215,875 | km"
+     "p990Myr": "1,426,215,872 | km"
     }
    },
    "saturn#066 Time since perihelion": {
@@ -11352,13 +11352,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "30,798.540964 | solar days of date",
-     "m3000": "30,798.568312 | solar days of date",
-     "m400Myr": "33,943.789501 | solar days of date",
-     "m2460Myr": "43,593.736165 | solar days of date",
-     "m4400Myr": "88,502.449406 | solar days of date",
-     "genesis": "129,862.587355 | solar days of date",
-     "p990Myr": "23,528.670674 | solar days of date"
+     "today": "30,798.540960 | solar days of date",
+     "m3000": "30,798.568309 | solar days of date",
+     "m400Myr": "33,943.789500 | solar days of date",
+     "m2460Myr": "43,593.736163 | solar days of date",
+     "m4400Myr": "88,502.449269 | solar days of date",
+     "genesis": "129,862.584319 | solar days of date",
+     "p990Myr": "23,528.818709 | solar days of date"
     }
    },
    "uranus#019 Length of Day": {
@@ -11430,7 +11430,7 @@
      "m2460Myr": "2,865,822,052.13 | km",
      "m4400Myr": "2,872,141,366.89 | km",
      "genesis": "2,865,383,883.88 | km",
-     "p990Myr": "2,861,946,428.67 | km"
+     "p990Myr": "2,861,946,423.26 | km"
     }
    },
    "uranus#023 Semi-minor axis (b)": {
@@ -11754,7 +11754,7 @@
      "m2460Myr": "19,465,080,126.64 | km²/s",
      "m4400Myr": "19,507,667,665.28 | km²/s",
      "genesis": "19,498,586,428.16 | km²/s",
-     "p990Myr": "19,472,304,079.41 | km²/s"
+     "p990Myr": "19,472,304,061.01 | km²/s"
     }
    },
    "uranus#041 Area Sweep Rate (dA/dt)": {
@@ -11772,7 +11772,7 @@
      "m2460Myr": "9,732,540,063 | km²/s",
      "m4400Myr": "9,753,833,833 | km²/s",
      "genesis": "9,749,293,214 | km²/s",
-     "p990Myr": "9,736,152,040 | km²/s"
+     "p990Myr": "9,736,152,031 | km²/s"
     }
    },
    "uranus#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -12204,7 +12204,7 @@
      "m2460Myr": "2,920,429,940 | km",
      "m4400Myr": "2,793,449,000 | km",
      "genesis": "2,845,315,394 | km",
-     "p990Myr": "2,945,907,866 | km"
+     "p990Myr": "2,945,907,861 | km"
     }
    },
    "uranus#066 Time since perihelion": {
@@ -12600,7 +12600,7 @@
      "m2460Myr": "116,157,209 | km",
      "m4400Myr": "116,136,267 | km",
      "genesis": "116,135,929 | km",
-     "p990Myr": "116,194,478 | km"
+     "p990Myr": "116,194,477 | km"
     }
    },
    "neptune#009 Sphere of Influence (r_SOI)": {
@@ -12774,13 +12774,13 @@
      "hoverAtJ2000": false
     },
     "values": {
-     "today": "60,326.689483 | solar days of date",
-     "m3000": "60,326.743051 | solar days of date",
-     "m400Myr": "66,487.449893 | solar days of date",
-     "m2460Myr": "85,389.297763 | solar days of date",
-     "m4400Myr": "173,354.308896 | solar days of date",
-     "genesis": "254,368.542719 | solar days of date",
-     "p990Myr": "46,086.819871 | solar days of date"
+     "today": "60,326.689477 | solar days of date",
+     "m3000": "60,326.743046 | solar days of date",
+     "m400Myr": "66,487.449891 | solar days of date",
+     "m2460Myr": "85,389.297759 | solar days of date",
+     "m4400Myr": "173,354.308628 | solar days of date",
+     "genesis": "254,368.536772 | solar days of date",
+     "p990Myr": "46,087.109834 | solar days of date"
     }
    },
    "neptune#019 Length of Day": {
@@ -12852,7 +12852,7 @@
      "m2460Myr": "4,523,954,398.86 | km",
      "m4400Myr": "4,495,756,978.04 | km",
      "genesis": "4,525,763,315.60 | km",
-     "p990Myr": "4,521,908,929.24 | km"
+     "p990Myr": "4,521,908,920.69 | km"
     }
    },
    "neptune#023 Semi-minor axis (b)": {
@@ -13176,7 +13176,7 @@
      "m2460Myr": "24,502,725,443.23 | km²/s",
      "m4400Myr": "24,425,113,532.20 | km²/s",
      "genesis": "24,506,399,386.33 | km²/s",
-     "p990Myr": "24,496,333,024.68 | km²/s"
+     "p990Myr": "24,496,333,001.53 | km²/s"
     }
    },
    "neptune#041 Area Sweep Rate (dA/dt)": {
@@ -13194,7 +13194,7 @@
      "m2460Myr": "12,251,362,722 | km²/s",
      "m4400Myr": "12,212,556,766 | km²/s",
      "genesis": "12,253,199,693 | km²/s",
-     "p990Myr": "12,248,166,512 | km²/s"
+     "p990Myr": "12,248,166,501 | km²/s"
     }
    },
    "neptune#042 Longitude of perihelion (ϖ), ecliptic": {
@@ -13392,7 +13392,7 @@
      "m2460Myr": "55,192,134 | km",
      "m4400Myr": "62,907,484 | km",
      "genesis": "40,640,517 | km",
-     "p990Myr": "58,540,741 | km"
+     "p990Myr": "58,540,740 | km"
     }
    },
    "neptune#053 Mean Anomaly (M)": {
@@ -13626,7 +13626,7 @@
      "m2460Myr": "4,495,639,067 | km",
      "m4400Myr": "4,465,588,265 | km",
      "genesis": "4,503,724,001 | km",
-     "p990Myr": "4,474,085,042 | km"
+     "p990Myr": "4,474,085,033 | km"
     }
    },
    "neptune#066 Time since perihelion": {
@@ -14028,22 +14028,22 @@
     "p990Myr": null
    },
    "deltaTCorrectionSeconds": {
-    "today": 75.8767833761666,
-    "m3000": 69292.6382231875,
-    "m400Myr": 622641696104454.9,
-    "m2460Myr": 18986630848109652,
-    "m4400Myr": 69848608494978750,
-    "genesis": 72001550482279576,
-    "p990Myr": 3701852929203336.5
+    "today": 76.2271663049616,
+    "m3000": 69279.66147241992,
+    "m400Myr": 622641694491635.2,
+    "m2460Myr": 18986630841543164,
+    "m4400Myr": 69848608465316810,
+    "genesis": 72001550431441710,
+    "p990Myr": 3701852932930178.5
    },
    "lengthofAU": {
-    "today": 149597870.69919458,
-    "m3000": 149597870.62927148,
-    "m400Myr": 149592306.48171538,
-    "m2460Myr": 149563657.9926525,
-    "m4400Myr": 149536692.61535445,
-    "genesis": 149536257.26584363,
-    "p990Myr": 149611644.35981956
+    "today": 149597870.6992015,
+    "m3000": 149597870.62927893,
+    "m400Myr": 149592306.4817228,
+    "m2460Myr": 149563657.99266,
+    "m4400Myr": 149536692.6153619,
+    "genesis": 149536257.26585105,
+    "p990Myr": 149611644.07699975
    },
    "longitudePerihelion": {
     "today": 103.39856727485562,

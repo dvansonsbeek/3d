@@ -432,12 +432,15 @@ for (const jd of DOMAIN_EDGE_JDS) {
     const okTT = Number.isFinite(dTT) && Math.abs(dTT) <= TOL_CLOCK_TT_DAYS;
     if (!okTT) fail++;
     console.log(`${okTT ? '  ok ' : 'FAIL '} JD ${r.jd.toFixed(0).padStart(14)}  TT instant position/bridge  Δ ${Number(dTT).toExponential(2)} d  (TT age ${((2451545 - jdTTModel) / 365.25 / 1e6).toFixed(3)} Ma)`);
-    const ageLabel = (2000.5 - r.year) / 1e6;
-    const ringKm = r.ringScene * meanAuAtAge(ageLabel) / 100, citedKm = meanMoonDistanceAtAge(ageLabel);
+    // the ring's age is the INSTANT's on the model's axis (epoch.yearToTMa of the engine year — the
+    // scene's epoch sync reads it there since plan 75 H; the former (2000.5 − label)/1e6 was the scene
+    // epoch's anchor on the civil label, half a year of age — 5 m of recession at the genesis edge)
+    const ageInstant = m.epoch.yearToTMa(m.time.sceneYearFromJDUT(r.jd));
+    const ringKm = r.ringScene * meanAuAtAge(ageInstant) / 100, citedKm = meanMoonDistanceAtAge(ageInstant);
     const relRing = (ringKm - citedKm) / citedKm;
     const okRing = Number.isFinite(relRing) && Math.abs(relRing) <= TOL_RING_REL;
     if (!okRing) fail++;
-    console.log(`${okRing ? '  ok ' : 'FAIL '} JD ${r.jd.toFixed(0).padStart(14)}  Moon ring/cited a(t) at the label  ${ringKm.toFixed(1)} / ${citedKm.toFixed(1)} km  rel ${Number(relRing).toExponential(2)}`);
+    console.log(`${okRing ? '  ok ' : 'FAIL '} JD ${r.jd.toFixed(0).padStart(14)}  Moon ring/cited a(t) at the instant's age  ${ringKm.toFixed(1)} / ${citedKm.toFixed(1)} km  rel ${Number(relRing).toExponential(2)}`);
     const relMoon = r.moonDistKm / ringKm - 1;
     const okMoon = Number.isFinite(relMoon) && Math.abs(relMoon) <= TOL_MOON_RING_REL;
     if (!okMoon) fail++;
