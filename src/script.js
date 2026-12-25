@@ -13,13 +13,13 @@ import { createMoonOriginChapter, ORIGIN_CHAPTER_PHASES, ORIGIN_CHAPTER } from '
 //
 // Generated at build time, not fetched at runtime — the model parameters are
 // read at module scope below, and Phase 15 requires offline === hosted.
-import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, createDeepCalendar, sceneJdTTFromCurve, engineYearFromJdTT, DEEP_MODES_ARTIFACT, createDeepOrbitalHistory, createYearLengths, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, MOON_DISTANCE_ARTIFACT, deltaTEspenakMeeusCanonSeconds, computeSolarTorqueShare, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
+import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, createDeepCalendar, sceneJdTTFromCurve, engineYearFromJdTT, DEEP_MODES_ARTIFACT, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, MOON_DISTANCE_ARTIFACT, deltaTEspenakMeeusCanonSeconds, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
   // the one-home helpers (time/calendar, math/angles, earth/mass-chain, constants/units)
   calendarToJD, jdToCalendar, jdToDecimalYear, dayFractionToHMS,
   DEG2RAD, RAD2DEG, wrap360, wrap180,
   computeMassChainJ2000, computeMoonPeriodsJ2000, SECONDS_PER_DAY, DAYS_PER_JULIAN_YEAR,
   // the navigable domain (time/navigable-domain): the pos table's and the deep calendar's grid edges
-  NAVIGABLE_PAST_YEARS, NAVIGABLE_FUTURE_YEARS, deepTierWalkSpanYears,
+  NAVIGABLE_PAST_YEARS,
   // the one-source family's published window (earth/year-lengths): ±2 Myr of J2000 — inside it
   // the measured one-source years, beyond it the deep chain's law (plan 30 item A; ONE home)
   ONE_FAMILY_WINDOW_YEARS,
@@ -29,9 +29,9 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   // the lunar plane of date (plan 31 A2): the Laplace tilt's shape and the free inclination's
   // F-class scales the lunar series rides, on the chain's regime readers (ONE home moon/plane-of-date)
   composeEclipticInclinationDeg, LUNAR_PLANE_TILT_ANCHOR_DEG, createEarlyRecession,
-  // the obliquity a drawn scene shows beyond the hybrid's domain (plan 31 A2): the cited mean with the
-  // hybrid's wobble about its beat mean, handed over C¹ (ONE home earth/scene-obliquity)
-  sceneObliquityHandoverWeight, createHybridBeatTable, composeSceneObliquityDeg, composeSceneObliquityBand,
+  // the obliquity a drawn scene shows beyond the hybrid's domain (plan 31 A2): the handover's weight
+  // (ONE home earth/scene-obliquity; the composition itself is the model's, read as earth.sceneObliquity*)
+  sceneObliquityHandoverWeight,
   // the NASA Five Millennium Canon's span (−1999…+3000): ONE home eclipse/formula — the ΔT chart's era range,
   // the Espenak–Meeus validity and the lunar-canon verification windows read it (plan 33's hardcoded-values review)
   CANON_WINDOW_YEARS,
@@ -1746,14 +1746,9 @@ const A_MOON_NOW_M    = moonDistance * 1000;        // km → m
 // The browser's own derived constants above are the bit-identical twins of the
 // chain's EPOCH_PARAMS (the layer0 identity gate holds the two derivations
 // together; the epoch@tMa fixtures adjudicate the outputs).
-// The solar fraction of the J2000 precession torque f_S: J2000 constants only
-// (K.*) — never the deep-time-mutable lets. ONE derivation:
-// @essrt/physics/earth/precession-composed.
-const PRECESSION_SOLAR_SHARE_J2000 = computeSolarTorqueShare({
-  gmSunKm3S2: GM_SUN, auKm: K.physicalConstants.currentAUDistance, earthEccentricity: K.earthOrbital.earthEccentricityJ2000,
-  gmMoonKm3S2: GM_MOON_ALONE, moonDistanceKm: K.moonReference.moonDistance, moonEccentricity: moonOrbitalEccentricityBase,
-  moonInclinationDeg: moonEclipticInclinationJ2000,
-});
+// (The solar fraction of the J2000 precession torque f_S is the model's one-source
+// movement's input — EPOCH_PARAMS.precessionSolarShareJ2000, ONE derivation
+// @essrt/physics/earth/precession-composed; the browser reads the movement, plan 75 C.)
 // B2: the Layer-0 primitives are the chain's (built on the chain's EPOCH_PARAMS —
 // the layer0 identity gate holds the browser's own derivations above bit-identical
 // to them, so the constants above stay as the panels' readers' J2000 anchors).
@@ -10967,17 +10962,17 @@ function wgcRenderPlanet(planetKey) {
 // line (createModel().lunisolar.obliquityPeriodRealizedYears, the one home;
 // the pane row here shows the J2000 beat).
 function _s3ArcsecPerYr() { return _dtc().s3ArcsecPerYr; }   // B2: the chain's (the dominant nodal mode of the deep-mode table)
-/** The hybrid's self-anchor factor — the spin axis's inertial rate over the general precession at
- *  J2000 (1.0019 with the series; the factory's own diagnostics, ONE home). 1 until the series-driven
- *  hybrid exists (the deep-time pane and the Framework Verification charts build it first). */
+/** The hybrid's self-anchor factor — the spin axis's inertial precession rate over the general
+ *  precession at J2000 (1.0019 with the series): the model's one-source movement's own J2000 rates
+ *  (lunisolar.spinAxisInertialPeriodYearsJ2000 against the IAU p_A anchor — plan 75 C). */
 function _spinAxisInertialFactor() {
-  const h = _deepHistSeriesM;
-  return h && h.alphaArcsecPerYr > 0 ? h.alphaLunisolarArcsecPerYr / h.alphaArcsecPerYr : 1;
+  return _certifiedAxialPrecessionJ2000Years() / _tierModelB().lunisolar.spinAxisInertialPeriodYearsJ2000;
 }
-/** The obliquity beat period at age t_Ma, years — on the spin axis's INERTIAL rate (null past the tidal chain's domain). */
+/** The obliquity beat period at age t_Ma, years — 2π/(ψ̇ᵢₙ(t) − |s₃|) on the spin axis's INERTIAL rate,
+ *  the model's ONE home (lunisolar.obliquityBeatYearsAtYear; plan 75 C); null past the tidal chain's domain. */
 function _obliqBeatYearsAtAge(t_Ma) {
   const Tp = _deepLod().lunisolarPrecessionPeriodYearsAtAge(t_Ma);
-  return Tp === null ? null : 1296000 / ((1296000 / Tp) * _spinAxisInertialFactor() - _s3ArcsecPerYr());
+  return Tp === null ? null : _tierModelB().lunisolar.obliquityBeatYearsAtYear(2000 - t_Ma * 1e6);
 }
 
 function wgcModelCurves(planetKey, d) {
@@ -15133,27 +15128,6 @@ function ascNodeLa2010(year) { return _la2010Interp(year - 2000, 4); }
 // zero callers once the Obliquity chart and the of-date readout moved to
 // the one-source series evaluator (_sceneEpsTargetDeg / _deepHistSeries).
 // The C-3 record lives in plan 02 and doc 109 §18.)
-// D1 grid-step tiers: the factory integrates 250-yr beyond ±50 kyr, and
-// builds reaching there need 250-aligned grids (the factory throws
-// otherwise). Tiers keep node counts bounded while sampling the ~41-kyr
-// obliquity cycle densely at every range.
-function _hybridGridStep(need) {
-  if (need <= 50000) return 100;
-  if (need <= 2000000) return 1000;
-  return 5000;
-}
-// TIER-FILLING growth (D4, the Node twin's measured fix): build each grid
-// tier to its FULL span the first time a probe enters it. The integrator
-// walk and the exact-aligned stores are endpoint-independent, so values at
-// every shared t are IDENTICAL — only the rebuild pattern changes. The
-// previous |t|·1.25 headroom rebuilt the whole integration nearly every
-// year of an outward walk (measured in the Node exporter as a >5.5×
-// blowup; in the browser, a per-year hiccup during long animations).
-function _hybridTierSpan(need) {
-  if (need <= 50000) return 50000;
-  if (need <= 2000000) return 2000000;
-  return Math.ceil(need * 1.25 / 5000) * 5000;
-}
 // ── C-3/D4: ONE SOURCE FOR THE MOVEMENT (plan 02 Stage C) ──────────────────
 // DEFAULT-ON since the D4 flip: the RENDERED obliquity (the visual tilt AND
 // the scalar o.obliquityEarth every readout consumes) rides the engine-D
@@ -15207,12 +15181,9 @@ let _zetaSeriesEndYr = 0;
         // normalisations would keep the pre-series ε: the 0.27″ / 6″ / 100″
         // split at 0 / ±100 kyr / −5.34 Myr).
         _tierUmbraModel = null;
-        // The scene's ε reads the hybrid at every epoch — before the
-        // series landed it ran on the deep mode table; rebuild the one-source
-        // history and drop its samplers so every ε read is the series hybrid.
-        _deepHistSeriesM = null;
-        _epsSeriesSamplers.clear();
-        _epsSeriesDeepRangeYr = { [-1]: 0, [1]: 0 };
+        // The scene's ε reads the hybrid at every epoch — before the series landed it ran on the
+        // deep mode table; the rebuilt model's one-source movement runs the series tier, so every
+        // ε read is the series hybrid from the next evaluation (plan 75 C).
         // (R4: the J2000 frame bridge _chainR is the J2000 ecliptic constant —
         // nothing to re-derive when the artifact lands)
         // Perf (measured, the Play-start wait): the rebuilt tier model's
@@ -15287,9 +15258,8 @@ let _beatTableData = null;   // {nodeYears, kMin, kMax, nodes:[[mean, min, max],
         const a = await res.json();
         if (!Number.isFinite(a.nodeYears) || !Array.isArray(a.nodes) || !a.nodes.length) continue;
         _beatTableData = { nodeYears: a.nodeYears, kMin: a.kMin, kMax: a.kMax, nodes: a.nodes };
-        // the browser's own table and the package tier model take the record on their next build
-        // (both pure in the year: a node computed before the table landed is the same number)
-        _hybridBeatTableM = null;
+        // the package tier model's table takes the record on its next build (pure in the year: a
+        // node computed before the table landed is the same number) — the browser reads it (plan 75 C)
         _tierUmbraModel = null;
         _umbraTierMemo.jd = NaN;
         positionChanged = true;
@@ -15319,13 +15289,9 @@ let _spinBankData = null;   // {spacingYr, checkpoints:[{t, s:[x,y,z]}]}
         const a = await res.json();
         if (!Number.isFinite(a.spacingYr) || !Array.isArray(a.checkpoints) || !a.checkpoints.length) continue;
         _spinBankData = { spacingYr: a.spacingYr, checkpoints: a.checkpoints };
-        // Rebuild the one-source history on the bank: the factory is pure in
-        // (ŝ, t), so every sampler it rebuilds reads the same nodes — only a
-        // deep jump's first wait changes. Modern-tier samplers are unaffected
-        // (the bank is never consulted inside the fine zone).
-        _deepHistSeriesM = null;
-        _epsSeriesSamplers.clear();
-        _epsSeriesDeepRangeYr = { [-1]: 0, [1]: 0 };
+        // The one-source history is rebuilt on the bank with the model below: the factory is pure
+        // in (ŝ, t), so every sampler it rebuilds reads the same nodes — only a deep jump's first
+        // wait changes (the bank is never consulted inside the fine zone).
         // The package tier model walks its own one-source movement: rebuild it seated
         // on the bank too, and drop the umbra tier's one-JD memo with it (a paused frame
         // re-reads the same JD; a memo hit would keep the unseated model alive) — the
@@ -15350,6 +15316,28 @@ let _spinBankData = null;   // {spacingYr, checkpoints:[{t, s:[x,y,z]}]}
 // as without the bank (a seat, never a value; the purity gate's lunar rows).
 // Loaded like the series; until it lands the tables integrate from J2000.
 let _lunarBankData = null;   // {chains:{name:{fwd,bwd}}, carriers:{name:{fwd,bwd}}, sun, channel:{exponents:[{s,edge,fwd,bwd}]}, meta}
+// THE package tier model — the ONE model instance the browser reads its lunar theory, one-source
+// movement, year lengths, eclipse finders and (plan 75 D, E) its chain and planets from. Declared
+// here, after the four artifact holders it seats on, so a reader that runs at module init (a panel
+// row's first value, a chart's first sample) finds the memo initialised (plan 75 C: the memo's former
+// place far below left it in its temporal dead zone for the one-source readers above).
+let _tierUmbraModel = null;
+/** The package tier model — built on the SHIPPED secular-series artifact once
+ *  it has arrived (an artifact-less createModel() is a different
+ *  hybrid — its certified Sun parts from the API's by 75″ at 0 AD and 377″ at
+ *  −2500; the fetch resets the memo so the model is rebuilt on arrival). */
+function _tierModelB() {
+  if (_tierUmbraModel === null) {
+    // PLAN 24: seated on the checkpoint bank once it lands (the fetch resets this memo
+    // too) — otherwise the package model's own walk to −400 Myr is 8 M steps (~200 s)
+    // beside the scene factory's seated one (measured: the perf row read 220 s).
+    _tierUmbraModel = createModel(undefined, _planetSeriesData
+      ? { secularSeriesArtifact: _planetSeriesData, spinCheckpointsArtifact: _spinBankData ?? undefined, obliquityBeatTableArtifact: _beatTableData ?? undefined,
+          lunarCheckpointsArtifact: _lunarBankData ?? undefined }   // plan 25: its own lunar tables seat too
+      : undefined);
+  }
+  return _tierUmbraModel;
+}
 {
   (async () => {
     const candidates = ['data/lunar-cumulative-checkpoints.json', REPO_RAW_URL + 'data/lunar-cumulative-checkpoints.json'];
@@ -15398,28 +15386,18 @@ function _oscWobbleAt(year) {
 // once the artifact (with lamDotRel) arrives; null = artifact absent or
 // pre-D6 → callers fall back to mass-loss only.
 // S2 (owner: ONE implementation): the of-date year-length family — years,
-// per-cardinal lengths and precession beats — comes from the ONE package
-// factory (createYearLengths), built on the SERIES-tier movement sampler
-// (the same movement the scene renders) with the browser's mass-loss law.
-// Identical construction in model.js (API) and tools/lib (Node engine).
-// The λ̇ channel data is the EMBEDDED artifact inside @essrt/physics — no
-// fetch dependency, available at module init.
-let _yearLengthsCache = null;
-function _yearLengthsM() {
-  if (!_yearLengthsCache) {
-    _yearLengthsCache = createYearLengths({
-      sampleAt: (y) => _hybridSeriesSampleAt(y),
-      massLossSiderealSecondsAtYearFn: (y) => meanSiderealYearSecondsAtAge((startmodelYear - y) / 1e6),
-      // The anomalistic year rides THIS movement's own apsidal line — the
-      // scene's perihelion (year-lengths.cjs owns the construction). Earth's
-      // Perihelion Longitudes Prec. cell reads the SAME family
-      // (_chainApsidalPeriodYears → inclinationPrecessionYearsAtYear), so the
-      // Predictions beat and the cell agree by construction (owner-found
-      // split 111,491 vs 111,570 stays closed — now on the scene's family).
-    });
-  }
-  return _yearLengthsCache;
-}
+// per-cardinal lengths and precession beats — is the ONE package factory
+// (createYearLengths) built in the model's one-source slice on the SERIES-tier
+// movement sampler (the same movement the scene renders) with the mass-loss
+// law on the model's age axis; the browser READS the instance (yearLengths —
+// plan 75 C). The anomalistic year rides the movement's own apsidal line (the
+// scene's perihelion; year-lengths.cjs owns the construction), so Earth's
+// Perihelion Longitudes Prec. cell and the Predictions beat agree by
+// construction. The browser's own build read the mass-loss sidereal year at
+// the SCENE epoch (startmodelYear − y, 2000.5) where the model reads J2000 —
+// a 9.3e-14 factor on every year length (plan 75 §10 A (iv); an age has ONE
+// anchor, doc 111 §1.53).
+function _yearLengthsM() { return _tierModelB().yearLengths; }
 function _siderealYearOneSourceSeconds(year) {
   return _yearLengthsM().siderealYearSecondsAtYear(year);
 }
@@ -15473,106 +15451,19 @@ function _seasonDurationDays(year, season) {
   return (quarter + off(year + ends[2], ends[1]) - off(year, ends[0])) / SECONDS_PER_DAY;
 }
 
-// The series-driven hybrid (the ONE evaluator): factory built lazily AFTER
-// the series arrives; deep ζ modes remain only the beyond-span tail.
-let _deepHistSeriesM = null;
-function _deepHistSeries() {
-  if (!_deepHistSeriesM) {
-    _deepHistSeriesM = createDeepOrbitalHistory({
-      zModes: DEEP_MODES_ARTIFACT.earthZ,
-      zetaModes: DEEP_MODES_ARTIFACT.earthZeta,
-      zetaSeries: _zetaSeriesData,
-      zSeries: _zSeriesData,
-      anchorE: DEEP_MODES_ARTIFACT.anchorE,
-      anchorPeriEclipticDeg: DEEP_MODES_ARTIFACT.anchorPeriEclipticDeg,
-      anchorInclEclipticDeg: DEEP_MODES_ARTIFACT.anchorInclEclipticDeg,
-      anchorAscNodeEclipticDeg: DEEP_MODES_ARTIFACT.anchorAscNodeEclipticDeg,
-      axialPrecessionYearsJ2000: _certifiedAxialPrecessionJ2000Years(),   // the IAU p_A anchor
-      obliquityJ2000Deg: ASTRO_REFERENCE.obliquityJ2000_deg,
-      // The SECULAR coupling period(t) rides the composed lunisolar CONSTANT's
-      // scaling (spin from the tidal chain, lunar torque on the recession
-      // history — the 1/a³ growth Lantink 2022's 108.6 ± 8.5 ″/yr at 2.46 Ga
-      // referees) — the torque period, NOT the published rate of date T_p(t):
-      // the integration's own ŝ·n̂ carries the obliquity's cosine, so the cited
-      // mean obliquity's factor must not enter twice.
-      // NOT the instantaneous year-length beat either: that carries the
-      // equinox wobble the hybrid's n̂(t) already generates (double-count —
-      // the generator's refuse-gate measured 0.14°/1.05° distortions).
-      // Twins: packages/physics model.js, tools/lib/deep-orbital-history.js.
-      axialPrecessionYearsAtYearFn: (yr) => _deepLod().lunisolarTorquePeriodYearsAtAge((2000 - yr) / 1e6) ?? _certifiedAxialPrecessionJ2000Years(),
-      // THE PRECESSION OF DATE: the solar torque at the
-      // eccentricity of date and the oblateness of date from the GIA channel
-      // (read PURE — never the α pin; the samplers are cached) — both
-      // exactly 1 at J2000. Twins: the package model and
-      // tools/lib/deep-orbital-history.js (identical deps).
-      solarTorqueShareJ2000: PRECESSION_SOLAR_SHARE_J2000,
-      dynamicalEllipticityRatioAtYearFn: (yr) => _alphaGia().j2RatioAt(yr),
-      // PLAN 24 — the checkpoint bank (null until it lands: the full walk then).
-      // Twins: packages/physics createModel({spinCheckpointsArtifact}) and
-      // tools/lib createOneSourceTier (reads data/spin-axis-checkpoints.json).
-      spinCheckpoints: _spinBankData ?? undefined,
-    });
-  }
-  return _deepHistSeriesM;
-}
-// PER-TIER ROUTING (the anomalistic-contamination fix; twins in
-// tools/lib/deep-orbital-history.js and packages/physics model.js): one
-// sampler PER grid tier, built on first entry and KEPT — a query always
-// reads the tier its own span selects. The former single grown sampler
-// REPLACED the 100-yr grid with the 1000/5000-yr one after any deep-time
-// probe (a deep chart or jump), and the year-length rates (±0.5-yr central
-// differences through the grid) then returned grid-segment AVERAGES
-// instead of local rates: the tweakpane anomalistic year of date read
-// +2.63 s (1000-yr grid) / +19 s (5000-yr grid), visit-order dependent —
-// and the rendered ε/e picked up coarse-grid interpolation error too.
-// Values are now pure in `year`.
-const _epsSeriesSamplers = new Map();   // tier span → sampler; the >2-Myr tier grows in span
-let _epsSeriesDeepRangeYr = { [-1]: 0, [1]: 0 };   // the deep tier's walked span per DIRECTION
-/** The ONE evaluator's sample at a decimal year (per-tier grid cache):
- *  {epsDeg, e, periOfDateDeg, …} — series inside ±10 Myr, the α(H(t))
- *  mode-tail beyond. Both ε and e targets read THIS. */
-function _hybridSeriesSampleAt(yearIn) {
-  // PLAN 27 (doc 111 §1.36): a read is CLAMPED to the navigable domain — the spin bank's two
-  // edges (mirror of the package's one-source movement). Beyond the deepest checkpoint the walk
-  // ran unseated into physics the inputs no longer define: a windowed display row sampling
-  // ±10 Myr around the edge held the main thread for 22 minutes after every landing there.
-  const year = Math.max(2000 - NAVIGABLE_PAST_YEARS, Math.min(2000 + NAVIGABLE_FUTURE_YEARS, yearIn));
-  const t = year - 2000;
-  const need = Math.max(20000, Math.abs(t) * 1.25);
-  const span = _hybridTierSpan(need);
-  const key = span > 2000000 ? 'deep' : span;
-  if (key === 'deep') {
-    // The deep tier (5000-yr grid) is walked in the queried DIRECTION only
-    // (as the package's one-source movement does): the factory extends its
-    // one shared walk, so the nodes are bit-identical, and a jump to −200 Myr
-    // no longer walks +200 Myr as well — a third of the RK4 steps of the
-    // owner's 80-s deep jump were that forward walk (measured headless:
-    // 86 → 65 s).
-    const dir = t < 0 ? -1 : 1;
-    // Walk to two grid nodes past the QUERY, never past the domain's edge — the package's
-    // own rule, ONE home (time/navigable-domain) — never to the
-    // tier's span: that span (1.25 × a need already 1.25 × |t|) passed the bank's
-    // deepest checkpoint (−4,425 Myr) for every query beyond |t| = 2.83 Gyr and the walk
-    // ran unseated from there: 0.06 s at −2.8 Gyr, 63 s at −2.9 Gyr, 130 s at the
-    // position table's edge (doc 111 §1.35).
-    const walkSpan = deepTierWalkSpanYears(t);
-    // ONE sampler PER DIRECTION (measured by the sky gate's prefetch rows: −70 Myr, then +30 Myr, then −47 Myr):
-    // a single 'deep' key had the future landing REPLACE the past-built sampler with one on [0, +30 Myr] while the
-    // past direction's walked range still read 70 Myr, so the next past landing short of it read the future
-    // sampler and threw "outside the built range" — the landing handler died. The factory's one shared walk
-    // makes the two samplers' nodes bit-identical.
-    const dirKey = dir < 0 ? 'deepPast' : 'deepFuture';
-    if (walkSpan > _epsSeriesDeepRangeYr[dir]) {
-      _epsSeriesDeepRangeYr[dir] = walkSpan;
-      _epsSeriesSamplers.set(dirKey, _deepHistSeries().build(dir * walkSpan, 0, 5000));
-    }
-    return _epsSeriesSamplers.get(dirKey).at(t);
-  }
-  if (!_epsSeriesSamplers.has(key)) {
-    _epsSeriesSamplers.set(key, _deepHistSeries().build(span, -span, _hybridGridStep(span)));
-  }
-  return _epsSeriesSamplers.get(key).at(t);
-}
+// THE ONE-SOURCE MOVEMENT — the series-driven hybrid (the ONE evaluator: the
+// banked ζ series inside ±10 Myr, the α(H(t)) mode tail beyond; the deep mode
+// table until the series lands) on its per-tier grid samplers, with the
+// navigable-domain clamp and the direction walks — wired once in the model's
+// one-source slice (model/one-source-movement.js, on the same anchors, the
+// IAU p_A, the composed torque period, the GIA oblateness of date and the
+// spin bank the browser's own build injected); the browser READS the
+// instance (earth.oneSourceSampleAt — plan 75 C). The model is rebuilt at
+// every artifact landing (_tierUmbraModel = null), so the series, the spin
+// bank and the beat table re-seat its samplers there.
+/** The ONE evaluator's sample at a decimal year (the engine year):
+ *  {epsDeg, e, periOfDateDeg, …}. Both ε and e targets read THIS. */
+function _hybridSeriesSampleAt(year) { return _tierModelB().earth.oneSourceSampleAt(year); }
 function _epsHybridSeriesAt(year) { return _hybridSeriesSampleAt(year).epsDeg; }
 /** Is the one-source drive live (flag on + series loaded)? */
 function _hybridSpinActive() { return HYBRID_SPIN_REQUESTED && _zetaSeriesData !== null; }
@@ -15587,40 +15478,29 @@ function _sceneEpsTargetDeg(year) {
   // coupled integration on the ζ mode tail beyond it; before the series lands
   // the hybrid runs on the deep mode table, and the samplers are rebuilt when
   // it lands (the series-load handler).
-  const eps = _epsHybridSeriesAt(year);
-  if (!_hybridSpinActive()) return eps;
   // PLAN 31 A2 — the API's rule beyond the hybrid's domain (ONE home earth/scene-obliquity):
   // the hybrid carries no tidal evolution of its mean (23.2–23.4° at every age) where the cited
   // mean obliquity of date reads 11.9° at the history's end, so the drawn tilt there is the
   // CITED mean carrying the hybrid's own wobble about its beat mean (the band), handed over C¹
   // across the 10 Myr past the domain's edge. The Laplace-plane regime the Moon's orbit is
-  // drawn on reads the same cited mean (doc 111 §1.44).
-  const m = _tierModelB();
-  const w = sceneObliquityHandoverWeight(year, m.earth.obliquityHybridDomainYears);
-  if (w === 0) return eps;
-  return composeSceneObliquityDeg(eps, _epsHybridBeatMeanDeg(year), m.earth.meanObliquityCitedDeg(year), w);
+  // drawn on reads the same cited mean (doc 111 §1.44). The model's own composition
+  // (earth.sceneObliquityDeg — plan 75 C): the hybrid itself before the series lands (no domain,
+  // weight 0) and inside its domain.
+  return _tierModelB().earth.sceneObliquityDeg(year);
 }
 /** The hybrid's beat mean at a year (41 samples over one obliquity beat of date — the API's band
- *  instrument) — read from the lazy 1-Myr node table of ONE home earth/scene-obliquity on the
- *  browser's own sampler (a deep read at a new age seats on the nearest bank checkpoint and walks,
- *  20–30 ms per region: read per frame it cost 30 ms per new year), the twin of the package model's
- *  table (the epoch gate reads the two against each other). Pure in year. */
-let _hybridBeatTableM = null;
-function _hybridBeatTable() {
-  if (_hybridBeatTableM === null) {
-    _hybridBeatTableM = createHybridBeatTable({ epsDegAt: _epsHybridSeriesAt, beatYearsAtYear: (y) => _tierModelB().lunisolar.obliquityBeatYearsAtYear(y), nodesArtifact: _beatTableData ?? null });
-  }
-  return _hybridBeatTableM;
-}
-function _epsHybridBeatMeanDeg(year) { return _hybridBeatTable().atYear(year).meanDeg; }
+ *  instrument) — the model's lazy 1-Myr node table (ONE home earth/scene-obliquity; a deep read at a
+ *  new age seats on the nearest bank checkpoint and walks, 20–30 ms per region: read per frame it
+ *  cost 30 ms per new year). Pure in year. */
+function _epsHybridBeatMeanDeg(year) { return _tierModelB().earth.hybridBeatBandAt(year).meanDeg; }
 /** The scene's obliquity BAND at an age (Myr before J2000) for the Genesis Analysis chart (plan 31 A2):
  *  the hybrid sampled over one obliquity beat of date (41 samples, the API's band instrument) — its
  *  mean, min and max — shifted by the scene rule's weight onto the cited mean (the centre the drawn
- *  tilt carries beyond ±10 Myr); null before the series lands. Pure in the age; memoised on the last age. */
+ *  tilt carries beyond ±10 Myr): the model's composition (earth.sceneObliquityBandAt); null before
+ *  the series lands. Pure in the age. */
 function _sceneObliquityBandAtAge(tMa) {
   if (!_hybridSpinActive()) return null;
-  const year = 2000 - tMa * 1e6, m = _tierModelB();
-  return composeSceneObliquityBand(_hybridBeatTable().atYear(year), m.earth.meanObliquityCitedDeg(year), sceneObliquityHandoverWeight(year, m.earth.obliquityHybridDomainYears));
+  return _tierModelB().earth.sceneObliquityBandAt(2000 - tMa * 1e6);
 }
 /** The Earth frame's one-source sample at a year with the SCENE's ε in the hybrid's place (the
  *  rule above) — the sample itself inside the domain, the J2000 rest sample before the series
@@ -26795,23 +26675,9 @@ function _applySolarAberration(sunGeoVec, jd, moonGeoVec) {
   // with the twin.)
 }
 
-let _tierUmbraModel = null;
-/** The package tier model — built on the SHIPPED secular-series artifact once
- *  it has arrived (an artifact-less createModel() is a different
- *  hybrid — its certified Sun parts from the API's by 75″ at 0 AD and 377″ at
- *  −2500; the fetch resets the memo so the model is rebuilt on arrival). */
-function _tierModelB() {
-  if (_tierUmbraModel === null) {
-    // PLAN 24: seated on the checkpoint bank once it lands (the fetch resets this memo
-    // too) — otherwise the package model's own walk to −400 Myr is 8 M steps (~200 s)
-    // beside the scene factory's seated one (measured: the perf row read 220 s).
-    _tierUmbraModel = createModel(undefined, _planetSeriesData
-      ? { secularSeriesArtifact: _planetSeriesData, spinCheckpointsArtifact: _spinBankData ?? undefined, obliquityBeatTableArtifact: _beatTableData ?? undefined,
-          lunarCheckpointsArtifact: _lunarBankData ?? undefined }   // plan 25: its own lunar tables seat too
-      : undefined);
-  }
-  return _tierUmbraModel;
-}
+// (THE package tier model, _tierModelB() and its memo _tierUmbraModel, is declared beside the four
+// artifact holders it seats on — after the lunar bank's `let` — so every reader of the model's
+// instances that runs at module init finds the memo initialised; plan 75 C.)
 // PLAN 33 — the eclipse formula of date for the Planet Info › Moon rows: the next lunar and the next
 // solar eclipse, the recurrences and the statistics of date at the scene's instant, read from the
 // tier model's formula (ONE home @essrt/physics/eclipse/formula — the finders classify with the same
