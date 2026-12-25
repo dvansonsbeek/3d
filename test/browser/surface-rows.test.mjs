@@ -47,7 +47,7 @@ const PRED_KEYS = [
   'siderealYearSeconds', 'siderealYearDays', 'siderealYearLodDays',
   'anomalisticYearSeconds', 'anomalisticYearDays', 'anomalisticYearLodDays',
   'axialPrecession', 'perihelionPrecession', 'inclinationPrecession', 'eclipticPrecession',
-  'lunisolarMeanPeriod', 'lunisolarApsidalPeriod',
+  'lunisolarOfDatePeriod', 'lunisolarApsidalPeriod',
   'deltaTCorrectionSeconds', 'lengthofAU', 'longitudePerihelion', 'earthInvPlaneInclinationDynamic',
 ];
 

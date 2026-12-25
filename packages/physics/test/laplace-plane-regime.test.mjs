@@ -32,7 +32,9 @@ const DT0 = require(join(ROOT, 'tools/lib/deep-time.js'));
 // ESSRT_LAPLACE_PLANT=1 — the fail-proof: an equatorial factor planted at 60 R⊕ (R = 0.5 at 1.4 Ga,
 // where the Moon is at 53 R⊕ and the paleo referee reads the composed rate) must fail the referee row.
 const PLANT = process.env.ESSRT_LAPLACE_PLANT === '1';
-const DT = PLANT ? { ...DT0, meanLunarRegimeFactorAtAge: (/** @type {number} */ t) => (t === 1400 ? 0.5 : DT0.meanLunarRegimeFactorAtAge(t)) } : DT0;
+// The same plant puts the solve's J2000 tilt at 1.1× (the anchor-gap row below must fail on it too).
+const DT = PLANT ? { ...DT0, meanLunarRegimeFactorAtAge: (/** @type {number} */ t) => (t === 1400 ? 0.5 : DT0.meanLunarRegimeFactorAtAge(t)),
+  meanLaplaceTiltFromEclipticDegAtAge: (/** @type {number} */ t) => { const v = DT0.meanLaplaceTiltFromEclipticDegAtAge(t); return t === 0 && v !== null ? v * 1.1 : v; } } : DT0;
 
 /** @type {string[]} */
 const failures = [];
@@ -48,6 +50,14 @@ check('free inclination ≡ its J2000 constant', DT.meanLunarFreeInclinationDegA
 check('node period ≡ its J2000 anchor', DT.meanLunarNodePrecessionAtAge(0) === DT.MOON_NODAL_J2000_S, `${DT.meanLunarNodePrecessionAtAge(0)}`);
 check('perigee period ≡ its J2000 anchor', DT.meanLunarPerigeePrecessionAtAge(0) === DT.MOON_APSIDAL_J2000_S, `${DT.meanLunarPerigeePrecessionAtAge(0)}`);
 check('T_p at the certified anchor at J2000', Math.abs(DT.meanLunisolarPrecessionPeriodYearsAtAge(0) - DT.certifiedAxialPrecessionJ2000Years()) < 1e-9, `${DT.meanLunisolarPrecessionPeriodYearsAtAge(0)}`);
+// The solve's own J2000 tilt (8.30″) sits the RECORDED convention gap above Meeus's fitted 8.05″ anchor — the p_A
+// anchoring's geodesic + planetary share (§1.42, §1.43): every reader rides the SHAPE θ(t)/θ(0) on the anchor, so the
+// solve's absolute value cancels out of everything drawn and published and a drift here would otherwise go unseen.
+// Pinned as the convention it is (the ratio 0.9693, half a percent either way); closing the gap at its source — the
+// solve on the torque-only constant, the Horizons referee judging whether the anchor becomes the solve's own value —
+// is the recorded cascade rider (plan 75 §10 I). ESSRT_LAPLACE_PLANT=1 plants the J2000 tilt at 1.1× and must fail here.
+check('the solve\'s J2000 tilt sits the recorded 3 % convention gap above Meeus\'s 8.05″ anchor (§1.43)',
+  Math.abs(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0) - 0.9693) < 0.005, `${(DT.meanLaplaceTiltFromEclipticDegAtAge(0) * 3600).toFixed(4)}″, ratio ${(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0)).toFixed(5)}`);
 
 // ── the era ──
 const r10k = DT.meanLunarRegimeFactorAtAge(0.01), r10M = DT.meanLunarRegimeFactorAtAge(10);

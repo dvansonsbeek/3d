@@ -1872,10 +1872,12 @@ function _anomalisticYearJ2000Days() {
 function _apsidalPeriodYearsJ2000() {
   return _tierModelB().lunisolar.apsidalPeriodYearsAtYear(2000);   // the published apsidal period at J2000 (plan 75 I4)
 }
-/** The J2000 perihelion-of-date period T_peri = 1/(1/T_p + 1/T_aps), Julian
- *  years, on the law's apsidal line above and the certified p_A period.
- *  Search priors, the perihelion calendar and the diagnostics tables read it;
- *  the of-date value is the Predictions panel's Perihelion row. */
+/** The J2000 perihelion-of-date period T_peri = 1/(1/T_p + 1/T_aps), Julian years, on the published
+ *  apsidal period at 2000 and the CERTIFIED p_A period (25,771.5753 — the IAU input the chain anchors on).
+ *  A J2000 constant, not the of-date function read at 2000.0: lunisolar.periOfDatePeriodYearsAtYear(2000)
+ *  rides the movement's own beat at that instant (25,771.5765), 4.3e-8 higher — two named readings, both
+ *  25,771.6 (plan 75 §10 I). The perihelion-date search's first estimate reads this; the of-date value is
+ *  the Predictions panel's T_peri / T_p row. */
 function _periOfDatePeriodYearsJ2000() {
   return 1 / (1 / _certifiedAxialPrecessionJ2000Years() + 1 / _apsidalPeriodYearsJ2000());
 }
@@ -6633,10 +6635,10 @@ let predictions = {
   perihelionPrecession: 0,
   axialPrecession: 0,
   // The lunisolar clock rows, in periods and ratios:
-  // T_p(t) the mean lunisolar precession period, T_aps(t) the apsidal
-  // period, and the live ratios T_aps/T_p and T_peri/T_p (the owner's
+  // T_p(t) the published lunisolar precession period of date, T_aps(t) the
+  // apsidal period, and the live ratios T_aps/T_p and T_peri/T_p (the owner's
   // by-hand wander, on the panel; no unit, no integer).
-  lunisolarMeanPeriod: 0,
+  lunisolarOfDatePeriod: 0,   // T_p(t), the PUBLISHED of-date period (lunisolar.ofDatePeriodYearsAtYear) — not the composed mean (meanPeriodYearsAtYear), 3 % apart at −25000
   lunisolarApsidalPeriod: 0,
   lunisolarApsidalPerPrecession: 0,
   lunisolarPeriOfDatePerPrecession: 0,
@@ -22743,7 +22745,7 @@ function setupGUI() {
 
   // The lunisolar clock as a first-class panel surface.
   const lunisolarFolder = astroFolder.addFolder({ title: 'Lunisolar Clock', expanded: false });
-  addTooltip(lunisolarFolder.addBinding(predictions, 'lunisolarMeanPeriod', {
+  addTooltip(lunisolarFolder.addBinding(predictions, 'lunisolarOfDatePeriod', {
     label: 'T_p (yrs)', readonly: true, format: fmt2
   }), 'The lunisolar precession period of date, T_p(t) — the clock the ratios below are read against. Inside ±2 Myr it is the published of-date period (the Axial (yrs) row: 25,771.4 yr at J2000, IAU 25,771.6); beyond, the composed torque rate’s period [ω/ω₀]·p₀·[f_S + (1 − f_S)(a₀/a_M)³] on the same J2000 anchor: Earth’s spin from the tidal chain carrying both torques, the lunar torque growing as the Moon was closer — the model’s deep-time spin clock (falsification leg 1; matched by the Precambrian precession constants at 1.4 and 2.46 Ga).');
   addTooltip(lunisolarFolder.addBinding(predictions, 'lunisolarApsidalPeriod', {
@@ -35879,7 +35881,7 @@ function updatePredictions() {
     const L = _tierModelB().lunisolar;
     const _Tp = L.ofDatePeriodYearsAtYear(engineYear);
     if (_Tp !== null && Number.isFinite(_Tp)) {
-      predictions.lunisolarMeanPeriod = _Tp;
+      predictions.lunisolarOfDatePeriod = _Tp;
       // the apsidal period and its ratios are published inside the window only (null beyond) and read only once the
       // series has loaded — a model built BEFORE the artifact arrives carries the ζ-mode tail as the movement (the
       // plan-06 R1 trap — measured as every planet 100–240″ off at −1000 and the deep Moon 1000″ off in the cross-engine gate)
