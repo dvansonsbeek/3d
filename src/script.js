@@ -15485,43 +15485,17 @@ function _sceneEccTargetAt(year) {
 // offset is GONE, derived not fitted. The remaining residual is the
 // ζ-skeleton node wander (4.3° rms; arg ζ swings fast near inclination
 // minima), zero-mean element class.
+// The ONE published i_inv / Ω_inv — the model's (model/inv-plane-elements.js: the engine Earth orbit
+// normal of date — the one-source sample — against the artifact's invariable plane, the node in the
+// S&S longitude origin through the derived conversion; plan 75 E1b: the browser READS the pair). The
+// era chain's inclInvPlaneDeg that once sat here is the 8-mode ζ SKELETON: its ~0.204° rms gap vs
+// La2010 is OUR compression, not physics — the engine series matches La2010 at rms 0.003° over
+// −500 kyr. `year` is the SCENE calendar year; the model samples at the engine year (R9).
 function inclInvPlaneModel(year) {
-  // D4 review: the ONE-SOURCE i_inv — the engine Earth orbit normal (series
-  // ζ inside ±10 Myr, mode tail beyond, via _chainEarthEngineOrbitNormalJ2000)
-  // against the artifact's invariable plane. The era chain's inclInvPlaneDeg
-  // that used to sit here is the 8-mode ζ SKELETON: its ~0.204° rms gap vs
-  // La2010 is OUR compression, not physics — the engine series matches
-  // La2010 at rms 0.003° over −500 kyr (the banked headline finding this
-  // chart now actually shows).
-  const D2R = DEG2RAD;
-  const ip = CHAIN_ARTIFACT.invariablePlane;
-  const si = Math.sin(ip.inclEclipticDeg * D2R), ci = Math.cos(ip.inclEclipticDeg * D2R);
-  const nInv = [si * Math.sin(ip.ascNodeEclipticDeg * D2R), -si * Math.cos(ip.ascNodeEclipticDeg * D2R), ci];
-  const nE = _chainEarthEngineOrbitNormalJ2000(_engineYearOfSceneYear(year));   // R9: `year` is the SCENE calendar year; the series samples at the engine year
-  const d = nE[0] * nInv[0] + nE[1] * nInv[1] + nE[2] * nInv[2];
-  return Math.acos(Math.min(1, Math.max(-1, d))) / D2R;
+  return _tierModelB().earth.inclinationDeg(_engineYearOfSceneYear(year));
 }
 function ascNodeInvPlaneModel(year) {
-  // D4 review: the ONE-SOURCE node — the engine Earth normal's ascending
-  // node on the invariable plane, in the chain's S-frame convention
-  // (measured: the S-frame zero sits at −Ω_ip along the plane, so
-  // S-frame Ω = vector angle from the plane's ecliptic node + Ω_ip;
-  // matches the era chain at J2000 to 0.007°), then the same S&S origin
-  // conversion the chain path used. Replaces the 8-mode skeleton line
-  // (same reasoning as inclInvPlaneModel above).
-  const D2R = DEG2RAD;
-  const ip = CHAIN_ARTIFACT.invariablePlane;
-  const si = Math.sin(ip.inclEclipticDeg * D2R), ci = Math.cos(ip.inclEclipticDeg * D2R);
-  const nInv = [si * Math.sin(ip.ascNodeEclipticDeg * D2R), -si * Math.cos(ip.ascNodeEclipticDeg * D2R), ci];
-  const xIp = [Math.cos(ip.ascNodeEclipticDeg * D2R), Math.sin(ip.ascNodeEclipticDeg * D2R), 0];
-  const yIp = [nInv[1] * xIp[2] - nInv[2] * xIp[1], nInv[2] * xIp[0] - nInv[0] * xIp[2], nInv[0] * xIp[1] - nInv[1] * xIp[0]];
-  const nE = _chainEarthEngineOrbitNormalJ2000(_engineYearOfSceneYear(year));   // R9: scene calendar year in, engine year to the series
-  let N = [nInv[1] * nE[2] - nInv[2] * nE[1], nInv[2] * nE[0] - nInv[0] * nE[2], nInv[0] * nE[1] - nInv[1] * nE[0]];
-  const L = Math.hypot(N[0], N[1], N[2]);
-  N = [N[0] / L, N[1] / L, N[2] / L];
-  const sFrameDeg = ((Math.atan2(N[0] * yIp[0] + N[1] * yIp[1] + N[2] * yIp[2],
-    N[0] * xIp[0] + N[1] * xIp[1] + N[2] * xIp[2]) / D2R + ip.ascNodeEclipticDeg) % 360 + 360) % 360;
-  return convertNodeSFrameToEquatorOriginDeg(sFrameDeg, _chainNodeOriginSSDeg());
+  return _tierModelB().earth.ascendingNodeDeg(_engineYearOfSceneYear(year));
 }
 
 // ── Earth-clock day and year lines: ONE home for the Solar Day, the
