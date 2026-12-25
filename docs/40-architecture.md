@@ -57,8 +57,9 @@ placement paths share it (doc 41 lede, Parts 5, 7, 9):
 
 The world frame is the J2000 ecliptic (`computeSceneWorldFrameJ2000`,
 doc 41 Part 2); the Earth sits at the origin. The Node twin of the scene graph
-is `tools/lib/scene-graph.js`, and `test/cross-engine.test.mjs` holds the two
-to the same placements.
+is `tools/lib/scene-graph.js`; both it and the browser read the ONE model
+instance for every quantity of date, and `test/cross-engine.test.mjs` holds
+the two PLACEMENTS of that one model to each other.
 
 ---
 
@@ -95,10 +96,21 @@ data/*.json ─────────┤  (the fit artifacts, the N-body artif
 - **One one-way import from `@essrt/reference`** — the standard-model ghost
   bodies and the published curves, comparison only; nothing in the model
   chain depends on it (`npm run check:boundaries` pins the direction).
-- **No formula lives in the browser.** The deep-time chain is ONE
-  `createDeepTimeChain` instance (`_dtc()`), the browser's `mean*AtAge`
-  family its delegates; the layer gates and the browser epoch-consistency gate
-  pin the twins. A quantity's home is found by its slice's filename under
+- **No formula lives in the browser.** The browser builds the package model
+  ONCE per artifact landing (`_tierModelB()`, its memo and the four artifact
+  holders declared at the top of the file, before every reader) and READS its
+  published instances (plan 75): the deep-time chain is the model's
+  `deepTimeChain` (`_dtc()` a one-line read, the browser's `mean*AtAge` family
+  its delegates), the lunar theory `moon.*`, the one-source movement and the
+  year lengths `earth.*` / `yearLengths`, the deep calendar `time.*`, the
+  Earth's inv-plane pair `earth.inclinationDeg` / `ascendingNodeDeg`. What
+  stays the browser's own: the Three.js geometry and placement, the UI, the
+  fetch lifecycle, the early-recession scenario and the charts' no-handover
+  series variant (both constructions over public factories, named as such),
+  and the planets' element override until the surface publishes the whole
+  element set (plan 75 §10 E2). The layer gates, the browser goldens, the
+  surface rows and the twins probe (`test/browser/model-twins-probe.mjs`)
+  hold the reads. A quantity's home is found by its slice's filename under
   `src/model/` or `packages/physics/src/`.
 - **The Node tools read the package through ONE adapter layer**, `tools/lib/`
   (plan 74): every module there either binds `@essrt/physics` to the Node

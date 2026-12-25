@@ -209,6 +209,13 @@ const PAIRS = [
     model: '((y) => ({ inclInv: M.earth.inclinationDeg(y) }))(M.time.sceneYearFromJDUT(a[0]))',
     clock: 'JD UT → the scene jump\'s position → the scene engine year (_engineYearOfSceneYear of o.currentYear) on the browser side; time.sceneYearFromJDUT of the same JD on the model side — the position table\'s round trip is the only construction between them',
     note: 'the node (ascNodeInvPlaneModel) has no numeric hook — the panel row renders it to 4 decimals; the same ops ride the same normal' },
+  // ── the anchor step (plan 75 §10 G → H): the Predictions panel's ΔT and solar day after a scene jump against the
+  //    model's year-keyed reads at the same instant's engine year — the browser's age is (2000.5 − engineYear)/1e6,
+  //    the model's yearToTMa is (2000 − year)/1e6: a half year of age, SECONDS of ΔT (cumulative), nothing on the day
+  { group: 'anchor', name: 'predictionsAnchor', args: [J2000, 2415020.5, 2460409.262836, 1721057.5, J2000 - 4000 * 365.25, J2000 - 25000 * 365.25, J2000 - 1e6 * 365.25].map((jd) => [jd]),
+    browser: '(() => { T.jumpJD(a[0]); const p = T.predictionsProbe(["deltaTCorrectionSeconds", "lodReal"]); return { deltaT: p.deltaTCorrectionSeconds, lodReal: p.lodReal }; })()',
+    model: '((y) => ({ deltaT: M.epoch.deltaTSecondsAtYear(y), lodReal: M.epoch.lodRealSecondsAtYear(y) }))(M.time.sceneYearFromJDUT(a[0]))',
+    clock: 'JD UT → the scene jump → the panel\'s engine year on the browser side; time.sceneYearFromJDUT of the same JD on the model side; ΔT absolute (deltaTStart included on both), the solar day of date in SI s' },
   { group: 'planets', name: 'planetEccAtJD', args: PLANET_JDS.map((jd) => [jd]),
     browser: '(p => ({ mercury: p.planets.mercury.e, venus: p.planets.venus.e, mars: p.planets.mars.e, jupiter: p.planets.jupiter.e }))(T.hybridSpinProbe(a[0]))',
     model: '(y => ({ mercury: M.planets.eccentricity("mercury", y), venus: M.planets.eccentricity("venus", y), mars: M.planets.eccentricity("mars", y), jupiter: M.planets.eccentricity("jupiter", y) }))(M.time.sceneYearFromJDUT(a[0]))',

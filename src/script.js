@@ -1850,8 +1850,8 @@ function dLodDtDecompositionAtAge(t_Ma) {
 // THE J2000 precession anchor p₀ — the model's ONE J2000 axial-precession
 // reading — is the IAU 2006 general precession in longitude (astro-reference
 // earthOrbital.generalPrecessionJ2000_arcsecPerYr), as the period
-// 1,296,000/p_A = 25,771.575 Julian years; twin of the chain's
-// certifiedAxialPrecessionJ2000Years.
+// 1,296,000/p_A = 25,771.575 Julian years; the chain's export
+// certifiedAxialPrecessionJ2000Years, read.
 function _certifiedAxialPrecessionJ2000Years() {
   return _dtc().certifiedAxialPrecessionJ2000Years();   // the ONE home: the deep-time chain's export (1,296,000 / p_A)
 }
@@ -1886,11 +1886,10 @@ function _axialPrecessionPeriodYearsAtAge(t_Ma) {
 }
 
 function h5Correction(year) {
-  // ONE home in the shared factory — the divisor is the nodal period
-  // 1,296,000/|s₃| (orbital, constant at every epoch). The identifier keeps its
-  // historical name.
-  const t_Ma = (J2000_CALENDAR_YEAR - year) / 1e6;
-  return _deepLod().eclipticLodCorrectionSecondsAtAge(t_Ma) ?? 0;
+  // The chain's own scene-anchored reader (ONE home deltat/deep-time-chain; the divisor is the
+  // nodal period 1,296,000/|s₃|, orbital, constant at every epoch; the age from the chain's J2000
+  // anchor — plan 75 G1). The identifier keeps its historical name.
+  return _dtc().h5Correction(year);
 }
 
 /** Pure epoch-aware sidereal-year seconds: Layer-0 (Driver-2 aware, ≡ the IAU
@@ -1904,17 +1903,16 @@ function _siderealYearSecondsPure(year) {
 
 /** Layer-4 solar day (LOD_real) in seconds at `year` — THE one composite:
  *  epoch-aware kinematic + the ecliptic missing-motion term + calibrated ΔT cycle
- *  stack incl. Core-mantle swing (dtCycleLodCorrectionSum). Engine twin
- *  (bit-exact): tools/lib/deep-time.js computeLodRealSecondsAtEpoch. */
+ *  stack incl. Core-mantle swing — the chain's own export, read (plan 75 G1). */
 function computeLodRealSecondsAtEpoch(year) {
-  return _lodKinematicSecondsOfDate(year) + h5Correction(year) + dtCycleLodCorrectionSum(year);
+  return _dtc().computeLodRealSecondsAtEpoch(year);
 }
 
 /** The kinematic day of date, SI seconds: the Layer-0 tidal mean LOD — exactly
- *  ω₀ (the SI day) at J2000; the J2000 day past the
- *  tidal-lock asymptote. Engine twin: the chain's computeLodKinematicSecondsAtEpoch. */
+ *  ω₀ (the SI day) at J2000; the J2000 day past the tidal-lock asymptote — the
+ *  chain's own export, read (plan 75 G1). */
 function _lodKinematicSecondsOfDate(year) {
-  return _L0get().lodSeconds(year) ?? _EPOCH_SEEDS_J2000.meanlengthofday;
+  return _dtc().computeLodKinematicSecondsAtEpoch(year);
 }
 
 // ───── Driver 2 — AU and year_s ─────
@@ -35794,8 +35792,8 @@ function updatePredictions() {
   // Tweakpane display: LOD_real = o.lodKinematic + the ecliptic-precession missing-motion term (nodal period) + DT cyclic sum incl. swing (Layer 4).
   // At J2000: raw kinematic + ecliptic term + the shipped cycle sum (the fit's
   // usno_anchor.shipped_sum_lod_at_j2000_s, swing included) closes on the fit's
-  // USNO target (usno_target_lod_s; doc 99 § "The two J2000 day bases"; engine
-  // twin computeLodRealSecondsAtEpoch in tools/lib/deep-time.js).
+  // USNO target (usno_target_lod_s; doc 99 § "The two J2000 day bases"; the
+  // chain's computeLodRealSecondsAtEpoch, read).
   // Layer 3 is the same sum with the
   // swing left out — see `solarDayLayer3` below, which subtracts it back off.
   //
@@ -36131,7 +36129,8 @@ function updatePredictions() {
 // ── The year lengths of date in DAYS of the epoch ────────────────────────
 // The published SI year lengths of date (the one-family laws once the series
 // has landed; the tidal-chain means before) over the kinematic day of date.
-// Engine twins: tools/lib deep-time.js *YearDaysOfDate.
+// The published family (model/published-periods.js, the API's reading) is the model's; this
+// is the browser's composition at its own age anchor — the anchor step of plan 75 §10 G (4).
 function tropicalYearDaysOfDate(year) {
   const s = _hybridSpinActive() && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS
     ? _yearLengthsM().tropicalYearSecondsAtYear(year)
