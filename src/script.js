@@ -13,7 +13,7 @@ import { createMoonOriginChapter, ORIGIN_CHAPTER_PHASES, ORIGIN_CHAPTER } from '
 //
 // Generated at build time, not fetched at runtime — the model parameters are
 // read at module scope below, and Phase 15 requires offline === hosted.
-import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, engineYearFromJdTT, DEEP_MODES_ARTIFACT, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, planetOrbitChain as _POC, deltaTEspenakMeeusCanonSeconds, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
+import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, engineYearFromJdTT, DEEP_MODES_ARTIFACT, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, deltaTEspenakMeeusCanonSeconds, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
   // the one-home helpers (time/calendar, math/angles, earth/mass-chain, constants/units)
   calendarToJD, jdToCalendar, jdToDecimalYear, dayFractionToHMS,
   DEG2RAD, RAD2DEG, wrap360, wrap180,
@@ -1650,14 +1650,14 @@ function _lunarPlaneScalesAtAge() { return _tierModelB().moon.planeScalesAtAge; 
  *  shape (ONE home moon/plane-of-date: the plane the rendered Moon's latitude rides; 8.05″ today,
  *  11.8° at the cited history's end); the anchor alone outside the history. */
 function _moonPlaneTiltDegAtJD(jdUT) {
-  const ps = _lunarPlaneScalesAtAge()((2000 - _engineYearTT(jdUT)) / 1e6);
+  const ps = _lunarPlaneScalesAtAge()(_tierModelB().epoch.yearToTMa(_engineYearTT(jdUT)));
   return LUNAR_PLANE_TILT_ANCHOR_DEG * (ps ? ps.tiltShape : 1);
 }
 /** The Moon's free inclination to its Laplace plane of date, degrees — the chain's derived history on
  *  the cited distance (sin i_L ∝ a^{−1/2}; 5.16° today, 16° at the edge); the J2000 registry constant
  *  outside the history. */
 function _moonFreeInclinationDegAtJD(jdUT) {
-  return _dtc().meanLunarFreeInclinationDegAtAge((2000 - _engineYearTT(jdUT)) / 1e6) ?? moonEclipticInclinationJ2000;
+  return _dtc().meanLunarFreeInclinationDegAtAge(_tierModelB().epoch.yearToTMa(_engineYearTT(jdUT))) ?? moonEclipticInclinationJ2000;
 }
 /** PLAN 31 B — the Moon's AXIAL TILT of date: the Cassini state on the chain's regime readers (ONE home
  *  moon/cassini-state) — the model's instance (moon.axialTilt, wired once in model/lunar-theory.js; plan 75 B;
@@ -1683,7 +1683,7 @@ function _earlyRecession() {
  *  the state solve is ~1 ms); null outside the histories. */
 let _moonTiltMemo = { key: NaN, value: null };
 function _moonAxialTiltOfDate(jdUT) {
-  const tMa = (2000 - _engineYearTT(jdUT)) / 1e6;
+  const tMa = _tierModelB().epoch.yearToTMa(_engineYearTT(jdUT));
   const key = Math.round(tMa * 1e4);
   if (key === _moonTiltMemo.key) return _moonTiltMemo.value;
   // evaluated AT the grain's age (key / 1e4), so the value is a pure function of the grain — the epoch gate's Node
@@ -1720,8 +1720,9 @@ function _moonEclipticInclinationOfDateDegAtJD(jdUT) {
 const C_SI_M_PER_S         = speedOfLight * 1000;   // km/s → m/s (exact IAU c)
 const dM_dt_radiation_kg_s = L_SUN_W / (C_SI_M_PER_S * C_SI_M_PER_S);  // ≈ 4.26 × 10⁹
 const dM_dt_total_kg_s     = dM_dt_radiation_kg_s + SOLAR_WIND_KG_PER_S;  // ≈ 5.86 × 10⁹
-const SOLAR_MASS_LOSS_FRAC_PER_YR =
-      dM_dt_total_kg_s * meansiderealyearlengthinSeconds / M_SUN;     // ≈ 9.30 × 10⁻¹⁴ /yr
+// The chain's derived constant (layer0/derive-params.js: the radiative + wind mass-loss rate over the J2000
+// sidereal year and the Sun's mass), read — ≡ the former module-init construction exactly (plan 75 I4). ≈ 9.30 × 10⁻¹⁴ /yr
+const SOLAR_MASS_LOSS_FRAC_PER_YR = _dtc().EPOCH_PARAMS.solarMassLossFracPerYear;
 
 // ───── LOD anchor: the J2000 day — the IAU sidereal year in seconds over the
 // IAU sidereal year in days = the SI day ─────
@@ -1869,7 +1870,7 @@ function _anomalisticYearJ2000Days() {
  *  years — the one-family's apsidal line of date at 2000, 111,634 yr. Lazy, as
  *  above. */
 function _apsidalPeriodYearsJ2000() {
-  return _yearLengthsM().inclinationPrecessionYearsAtYear(2000);
+  return _tierModelB().lunisolar.apsidalPeriodYearsAtYear(2000);   // the published apsidal period at J2000 (plan 75 I4)
 }
 /** The J2000 perihelion-of-date period T_peri = 1/(1/T_p + 1/T_aps), Julian
  *  years, on the law's apsidal line above and the certified p_A period.
@@ -1920,7 +1921,7 @@ function _lodKinematicSecondsOfDate(year) {
 /** Earth semi-major axis in km at given epoch (adiabatic a × M = const);
  *  the linear mass-loss law lives in @essrt/physics. */
 function meanAuAtAge(t_Ma) {
-  return _POC.massLossScaledLinearAtAge(t_Ma, AU_J2000_KM, SOLAR_MASS_LOSS_FRAC_PER_YR);
+  return _dtc().meanAuAtAge(t_Ma);   // the chain's export (plan 75 I4; ≡ the former call on the browser's constants, 12/12 EXACT)
 }
 
 /** Sidereal year in seconds (Kepler, dT/T = −2 dM/M). */
@@ -2510,7 +2511,7 @@ function meanNodalMonthAtAge(t_Ma) { return _moonChain().nodalMonthSecondsAtAge(
 /** Planet orbital period in seconds at given age (Kepler with mass loss). */
 function meanPlanetOrbitalPeriodAtAge(t_Ma, T_p_J2000_s) {
   // Driver 2 (Kepler under mass loss) lives in @essrt/physics.
-  return _POC.driver2PeriodSecondsAtAge(t_Ma, T_p_J2000_s, SOLAR_MASS_LOSS_FRAC_PER_YR);
+  return _dtc().meanPlanetOrbitalPeriodAtAge(t_Ma, T_p_J2000_s);   // the chain's export (plan 75 I4)
 }
 
 
@@ -2691,7 +2692,7 @@ function domainStatusAt(pos) {
       hover: 'The simulator cannot go further forward: its precomputed tables end 1,000 million years after today, the range of the charts. The Moon\'s recession is held at today\'s measured rate. Beyond ±500 Myr the results are reproducible, not converged.',
     };
   }
-  const tMa = (2000 - _engineYearTT(jdFromPos(pos))) / 1e6;
+  const tMa = _tierModelB().epoch.yearToTMa(_engineYearTT(jdFromPos(pos)));
   if (Math.abs(tMa) <= DOMAIN_CERTIFIED_MYR) return certified;
   const tier = (earth && earth._earthTierAtAge) ? earth._earthTierAtAge(tMa) : null;
   const surface = tier ? (tier.kind === 'cited' ? 'a published reconstruction (Scotese 2016)' : 'a generated illustration, continents not modelled') : 'not yet loaded';
@@ -14153,7 +14154,7 @@ function lcrComputeSeries(rangeKey) {
 
   const DYR_BOND = 50;
   for (let year = xLo; year <= xHi; year += step) {
-    const t_Ma = (2000 - year) / 1e6;
+    const t_Ma = _tierModelB().epoch.yearToTMa(year);
     const d = dLodDtDecompositionAtAge(t_Ma);
     xs.push(year);
     tidal.push(d.tidal);
@@ -15345,30 +15346,26 @@ function _oscWobbleAt(year) {
 // anchor, doc 111 §1.53).
 function _yearLengthsM() { return _tierModelB().yearLengths; }
 function _siderealYearOneSourceSeconds(year) {
-  return _yearLengthsM().siderealYearSecondsAtYear(year);
+  return _tierModelB().epoch.siderealYearSecondsAtYear(year);   // the published sidereal year of date (plan 75 I2)
 }
-// THE PUBLISHED year seconds of date by type — the package's window rule
-// (`publishedTropicalYearSecondsAtYear`, model/published-periods.js): inside
-// ±ONE_FAMILY_WINDOW_YEARS of J2000 the one-source family (MEAN the tropical
-// year, ANOM the anomalistic, VE/SS/AE/WS a cardinal year); beyond it the deep
-// chain's tropical year for MEAN and NaN for the rest — the apsidal line and
-// the cardinal structure are not resolved there. Measured before the switch
-// (plan 30 §0a, doc 111 §1.38): the one-source route read 384.6 SI days and a
-// −19.6-yr precession beat at the genesis where the law says 328.2 and 8.92 —
-// the sampler aliases where T_p is a few years. NaN before the series has loaded.
+// THE PUBLISHED year seconds of date by type. MEAN is the model's published
+// tropical year of date (`epoch.tropicalYearSecondsAtYear` — the window rule of
+// model/published-periods.js: the one-source family inside ±2 Myr, the deep
+// chain's tropical year beyond; plan 75 I2). ANOM and the cardinal years
+// VE/SS/AE/WS are the one-source family inside ±ONE_FAMILY_WINDOW_YEARS and
+// NaN beyond — the apsidal line and the cardinal structure are not resolved
+// there, and the model publishes them without a window. Measured before the
+// switch (plan 30 §0a, doc 111 §1.38): the one-source route read 384.6 SI days
+// and a −19.6-yr precession beat at the genesis where the law says 328.2 and
+// 8.92 — the sampler aliases where T_p is a few years. NaN before the series
+// has loaded.
 function _cardinalYearSeconds(year, type) {
   if (!_hybridSpinActive()) return NaN;   // one-source display; NaN only before the series has loaded (D5: no opt-out)
-  if (Math.abs(year - 2000) > ONE_FAMILY_WINDOW_YEARS) {
-    // the age on the package's convention (yearToTMa: Myr before J2000.0), the axis the
-    // lunisolar law beside this row reads — NOT the scene's epoch anchor startmodelYear
-    // 2000.5 (plan 30 item H: the tropical year moves 2.3 s per year of epoch at the
-    // genesis, so the half-year read 1.2 s against the published value in the gate)
-    return type === 'MEAN' ? meanTropicalYearSecondsAtAge((2000 - year) / 1e6) : NaN;
-  }
+  if (type === 'MEAN') return _tierModelB().epoch.tropicalYearSecondsAtYear(year);
+  if (Math.abs(year - 2000) > ONE_FAMILY_WINDOW_YEARS) return NaN;
   const yl = _yearLengthsM();
-  return type === 'MEAN' ? yl.tropicalYearSecondsAtYear(year)
-    : type === 'ANOM' ? yl.anomalisticYearSecondsAtYear(year)
-      : yl.cardinal.yearLengthSeconds(year, type);
+  return type === 'ANOM' ? yl.anomalisticYearSecondsAtYear(year)
+    : yl.cardinal.yearLengthSeconds(year, type);
 }
 // Display form: minutes past 365 d 5 h (the Bromberg axis — the four-curve
 // spread of ±2 min is illegible in day units).
@@ -15524,10 +15521,12 @@ function _vfpSolarDayLongTermMeanSeconds(year) {
  *  when the one-source movement is opted out. */
 const _vfpTropicalYearDaysOfDate = (() => {
   return (year) => {
-    if (_hybridSpinActive()) return _yearLengthsM().tropicalYearSecondsAtYear(year) / SECONDS_PER_DAY;
+    // the model's published tropical year of date (epoch.tropicalYearSecondsAtYear — the one-source
+    // family inside ±2 Myr, the published seam to the composed law beyond, §1.38; plan 75 I3)
+    if (_hybridSpinActive()) return _tierModelB().epoch.tropicalYearSecondsAtYear(year) / SECONDS_PER_DAY;
     // The composed lunisolar precession period of date T_p(t) — the same
     // scaling the hybrid precesses on.
-    const tMa = (2000 - year) / 1e6;
+    const tMa = _tierModelB().epoch.yearToTMa(year);
     return meanSiderealYearSecondsAtAge(tMa) / SECONDS_PER_DAY
       * (1 - 1 / _axialPrecessionPeriodYearsAtAge(tMa));
   };
@@ -15552,7 +15551,7 @@ function _vfpStellarDaySecondsOfDate(year) {
   const sid = _vfpSiderealDaySecondsOfDate(year);
   if (sid === null) return null;
   const Y = _vfpTropicalYearDaysOfDate(year);
-  const Tp = _axialPrecessionPeriodYearsAtAge((2000 - year) / 1e6);
+  const Tp = _tierModelB().lunisolar.meanPeriodYearsAtYear(year);   // the composed lunisolar period of date, the model's read (plan 75 I4)
   // the RA projection rides the PUBLISHED movement's ε (the hybrid — the package's stellar day is
   // its twin), never the drawn-scene rule of plan 31 A2 (1.9e-8 s apart at the edge, a twin split)
   return sid * (1 + stellarDayRaProjection(_epsHybridSeriesAt(year)) / (Tp * (Y + 1)));
@@ -16023,7 +16022,7 @@ const VFP_CATEGORIES = [
         return (year) => {
           if (_hybridSpinActive()) return _yearLengthsM().axialPrecessionYearsAtYear(year);
           // before the series lands, the composed lunisolar clock
-          return _axialPrecessionPeriodYearsAtAge((2000 - year) / 1e6);
+          return _tierModelB().lunisolar.meanPeriodYearsAtYear(year);
         };
       })() },
     references: [
@@ -25303,7 +25302,7 @@ async function runYearAnalysisExport(years) {
     const siderealDayRow = (solarYearDaysRow * lodRealRow) / (solarYearDaysRow + 1);
     // CURRENT family: siderealDayRow is built from this row's own real LOD,
     // so the projection must use this row's own obliquity, not OBLIQUITY_MEAN.
-    const stellarDayRow = (siderealDayRow / _axialPrecessionPeriodYearsAtAge((2000 - year) / 1e6)) / (solarYearDaysRow + 1)
+    const stellarDayRow = (siderealDayRow / _tierModelB().lunisolar.meanPeriodYearsAtYear(year)) / (solarYearDaysRow + 1)
       * stellarDayRaProjection(_sceneEpsTargetDeg(year)) + siderealDayRow;   // the published ε (hybrid)
     // Feed section 1a — accumulated HERE, inside the per-year epoch, so the
     // Summary means are the means of these exact columns.
@@ -28786,7 +28785,7 @@ const planetStats = {
        hover : [`The Moon's MEAN orbit plane against the ecliptic of date at the node of date — the free inclination i_L to the Laplace plane composed with that plane's tilt θ from the ecliptic: cos i = cos i_L cos θ + sin i_L sin θ cos Ω, swinging between |i_L − θ| and i_L + θ over the 18.6-yr node cycle (5.1551–5.1595° today — the ±8″ Meeus's latitude series carries as its "flattening of the Earth" term; 4.5–28.1° at the genesis edge). The J2000 mean ${moonEclipticInclinationJ2000}° is the DYNAMICAL h-vector mean (osculating range ~4.98°–5.30°; the Brown/ELP constant 5.1453964° is the sinF normalization). The rendered Moon's latitude rides this plane — the drawn ring, the node markers and the placed Moon share it (plan 31 A2).`]},
       {label : () => `Free inclination to the Laplace plane (i_L)`,
        value : [ { v: () => _moonFreeInclinationDegAtJD(o.julianDay), dec:6, sep:',' },{ small: 'degrees (°)' }],
-       hover : () => { const b = _dtc().meanLunarFreeInclinationBandDegAtAge((2000 - _engineYearTT(o.julianDay)) / 1e6); return [`The lunar orbit's inclination to its own precession plane — the invariant the node cycle conserves (${moonEclipticInclinationJ2000}° today, the J2000 mean). DERIVED on the cited distance history: the secular tidal torque along the precession pole gives sin i_L ∝ a^(−1/2) (κ = 1/2, the torque model the Laplace-plane regime rests on; the κ = 1/4 twin is the band${b === null ? '' : `: ${b.toFixed(4)}° here`}) — 5.4–5.6° at 2.46 Ga, 9.1–16.2° at the genesis edge. The Moon's own tides are a stated omission; the lunar inclination problem is named open (doc 111 §1.42).`]; }},
+       hover : () => { const b = _dtc().meanLunarFreeInclinationBandDegAtAge(_tierModelB().epoch.yearToTMa(_engineYearTT(o.julianDay))); return [`The lunar orbit's inclination to its own precession plane — the invariant the node cycle conserves (${moonEclipticInclinationJ2000}° today, the J2000 mean). DERIVED on the cited distance history: the secular tidal torque along the precession pole gives sin i_L ∝ a^(−1/2) (κ = 1/2, the torque model the Laplace-plane regime rests on; the κ = 1/4 twin is the band${b === null ? '' : `: ${b.toFixed(4)}° here`}) — 5.4–5.6° at 2.46 Ga, 9.1–16.2° at the genesis edge. The Moon's own tides are a stated omission; the lunar inclination problem is named open (doc 111 §1.42).`]; }},
       {label : () => `Laplace plane tilt from the ecliptic (θ)`,
        value : [ { v: () => _moonPlaneTiltDegAtJD(o.julianDay), dec:6, sep:',' },{ small: 'degrees (°)' }],
        hover : [`The tilt of the Moon's mean orbit plane from the ecliptic of date, about the equinox line: the Laplace plane lies between the ecliptic (far from Earth) and Earth's equator (inside the Laplace radius, 8.4 R⊕ today, 15 R⊕ at the genesis edge). Meeus's −2235 µ° sin L′ latitude term IS this tilt at J2000 (8.05″; the model's coupled spin–orbit solve reads 8.30″ with nothing fitted), scaled by the solve's shape θ(t)/θ(0): 0.01° at 2.46 Ga, 2.0° at 4.40 Ga, 11.8° at the edge. The lunar latitude series evaluates in the Laplace frame and composes into the ecliptic by this rotation (ONE home moon/plane-of-date; doc 111 §1.43).`]},
@@ -35870,42 +35869,24 @@ function updatePredictions() {
   // `epoch.axialPrecessionYearsAtYear` read (plan 30 item A: the beat of the
   // deep chain's two years reproduces it only to four digits).
   predictions.axialPrecession = !_hybridSpinActive() ? o.axialPrecession
-    : Math.abs(engineYear - 2000) <= ONE_FAMILY_WINDOW_YEARS
-      ? predictions.siderealYearSeconds * predictions.solarYearSeconds / ((predictions.siderealYearSeconds - predictions.solarYearSeconds) * DAYS_PER_JULIAN_YEAR * SECONDS_PER_DAY)
-      : _axialPrecessionPeriodYearsAtAge((2000 - engineYear) / 1e6);
-  // The lunisolar clock, in periods and ratios:
-  // T_p(t) the PUBLISHED precession period of date — the Axial row's value
-  // inside ±2 Myr (the one-family beat), the composed lunisolar period on
-  // the same derived J2000 anchor beyond (both 25,771.4 at J2000: the
-  // model's one J2000 reading) —
-  // T_aps(t) from the engine-D chain's apsidal tangent (the SAME helper the
-  // Prec. cell shows), and the ratios T_aps/T_p and T_peri/T_p. Twin: the
-  // package's model.lunisolar; the registry's lunisolar* keys.
+    : _tierModelB().epoch.axialPrecessionYearsAtYear(engineYear);   // the published period of date — the one-family beat inside ±2 Myr, the composed clock beyond (model/published-periods.js, ONE home of the window rule; plan 75 I1)
+  // The lunisolar clock, in periods and ratios — the model's published faces
+  // (model.lunisolar; the registry's lunisolar* keys read the same): T_p(t) the
+  // published of-date period (the Axial row's value), T_aps(t) the ONE
+  // movement's own apsidal period inside the published window, and the ratios
+  // T_aps/T_p and T_peri/T_p (plan 75 I1; the probe's lunisolarRows pair 90/90).
   {
-    const _tMaLs = (2000 - engineYear) / 1e6;
-    const _Tp = Math.abs(engineYear - 2000) <= ONE_FAMILY_WINDOW_YEARS
-      ? predictions.axialPrecession
-      : _deepLod().lunisolarPrecessionPeriodYearsAtAge(_tMaLs);
+    const L = _tierModelB().lunisolar;
+    const _Tp = L.ofDatePeriodYearsAtYear(engineYear);
     if (_Tp !== null && Number.isFinite(_Tp)) {
       predictions.lunisolarMeanPeriod = _Tp;
-      // the apsidal period is read inside the published window (±2 Myr,
-      // ONE_FAMILY_WINDOW_YEARS) only, and only once the series has loaded:
-      // _yearLengthsM() builds the hybrid sampler, and a build BEFORE the
-      // artifact arrives would cache the ζ-mode tail as the movement (the
-      // plan-06 R1 trap — measured here as every planet 100–240″ off at
-      // −1000 and the deep Moon 1000″ off in the cross-engine gate).
-      if (Math.abs(engineYear - 2000) <= ONE_FAMILY_WINDOW_YEARS && _hybridSpinActive()) {
-        // the ONE movement's own apsidal period (anom/(anom − sid) of the
-        // one family — the scene's perihelion; mirrors model.js lunisolar)
-        const _Taps = _yearLengthsM().inclinationPrecessionYearsAtYear(engineYear);
-        predictions.lunisolarApsidalPeriod = _Taps;
-        predictions.lunisolarApsidalPerPrecession = _Taps / _Tp;
-        predictions.lunisolarPeriOfDatePerPrecession = (1 / (1 / _Tp + 1 / _Taps)) / _Tp;
-      } else {
-        predictions.lunisolarApsidalPeriod = NaN;
-        predictions.lunisolarApsidalPerPrecession = NaN;
-        predictions.lunisolarPeriOfDatePerPrecession = NaN;
-      }
+      // the apsidal period and its ratios are published inside the window only (null beyond) and read only once the
+      // series has loaded — a model built BEFORE the artifact arrives carries the ζ-mode tail as the movement (the
+      // plan-06 R1 trap — measured as every planet 100–240″ off at −1000 and the deep Moon 1000″ off in the cross-engine gate)
+      const live = _hybridSpinActive();
+      predictions.lunisolarApsidalPeriod = live ? (L.apsidalPeriodYearsAtYear(engineYear) ?? NaN) : NaN;
+      predictions.lunisolarApsidalPerPrecession = live ? (L.apsidalPerPrecessionAtYear(engineYear) ?? NaN) : NaN;
+      predictions.lunisolarPeriOfDatePerPrecession = live ? (L.periOfDatePerPrecessionAtYear(engineYear) ?? NaN) : NaN;
     }
   }
   // perihelionPrecession is computed after anomalistic year (depends on it)
@@ -35929,7 +35910,7 @@ function updatePredictions() {
   // projection tracks this epoch's obliquity (OBLIQUITY_MEAN is the MEAN form).
   // One turn of the equinox per T_p(t) (the composed clock). The RA projection
   // reads the published ε (the hybrid via _sceneEpsTargetDeg) — measured 1e-8 s.
-  predictions.stellarDayReal = o.stellarDayReal = (o.siderealDayReal/_axialPrecessionPeriodYearsAtAge((2000 - engineYear) / 1e6))/(_yearSolarDaysOfDate+1)*stellarDayRaProjection(_epsHybridSeriesAt(engineYear))+o.siderealDayReal;   // the PUBLISHED ε (the hybrid, the package's twin) at the engine year (R4b) — never the drawn-scene rule
+  predictions.stellarDayReal = o.stellarDayReal = (o.siderealDayReal/_tierModelB().lunisolar.meanPeriodYearsAtYear(engineYear))/(_yearSolarDaysOfDate+1)*stellarDayRaProjection(_epsHybridSeriesAt(engineYear))+o.siderealDayReal;   // the PUBLISHED ε (the hybrid, the package's twin) at the engine year (R4b) — never the drawn-scene rule
 
   //predictions.predictedDeltat = getDeltaT();
   predictions.predictedDeltatPerYear = o.predictedDeltatPerYear = getDeltaTChangePerYear();
@@ -35960,16 +35941,16 @@ function updatePredictions() {
 
   o.perihelionPrecession = o.anomalisticYearSeconds/(o.anomalisticYearSeconds-o.solarYearSeconds);
   o.inclinationPrecession = o.anomalisticYearSeconds/(o.anomalisticYearSeconds-o.siderealYearSeconds);
-  // DISPLAY (D6): beats of the DISPLAYED one-source years in JULIAN years
-  // (T_a·T_b/((T_a − T_b)·365.25 d), the package's beatJulianYears form) —
-  // self-consistent with the year rows above and with the Axial row (the
-  // engine's dynamical values).
-  const _JY_S = DAYS_PER_JULIAN_YEAR * SECONDS_PER_DAY;
+  // DISPLAY (D6): the beats of the DISPLAYED one-source years in JULIAN years —
+  // the model's published beats (yearLengths.perihelionPrecessionYearsAtYear /
+  // inclinationPrecessionYearsAtYear, the package's beatJulianYears on the same
+  // year rows; plan 75 I2), NaN beyond the published window with the
+  // anomalistic row they ride (the panel's window rule, §1.38).
   predictions.perihelionPrecession = _hybridSpinActive()
-    ? predictions.anomalisticYearSeconds * predictions.solarYearSeconds / ((predictions.anomalisticYearSeconds - predictions.solarYearSeconds) * _JY_S)
+    ? (Number.isFinite(predictions.anomalisticYearSeconds) ? _yearLengthsM().perihelionPrecessionYearsAtYear(engineYear) : NaN)
     : o.perihelionPrecession;
   predictions.inclinationPrecession = _hybridSpinActive()
-    ? predictions.anomalisticYearSeconds * predictions.siderealYearSeconds / ((predictions.anomalisticYearSeconds - predictions.siderealYearSeconds) * _JY_S)
+    ? (Number.isFinite(predictions.anomalisticYearSeconds) ? _yearLengthsM().inclinationPrecessionYearsAtYear(engineYear) : NaN)
     : o.inclinationPrecession;
   // Ecliptic Cycle DISPLAY (owner-ruled): the ENGINE's nodal
   // route — the of-date tangent of Earth's orbital-plane node ON the
@@ -36130,27 +36111,23 @@ function updatePredictions() {
 }
 
 // ── The year lengths of date in DAYS of the epoch ────────────────────────
-// The published SI year lengths of date (the one-family laws once the series
-// has landed; the tidal-chain means before) over the kinematic day of date.
-// The published family (model/published-periods.js, the API's reading) is the model's; this
-// is the browser's composition at its own age anchor — the anchor step of plan 75 §10 G (4).
+// The published SI year lengths of date over the kinematic day of date — the
+// model's `lengths.*Days` (model/year-day-lengths.js on the published family of
+// model/published-periods.js, the API's reading), read once the series has
+// landed; the tidal-chain means before.
 function tropicalYearDaysOfDate(year) {
-  const s = _hybridSpinActive() && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS
-    ? _yearLengthsM().tropicalYearSecondsAtYear(year)
-    : meanTropicalYearSecondsAtAge(_tierModelB().epoch.yearToTMa(year));   // the model's age (plan 75 H1)
-  return s / _lodKinematicSecondsOfDate(year);
+  // the model's published year of date over the kinematic day of date (lengths.*Days — plan 75 I3;
+  // the probe's yearLengths pair 55/55 EXACT against the former composition); the tidal-chain
+  // mean before the series lands (the model built without a series would read the ζ-mode tail)
+  if (_hybridSpinActive()) return _tierModelB().lengths.tropicalYearDays(year);
+  return meanTropicalYearSecondsAtAge(_tierModelB().epoch.yearToTMa(year)) / _lodKinematicSecondsOfDate(year);
 }
 function siderealYearDaysOfDate(year) {
-  const s = _hybridSpinActive() && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS
-    ? _yearLengthsM().siderealYearSecondsAtYear(year)
-    : _siderealYearSecondsPure(year);
-  return s / _lodKinematicSecondsOfDate(year);
+  if (_hybridSpinActive()) return _tierModelB().lengths.siderealYearDays(year);
+  return _siderealYearSecondsPure(year) / _lodKinematicSecondsOfDate(year);
 }
 function anomalisticYearDaysOfDate(year) {
-  const s = _hybridSpinActive() && Math.abs(year - 2000) <= ONE_FAMILY_WINDOW_YEARS
-    ? _yearLengthsM().anomalisticYearSecondsAtYear(year)
-    : NaN;
-  return s / _lodKinematicSecondsOfDate(year);
+  return _hybridSpinActive() ? _tierModelB().lengths.anomalisticYearDays(year) : NaN;
 }
 
 function computeSolarYearDaysFromCardinals(currentYear) {
