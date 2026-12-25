@@ -194,6 +194,21 @@ const PAIRS = [
     browser: 'T.eclFindSolar(a[0], a[1]).map(e => ({ jd: e.jd, type: e.type, ratio: e.moonSunRatio }))',
     model: 'M.eclipse.findSolarInRange(a[0], a[1]).map(e => ({ jd: e.jd, type: e.type, ratio: e.moonSunRatio }))',
     clock: 'JD UT windows; the conjunction instants, the class and the topocentric Moon/Sun size ratio (the Sun distance enters here)' },
+  // ── piece E: the goldens' by-year planet hooks (the position clock's instant → the engine year) against the
+  //    model's published scalars at the same instant — the browser's _chainElementsOfDate ≡ the model's local
+  //    planetChainElementsAt on the SAME fetched series artifact (the eccentricity and the inv-plane inclination)
+  { group: 'planets', name: 'planetElementsAtYear', args: [-25000, -2000, 0, 2000, 2100, 6000].flatMap((y) => ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].map((k) => [k, y])),
+    browser: '({ e: T.planetEccAt(a[0], a[1]), inclInv: T.planetInvPlaneInclAt(a[0], a[1]) })',
+    model: '((y) => ({ e: M.planets.eccentricity(a[0], y), inclInv: M.planets.invPlaneInclinationDeg(a[0], y) }))(M.time.sceneYearFromJDUT(M.time.positionYearToJDUT(a[1])))',
+    clock: 'a year label → the position clock\'s UT JD → the engine year on both sides (the browser inside _chainElementsOfDate, the model through time.sceneYearFromJDUT)' },
+  // ── piece E1b: the Earth's inv-plane inclination and node — the panel's live fields after a scene jump
+  //    (inclInvPlaneModel / ascNodeInvPlaneModel on the scene's engine year) against the model's ONE published
+  //    i_inv / Ω_inv (model/inv-plane-elements.js names the two browser functions as its mirrors)
+  { group: 'planets', name: 'earthInvPlane', args: [J2000, 2415020.5, 2460409.262836, J2000 - 100000 * 365.25, J2000 - 400e6 * 365.25, J2000 + 275000 * 365.25].map((jd) => [jd]),
+    browser: '(() => { T.jumpJD(a[0]); return { inclInv: T.predictionsProbe(["earthInvPlaneInclinationDynamic"]).earthInvPlaneInclinationDynamic }; })()',
+    model: '((y) => ({ inclInv: M.earth.inclinationDeg(y) }))(M.time.sceneYearFromJDUT(a[0]))',
+    clock: 'JD UT → the scene jump\'s position → the scene engine year (_engineYearOfSceneYear of o.currentYear) on the browser side; time.sceneYearFromJDUT of the same JD on the model side — the position table\'s round trip is the only construction between them',
+    note: 'the node (ascNodeInvPlaneModel) has no numeric hook — the panel row renders it to 4 decimals; the same ops ride the same normal' },
   { group: 'planets', name: 'planetEccAtJD', args: PLANET_JDS.map((jd) => [jd]),
     browser: '(p => ({ mercury: p.planets.mercury.e, venus: p.planets.venus.e, mars: p.planets.mars.e, jupiter: p.planets.jupiter.e }))(T.hybridSpinProbe(a[0]))',
     model: '(y => ({ mercury: M.planets.eccentricity("mercury", y), venus: M.planets.eccentricity("venus", y), mars: M.planets.eccentricity("mars", y), jupiter: M.planets.eccentricity("jupiter", y) }))(M.time.sceneYearFromJDUT(a[0]))',

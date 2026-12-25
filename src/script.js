@@ -15112,7 +15112,6 @@ let _zetaSeriesData = null;          // {t0Yr, stepYr, q, p} once fetched (Earth
 let _zSeriesData = null;             // {t0Yr, stepYr, q, p} once fetched (Earth z, C-4a)
 // (_planetSeriesData — the per-planet series holder — is declared at the top of the file beside the
 // model memo it seats; plan 75 D.)
-let _zetaSeriesEndYr = 0;
 // THE EARLY PLANET FLIP (owner, 2026-09-13): the artifact loads on EVERY
 // page (the build ships it in dist/data), and the PLANET element override
 // + the relative-plane correction are DEFAULT-ON once it arrives — the
@@ -15133,7 +15132,6 @@ let _zetaSeriesEndYr = 0;
         if (!eb || !Array.isArray(eb.zetaQ) || !Array.isArray(eb.zQ)) continue;
         _zetaSeriesData = { t0Yr: a.t0Yr, stepYr: eb.stepYr, q: eb.zetaQ, p: eb.zetaP };
         _zSeriesData = { t0Yr: a.t0Yr, stepYr: eb.stepYr, q: eb.zQ, p: eb.zP };
-        _zetaSeriesEndYr = a.t0Yr + (eb.zetaQ.length - 1) * eb.stepYr;
         // D5: the raw artifact feeds the ONE-HOME override
         // (@essrt/physics/planets/secular-series — the same module the
         // Node engine mirror consumes, cross-engine-probed): per-planet
@@ -33014,19 +33012,15 @@ function _chainHelioAUAtEngineYear(nameLower, year) {
 // well-behaved (the secular/fast split). The inv-plane pair is
 // recomputed from the substituted ecliptic elements with the SAME K5c
 // exact rotation the evaluator uses.
-function _chainModeSum(modes, t) {
-  let re = 0, im = 0;
-  for (const m of modes) {
-    const c = Math.cos(m.omegaRadPerYr * t), s = Math.sin(m.omegaRadPerYr * t);
-    re += m.re * c - m.im * s;
-    im += m.re * s + m.im * c;
-  }
-  return [re, im];
-}
 // The override MATH lives ONCE in @essrt/physics/planets/secular-series
 // (the same module the Node engine mirror consumes — cross-engine-probed);
 // this is the browser's thin construction over the fetched artifact + the
-// embedded chain anchors and deep mode tables.
+// embedded chain anchors and deep mode tables. A TWIN of the model's
+// planet-elements slice (its local planetChainElementsAt — the same chain, the
+// same override on the same fetched series object; measured ≡ in the page,
+// plan 75 E): it reads the model once the surface publishes the whole element
+// set (planets.elementsAtYear) — recorded for the next cascade-bearing package
+// change (plan 75 §10 E2), the slice sitting inside the lunar bank's declaration.
 let _chainSeriesOverrideM = null;
 function _chainSeriesSecularEl(nm, year, el) {
   if (!_planetSeriesData) return el;
@@ -33054,25 +33048,16 @@ function _chainSeriesSecularEl(nm, year, el) {
 // frame so positions, rings and traces all inherit it through the one
 // _chainHelioAU path. The visible tilts then ARE the true mutual
 // inclinations (Mercury ~8°, Mars ~5° at +1.35 Myr).
+// The engine-Earth normal IS the one-source sample's (earth.oneSourceSampleAt — the
+// Earth ζ series on the package's C1 cubic interpolation inside ±10 Myr, the anchored
+// deep-mode sum beyond; plan 75 E): ONE interpolation with the scene's Earth frame of
+// date. The former local form lerped the 500-yr series between its nodes — the lerp kink
+// the package retired (deep-orbital-history D4g) — and sat up to 1.4e-5 off the frame's
+// normal at off-node years (measured; bit-identical at the nodes).
 function _chainEarthEngineOrbitNormalJ2000(year) {
-  const t = year - 2000;
-  const D2R = DEG2RAD;
-  let qx, qy;
-  if (_zetaSeriesData && t >= _zetaSeriesData.t0Yr && t <= _zetaSeriesEndYr) {
-    const S = _zetaSeriesData;
-    const li = (arr, tt) => { const x = (tt - S.t0Yr) / S.stepYr, i = Math.max(0, Math.min(arr.length - 2, Math.floor(x))), f = x - i; return arr[i] * (1 - f) + arr[i + 1] * f; };
-    const s2h = Math.sin(DEEP_MODES_ARTIFACT.anchorInclEclipticDeg / 2 * D2R);
-    qx = li(S.q, t) + (s2h * Math.cos(DEEP_MODES_ARTIFACT.anchorAscNodeEclipticDeg * D2R) - li(S.q, 0));
-    qy = li(S.p, t) + (s2h * Math.sin(DEEP_MODES_ARTIFACT.anchorAscNodeEclipticDeg * D2R) - li(S.p, 0));
-  } else {
-    const [mr, mi] = _chainModeSum(DEEP_MODES_ARTIFACT.earthZeta, t);
-    const [m0r, m0i] = _chainModeSum(DEEP_MODES_ARTIFACT.earthZeta, 0);
-    const s2h = Math.sin(DEEP_MODES_ARTIFACT.anchorInclEclipticDeg / 2 * D2R);
-    qx = mr + (s2h * Math.cos(DEEP_MODES_ARTIFACT.anchorAscNodeEclipticDeg * D2R) - m0r);
-    qy = mi + (s2h * Math.sin(DEEP_MODES_ARTIFACT.anchorAscNodeEclipticDeg * D2R) - m0i);
-  }
-  const i = 2 * Math.asin(Math.min(1, Math.hypot(qx, qy))), Om = Math.atan2(qy, qx);
-  return [Math.sin(i) * Math.sin(Om), -Math.sin(i) * Math.cos(Om), Math.cos(i)];
+  // the model's ONE form of the unit normal (model/inv-plane-elements.js earthOrbitNormalJ2000At)
+  const s = _tierModelB().earth.oneSourceSampleAt(year);
+  return [s.orbitNormalX, s.orbitNormalY, Math.sqrt(Math.max(0, 1 - s.orbitNormalX * s.orbitNormalX - s.orbitNormalY * s.orbitNormalY))];
 }
 // P5/K5 — elements-of-date from the chain (the multi-mode secular skeleton
 // + derived terms): ϖ(t), Ω(t), e(t), i(t) — the true element wander, not
