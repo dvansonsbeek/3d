@@ -6,7 +6,6 @@ export type PeriodSecondsAtAge = (tMa: number) => (number | null);
  * @param {{
  *   ageAnchorYear: number,
  *   tropicalYearJ2000Seconds: number,
- *   isDeepTime: () => boolean,
  *   gridMinYear?: number,
  *   gridMaxYear?: number,
  *   gridStepYears?: number,
@@ -22,13 +21,12 @@ export type PeriodSecondsAtAge = (tMa: number) => (number | null);
  *   each tick by the tropical year OF DATE, adding that year's deep-time
  *   drift to every lunar count — ~5° of Moon at ±100 kyr, ~1.3 orbits at
  *   1 Ma — although the tick itself never changes length; the owner's call:
- *   a plain correctness fix, the tick already is an SI tick);
- *   isDeepTime is read PER CALL so the engine's runtime toggle works.
+ *   a plain correctness fix, the tick already is an SI tick). Every count runs
+ *   the cumulative tables — ONE branch, every runtime's (plan 76 B4).
  */
-export function createChainCycleIntegrator({ ageAnchorYear, tropicalYearJ2000Seconds, isDeepTime, gridMinYear, gridMaxYear, gridStepYears, gridAnchorYear, maxCacheEntries, checkpoints, }: {
+export function createChainCycleIntegrator({ ageAnchorYear, tropicalYearJ2000Seconds, gridMinYear, gridMaxYear, gridStepYears, gridAnchorYear, maxCacheEntries, checkpoints, }: {
     ageAnchorYear: number;
     tropicalYearJ2000Seconds: number;
-    isDeepTime: () => boolean;
     gridMinYear?: number;
     gridMaxYear?: number;
     gridStepYears?: number;

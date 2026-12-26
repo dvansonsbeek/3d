@@ -53,6 +53,9 @@ const s3ArcsecPerYr = (() => {
 const C = require(join(ROOT, 'tools', 'lib', 'constants.js'));
 /** Lazy deep-time engine (loads the ΔT/LOD chain on first key that needs it). */
 const dtl = () => require(join(ROOT, 'tools', 'lib', 'deep-time.js'));
+/** THE shipped model instance (tools/lib/model.js) — the published surface the API and the browser read; a registry
+ *  key that IS a published surface value reads it here instead of composing it a second time (plan 76 D). */
+const model = () => require(join(ROOT, 'tools', 'lib', 'model.js')).MODEL;
 // The embedded fit coefficients and the package's ΔT-cycle evaluator: the Core-mantle swing's keys read the
 // SHIPPED set and evaluate the shipped episode through the same function the chain runs (plan 54 §2.2's reader).
 const { FITTED_COEFFICIENTS: FITTED_EMBED } = await import(join(ROOT, 'packages', 'physics', 'src', 'constants', 'coefficients.js'));
@@ -1301,26 +1304,22 @@ export const VALUES = {
       // published bases are two (owner, 2026-10-09): the SI day of exactly
       // 86,400 s (the IAU inputs siderealDayInputSeconds / stellarDayInputSeconds)
       // and LOD_real (these); the stellar day's RA projection reads the
-      // published hybrid ε of date.
+      // published hybrid ε of date. READ from the model's published surface
+      // (lengths.siderealDaySeconds / stellarDaySeconds at 2000 — plan 76 D):
+      // the registry had composed both itself with Y the year in KINEMATIC
+      // days on the LOD_real day — the same mixed pair the package carried
+      // until plan 76 B2 (4.6 µs at J2000), a third copy the fix did not reach.
       siderealDayJ2000Physical: {
-        get: () => {
-          const sol = dtl().tropicalYearDaysOfDate(2000);   // plan 09: the one-family tropical year over the kinematic day of date
-          return (sol * dtl().computeLodRealSecondsAtEpoch(2000)) / (sol + 1);
-        },
+        get: () => model().lengths.siderealDaySeconds(2000),
         render: (v) => thousands(v, 6),
         unit: 's',
-        note: 'sidereal day on LOD_real of J2000 — the simulator readout basis (solar day of date × Y/(Y + 1))',
+        note: 'sidereal day on LOD_real of J2000 — the simulator readout basis (solar day of date × Y/(Y + 1), Y the year in LOD_real days); the model\'s published lengths.siderealDaySeconds',
       },
       stellarDayJ2000Physical: {
-        get: () => {
-          const sol = dtl().tropicalYearDaysOfDate(2000);
-          const d = (sol * dtl().computeLodRealSecondsAtEpoch(2000)) / (sol + 1);
-          const raProj = Math.cos((oneEps(2000) * Math.PI) / 180);
-          return (d / dtl().certifiedAxialPrecessionJ2000Years()) / (sol + 1) * raProj + d;
-        },
+        get: () => model().lengths.stellarDaySeconds(2000),
         render: (v) => thousands(v, 6),
         unit: 's',
-        note: 'stellar day on LOD_real of J2000 — the simulator readout basis (sidereal × (1 + cos ε/(T_p·(Y + 1))), of-date ε)',
+        note: 'stellar day on LOD_real of J2000 — the simulator readout basis (sidereal × (1 + cos ε/(T_p·(Y + 1))), of-date ε); the model\'s published lengths.stellarDaySeconds',
       },
       lodRealJ2000ExcessMs: {
         get: () => (dtl().computeLodRealSecondsAtEpoch(2000) - 86400) * 1000,

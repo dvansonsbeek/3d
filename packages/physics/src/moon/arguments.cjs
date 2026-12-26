@@ -79,8 +79,6 @@ const SECULAR_COMPLETION_TAPER_YEARS = 27943.083333333332;
  *     tropicalOrbitsBetween: (yearA: number, yearB: number) => (number | null),
  *     apsidalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null),
  *     nodalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null),
- *     isDeepTime: () => boolean,
- *     isFrameworkNative: () => boolean,
  *     pDynDegPerYearAt?: (year: number) => number,
  *     pKinDegPerYearAt?: (year: number) => number,
  *   },
@@ -111,7 +109,6 @@ function createMoonArguments({ constants, fns, checkpoints = null }) {
     eccAt, channelIntegral, computeObliquityEarth, jdToSIyear,
     sunMeanLonDegAtJdTT, sunPerihelionLonDegAtJdTT,
     tropicalOrbitsBetween, apsidalOfDateCyclesBetween, nodalOfDateCyclesBetween,
-    isDeepTime, isFrameworkNative,
     pDynDegPerYearAt, pKinDegPerYearAt,
   } = fns;
 
@@ -621,10 +618,10 @@ function createMoonArguments({ constants, fns, checkpoints = null }) {
    *  phase-aware channel perigee/node and identity-composed D/M.
    *  @param {number} jdTT @returns {MoonArgsDeg} */
   function fwArgs(jdTT) {
-    if (isDeepTime()) {
-      const dt = fwArgsDeep(jdTT);
-      if (dt !== null) return dt;
-    }
+    // the deep chains first, the certified polynomial skeleton below where the chains are undefined —
+    // ONE path, every runtime's (plan 76 B4)
+    const dt = fwArgsDeep(jdTT);
+    if (dt !== null) return dt;
     const A = bundle;
     const T = (jdTT - j2000JD) / julianCenturyDays;
     /** @param {number} x */
@@ -666,29 +663,23 @@ function createMoonArguments({ constants, fns, checkpoints = null }) {
     };
   }
 
-  /** Mode-dispatched arguments (probe hooks stay engine-side).
+  /** The arguments of date — the framework-native form, the ONE form every runtime reads (plan 76 B4);
+   *  `pureMeeusArgs` stays a method for the console meter and the A/B instruments.
    *  @param {number} jdTT @returns {MoonArgsDeg} */
   function argsAt(jdTT) {
-    return isFrameworkNative() ? fwArgs(jdTT) : pureMeeusArgs(jdTT);
+    return fwArgs(jdTT);
   }
 
   /** The MEAN elongation D = L′ − L_sun UNWRAPPED (degrees, continuous and monotone in jdTT): the
    *  syzygy count's axis of the eclipse formula (plan 33; eclipse/formula.cjs) — the k-th mean new
-   *  Moon from J2000 is D = 360k, the k-th full Moon 360k + 180°. The same three branches as
-   *  argsAt, before the wrap: the deep chains with the tapered rate anchors, the certified
-   *  polynomial skeleton on the certified Sun, the pure Meeus polynomial. Null where the deep
-   *  branch's chains are undefined AND the engine runs deep time (the caller clamps to the
-   *  navigable domain, where the chains hold).
+   *  Moon from J2000 is D = 360k, the k-th full Moon 360k + 180°. The same branches as argsAt,
+   *  before the wrap: the deep chains with the tapered rate anchors, null where their chains are
+   *  undefined (the caller clamps to the navigable domain, where the chains hold); the certified
+   *  polynomial skeleton on the certified Sun is kept below as the chains' own fallback form.
    *  @param {number} jdTT @returns {number | null} */
   function meanElongationUnwrappedDeg(jdTT) {
-    if (!isFrameworkNative()) {
-      const T = (jdTT - j2000JD) / julianCenturyDays;
-      const T2 = T * T, T3 = T2 * T, T4 = T3 * T;
-      return 297.8501921 + MEEUS_ARGUMENT_RATES_DEG_PER_CY.D * T - 0.0018819 * T2 + T3 / 545868 - T4 / 113065000;
-    }
-    if (isDeepTime()) {
-      const P = fwArgsDeepParts(jdTT);
-      if (P === null) return null;
+    const P = fwArgsDeepParts(jdTT);
+    if (P !== null) {
       let { Lp, Lsun } = P;
       const AN = anchorsInit();
       if (AN.ok) {
@@ -698,6 +689,11 @@ function createMoonArguments({ constants, fns, checkpoints = null }) {
       }
       return Lp - Lsun;
     }
+    return null;
+  }
+  /** The certified polynomial skeleton's mean elongation on the certified Sun — a named reader beside the chains'
+   *  form (no caller in the model; the A/B instruments' reference). @param {number} jdTT @returns {number} */
+  function meanElongationSkeletonDeg(jdTT) {
     const A = bundle;
     const T = (jdTT - j2000JD) / julianCenturyDays;
     const Tc = Math.max(-100, Math.min(100, T));
@@ -708,7 +704,7 @@ function createMoonArguments({ constants, fns, checkpoints = null }) {
 
   // _rateCompletion: probe hook (instruments/verification) — the (d′) state:
   // whether the completion is live, its measured ṗΔ, and the five anchors.
-  return { argsAt, meanElongationUnwrappedDeg, fwArgs, fwArgsDeep, pureMeeusArgs, planetaryCarrier, obliquityCarrier, lpSecularCompletion, apsidalNodalSecularCompletion, bundle,
+  return { argsAt, meanElongationUnwrappedDeg, meanElongationSkeletonDeg, fwArgs, fwArgsDeep, pureMeeusArgs, planetaryCarrier, obliquityCarrier, lpSecularCompletion, apsidalNodalSecularCompletion, bundle,
     recordCarrierPrefixes, carrierSeatStatus,
     _rateCompletion: () => ({ rc: rateCompInit(), anchors: anchorsInit() }) };
 }

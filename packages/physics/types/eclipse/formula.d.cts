@@ -54,9 +54,9 @@ export type EclipseFormulaDeps = {
         F: number;
     };
     /**
-     * - live (epoch-mutable), the finders' own
+     * - the Sun's distance, km, at a UT JD — the AU of date on the model (plan 76 B6), the finders' own; a zero-argument getter stays valid
      */
-    getSunDistanceKm: () => number;
+    getSunDistanceKm: (jdUT?: number) => number;
     /**
      * - the chain's periods of date, the mean Moon distance, the orbit's inclination to the ecliptic of date and the Laplace plane's tilt from the ecliptic (the regime's marker); null beyond the histories
      */
@@ -188,7 +188,7 @@ export type Recurrence = {
  * @property {(jdTT: number) => number} jdUTFromTT - the one bridge's inverse, TT → UT (phase/deep-calendar's ΔT at a TT instant)
  * @property {(jdTT: number) => number | null} meanElongationUnwrappedDegAt - the mean elongation L′ − L_sun of date, UNWRAPPED (moon/arguments); null beyond the chains
  * @property {(jdTT: number) => {Lp: number, D: number, M: number, Mp: number, F: number}} argsAt - the arguments of date, degrees (moon/arguments)
- * @property {() => number} getSunDistanceKm - live (epoch-mutable), the finders' own
+ * @property {(jdUT?: number) => number} getSunDistanceKm - the Sun's distance, km, at a UT JD — the AU of date on the model (plan 76 B6), the finders' own; a zero-argument getter stays valid
  * @property {(jdTT: number) => (PeriodsOfDate & { moonDistanceKm: number, inclinationDeg: number, laplaceTiltDeg: number }) | null} periodsOfDateAt - the chain's periods of date, the mean Moon distance, the orbit's inclination to the ecliptic of date and the Laplace plane's tilt from the ecliptic (the regime's marker); null beyond the histories
  * @property {() => {min: number, max: number}} jdTTDomain - the navigable domain's TT edges (the Newton seed is clamped inside it)
  * @property {EclipseConstants} constants

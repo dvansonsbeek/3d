@@ -7,6 +7,7 @@ import { evalClimateL1OrbitalPermil } from '../climate/l1-orbital.cjs';
 import { createDeepTimeChain } from '../deltat/deep-time-chain.js';
 import { MOON_DISTANCE_ARTIFACT } from '../deltat/moon-distance-artifact.cjs';
 import { DEEP_MODES_ARTIFACT } from '../moon/deep-modes-artifact.cjs';
+import { CHAIN_ARTIFACT } from '../planets/chain-artifact.js';
 
 /** @param {import('./derived-constants.js').Ctx} ctx @returns the bindings the later slices read */
 export function assembleDeepTimeChain(ctx) {
@@ -24,8 +25,15 @@ export function assembleDeepTimeChain(ctx) {
     // The stellar day's projection onto the equator, cos ε₀ on the IAU mean-obliquity input — the factor the Node
     // adapter passes (tools/lib/constants.js STELLAR_DAY_RA_PROJECTION; plan 72 R72-4: the projected form sits within
     // 5 µs of the IAU referee, the unprojected 758 µs off). Measured 2026-12-24 (plan 75 F): with this the model's
-    // chain ≡ the adapter's on every age function; its of-date form rides the next deep-time-chain.js change.
+    // chain ≡ the adapter's on every age function. The chain composes the OF-DATE form itself (plan 76 B5):
+    // cos ε₀ × cos ε̄(t)/cos ε̄(0), the precession rate's own obliquity factor, 1 at J2000.
     stellarDayRaProjection: Math.cos(C.earthOrbital.obliquityJ2000_deg * Math.PI / 180),
+    // The planets' J2000 semi-major axes in AU (the per-planet family's `meanPlanetSemiMajorAxisAtAge`): the chain
+    // artifact's anchor elements — the SAME value the Node adapter passes (tools/lib/constants.js derives each
+    // planet's orbitDistance through planets/geometry scaffoldOrbitInputs, which returns this aAU for every chain
+    // planet), so the model's chain ≡ the adapter's on this member too (plan 76 B3; before it the model's read null
+    // for every planet but Earth).
+    planetAuRatios: Object.fromEntries(['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].map((k) => [k, /** @type {any} */ (CHAIN_ARTIFACT).j2000AnchorElements[k].aAU])),
   });
   const { alphaGia, earthMoiFactorAtAge, EPOCH_PARAMS, recession, dtCycles, dtCycleLodCorrectionSum, s3ArcsecPerYr, deepLod, deepEcc, moonChain } = chain;
   const CLIMATE_REGIME = F.CLIMATE_FORMULA_COEFFS.regimes['lr04-post-mpt'];

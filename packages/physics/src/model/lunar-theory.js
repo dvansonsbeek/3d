@@ -64,7 +64,6 @@ export function assembleLunarTheory(ctx) {
   const chainCycles = createChainCycleIntegrator({
     ageAnchorYear: startmodelYear,
     tropicalYearJ2000Seconds: meanTropicalYearJ2000Seconds,   // the SI tick
-    isDeepTime: () => true,
     checkpoints: lunarCheckpoints,
   });
   /** @param {number} tMa @returns {number|null} */
@@ -138,8 +137,6 @@ export function assembleLunarTheory(ctx) {
       tropicalOrbitsBetween: mcTropical,
       apsidalOfDateCyclesBetween: mcApsidalOfDate,
       nodalOfDateCyclesBetween: mcNodalOfDate,
-      isDeepTime: () => true,
-      isFrameworkNative: () => true,
       // (d′) of-date rate completion: the DYNAMICAL axial precession and the
       // KINEMATIC pair's beat the chains embed. MATCHED TRIPLE with the
       // tools-lib and browser wirings. The dynamical rate of date is the
@@ -305,8 +302,6 @@ export function assembleLunarTheory(ctx) {
       apsidalOfDateCyclesBetween: mcApsidalOfDate,
       siderealOrbitsBetween: mcSidereal,
       jupiterOrbitsBetween: mcJupiter,
-      isDeepTime: () => true,
-      isFrameworkNative: () => true,
     },
   });
 

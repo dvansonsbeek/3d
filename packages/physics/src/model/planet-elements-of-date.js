@@ -56,6 +56,8 @@ export function assemblePlanetElementsOfDate(ctx) {
    *  value of date is the published form. @param {string} k @param {number} year @returns {number} */
   const planetEccentricity = (k, year) => planetChainElementsAt(k, year).e;
 
-  return { nodeOriginSSDeg, planetAscNodeDeg, planetEccentricity, planetInclinationDeg, planetPerihelionDeg };
+  // planetChainElementsAt is published whole (surface.js planets.elementsAtYear — plan 76 B1, plan 75 §10 E2): the
+  // browser's positions and the Node scene twin need the entire element set, not the four scalars above.
+  return { nodeOriginSSDeg, planetAscNodeDeg, planetChainElementsAt, planetEccentricity, planetInclinationDeg, planetPerihelionDeg };
 }
 /** @typedef {import('./planet-spin-channel.js').Ctx & ReturnType<typeof assemblePlanetElementsOfDate>} Ctx */

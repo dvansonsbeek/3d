@@ -2,6 +2,7 @@
 export function assemblePlanetElementsOfDate(ctx: import("./planet-spin-channel.js").Ctx): {
     nodeOriginSSDeg: () => number;
     planetAscNodeDeg: (k: string, year: number) => number;
+    planetChainElementsAt: (k: string, year: number) => any;
     planetEccentricity: (k: string, year: number) => number;
     planetInclinationDeg: (k: string, year: number) => number;
     planetPerihelionDeg: (k: string, year: number) => number;

@@ -26,7 +26,9 @@
  *   scene epoch (default constants.timeReference.sceneEpochYear);
  *   `flagsAt` the ΔT stack's switches (default all ON); `planetAuRatios`
  *   the planets' J2000 semi-major axes in AU (for the per-planet family);
- *   `stellarDayRaProjection` cos ε₀-class factor for the projected stellar day.
+ *   `stellarDayRaProjection` cos ε₀-class factor for the projected stellar day
+ *   (the J2000 constant; the chain multiplies the cited mean obliquity's
+ *   cosine ratio of date onto it — plan 76 B5).
  */
 export function createDeepTimeChain(deps: {
     constants: any;

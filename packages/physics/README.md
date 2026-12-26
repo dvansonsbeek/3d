@@ -75,7 +75,7 @@ The canonical assembly, wired once inside the package:
 import { createModel, DEFAULT_CONSTANTS } from '@essrt/physics';
 
 const model = createModel();
-model.identity.modelVersion;          // 'v32.0' — the shipped model identity, both content hashes beside it
+model.identity.modelVersion;          // 'v33.0' — the shipped model identity, both content hashes beside it
 model.lunisolar.meanPeriodYearsAtYear(2000 - 380e6); // 21286 — the Devonian precession period
 model.epoch.lodSecondsAtYear(2000 - 380e6);          // 78457 — the Devonian day (Wells 1963's coral count)
 model.earth.obliquityDeg(2000);       // 23.4393

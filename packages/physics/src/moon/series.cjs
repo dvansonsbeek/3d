@@ -91,8 +91,6 @@ const SOLAR_SCALES_ERA = Object.freeze({ mRatio: 1, aRatio: 1, mPow: Object.free
  *     apsidalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null),
  *     siderealOrbitsBetween: (yearA: number, yearB: number) => (number | null),
  *     jupiterOrbitsBetween: (yearA: number, yearB: number) => (number | null),
- *     isDeepTime: () => boolean,
- *     isFrameworkNative: () => boolean,
  *     lunarPlaneScalesAt?: (dDaysTT: number) => ({tiltShape: number, sinScale: number, tanHalfSqScale: number} | null),
  *     solarScalesAt?: (dDaysTT: number) => ({mRatio: number, aRatio: number} | null),
  *   },
@@ -110,7 +108,7 @@ function createMoonSeries({ constants, fns }) {
   const {
     argsAt, eFactorForD, eFactorAtJdTT, getMoonDistanceKm, getEccentricityBase, deltaTSeconds,
     jdToSIyear, tropicalOrbitsBetween, apsidalOfDateCyclesBetween,
-    siderealOrbitsBetween, jupiterOrbitsBetween, isDeepTime, isFrameworkNative,
+    siderealOrbitsBetween, jupiterOrbitsBetween,
     lunarPlaneScalesAt, solarScalesAt,
   } = fns;
 
@@ -150,9 +148,11 @@ function createMoonSeries({ constants, fns }) {
    *  @returns {{A1: number, A2: number, A3: number}} */
   function additionalArgs(T, dDaysTT) {
     const A1 = (119.75 + 131.849 * T) * D2R;
-    let a2Deg = 53.09 + (isFrameworkNative() ? fwA2RateDegPerCy : 479264.290) * T;
-    let a3Deg = 313.45 + (isFrameworkNative() ? fwA3RateDegPerCy : 481266.484) * T;
-    if (isDeepTime() && isFrameworkNative()) {
+    // the framework-native rates (fwA2RateDegPerCy / fwA3RateDegPerCy — the ONE branch every runtime reads, plan 76
+    // B4); the chain-integrated counts replace the linear rates where they hold
+    let a2Deg = 53.09 + fwA2RateDegPerCy * T;
+    let a3Deg = 313.45 + fwA3RateDegPerCy * T;
+    {
       const yA0 = jdToSIyear(j2000JD);
       const yA = jdToSIyear(j2000JD + dDaysTT);
       const nT = tropicalOrbitsBetween(yA0, yA);
@@ -326,7 +326,7 @@ function createMoonSeries({ constants, fns }) {
     const ss = solarOfDateAt(jdTT - j2000JD);
     let Sl = sumTable(moonL, Dr, Mr, Mpr, Fr, E, E2, fs, ss);
     const A1 = (119.75 + 131.849 * T) * D2R;
-    const A2 = (53.09 + (isFrameworkNative() ? fwA2RateDegPerCy : 479264.290) * T) * D2R;
+    const A2 = (53.09 + fwA2RateDegPerCy * T) * D2R;
     Sl += 3958 * Math.sin(A1) + 1962 * Math.sin(LpMean * D2R - Fr) + 318 * Math.sin(A2);
     const Sb = sumTable(moonB, Dr, Mr, Mpr, Fr, E, E2, fs, ss);
     const c = composeEclipticOfDate(LpMean + Sl * 1e-6, Sb * 1e-6, FLATTENING_TILT_ANCHOR_DEG, tiltShape);

@@ -58,7 +58,8 @@ const { lunarShadowGeometry, lunarTypeAt, solarShadowGeometry, solarTypeAt, axis
  * @property {(jd: number) => number} moonDistanceKmAt - truncated-series distance
  * @property {(jd: number) => number} deltaTSecondsAt - the engine's ΔT convention
  * @property {() => number} getSynodicMonthDays - live (epoch-mutable)
- * @property {() => number} getSunDistanceKm - live (epoch-mutable)
+ * @property {(jdUT?: number) => number} getSunDistanceKm - the Sun's distance, km, at a UT JD (the scan's start) —
+ *   the AU of date on the model (plan 76 B6); a zero-argument getter (the J2000 constant) stays valid
  * @property {FrameworkSunDeps} [frameworkSun] - E4 (the native-Sun landing,
  *   plan §12i item 11): when present, sunLonDegAt uses the FRAMEWORK form —
  *   linear tropical rate + Kepler EoC (to e³) on the framework e(t)/ϖ(t)
@@ -135,7 +136,7 @@ function createEclipseFinders(deps) {
     // errors cancelled, 99.49 % type agreement either way; alone on the least
     // distance the ×1.02 read 99.32 % with 135 model-only grazers against
     // Danjon's 99.49 % and 26 — doc 111 §1.41 b).
-    const D_SUN_KM = deps.getSunDistanceKm();
+    const D_SUN_KM = deps.getSunDistanceKm(jdStart);   // the AU of date at the scan's start (2.3 × 10⁻⁷ per Myr: one value per scan)
     /** @param {number} D_MOON_KM */
     const _shadowGeometry = (D_MOON_KM) => lunarShadowGeometry(D_MOON_KM, D_SUN_KM, K);
 
@@ -249,7 +250,7 @@ function createEclipseFinders(deps) {
     const stepOpt = (opts && typeof opts.stepDays === 'number' && Number.isFinite(opts.stepDays) && opts.stepDays > 0) ? opts.stepDays : null;
     const STEP_DAYS = stepOpt !== null ? stepOpt : deps.getSynodicMonthDays() / 60;
     const R_EARTH_KM = K.rEarthMetres / 1000;
-    const D_SUN_KM = deps.getSunDistanceKm();
+    const D_SUN_KM = deps.getSunDistanceKm(jdStart);   // the AU of date at the scan's start (plan 76 B6)
 
     // Per-event geometry at conjunction (Meeus Ch. 54 simplified geocentric
     // form; eclipse/formula.cjs solarShadowGeometry — the ONE home). "Topocentric"

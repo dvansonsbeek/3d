@@ -92,7 +92,9 @@ import { deriveMoonEccSensitivities } from '../moon/ecc-sensitivities.cjs';
  *   scene epoch (default constants.timeReference.sceneEpochYear);
  *   `flagsAt` the ΔT stack's switches (default all ON); `planetAuRatios`
  *   the planets' J2000 semi-major axes in AU (for the per-planet family);
- *   `stellarDayRaProjection` cos ε₀-class factor for the projected stellar day.
+ *   `stellarDayRaProjection` cos ε₀-class factor for the projected stellar day
+ *   (the J2000 constant; the chain multiplies the cited mean obliquity's
+ *   cosine ratio of date onto it — plan 76 B5).
  */
 export function createDeepTimeChain(deps) {
   const C = deps.constants, F = deps.fitted;
@@ -634,7 +636,12 @@ export function createDeepTimeChain(deps) {
     const Tp = meanLunisolarPrecessionPeriodYearsAtAge(tMa) ?? certifiedAxialPrecessionJ2000Years();
     const unproj = T_sid_s / (T_sid_s / LOD_s + 1);
     const sidTp = T_sid_s / (T_sid_s / LOD_s + 1 + 1 / Tp);
-    return /** @type {number} */ (sid) + (unproj - sidTp) * (deps.stellarDayRaProjection ?? 1);
+    // The projection OF DATE (plan 76 B5; plan 72's rider (b)): cos ε₀ × cos ε̄(t)/cos ε̄(0) — the precession rate's
+    // own obliquity factor on the cited mean obliquity of date, 1 at J2000 (bit-identical there), ≤ 8 × 10⁻⁵ s inside
+    // ±500 Myr and ≤ 2 × 10⁻³ s at the genesis edge; NOT the cited ε̄(t)'s absolute cosine (23.25° at J2000 → 12 µs
+    // off the IAU referee). The dep stays the J2000 constant (cos ε₀): the chain composes the factor itself.
+    const projOfDate = (deps.stellarDayRaProjection ?? 1) * (deepLod.precessionObliquityFactorAtAge(tMa) ?? 1);
+    return /** @type {number} */ (sid) + (unproj - sidTp) * projOfDate;
   };
 
   return Object.freeze({

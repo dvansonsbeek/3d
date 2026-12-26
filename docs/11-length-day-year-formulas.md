@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v32.0
+modelVersion: v33.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -211,8 +211,8 @@ The rate that matters here is precession in **right ascension** (along the equat
 |----------|-------------|-----------|
 | Mean solar day — **LOD_mean** (the SI day ω₀) | <!--v:meanSolarDaySeconds-->86,400.000000<!--/v--> s | the SI day (input) |
 | Mean solar day — **LOD_real** (Layer 4: + the ecliptic term + DT cycles + swing, physical) | <!--v:lodRealPhysical-->86,400.001700<!--/v--> s | USNO joint-optimum target <!--v:usnoLodJ2000-->86,400.0017<!--/v--> s (the same day basis) |
-| Sidereal day — on LOD_real of J2000 (the simulator readout) | <!--v:siderealDayJ2000Physical-->86,164.092228<!--/v--> s | <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> s (IAU, on the 86,400-s day — the two differ by the day's excess, <!--v:lodRealJ2000ExcessMs-->1.70<!--/v--> ms) |
-| Stellar day — on LOD_real of J2000 | <!--v:stellarDayJ2000Physical-->86,164.100604<!--/v--> s | <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s (IAU 2000A, on the 86,400-s day) |
+| Sidereal day — on LOD_real of J2000 (the simulator readout) | <!--v:siderealDayJ2000Physical-->86,164.092224<!--/v--> s | <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> s (IAU, on the 86,400-s day — the two differ by the day's excess, <!--v:lodRealJ2000ExcessMs-->1.70<!--/v--> ms) |
+| Stellar day — on LOD_real of J2000 | <!--v:stellarDayJ2000Physical-->86,164.100599<!--/v--> s | <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s (IAU 2000A, on the 86,400-s day) |
 
 See § "The ecliptic missing-motion LOD Correction" below for the distinction between the two mean solar day values.
 
@@ -290,8 +290,8 @@ The coin rotation paradox manifests at every timescale:
 | Anomalistic year | <!--v:anomalisticYearJ2000Days-->365.2596365<!--/v--> days | <!--v:anomalisticYearSimon1994Days-->365.259636<!--/v--> days (Simon 1994 mean element; the model's law of date at 2000: <!--v:anomalisticYearJ2000Days-->365.2596365<!--/v-->) |
 | LOD_mean (kinematic, the SI day ω₀) | <!--v:meanSolarDaySeconds-->86,400.000000<!--/v--> s | — |
 | LOD_real (Layer 4: physical, + the ecliptic term + DT cycles + swing) | <!--v:lodRealPhysical-->86,400.001700<!--/v--> s | USNO joint-optimum target <!--v:usnoLodJ2000-->86,400.0017<!--/v--> s (fit's measured-day basis) |
-| Sidereal day — on LOD_real of J2000 (the simulator readout) | <!--v:siderealDayJ2000Physical-->86,164.092228<!--/v--> s | <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> s (IAU, on the 86,400-s day — the two differ by the day's excess, <!--v:lodRealJ2000ExcessMs-->1.70<!--/v--> ms) |
-| Stellar day — on LOD_real of J2000 | <!--v:stellarDayJ2000Physical-->86,164.100604<!--/v--> s | <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s (IAU 2000A, on the 86,400-s day) |
+| Sidereal day — on LOD_real of J2000 (the simulator readout) | <!--v:siderealDayJ2000Physical-->86,164.092224<!--/v--> s | <!--v:siderealDayInputSeconds-->86,164.090531<!--/v--> s (IAU, on the 86,400-s day — the two differ by the day's excess, <!--v:lodRealJ2000ExcessMs-->1.70<!--/v--> ms) |
+| Stellar day — on LOD_real of J2000 | <!--v:stellarDayJ2000Physical-->86,164.100599<!--/v--> s | <!--v:stellarDayInputSeconds-->86,164.098904<!--/v--> s (IAU 2000A, on the 86,400-s day) |
 | Axial precession | <!--v:axialPrecJ2000-->25,772<!--/v--> yr | <!--v:axialPrecJ2000-->25,772<!--/v--> yr (instantaneous J2000 rate) |
 
 

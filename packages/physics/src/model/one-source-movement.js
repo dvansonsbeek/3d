@@ -241,10 +241,17 @@ export function assembleOneSourceMovement(ctx) {
    *  family's day on the KINEMATIC LOD and the sidereal year (two quantities,
    *  1.7 ms apart at J2000 — the day base; the two forms agree to 1.6 × 10⁻⁷ s
    *  on one base, plan 72 §10 A, P4).
+   *  Y COUNTS THE SAME DAY (plan 76 B2): the tropical year in LOD_real days —
+   *  before, Y was `tropicalYearDays` (the year in Layer-2 MEAN days, 2 ms
+   *  shorter than LOD_real at J2000) multiplied onto the LOD_real day, a mixed
+   *  pair 4.6 µs off the simulator's Predictions row at 2000 and 16 µs at
+   *  −25000 (plan 75 §10 I); the panel's own form is this one.
    *  @param {number} year @returns {number} */
+  const tropicalYearLodRealDays = (year) => oneFamilyTropicalYearSeconds(year) / lodRealSeconds(year);
+  /** @param {number} year @returns {number} */
   const siderealDaySeconds = (year) => {
-    const Y = tropicalYearDays(year);
-    return (lodRealSeconds(year) * Y) / (Y + 1);
+    const Y = tropicalYearLodRealDays(year);
+    return (Y * lodRealSeconds(year)) / (Y + 1);
   };
   /** Mean stellar day of date in SI seconds — the sidereal day plus the
    *  equinox's daily regression projected onto the equator (on LOD_real, like
@@ -255,7 +262,7 @@ export function assembleOneSourceMovement(ctx) {
     // certified J2000 anchor past the chain's domain).
     const TpRaw = deepLod.lunisolarPrecessionPeriodYearsAtAge(tMa);
     const Tp = TpRaw === null ? certifiedAxialPrecessionJ2000Years() : TpRaw;
-    const syD = tropicalYearDays(year);
+    const syD = tropicalYearLodRealDays(year);   // the same Y as the sidereal day's (plan 76 B2)
     const sidDay = siderealDaySeconds(year);
     // The RA projection reads the published ε (the one-source hybrid) — the
     // browser's _sceneEpsTargetDeg twin; 1e-8 s.

@@ -53,9 +53,12 @@ check('T_p at the certified anchor at J2000', Math.abs(DT.meanLunisolarPrecessio
 // The solve's own J2000 tilt (8.30″) sits the RECORDED convention gap above Meeus's fitted 8.05″ anchor — the p_A
 // anchoring's geodesic + planetary share (§1.42, §1.43): every reader rides the SHAPE θ(t)/θ(0) on the anchor, so the
 // solve's absolute value cancels out of everything drawn and published and a drift here would otherwise go unseen.
-// Pinned as the convention it is (the ratio 0.9693, half a percent either way); closing the gap at its source — the
-// solve on the torque-only constant, the Horizons referee judging whether the anchor becomes the solve's own value —
-// is the recorded cascade rider (plan 75 §10 I). ESSRT_LAPLACE_PLANT=1 plants the J2000 tilt at 1.1× and must fail here.
+// Pinned as the convention it is (the ratio 0.9693, half a percent either way). MEASURED (plan 76 §10 A): the solar
+// torque α_S plays no part in θ (α_S → 0 leaves 8.3007″); the referee itself — the DE441 lunar latitude 1970–2049 with
+// the tilt amplitude FREE — wants 8.152 ± 0.022″, neither the fitted anchor (4.8σ below) nor the solve (6.7σ above);
+// no single derived form lands inside it (the J2000-normalised inclination factor gives 8.20″). The anchor stays
+// ELP's until a derived form does — the open question is TODO §B. ESSRT_LAPLACE_PLANT=1 plants the J2000 tilt at 1.1×
+// and must fail here.
 check('the solve\'s J2000 tilt sits the recorded 3 % convention gap above Meeus\'s 8.05″ anchor (§1.43)',
   Math.abs(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0) - 0.9693) < 0.005, `${(DT.meanLaplaceTiltFromEclipticDegAtAge(0) * 3600).toFixed(4)}″, ratio ${(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0)).toFixed(5)}`);
 

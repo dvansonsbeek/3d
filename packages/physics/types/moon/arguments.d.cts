@@ -28,8 +28,6 @@ export type MoonArgsDeg = {
  *     tropicalOrbitsBetween: (yearA: number, yearB: number) => (number | null),
  *     apsidalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null),
  *     nodalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null),
- *     isDeepTime: () => boolean,
- *     isFrameworkNative: () => boolean,
  *     pDynDegPerYearAt?: (year: number) => number,
  *     pKinDegPerYearAt?: (year: number) => number,
  *   },
@@ -70,8 +68,6 @@ export function createMoonArguments({ constants, fns, checkpoints }: {
         tropicalOrbitsBetween: (yearA: number, yearB: number) => (number | null);
         apsidalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null);
         nodalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null);
-        isDeepTime: () => boolean;
-        isFrameworkNative: () => boolean;
         pDynDegPerYearAt?: (year: number) => number;
         pKinDegPerYearAt?: (year: number) => number;
     };
@@ -84,6 +80,7 @@ export function createMoonArguments({ constants, fns, checkpoints }: {
 }): {
     argsAt: (jdTT: number) => MoonArgsDeg;
     meanElongationUnwrappedDeg: (jdTT: number) => number | null;
+    meanElongationSkeletonDeg: (jdTT: number) => number;
     fwArgs: (jdTT: number) => MoonArgsDeg;
     fwArgsDeep: (jd: number) => MoonArgsDeg | null;
     pureMeeusArgs: (jdTT: number) => MoonArgsDeg;

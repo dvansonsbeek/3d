@@ -798,6 +798,7 @@ export function assembleModel(C: Readonly<Record<string, any>>, F: Readonly<Reco
         arguments: {
             argsAt: (jdTT: number) => MoonArgsDeg;
             meanElongationUnwrappedDeg: (jdTT: number) => number | null;
+            meanElongationSkeletonDeg: (jdTT: number) => number;
             fwArgs: (jdTT: number) => MoonArgsDeg;
             fwArgsDeep: (jd: number) => MoonArgsDeg | null;
             pureMeeusArgs: (jdTT: number) => MoonArgsDeg;
@@ -1343,6 +1344,8 @@ export function assembleModel(C: Readonly<Record<string, any>>, F: Readonly<Reco
             stepYr: number;
             maxSpanYr: 10000000;
         }>;
+        elementsAtYear: (k: string, year: number) => any;
+        nodeOriginSSDeg: () => number;
     }>;
 }>;
 /**

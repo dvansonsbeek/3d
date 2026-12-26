@@ -275,7 +275,7 @@ function recurrencesOfDate(P, opts) {
  * @property {(jdTT: number) => number} jdUTFromTT - the one bridge's inverse, TT → UT (phase/deep-calendar's ΔT at a TT instant)
  * @property {(jdTT: number) => number | null} meanElongationUnwrappedDegAt - the mean elongation L′ − L_sun of date, UNWRAPPED (moon/arguments); null beyond the chains
  * @property {(jdTT: number) => {Lp: number, D: number, M: number, Mp: number, F: number}} argsAt - the arguments of date, degrees (moon/arguments)
- * @property {() => number} getSunDistanceKm - live (epoch-mutable), the finders' own
+ * @property {(jdUT?: number) => number} getSunDistanceKm - the Sun's distance, km, at a UT JD — the AU of date on the model (plan 76 B6), the finders' own; a zero-argument getter stays valid
  * @property {(jdTT: number) => (PeriodsOfDate & { moonDistanceKm: number, inclinationDeg: number, laplaceTiltDeg: number }) | null} periodsOfDateAt - the chain's periods of date, the mean Moon distance, the orbit's inclination to the ecliptic of date and the Laplace plane's tilt from the ecliptic (the regime's marker); null beyond the histories
  * @property {() => {min: number, max: number}} jdTTDomain - the navigable domain's TT edges (the Newton seed is clamped inside it)
  * @property {EclipseConstants} constants
@@ -475,7 +475,7 @@ function createEclipseFormula(deps) {
     const s = syzygy(k, kind, jdTTSeed);
     if (s === null) return null;
     const off = offsetOf(kind);
-    const sunDistanceKm = deps.getSunDistanceKm();
+    const sunDistanceKm = deps.getSunDistanceKm(s.jdUT);   // the AU of date at the syzygy (plan 76 B6)
     const t0 = s.jdUT;
     // the rates at the syzygy: central differences over ±1 min in UT days — or ±64 ulp of the Julian
     // Day where the axis's grain is coarser (47 s per ulp at the genesis: a 1-min stencil is one ulp,
@@ -602,7 +602,7 @@ function createEclipseFormula(deps) {
   function statisticsAt(jdTT) {
     const P = deps.periodsOfDateAt(jdTT);
     if (P === null) return null;
-    const sunDistanceKm = deps.getSunDistanceKm();
+    const sunDistanceKm = deps.getSunDistanceKm(deps.jdUTFromTT(jdTT));   // the AU of date at the instant (plan 76 B6)
     const i = P.inclinationDeg;
     const r = i * D2R * P.synodicDays / P.draconicDays;
     const sigmaFactor = Math.sqrt(1 + r * r), betaFactor = 1 + r * r;

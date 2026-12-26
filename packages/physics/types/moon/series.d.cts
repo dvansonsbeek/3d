@@ -43,8 +43,6 @@ export type SolarScales = {
  *     apsidalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null),
  *     siderealOrbitsBetween: (yearA: number, yearB: number) => (number | null),
  *     jupiterOrbitsBetween: (yearA: number, yearB: number) => (number | null),
- *     isDeepTime: () => boolean,
- *     isFrameworkNative: () => boolean,
  *     lunarPlaneScalesAt?: (dDaysTT: number) => ({tiltShape: number, sinScale: number, tanHalfSqScale: number} | null),
  *     solarScalesAt?: (dDaysTT: number) => ({mRatio: number, aRatio: number} | null),
  *   },
@@ -84,8 +82,6 @@ export function createMoonSeries({ constants, fns }: {
         apsidalOfDateCyclesBetween: (yearA: number, yearB: number) => (number | null);
         siderealOrbitsBetween: (yearA: number, yearB: number) => (number | null);
         jupiterOrbitsBetween: (yearA: number, yearB: number) => (number | null);
-        isDeepTime: () => boolean;
-        isFrameworkNative: () => boolean;
         lunarPlaneScalesAt?: (dDaysTT: number) => ({
             tiltShape: number;
             sinScale: number;

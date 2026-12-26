@@ -38,13 +38,24 @@ export function assembleSunAndEclipses(ctx) {
   // UT→TT internally. Ground-track/umbra paths deliberately absent: the
   // scene-umbra projection navigates the Tychosium-derived scaffold, which
   // never enters this package (§2h).
+  /** The Sun's distance of date, km — the AU on the solar-mass law at the instant's age (plan 76 B6; the finders
+   *  and the formula pass the UT JD of the scan's start or the syzygy): −4.6 × 10⁻¹⁰ relative at the canon's
+   *  edge (nothing inside it), −4.1 × 10⁻⁴ at the genesis edge (0.40″ of solar semidiameter — a named of-date
+   *  term where the eclipses are reproducible, not certified). The UT→TT bridge is left out of the age on purpose
+   *  (hours against 2.3 × 10⁻⁷ per Myr: below the double's grain). The J2000 AU without an instant or a chain.
+   *  @param {number} [jdUT] @returns {number} */
+  const sunDistanceKmAtJdUT = (jdUT) => {
+    if (jdUT === undefined || !chain) return currentAUDistance;
+    const a = chain.meanAuAtAge((j2000JD - jdUT) / (julianCenturyDays / 100) / 1e6);
+    return Number.isFinite(a) ? a : currentAUDistance;
+  };
   const eclipseFinders = createEclipseFinders({
     moonLonDegAt: /** @param {number} jd */ (jd) => moonSeries.truncatedLonDeg(jd),
     moonBetaDegAt: /** @param {number} jd */ (jd) => moonSeries.truncatedBetaDeg(jd),
     moonDistanceKmAt: /** @param {number} jd */ (jd) => moonSeries.truncatedDistanceKm(jd),
     deltaTSecondsAt: frameworkDeltaTSecondsAtJD,
     getSynodicMonthDays: () => moonSynodicMonthDays,
-    getSunDistanceKm: () => currentAUDistance,
+    getSunDistanceKm: sunDistanceKmAtJdUT,
     frameworkSun: {
       sunMeanLongitudeJ2000Deg: sunL0Deg,
       tropicalRateDegPerCy: sunTropicalRateDegPerCy,
@@ -86,7 +97,7 @@ export function assembleSunAndEclipses(ctx) {
     //  `jdTTToYear` out of its deps: that is the position-COUNT year, 25 kyr from the TT year at 400 Ma, §1.51)
     meanElongationUnwrappedDegAt: /** @param {number} jdTT */ (jdTT) => moonArgs.meanElongationUnwrappedDeg(jdTT),
     argsAt: /** @param {number} jdTT */ (jdTT) => moonArgs.argsAt(jdTT),
-    getSunDistanceKm: () => currentAUDistance,
+    getSunDistanceKm: sunDistanceKmAtJdUT,
     periodsOfDateAt: /** @param {number} jdTT */ (jdTT) => {
       if (!chain) return null;
       const tMa = ageMaOfTT(jdTT);

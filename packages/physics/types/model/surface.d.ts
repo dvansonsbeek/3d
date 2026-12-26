@@ -881,6 +881,7 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
         arguments: {
             argsAt: (jdTT: number) => MoonArgsDeg;
             meanElongationUnwrappedDeg: (jdTT: number) => number | null;
+            meanElongationSkeletonDeg: (jdTT: number) => number;
             fwArgs: (jdTT: number) => MoonArgsDeg;
             fwArgsDeep: (jd: number) => MoonArgsDeg | null;
             pureMeeusArgs: (jdTT: number) => MoonArgsDeg;
@@ -1462,5 +1463,15 @@ export function assembleSurface(ctx: import("./cardinal-instants.js").Ctx): Read
             stepYr: number;
             maxSpanYr: 10000000;
         }>;
+        /** THE WHOLE ELEMENT SET OF DATE of a chain planet at an engine year (plan 76 B1; plan 75 §10 E2): the
+         *  Keplerian chain's secular elements with the banked secular series substituted beyond each planet's handover
+         *  (model/planet-elements-of-date.js planetChainElementsAt — the four scalars above are reads of it) — aAU, the
+         *  mean longitude, e, ϖ, i and Ω in the J2000 ecliptic frame, ready for computeHeliocentricEclipticFromElements.
+         *  The browser's positions and the Node scene twin READ this instead of wiring the chain and the override a
+         *  second time. @param {string} k @param {number} year */
+        elementsAtYear: (k: string, year: number) => any;
+        /** The invariable plane's ascending node on the ICRF equator as an s-frame longitude (the Souami & Souchay
+         *  2012 origin, J2000-fixed, derived) — the conversion origin of ascendingNodeInvPlaneDeg. @returns {number} */
+        nodeOriginSSDeg: () => number;
     }>;
 }>;

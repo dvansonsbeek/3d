@@ -48,6 +48,7 @@ export function assembleLunarTheory(ctx: import("./time-axis.js").Ctx): {
     moonArgs: {
         argsAt: (jdTT: number) => MoonArgsDeg;
         meanElongationUnwrappedDeg: (jdTT: number) => number | null;
+        meanElongationSkeletonDeg: (jdTT: number) => number;
         fwArgs: (jdTT: number) => MoonArgsDeg;
         fwArgsDeep: (jd: number) => MoonArgsDeg | null;
         pureMeeusArgs: (jdTT: number) => MoonArgsDeg;

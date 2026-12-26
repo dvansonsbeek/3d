@@ -44,9 +44,10 @@ export type EclipseFinderDeps = {
      */
     getSynodicMonthDays: () => number;
     /**
-     * - live (epoch-mutable)
+     * - the Sun's distance, km, at a UT JD (the scan's start) —
+     * the AU of date on the model (plan 76 B6); a zero-argument getter (the J2000 constant) stays valid
      */
-    getSunDistanceKm: () => number;
+    getSunDistanceKm: (jdUT?: number) => number;
     /**
      * - E4 (the native-Sun landing,
      * plan §12i item 11): when present, sunLonDegAt uses the FRAMEWORK form —
@@ -82,7 +83,8 @@ export type EclipseFinderDeps = {
  * @property {(jd: number) => number} moonDistanceKmAt - truncated-series distance
  * @property {(jd: number) => number} deltaTSecondsAt - the engine's ΔT convention
  * @property {() => number} getSynodicMonthDays - live (epoch-mutable)
- * @property {() => number} getSunDistanceKm - live (epoch-mutable)
+ * @property {(jdUT?: number) => number} getSunDistanceKm - the Sun's distance, km, at a UT JD (the scan's start) —
+ *   the AU of date on the model (plan 76 B6); a zero-argument getter (the J2000 constant) stays valid
  * @property {FrameworkSunDeps} [frameworkSun] - E4 (the native-Sun landing,
  *   plan §12i item 11): when present, sunLonDegAt uses the FRAMEWORK form —
  *   linear tropical rate + Kepler EoC (to e³) on the framework e(t)/ϖ(t)
