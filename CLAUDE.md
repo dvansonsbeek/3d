@@ -423,6 +423,12 @@ the gate it became.
   the Sun-perturbed mean motion, the spin-dependent moment; the former scalar
   form the Laplace regime's SEED, the loop cut by iteration), tested ROW BY ROW
   on the tide models' per-constituent table; gate `test:lunar-braking`. (§1.68)
+- **A ratio multiplied onto a day counts THAT day** — the sidereal day
+  Y·d/(Y + 1) is the identity T/(Y + 1) only when Y = T/d on the SAME d; the
+  composition rode a different day in three of its four homes (the package's
+  mean-day Y, the registry tool's kinematic count, the panel's SI-day lines);
+  ONE home `model/one-source-movement` `tropicalYearLodRealDays`, every surface
+  a READ, the probe's `dayRows` pair the instrument. (§1.69)
 
 ---
 
