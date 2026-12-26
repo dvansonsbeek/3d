@@ -435,8 +435,10 @@ function getGraph() {
 }
 
 // ── The Keplerian planet chain (the ONLY planet path) ── the seven planets from
-// the engine-D-driven chain (tools/lib/keplerian-chain.js — anchors + era-typed
-// window rates, ALL from the governed artifact); Earth, Moon and Sun stay on the
+// the model's published element set of date (MODEL.planets.elementsAtYear — the
+// chain with the banked series substituted beyond each planet's measured
+// handover boundary, model/planet-elements-of-date.js; the browser's
+// _chainElementsOfDate reads the same publish); Earth, Moon and Sun stay on the
 // engine-K hierarchy. The chain renders the engine raw — no observation-fitted
 // correction rides it. R — the scene's world frame — is the J2000 ecliptic,
 // ONE home @essrt/physics earth/frame-of-date: world Y the J2000 ecliptic pole,
@@ -444,24 +446,15 @@ function getGraph() {
 // THROUGH R by _applyEngineEarthFrame, so every physical reading taken in the
 // placed Earth frame is R-invariant; only the view is R (docs/41).
 const CHAIN_PLANETS = new Set(['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune']);
-let _chainChains = null;
 const _chainR = _FRAME.computeSceneWorldFrameJ2000();
 function _chainHelioAU(target, jd) {
-  if (!_chainChains) _chainChains = KC.buildPlanetChainsFromArtifact();
   // The chain's argument is dynamical time — the ONE engine year (true TT,
-  // Julian from J2000.0 TT = the KC anchor; browser twin _chainElementsOfDate
-  // identical). At UT the planets lagged the Sun by ΔT of mean motion
-  // (Mercury 9″ at 2000, 0.8° at −500).
-  const year = _osmYearForJD(jd);
-  let el = KC.computePlanetElementsAtYear(year, _chainChains[target], _chainChains);
-  // Beyond a planet's measured handover boundary the secular elements
-  // substitute from the banked engine series (the SAME @essrt/physics module
-  // the browser runs); inside the boundary this is a no-op. The browser
-  // ADDITIONALLY applies the relative-plane DISPLAY rotation; this twin stays
-  // in the raw engine J2000 frame — the physics content, not the display.
-  const ov = KC.secularSeriesOverride();
-  if (ov) el = ov.applyToElements(target, year, el);
-  const p = KC.computeHeliocentricEclipticFromElements(el);
+  // Julian from J2000.0 TT; the browser's _chainElementsOfDate reads the same
+  // publish). At UT the planets lagged the Sun by ΔT of mean motion (Mercury 9″
+  // at 2000, 0.8° at −500). The browser ADDITIONALLY applies the relative-plane
+  // DISPLAY rotation; this twin stays in the raw engine J2000 frame — the
+  // physics content, not the display.
+  const p = KC.computeHeliocentricEclipticFromElements(MODEL.planets.elementsAtYear(target, _osmYearForJD(jd)));
   return [p.xAU, p.yAU, p.zAU];
 }
 
@@ -701,7 +694,6 @@ module.exports = {
   thetaToRaDeg,
   // research probes
   _getGraphForProbe: () => getGraph(),   // the internal graph AFTER a computePlanetPosition call
-  _injectKeplerChains: (chains) => { _chainChains = chains; },   // override the chain path's chains (null → reload from the artifact; k46c-scene-share.mjs)
   _moonSeriesForProbe: () => _moonSeries,   // the model's Meeus series (incl. the truncated eclipse-finder forms) — the eclipse audit, the parity test
   // The Moon SERIES inputs at a UT JD (lon/lat deg, dist km) — the cross-engine gate's Moon rows.
   moonSeriesInputsAt: (jd) => { computePlanetPosition('moon', jd); const n = getGraph().moonNodes; return { lonDeg: n._meeusLonDeg, latDeg: n._meeusLatDeg, distKm: n._meeusDistKm }; },

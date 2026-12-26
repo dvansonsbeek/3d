@@ -337,7 +337,7 @@
   },
   "inputs": {
     "generator": "node tools/verify/measure-rms-by-epoch.js --write",
-    "runtime_sec": 30,
+    "runtime_sec": 34,
     "files": {
       "data/jpl-cache.json": "sha256-content:88bbe51a89636e85188bb678507aca429bd1af0cb75f40e01be7989940a721a2",
       "data/lunar-cumulative-checkpoints.json": "sha256-content:1e426a31120d9fd8d84069bc6969032e0d579c8081c8446bc60b2cae04961b68",
@@ -392,7 +392,7 @@
       "tools/lib/keplerian-chain.js": "sha256-tokens:b41f20ed0219642045ee087117b6e2ddd8509e05f7623d109904e508c4feb624",
       "tools/lib/model.js": "sha256-tokens:7077e51b69b41445f54cf68ef9443a1c94857c4f46fa366a1b91a6ca74b4d8f7",
       "tools/lib/precession.js": "sha256-tokens:6ebb6e904557fa653bbac2b50ff68260d824726d472f3d120dd42fc43b48f01b",
-      "tools/lib/scene-graph.js": "sha256-tokens:c8a774b2435b7b365da666b501d00a98a47cc5b0e3485166c5687dd098b19fec",
+      "tools/lib/scene-graph.js": "sha256-tokens:c3a1be1a56cd4648d22ab757e4d66756311099b9f1d90ef4cc1294407f6ccd8e",
       "tools/verify/measure-rms-by-epoch.js": "sha256-tokens:db9671ff15b1cbe696feaa0aabe260ad35cd89ae06fa6d602846c0b4dfdf08d0"
     }
   }

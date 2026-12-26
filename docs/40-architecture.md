@@ -106,9 +106,8 @@ data/*.json ─────────┤  (the fit artifacts, the N-body artif
   Earth's inv-plane pair `earth.inclinationDeg` / `ascendingNodeDeg`. What
   stays the browser's own: the Three.js geometry and placement, the UI, the
   fetch lifecycle, the early-recession scenario and the charts' no-handover
-  series variant (both constructions over public factories, named as such),
-  and the planets' element override until the surface publishes the whole
-  element set (plan 75 §10 E2). The layer gates, the browser goldens, the
+  series variant (both constructions over public factories, named as such).
+  The layer gates, the browser goldens, the
   surface rows and the twins probe (`test/browser/model-twins-probe.mjs`)
   hold the reads. A quantity's home is found by its slice's filename under
   `src/model/` or `packages/physics/src/`.

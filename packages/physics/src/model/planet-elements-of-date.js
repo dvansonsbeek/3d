@@ -14,8 +14,9 @@ export function assemblePlanetElementsOfDate(ctx) {
   const { C, secularSeriesArtifact } = ctx;
   // The planets' elements of date ride THE CHAIN — the only planet path the
   // simulator renders — with the series handover beyond each planet's
-  // measured boundary when the series artifact is supplied: the mirror of the
-  // browser's _chainElementsOfDate → _chainSeriesSecularEl. The chain's
+  // measured boundary when the series artifact is supplied: read by the
+  // browser's _chainElementsOfDate and the Node scene twin through
+  // planets.elementsAtYear. The chain's
   // argument is dynamical time; the API's decimal year is taken as that
   // argument (ΔT on a secular element is far below its stated accuracy).
   let planetChains = /** @type {any} */ (null);

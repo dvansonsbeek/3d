@@ -238,6 +238,23 @@ const PAIRS = [
     model: '(y => ({ mercury: M.planets.eccentricity("mercury", y), venus: M.planets.eccentricity("venus", y), mars: M.planets.eccentricity("mars", y), jupiter: M.planets.eccentricity("jupiter", y) }))(M.time.sceneYearFromJDUT(a[0]))',
     clock: 'JD UT on both sides: the scene probe resolves the engine year inside _chainElementsOfDate (_engineYearTT, the scene axis); the model is read at sceneYearFromJDUT of the same JD',
     note: 'the eccentricity only — the probe\'s inclination is to the ecliptic, the surface publishes the inclination to the invariable plane (a different frame, not compared)' },
+  // ── plan 76 piece E: the Predictions panel's sidereal and stellar day rows after a scene jump (the browser
+  //    composes Y·LOD_real/(Y + 1) and the RA-projected equinox turn itself) against the model's published
+  //    lengths.siderealDaySeconds / stellarDaySeconds at the same instant's engine year (plan 76 B2 put the
+  //    package's Y on the same day — measured bit-exact in Node at 15 years before this pair was written)
+  { group: 'anchor', name: 'dayRows', args: [J2000, 2415020.5, 2460409.262836, 1721057.5, J2000 - 25000 * 365.25, J2000 - 1e6 * 365.25, J2000 - 400e6 * 365.25, J2000 + 275000 * 365.25].map((jd) => [jd]),
+    browser: '(() => { T.jumpJD(a[0]); return T.predictionsProbe(["siderealDayReal", "stellarDayReal"]); })()',
+    model: '((y) => ({ siderealDayReal: M.lengths.siderealDaySeconds(y), stellarDayReal: M.lengths.stellarDaySeconds(y) }))(M.time.sceneYearFromJDUT(a[0]))',
+    clock: 'JD UT → the scene jump → the panel\'s engine year on the browser side; time.sceneYearFromJDUT of the same JD on the model side; both days in SI s on LOD_real',
+    note: 'before the series lands the browser\'s Y rides the scene-measured year (o.solarYearSeconds), the model\'s its analytic one — a NAMED split of the before-state only' },
+  // ── plan 76 piece E (E2): the browser's WHOLE element set of date (_chainElementsOfDate through the hook
+  //    planetElementsAt — the chain with the series handover) against the model's published
+  //    planets.elementsAtYear at the same instant's engine year — every key, not the two scalars above
+  { group: 'planets', name: 'planetElementsWhole', args: [J2000, 2415020.5, 1721057.5, J2000 - 25000 * 365.25, J2000 - 1e6 * 365.25, J2000 - 400e6 * 365.25, J2000 + 275000 * 365.25].flatMap((jd) => ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].map((k) => [k, jd])),
+    browser: 'T.planetElementsAt(a[0], a[1])',
+    model: 'M.planets.elementsAtYear(a[0], M.time.sceneYearFromJDUT(a[1]))',
+    clock: 'JD UT on both sides: the browser resolves the engine year inside _chainElementsOfDate (_engineYearTT), the model is read at sceneYearFromJDUT of the same JD; angles in degrees, aAU in AU',
+    note: 'the hook lands with piece E — on an earlier build the row reports the missing hook' },
 ];
 
 /**

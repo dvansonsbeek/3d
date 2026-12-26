@@ -13,7 +13,7 @@ import { createMoonOriginChapter, ORIGIN_CHAPTER_PHASES, ORIGIN_CHAPTER } from '
 //
 // Generated at build time, not fetched at runtime — the model parameters are
 // read at module scope below, and Phase 15 requires offline === hosted.
-import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, engineYearFromJdTT, DEEP_MODES_ARTIFACT, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, deltaTEspenakMeeusCanonSeconds, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, computeEquatorNodeOriginSFrameDeg, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
+import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, REFERENCE_DATA as R, FITTED_COEFFICIENTS as FIT, CONSTANTS_HASH, COEFFICIENTS_HASH, MODEL_VERSION, PREPRINT_DOI, engineYearFromJdTT, DEEP_MODES_ARTIFACT, computeMeanTropicalYearJ2000Days, createMoonApparent, derivePlanetGeometry, scaffoldOrbitInputs, deltaTEspenakMeeusCanonSeconds, evalClimateFormulaProxyUnits, createModel, buildPlanetChainsFromArtifactData, computePlanetElementsAtYear as kcComputePlanetElementsAtYear, computeHeliocentricEclipticFromElements as kcComputeHeliocentricEclipticFromElements, convertNodeSFrameToEquatorOriginDeg, createSecularSeriesOverride, CHAIN_ARTIFACT, ANCHOR_EPOCH_YEAR as KC_ANCHOR_EPOCH_YEAR, ANCHOR_EPOCH_JD as KC_ANCHOR_EPOCH_JD, computeEarthFrameOfDate, solveWheelAngleForLongitude, computeSceneWorldFrameJ2000, SCENE_EQUINOX_VIEW_AZIMUTH_DEG,
   // the one-home helpers (time/calendar, math/angles, earth/mass-chain, constants/units)
   calendarToJD, jdToCalendar, jdToDecimalYear, dayFractionToHMS,
   DEG2RAD, RAD2DEG, wrap360, wrap180,
@@ -4144,6 +4144,7 @@ if (typeof window !== 'undefined') {
     // ζ-vector secular skeleton + derived terms, J2000 ecliptic) — the value
     // updateAscendingNodes writes to o.<planet>AscendingNode.
     planetAscNodeEclAt: (k, year) => _chainElementsOfDate(k, _tierModelB().time.positionYearToJDUT(year)).ascNodeEclipticDeg,
+    planetElementsAt: (k, jd) => _chainElementsOfDate(k, jd),   // the whole element set of date (plan 76 E: the twins probe reads it beside planets.elementsAtYear)
     // ── ΔT/LOD probe surface ─────────────────────────────────────────────────
     // Pins the ΔT/LOD behaviour — including the browser flag gates and taper
     // wiring, and the _eclDeltaT year convention (KNOWN divergence from Node
@@ -15533,30 +15534,22 @@ const _vfpTropicalYearDaysOfDate = (() => {
       * (1 - 1 / _axialPrecessionPeriodYearsAtAge(tMa));
   };
 })();
-/** Mean sidereal day of date in SI seconds: the solar day of date times
- *  Y/(Y + 1), Y the mean tropical year in days of date — one more rotation
- *  against the equinox than there are solar days in a year (the Days &
- *  Years row's expression on the Solar Day panel's day, LOD_real; the IAU
- *  values ride the 86,400-s day, hence the J2000 split the panel's reading names). The
- *  second argument swaps the day in (the long-term mean, a witness). */
-function _vfpSiderealDaySecondsOfDate(year, solarDaySeconds = _vfpSolarDaySecondsOfDate(year)) {
+/** Mean sidereal day of date in SI seconds — the model's lengths.siderealDaySeconds: the solar day of date
+ *  (LOD_real) times Y/(Y + 1), Y the mean tropical year in solar days OF DATE (the Days & Years row's
+ *  expression; the IAU values ride the 86,400-s day, hence the J2000 split the panel's reading names).
+ *  The second argument swaps the day in (the long-term mean, a witness) through the same identity on the
+ *  supplied day. null outside the day stack's domain. */
+function _vfpSiderealDaySecondsOfDate(year, solarDaySeconds) {
+  if (solarDaySeconds === undefined) { const d = _tierModelB().lengths.siderealDaySeconds(year); return Number.isFinite(d) ? d : null; }
   if (solarDaySeconds === null || !Number.isFinite(solarDaySeconds)) return null;
-  const Y = _vfpTropicalYearDaysOfDate(year);
-  return solarDaySeconds * Y / (Y + 1);
+  const Y = _tierModelB().epoch.tropicalYearSecondsAtYear(year) / solarDaySeconds;
+  return (Y * solarDaySeconds) / (Y + 1);
 }
-/** Mean stellar day of date in SI seconds: the sidereal day plus the
- *  equinox's daily regression projected onto the equator —
- *  sidereal · cos ε(t) / (T_p(t) · (Y + 1)), one turn of the equinox per
- *  axial precession period of date (the Days & Years row's expression;
- *  the obliquity of date, see stellarDayRaProjection). */
+/** Mean stellar day of date in SI seconds — the model's lengths.stellarDaySeconds: the sidereal day plus the
+ *  equinox's daily regression projected onto the equator, sidereal · cos ε(t) / (T_p(t) · (Y + 1)). */
 function _vfpStellarDaySecondsOfDate(year) {
-  const sid = _vfpSiderealDaySecondsOfDate(year);
-  if (sid === null) return null;
-  const Y = _vfpTropicalYearDaysOfDate(year);
-  const Tp = _tierModelB().lunisolar.meanPeriodYearsAtYear(year);   // the composed lunisolar period of date, the model's read (plan 75 I4)
-  // the RA projection rides the PUBLISHED movement's ε (the hybrid — the package's stellar day is
-  // its twin), never the drawn-scene rule of plan 31 A2 (1.9e-8 s apart at the edge, a twin split)
-  return sid * (1 + stellarDayRaProjection(_epsHybridSeriesAt(year)) / (Tp * (Y + 1)));
+  const d = _tierModelB().lengths.stellarDaySeconds(year);
+  return Number.isFinite(d) ? d : null;
 }
 // Marine Isotope Stage (MIS) peak ages from Lisiecki & Raymo 2005 (LR04
 // stack) — the paper annotations of the day-length panels' Quaternary
@@ -15897,7 +15890,7 @@ const VFP_CATEGORIES = [
     id: 'sidereal-stellar-day', group: 'Earth clock', label: 'Sidereal & Stellar Day', unit: ' s', precision: 6,
     defaultRef: 'This model — stellar day',   // the model's own line is the baseline (no external witness — owner)
     frame: 'Mean sidereal day and mean stellar day (SI seconds), of date — on the Solar Day panel’s mean solar day of date',
-    reading: 'Sidereal day = solar day of date × Y/(Y + 1): one rotation more against the equinox than there are solar days in a year. Stellar day = sidereal day × (1 + cos ε / (T_p · (Y + 1))): the equinox’s daily regression projected onto the equator, the ~8.4 ms the Days & Years rows show (the hover prints that split of date). Here Y is the mean tropical year of date in days (the Tropical Year panel’s line), ε the obliquity of the ecliptic of date (the Obliquity panel’s line) and T_p the axial precession period of date in years — the secular composed lunisolar period the Days & Years rows use, equal at J2000 to the instantaneous period the Axial Precession Period panel plots. Both days ride the Solar Day panel’s day-length stack, so at J2000 they sit above the IAU values by that day’s excess over 86,400 s — the IAU values rest on the day of exactly 86,400 s; the registry and the website show the same two days on both that day and LOD_real.',
+    reading: 'Sidereal day = solar day of date × Y/(Y + 1): one rotation more against the equinox than there are solar days in a year. Stellar day = sidereal day × (1 + cos ε / (T_p · (Y + 1))): the equinox’s daily regression projected onto the equator, the ~8.4 ms the Days & Years rows show (the hover prints that split of date). Here Y is the mean tropical year of date in solar days of date (the Days & Years rows’ count), ε the obliquity of the ecliptic of date (the Obliquity panel’s line) and T_p the axial precession period of date in years — the secular composed lunisolar period the Days & Years rows use, equal at J2000 to the instantaneous period the Axial Precession Period panel plots. Both days ride the Solar Day panel’s day-length stack, so at J2000 they sit above the IAU values by that day’s excess over 86,400 s — the IAU values rest on the day of exactly 86,400 s; the registry and the website show the same two days on both that day and LOD_real.',
     yLabel: 'seconds',
     residualLabel: 'milliseconds', residualScale: 1000,
     paperTitle: 'Sidereal and Stellar Day Comparison',
@@ -32971,45 +32964,14 @@ function _chainHelioAU(nameLower, jd) {
  *  order as _chainElementsOfDate; the mesh, panels and traces keep the exact
  *  per-JD route. */
 function _chainHelioAUAtEngineYear(nameLower, year) {
-  if (!_chainChains) _chainChains = buildPlanetChainsFromArtifactData(CHAIN_ARTIFACT);
-  const el = kcComputePlanetElementsAtYear(year, _chainChains[nameLower], _chainChains);
-  const p = kcComputeHeliocentricEclipticFromElements(_planetSeriesData ? _chainSeriesSecularEl(nameLower, year, el) : el);
+  const p = kcComputeHeliocentricEclipticFromElements(_tierModelB().planets.elementsAtYear(nameLower, year));
   return [p.xAU, p.yAU, p.zAU];
 }
-// D5 (?hybridSpin) — the planets' deep-time secular elements: beyond a
-// planet's MEASURED handover boundary (banked in the artifact verdict —
-// Mercury ±22–36 kyr, Jupiter/Saturn Myr-class) the era chain's
-// extrapolation is unphysical (measured: Mercury e 0.62 / i 31° at
-// +1.35 Myr — the owner-found ring blowup), so e/ϖ/i/Ω substitute from
-// the banked engine series (inside ±10 Myr) or the embedded deep mode
-// tables (beyond — the same tail role the obliquity hybrid uses). aAU
-// and the mean longitude stay the chain's: the fast angle is
-// well-behaved (the secular/fast split). The inv-plane pair is
-// recomputed from the substituted ecliptic elements with the SAME K5c
-// exact rotation the evaluator uses.
-// The override MATH lives ONCE in @essrt/physics/planets/secular-series
-// (the same module the Node engine mirror consumes — cross-engine-probed);
-// this is the browser's thin construction over the fetched artifact + the
-// embedded chain anchors and deep mode tables. A TWIN of the model's
-// planet-elements slice (its local planetChainElementsAt — the same chain, the
-// same override on the same fetched series object; measured ≡ in the page,
-// plan 75 E): it reads the model once the surface publishes the whole element
-// set (planets.elementsAtYear) — recorded for the next cascade-bearing package
-// change (plan 75 §10 E2), the slice sitting inside the lunar bank's declaration.
-let _chainSeriesOverrideM = null;
-function _chainSeriesSecularEl(nm, year, el) {
-  if (!_planetSeriesData) return el;
-  if (!_chainSeriesOverrideM) {
-    _chainSeriesOverrideM = createSecularSeriesOverride({
-      series: _planetSeriesData,
-      anchorElements: CHAIN_ARTIFACT.j2000AnchorElements,
-      invariablePlane: CHAIN_ARTIFACT.invariablePlane,
-      planetZModes: DEEP_MODES_ARTIFACT.planetZ,
-      planetZetaModes: DEEP_MODES_ARTIFACT.planetZeta,
-    });
-  }
-  return _chainSeriesOverrideM.applyToElements(nm, year, el);
-}
+// D5 — the planets' deep-time secular elements (the banked series substituted for e/ϖ/i/Ω beyond each
+// planet's MEASURED handover boundary, aAU and the mean longitude the chain's) are THE MODEL's:
+// planets.elementsAtYear (model/planet-elements-of-date.js), read by _chainElementsOfDate and the ring
+// samplers' _chainHelioAUAtEngineYear. The charts' no-handover variant (_chainChartElementsOfDate) and the
+// ±150-yr rate readers stay on the public factory with their own chains (plan 75 §7 c).
 // D5b — THE RELATIVE-PLANE CORRECTION (owner finding: "the universe becomes
 // too chaotic"). The engine-true planet planes wander vs the FIXED J2000
 // ecliptic (Laskar-validated: Earth vs La2010 rms 0.0031°, Venus/Mars
@@ -33051,17 +33013,15 @@ function _chainElementsOfDate(nameLower, jd) {
   const memoKey = nameLower + '|' + jd;
   const hit = _chainElMemo.get(memoKey);
   if (hit !== undefined) return hit;
-  if (!_chainChains) _chainChains = buildPlanetChainsFromArtifactData(CHAIN_ARTIFACT);
   // R9: the chain's argument is DYNAMICAL time — the ONE engine year (true
   // TT, Julian from J2000.0 TT = the KC anchor), the axis the Sun, Moon and
   // Earth frame already ride (R4/R4b/R5). Read at UT the planets lagged the
   // Sun by ΔT of mean motion: Mercury 9″ at 2000, 0.8° at −500, 3.5° at
   // −3000, an arbitrary phase at deep time (measured; Node twin identical).
   const year = _engineYearTT(jd);
-  const el = kcComputePlanetElementsAtYear(year, _chainChains[nameLower], _chainChains);
-  // Planet override DEFAULT-ON once the series is loaded (the early flip);
-  // inside each planet's measured boundary this is a no-op (chain serves).
-  const out = _planetSeriesData ? _chainSeriesSecularEl(nameLower, year, el) : el;
+  // THE MODEL's element set of date — the chain with the series handover (planets.elementsAtYear, plan 76 E);
+  // the model is rebuilt on the series' landing (_tierModelB's memo), this memo cleared on the same identity.
+  const out = _tierModelB().planets.elementsAtYear(nameLower, year);
   if (_chainElMemo.size >= _CHAIN_EL_MEMO_CAP) _chainElMemo.clear();
   _chainElMemo.set(memoKey, out);
   return out;
@@ -33114,19 +33074,10 @@ function _chainChartElementsOfDate(nameLower, jd) {
   }
   return _chainChartSeriesM.applyToElements(nameLower, year, el);
 }
-// K5c node-origin derivation — the chain's invariable-plane node expressed
-// in the Souami & Souchay (2012) longitude origin (the plane's ascending
-// node on the ICRF equator), via the DERIVED conversion
-// (@essrt/physics/planets/inv-plane-frame: banked plane + J2000 mean
-// obliquity, zero fitted constants). The engine s-frame stays the internal
-// machinery convention; published surfaces speak this one.
-let _chainNodeOriginSSDegCache = null;
-function _chainNodeOriginSSDeg() {
-  if (_chainNodeOriginSSDegCache === null) {
-    _chainNodeOriginSSDegCache = computeEquatorNodeOriginSFrameDeg(CHAIN_ARTIFACT.invariablePlane, K.earthOrbital.obliquityJ2000_deg);
-  }
-  return _chainNodeOriginSSDegCache;
-}
+// K5c — the invariable plane's node in the Souami & Souchay (2012) longitude origin: the model's
+// planets.nodeOriginSSDeg (inv-plane-frame: banked plane + J2000 mean obliquity, zero fitted constants).
+// The engine s-frame stays the internal machinery convention; published surfaces speak this one.
+function _chainNodeOriginSSDeg() { return _tierModelB().planets.nodeOriginSSDeg(); }
 function _chainAscNodeInvPlaneSSDeg(nameLower, jd) {
   return convertNodeSFrameToEquatorOriginDeg(_chainElementsOfDate(nameLower, jd).ascNodeInvPlaneDeg, _chainNodeOriginSSDeg());
 }
@@ -35893,26 +35844,14 @@ function updatePredictions() {
   }
   // perihelionPrecession is computed after anomalistic year (depends on it)
 
-  // Sidereal/stellar day of date on the REAL solar day of date (lodReal — the
-  // Solar Day row of this folder and the Formula Verification panel's day;
-  // owner: the three Days rows ride ONE day). The IAU constants are DEFINED on
-  // the nominal 86,400-s day while the Solar Day row reads the fit's USNO day — one
-  // day per folder ("name its window").
-  // The IAU values stay the comparison in the panel's J2000 table; the
-  // published registry values (siderealDayJ2000Physical / stellarDayJ2000Physical
-  // in model-values, the package's siderealDaySeconds) ride LOD_real with
-  // this row; the IAU inputs ride the 86,400-s day — a named split, not an oversight.
-  const _lodRealForDays = computeLodRealSecondsAtEpoch(engineYear);
-  // Y is the tropical year of date in SOLAR DAYS OF DATE (the Model (LOD days) row) — one
-  // rotation fewer per year than there are solar days, whatever the day's length. On the
-  // SI-day count it read 20 s short at 400 Ma and 38 s at the genesis (plan 30 §0a B).
-  const _yearSolarDaysOfDate = predictions.solarYearLodDays;
-  predictions.siderealDayReal = o.siderealDayReal = (_yearSolarDaysOfDate*_lodRealForDays)/(_yearSolarDaysOfDate+1);
-  // CURRENT family: o.siderealDayReal uses this epoch's real LOD, so the
-  // projection tracks this epoch's obliquity (OBLIQUITY_MEAN is the MEAN form).
-  // One turn of the equinox per T_p(t) (the composed clock). The RA projection
-  // reads the published ε (the hybrid via _sceneEpsTargetDeg) — measured 1e-8 s.
-  predictions.stellarDayReal = o.stellarDayReal = (o.siderealDayReal/_tierModelB().lunisolar.meanPeriodYearsAtYear(engineYear))/(_yearSolarDaysOfDate+1)*stellarDayRaProjection(_epsHybridSeriesAt(engineYear))+o.siderealDayReal;   // the PUBLISHED ε (the hybrid, the package's twin) at the engine year (R4b) — never the drawn-scene rule
+  // Sidereal/stellar day of date on the REAL solar day of date (lodReal — the Solar Day row of this folder and
+  // the Formula Verification panel's day; owner: the three Days rows ride ONE day): the model's published
+  // lengths.siderealDaySeconds / stellarDaySeconds — Y the tropical year in solar days OF DATE, the RA projection
+  // on the published ε, one equinox turn per T_p(t) (plan 76 B2/E). The IAU values stay the comparison in the
+  // panel's J2000 table on the nominal 86,400-s day; the registry's siderealDayJ2000Physical /
+  // stellarDayJ2000Physical are these two functions at 2000 — a named split, not an oversight.
+  predictions.siderealDayReal = o.siderealDayReal = _tierModelB().lengths.siderealDaySeconds(engineYear);
+  predictions.stellarDayReal = o.stellarDayReal = _tierModelB().lengths.stellarDaySeconds(engineYear);
 
   //predictions.predictedDeltat = getDeltaT();
   predictions.predictedDeltatPerYear = o.predictedDeltatPerYear = getDeltaTChangePerYear();
