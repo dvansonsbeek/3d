@@ -429,13 +429,21 @@ the gate it became.
   mean-day Y, the registry tool's kinematic count, the panel's SI-day lines);
   ONE home `model/one-source-movement` `tropicalYearLodRealDays`, every surface
   a READ, the probe's `dayRows` pair the instrument. (§1.69)
+- **A gate's finding is a failure or it is nothing** — a warning inside a green
+  chain is unread (a comment edit in a shipped slice passed 40/40 as a ⚠ and
+  failed the next chain as a stale version); a gate that judges history
+  REFUSES a history it cannot read (a depth-1 checkout read every version as
+  covered — CI blind on two pushes); `check:package-bumps`, ci.yml
+  `fetch-depth: 0`. (§1.70)
 
 ---
 
 ## Verification
 
 `npm run check` is the enforced chain — lint, typecheck, `check:boundaries`
-(the §2h licensing invariant), purity, `test:calendar` (the one-home
+(the §2h licensing invariant), `check:package-bumps` (a published package's
+version-line commit covers its shipped source; a dirty source without its bump
+fails, a shallow repository is refused — §1.70), purity, `test:calendar` (the one-home
 calendar/angle helpers against the legacy bodies), the layer gates
 (`test:layer0`, `test:cited-history`, `test:laplace-regime` — the
 Laplace-plane regime's anchor, era, limits, referees and edge rows —,
@@ -453,7 +461,10 @@ path-independent across seeds —),
 `test:constants` (the embed ≡ its sources), `test:counterfactual` (a changed
 input gives a changed, reproducible result with its own hash),
 `test:planet-model` and `test:model` (the planet model and `createModel()` ≡
-the shipped Node derivation, bit-exact), `test:sampler-purity` (values pure in
+the shipped Node derivation, bit-exact), `test:adapter-parity` (the Node
+adapter's two deliberate second instances — the counterfactual chain and the
+unseated walk — ≡ the model's published instances, 1,068 leaves EXACT, plan 77),
+`test:sampler-purity` (values pure in
 `year`, visit-order independent), `test:spin-channel`, `test:api` and
 `test:mcp` (the published API and MCP server end to end), `test:fixtures` (the
 `tools/lib` golden masters + the plan-06 baseline), `test:literals` (script.js
@@ -637,7 +648,7 @@ what actually made corrections stick here.
 | path | what |
 |---|---|
 | `src/script.js` | the browser scene + UI (monolith) over the ONE package model it builds per artifact landing (`_tierModelB()`, plan 75: the chain, the lunar theory, the one-source movement, the year lengths, the deep calendar and the Earth's inv-plane pair are READS of its published instances; the browser's own are the geometry, the UI, the fetch lifecycle, the early-recession scenario, the charts' no-handover variant); `src/sky-of-date.js`, `src/sky-orbits-worker.js`, `src/moon-origin-chapter.js`, `src/framework-images.js` beside it. The source map, the test hooks, the render loop and the GUI: hu's `/simulation-dev-reference` |
-| `tools/lib/` | the Node ADAPTER layer (plan 74) — `model.js` the ONE shipped model instance (built as the API builds it); `constants.js`, `deep-time.js`, `orbital-engine.js` bind the package's surfaces (export names fixed); `keplerian-chain.js` and `deep-orbital-history.js` Node bindings of the package factories; `scene-graph.js` the scene twin (its own placement geometry, every quantity of date a read; the browser goldens and `cross-engine` its gate); `elp-*`, `horizons-*`, the Laskar table reference data. Nothing of date is computed here; lint- and typecheck-covered; a record declaring a module here declares it by TOKENS — a style edit is a cascade edit, priced first |
+| `tools/lib/` | the Node ADAPTER layer (plan 74) — `model.js` the ONE shipped model instance (built as the API builds it); `constants.js`, `deep-time.js`, `orbital-engine.js` bind the package's surfaces (export names fixed); `keplerian-chain.js` and `deep-orbital-history.js` Node bindings of the package factories; `scene-graph.js` the scene twin (its own placement geometry, every quantity of date a read; the browser goldens and `cross-engine` its gate); `elp-*`, `horizons-*`, the Laskar table reference data. Nothing of date is computed here; two bindings are DELIBERATE second instances of a factory the model runs too — `deep-time.js`'s chain the COUNTERFACTUAL chain (the fitting pipeline's env gates folded in) and `deep-orbital-history.js`'s movement the UNSEATED walk the bank generators run on (the model is seated on their output) — both ≡ the model with no gate set, pinned by `test:adapter-parity` (plan 77); lint- and typecheck-covered; a record declaring a module here declares it by TOKENS — a style edit is a cascade edit, priced first |
 | `tools/fit/` | CLI shims for the fitting pipeline — implementations live in `packages/fitting/src` |
 | `tools/verify/` | the gates and the artifact generators — every script fails or writes (`npm run test:verify:list` for the counts; `npm run regen:cascade` for the stale set in order) |
 | `packages/physics`, `packages/model-values`, `packages/api` | the published npm packages (@essrt scope) and the API/MCP server — the website and world consume these; refits reach them via `values:package:write` + republish. One-home helpers (plan 13 B1–B3): `time/calendar`, `math/angles`, `earth/mass-chain`, `constants/units`, `deltat/deep-time-chain`. `packages/physics/src/model.js` is a COMPOSER: `createModel()`'s assembly runs the named slices of `packages/physics/src/model/` in dependency order on one shared context (plan 15 — a quantity is found by its slice's filename: `one-source-movement`, `lunar-theory`, `sun-mean-longitude`, `sun-and-eclipses`, `surface`, …; the seven forward bindings are the typed `late` set in `model/context.js`). The generators that run on the model hash the composer AND every slice (`modelSourceFiles()` in `tools/lib/artifact-inputs.js`) — except the lunar cumulative bank, which hashes the slices MINUS the eclipse tier, the cardinal instants and the surface (`modelSourceFilesExcluding`), so an eclipse edit no longer costs the 2-hour bank |

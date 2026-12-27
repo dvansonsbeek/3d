@@ -42,7 +42,10 @@ async function buildEvaluators() {
   if (evaluators) return evaluators;
   const { createModel } = await import(join(ROOT, 'packages', 'physics', 'src', 'index.js'));
   const m = createModel(undefined, { secularSeriesArtifact: require(join(ROOT, 'data', 'nbody-secular-series.json')) });
-  const chain = require(join(ROOT, 'tools', 'lib', 'deep-time.js'));   // the package's deep-time chain through its thin consumer
+  // The deep-time chain is the model's own published instance (model.deepTimeChain, walked below with the
+  // rest of the surface) — the doc documents THE MODEL, not the Node adapter's counterfactual instance of
+  // the same factory (tools/lib/deep-time.js; the two read bit-identical with no env gate set, gate
+  // test:adapter-parity; plan 77 B).
   const found = new Map(), seen = new Set();
   const walkObj = (obj, path, depth) => {
     if (!obj || (typeof obj !== 'object' && typeof obj !== 'function') || depth > 4 || seen.has(obj)) return;
@@ -54,7 +57,6 @@ async function buildEvaluators() {
     }
   };
   walkObj(m, 'model', 0);
-  walkObj(chain, 'deepTime', 0);
   evaluators = found;
   return found;
 }

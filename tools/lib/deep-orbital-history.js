@@ -16,9 +16,20 @@
  * Consumers: scripts/extract_insolation_features_deep.js (the deep-source
  * insolation feature set — the DEEP ζ tier over its whole Myr-scale grid,
  * per the no-mid-curve-handoff doctrine) through createDeepOrbitalHistory;
- * the scene graph and the cross-engine probes through createOneSourceMovement;
- * the T7 histories generator (tools/explore/t7-export-orbital-histories.mjs)
- * through createOneSourceTier — the SAME construction on its own 1-kyr grid.
+ * the fixture recorders, the cross-engine probes and the bank generators
+ * through createOneSourceMovement; the T7 histories generator
+ * (tools/explore/t7-export-orbital-histories.mjs) through createOneSourceTier
+ * — the SAME construction on its own 1-kyr grid.
+ *
+ * A DELIBERATE SECOND INSTANCE (plan 77): the model's slice builds the same
+ * factory on the same inputs (MODEL.earth.oneSourceSampleAt, MODEL.yearLengths,
+ * tools/lib/model.js) SEATED on the spin, lunar and beat banks. The bank
+ * generators (spin-axis-bank, lunar-cumulative-bank, obliquity-beat-table)
+ * must run on the UNSEATED walk — createOneSourceMovement({ bank: false }) —
+ * because a generator reading the seated model would reproduce its own
+ * input and never see a stale bank (doc 111 §1.1, §1.32). Seated, this
+ * instance reads bit-identical to the model's, leaf by leaf — the chain
+ * member test:adapter-parity pins it.
  */
 
 'use strict';

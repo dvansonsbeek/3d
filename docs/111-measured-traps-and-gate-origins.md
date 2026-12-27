@@ -104,6 +104,7 @@ below (`npm run docs:tables` checks it, `npm run docs:doc111:write` re-renders i
   - §1.67 — A regressor that is the climate state has no forward — a forecast is built from the physics that makes the pattern, and its hindcast is scored on the same event definition as the record
   - §1.68 — A conservation law conserves a COMPONENT, and a scalar form is the dominant constituent's approximation — the day's law is tested row by row on the tide models' own computation
   - §1.69 — A ratio multiplied onto a day counts THAT day — a quantity composed from two measures of one day rides ONE day
+  - §1.70 — A gate's finding is a failure or it is nothing — a warning inside a green chain is unread, and a gate that judges history fails on a history it cannot read
 - **§2 The browser tier's gates and their origins**
 - **§3 The falsification criterion — the long form**
 <!-- /generated:doc111-toc -->
@@ -3658,6 +3659,12 @@ shaded; plant `ESSRT_LUNAR_SHADE_PLANT=1` puts the cylinder back (magnitude 1.4,
 
 **The rule.** A composition of two measures of one quantity names the base both ride, and the ratio is formed on that base: `model/one-source-movement.js` `tropicalYearLodRealDays` = T_trop/LOD_real (plan 76 B2), the stellar day's Y the same function. Every surface that shows the composed quantity READS the one function — the Predictions rows, the panel's lines, the registry's `siderealDayJ2000Physical` / `stellarDayJ2000Physical` (the registry copy was a docs-tool twin, §1.58's reader class) — and the twins probe's `dayRows` pair measures the panel against the publish at eight instants. The published J2000 values moved at the µs (86,164.092228 → 86,164.092224 s; 86,164.100604 → 86,164.100599 s), the model label with them (v33.0).
 
+### 1.70 A gate's finding is a failure or it is nothing — a warning inside a green chain is unread, and a gate that judges history fails on a history it cannot read
+
+**The case (plan 77 A, 2026-12-27).** `check:package-bumps` (plan 74 H) judges commit history: the last commit that set a published package's version line must cover the last commit that touched its shipped source. Plan 76 E's commit edited a COMMENT in `packages/physics/src/model/planet-elements-of-date.js` after @essrt/physics 34.0.0's version line — source for npm, since the tarball carries the file. The gate had said so while the edit was uncommitted, as a WARNING ("uncommitted shipped-source edits with the version line unchanged") inside a chain that printed 40/40 green — and a warning in a green chain is unread; the next chain, one commit later, failed on the stale version. CI passed BOTH pushes: the runner's `actions/checkout` is depth 1, and in a shallow clone every file is an addition of the one grafted commit, so `git log -S` for the version line and `git log` for the source return the same commit and every package reads covered. Proven with `git clone --depth 1` of the deployed commit: the committed gate ✓ in the clone where the full history reads ✗.
+
+**The rule.** A gate's finding is a failure (exit 1) or it is not a finding: the dirty-source-without-bump state fails (committing it is the stale version one commit later; a bump pending in the working tree stays a warning, judged at its commit). A gate that reads history REFUSES a history it cannot read (`git rev-parse --is-shallow-repository` → exit 1) rather than passing on it — §1.37's "a gate's check must exercise what it names" — and the CI job that runs the chain checks out the full history (`fetch-depth: 0`). The version moved 34.0.0 → 34.0.1 (a PATCH for a comment-only source move; the model label unmoved). The plant `ESSRT_BUMP_PLANT=1` stays the fail-proof of the stale-version branch; it is bypassed while that package's bump is pending, by the rule above.
+
 ## 2. The browser tier's gates and their origins
 
 `npm run test:browser` runs the `src/script.js` golden masters in headless
@@ -4149,6 +4156,8 @@ points to; each gate's header states its own plant in full):
 | `ESSRT_SWEEP_PLANT=1` | `test/browser/controls-sweep.test.mjs` | the Sun's read scale ×250 on the first perturbation — the invariant row goes red |
 | `ESSRT_DEV_SMOKE_PLANT=1` | `test/browser/dev-build-smoke.test.mjs` | the built worker bundle deleted before the page opens — the worker errors, the sky falls back to the main thread with a console error, both rows red |
 | `ESSRT_LUNAR_SHADE_PLANT=1` | `test/browser/lunar-eclipse-shade.test.mjs` | the scene's `lunarShadeUseCylinder` switch on — the shade drawn with the shadow map's 6,371-km cylinder, implied magnitude 1.4 against the finder's 0.93; the radius and magnitude rows red |
+| `ESSRT_BUMP_PLANT=1` | `tools/check-package-bumps.mjs` (`check:package-bumps`) | one published package's shipped source pretended newer than its version-line commit — the stale-version failure; the gate also fails on uncommitted shipped-source edits beside an unchanged version line and refuses a shallow repository (plan 77 A: a comment edit had passed as an unread warning and a depth-1 CI checkout read every version as covered) |
+| `ESSRT_ADAPTER_PARITY_PLANT=1` | `test/adapter-parity.test.mjs` (`test:adapter-parity`) | the adapter's `meanLodSecondsAtAge(100)` perturbed by one part in 10¹² — one of 1,068 leaves apart between the Node adapter's deliberate second instances (the counterfactual chain, the unseated walk, the deep calendar, the plane scales) and the model's published ones (plan 77 A) |
 | `ESSRT_AUDIT_PLANT=1` | `tools/check-audit.mjs` (`check:audit`, a CI step: the shipped dependency set against `tools/audit-allowlist.json`) | one phantom high advisory on a shipped package — not on the allowlist, so the row fails |
 
 (`test:perf` is tightened with `ESSRT_PERF_TIGHTEN=0.01`, above; the

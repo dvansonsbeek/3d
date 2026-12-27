@@ -119,9 +119,18 @@ data/*.json ─────────┤  (the fit artifacts, the N-body artif
   factories, `scene-graph.js` the scene twin — its own placement geometry,
   every quantity of date a read) or is reference data (the ELP evaluators,
   the Horizons client, the Laskar table). Nothing of date is computed in the
-  layer; `tools/lib` is lint- and typecheck-covered, and `check:boundaries`
-  pins that physics imports nothing from it (the layer carries the GPL
-  evaluators and the Tychosium scaffold).
+  layer. Two of its bindings are DELIBERATE second instances of a factory the
+  model's slices run too, kept because the shared instance cannot serve their
+  callers: `deep-time.js`'s chain is the COUNTERFACTUAL chain (the fitting
+  pipeline's env gates `DT_CORRECTIONS_DISABLED`, `DT_RESONATOR_DISABLED`,
+  `ESSRT_GIA_ONLY_RATE_OVERRIDE` folded into its flags and fitted inputs), and
+  `deep-orbital-history.js`'s one-source movement is the UNSEATED walk the
+  bank generators run on (the model instance is seated on their output, so a
+  generator reading it would reproduce its own input). With no gate set both
+  read bit-identical to the model, leaf by leaf — the chain member
+  `test:adapter-parity` pins it (plan 77). `tools/lib` is lint- and
+  typecheck-covered, and `check:boundaries` pins that physics imports nothing
+  from it (the layer carries the GPL evaluators and the Tychosium scaffold).
 - **Static files are addressed by their repo-relative path** (`public/…`,
   `data/…`): `fetchRepoJson` reads the local copy first and falls back to the
   repository's `main` branch on a miss. The build ships `public/` and

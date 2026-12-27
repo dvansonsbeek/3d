@@ -1,15 +1,22 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// DEEP-TIME CHAIN — the Node twin of the browser's mean*AtAge family
+// DEEP-TIME CHAIN — the Node layer's COUNTERFACTUAL instance of the model's chain
 //
 // The chain is assembled ONCE in
 // @essrt/physics/deltat/deep-time-chain (the GIA α channel, the Layer-0
 // bundle, the cited Moon-distance history, the ΔT cycle stack, |s₃|, the
 // LOD/ΔT core and the lunar month chain, from the generated constants and
-// fitted coefficients). This module destructures it and keeps only what is
-// the Node engine's own: the two env gates on the ΔT stack, the deep-time
-// calendar and the scene's pos↔JD grid on it; the year lengths of date in
-// days are the shipped model's `lengths` family (tools/lib/model.js). Every
-// export name a consumer reads is kept.
+// fitted coefficients). The model's slice builds one instance of it
+// (MODEL.deepTimeChain, tools/lib/model.js); this module builds a SECOND,
+// deliberate one — the same factory on the same inputs WITH the fitting
+// pipeline's env gates folded into its flags and fitted inputs
+// (DT_CORRECTIONS_DISABLED, DT_RESONATOR_DISABLED, ESSRT_GIA_ONLY_RATE_OVERRIDE:
+// the ΔT fitter's pure-tidal residual, the resonator validation, the
+// withheld-era ladder, the posterior scan). With no gate set it reads
+// bit-identical to the model's instance, leaf by leaf — the chain member
+// test:adapter-parity pins that (plan 77). The deep-time calendar and the
+// scene's pos↔JD grid ride this instance so a gated run is gated throughout;
+// the year lengths of date in days are the shipped model's `lengths` family.
+// Every export name a consumer reads is kept.
 //
 // Conventions: t_Ma is AGE in Myr (positive = past), anchored at J2000 =
 // 2000.0 (ageAnchorYear; doc 111 §1.53); every function returns its J2000
