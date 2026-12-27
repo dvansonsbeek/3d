@@ -389,7 +389,7 @@
       "tools/lib/constants.js": "sha256-tokens:e83c5da1467aeec42a86bcd12f2f5eb42ccc95fbb91cfe3c2dc05b4ff88fd3bc",
       "tools/lib/deep-orbital-history.js": "sha256-tokens:5c987766502aac219c1e167484056257c79a9a1690d5011e48cb4207ce515cb9",
       "tools/lib/deep-time.js": "sha256-tokens:3fad8e2139d48c8437da9421899a066773f8e996c81dd0fcd8d50661094b4a3f",
-      "tools/lib/keplerian-chain.js": "sha256-tokens:b41f20ed0219642045ee087117b6e2ddd8509e05f7623d109904e508c4feb624",
+      "tools/lib/keplerian-chain.js": "sha256-tokens:c66d7790da4b4e5469def656e8c5cb9ce846e6f2cd7b018d32d3ad1ad389dc87",
       "tools/lib/model.js": "sha256-tokens:7077e51b69b41445f54cf68ef9443a1c94857c4f46fa366a1b91a6ca74b4d8f7",
       "tools/lib/precession.js": "sha256-tokens:6ebb6e904557fa653bbac2b50ff68260d824726d472f3d120dd42fc43b48f01b",
       "tools/lib/scene-graph.js": "sha256-tokens:8116c6cd728352a698416c6adb9ca0b8a14aa08eb37fc0ece0156aca50f0d062",

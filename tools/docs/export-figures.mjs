@@ -40,7 +40,8 @@
 // installed, so a figure goes stale the moment the embed moves, the way the docs' frontmatter does. Without
 // it the four climate figures sat one cascade behind (exported 2026-12-21, the ice fits re-closed 2026-12-22)
 // while the gate, comparing the paper's copy to the website's copy of the same old bytes, read green.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openSimulator } from '../../test/browser/harness.mjs';
@@ -59,11 +60,23 @@ const EMBEDS = Object.freeze(Object.fromEntries(
   Object.entries(PHYSICS).filter(([k, v]) => /_HASH$/.test(k) && typeof v === 'string').sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, `sha256:${v}`]),
 ));
 if (EMBEDS.COEFFICIENTS_HASH !== `sha256:${hashMatch[1]}`) { console.error('export-figures: the installed @essrt/physics COEFFICIENTS_HASH differs from the source embed — rebuild the package links (npm ci) before exporting'); process.exit(2); }
+// THE STAMP'S THIRD HALF (plan 76 D's finding, 2026-12-26; the plan-77 rider): the pictures are drawn by the
+// BROWSER — the simulator's own Export buttons on the built bundle — so a `src/script.js` change moves them with
+// the physics untouched. Plan 75's browser pieces moved 17 of 74 figures (the ΔT and day-length curves, the
+// inclination comparisons) while the label and every embed hash held, and the stamp read 74/74 green for a week.
+// Every browser source the bundle carries is stamped by its TOKEN fingerprint (tools/lib/artifact-inputs.js —
+// the records' convention: a comment or whitespace edit moves nothing, any literal does); hu's rule 4 recomputes
+// the same fingerprints from its sibling 3d checkout.
+const { hashSource } = createRequire(import.meta.url)('../lib/artifact-inputs.js');
+const BROWSER = Object.freeze(Object.fromEntries(
+  readdirSync(join(ROOT, 'src')).filter((f) => f.endsWith('.js')).sort().map((f) => [`src/${f}`, hashSource(`src/${f}`)]),
+));
 /** what the pictures are drawn from — stamped on every written entry */
 const STAMP = Object.freeze({
   modelVersion: JSON.parse(readFileSync(join(ROOT, 'public', 'input', 'model-version.json'), 'utf8')).modelVersion,
   coefficients: `sha256:${hashMatch[1]}`,
   embeds: EMBEDS,
+  browser: BROWSER,
 });
 
 const KV = Object.fromEntries(process.argv.slice(2).filter((a) => a.includes('=')).map((a) => { const i = a.indexOf('='); return [a.slice(0, i), a.slice(i + 1)]; }));
@@ -245,7 +258,7 @@ try {
 // entry keeps its earlier stamp, so a partial run cannot pass a stale figure off as fresh).
 if (written) {
   writeFileSync(resolve(KV.manifest), `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log(`stamped ${written} entr${written === 1 ? 'y' : 'ies'} in ${KV.manifest}: ${STAMP.modelVersion} · ${STAMP.coefficients} · ${Object.keys(EMBEDS).length} embedded-artifact hashes`);
+  console.log(`stamped ${written} entr${written === 1 ? 'y' : 'ies'} in ${KV.manifest}: ${STAMP.modelVersion} · ${STAMP.coefficients} · ${Object.keys(EMBEDS).length} embedded-artifact hashes · ${Object.keys(BROWSER).length} browser source fingerprints`);
 }
 if (failed) process.exit(1);
 console.log(`${entries.length} figure(s) → ${OUT}${PAPER ? ` (paper copies → ${PAPER})` : ''}`);
