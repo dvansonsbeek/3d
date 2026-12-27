@@ -166,7 +166,9 @@ classical constant:
   containing the budget value. The Lp T³ (1/538841 °/cy³) is likewise
   derived at 98.8% with zero free parameters — Adams–Laplace channel
   curvature with the secular ë + obliquity-carrier second order + frame
-  ṗ_A T³ (`tools/explore/v4-d3-tails.js`); the T⁴ is 41% channel with the
+  ṗ_A T³ (`tools/explore/v4-d3-tails.js` — a historical instrument on the
+  era device's obliquity curve, which plan 09 took out of the engine; this
+  paragraph is its record and the script no longer runs as written); the T⁴ is 41% channel with the
   remainder documented (0.004° at −584, clamped at deep time). Convention
   note: the Meeus literal embodies the SECULAR-theory ë; a single-line ë of
   the wrong sign flips the channel T³.
@@ -241,7 +243,9 @@ classical constant:
   full system); the catalog inputs <!--v:moonApsidalPrecessionDaysInput-->3,231.493<!--/v-->/<!--v:moonNodalPrecessionDaysInput-->6,798.38<!--/v--> are their
   equinox-of-date partners (∓ one count per precession period T_p(t)).
   The frame term ṗ_A is itself derived: the composition
-  (`tools/explore/v4-pdot-composer3.js`) builds the general-precession
+  (`tools/explore/v4-pdot-composer3.js` — a historical instrument on the era
+  device's obliquity curve, which plan 09 took out of the engine; this
+  paragraph is its record and the script no longer runs as written) builds the general-precession
   acceleration from the lab's gravity-derived ecliptic-of-date pole track
   (π̇ 47.49″/cy vs IAU 46.998) + the model ε(T) + a luni-solar cone
   about the moving pole with the classical cos ε torque law + one rate

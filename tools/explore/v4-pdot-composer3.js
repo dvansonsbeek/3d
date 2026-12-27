@@ -1,3 +1,12 @@
+// ⚠ HISTORICAL INSTRUMENT: this script ran on the era device's obliquity curve
+// (`OE.computeObliquityEarth`, the H/3 + H/8 cycle composition the device carried),
+// which plan 09 took out of the engine; the model's obliquity of date is a
+// different curve, so binding the script to it would be a different experiment,
+// not this one. Its finding — the general-precession acceleration composed from
+// the lab's ecliptic-of-date pole track, ε(T) and a luni-solar cone, landing
+// ψ̇₀ 0.013 % from the observed rate — is recorded in doc 66 (the derivation
+// record); the script stays as that record's provenance and no longer runs as
+// written (plan 73's leftover, closed 2026-12-27).
 /**
  * v4-pdot-composer3.js — framework-native ṗ derivation, experiment 3:
  * the PHYSICAL composition (no double-counting).
