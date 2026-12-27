@@ -15865,7 +15865,10 @@ const VFP_CATEGORIES = [
     model: { name: 'This model', color: '#f0b040', fn: _vfpSolarDaySecondsOfDate },
     references: [
       // the era the constant rate describes (the eclipse and lunar-laser era): dotted beyond it, no rms outside it
-      { name: 'Bills & Ray (1999)', color: '#4fc3f7', fn: solarDayPeters, validYears: [-720, 2000], sourceUrl: 'https://doi.org/10.1029/1999GL008348' },
+      // paperContinue: the paper form draws this constant-rate line ACROSS the window, dashed beyond its validity —
+      // the linear extrapolation the figure's caption compares the model against (the paper form otherwise draws
+      // no continuation: a polynomial says nothing across hundreds of kyr, a rate line is the comparison itself)
+      { name: 'Bills & Ray (1999)', color: '#4fc3f7', fn: solarDayPeters, validYears: [-720, 2000], paperContinue: true, sourceUrl: 'https://doi.org/10.1029/1999GL008348' },
       // Layer 1 (Tidal Mean) + the ecliptic term: α held at LONG-TERM (glacial-cycle)
       // MEAN value — the GIA channel's mean over the last 3 Myr (its 3-Myr mean is
       // below today's: the Earth is on average less oblate than at J2000, where the
@@ -19785,30 +19788,38 @@ function renderVFPPaperChartAlt(category, altConfig) {
   const gridColor = '#ddd';
 
   // Sample all curves; a reference is sampled inside its validity window
-  // only — the paper form draws no dotted continuation
+  // only — the paper form draws no dotted continuation — unless it declares
+  // `paperContinue` (a constant-rate line whose extrapolation IS the
+  // comparison): sampled across the window, drawn dashed beyond its validity.
   const allCurves = [
     { ...V.model, color: modelColor },
     ...V.references
       .map((r) => ({ ...r, color: r.preserveColor ? r.color : refColors[r.refIndex % refColors.length] }))
   ];
+  const samples = allCurves.map(() => []);
+  for (let i = 0; i <= nSamples; i++) {
+    const yr = yearMin + i * step;
+    allCurves.forEach((curve, ci) => {
+      const inValidity = ci === 0 || _vfpRefValid(curve, yr);
+      const v = inValidity || curve.paperContinue ? curve.fn(yr) : NaN;
+      samples[ci].push({ yr, v: Number.isFinite(v) ? v : NaN, valid: inValidity });
+    });
+  }
+  // THE LEGEND NAMES WHAT IS DRAWN: a reference sampled across less than a tenth of the window is neither
+  // listed nor drawn (the Solar Day figure's ±250-kyr window listed Bills & Ray in the palette's red for a
+  // three-sample stub under the model line — the plan-77 riders' finding, 2026-12-27).
+  const drawnFraction = samples.map((s) => s.filter(({ v }) => Number.isFinite(v)).length / (nSamples + 1));
+  const shown = allCurves.map((c, ci) => ci === 0 || drawnFraction[ci] >= 0.1);
   // the standard export page: title + legend rows (they wrap; a single row
   // clipped at both page edges with five long names), the plot under them
   const head = chartExportHeader(alt.title, [
-    ...allCurves.map((c, ci) => ({ name: c.name, color: c.color, dash: !!c.dash, bold: ci === 0 })),
+    ...allCurves.filter((c, ci) => shown[ci]).map((c) => ({ name: c.name + (c.paperContinue ? ' (extrapolated)' : ''), color: c.color, dash: !!c.dash, bold: c === allCurves[0] })),
     ...(category.referencePoints || []).map((g) => ({ name: g.name, color: g.paperColor || g.color })),
     ...(category.referenceBands || []).map((b) => ({ name: b.name, color: b.paperColor || b.color })),
   ], W);
   PAD.t = head.bottom + 12;
   const H = PAD.t + 405 + PAD.b;   // a 405-px plot whatever the legend's height
   const plotH = H - PAD.t - PAD.b;
-  const samples = allCurves.map(() => []);
-  for (let i = 0; i <= nSamples; i++) {
-    const yr = yearMin + i * step;
-    allCurves.forEach((curve, ci) => {
-      const v = ci === 0 || _vfpRefValid(curve, yr) ? curve.fn(yr) : NaN;
-      samples[ci].push({ yr, v: Number.isFinite(v) ? v : NaN });
-    });
-  }
 
   // y range: the designed one when given, else from the sampled data with
   // an 8 % margin and six round ticks
@@ -19906,9 +19917,14 @@ function renderVFPPaperChartAlt(category, altConfig) {
   // Curves
   let curvePaths = '';
   allCurves.forEach((curve, ci) => {
-    const d = buildPath(samples[ci]);
+    if (!shown[ci]) return;
+    const d = buildPath(samples[ci].filter((s) => s.valid !== false));
     const dashAttr = curve.dash ? ' stroke-dasharray="6,4"' : '';
     curvePaths += `<path d="${d}" fill="none" stroke="${curve.color}" stroke-width="${ci === 0 ? 2 : 1.5}" clip-path="url(#vfp-paper-alt-clip)"${dashAttr}/>`;
+    if (curve.paperContinue) {   // the extrapolation beyond the validity window, dashed
+      const dOut = buildPath(samples[ci].filter((s) => s.valid === false));
+      if (dOut) curvePaths += `<path d="${dOut}" fill="none" stroke="${curve.color}" stroke-width="1.5" stroke-dasharray="6,4" clip-path="url(#vfp-paper-alt-clip)"/>`;
+    }
   });
 
   // J2000 marker

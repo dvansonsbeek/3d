@@ -1327,6 +1327,22 @@ export const VALUES = {
         unit: 'ms',
         note: 'LOD_real of J2000 minus the SI day of 86,400 s — the split between the IAU day constants and the simulator\'s sidereal/stellar day readouts',
       },
+      // The SAME split on each derived day: the published day on LOD_real minus its IAU input on the 86,400-s
+      // day. Not the solar excess itself — that excess scaled by the sidereal (stellar) day's ratio to the solar
+      // day, 1.695 ms against 1.70 (the paper's "differ by the day's excess" was the approximation; the hu
+      // reviewer's finding, 2026-12-27, after plan 76 B2 moved the pair across a rounding boundary).
+      siderealDayJ2000ExcessMs: {
+        get: () => (model().lengths.siderealDaySeconds(2000) - astro.yearLengthRef.siderealDay) * 1000,
+        render: (v) => Number(v).toFixed(2),
+        unit: 'ms',
+        note: 'siderealDayJ2000Physical minus siderealDayInputSeconds — the sidereal day\'s own excess on LOD_real over its IAU value',
+      },
+      stellarDayJ2000ExcessMs: {
+        get: () => (model().lengths.stellarDaySeconds(2000) - astro.yearLengthRef.stellarDay) * 1000,
+        render: (v) => Number(v).toFixed(2),
+        unit: 'ms',
+        note: 'stellarDayJ2000Physical minus stellarDayInputSeconds — the stellar day\'s own excess on LOD_real over its IAU 2000A value',
+      },
     };
   })(),
 
@@ -3108,6 +3124,18 @@ export const VALUES = {
       tropicalYearWSJ2000Days: { get: () => y.tropicalYearWS, render: (v) => String(v), unit: 'days', note: 'Meeus & Savoie 1992' },
       siderealDayInputSeconds: { get: () => y.siderealDay, render: (v) => thousands(v, 6), unit: 's', note: 'IERS input' },
       stellarDayInputSeconds: { get: () => y.stellarDay, render: (v) => thousands(v, 6), unit: 's', note: 'IERS input' },
+      // The observed ΔT's minimum in the Addendum 2020 record (public/input/morrison-2021-addendum-deltaT.json,
+      // rows [year, ΔT s, σ s]) — RECORDED, not typed: the website's timekeeping page had typed "~−3 s near 1900"
+      // (the 1899 value) where the record's minimum is −5.0 s in 1895 and zero is crossed in 1902 (the hu
+      // reviewer's finding, 2026-12-27; §1.54).
+      deltaTAddendumMinimumSeconds: {
+        get: () => rd('public/input/morrison-2021-addendum-deltaT.json').rows.reduce((m, r) => (r[1] < m[1] ? r : m))[1],
+        render: (v) => Number(v).toFixed(1), unit: 's', note: 'the minimum ΔT of the Addendum 2020 record (TT − UT, the IERS long-term series)',
+      },
+      deltaTAddendumMinimumYear: {
+        get: () => Math.floor(rd('public/input/morrison-2021-addendum-deltaT.json').rows.reduce((m, r) => (r[1] < m[1] ? r : m))[0]),
+        render: (v) => String(v), unit: 'yr', note: 'the calendar year of the Addendum 2020 record\'s minimum ΔT',
+      },
       obliquityJ2000Arcsec: { get: () => astro.earthOrbital.obliquityJ2000_deg * 3600, render: (v) => v.toFixed(3), unit: 'arcsec', note: 'IAU 2006' },
       obliquityRateArcsecPerCy: { get: () => astro.earthOrbital.obliquityRate_arcsecPerCentury, render: (v) => String(v), unit: 'arcsec/cy', note: 'IAU 2006' },
     };
