@@ -19887,7 +19887,24 @@ function renderVFPPaperChartAlt(category, altConfig) {
   const clipDef = `<defs><clipPath id="vfp-paper-alt-clip"><rect x="${PAD.l}" y="${PAD.t}" width="${plotW}" height="${plotH}"/></clipPath></defs>`;
 
   // Horizontal reference lines with labels on the right
+  // The J2000 callout's geometry, computed BEFORE the reference lines so a line label can step out of its way:
+  // the callout box sits above-right of the marker (above-left at the right edge); a line label is right-aligned
+  // 4 px above its line, so a model that sits ON a reference line at J2000 (the Solar Day on the 86,400-s baseline,
+  // 1.7 ms apart) put the two in one band — the Solar Day figure's label overprint (the hu reviewer's round,
+  // 2026-12-27). Fixed as its class: a line label whose box the callout covers moves to the LEFT end of its line.
+  const j2000x = xScale(2000).toFixed(1);
+  const j2000val = V.model.fn(2000);
+  const j2000On = Number.isFinite(j2000val) && j2000val >= yMin && j2000val <= yMax;
+  const j2000y = j2000On ? yScale(j2000val).toFixed(1) : '0';
+  const j2000text = `J2000; ${(V.fmtValue || (v => v.toFixed(V.precision)))(j2000val)}`;
+  const j2000tw = j2000text.length * 5.8 + 12;
+  const j2000AtRightEdge = Number(j2000x) + j2000tw + 12 > W - PAD.r;
+  const j2000tx = j2000AtRightEdge ? Number(j2000x) - j2000tw - 4 : Number(j2000x) + 8;
+  const j2000ty = Number(j2000y) - 12;
+  const j2000Box = j2000On ? { x0: j2000tx - 4, x1: j2000tx - 4 + j2000tw, y0: j2000ty - 10, y1: j2000ty + 6 } : null;
+
   let refLinesSVG = '';
+  let refLabelsOverCurvesSVG = '';   // a moved label and its halo, composed AFTER the curves (which paint over anything before them)
   if (alt.refLines) {
     for (const rl of alt.refLines) {
       const val = typeof rl.value === 'function' ? rl.value() : rl.value;
@@ -19896,7 +19913,15 @@ function renderVFPPaperChartAlt(category, altConfig) {
       const dashAttr = rl.dash ? ' stroke-dasharray="6,4"' : '';
       const labelY = Number(y) + (rl.yOffset || 0);
       refLinesSVG += `<line x1="${PAD.l}" y1="${y}" x2="${W - PAD.r}" y2="${y}" stroke="${rl.color}" stroke-width="1"${dashAttr}/>`;
-      refLinesSVG += `<text x="${W - PAD.r - 4}" y="${labelY - 4}" text-anchor="end" fill="${rl.color}" font-size="9" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">${rl.label}</text>`;
+      // the label's own box (9-px text, ~5.3 px per glyph, ending 4 px above the line) against the J2000 callout's
+      const labelW = String(rl.label).length * 5.3;
+      const collides = !!j2000Box && labelY - 13 < j2000Box.y1 && labelY > j2000Box.y0 && W - PAD.r - 4 - labelW < j2000Box.x1 && W - PAD.r - 4 > j2000Box.x0;
+      const labelX = collides ? PAD.l + 4 : W - PAD.r - 4;
+      // a moved label takes a white halo (the callout box's own device): the left end of a window is where the
+      // curves are dense (the cardinal years' 100-kyr figure), and a 9-px grey label under five curves is unread
+      const labelSVG = `<text x="${labelX}" y="${labelY - 4}" text-anchor="${collides ? 'start' : 'end'}" fill="${rl.color}" font-size="9" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">${rl.label}</text>`;
+      if (collides) refLabelsOverCurvesSVG += `<rect x="${labelX - 2}" y="${labelY - 13}" width="${labelW + 4}" height="12" rx="2" fill="white" fill-opacity="0.85"/>` + labelSVG;
+      else refLinesSVG += labelSVG;
     }
   }
 
@@ -19927,18 +19952,10 @@ function renderVFPPaperChartAlt(category, altConfig) {
     }
   });
 
-  // J2000 marker
-  const j2000x = xScale(2000).toFixed(1);
-  const j2000val = V.model.fn(2000);
+  // J2000 marker (its geometry computed above the reference lines)
   let j2000marker = '';
-  if (Number.isFinite(j2000val) && j2000val >= yMin && j2000val <= yMax) {
-    const j2000y = yScale(j2000val).toFixed(1);
+  if (j2000Box) {
     j2000marker = `<circle cx="${j2000x}" cy="${j2000y}" r="3.5" fill="${modelColor}" stroke="white" stroke-width="1.5"/>`;
-    const j2000text = `J2000; ${(V.fmtValue || (v => v.toFixed(V.precision)))(j2000val)}`;
-    const j2000tw = j2000text.length * 5.8 + 12;
-    const j2000AtRightEdge = Number(j2000x) + j2000tw + 12 > W - PAD.r;
-    const j2000tx = j2000AtRightEdge ? Number(j2000x) - j2000tw - 4 : Number(j2000x) + 8;
-    const j2000ty = Number(j2000y) - 12;
     j2000marker += `<rect x="${j2000tx - 4}" y="${j2000ty - 10}" width="${j2000tw}" height="16" rx="3" fill="white" stroke="#ccc" stroke-width="0.7"/>`;
     j2000marker += `<text x="${j2000tx + 2}" y="${j2000ty + 2}" fill="${textColor}" font-size="9.5" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">${j2000text}</text>`;
   }
@@ -19954,7 +19971,7 @@ function renderVFPPaperChartAlt(category, altConfig) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg viewBox="0 0 ${W} ${Hp}" width="${W}" height="${Hp}" xmlns="http://www.w3.org/2000/svg" font-family="Inter,Helvetica,Arial,sans-serif">
   <rect width="${W}" height="${Hp}" fill="white"/>
-  ${clipDef}${grid}${refLinesSVG}${eventsSVG}${yAxisLabel}${xAxisLabel}${head.svg}${pointsSVG}${curvePaths}${j2000marker}${chartExportCredit(W, Hp)}
+  ${clipDef}${grid}${refLinesSVG}${eventsSVG}${yAxisLabel}${xAxisLabel}${head.svg}${pointsSVG}${curvePaths}${refLabelsOverCurvesSVG}${j2000marker}${chartExportCredit(W, Hp)}
 </svg>`;
 }
 

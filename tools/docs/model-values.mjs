@@ -236,6 +236,18 @@ const chainInclStats = (() => {
 // The package model on the SERIES tier (the API's construction), built lazily
 // on the first key that reads it (the spin-channel keys).
 const phys = await import('@essrt/physics');
+/** The reference package's published constant-rate solar-day line (Bills & Ray 1999), built once on the model's own
+ *  J2000 JD and Julian century — the two keys billsRayNetLod* read it, never a typed slope. */
+const billsRayCurve = (() => {
+  let f = null;
+  return () => {
+    if (!f) {
+      const { createPublishedCurves } = require(join(ROOT, 'packages', 'reference', 'src', 'published-curves.cjs'));
+      f = createPublishedCurves({ yearToJDApprox: (y) => C.j2000JD + (y - 2000) * (C.julianCenturyDays / 100), j2000JD: C.j2000JD, julianCenturyDays: C.julianCenturyDays }).solarDayPeters;
+    }
+    return f;
+  };
+})();
 const { scaffoldOrbitInputs } = (await import('@essrt/physics/planets/geometry')).default;   // the planets' sidereal periods (ONE home)
 const physModel = (() => {
   /** @type {any} */ let m;
@@ -1636,6 +1648,22 @@ export const VALUES = {
       dayLawSpinMomentSW0: { get: () => dtl().dayLengthLaw.spinMomentSW0, render: (v) => Number(v).toFixed(5), note: 'S_W = d(Cω)/dω ÷ C at J2000 — the polar moment of inertia\'s spin dependence through the rotational flattening (Daher et al. 2021 eqs. 16–17; k_2f 0.93, s_f 0.09)' },
       lunarBrakingRefereeMsPerCy: { get: () => { const R = require(join(ROOT, 'packages', 'reference', 'src', 'lod-budget-referees.cjs')).LOD_BUDGET_REFEREES.daher2021, d = dtl(); const k = d.solarTorque.kSolarFraction; let s = 0; for (const [n, v] of Object.entries(R.spinDecelerationArcsecPerCy2)) s += R.solarOnlyConstituents.includes(n) ? 0 : R.lunisolarConstituents.includes(n) ? (1 - k) * v : v; return d.dayLengthLaw.lodRateMsPerCyFromArcsecPerCy2(s); }, render: (v) => fmtSignedPct(v, 2), unit: 'ms/cy', note: 'the tide models\' own lunar braking: Daher et al. 2021 Table 6\'s lunar constituents plus the lunar part of K1 and K2 on the model\'s partition — the referee of the chain\'s lunar row, never its source' },
       lunarBrakingClosureWorstRowPct: { get: () => { const R = require(join(ROOT, 'packages', 'reference', 'src', 'lod-budget-referees.cjs')).LOD_BUDGET_REFEREES.daher2021, L = dtl().dayLengthLaw; let w = 0; for (const [n, v] of Object.entries(R.spinDecelerationArcsecPerCy2)) { if (R.solarOnlyConstituents.includes(n) || Math.abs(v) < 10) continue; const c = L.closureSpinDecelerationArcsecPerCy2({ daMmPerYr: R.semiMajorAxisRateMmPerYr[n] ?? 0, dePer1e12PerYr: R.eccentricityRatePer1e12PerYr[n], diMuasPerYr: R.inclinationRateMuasPerYr[n], depsMuasPerYr: R.obliquityRateMuasPerYr[n] }); w = Math.max(w, Math.abs(c / v - 1) * 100); } return w; }, render: (v) => Number(v).toFixed(2), unit: '%', note: 'the worst lunar or lunisolar row (|dω/dt| ≥ 10 ″/cy²) of the vertical law\'s closure against the tide models\' table — the law\'s test, row by row (test:lunar-braking)' },
+      // The Solar Day figure's red comparator — the reference package's published constant-rate line
+      // (published-curves.cjs solarDayPeters: the eclipse and lunar-laser era's constant NET lengthening, registered on
+      // the chart as Bills & Ray 1999, doi:10.1029/1999GL008348) — read off the curve itself: its slope over one
+      // Julian century and the year it crosses the 86,400-s day. The paper's caption had typed it as a 3.8 cm/yr
+      // tidal extrapolation after Dickey 1994 (the hu reviewer's finding, 2026-12-27): a different source, quantity
+      // and physics — the line is the observed net rate, the tide alone sits at tidalBrakingTotalMsPerCy.
+      billsRayNetLodRateMsPerCy: {
+        get: () => { const f = billsRayCurve(); return (f(2100) - f(2000)) * 1000; },
+        render: (v) => Number(v).toFixed(2), unit: 'ms/cy',
+        note: 'the slope of the published constant-rate solar-day line (Bills & Ray 1999) over one Julian century — the observed net rate of the eclipse and lunar-laser era',
+      },
+      billsRayNetLodZeroYear: {
+        get: () => { const f = billsRayCurve(); return Math.round(2000 - 100 * (f(2000) - 86400) / (f(2100) - f(2000))); },
+        render: (v) => String(v), unit: 'yr',
+        note: 'the year the published constant-rate solar-day line crosses the 86,400-s day (its anchor — the SI second\'s calibration era)',
+      },
       tidalBrakingTotalMsPerCy: { get: () => { const d = dtl().dLodDtDecompositionAtAge(-5e-7); return d.tidal + d.solar; }, render: (v) => fmtSignedPct(v, 2), unit: 'ms/cy', note: 'lunar + solar braking at J2000 under the day-length law — against the tide models\' table total (tidalBrakingTableTotalMsPerCy) and the literature\'s +2.40 ± 0.01' },
       tidalBrakingTableTotalMsPerCy: { get: () => { const R = require(join(ROOT, 'packages', 'reference', 'src', 'lod-budget-referees.cjs')).LOD_BUDGET_REFEREES.daher2021; return dtl().dayLengthLaw.lodRateMsPerCyFromArcsecPerCy2(Object.values(R.spinDecelerationArcsecPerCy2).reduce((s, v) => s + v, 0)); }, render: (v) => fmtSignedPct(v, 2), unit: 'ms/cy', note: 'Daher et al. 2021 Table 6\'s fourteen Earth-tide constituents summed, on the model\'s J2000 day' },
       dayLawDeepDayShiftAt2460Hr: { get: () => { const d = dtl(); return (d.meanLodSecondsAtAge(2460) - d.dayLengthLaw.scalarSeedLodSecondsAtAge(2460)) / 3600; }, render: (v) => fmtSignedPct(v, 3), unit: 'h', note: 'the day at 2.46 Ga under the vertical law minus the former scalar law\'s (the spin-dependent moment lengthens it) — a quarter of the smallest paleo band' },
