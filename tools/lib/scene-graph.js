@@ -21,7 +21,6 @@ const DT = require('./deep-time');
 const { MODEL } = require('./model');
 const KC = require('./keplerian-chain.js');
 const { createMoonApparent } = require('@essrt/physics/moon/apparent');
-const { createLunarPlaneScales } = require('@essrt/physics/moon/plane-of-date');
 const _FRAME = require('@essrt/physics/earth/frame-of-date');
 const _PLANE = require('@essrt/physics/moon/plane-of-date');
 const _SCENE_EPS = require('@essrt/physics/earth/scene-obliquity');
@@ -62,18 +61,6 @@ let _moonApparentMTools = null;
 function _moonApparentM() {
   if (_moonApparentMTools === null) _moonApparentMTools = createMoonApparent();
   return _moonApparentMTools;
-}
-// plan 31 A2: the lunar plane of date's shapes on the chain's regime readers
-// (ONE home moon/plane-of-date) — the Moon stack's base tilt reads them.
-let _lunarPlaneScalesMTools = null;
-function _lunarPlaneScalesAtAgeTools() {
-  if (_lunarPlaneScalesMTools === null) {
-    _lunarPlaneScalesMTools = createLunarPlaneScales({
-      tiltDegAtAge: DT.meanLaplaceTiltFromEclipticDegAtAge,
-      freeInclinationDegAtAge: DT.meanLunarFreeInclinationDegAtAge,
-    });
-  }
-  return _lunarPlaneScalesMTools;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -477,14 +464,15 @@ function _chainHelioAU(target, jd) {
 // 10′ at −3000, the rendered Sun ∓19″ in declination against Horizons at the
 // 2000 equinoxes — docs/41.
 // ═══════════════════════════════════════════════════════════════════════════
-/** The Laplace plane's tilt from the ecliptic of date, degrees (the series' anchor × the chain's shape). @param {number} jdUT */
+/** The Laplace plane's tilt from the ecliptic of date, degrees (the series' anchor × the shape of the
+ *  model's published plane scales — moon.planeScalesAtAge, ONE home moon/plane-of-date; plan 77). @param {number} jdUT */
 function _moonPlaneTiltDegAtJDTools(jdUT) {
-  const ps = _lunarPlaneScalesAtAgeTools()((2000 - _osmYearForJD(jdUT)) / 1e6);
+  const ps = MODEL.moon.planeScalesAtAge(MODEL.epoch.yearToTMa(_osmYearForJD(jdUT)));
   return _PLANE.LUNAR_PLANE_TILT_ANCHOR_DEG * (ps ? ps.tiltShape : 1);
 }
 /** The Moon's free inclination to its Laplace plane of date, degrees (the chain's derived history). @param {number} jdUT */
 function _moonFreeInclinationDegAtJDTools(jdUT) {
-  return DT.meanLunarFreeInclinationDegAtAge((2000 - _osmYearForJD(jdUT)) / 1e6) ?? C.moonEclipticInclinationJ2000;
+  return DT.meanLunarFreeInclinationDegAtAge(MODEL.epoch.yearToTMa(_osmYearForJD(jdUT))) ?? C.moonEclipticInclinationJ2000;
 }
 /** The scene's ε at an engine year: the hybrid inside its domain, the cited mean with the hybrid's
  *  wobble beyond (C¹ hand-over) — the model's own published surface (ONE home earth/scene-obliquity).

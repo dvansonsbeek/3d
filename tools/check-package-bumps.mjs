@@ -15,12 +15,16 @@
  * WHAT IT CATCHES
  *   For every PUBLISHED package: the last commit that changed the package's `"version"` line must
  *   be the same as, or a descendant of, the last commit that touched the package's shipped
- *   source. Uncommitted source edits beside an unchanged version line are reported as a warning
- *   (the bump lands with the commit; the gate judges history).
+ *   source. Uncommitted shipped-source edits beside an unchanged version line FAIL too — a comment
+ *   is source for npm, and committing that state makes the stale version one commit later. A bump
+ *   pending in the working tree is a warning (judged at its commit). A shallow repository is
+ *   refused: with one grafted commit every version reads covered, so the gate would be blind.
  *
- *   node tools/check-package-bumps.mjs            check (exit 1 on a stale version)
+ *   node tools/check-package-bumps.mjs            check (exit 1 on a stale version, a dirty source
+ *                                                   without its bump, or a shallow repository)
  *   ESSRT_BUMP_PLANT=1 node tools/check-package-bumps.mjs   the fail-proof: one package's source
- *                                                   pretended newer than its version
+ *                                                   pretended newer than its version (bypassed while
+ *                                                   that package's bump is pending, by the rule above)
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,6 +43,14 @@ const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8'
 
 const failures = [];
 const warnings = [];
+// The gate reads commit history: in a SHALLOW clone every file is an addition of the one grafted commit,
+// so the version line's commit and the source's commit coincide and every package reads covered — the
+// gate is blind, not green. The runner's default checkout is depth 1 (ci.yml sets fetch-depth 0 for
+// the chain's job since plan 77 A); a shallow repository is refused, never passed.
+if (git('rev-parse', '--is-shallow-repository') === 'true') {
+  console.error('✗ check-package-bumps: a shallow repository has no history to judge — fetch the full history (fetch-depth: 0)');
+  process.exit(1);
+}
 for (const pkg of PUBLISHED) {
   const pkgJson = join(pkg.dir, 'package.json');
   const version = JSON.parse(readFileSync(join(ROOT, pkgJson), 'utf8')).version;
@@ -63,9 +75,13 @@ for (const pkg of PUBLISHED) {
       '    bump the version (and the model label if a published value moved) before the next publish — npm\'s copy of this version is already a different source',
     );
   }
+  // Uncommitted shipped-source edits beside an unchanged version line FAIL: committing that state is
+  // exactly the stale version this gate exists to catch, one commit later (plan 76 E's comment edit in
+  // planet-elements-of-date.js passed a 40/40 chain as a warning and failed the next chain as a stale
+  // 34.0.0 — a warning inside a green chain is unread; plan 77 A).
   const dirty = git('status', '--porcelain', '--', ...pkg.shipped);
   const versionDirty = git('status', '--porcelain', '--', pkgJson);
-  if (dirty && !versionDirty) warnings.push(`${pkg.name}: uncommitted shipped-source edits with the version line unchanged — bump in the same commit`);
+  if (dirty && !versionDirty) failures.push(`${pkg.name} ${version}: uncommitted shipped-source edits with the version line unchanged — bump in the same commit (npm's copy of ${version} would be a different source)`);
 }
 
 const label = 'check-package-bumps (a published package\'s version covers its source)';
