@@ -2486,8 +2486,9 @@ anchor offset, the frame check):
   constants the exact rotation differs by 0.107″ rms (0.31″ max) in the
   era — the sidebands at L′ ± (2D − M′) and L′ ± 2D below Meeus's cutoff —
   and the referee's β scatter drops by exactly that quadrature,
-  1.019 → 1.014″; with the model's 8.30″ in place of the 8.05″ anchor it
-  reads 1.017″: the fitted anchor stays, the shape is the physics (the R
+  1.019 → 1.014″; with the solve's own J2000 value in place of the 8.05″
+  anchor it reads 1.017″ (the instrument's reading at 8.30″; the solve reads
+  8.25″ since plan 78 B): the fitted anchor stays, the shape is the physics (the R
   precedent). The sideband asymmetry alone (127/−115 against the
   geometry's 127/−123) is 0.02″.
 - **The longitude's first order is already fitted — re-applying it
