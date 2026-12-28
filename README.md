@@ -51,7 +51,7 @@ The same machinery, checked against independent records across six orders of mag
 | Cardinal points (equinoxes and solstices) | JPL Horizons, −3000 to +2000 | <!--v:cardinalVsHorizonsMeanMin-->−0.23<!--/v--> min mean |
 | Solar eclipses | <!--v:solarAudit26Total-->26<!--/v-->-event documented audit, −762 to 2026 CE | <!--v:solarAudit26ScanReach-->21<!--/v-->/<!--v:solarAudit26Total-->26<!--/v--> with the umbra reaching the observation site |
 | Lunar eclipse timings | Stephenson 2016, <!--v:lunarEventsTotal-->267<!--/v-->-event set | <!--v:lunarResidualMinutes-->20.2<!--/v--> min mean \|residual\|, with no parameter fitted to any individual eclipse |
-| Earth's obliquity | La2004 (theory) | <!--v:obliqVsLa2004RmsLast100KyrArcsec-->19.4<!--/v-->″ rms over the last 100 kyr; <!--v:obliqVsLa2004RmsLastMyrArcsec-->125.0<!--/v-->″ rms over the last 1 Myr |
+| Earth's obliquity | La2004 (theory) | <!--v:obliqVsLa2004RmsLast100KyrArcsec-->19.4<!--/v-->″ rms over the last 100 kyr; <!--v:obliqVsLa2004RmsLastMyrArcsec-->124.9<!--/v-->″ rms over the last 1 Myr |
 | Climate record | CenCO2PIP, 0–66 Ma | R² = <!--v:canonCenco2pipTotal-->0.692<!--/v--> |
 | Devonian day count | Wells 1963 coral growth bands, 380 Ma | <!--v:anchorWellsFlagship380Pred-->402.19<!--/v--> days per year predicted against the paleontological 400 (<!--v:anchorWellsFlagship380DeltaPct-->+0.55<!--/v--> %) |
 | Deep-time precession | Dated Precambrian sections | gated at 1.4 and 2.46 Ga |
@@ -64,7 +64,7 @@ The numbers were derived from measurement, not theorized, and the same engine pr
 
 The clock is not fixed. Two physically independent drivers stretch the model's periods across geological time:
 
-- **Driver 1 — Earth–Moon tidal evolution.** The day lengthens, the Moon recedes, and the mean lunisolar precession period follows the composed torque rate — Earth's spin carrying the solar and lunar torques, the lunar torque growing as the Moon was closer. The axial precession period was <!--v:axialPrecAtDevonian-->21,286<!--/v--> years in the Devonian, is <!--v:axialPrecRound-->~25,772<!--/v--> years today and reaches <!--v:axialPrecAt200MyrFuture-->28,282<!--/v--> years in 200 Myr; the obliquity band follows the beat of that precession against the orbit's nodal mode.
+- **Driver 1 — Earth–Moon tidal evolution.** The day lengthens, the Moon recedes, and the mean lunisolar precession period follows the composed torque rate — Earth's spin carrying the solar and lunar torques, the lunar torque growing as the Moon was closer. The axial precession period was <!--v:axialPrecAtDevonian-->21,282<!--/v--> years in the Devonian, is <!--v:axialPrecRound-->~25,772<!--/v--> years today and reaches <!--v:axialPrecAt200MyrFuture-->28,285<!--/v--> years in 200 Myr; the obliquity band follows the beat of that precession against the orbit's nodal mode.
 - **Driver 2 — solar mass loss.** Every orbit slowly expands by Kepler's third law. The long-eccentricity band stays at its modern class, scaled only by the measured solar-mass history.
 
 The climate formula rides the engine's own orbital lines — the beats of the N-body chain's secular modes with the precession clock, together with the 405.6-kyr eccentricity family ([Doc 92](docs/92-climate-formula.md)). Their *periods* are what the model commits to: a significant climate peak that is none of them would falsify the orbital-forcing layer. The deep-time theory, its predictions and the Earth–Moon genesis epoch are in [Doc 99 — ESSRT](docs/99-expanding-solar-system-resonance-theory.md).

@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v33.0
+modelVersion: v34.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -934,9 +934,9 @@ band therefore follows the BEAT, **2π/(ψ̇(t) − |s₃|)**. The composed
 period T_p(t) is the model's one deep-time clock, and the rock reads it
 directly: the composed rate matches the
 Precambrian precession constants
-(<!--v:anchorXiamalingPrec1400Pred-->85.93<!--/v--> vs Meyers &
+(<!--v:anchorXiamalingPrec1400Pred-->85.97<!--/v--> vs Meyers &
 Malinverno 2018's 85.79 ± 2.72 ″/yr at 1.4 Ga,
-<!--v:anchorLantinkPrec2460Pred-->108.15<!--/v--> vs Lantink et al.
+<!--v:anchorLantinkPrec2460Pred-->108.21<!--/v--> vs Lantink et al.
 2022's 108.6 ± 8.5 ″/yr at 2.46 Ga — both paleo-anchors gate rows). The
 registry keys `obliqBeat*Kyr` (the
 beat) / `obliqPrecScaled*Kyr` (the pure precession-scaling

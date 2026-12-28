@@ -75,8 +75,8 @@ The canonical assembly, wired once inside the package:
 import { createModel, DEFAULT_CONSTANTS } from '@essrt/physics';
 
 const model = createModel();
-model.identity.modelVersion;          // 'v33.0' — the shipped model identity, both content hashes beside it
-model.lunisolar.meanPeriodYearsAtYear(2000 - 380e6); // 21286 — the Devonian precession period
+model.identity.modelVersion;          // 'v34.0' — the shipped model identity, both content hashes beside it
+model.lunisolar.meanPeriodYearsAtYear(2000 - 380e6); // 21282 — the Devonian precession period
 model.epoch.lodSecondsAtYear(2000 - 380e6);          // 78457 — the Devonian day (Wells 1963's coral count)
 model.earth.obliquityDeg(2000);       // 23.4393
 model.cardinal.jd(2000, 'SS');        // 2451716.5750 — June solstice 2000, the apparent Sun's crossing (USNO 2451716.575)

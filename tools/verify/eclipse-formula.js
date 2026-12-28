@@ -112,6 +112,11 @@ async function main() {
       }
     }
     for (const f of formula) {
+      // a window's two ends belong to neither side: the finder brackets a greatest-eclipse minimum INSIDE the
+      // window, the formula lists every syzygy to the end — an eclipse inside the matching half-day of either
+      // end is not a disagreement (measured at the edge: a Total 0.035 d before the end, found by the finder
+      // from any start before it; the edge's set rephases under any model change, so the ends move)
+      if (f.jdUT < jdUT0 + 0.5 || f.jdUT > jdUT0 + spanDays - 0.5) continue;
       if (f.type !== null && !finder.some((e) => Math.abs(f.jdUT - e.jd) < 0.5)) {
         // at the edge an eclipse the finder did not find is tolerated where the formula's own distance sits
         // within the jitter's reach of the outer limit (σ within tol.dist of the penumbral limit; |β| within

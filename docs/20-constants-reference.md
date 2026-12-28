@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v33.0
+modelVersion: v34.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -37,7 +37,7 @@ The constants have ONE home: the generated module of `@essrt/physics` (`DEFAULT_
 | Planet orbital periods (Part 4 `orbitalPeriodInputDays`) | `meanPlanetOrbitalPeriodAtAge(t_Ma, T_p_J2000_s)` |
 | α(t) GIA correction → ΔT | `meanDeltaTSecondsAtAge(t_Ma)` |
 
-At Devonian (380 Ma) T_p ≈ <!--v:axialPrecAtDevonian-->21,286<!--/v--> yr; at +200 Myr T_p ≈ <!--v:axialPrecAt200MyrFuture-->28,282<!--/v--> yr.
+At Devonian (380 Ma) T_p ≈ <!--v:axialPrecAtDevonian-->21,282<!--/v--> yr; at +200 Myr T_p ≈ <!--v:axialPrecAt200MyrFuture-->28,285<!--/v--> yr.
 
 ---
 

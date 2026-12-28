@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v33.0
+modelVersion: v34.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -2306,25 +2306,51 @@ principles in SI (DE440's GM, the hydrostatic J₂, the chain's LOD, distance,
 ε̄ and moment of inertia; the lunar term on the bulge from the masses,
 1.0062 of the third-law pair), reads a mean spin precession of 1,912 yr
 over 20 kyr at the edge against the steady state's 2,006 on the p_A
-anchor and the first-principles lock bound's 1,891 — the 2.4 % anchor
-convention plus the start's transient; the 9-yr and the 17,600-yr forms
+anchor and the first-principles lock bound's 1,891 — the anchor's
+conventions plus the start's transient; the 9-yr and the 17,600-yr forms
 are both excluded by two orders.
 
-**(b) The third law must hold EXACTLY inside the coupled solve.** The
-first build took the Moon's torque on the spin from the composed law's
-lunar term — anchored on the IAU general precession p_A, which carries the
-geodesic term and the planetary share — and the Earth's torque on the ring
-from the direct (3/2)·n·J₂·(R/a)²: 2.4 % apart, a convention, invisible
-anywhere else. Inside the Laplace radius the internal pair is 180× the
-solar torque, so a 2.4 % mismatch left a net torque four times the Sun's
-and moved the clock 9 %; a second build put the free inclination's cosine
-on the ring's angular momentum on one side only, 4 % apart, 3 % on the
-clock. The shipped pair is ONE ring (its angular momentum L_M, its J₂
-coefficient on its quadrupole of date, its torque on the spin by the third
-law); the regime factor is a normalised SHAPE, so the law keeps its p_A
-anchor and the 2.4 % is recorded in the state and pinned by the gate as
-the convention it is. The coupled rate then sits within 1 % of the lock
-bound at the edge, where a/r_L = 0.41.
+**(b) The third law must hold EXACTLY inside the coupled solve — on ONE
+ring and on the PHYSICAL angular momenta.** The first build took the
+Moon's torque on the spin from the composed law's lunar term — anchored on
+the IAU general precession p_A — and the Earth's torque on the ring from
+the direct (3/2)·n·J₂·(R/a)²: 2.4 % apart. Inside the Laplace radius the
+internal pair is 180× the solar torque, so a 2.4 % mismatch left a net
+torque four times the Sun's and moved the clock 9 %; a second build put the
+free inclination's cosine on the ring's angular momentum on one side only,
+4 % apart, 3 % on the clock. The pair is therefore ONE ring: its angular
+momentum, its J₂ coefficient on its quadrupole of date, its torque on the
+spin by the third law. **The 2.4 % was then recorded as "the p_A anchor's
+convention" and pinned by the gate as such; plan 78 A (2026-12-27,
+`tools/explore/laplace-third-law-decomposition.cjs`) decomposed it instead,
+and it CLOSES to 1e-7 on six named factors** — the reduced mass the ring's
+angular momentum had lacked (M_E/(M_E + M_M), 0.9878 — the day-length law
+already carried μ: a twin split), the inclination factor the solve had
+normalised to 1 at J2000 (1 − 3/2 sin² i, 0.9879), the ring's own
+eccentricity factor the direct coefficient had lacked ((1 − e²)⁻², 1.0061:
+the oblateness terms act on the semi-latus rectum), the spin's angular
+momentum on the solar day where the rotation is sidereal (T_sid/LOD, 0.9973
+— the day-length law's ω_solar + n_sun), the cited mean obliquity's cosine
+against the IAU true one (0.9986) and p_A against the first-order formula's
+total (0.9978 = the geodesic and planetary shares 0.9985 × the formula's own
+remainder 0.9993). The model's H = J₂/(C/MR²) equals the IAU 2006 dynamical
+ellipticity to 1e-6 — that was never where the gap lived. Four of the six
+belong to the ring or the spin by name and the shipped solve now carries
+them (the reduced mass, the sidereal rotation, (R/p)², the unnormalised
+inclination factor — plan 78 B); the two that remain are the p_A anchor's
+own content, R_raw(0) = 1.0035, and the x/x normalisation absorbs exactly
+those (the gate pins R_raw(0) at its value and the third-law ratio at its
+1.6 %). What the decomposition also settled: the form that scaled the ring
+to the third-law coefficient landed the J2000 tilt inside the referee band
+(8.098″) by multiplying two spin-side defects into the ring — number-
+matching, rejected under the pre-registered rule; the pre-registered
+physics puts the solve at 8.25″ (the sin L amplitude 8.22″) on the observed
+solar coefficient and 7.90″ on the first-order one, with the full lunar
+theory's 8.045 (ELP) / 8.082 (DE441) BETWEEN them: a first-order ring model's
+residual is its order, the same class as the node's own 4 % between its
+first-order (6,534 d) and observed (6,793 d) regression — bracketed and
+named, never a knob. The coupled rate sits within 1 % of the lock bound at
+the edge, where a/r_L = 0.41.
 
 **(c) The free inclination is a derived history, and the hypothesis "the
 Moon's inclination started near Earth's tilt and was dragged to the
@@ -2423,7 +2449,7 @@ registry: `laplaceRadius*`, `lunarRegime*`, `lunarFreeInclination*`,
 `axialPrecAtHadeanEclipticFormYr`, `axialPrecAtHadeanSolarOnlyYr`,
 `axialPrecMinimum*`.
 
-**Also measured:** the Laplace radius is 15 R⊕ at the cited history's end on the hydrostatic J₂ ∝ ω²; R(t) is 1 at J2000 and > 1 % only inside 3.6 Ga; the free inclination to the Laplace plane derived on the cited distance is 9–16° at the edge; the node and perigee of date carry the oblateness term at 3.2 / 1.7 yr at the edge; the internal spin–orbit pair is 180× the solar torque there, so a 2.4 % convention gap in the lunar term moved the coupled clock 9 %.
+**Also measured:** the Laplace radius is 15 R⊕ at the cited history's end on the hydrostatic J₂ ∝ ω²; R(t) is 1 at J2000 and > 1 % only inside 3.4 Ga (2.8e-3 at 1.4 Ga, 4.4e-3 at 2.46 Ga); the free inclination to the Laplace plane derived on the cited distance is 9–16° at the edge; the node and perigee of date carry the oblateness term at 3.4 / 1.8 yr at the edge; the internal spin–orbit pair is 180× the solar torque there, so a 2.4 % mismatch inside the pair moved the coupled clock 9 %.
 
 ### 1.43 A fitted constant that IS a plane's tilt rides the plane — the lunar latitude of date (plan 31 A2)
 
@@ -2432,10 +2458,11 @@ series had kept as three constants: −2235 µ° sin L′ (8.05″) with its
 eccentricity sidebands +127 sin(L′ − M′) and −115 sin(L′ + M′). The
 coupled spin–orbit solve of §1.42 reads, on the model's own constants and
 with nothing fitted, the Laplace plane's tilt from the ecliptic today as
-8.30″ and its e·θ sideband as 126.6 µ° — that constant IS the mean orbit
-plane's tilt, the 3 % the solve sits above the fit is the same
-convention gap R absorbed (§1.42 b), and at the cited history's end the
-same quantity is 11.8°. §1.15 applied: the series is evaluated in the
+8.25″ and its e·θ sideband as 125.8 µ° — that constant IS the mean orbit
+plane's tilt, the 2.5 % the solve sits above the fit is a first-order
+ring model's residual against the full lunar theory, bracketed by the
+solar coefficient's two conventions (§1.42 b), and at the cited history's
+end the same quantity is 11.8°. §1.15 applied: the series is evaluated in the
 Moon's mean plane and composed into the ecliptic by the exact rotation of
 the plane by 2235 µ° × θ(t)/θ(0) about the equinox line (ONE home
 `moon/plane-of-date.cjs`, its shapes composed from the regime's tilt and

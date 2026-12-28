@@ -40,7 +40,7 @@
       "yearAD": -135,
       "modelArcsec": -97842.44,
       "iau2006Arcsec": -97841.448,
-      "diffArcsec": -0.992,
+      "diffArcsec": -0.993,
       "boundArcsec": 3
     },
     {
@@ -53,7 +53,7 @@
   ],
   "refereeWorstAuditWindow": {
     "yearAD": -135,
-    "diffArcsec": -0.992,
+    "diffArcsec": -0.993,
     "windowYearsAD": [
       -135,
       2026
@@ -139,7 +139,7 @@
       "halfSpanDays": 1,
       "measuredDeg": 1.971292,
       "predictedDeg": 1.971292,
-      "diffDeg": 2.36e-10,
+      "diffDeg": 2.96e-12,
       "frozenRateOffDeg": 0,
       "boundDeg": 0.00001
     },
@@ -148,7 +148,7 @@
       "halfSpanDays": 1,
       "measuredDeg": 1.971238,
       "predictedDeg": 1.971238,
-      "diffDeg": -8.41e-12,
+      "diffDeg": -1.35e-11,
       "frozenRateOffDeg": 0,
       "boundDeg": 0.00001
     },
@@ -157,41 +157,40 @@
       "halfSpanDays": 1,
       "measuredDeg": 1.970739,
       "predictedDeg": 1.970739,
-      "diffDeg": 4.95e-8,
+      "diffDeg": 4.93e-8,
       "frozenRateOffDeg": 0,
       "boundDeg": 0.0001
     },
     {
       "year": -399998000,
       "halfSpanDays": 10000,
-      "measuredDeg": -113.685028,
-      "predictedDeg": -113.685022,
-      "diffDeg": -0.00000656,
+      "measuredDeg": -113.684906,
+      "predictedDeg": -113.684869,
+      "diffDeg": -0.0000369,
       "frozenRateOffDeg": -26.63,
       "boundDeg": 0.1
     },
     {
       "year": -1999998000,
       "halfSpanDays": 10000,
-      "measuredDeg": 115.154297,
-      "predictedDeg": 115.154311,
-      "diffDeg": -0.0000138,
+      "measuredDeg": 115.154907,
+      "predictedDeg": 115.154926,
+      "diffDeg": -0.0000192,
       "frozenRateOffDeg": -157.79,
       "boundDeg": 0.2
     },
     {
       "year": -4428963000,
       "halfSpanDays": 10000,
-      "measuredDeg": -0.733643,
-      "predictedDeg": -0.733999,
-      "diffDeg": 0.000357,
-      "frozenRateOffDeg": 86.32,
+      "measuredDeg": -0.70752,
+      "predictedDeg": -0.706953,
+      "diffDeg": -0.000567,
+      "frozenRateOffDeg": 86.35,
       "boundDeg": 0.5
     }
   ],
   "inputs": {
     "generator": "node tools/verify/gmst-of-date.js --write",
-    "runtime_sec": 5,
     "files": {
       "packages/physics/src/earth/frame-of-date.cjs": "sha256-tokens:f91c739fe07bb2466cb7e56b76d05909f6c0a61e66aa7723eafbb01aa0eec8f4",
       "packages/physics/src/eclipse/besselian.cjs": "sha256-tokens:4f40cdbf46fad9a923d839082c87345ec599fe95d4422cddcef406842dd896b1",

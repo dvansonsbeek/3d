@@ -65,7 +65,12 @@ const SPIN_MODERN_JD = 2460409.262, TOL_SPIN_DEG = 1e-9;   // 2024-04-08 18:17 U
 const CLOCK_POS = [-1e6, -400e6, -2000e6, navigablePosRange().posMin + 1e4];
 const CLOCK_JDS = CLOCK_POS.map((p) => jdFromPos(p));
 const TOL_CLOCK_YEAR = 1e-6, TOL_CLOCK_TT_DAYS = 1e-3, TOL_RING_REL = 1e-9, TOL_RANGE_YEARS = 1e-6;
-const TOL_GENESIS_JD_DAYS = 1e-5, TOL_GENESIS_GAMMA = 1e-4, TOL_GENESIS_UMBRA_KM = 1;   // the registry's rendered precision
+// the genesis eclipse browser/registry: ONE finder in two runtimes on the un-converged 4.4-Gyr chain — Chromium's and
+// Node's V8 differ at the last bit in Math.pow/sin/cos on 5–15 % of arguments (tools/explore/runtime-math-fingerprint.mjs)
+// and a JD double at 2.45e12 has a 4.9e-4-d grain, so the instant is reproducible to the bridge's grain (150 s, the umbra
+// seam's bound below; measured 2 ulp = 9.8e-4 d between the runtimes), γ to what that grain spans at the edge's lunar
+// rate (0.24 per day → 5e-4), the umbra radius to the registry's rendered 1 km.
+const TOL_GENESIS_JD_DAYS = 150 / 86400, TOL_GENESIS_GAMMA = 5e-4, TOL_GENESIS_UMBRA_KM = 1;
 const TOL_TOUR_REL = 1e-9, TOL_TOUR_REGISTRY_REL = 5e-3;   // one model, two runtimes; the registry's rounded keys (and their own year definition)
 // The placed Moon against its ring: the lunar eccentricity of date bounds the ratio (0.055 at
 // J2000, the deep channel below 0.08) — at the genesis the ring once sat 27 % from the Moon,

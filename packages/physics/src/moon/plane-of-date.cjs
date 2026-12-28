@@ -12,7 +12,7 @@
  * first-order share inside the fitted 7.06″ sin Ω term and the derived
  * 0.371″ sin(2F + Ω) of the extension tail. MEASURED (the A2 build, the
  * Horizons DE441 referee, weekly 1970–2049): the coupled solve puts the tilt at
- * 8.30″ today and its e·θ sideband at 126.6 µ° (Meeus 127); replacing the three
+ * 8.25″ today and its e·θ sideband at 125.8 µ° (Meeus 127); replacing the three
  * latitude terms by the exact rotation completes the sidebands Meeus truncated
  * (0.107″ rms — the β scatter against Horizons drops by exactly that quadrature,
  * 1.019 → 1.014″) while re-applying the rotation's longitude share double-counts
@@ -53,8 +53,8 @@ function composeEclipticInclinationDeg(freeInclDeg, tiltDeg, nodeDeg) {
  * (earth/laplace-plane.cjs through the deep-time chain — which stays untouched: its
  * hash is every generator's input):
  *   tiltShape      = θ(t)/θ(0) — the Laplace plane's tilt from the ecliptic as a multiple of its
- *                    J2000 value; the series keeps Meeus's OWN anchor (2235 µ°, 8.05″ — the Horizons
- *                    referee prefers it to the solve's 8.30″ by 0.003″ of latitude scatter), the
+ *                    J2000 value; the series keeps Meeus's OWN anchor (2235 µ°, 8.05″ — ELP's own
+ *                    Earth-figure term, the full theory; the solve's 8.25″ is a first-order ring's), the
  *                    shape alone is the physics (the R precedent),
  *   sinScale       = sin i_L(t)/sin i₀ — every F-odd latitude amplitude is ∝ sin i to first order
  *                    (the 3F family ∝ sin³ i: the series cubes it),

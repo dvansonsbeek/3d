@@ -37,27 +37,44 @@
  * solar torque on the lunar orbit transmitted to the Earth, which is why the
  * clock at the history's end is ~2,000 yr and not the solar-only 17,600.
  *
- * THE MUTUAL TORQUE PAIR holds the third law EXACTLY on ONE ring: the ring's
- * J₂ precession coefficient is the DIRECT β_M = (3/2) n J₂(t) (R/a)² times the
- * free-inclination factor on the rate (the textbook's form), its angular
- * momentum L_M, and its torque on the spin α_M = β_M·L_M/L_spin. Measured
- * 2026-11-11: with the Moon's torque on the spin taken from the composed
- * law's lunar term instead — anchored on the IAU general precession p_A,
- * which carries the geodesic term and the planetary share, 2.4 % below the
- * direct coefficient — the pair no longer cancelled, and at the edge that
- * pair is 180× the solar torque: the clock moved 9 %; a cos i_L on L on one
- * side only cost 3 %. The regime factor is normalised at J2000, so the law's
- * lunar term keeps the model's p_A anchor and only the SHAPE comes from here;
- * the 2.4 % is recorded in the state (betaJ2ThirdLawRadPerYr) and pinned by
- * the gate as the convention it is.
+ * THE MUTUAL TORQUE PAIR holds the third law EXACTLY on ONE ring and on the
+ * PHYSICAL angular momenta: the ring's J₂ precession coefficient is
+ * β_M = (3/2) n J₂(t) (R/p)² (1 − 3/2 sin² i_L), p = a(1 − e²) the semi-latus
+ * rectum the oblateness terms act on, the bracket the orbit-averaged
+ * quadrupole of a ring inclined i_L to its own plane (at every age, J2000
+ * included); its angular momentum L_M = μ √(GM a) √(1 − e²) on the reduced
+ * mass; the spin's L_spin = C·(ω_solar + n_sun), the sidereal rotation; the
+ * torque on the spin α_M = β_M·L_M/L_spin. Measured 2026-11-11: with the
+ * Moon's torque on the spin taken from the composed law's p_A-anchored lunar
+ * term instead, the pair no longer cancelled, and at the edge that pair is
+ * 180× the solar torque: the clock moved 9 %; a cos i_L on L on one side only
+ * cost 3 %. Measured 2026-12-27 (plan 78 A, tools/explore/
+ * laplace-third-law-decomposition.cjs): the coefficient the p_A-anchored term
+ * implies through the third law on the same L's (betaJ2ThirdLawRadPerYr,
+ * recorded) sits 1.6 % below β_M at J2000 — the anchor's own content: the
+ * cited mean obliquity's cosine against the IAU true one (0.9986), the
+ * geodesic and planetary shares inside p_A (0.9985) and the first-order
+ * formula's remainder (0.9993) — and drifts with the moment of inertia's spin
+ * dependence to 2 % above it at the edge; the gate pins the ratio. A form
+ * that put L_M on the Moon's mass alone and L_spin on the solar day had
+ * carried a further 1.5 % there (the day-length law's μ and sidereal
+ * rotation are the same quantities: one home, one form).
  *
  * THE REGIME FACTOR R(t) the composed law multiplies its lunar term by:
  * R = (Ω − α_S cos ε̄)/(α_M,ecl cos ε̄), the Moon's share of the coupled rate
  * against the ecliptic form's lunar term, normalised to 1 at J2000 (x/x: the
- * IAU anchor is untouched; the closed-form 1 − g₀ = 7e-5 is inside it).
- * Measured on the build: 1 − R > 1 % only inside 3,583 Ma (a = 38.7 R⊕); the
- * lunar term moves 1.8e-3 at 1.4 Ga and 2.8e-3 at 2.46 Ga; T_p at the edge
- * 8.96 → ~2,000 yr, bottoming at 453 yr near twice the Laplace radius.
+ * IAU anchor is untouched; what the normalisation absorbs is R_raw(0) =
+ * 1.0035, the anchor's two conventions above — every other factor of the
+ * ring is carried by name; the closed-form 1 − g₀ = 7e-5 is inside it).
+ * Measured on the build: 1 − R > 1 % only inside 3,364 Ma (a = 43.2 R⊕); the
+ * lunar term moves 2.8e-3 at 1.4 Ga and 4.4e-3 at 2.46 Ga; T_p at the edge
+ * 9.2 → ~2,000 yr, bottoming at 459 yr near twice the Laplace radius. The
+ * solve's own J2000 tilt is 8.25″ (the sin L amplitude θ cos i_L 8.22″) where
+ * the full lunar theory's Earth-figure term is 8.05″ (ELP) / 8.08″ (DE441);
+ * on the FIRST-ORDER solar coefficient (3/4)(n_s²/n)(1 − e_s²)^{-3/2} in
+ * place of the observed regression the same ring reads 7.90″ — a first-order
+ * ring model brackets the full theory between its two solar conventions, and
+ * the series keeps ELP's anchor with the solve's SHAPE (moon/plane-of-date).
  *
  * THE FREE INCLINATION i_L(t) — the orbit's inclination to the Laplace plane
  * (5.157° today, the model's own dynamical mean to the ecliptic ≈ the Laplace
@@ -167,6 +184,7 @@ function testParticleTiltFromEquatorDeg(aMetres, epsDeg, laplaceRadiusMetres) {
  *     gmSunM3S2: number, gmEarthAloneM3S2: number, gmEarthMoonM3S2: number,
  *     moonMassKg: number, moonEccentricityFactor: number, earthEccentricityJ2000: number,
  *     moonInclinationJ2000Deg: number, moonDistanceJ2000Metres: number, lodJ2000Seconds: number,
+ *     siderealYearJ2000Seconds: number,
  *     precessionSolarShareJ2000: number, meanObliquityJ2000Deg: number,
  *     moonNodalJ2000Seconds: number, moonApsidalJ2000Seconds: number,
  *     spinTorqueScale?: number,
@@ -182,7 +200,10 @@ function testParticleTiltFromEquatorDeg(aMetres, epsDeg, laplaceRadiusMetres) {
  *     p0ArcsecPerYr: () => number,
  *     underAlphaReferencePin?: (build: () => void) => void,
  *   },
- * }} deps — constants the engine's own J2000 anchors (SI: metres, seconds, kg);
+ * }} deps — constants the engine's own J2000 anchors (SI: metres, seconds, kg;
+ *   siderealYearJ2000Seconds turns the solar day into the sidereal rotation
+ *   the spin's angular momentum rides — the J2000 mean motion, as the
+ *   day-length law's: the μ-tier's drift of it is 1e-4 of a 0.3 % share);
  *   fns the engine's histories (the cited distance and mean obliquity, the
  *   conservation LOD, the GIA-pinned moment of inertia) and the month chain's
  *   SOLAR node/perigee periods of date (the Brouwer–Clemence form with the
@@ -197,8 +218,12 @@ function testParticleTiltFromEquatorDeg(aMetres, epsDeg, laplaceRadiusMetres) {
  */
 function createLaplacePlaneRegime({ constants: K, fns }) {
   const i0Rad = K.moonInclinationJ2000Deg * D2R;
-  const incl0 = 1 - 1.5 * Math.sin(i0Rad) ** 2;
   const cosEps0 = Math.cos(K.meanObliquityJ2000Deg * D2R);
+  /** the reduced mass μ = M_M M_E/(M_E + M_M) — the ring's angular momentum is μ√(GM_tot a)√(1 − e²) about the barycentre */
+  const reducedMassKg = K.moonMassKg * K.gmEarthAloneM3S2 / K.gmEarthMoonM3S2;
+  /** (1 − e²)⁻² on the J2000 eccentricity: the oblateness terms act on the semi-latus rectum, (R/p)² = (R/a)²/(1 − e²)² */
+  const eccRing = 1 / K.moonEccentricityFactor ** 4;
+  const nSunRadPerS = (2 * Math.PI) / K.siderealYearJ2000Seconds;
   const rL5Base = K.earthJ2J2000 * K.earthRadiusMetres * K.earthRadiusMetres * K.astronomicalUnitMetres ** 3
     * (K.gmEarthAloneM3S2 / K.gmSunM3S2) * Math.pow(1 - K.earthEccentricityJ2000 * K.earthEccentricityJ2000, 1.5);
   const scale = K.spinTorqueScale ?? 1;
@@ -251,21 +276,22 @@ function createLaplacePlaneRegime({ constants: K, fns }) {
     const e = eps * D2R, sinE = Math.sin(e), cosE = Math.cos(e);
     const lf = Math.pow(K.moonDistanceJ2000Metres / a, 3);
     const iLRad = iL * D2R;
-    const inclF = (1 - 1.5 * Math.sin(iLRad) ** 2) / incl0;
+    const inclF = 1 - 1.5 * Math.sin(iLRad) ** 2;                 // the orbit-averaged quadrupole of the ring inclined i_L to its plane (physical at every age, J2000 included)
     // the spin's precession coefficients (the composed law's terms as constants on ε̄₀)
     const alphaS = (w * p0 * K.precessionSolarShareJ2000 * scale) / cosEps0;
     const alphaMEcl = (w * p0 * (1 - K.precessionSolarShareJ2000) * lf * scale) / cosEps0;   // the ecliptic form's lunar term (R's denominator)
-    // the ring's coefficients: the Sun's (the observed regression's coefficient, 1/cos i₀) and the DIRECT oblateness
-    // coefficient (3/2) n J₂(t) (R/a)² on the ring's quadrupole of date; the mutual pair by the third law EXACTLY
+    // the ring's coefficients: the Sun's (the observed regression's coefficient, 1/cos i₀) and the oblateness
+    // coefficient (3/2) n J₂(t) (R/p)² on the ring's quadrupole of date, p = a(1 − e²); the mutual pair by the third
+    // law EXACTLY on the PHYSICAL angular momenta — the ring's μ√(GM_tot a)√(1 − e²), the spin's C·(ω_solar + n_sun)
     const betaS = (2 * Math.PI) / (tNodeSolar / SEC_PER_JULIAN_YR) / Math.cos(i0Rad);
-    const lSpin = fns.iEarthAtAge(tMa) * (2 * Math.PI / lod);
-    const lOrbit = K.moonMassKg * Math.sqrt(K.gmEarthMoonM3S2 * a) * K.moonEccentricityFactor;
+    const lSpin = fns.iEarthAtAge(tMa) * (2 * Math.PI / lod + nSunRadPerS);
+    const lOrbit = reducedMassKg * Math.sqrt(K.gmEarthMoonM3S2 * a) * K.moonEccentricityFactor;
     const n = Math.sqrt(K.gmEarthMoonM3S2 / (a * a * a)) * SEC_PER_JULIAN_YR;   // rad/yr
     const j2 = K.earthJ2J2000 * w * w;
-    const ringJ2 = 1.5 * n * j2 * (K.earthRadiusMetres / a) ** 2;
+    const ringJ2 = 1.5 * n * j2 * (K.earthRadiusMetres / a) ** 2 * eccRing;
     const betaM = ringJ2 * inclF;                                                   // the ring about the spin axis
     const alphaM = (betaM * lOrbit / lSpin) * scale;                                // the ring's torque on the spin
-    const betaJ2ThirdLaw = (alphaMEcl / (scale || 1)) * inclF * lSpin / lOrbit;    // what the composed law's p_A-anchored lunar term would imply (the convention, recorded)
+    const betaJ2ThirdLaw = (alphaMEcl / (scale || 1)) * inclF * lSpin / lOrbit;    // what the composed law's p_A-anchored lunar term implies on the same L's: the anchor's conventions, recorded (the gate pins the ratio)
     // the bracket: F(0) = β_M cos ε̄ sin ε̄ > 0 and F(ε̄) = (α_S − β_S) cos ε̄ sin ε̄ < 0 — the two
     // inequalities (the ring's solar regression is orders above the spin's)
     if (!(betaM > 0 && sinE > 0 && cosE > 0 && alphaS < betaS)) return null;

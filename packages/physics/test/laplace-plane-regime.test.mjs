@@ -29,6 +29,7 @@ const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const require = createRequire(join(ROOT, 'package.json'));
 const { createLaplacePlaneRegime, testParticleTiltFromEquatorDeg } = require(join(ROOT, 'packages/physics/src/earth/laplace-plane.cjs'));
 const DT0 = require(join(ROOT, 'tools/lib/deep-time.js'));
+const KC = require(join(ROOT, 'tools/lib/constants.js'));
 // ESSRT_LAPLACE_PLANT=1 — the fail-proof: an equatorial factor planted at 60 R⊕ (R = 0.5 at 1.4 Ga,
 // where the Moon is at 53 R⊕ and the paleo referee reads the composed rate) must fail the referee row.
 const PLANT = process.env.ESSRT_LAPLACE_PLANT === '1';
@@ -50,17 +51,18 @@ check('free inclination ≡ its J2000 constant', DT.meanLunarFreeInclinationDegA
 check('node period ≡ its J2000 anchor', DT.meanLunarNodePrecessionAtAge(0) === DT.MOON_NODAL_J2000_S, `${DT.meanLunarNodePrecessionAtAge(0)}`);
 check('perigee period ≡ its J2000 anchor', DT.meanLunarPerigeePrecessionAtAge(0) === DT.MOON_APSIDAL_J2000_S, `${DT.meanLunarPerigeePrecessionAtAge(0)}`);
 check('T_p at the certified anchor at J2000', Math.abs(DT.meanLunisolarPrecessionPeriodYearsAtAge(0) - DT.certifiedAxialPrecessionJ2000Years()) < 1e-9, `${DT.meanLunisolarPrecessionPeriodYearsAtAge(0)}`);
-// The solve's own J2000 tilt (8.30″) sits the RECORDED convention gap above Meeus's fitted 8.05″ anchor — the p_A
-// anchoring's geodesic + planetary share (§1.42, §1.43): every reader rides the SHAPE θ(t)/θ(0) on the anchor, so the
-// solve's absolute value cancels out of everything drawn and published and a drift here would otherwise go unseen.
-// Pinned as the convention it is (the ratio 0.9693, half a percent either way). MEASURED (plan 76 §10 A): the solar
-// torque α_S plays no part in θ (α_S → 0 leaves 8.3007″); the referee itself — the DE441 lunar latitude 1970–2049 with
-// the tilt amplitude FREE — wants 8.152 ± 0.022″, neither the fitted anchor (4.8σ below) nor the solve (6.7σ above);
-// no single derived form lands inside it (the J2000-normalised inclination factor gives 8.20″). The anchor stays
-// ELP's until a derived form does — the open question is TODO §B. ESSRT_LAPLACE_PLANT=1 plants the J2000 tilt at 1.1×
-// and must fail here.
-check('the solve\'s J2000 tilt sits the recorded 3 % convention gap above Meeus\'s 8.05″ anchor (§1.43)',
-  Math.abs(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0) - 0.9693) < 0.005, `${(DT.meanLaplaceTiltFromEclipticDegAtAge(0) * 3600).toFixed(4)}″, ratio ${(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0)).toFixed(5)}`);
+// The solve's own J2000 tilt (8.25″) sits the first-order ring model's RESIDUAL above ELP's fitted 8.05″ anchor
+// (§1.42 b, §1.43): every reader rides the SHAPE θ(t)/θ(0) on the anchor, so the solve's absolute value cancels out of
+// everything drawn and published and a drift here would otherwise go unseen. MEASURED (plan 78 A,
+// tools/explore/laplace-third-law-decomposition.cjs): on the ring's own factors and the physical angular momenta the
+// solve reads 8.250″ (the sin L amplitude θ cos i_L 8.216″) against the observed solar coefficient and 7.90″ against
+// the first-order one — the full lunar theory's 8.045 (ELP) / 8.082 (JPL, resolution 0.04″) sits between a
+// first-order ring model's two solar conventions, the same class as the node's own 4 % between its first-order and
+// observed regression; the solar torque α_S plays no part in θ. The anchor stays ELP's; the ratio is pinned at its
+// measured value, half a percent either way (re-based 0.9693 → 0.9753 on 2026-12-27 with the ring's own eccentricity
+// and inclination factors — never widened). ESSRT_LAPLACE_PLANT=1 plants the J2000 tilt at 1.1× and must fail here.
+check('the solve\'s J2000 tilt sits the first-order ring\'s residual above ELP\'s 8.05″ anchor (§1.43)',
+  Math.abs(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0) - 0.9753) < 0.005, `${(DT.meanLaplaceTiltFromEclipticDegAtAge(0) * 3600).toFixed(4)}″, ratio ${(2235e-6 / DT.meanLaplaceTiltFromEclipticDegAtAge(0)).toFixed(5)}`);
 
 // ── the era ──
 const r10k = DT.meanLunarRegimeFactorAtAge(0.01), r10M = DT.meanLunarRegimeFactorAtAge(10);
@@ -78,6 +80,7 @@ const K0 = {
   gmSunM3S2: 132712440041.27942e9, gmEarthAloneM3S2: 398600.435507e9, gmEarthMoonM3S2: DT.EPOCH_PARAMS.gmEarthMoonM3S2,
   moonMassKg: DT.EPOCH_PARAMS.moonMassKg, moonEccentricityFactor: DT.EPOCH_PARAMS.moonEccentricityFactor, earthEccentricityJ2000: 0.01671022,
   moonInclinationJ2000Deg: 5.1573, moonDistanceJ2000Metres: DT.A_MOON_NOW_M, lodJ2000Seconds: DT.LOD_KINEMATIC_J2000_S,
+  siderealYearJ2000Seconds: KC.meanSiderealYearSeconds,
   precessionSolarShareJ2000: DT.PRECESSION_SOLAR_SHARE_J2000, meanObliquityJ2000Deg: DT.meanObliquityCitedDegAtAge(0),
   moonNodalJ2000Seconds: DT.MOON_NODAL_J2000_S, moonApsidalJ2000Seconds: DT.MOON_APSIDAL_J2000_S,
 };
@@ -94,13 +97,21 @@ for (const t of [4400, EDGE_MA]) {
   const rLEff = a * Math.pow(s.betaJ2RadPerYr / (2 * s.betaSolarRadPerYr), 0.2);
   const closed = testParticleTiltFromEquatorDeg(a, DT.meanObliquityCitedDegAtAge(t), rLEff);
   check(`frozen-spin limit → the closed form at ${t} Ma`, Math.abs(s.phiDeg - closed) < 1e-8, `${s.phiDeg} vs ${closed}`);
-  // the ring's J₂ coefficient is the DIRECT (3/2) n J₂ (R/a)²; the composed law's lunar term implies one by the
-  // third law that sits 2.4 % below it — the IAU general-precession anchor's convention (geodesic + planetary share),
-  // recorded, not tuned: the ratio is pinned between 0.90 and 1.00 at both ages
+  // the ring's J₂ coefficient is (3/2) n J₂ (R/p)² on the averaged ring's quadrupole; the composed law's lunar term
+  // implies one by the third law on the same angular momenta that sits 1.6 % below it at J2000 — the p_A anchor's
+  // conventions (the cited mean obliquity's cosine, the geodesic and planetary shares, the first-order formula's
+  // remainder: plan 78 A's decomposition) — and drifts with the moment of inertia's spin dependence to 2 % above it
+  // at the edge; recorded, not tuned: the ratio is pinned inside (0.95, 1.05) at both ages
   const sh = shipped.coupledStateAtAge(t);
   const ratio = sh.betaJ2ThirdLawRadPerYr / (sh.ringJ2RadPerYr * sh.inclinationFactor);
-  check(`the third-law coefficient against the direct one at ${t} Ma: the p_A convention (0.90–1.00)`, ratio > 0.90 && ratio < 1.0, `${ratio}`);
+  check(`the third-law coefficient against the ring's own at ${t} Ma: the p_A anchor's conventions (0.95–1.05)`, ratio > 0.95 && ratio < 1.05, `${ratio}`);
 }
+// R_raw(0) — the coupled rate's lunar share against the ecliptic form at J2000 BEFORE the x/x normalisation: what the
+// normalisation absorbs is the p_A anchor's two conventions alone (the cosine of the cited mean obliquity against the
+// IAU true one, 0.9986, and p_A against the first-order formula's total, 0.9978 — their inverse 1.0036; plan 78 A),
+// every other factor of the ring being carried by name. Pinned at its measured value ± 5e-4.
+const sRaw0 = shipped.coupledStateAtAge(0);
+check('R_raw(0) is the p_A anchor\'s two conventions (1.0036 ± 0.0005)', sRaw0 !== null && Math.abs(sRaw0.regimeFactorRaw - 1.0036) < 0.0005, `${sRaw0 && sRaw0.regimeFactorRaw}`);
 const sEdge = shipped.coupledStateAtAge(EDGE_MA);
 const lock = shipped.rigidLockRateRadPerYrAtAge(EDGE_MA);
 // the test-particle rate: the spin's lunar term × sin 2φ/sin 2ε̄ on the closed-form tilt (the measurement's form)

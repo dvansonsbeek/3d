@@ -12,7 +12,7 @@
    -500,
    2500
   ],
-  "secularOnlyMaxAbsArcsec": 28.158,
+  "secularOnlyMaxAbsArcsec": 28.157,
   "obliquityMaxAbsArcsec": 5.038,
   "decomposition": {
    "note": "lunisolarPart = the shipped integration on the REFEREE's ecliptic (Vondrák P_A/Q_A) minus Vondrák; planetaryPart = shipped − that: what the model's N-body ecliptic contributes to the residual",
@@ -38,7 +38,7 @@
    {
     "year": -3000,
     "equinoxArcsec": 1.058,
-    "secularOnlyArcsec": -28.158,
+    "secularOnlyArcsec": -28.157,
     "solarTorqueOnlyArcsec": -24.3,
     "ellipticityOnlyArcsec": -2.8,
     "lunisolarPartArcsec": 0.698,
@@ -54,7 +54,7 @@
     "year": -2750,
     "equinoxArcsec": 1.317,
     "secularOnlyArcsec": -24.668,
-    "solarTorqueOnlyArcsec": -21.17,
+    "solarTorqueOnlyArcsec": -21.169,
     "ellipticityOnlyArcsec": -2.182,
     "lunisolarPartArcsec": 0.929,
     "planetaryPartArcsec": 0.388,
@@ -69,9 +69,9 @@
     "year": -2500,
     "equinoxArcsec": 1.437,
     "secularOnlyArcsec": -21.527,
-    "solarTorqueOnlyArcsec": -18.372,
+    "solarTorqueOnlyArcsec": -18.371,
     "ellipticityOnlyArcsec": -1.719,
-    "lunisolarPartArcsec": 1.041,
+    "lunisolarPartArcsec": 1.042,
     "planetaryPartArcsec": 0.395,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
@@ -101,7 +101,7 @@
     "secularOnlyArcsec": -16.175,
     "solarTorqueOnlyArcsec": -13.658,
     "ellipticityOnlyArcsec": -1.051,
-    "lunisolarPartArcsec": 1.104,
+    "lunisolarPartArcsec": 1.105,
     "planetaryPartArcsec": 0.362,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
@@ -131,7 +131,7 @@
     "secularOnlyArcsec": -11.889,
     "solarTorqueOnlyArcsec": -9.944,
     "ellipticityOnlyArcsec": -0.628,
-    "lunisolarPartArcsec": 1.037,
+    "lunisolarPartArcsec": 1.038,
     "planetaryPartArcsec": 0.28,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
@@ -146,7 +146,7 @@
     "secularOnlyArcsec": -10.073,
     "solarTorqueOnlyArcsec": -8.388,
     "ellipticityOnlyArcsec": -0.479,
-    "lunisolarPartArcsec": 0.965,
+    "lunisolarPartArcsec": 0.966,
     "planetaryPartArcsec": 0.24,
     "iau2006Arcsec": null,
     "vondrakMinusIau2006Arcsec": null,
@@ -233,7 +233,7 @@
    {
     "year": 250,
     "equinoxArcsec": 0.353,
-    "secularOnlyArcsec": -2.781,
+    "secularOnlyArcsec": -2.78,
     "solarTorqueOnlyArcsec": -2.279,
     "ellipticityOnlyArcsec": -0.148,
     "lunisolarPartArcsec": 0.359,
@@ -419,36 +419,36 @@
     "fromKyr": -100,
     "toKyr": 0,
     "modelRmsArcsec": 19.41,
-    "secularOnlyRmsArcsec": 2.47,
+    "secularOnlyRmsArcsec": 2.46,
     "solarTorqueOnlyRmsArcsec": 1.27
    },
    {
     "fromKyr": -250,
     "toKyr": -100,
-    "modelRmsArcsec": 66.22,
-    "secularOnlyRmsArcsec": 45.92,
+    "modelRmsArcsec": 66.21,
+    "secularOnlyRmsArcsec": 45.91,
     "solarTorqueOnlyRmsArcsec": 3.43
    },
    {
     "fromKyr": -500,
     "toKyr": -250,
-    "modelRmsArcsec": 104.72,
-    "secularOnlyRmsArcsec": 71.88,
-    "solarTorqueOnlyRmsArcsec": 7.03
+    "modelRmsArcsec": 104.7,
+    "secularOnlyRmsArcsec": 71.87,
+    "solarTorqueOnlyRmsArcsec": 7.02
    },
    {
     "fromKyr": -1000,
     "toKyr": -500,
-    "modelRmsArcsec": 155.98,
-    "secularOnlyRmsArcsec": 93.84,
-    "solarTorqueOnlyRmsArcsec": 14.38
+    "modelRmsArcsec": 155.92,
+    "secularOnlyRmsArcsec": 93.78,
+    "solarTorqueOnlyRmsArcsec": 14.34
    },
    {
     "fromKyr": -1000,
     "toKyr": 0,
-    "modelRmsArcsec": 124.96,
-    "secularOnlyRmsArcsec": 77.56,
-    "solarTorqueOnlyRmsArcsec": 10.85
+    "modelRmsArcsec": 124.92,
+    "secularOnlyRmsArcsec": 77.52,
+    "solarTorqueOnlyRmsArcsec": 10.82
    }
   ],
   "equinoxShiftAtM1MyrDeg": -2.358
@@ -473,12 +473,12 @@
   "generator": "node tools/verify/equinox-vs-vondrak.js --write",
   "runtime_sec": 3,
   "files": {
-   "data/ice-threshold-fit.json": "sha256-content:e4245267123cd7ac6f6c4d4647252b3351fdb4eacf1ee01c02f0591cd5a2d756",
+   "data/ice-threshold-fit.json": "sha256-content:9302dab2097383d1d74866f65de191d4e4a64e5ccdb2adcbe0c658f76d1ae6b3",
    "data/la2004-earth-51myr-back.asc": "sha256:3f13b9f8e69085baf40bc67a2669e6f6af4148fef9218ed2158772aa91e35f8c",
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
    "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:b5bef32f720ab07955dce55e72e65fd5b2acf5ca1a22aeb0c7dcc1648a5cba2a",
+   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:5ae4795cfd43c5be0da53daae8f3e77431e3934310a4479378ab1b8cb13bdb14",
    "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
    "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
    "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
@@ -487,7 +487,7 @@
    "packages/physics/src/earth/day-length-law.cjs": "sha256-tokens:a92a12363d1c9f2694be7bfc8a7e9c5d3db6d75b14d053208b358a600d29085c",
    "packages/physics/src/earth/deep-orbital-history.cjs": "sha256-tokens:48e011f240207f4ee2b5eceef347fc236ffcd3357df7453d803183e1a0a52457",
    "packages/physics/src/earth/frame-of-date.cjs": "sha256-tokens:f91c739fe07bb2466cb7e56b76d05909f6c0a61e66aa7723eafbb01aa0eec8f4",
-   "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
+   "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:ccaf7e3bf17cf590db92aa675228babba6cf253b0127c8d2ab89aa6e9d12af5c",
    "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
    "packages/reference/src/published-curves.cjs": "sha256-tokens:02f1184f6f39c239568f7fd57826e3593a4c842cf7d1f79aa253a59baca95451",
    "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",

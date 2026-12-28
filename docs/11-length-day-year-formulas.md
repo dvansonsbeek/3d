@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v33.0
+modelVersion: v34.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -55,7 +55,7 @@ moves is T_p. Today the clock is 25,772 yr and the tropical year is 20 min
 shorter than the sidereal. At the end of the cited Earth–Moon history (the
 Hadean edge: the Moon at <!--v:moonDistanceAtHadeanRE-->6.19<!--/v--> R⊕, the day
 <!--v:lodAtHadeanHr-->5.68<!--/v--> h) the composed clock is
-<!--v:axialPrecAtHadeanYr-->2042.15<!--/v--> yr, so the equinox runs round the orbit
+<!--v:axialPrecAtHadeanYr-->2021.23<!--/v--> yr, so the equinox runs round the orbit
 once every nine years and the tropical year is
 <!--v:tropicalYearAtHadeanSiDays-->364.8<!--/v--> SI days against a sidereal year
 of <!--v:siderealYearAtHadeanSiDays-->364.96<!--/v--> —
@@ -74,9 +74,9 @@ about the ecliptic pole, so the law's lunar term carries a regime factor R(t)
 torque alone would give <!--v:axialPrecAtHadeanSolarOnlyYr-->18,097<!--/v-->,
 and the Moon's orbit transmitting the Sun's torque on it lands between. The
 clock is shortest near twice the Laplace radius
-(<!--v:axialPrecMinimumYr-->462<!--/v--> yr at
+(<!--v:axialPrecMinimumYr-->458<!--/v--> yr at
 <!--v:axialPrecMinimumAgeMa-->4,421<!--/v--> Ma) and lengthens again toward
-the edge; outside <!--v:lunarRegimeOnePercentAgeMa-->3,339<!--/v--> Ma the
+the edge; outside <!--v:lunarRegimeOnePercentAgeMa-->3,364<!--/v--> Ma the
 regime moves the lunar term by less than 1 % (doc 99 §Interpretation 2).
 
 ### Key Principle

@@ -272,9 +272,11 @@ the gate it became.
 - **A ring near the equator does not precess the spin about the ecliptic
   pole** — inside the Laplace radius the lunar term carries the regime factor
   R(t) (ONE home `earth/laplace-plane`), the edge clock is the COUPLED
-  spin–orbit precession; the third law holds EXACTLY inside the coupled solve;
-  a solve inside a rate is paid by every integrator that reads it — the slow
-  geometry rides a FIXED grid, the direct solve is the gate's instrument. (§1.42)
+  spin–orbit precession; the third law holds EXACTLY inside the coupled solve,
+  on the PHYSICAL angular momenta (a "convention gap" is a residual with its
+  cause unnamed — decompose it); a solve inside a rate is paid by every
+  integrator that reads it — the slow geometry rides a FIXED grid, the direct
+  solve is the gate's instrument. (§1.42)
 - **A fitted constant that IS a plane's tilt rides the plane** — Meeus's
   "flattening" latitude term is the Laplace plane's J2000 tilt; the series
   evaluates in the Moon's mean plane and composes into the ecliptic by the

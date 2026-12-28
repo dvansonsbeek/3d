@@ -42,6 +42,7 @@ export type CoupledState = {
  *     gmSunM3S2: number, gmEarthAloneM3S2: number, gmEarthMoonM3S2: number,
  *     moonMassKg: number, moonEccentricityFactor: number, earthEccentricityJ2000: number,
  *     moonInclinationJ2000Deg: number, moonDistanceJ2000Metres: number, lodJ2000Seconds: number,
+ *     siderealYearJ2000Seconds: number,
  *     precessionSolarShareJ2000: number, meanObliquityJ2000Deg: number,
  *     moonNodalJ2000Seconds: number, moonApsidalJ2000Seconds: number,
  *     spinTorqueScale?: number,
@@ -57,7 +58,10 @@ export type CoupledState = {
  *     p0ArcsecPerYr: () => number,
  *     underAlphaReferencePin?: (build: () => void) => void,
  *   },
- * }} deps — constants the engine's own J2000 anchors (SI: metres, seconds, kg);
+ * }} deps — constants the engine's own J2000 anchors (SI: metres, seconds, kg;
+ *   siderealYearJ2000Seconds turns the solar day into the sidereal rotation
+ *   the spin's angular momentum rides — the J2000 mean motion, as the
+ *   day-length law's: the μ-tier's drift of it is 1e-4 of a 0.3 % share);
  *   fns the engine's histories (the cited distance and mean obliquity, the
  *   conservation LOD, the GIA-pinned moment of inertia) and the month chain's
  *   SOLAR node/perigee periods of date (the Brouwer–Clemence form with the
@@ -84,6 +88,7 @@ export function createLaplacePlaneRegime({ constants: K, fns }: {
         moonInclinationJ2000Deg: number;
         moonDistanceJ2000Metres: number;
         lodJ2000Seconds: number;
+        siderealYearJ2000Seconds: number;
         precessionSolarShareJ2000: number;
         meanObliquityJ2000Deg: number;
         moonNodalJ2000Seconds: number;

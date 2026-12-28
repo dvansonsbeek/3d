@@ -85,7 +85,7 @@
         "year_end": -10,
         "n": 72,
         "rms_fitted_stack_s": 82,
-        "r2_fitted_stack": -1.1186,
+        "r2_fitted_stack": -1.1185,
         "rms_intercept_only_s": 79.4,
         "rms_no_correction_s": 57
       },
@@ -155,7 +155,7 @@
         "usno_target_lod_s": 86400.0016,
         "deltaTStart_s": 60.69,
         "espenak_rms_s": 12.73,
-        "full_window_rms_s": 15.52
+        "full_window_rms_s": 15.53
       },
       "amplitudes_s": {
         "bond": 245.81,
@@ -216,7 +216,7 @@
         "year_end": -10,
         "n": 72,
         "rms_fitted_stack_s": 334.3,
-        "r2_fitted_stack": -34.2133,
+        "r2_fitted_stack": -34.2134,
         "rms_intercept_only_s": 74.8,
         "rms_no_correction_s": 57
       },
@@ -767,28 +767,28 @@
           "kind": "full",
           "train": {
             "usno_target_lod_s": 86400.0019,
-            "deltaTStart_s": 56.32,
-            "espenak_rms_s": 11.45,
-            "full_window_rms_s": 28.55
+            "deltaTStart_s": 56.34,
+            "espenak_rms_s": 11.44,
+            "full_window_rms_s": 28.57
           },
           "amplitudes_s": {
-            "bond": 191.61,
+            "bond": 191.59,
             "hallstatt": 80,
             "jose5": 50,
-            "jose4": 30.14,
-            "res_kick1": 442.67,
+            "jose4": 30.16,
+            "res_kick1": 442.59,
             "res_kick2": 179.32
           },
           "at_cap": [
             "res_kick2"
           ],
-          "intercept_s": -172.21,
+          "intercept_s": -172.19,
           "held_out": {
             "year_start": 910,
             "year_end": 2010,
             "n": 111,
             "rms_fitted_stack_s": 190.3,
-            "r2_fitted_stack": -0.2042,
+            "r2_fitted_stack": -0.2044,
             "rms_intercept_only_s": 221.5,
             "rms_no_correction_s": 176.8
           },
@@ -1129,7 +1129,7 @@
             "jose4": 32.33
           },
           "at_cap": [],
-          "intercept_s": 246.68,
+          "intercept_s": 246.69,
           "held_out": {
             "year_start": 910,
             "year_end": 2010,
@@ -1422,9 +1422,9 @@
       "summary": {
         "shipped_kicks": {
           "swing": "shipped_kicks",
-          "full_set_rms_s": 234.6,
-          "reduced_sets_rms_min_s": 289.4,
-          "reduced_sets_rms_max_s": 538.7,
+          "full_set_rms_s": 235.3,
+          "reduced_sets_rms_min_s": 298.9,
+          "reduced_sets_rms_max_s": 550.8,
           "reduced_sets_better_than_full": [],
           "intercept_only_rms_s": 139,
           "no_correction_rms_s": 143.8,
@@ -1465,12 +1465,12 @@
           "kind": "full",
           "train": {
             "usno_target_lod_s": 86400.0012,
-            "deltaTStart_s": 33.08,
-            "espenak_rms_s": 21.22,
-            "full_window_rms_s": 30.08
+            "deltaTStart_s": 32.81,
+            "espenak_rms_s": 21.45,
+            "full_window_rms_s": 29.73
           },
           "amplitudes_s": {
-            "bond": 235.6,
+            "bond": 234.65,
             "hallstatt": 80,
             "jose5": 50,
             "jose4": 50,
@@ -1481,13 +1481,13 @@
             "res_kick1",
             "res_kick2"
           ],
-          "intercept_s": 30.45,
+          "intercept_s": 30.2,
           "held_out": {
             "year_start": -720,
             "year_end": 890,
             "n": 162,
-            "rms_fitted_stack_s": 234.6,
-            "r2_fitted_stack": -1.8571,
+            "rms_fitted_stack_s": 235.3,
+            "r2_fitted_stack": -1.874,
             "rms_intercept_only_s": 139,
             "rms_no_correction_s": 143.8
           },
@@ -1562,7 +1562,7 @@
             "full_window_rms_s": 29.65
           },
           "amplitudes_s": {
-            "bond": 225.51,
+            "bond": 225.52,
             "jose5": 50,
             "jose4": 50,
             "res_kick1": 773.34,
@@ -1618,13 +1618,13 @@
             "res_kick1",
             "res_kick2"
           ],
-          "intercept_s": 69.43,
+          "intercept_s": 69.42,
           "held_out": {
             "year_start": -720,
             "year_end": 890,
             "n": 162,
             "rms_fitted_stack_s": 538.7,
-            "r2_fitted_stack": -14.0598,
+            "r2_fitted_stack": -14.0602,
             "rms_intercept_only_s": 142.4,
             "rms_no_correction_s": 143.8
           },
@@ -1649,7 +1649,7 @@
           "kind": "leave_one_out",
           "train": {
             "usno_target_lod_s": 86400.0022,
-            "deltaTStart_s": 47.35,
+            "deltaTStart_s": 47.36,
             "espenak_rms_s": 20.46,
             "full_window_rms_s": 30.15
           },
@@ -1670,7 +1670,7 @@
             "year_end": 890,
             "n": 162,
             "rms_fitted_stack_s": 510.6,
-            "r2_fitted_stack": -12.532,
+            "r2_fitted_stack": -12.5321,
             "rms_intercept_only_s": 139,
             "rms_no_correction_s": 143.8
           },
@@ -1735,13 +1735,13 @@
           ],
           "kind": "nested",
           "train": {
-            "usno_target_lod_s": 86400.0017,
-            "deltaTStart_s": 34.58,
-            "espenak_rms_s": 21.58,
-            "full_window_rms_s": 43.11
+            "usno_target_lod_s": 86400.001,
+            "deltaTStart_s": 13.84,
+            "espenak_rms_s": 32.31,
+            "full_window_rms_s": 38.87
           },
           "amplitudes_s": {
-            "bond": 256.44,
+            "bond": 242.77,
             "hallstatt": 80,
             "res_kick1": 773.34,
             "res_kick2": 179.32
@@ -1750,14 +1750,14 @@
             "res_kick1",
             "res_kick2"
           ],
-          "intercept_s": 31.48,
+          "intercept_s": 10.49,
           "held_out": {
             "year_start": -720,
             "year_end": 890,
             "n": 162,
-            "rms_fitted_stack_s": 289.4,
-            "r2_fitted_stack": -3.3468,
-            "rms_intercept_only_s": 138.9,
+            "rms_fitted_stack_s": 550.8,
+            "r2_fitted_stack": -14.7465,
+            "rms_intercept_only_s": 141.5,
             "rms_no_correction_s": 143.8
           },
           "verdict": {
@@ -1781,7 +1781,7 @@
           "kind": "nested",
           "train": {
             "usno_target_lod_s": 86400.0022,
-            "deltaTStart_s": 47.35,
+            "deltaTStart_s": 47.36,
             "espenak_rms_s": 20.46,
             "full_window_rms_s": 30.15
           },
@@ -1802,7 +1802,7 @@
             "year_end": 890,
             "n": 162,
             "rms_fitted_stack_s": 510.6,
-            "r2_fitted_stack": -12.532,
+            "r2_fitted_stack": -12.5321,
             "rms_intercept_only_s": 139,
             "rms_no_correction_s": 143.8
           },
@@ -1830,7 +1830,7 @@
             "full_window_rms_s": 15.13
           },
           "amplitudes_s": {
-            "bond": 210.32,
+            "bond": 210.34,
             "hallstatt": 80,
             "jose5": 50,
             "jose4": 50
@@ -1842,7 +1842,7 @@
             "year_end": 890,
             "n": 162,
             "rms_fitted_stack_s": 164.5,
-            "r2_fitted_stack": -0.4045,
+            "r2_fitted_stack": -0.4046,
             "rms_intercept_only_s": 140.4,
             "rms_no_correction_s": 143.8
           },
@@ -2140,8 +2140,8 @@
         "forward_beats_intercept_only": 8,
         "backward_beats_intercept_only": 0,
         "median_rms_forward_s": 127.9,
-        "median_rms_backward_s": 294,
-        "worst_rms_s": 774
+        "median_rms_backward_s": 293.95000000000005,
+        "worst_rms_s": 828.9
       },
       "bond_hallstatt": {
         "splits": 16,
@@ -2151,7 +2151,7 @@
         "backward_beats_intercept_only": 0,
         "median_rms_forward_s": 241.5,
         "median_rms_backward_s": 300.45,
-        "worst_rms_s": 621.2
+        "worst_rms_s": 628.6
       },
       "without_hallstatt": {
         "splits": 16,
@@ -2161,7 +2161,7 @@
         "backward_beats_intercept_only": 0,
         "median_rms_forward_s": 130.55,
         "median_rms_backward_s": 347,
-        "worst_rms_s": 796
+        "worst_rms_s": 805.9
       },
       "without_jose4": {
         "splits": 16,
@@ -2171,7 +2171,7 @@
         "backward_beats_intercept_only": 2,
         "median_rms_forward_s": 101.6,
         "median_rms_backward_s": 253.54999999999998,
-        "worst_rms_s": 691.1
+        "worst_rms_s": 691.3
       }
     },
     "rows": [
@@ -2196,19 +2196,19 @@
           "year_start": -240,
           "year_end": 2010,
           "n": 226,
-          "rms_fitted_stack_s": 774,
-          "r2_fitted_stack": -19.1039,
-          "rms_intercept_only_s": 917,
+          "rms_fitted_stack_s": 828.9,
+          "r2_fitted_stack": -22.055,
+          "rms_intercept_only_s": 994.5,
           "rms_no_correction_s": 172.7
         },
         "train": {
           "usno_target_lod_s": 86400.0009,
-          "deltaTStart_s": 74.08,
-          "espenak_rms_s": 29.93,
-          "full_window_rms_s": 30.31
+          "deltaTStart_s": 66.63,
+          "espenak_rms_s": 24.06,
+          "full_window_rms_s": 41.58
         },
         "amplitudes_s": {
-          "bond": 245.94,
+          "bond": 327.75,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
@@ -2241,19 +2241,19 @@
           "year_start": -240,
           "year_end": 2010,
           "n": 226,
-          "rms_fitted_stack_s": 621.2,
-          "r2_fitted_stack": -11.9481,
-          "rms_intercept_only_s": 830.9,
+          "rms_fitted_stack_s": 628.6,
+          "r2_fitted_stack": -12.2586,
+          "rms_intercept_only_s": 839.4,
           "rms_no_correction_s": 172.7
         },
         "train": {
-          "usno_target_lod_s": 86400.0014,
-          "deltaTStart_s": 56.38,
-          "espenak_rms_s": 10.99,
-          "full_window_rms_s": 18.27
+          "usno_target_lod_s": 86400.0013,
+          "deltaTStart_s": 52.6,
+          "espenak_rms_s": 10.78,
+          "full_window_rms_s": 19.48
         },
         "amplitudes_s": {
-          "bond": 217.33,
+          "bond": 221.8,
           "hallstatt": 80,
           "res_kick1": 773.34,
           "res_kick2": 179.32
@@ -2285,19 +2285,19 @@
           "year_start": -240,
           "year_end": 2010,
           "n": 226,
-          "rms_fitted_stack_s": 796,
-          "r2_fitted_stack": -20.2606,
-          "rms_intercept_only_s": 1077.5,
+          "rms_fitted_stack_s": 805.9,
+          "r2_fitted_stack": -20.7905,
+          "rms_intercept_only_s": 1091.3,
           "rms_no_correction_s": 172.7
         },
         "train": {
-          "usno_target_lod_s": 86400.0009,
-          "deltaTStart_s": 81.79,
-          "espenak_rms_s": 41.75,
-          "full_window_rms_s": 46.43
+          "usno_target_lod_s": 86400.0008,
+          "deltaTStart_s": 78.99,
+          "espenak_rms_s": 40.69,
+          "full_window_rms_s": 47.07
         },
         "amplitudes_s": {
-          "bond": 387.86,
+          "bond": 393.65,
           "jose5": 50,
           "jose4": 50,
           "res_kick1": 773.34,
@@ -2330,19 +2330,19 @@
           "year_start": -240,
           "year_end": 2010,
           "n": 226,
-          "rms_fitted_stack_s": 691.1,
-          "r2_fitted_stack": -15.0272,
-          "rms_intercept_only_s": 968.9,
+          "rms_fitted_stack_s": 691.3,
+          "r2_fitted_stack": -15.0373,
+          "rms_intercept_only_s": 969.2,
           "rms_no_correction_s": 172.7
         },
         "train": {
           "usno_target_lod_s": 86400.001,
-          "deltaTStart_s": 47.2,
-          "espenak_rms_s": 16.51,
-          "full_window_rms_s": 36.64
+          "deltaTStart_s": 47.25,
+          "espenak_rms_s": 16.55,
+          "full_window_rms_s": 36.67
         },
         "amplitudes_s": {
-          "bond": 331.12,
+          "bond": 331.35,
           "hallstatt": 80,
           "jose5": 50,
           "res_kick1": 773.34,
@@ -2419,7 +2419,7 @@
           "year_end": -260,
           "n": 47,
           "rms_fitted_stack_s": 186.3,
-          "r2_fitted_stack": -9.1825,
+          "r2_fitted_stack": -9.1824,
           "rms_intercept_only_s": 61.9,
           "rms_no_correction_s": 64.6
         },
@@ -2548,26 +2548,28 @@
           "year_start": 10,
           "year_end": 2010,
           "n": 201,
-          "rms_fitted_stack_s": 217.1,
-          "r2_fitted_stack": -0.415,
-          "rms_intercept_only_s": 298.3,
+          "rms_fitted_stack_s": 182.9,
+          "r2_fitted_stack": -0.0051,
+          "rms_intercept_only_s": 264.3,
           "rms_no_correction_s": 182.6
         },
         "train": {
-          "usno_target_lod_s": 86400.0021,
-          "deltaTStart_s": 68.95,
-          "espenak_rms_s": 14.79,
-          "full_window_rms_s": 3.15
+          "usno_target_lod_s": 86400.002,
+          "deltaTStart_s": 62.76,
+          "espenak_rms_s": 14.67,
+          "full_window_rms_s": 3.16
         },
         "amplitudes_s": {
-          "bond": 129.52,
+          "bond": 136.02,
           "hallstatt": 80,
           "jose5": 50,
-          "jose4": 5.72,
-          "res_kick1": 149.76,
-          "res_kick2": 178.11
+          "jose4": 3.96,
+          "res_kick1": 86.26,
+          "res_kick2": 179.32
         },
-        "at_cap": [],
+        "at_cap": [
+          "res_kick2"
+        ],
         "beats_intercept_only": true,
         "beats_no_correction": false
       },
@@ -2591,18 +2593,18 @@
           "year_end": 2010,
           "n": 201,
           "rms_fitted_stack_s": 295.6,
-          "r2_fitted_stack": -1.6238,
-          "rms_intercept_only_s": 298.1,
+          "r2_fitted_stack": -1.6237,
+          "rms_intercept_only_s": 298.2,
           "rms_no_correction_s": 182.6
         },
         "train": {
           "usno_target_lod_s": 86400.0016,
           "deltaTStart_s": 59.06,
-          "espenak_rms_s": 11.37,
+          "espenak_rms_s": 11.36,
           "full_window_rms_s": 47.88
         },
         "amplitudes_s": {
-          "bond": 286.54,
+          "bond": 286.53,
           "hallstatt": 80,
           "res_kick1": 773.34,
           "res_kick2": 179.32
@@ -2634,22 +2636,22 @@
           "year_start": 10,
           "year_end": 2010,
           "n": 201,
-          "rms_fitted_stack_s": 235.5,
-          "r2_fitted_stack": -0.6649,
-          "rms_intercept_only_s": 299.2,
+          "rms_fitted_stack_s": 235.8,
+          "r2_fitted_stack": -0.6692,
+          "rms_intercept_only_s": 299.5,
           "rms_no_correction_s": 182.6
         },
         "train": {
           "usno_target_lod_s": 86400.0022,
-          "deltaTStart_s": 64.8,
-          "espenak_rms_s": 13.35,
+          "deltaTStart_s": 64.76,
+          "espenak_rms_s": 13.37,
           "full_window_rms_s": 3.3
         },
         "amplitudes_s": {
-          "bond": 189.17,
+          "bond": 189.31,
           "jose5": 50,
-          "jose4": 6.1,
-          "res_kick1": 557.35,
+          "jose4": 6.11,
+          "res_kick1": 557.95,
           "res_kick2": 179.32
         },
         "at_cap": [
@@ -2678,19 +2680,19 @@
           "year_start": 10,
           "year_end": 2010,
           "n": 201,
-          "rms_fitted_stack_s": 286.2,
-          "r2_fitted_stack": -1.4603,
-          "rms_intercept_only_s": 209.5,
+          "rms_fitted_stack_s": 286.6,
+          "r2_fitted_stack": -1.4663,
+          "rms_intercept_only_s": 197.5,
           "rms_no_correction_s": 182.6
         },
         "train": {
-          "usno_target_lod_s": 86400.0012,
-          "deltaTStart_s": 59.46,
-          "espenak_rms_s": 16.08,
-          "full_window_rms_s": 71.03
+          "usno_target_lod_s": 86400.001,
+          "deltaTStart_s": 54.34,
+          "espenak_rms_s": 16.31,
+          "full_window_rms_s": 78.34
         },
         "amplitudes_s": {
-          "bond": 403.86,
+          "bond": 426.3,
           "hallstatt": 80,
           "jose5": 50,
           "res_kick1": 773.34,
@@ -2725,7 +2727,7 @@
           "year_end": -10,
           "n": 72,
           "rms_fitted_stack_s": 82,
-          "r2_fitted_stack": -1.1186,
+          "r2_fitted_stack": -1.1185,
           "rms_intercept_only_s": 79.4,
           "rms_no_correction_s": 57
         },
@@ -2818,7 +2820,7 @@
           "usno_target_lod_s": 86400.0016,
           "deltaTStart_s": 60.69,
           "espenak_rms_s": 12.73,
-          "full_window_rms_s": 15.52
+          "full_window_rms_s": 15.53
         },
         "amplitudes_s": {
           "bond": 245.81,
@@ -2897,23 +2899,23 @@
           "year_end": 2010,
           "n": 176,
           "rms_fitted_stack_s": 521.9,
-          "r2_fitted_stack": -6.8604,
-          "rms_intercept_only_s": 539.8,
+          "r2_fitted_stack": -6.8615,
+          "rms_intercept_only_s": 541.5,
           "rms_no_correction_s": 186.6
         },
         "train": {
           "usno_target_lod_s": 86400.0016,
-          "deltaTStart_s": 49.29,
-          "espenak_rms_s": 10.26,
+          "deltaTStart_s": 49.49,
+          "espenak_rms_s": 10.28,
           "full_window_rms_s": 3.4
         },
         "amplitudes_s": {
-          "bond": 90.44,
+          "bond": 90.69,
           "hallstatt": 80,
           "jose5": 50,
-          "jose4": 31.53,
-          "res_kick1": 511.76,
-          "res_kick2": 20.16
+          "jose4": 31.52,
+          "res_kick1": 512.92,
+          "res_kick2": 20.97
         },
         "at_cap": [],
         "beats_intercept_only": true,
@@ -2939,7 +2941,7 @@
           "year_end": 2010,
           "n": 176,
           "rms_fitted_stack_s": 339.4,
-          "r2_fitted_stack": -2.3251,
+          "r2_fitted_stack": -2.3253,
           "rms_intercept_only_s": 329.3,
           "rms_no_correction_s": 186.6
         },
@@ -2950,7 +2952,7 @@
           "full_window_rms_s": 49.69
         },
         "amplitudes_s": {
-          "bond": 271.21,
+          "bond": 271.22,
           "hallstatt": 80,
           "res_kick1": 773.34,
           "res_kick2": 179.32
@@ -2983,21 +2985,21 @@
           "year_end": 2010,
           "n": 176,
           "rms_fitted_stack_s": 307.5,
-          "r2_fitted_stack": -1.7289,
+          "r2_fitted_stack": -1.7295,
           "rms_intercept_only_s": 309.1,
           "rms_no_correction_s": 186.6
         },
         "train": {
           "usno_target_lod_s": 86400.0016,
-          "deltaTStart_s": 53.98,
-          "espenak_rms_s": 12.33,
+          "deltaTStart_s": 53.97,
+          "espenak_rms_s": 12.32,
           "full_window_rms_s": 3.71
         },
         "amplitudes_s": {
-          "bond": 122.19,
+          "bond": 122.2,
           "jose5": 50,
           "jose4": 36.1,
-          "res_kick1": 193.36,
+          "res_kick1": 193.4,
           "res_kick2": 179.32
         },
         "at_cap": [
@@ -3072,7 +3074,7 @@
           "year_end": 240,
           "n": 97,
           "rms_fitted_stack_s": 233.5,
-          "r2_fitted_stack": -7.8782,
+          "r2_fitted_stack": -7.8781,
           "rms_intercept_only_s": 81.3,
           "rms_no_correction_s": 88.4
         },
@@ -3088,7 +3090,7 @@
           "jose5": 33.22,
           "jose4": 50,
           "res_kick1": 282.96,
-          "res_kick2": 136.93
+          "res_kick2": 136.92
         },
         "at_cap": [],
         "beats_intercept_only": false,
@@ -3202,7 +3204,7 @@
           "year_end": 240,
           "n": 97,
           "rms_fitted_stack_s": 257.4,
-          "r2_fitted_stack": -9.7868,
+          "r2_fitted_stack": -9.7867,
           "rms_intercept_only_s": 82.6,
           "rms_no_correction_s": 88.4
         },
@@ -3244,8 +3246,8 @@
           "year_start": 510,
           "year_end": 2010,
           "n": 151,
-          "rms_fitted_stack_s": 65.7,
-          "r2_fitted_stack": 0.8515,
+          "rms_fitted_stack_s": 65.6,
+          "r2_fitted_stack": 0.8516,
           "rms_intercept_only_s": 269.1,
           "rms_no_correction_s": 178.4
         },
@@ -3256,12 +3258,12 @@
           "full_window_rms_s": 4.68
         },
         "amplitudes_s": {
-          "bond": 249.9,
+          "bond": 249.89,
           "hallstatt": 80,
           "jose5": 50,
-          "jose4": 5.26,
-          "res_kick1": 180.98,
-          "res_kick2": 125.42
+          "jose4": 5.25,
+          "res_kick1": 180.96,
+          "res_kick2": 125.46
         },
         "at_cap": [],
         "beats_intercept_only": true,
@@ -3287,7 +3289,7 @@
           "year_end": 2010,
           "n": 151,
           "rms_fitted_stack_s": 385.4,
-          "r2_fitted_stack": -4.1139,
+          "r2_fitted_stack": -4.1141,
           "rms_intercept_only_s": 232.2,
           "rms_no_correction_s": 178.4
         },
@@ -3298,7 +3300,7 @@
           "full_window_rms_s": 87.54
         },
         "amplitudes_s": {
-          "bond": 356.66,
+          "bond": 356.67,
           "hallstatt": 80,
           "res_kick1": 773.34,
           "res_kick2": 179.32
@@ -3344,8 +3346,8 @@
         "amplitudes_s": {
           "bond": 266.79,
           "jose5": 50,
-          "jose4": 14.52,
-          "res_kick1": 492.3,
+          "jose4": 14.51,
+          "res_kick1": 492.31,
           "res_kick2": 179.32
         },
         "at_cap": [
@@ -3375,15 +3377,15 @@
           "year_end": 2010,
           "n": 151,
           "rms_fitted_stack_s": 354.2,
-          "r2_fitted_stack": -3.3214,
+          "r2_fitted_stack": -3.3212,
           "rms_intercept_only_s": 276.3,
           "rms_no_correction_s": 178.4
         },
         "train": {
           "usno_target_lod_s": 86400.0019,
-          "deltaTStart_s": 60.06,
+          "deltaTStart_s": 60.05,
           "espenak_rms_s": 10.23,
-          "full_window_rms_s": 52.88
+          "full_window_rms_s": 52.87
         },
         "amplitudes_s": {
           "bond": 319.52,
@@ -3554,7 +3556,7 @@
           "year_end": 490,
           "n": 122,
           "rms_fitted_stack_s": 249.7,
-          "r2_fitted_stack": -4.7381,
+          "r2_fitted_stack": -4.7382,
           "rms_intercept_only_s": 104.8,
           "rms_no_correction_s": 131.4
         },
@@ -3599,22 +3601,22 @@
           "year_end": 2010,
           "n": 126,
           "rms_fitted_stack_s": 163.6,
-          "r2_fitted_stack": 0.1715,
+          "r2_fitted_stack": 0.1716,
           "rms_intercept_only_s": 194.9,
           "rms_no_correction_s": 190.1
         },
         "train": {
           "usno_target_lod_s": 86400.0015,
-          "deltaTStart_s": 52.97,
+          "deltaTStart_s": 52.96,
           "espenak_rms_s": 10.23,
-          "full_window_rms_s": 36.83
+          "full_window_rms_s": 36.81
         },
         "amplitudes_s": {
-          "bond": 153.82,
+          "bond": 153.84,
           "hallstatt": 80,
           "jose5": 50,
-          "jose4": 48.97,
-          "res_kick1": 346.05,
+          "jose4": 48.96,
+          "res_kick1": 346.1,
           "res_kick2": 179.32
         },
         "at_cap": [
@@ -3744,7 +3746,7 @@
           "bond": 246.65,
           "hallstatt": 80,
           "jose5": 50,
-          "res_kick1": 138.39,
+          "res_kick1": 138.38,
           "res_kick2": 179.32
         },
         "at_cap": [
@@ -3775,7 +3777,7 @@
           "year_end": 740,
           "n": 147,
           "rms_fitted_stack_s": 407.4,
-          "r2_fitted_stack": -13.5136,
+          "r2_fitted_stack": -13.5102,
           "rms_intercept_only_s": 107.2,
           "rms_no_correction_s": 126.5
         },
@@ -3783,10 +3785,10 @@
           "usno_target_lod_s": 86400.0019,
           "deltaTStart_s": 60.12,
           "espenak_rms_s": 10.93,
-          "full_window_rms_s": 20.25
+          "full_window_rms_s": 20.27
         },
         "amplitudes_s": {
-          "bond": 251.44,
+          "bond": 251.43,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
@@ -3870,7 +3872,7 @@
         },
         "train": {
           "usno_target_lod_s": 86400.0016,
-          "deltaTStart_s": 51.58,
+          "deltaTStart_s": 51.59,
           "espenak_rms_s": 11.55,
           "full_window_rms_s": 22.41
         },
@@ -3909,7 +3911,7 @@
           "year_end": 740,
           "n": 147,
           "rms_fitted_stack_s": 144.9,
-          "r2_fitted_stack": -0.8363,
+          "r2_fitted_stack": -0.8361,
           "rms_intercept_only_s": 107.2,
           "rms_no_correction_s": 126.5
         },
@@ -3923,7 +3925,7 @@
           "bond": 212.92,
           "hallstatt": 80,
           "jose5": 50,
-          "res_kick1": 31.48,
+          "res_kick1": 31.53,
           "res_kick2": 179.32
         },
         "at_cap": [
@@ -3954,22 +3956,22 @@
           "year_end": 2010,
           "n": 101,
           "rms_fitted_stack_s": 92.2,
-          "r2_fitted_stack": 0.6248,
-          "rms_intercept_only_s": 243.1,
+          "r2_fitted_stack": 0.6244,
+          "rms_intercept_only_s": 243.2,
           "rms_no_correction_s": 150.5
         },
         "train": {
           "usno_target_lod_s": 86400.0008,
-          "deltaTStart_s": 60.86,
-          "espenak_rms_s": 26.39,
-          "full_window_rms_s": 69.9
+          "deltaTStart_s": 60.92,
+          "espenak_rms_s": 26.44,
+          "full_window_rms_s": 69.89
         },
         "amplitudes_s": {
-          "bond": 240.93,
+          "bond": 240.94,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
-          "res_kick1": 25.46,
+          "res_kick1": 25.54,
           "res_kick2": 179.32
         },
         "at_cap": [
@@ -4127,19 +4129,19 @@
           "year_start": -720,
           "year_end": 990,
           "n": 172,
-          "rms_fitted_stack_s": 263.4,
-          "r2_fitted_stack": -1.6653,
+          "rms_fitted_stack_s": 263.3,
+          "r2_fitted_stack": -1.6628,
           "rms_intercept_only_s": 165.2,
           "rms_no_correction_s": 162.1
         },
         "train": {
           "usno_target_lod_s": 86400.0019,
-          "deltaTStart_s": 51.78,
-          "espenak_rms_s": 15.83,
-          "full_window_rms_s": 29.85
+          "deltaTStart_s": 51.81,
+          "espenak_rms_s": 15.81,
+          "full_window_rms_s": 29.87
         },
         "amplitudes_s": {
-          "bond": 190.43,
+          "bond": 190.41,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
@@ -4217,7 +4219,7 @@
           "year_end": 990,
           "n": 172,
           "rms_fitted_stack_s": 591.3,
-          "r2_fitted_stack": -12.4328,
+          "r2_fitted_stack": -12.4321,
           "rms_intercept_only_s": 161.7,
           "rms_no_correction_s": 162.1
         },
@@ -4225,10 +4227,10 @@
           "usno_target_lod_s": 86400.0008,
           "deltaTStart_s": 27.75,
           "espenak_rms_s": 22.46,
-          "full_window_rms_s": 26.58
+          "full_window_rms_s": 26.59
         },
         "amplitudes_s": {
-          "bond": 231.49,
+          "bond": 231.45,
           "jose5": 50,
           "jose4": 50,
           "res_kick1": 773.34,
@@ -4261,19 +4263,19 @@
           "year_start": -720,
           "year_end": 990,
           "n": 172,
-          "rms_fitted_stack_s": 500.6,
-          "r2_fitted_stack": -8.6267,
-          "rms_intercept_only_s": 164.5,
+          "rms_fitted_stack_s": 501,
+          "r2_fitted_stack": -8.6411,
+          "rms_intercept_only_s": 164.6,
           "rms_no_correction_s": 162.1
         },
         "train": {
           "usno_target_lod_s": 86400.0022,
-          "deltaTStart_s": 48.95,
-          "espenak_rms_s": 19.29,
-          "full_window_rms_s": 29.02
+          "deltaTStart_s": 49.04,
+          "espenak_rms_s": 19.22,
+          "full_window_rms_s": 29.08
         },
         "amplitudes_s": {
-          "bond": 214.03,
+          "bond": 214.29,
           "hallstatt": 80,
           "jose5": 50,
           "res_kick1": 773.34,
@@ -4308,7 +4310,7 @@
           "year_end": 2010,
           "n": 76,
           "rms_fitted_stack_s": 29.9,
-          "r2_fitted_stack": 0.6688,
+          "r2_fitted_stack": 0.6686,
           "rms_intercept_only_s": 62.5,
           "rms_no_correction_s": 91.8
         },
@@ -4316,15 +4318,15 @@
           "usno_target_lod_s": 86400.002,
           "deltaTStart_s": 64.15,
           "espenak_rms_s": 12.25,
-          "full_window_rms_s": 28.52
+          "full_window_rms_s": 28.53
         },
         "amplitudes_s": {
           "bond": 245.97,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 19.94,
-          "res_kick1": 404.31,
-          "res_kick2": 113.22
+          "res_kick1": 404.32,
+          "res_kick2": 113.2
         },
         "at_cap": [],
         "beats_intercept_only": true,
@@ -4437,7 +4439,7 @@
           "year_end": 2010,
           "n": 76,
           "rms_fitted_stack_s": 126.5,
-          "r2_fitted_stack": -4.923,
+          "r2_fitted_stack": -4.9229,
           "rms_intercept_only_s": 160.7,
           "rms_no_correction_s": 91.8
         },
@@ -4480,7 +4482,7 @@
           "year_end": 1240,
           "n": 197,
           "rms_fitted_stack_s": 324.6,
-          "r2_fitted_stack": -2.3403,
+          "r2_fitted_stack": -2.3386,
           "rms_intercept_only_s": 195.7,
           "rms_no_correction_s": 178.6
         },
@@ -4488,10 +4490,10 @@
           "usno_target_lod_s": 86400.0021,
           "deltaTStart_s": 60.78,
           "espenak_rms_s": 10.31,
-          "full_window_rms_s": 14.66
+          "full_window_rms_s": 14.67
         },
         "amplitudes_s": {
-          "bond": 222.5,
+          "bond": 222.4,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
@@ -4525,7 +4527,7 @@
           "year_end": 1240,
           "n": 197,
           "rms_fitted_stack_s": 271,
-          "r2_fitted_stack": -1.3272,
+          "r2_fitted_stack": -1.3271,
           "rms_intercept_only_s": 196.7,
           "rms_no_correction_s": 178.6
         },
@@ -4613,19 +4615,19 @@
           "year_start": -720,
           "year_end": 1240,
           "n": 197,
-          "rms_fitted_stack_s": 340.3,
-          "r2_fitted_stack": -2.6694,
+          "rms_fitted_stack_s": 340.1,
+          "r2_fitted_stack": -2.6668,
           "rms_intercept_only_s": 196.2,
           "rms_no_correction_s": 178.6
         },
         "train": {
           "usno_target_lod_s": 86400.0021,
-          "deltaTStart_s": 61.57,
+          "deltaTStart_s": 61.58,
           "espenak_rms_s": 10.25,
-          "full_window_rms_s": 20.4
+          "full_window_rms_s": 20.42
         },
         "amplitudes_s": {
-          "bond": 264.3,
+          "bond": 264.2,
           "hallstatt": 80,
           "jose5": 50,
           "res_kick1": 773.34,
@@ -4832,18 +4834,18 @@
           "year_end": 1490,
           "n": 222,
           "rms_fitted_stack_s": 391.2,
-          "r2_fitted_stack": -4.3564,
+          "r2_fitted_stack": -4.3546,
           "rms_intercept_only_s": 185.2,
           "rms_no_correction_s": 169.7
         },
         "train": {
           "usno_target_lod_s": 86400.0022,
-          "deltaTStart_s": 58.62,
+          "deltaTStart_s": 58.66,
           "espenak_rms_s": 9.58,
-          "full_window_rms_s": 13.17
+          "full_window_rms_s": 13.13
         },
         "amplitudes_s": {
-          "bond": 108.36,
+          "bond": 108.27,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
@@ -4876,19 +4878,19 @@
           "year_start": -720,
           "year_end": 1490,
           "n": 222,
-          "rms_fitted_stack_s": 449.9,
-          "r2_fitted_stack": -6.0845,
+          "rms_fitted_stack_s": 449.4,
+          "r2_fitted_stack": -6.0672,
           "rms_intercept_only_s": 184.3,
           "rms_no_correction_s": 169.7
         },
         "train": {
           "usno_target_lod_s": 86400.002,
-          "deltaTStart_s": 56.73,
-          "espenak_rms_s": 10.55,
-          "full_window_rms_s": 16.21
+          "deltaTStart_s": 56.68,
+          "espenak_rms_s": 10.56,
+          "full_window_rms_s": 16.24
         },
         "amplitudes_s": {
-          "bond": 147.93,
+          "bond": 148.27,
           "hallstatt": 80,
           "res_kick1": 773.34,
           "res_kick2": 179.32
@@ -4920,19 +4922,19 @@
           "year_start": -720,
           "year_end": 1490,
           "n": 222,
-          "rms_fitted_stack_s": 401.5,
-          "r2_fitted_stack": -4.6406,
-          "rms_intercept_only_s": 185.7,
+          "rms_fitted_stack_s": 401.6,
+          "r2_fitted_stack": -4.6432,
+          "rms_intercept_only_s": 185.6,
           "rms_no_correction_s": 169.7
         },
         "train": {
           "usno_target_lod_s": 86400.0022,
-          "deltaTStart_s": 59.72,
+          "deltaTStart_s": 59.68,
           "espenak_rms_s": 9.61,
-          "full_window_rms_s": 12.58
+          "full_window_rms_s": 12.62
         },
         "amplitudes_s": {
-          "bond": 69.76,
+          "bond": 69.86,
           "jose5": 50,
           "jose4": 50,
           "res_kick1": 773.34,
@@ -4972,12 +4974,12 @@
         },
         "train": {
           "usno_target_lod_s": 86400.0021,
-          "deltaTStart_s": 59.27,
+          "deltaTStart_s": 59.28,
           "espenak_rms_s": 10.04,
-          "full_window_rms_s": 13.67
+          "full_window_rms_s": 13.66
         },
         "amplitudes_s": {
-          "bond": 48.35,
+          "bond": 48.4,
           "hallstatt": 80,
           "jose5": 50,
           "res_kick1": 773.34,
@@ -5016,7 +5018,7 @@
         "rms_by_split_s": {
           "post_ce": 130.8,
           "early_half": 376.5,
-          "late_half": 11203.3
+          "late_half": 11205.2
         }
       },
       "bond_hallstatt": {
@@ -5111,7 +5113,7 @@
           "year_end": -10,
           "n": 72,
           "rms_fitted_stack_s": 702.3,
-          "r2_fitted_stack": -154.415,
+          "r2_fitted_stack": -154.4151,
           "rms_intercept_only_s": 68.8,
           "rms_no_correction_s": 57
         },
@@ -5161,7 +5163,7 @@
           "usno_target_lod_s": 86400.0016,
           "deltaTStart_s": 60.69,
           "espenak_rms_s": 12.73,
-          "full_window_rms_s": 15.52
+          "full_window_rms_s": 15.53
         },
         "amplitudes_s": {
           "bond": 245.81,
@@ -5193,7 +5195,7 @@
           "year_end": -10,
           "n": 72,
           "rms_fitted_stack_s": 160.2,
-          "r2_fitted_stack": -7.082,
+          "r2_fitted_stack": -7.0821,
           "rms_intercept_only_s": 75.3,
           "rms_no_correction_s": 57
         },
@@ -5280,7 +5282,7 @@
           "year_end": 2010,
           "n": 111,
           "rms_fitted_stack_s": 645.4,
-          "r2_fitted_stack": -12.8441,
+          "r2_fitted_stack": -12.8442,
           "rms_intercept_only_s": 1231.3,
           "rms_no_correction_s": 176.8
         },
@@ -5406,22 +5408,22 @@
           "year_start": -720,
           "year_end": 890,
           "n": 162,
-          "rms_fitted_stack_s": 11203.3,
-          "r2_fitted_stack": -6513.7566,
+          "rms_fitted_stack_s": 11205.2,
+          "r2_fitted_stack": -6515.9917,
           "rms_intercept_only_s": 140.6,
           "rms_no_correction_s": 143.8
         },
         "train": {
           "usno_target_lod_s": 86400.003,
-          "deltaTStart_s": 56.29,
-          "espenak_rms_s": 9.53,
+          "deltaTStart_s": 56.28,
+          "espenak_rms_s": 9.54,
           "full_window_rms_s": 7.06
         },
         "amplitudes_s": {
-          "bond": 6366.32,
-          "hallstatt": 8993.32,
-          "jose5": 1957.78,
-          "jose4": 605.37,
+          "bond": 6367.39,
+          "hallstatt": 8994.89,
+          "jose5": 1958.08,
+          "jose4": 605.44,
           "res_kick1": 773.34,
           "res_kick2": 179.32
         },
@@ -5535,7 +5537,7 @@
           "year_end": 890,
           "n": 162,
           "rms_fitted_stack_s": 968.4,
-          "r2_fitted_stack": -47.6774,
+          "r2_fitted_stack": -47.6783,
           "rms_intercept_only_s": 140.9,
           "rms_no_correction_s": 143.8
         },
@@ -5546,8 +5548,8 @@
           "full_window_rms_s": 11.01
         },
         "amplitudes_s": {
-          "bond": 676.83,
-          "hallstatt": 697.43,
+          "bond": 676.84,
+          "hallstatt": 697.45,
           "jose5": 147.36,
           "res_kick1": 773.34,
           "res_kick2": 179.32
@@ -5936,25 +5938,25 @@
   },
   "inputs": {
     "generator": "node tools/verify/dt-stack-withheld-era.js --write",
-    "runtime_sec": 214,
+    "runtime_sec": 201,
     "files": {
       "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
       "data/core-mantle-resonator-stage1.json": "sha256-content:bd3e5765e50ce25791f87caa9377161f353d70b0d9281000a93fad33d1e3467c",
-      "data/ice-threshold-fit.json": "sha256-content:e4245267123cd7ac6f6c4d4647252b3351fdb4eacf1ee01c02f0591cd5a2d756",
+      "data/ice-threshold-fit.json": "sha256-content:9302dab2097383d1d74866f65de191d4e4a64e5ccdb2adcbe0c658f76d1ae6b3",
       "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:e47b5ea268e79551654796b2bb8b786a50a2a45f70816677e9d173e2d994c8f2",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:b5bef32f720ab07955dce55e72e65fd5b2acf5ca1a22aeb0c7dcc1648a5cba2a",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:5ae4795cfd43c5be0da53daae8f3e77431e3934310a4479378ab1b8cb13bdb14",
       "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
       "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",
       "packages/physics/src/constants/units.cjs": "sha256-tokens:9c637ce8369837337da7789b612edd2d3bed575b3c7b61377c4a46b8128c20f7",
       "packages/physics/src/deltat/cycles.cjs": "sha256-tokens:5d42395a3ae8a5e4a98e9add5ccfdd22cfc2c0df07e5a55913458781cf7037c4",
-      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:56c11abf725cb7d9ea95651c717d646b990dbd1c8c3801dab321aaedb007b81d",
+      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:1c1aa03cf38afa82d19e7f7d71bcd0cdb61ded9cf9c861de9b13a4ffb6d00c59",
       "packages/physics/src/deltat/deep-time.cjs": "sha256-tokens:1fc4f96d95a2e5be4e9cf0521a9c2e5e23282c6b42e35f1d8efcb4123ec3adcd",
       "packages/physics/src/deltat/moon-distance-history.cjs": "sha256-tokens:33140f38ca9ba15ff1a28b4f5d30a714d419c050ae1cc07034b847ef24a5399b",
       "packages/physics/src/earth/day-length-law.cjs": "sha256-tokens:a92a12363d1c9f2694be7bfc8a7e9c5d3db6d75b14d053208b358a600d29085c",
-      "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:44c9776e35bb2d5ba151cf5808b5d4bdd82fa599b5b5fa29224aa7e2757c30d4",
+      "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:ccaf7e3bf17cf590db92aa675228babba6cf253b0127c8d2ab89aa6e9d12af5c",
       "packages/physics/src/earth/mass-chain.cjs": "sha256-tokens:5903310631f3c1a6841a9240f45061956bc30601982090c475ebf27e49dcff86",
       "packages/physics/src/earth/mean-obliquity-history.cjs": "sha256-tokens:3f953f52855b3a555bbd8503b49f6c4c1f0e01b9289c7798eac9534e0d38ba74",
       "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",

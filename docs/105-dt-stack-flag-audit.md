@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v33.0
+modelVersion: v34.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -100,14 +100,14 @@ The shipped stack does NOT beat the trend anchor alone on this split;
 better than the full set. On the record's two halves the full set beats both
 baselines forward (<!--v:dtStackWithheldEraEarlyHalfRmsFullSetSeconds-->190.3<!--/v--> against
 <!--v:dtStackWithheldEraEarlyHalfRmsInterceptOnlySeconds-->221.5<!--/v--> s) and fails backward
-(<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->234.6<!--/v--> against
+(<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->235.3<!--/v--> against
 <!--v:dtStackWithheldEraLateHalfRmsInterceptOnlySeconds-->139.0<!--/v--> s); on the rolling-origin splits (one cut
 every 250 yr from −250 to 1500, forward and backward, <!--v:dtStackRollingSplitsCount-->16<!--/v--> per set) no
 configuration beats the baseline on every split — the shipped four on
 <!--v:dtStackRollingAllFourBeatsBaselineCount-->8<!--/v-->, Bond + Hallstatt on
 <!--v:dtStackRollingBondHallstattBeatsBaselineCount-->6<!--/v-->. With the three harmonic caps lifted the
 extrapolation collapses for every set (the full set
-<!--v:dtStackCapsLiftedAllFourRmsLateHalfSeconds-->11203.3<!--/v--> s on the backward half-split): the caps, not the
+<!--v:dtStackCapsLiftedAllFourRmsLateHalfSeconds-->11205.2<!--/v--> s on the backward half-split): the caps, not the
 fit, carry the stack's out-of-sample content.
 
 ### The CE-era century arc — the complementary out-of-sample suite

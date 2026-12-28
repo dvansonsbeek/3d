@@ -19,8 +19,8 @@ export function composeEclipticOfDate(lonDeg: number, latDeg: number, tiltAnchor
  * (earth/laplace-plane.cjs through the deep-time chain — which stays untouched: its
  * hash is every generator's input):
  *   tiltShape      = θ(t)/θ(0) — the Laplace plane's tilt from the ecliptic as a multiple of its
- *                    J2000 value; the series keeps Meeus's OWN anchor (2235 µ°, 8.05″ — the Horizons
- *                    referee prefers it to the solve's 8.30″ by 0.003″ of latitude scatter), the
+ *                    J2000 value; the series keeps Meeus's OWN anchor (2235 µ°, 8.05″ — ELP's own
+ *                    Earth-figure term, the full theory; the solve's 8.25″ is a first-order ring's), the
  *                    shape alone is the physics (the R precedent),
  *   sinScale       = sin i_L(t)/sin i₀ — every F-odd latitude amplitude is ∝ sin i to first order
  *                    (the 3F family ∝ sin³ i: the series cubes it),

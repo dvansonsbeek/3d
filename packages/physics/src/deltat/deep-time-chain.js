@@ -529,6 +529,7 @@ export function createDeepTimeChain(deps) {
       moonInclinationJ2000Deg: C.moonReference.moonEclipticInclinationJ2000,
       moonDistanceJ2000Metres: EPOCH_PARAMS.moonDistanceNowM,
       lodJ2000Seconds: EPOCH_PARAMS.lodNowH13Seconds,
+      siderealYearJ2000Seconds: meanSiderealYearSeconds,
       precessionSolarShareJ2000: EPOCH_PARAMS.precessionSolarShareJ2000,
       meanObliquityJ2000Deg: meanObliquity.meanObliquityJ2000Deg,
       moonNodalJ2000Seconds, moonApsidalJ2000Seconds,

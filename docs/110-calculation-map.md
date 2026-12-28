@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v33.0
+modelVersion: v34.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -103,10 +103,10 @@ The deep-time lunar periods (step 7), from the Node engine's month chain
 | 0.002584 | 27.321651 | 8.84920 | 18.59865 | 25771.5 | 1.0001345 | 1.0000470 |
 | 0.01 | 27.321621 | 8.84611 | 18.59640 | 25771.5 | 1.0004844 | 1.0001691 |
 | 0.1 | 27.321253 | 8.81378 | 18.57280 | 25770.3 | 1.0041684 | 1.0014536 |
-| 1 | 27.317556 | 8.81236 | 18.57339 | 25758.6 | 1.0044653 | 1.0015571 |
-| 10 | 27.280618 | 8.77648 | 18.56330 | 25646.6 | 1.0099344 | 1.0034580 |
-| 380 | 25.646051 | 9.43006 | 19.81684 | 21286.0 | 0.9996627 | 0.9998822 |
-| 650 | 24.440788 | 9.89245 | 20.79301 | 18513.5 | 0.9997839 | 0.9999245 |
+| 1 | 27.317556 | 8.81236 | 18.57339 | 25758.5 | 1.0044653 | 1.0015571 |
+| 10 | 27.280618 | 8.77648 | 18.56330 | 25646.4 | 1.0099344 | 1.0034580 |
+| 380 | 25.646051 | 9.43006 | 19.81684 | 21282.2 | 0.9996627 | 0.9998822 |
+| 650 | 24.440788 | 9.89244 | 20.79300 | 18508.0 | 0.9997839 | 0.9999245 |
 <!-- /generated:calcmap-lunar-periods -->
 
 ## Chain 2 — the lunisolar precession: the Earth clock
@@ -193,8 +193,8 @@ through the degree-2 identity. Measured (`tools/verify/equinox-vs-vondrak.js`, t
 theory): the equinox of date sits within <!--v:equinoxVsVondrakMaxAbsArcsec-->1.5<!--/v-->″ of Vondrák et al. (2011)
 over ±3000 yr (<!--v:equinoxVsVondrakMaxAbsInnerArcsec-->0.8<!--/v-->″ inside −500…+2500) where the secular law alone reads
 <!--v:equinoxSecularOnlyMaxAbsArcsec-->28.2<!--/v-->″;
-the obliquity holds <!--v:obliqVsLa2004RmsLastMyrArcsec-->125.0<!--/v-->″ rms against La2004 over the last million years
-where the secular law alone reads <!--v:obliqSecularOnlyVsLa2004RmsLastMyrArcsec-->77.6<!--/v-->″ (La2004 integrates the same
+the obliquity holds <!--v:obliqVsLa2004RmsLastMyrArcsec-->124.9<!--/v-->″ rms against La2004 over the last million years
+where the secular law alone reads <!--v:obliqSecularOnlyVsLa2004RmsLastMyrArcsec-->77.5<!--/v-->″ (La2004 integrates the same
 eccentricity-dependent torque). Over the last Myr F_sun averages
 +<!--v:precOfDateSolarTorqueMeanLastMyrPct-->0.032<!--/v--> % (the mean e² sits above today's — <!--v:precOfDateEquinoxShiftAtM1MyrDeg-->−2.4<!--/v-->° of equinox at −1 Myr) and
 J₂(t)/J₂₀ stays within ±<!--v:precOfDateEllipticityAmpLastMyrPct-->0.11<!--/v--> % with no secular part.
@@ -219,13 +219,13 @@ The mean tidal clock and the composition, by age:
 | 0 | 384399 | 24.000 | 1.00000 | 0.330695 | 1.0000 | 1.000000 | 1.00000 | **25771.6** | 50.29 |
 | 0.01 | 384399 | 24.000 | 1.00000 | 0.330695 | 1.0000 | 1.000000 | 1.00000 | **25771.5** | 50.29 |
 | 0.1 | 384395 | 23.999 | 1.00003 | 0.330695 | 1.0000 | 1.000000 | 1.00000 | **25770.3** | 50.29 |
-| 1 | 384361 | 23.993 | 1.00028 | 0.330694 | 1.0003 | 0.999997 | 1.00002 | **25758.6** | 50.31 |
-| 10 | 384015 | 23.937 | 1.00264 | 0.330694 | 1.0030 | 0.999974 | 1.00020 | **25646.6** | 50.53 |
-| 100 | 380602 | 23.432 | 1.02423 | 0.330694 | 1.0302 | 0.999749 | 1.00192 | **24609.7** | 52.66 |
-| 380 | 368549 | 21.794 | 1.10123 | 0.330694 | 1.1347 | 0.998911 | 1.00755 | **21286.0** | 60.89 |
-| 650 | 356928 | 20.397 | 1.17663 | 0.330694 | 1.2491 | 0.998032 | 1.01238 | **18513.5** | 70.00 |
-| 1400 | 339940 | 18.619 | 1.28902 | 0.330694 | 1.4459 | 0.996605 | 1.01861 | **15081.7** | 85.93 |
-| 2460 | 321186 | 16.946 | 1.41625 | 0.330694 | 1.7143 | 0.994797 | 1.02452 | **11983.7** | 108.15 |
+| 1 | 384361 | 23.993 | 1.00028 | 0.330694 | 1.0003 | 0.999998 | 1.00002 | **25758.5** | 50.31 |
+| 10 | 384015 | 23.937 | 1.00264 | 0.330694 | 1.0030 | 0.999981 | 1.00020 | **25646.4** | 50.53 |
+| 100 | 380602 | 23.432 | 1.02423 | 0.330694 | 1.0302 | 0.999814 | 1.00192 | **24608.6** | 52.66 |
+| 380 | 368549 | 21.794 | 1.10123 | 0.330694 | 1.1347 | 0.999162 | 1.00755 | **21282.2** | 60.90 |
+| 650 | 356928 | 20.397 | 1.17663 | 0.330694 | 1.2491 | 0.998442 | 1.01238 | **18508.0** | 70.02 |
+| 1400 | 339940 | 18.619 | 1.28902 | 0.330694 | 1.4459 | 0.997216 | 1.01861 | **15074.7** | 85.97 |
+| 2460 | 321186 | 16.946 | 1.41625 | 0.330694 | 1.7143 | 0.995598 | 1.02452 | **11976.2** | 108.21 |
 
 T_p(t) is the composed lunisolar precession period on the model’s ONE J2000 reading — 1,296,000/ψ̇ with p₀ = 1,296,000/T_p(J2000) = 50.2880 ″/yr, T_p(J2000) = 1,296,000/p_A on the IAU 2006 general precession input — `@essrt/physics/earth/precession-composed` built inside `deltat/deep-time.cjs`, one home: the hybrid precesses on it, the paleo-anchors gate checks the ψ̇ column; since plan 31 A its lunar term carries the Laplace-plane regime factor R(t) (`earth/laplace-plane`: the coupled spin–orbit precession inside the Laplace radius — 1 at J2000, more than 1 % only inside ~3.6 Ga). External readings for the ψ̇ column: IAU J2000 50.288 ″/yr (measured); Wu et al. 2024 at 650 Ma 67.64 ″/yr; Meyers & Malinverno 2018 at 1400 Ma 85.79 ± 2.72 ″/yr; Lantink et al. 2022 at 2460 Ma 108.6 ± 8.5 ″/yr (all three cyclostratigraphic inferences through an assumed astronomical model — theory-vs-inference, doc 99; the last two are gate rows `xiamaling-prec-1400` / `lantink-prec-2460`).
 <!-- /generated:calcmap-tidal-clock -->
@@ -406,10 +406,10 @@ The beat at the deep anchors, both ψ̇ readings:
 | age (Ma) | **T_p(t) = 1,296,000/ψ̇, the composed period (yr)** | the deep chain’s year beat T_sid/(T_sid − T_trop) — T_p counted in sidereal years, + 1 | ψ̇ (″/yr) | beat 2π/(ψ̇ − \|s₃\|) (kyr) — the SHIPPED `obliqBeat*Kyr` form | beat(J2000)·T_p(t)/T_p(J2000) (kyr) — "obliquity period ∝ T_p", `obliqPrecScaled*Kyr` |
 |---|---|---|---|---|---|
 | 0 | **25771.575** | 25772.126 | 50.288 | 41.22 | 41.22 |
-| 380 | **21286.023** | 21288.157 | 60.885 | 30.83 | 34.05 |
-| 650 | **18513.495** | 18516.411 | 70.003 | 25.34 | 29.61 |
-| 1400 | **15081.700** | 15086.365 | 85.932 | 19.32 | 24.13 |
-| 2460 | **11983.748** | 11990.024 | 108.146 | 14.51 | 19.17 |
+| 380 | **21282.226** | 21284.359 | 60.896 | 30.82 | 34.04 |
+| 650 | **18507.954** | 18510.869 | 70.024 | 25.33 | 29.61 |
+| 1400 | **15074.699** | 15079.362 | 85.972 | 19.31 | 24.11 |
+| 2460 | **11976.163** | 11982.436 | 108.215 | 14.50 | 19.16 |
 
 s₃ = the dominant Earth ζ mode of data/nbody-deep-secular-modes.json = -18.8506 ″/yr (amplitude 0.00832); beat = 1,296,000/(ψ̇ᵢₙ − |s₃|) yr at an instant, ψ̇ᵢₙ the spin axis’s inertial rate; a RECORD sees the window mean of the pole rate with its of-date factors (createModel().lunisolar.spinAxisInertialRateMeanArcsecPerYr / obliquityPeriodRealizedYears — the obliquity lines ride the LR04-window mean, v23.0). ψ̇(t) is the composed lunisolar rate on the model’s one J2000 reading (T_p(J2000) = 25771.6 yr, 1,296,000/p_A on the IAU 2006 input). The third column is the deep chain’s tidal-mean year pair: its tropical year removes one equinox turn per T_p(t), so the pair’s beat is T_p(t) counted in sidereal years, + 1 (asserted per row). Registry keys `obliqBeatJ2000Kyr`/`obliqBeat1400MaKyr`/`obliqBeat2460MaKyr` are the fifth column; `obliqPrecScaled*Kyr` is the sixth, the pure precession-scaling alternative "obliquity period ∝ T_p" — the J2000 beat held proportional to T_p(t), identical to the beat today and the discriminated alternative at depth (D8 iii).
 <!-- /generated:calcmap-obliquity-beat -->

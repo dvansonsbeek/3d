@@ -3859,7 +3859,7 @@ export const VALUES = {
       lunarMeanPlaneFromEclipticAtHadeanDeg: { get: () => dtl().meanLaplaceTiltFromEclipticDegAtAge(genesisMa()), render: (v) => Number(v).toFixed(1), unit: 'degrees', note: 'the lunar orbit\'s MEAN plane (the Laplace plane) at the edge, from the ecliptic — the cited obliquity there less the plane\'s tilt from the equator; the free inclination swings about it with the node cycle' },
       // plan 31 A2 — the lunar plane of date in the SERIES (moon/plane-of-date.cjs): Meeus's
       // "flattening" latitude term −2235 µ° sin L′ IS the Laplace plane's J2000 tilt (the coupled solve
-      // reads 8.30″ for its 8.05″; the e·θ sideband 126.6 µ° for Meeus's 127); the series rides the
+      // reads 8.25″ for its 8.05″; the e·θ sideband 125.8 µ° for Meeus's 127); the series rides the
       // tilt's shape θ(t)/θ(0) on Meeus's anchor and the free inclination's F-class scales.
       lunarMeanPlaneTiltJ2000Arcsec: { get: () => 2235e-6 * 3600, render: (v) => Number(v).toFixed(2), unit: '″', note: 'the Moon\'s mean plane from the ecliptic today — Meeus Ch. 47\'s flattening-of-the-Earth latitude term (−2235 µ° sin L′), the anchor the series\' composition keeps' },
       lunarMeanPlaneTiltModelJ2000Arcsec: { get: () => dtl().meanLaplaceTiltFromEclipticDegAtAge(0) * 3600, render: (v) => Number(v).toFixed(2), unit: '″', note: 'the same from the coupled spin–orbit solve on the model\'s own constants — 3 % above Meeus\'s fitted anchor (the Horizons referee prefers the anchor by 0.003″ of latitude scatter): the shape θ(t)/θ(0) is the physics the series carries' },

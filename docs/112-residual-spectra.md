@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v33.0
+modelVersion: v34.0
 coefficients: sha256:0f5b5242462ad2eb
 status: current
 ---
@@ -85,7 +85,7 @@ the series at its own cadence; the floor the AR(1) p < 0.01 level of normalised 
 | 2-J | as 2b, the shipped Jose pair subtracted | 274 | -720.0 … 2,010 yr | 112 s | 0.989 | 0.933 | 0 | 1,149 yr | 100 | 0.48 | yes | a span-scale family (2.38 cycles) |
 | 2-J′ | the stack RE-FITTED on the spline with all four cycles (the check) | 274 | -720.0 … 2,010 yr | 41.2 s | 0.916 | 0.594 | 0 | 642.4 yr | 30.8 | 0.49 | no | a span-scale family (4.25 cycles) |
 | 2-J′ | the stack RE-FITTED with Bond + Hallstatt only (free of the Jose fit) | 274 | -720.0 … 2,010 yr | 76.9 s | 0.974 | 0.861 | 0 | 992.7 yr | 90.1 | 0.84 | yes | a span-scale family (2.75 cycles) |
-| 3 | the 45 paleo anchors − the chain (relative) | 45 | -3,200 … 0.000 Myr | 0.00712 relative | 0.169 | 0.918 | 0 | 117.4 Myr | 0.00783 | 0.22 | yes | (unnamed — see the probes) |
+| 3 | the 45 paleo anchors − the chain (relative) | 45 | -3,200 … 0.000 Myr | 0.00712 relative | 0.162 | 0.916 | 0 | 117.4 Myr | 0.00783 | 0.23 | yes | (unnamed — see the probes) |
 | 3 | the anchors inside 600 Ma | 25 | -600.0 … 0.000 Myr | 0.00660 relative | 0.000 | 0.793 | 0 | 85.71 Myr | 0.00935 | 0.47 | no | (unnamed — see the probes) |
 | 4 | LR04 − the climate formula, post-MPT window | 801 | -1,000 … 0.000 kyr | 0.205 ‰ | 0.875 | 0.245 | 0 | 72.73 kyr | 0.137 | 0.93 | yes | obliquity p+s6 (53.6) − climate-internal harmonic (g₂−g₅)/2 (202.8) |
 | 4 | LR04 − the formula, iNHG–MPT window | 731 | -2,700 … -1,000 kyr | 0.166 ‰ | 0.738 | 0.130 | 0 | 73.12 kyr | 0.0812 | 0.92 | yes | obliquity p+ζ7 (41.6) − eccentricity z6−g5 (96.8) |
@@ -98,9 +98,9 @@ the series at its own cadence; the floor the AR(1) p < 0.01 level of normalised 
 | 6 | the lunar canon − the finder, UT | 12,056 | -1,998 … 3,001 yr | 7.50 min | 0.996 | 0.441 | 0 | 2,000 yr | 5.47 | 0.72 | no | a span-scale family (2.50 cycles) |
 | 6 | the lunar canon − the finder, dynamical time | 12,056 | -1,998 … 3,001 yr | 1.46 min | 0.919 | 0.035 | 2 | 2,500 yr | 0.731 | 3.87 | yes | a span-scale family (2.00 cycles) |
 | 7 | e − La2004 (×10³), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 0.129 ‰ | 0.570 | 0.015 | 6 | 94.97 kyr | 0.0605 | 7.28 | yes | the solutions' own eccentricity line eccentricity g4−g5 (94.9 kyr) |
-| 7 | ε − La2004 (″), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 1352 ″ | 0.950 | 0.121 | 1 | 40.80 kyr | 1281 | 3.71 | no | the solutions' own obliquity line obliquity p+s3 (40.9 kyr) |
-| 7 | ϖ of date − La2004 (″), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 23437 ″ | 0.206 | 0.007 | 3 | 6,664 kyr | 10878 | 15.17 | no | a span-scale family (1.50 cycles) |
-| 7 | ϖ of date − La2004 (″), a quadratic removed | 4,999 | -9,996 … 0.000 kyr | 22815 ″ | 0.162 | 0.007 | 2 | 6,664 kyr | 10611 | 16.59 | yes | a span-scale family (1.50 cycles) |
+| 7 | ε − La2004 (″), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 1349 ″ | 0.950 | 0.121 | 1 | 40.80 kyr | 1278 | 3.71 | no | the solutions' own obliquity line obliquity p+s3 (40.9 kyr) |
+| 7 | ϖ of date − La2004 (″), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 23409 ″ | 0.204 | 0.007 | 3 | 6,664 kyr | 10839 | 15.16 | no | a span-scale family (1.50 cycles) |
+| 7 | ϖ of date − La2004 (″), a quadratic removed | 4,999 | -9,996 … 0.000 kyr | 22806 ″ | 0.162 | 0.006 | 2 | 6,664 kyr | 10589 | 16.56 | yes | a span-scale family (1.50 cycles) |
 | 8 | the vernal equinox instants − Horizons | 6,000 | -3,000 … 2,999 yr | 1.33 min | 0.910 | 0.063 | 1 | 2,666 yr | 0.653 | 2.00 | no | a span-scale family (2.25 cycles) |
 | 8 | the June solstice instants − Horizons | 6,000 | -2,999 … 2,999 yr | 1.27 min | 0.899 | 0.057 | 1 | 2,666 yr | 0.657 | 2.47 | no | a span-scale family (2.25 cycles) |
 | 8 | the autumnal equinox instants − Horizons | 6,000 | -2,999 … 3,000 yr | 1.26 min | 0.946 | 0.096 | 1 | 2,666 yr | 0.646 | 1.55 | no | a span-scale family (2.25 cycles) |
@@ -437,7 +437,7 @@ over the past ten million years at two-kyr cadence (La2010 is not on disk). The 
 secular drifts — removed as a stated linear, then quadratic, trend and reported beside the lines.
 All three say one thing: the precession-rate history differs between La2004's tidal dissipation
 model and the composed law on the cited Earth–Moon history, a mean of
-<!--v:la2004PrecessionRateDriftArcsecPerYr-->0.0291<!--/v-->″/yr over the span, with the
+<!--v:la2004PrecessionRateDriftArcsecPerYr-->0.0289<!--/v-->″/yr over the span, with the
 obliquity's and the perihelion-of-date's 41-kyr terms drifting in phase with it (the obliquity
 line is five times larger in the older half). The eccentricity residual sits on the eccentricity's
 own secular lines at a few tenths of a percent of each, larger in the older half: two N-body
@@ -448,11 +448,11 @@ external physics — the cited dissipation history the decision names as the nex
 | element | detrend | trend | rms after | lines above the floor (period kyr, amplitude, × floor, first / second half) |
 |:---|:---|:---|---:|:---|
 | eccentricity (‰) | linear | slope 0.000730 per Myr | 0.1294 | 94.97 / 0.0605 / 7.3× / 0.0777 : 0.0433; 403.88 / 0.0408 / 3.3× / 0.0609 : 0.0210; 98.97 / 0.0372 / 2.8× / 0.0467 : 0.0285; 100.72 / 0.0265 / 1.4× / 0.0237 : 0.0307; 55.07 / 0.0259 / 1.3× / 0.0332 : 0.0188; 123.79 / 0.0235 / 1.1× / 0.0309 : 0.0169 |
-| obliquity (″) | linear | slope -11.3 per Myr | 1352 | 40.80 / 1.28e+3 / 3.7× / 1.95e+3 : 621 |
-| perihelion (″) | linear | slope 2.91e+4 per Myr | 2.344e+4 | 6664.00 / 1.09e+4 / 15.2× / 1.86e+4 : 1.74e+3; 4998.00 / 1.04e+4 / 13.9× / 1.83e+4 : 2.48e+3; 40.80 / 3.99e+3 / 2.1× / 6.04e+3 : 1.97e+3 |
+| obliquity (″) | linear | slope -11.3 per Myr | 1349 | 40.80 / 1.28e+3 / 3.7× / 1.94e+3 : 620 |
+| perihelion (″) | linear | slope 2.89e+4 per Myr | 2.341e+4 | 6664.00 / 1.08e+4 / 15.2× / 1.84e+4 : 1.80e+3; 4998.00 / 1.03e+4 / 13.9× / 1.82e+4 : 2.55e+3; 40.80 / 3.98e+3 / 2.1× / 6.02e+3 : 1.97e+3 |
 | eccentricity (‰) | quadratic | slope 0.000730 per Myr, curvature -0.000295 per Myr² | 0.1293 | 94.97 / 0.0605 / 7.3× / 0.0777 : 0.0433; 403.88 / 0.0408 / 3.3× / 0.0609 : 0.0210; 98.97 / 0.0372 / 2.8× / 0.0467 : 0.0284; 100.72 / 0.0266 / 1.4× / 0.0237 : 0.0307; 55.07 / 0.0259 / 1.3× / 0.0332 : 0.0188; 123.79 / 0.0234 / 1.1× / 0.0309 : 0.0169 |
-| obliquity (″) | quadratic | slope -11.3 per Myr, curvature -0.711 per Myr² | 1352 | 40.80 / 1.28e+3 / 3.7× / 1.95e+3 : 621 |
-| perihelion (″) | quadratic | slope 2.91e+4 per Myr, curvature -720 per Myr² | 2.281e+4 | 6664.00 / 1.06e+4 / 16.6× / 1.24e+4 : 8.02e+3; 40.80 / 3.99e+3 / 2.4× / 6.04e+3 : 1.96e+3 |
+| obliquity (″) | quadratic | slope -11.3 per Myr, curvature -0.708 per Myr² | 1349 | 40.80 / 1.28e+3 / 3.7× / 1.94e+3 : 620 |
+| perihelion (″) | quadratic | slope 2.89e+4 per Myr, curvature -708 per Myr² | 2.281e+4 | 6664.00 / 1.06e+4 / 16.6× / 1.23e+4 : 8.01e+3; 40.80 / 3.98e+3 / 2.3× / 6.02e+3 : 1.96e+3 |
 <!-- /generated:doc112-la2004 -->
 
 **The drift attributed (TODO B, closed; `tools/explore/la2004-precession-attribution.mjs`, print-only).** The precession-rate histories were read off the obliquity itself: the 41-kyr line's frequency (ψ̇ᵢₙ − |s₃|) per 1-Myr window, by one estimator on La2004's ε(t) and on the model's, so the estimator's window bias (the line mixture's phases, up to 0.6″/yr on a single window) cancels in the difference. La2004's rate rises faster into the past than the model's: the model's line sits 0.004″/yr below La2004's in the youngest million years and 0.031″/yr below in the oldest, a mean of 0.019 — the recorded 0.0203, reproduced from the wrapped perihelion residual by the same script. Against the model's own rise, decomposed per window (at 9.5 Ma: the spin factor ω/ω₀ +0.118″/yr on the hydrostatic J₂ ∝ ω², the lunar torque term +0.098, cos ε̄ +0.009, the e-of-date and J₂(t) factors within ±0.02), La2004's excess regresses on the SPIN share alone: excess = 0.002 + 0.27 × (ω/ω₀ − 1)·p₀ (window scatter 0.20–0.59). The model's deep LOD is the lunar angular-momentum transfer on the cited distance history (2.13 ms/cy over the span) — the solar tide brakes the Earth without moving the Moon, so it cannot be in that chain — while La2004's Mignard model carries both tides in ω(t); the equal-lag solar/lunar tidal torque ratio (M_S/M_M)²(a_M/a_S)⁶ is 0.211. The drift is the solar tide's braking, absent from the composed law's spin factor: 0.034″/yr at 10 Ma, 0.02 over the span. (The sign fixes La2004's ellipticity convention without the paper: with a constant dynamical ellipticity the spin factor enters as 1/ω and the rate would fall into the past; the data rise, so E_d ∝ ω² there as here.) What remains is the parked LOD-budget decision (the TODO's "modern LOD budget's physical pair"): this is an independent 10-Myr measurement of the solar share, 27 ± 10 % of the lunar transfer against the theory's 21 %, and adopting it moves the closed recession budget and the paleo anchors with it — never a term.
