@@ -95,9 +95,12 @@ training window contains the Espenak anchor era, with the shipped swing kicks:
 | bond + jose5 + jose4 (without hallstatt) | <!--v:dtStackWithheldEraRmsWithoutHallstattSeconds-->168.6<!--/v--> s | 118.0 s |
 | **all four (shipped)** | **<!--v:dtStackWithheldEraRmsFullSetSeconds-->82.0<!--/v--> s** | <!--v:dtStackWithheldEraRmsInterceptOnlySeconds-->79.4<!--/v--> s |
 
-The shipped stack does NOT beat the trend anchor alone on this split;
-<!--v:dtStackWithheldEraReducedSetsBetterThanFull-->2<!--/v--> of the seven reduced sets predict the withheld era
-better than the full set. On the record's two halves the full set beats both
+The shipped stack does NOT beat the trend anchor alone on this split, and
+<!--v:dtStackWithheldEraReducedSetsBetterThanFull-->1<!--/v--> of the
+<!--v:dtStackWithheldEraReducedSetsCount-->6<!--/v--> distinct reduced sets predicts the
+withheld era better than the full set — the ladder records SEVEN reduced rows, but
+`without_jose4` and `bond_hallstatt_jose5` are the same three flags under the
+leave-one-out and nested names, so a count of sets dedupes on the flags. On the record's two halves the full set beats both
 baselines forward (<!--v:dtStackWithheldEraEarlyHalfRmsFullSetSeconds-->190.3<!--/v--> against
 <!--v:dtStackWithheldEraEarlyHalfRmsInterceptOnlySeconds-->221.5<!--/v--> s) and fails backward
 (<!--v:dtStackWithheldEraLateHalfRmsFullSetSeconds-->235.3<!--/v--> against

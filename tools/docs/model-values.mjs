@@ -2088,6 +2088,17 @@ export const VALUES = {
               bond_only: 'Bond alone', bond_hallstatt: 'Bond and Hallstatt', bond_hallstatt_jose5: 'Bond, Hallstatt and Jose5' };
             const reduced = () => wh().ladder.filter((r) => r.swing === 'shipped_kicks' && r.kind !== 'full');
             const bestReduced = () => reduced().reduce((a, r) => (!a || r.held_out.rms_fitted_stack_s < a.held_out.rms_fitted_stack_s ? r : a), null);
+            // The ladder names one configuration twice, on purpose: the leave-one-out family's
+            // `without_jose4` and the nested family's `bond_hallstatt_jose5` are the same three
+            // flags (bond+hallstatt+jose5) under two names, each meaningful in its own family.
+            // Eight ROWS, seven distinct flag sets, six of them reduced. The rows are the right
+            // record, but a COUNT of "sets" has to dedupe on the flags or it double-counts that
+            // configuration: the summary array listed both names, so the paper read "2 of the
+            // seven reduced sets predict the era better" where ONE distinct reduced set does.
+            // A min/max over the rows is unaffected — the duplicate carries the same RMS.
+            const flagSig = (r) => [...r.flags].sort().join('+');
+            const distinctSets = (rs) => [...new Map(rs.map((r) => [flagSig(r), r])).values()];
+            const betterThanFull = (rs, fullRms) => distinctSets(rs.filter((r) => r.held_out.rms_fitted_stack_s < fullRms));
             const s1 = (v) => Number(v).toFixed(1);
             const yr = (v) => String(v).replace('-', '−');
             const loo = ['Bond', 'Hallstatt', 'Jose5', 'Jose4'];
@@ -2100,11 +2111,12 @@ export const VALUES = {
               dtStackWithheldEraRmsFullSetSeconds: { get: () => S().full_set_rms_s, render: s1, unit: 's', note: 'held-out RMS of the full four-harmonic set with the shipped swing kicks, trained on the post-CE record alone' },
               dtStackWithheldEraRmsInterceptOnlySeconds: { get: () => S().intercept_only_rms_s, render: s1, unit: 's', note: 'held-out RMS of the trend anchor alone (the fitter\'s "baseline that matters")' },
               dtStackWithheldEraRmsNoCorrectionSeconds: { get: () => S().no_correction_rms_s, render: s1, unit: 's', note: 'held-out RMS with no correction at all (the pure-tidal + GIA residual)' },
-              dtStackWithheldEraRmsReducedMinSeconds: { get: () => S().reduced_sets_rms_min_s, render: s1, unit: 's', note: 'the best held-out RMS among the seven reduced sets (four leave-one-out triples, the nested cascade)' },
-              dtStackWithheldEraRmsReducedMaxSeconds: { get: () => S().reduced_sets_rms_max_s, render: s1, unit: 's', note: 'the worst held-out RMS among the seven reduced sets' },
+              dtStackWithheldEraRmsReducedMinSeconds: { get: () => S().reduced_sets_rms_min_s, render: s1, unit: 's', note: 'the best held-out RMS among the seven recorded reduced rows, six distinct sets (four leave-one-out triples, the nested cascade); a min/max over the rows is unaffected by the duplicate name' },
+              dtStackWithheldEraRmsReducedMaxSeconds: { get: () => S().reduced_sets_rms_max_s, render: s1, unit: 's', note: 'the worst held-out RMS among the seven recorded reduced rows, six distinct sets' },
               dtStackWithheldEraBestReducedSetLabel: { get: () => LABEL[bestReduced().flag_set], render: (v) => String(v), note: 'the reduced set with the best held-out RMS' },
               dtStackWithheldEraWorstReducedSetLabel: { get: () => LABEL[reduced().reduce((a, r) => (!a || r.held_out.rms_fitted_stack_s > a.held_out.rms_fitted_stack_s ? r : a), null).flag_set], render: (v) => String(v), note: 'the reduced set with the worst held-out RMS — the set a surface names beside dtStackWithheldEraRmsReducedMaxSeconds (a typed name beside a keyed number drifted apart: the prose read "without Bond" while the record\'s worst was "without Jose5")' },
-              dtStackWithheldEraReducedSetsBetterThanFull: { get: () => S().reduced_sets_better_than_full.length, render: (v) => String(v), note: 'how many of the seven reduced sets predict the withheld era better than the full set' },
+              dtStackWithheldEraReducedSetsBetterThanFull: { get: () => betterThanFull(reduced(), S().full_set_rms_s).length, render: (v) => String(v), note: 'how many DISTINCT reduced sets predict the withheld era better than the full set — the record\'s own array lists ROWS, and two of its names (without_jose4, bond_hallstatt_jose5) are one configuration, so this dedupes on the flags' },
+              dtStackWithheldEraReducedSetsCount: { get: () => distinctSets(reduced()).length, render: (v) => String(v), note: 'how many DISTINCT reduced sets the ladder carries — six, from seven recorded reduced rows (without_jose4 ≡ bond_hallstatt_jose5); the denominator a surface should name instead of typing "seven"' },
               dtStackWithheldEraRmsFullSetNoSwingSeconds: { get: () => wh().summary.no_swing.full_set_rms_s, render: s1, unit: 's', note: 'the full four-harmonic set with NO swing columns (the harmonics alone), held-out RMS' },
               dtStackWithheldEraRmsBondHallstattSeconds: { get: () => row('shipped_kicks', 'bond_hallstatt').held_out.rms_fitted_stack_s, render: s1, unit: 's', note: 'held-out RMS of Bond and Hallstatt alone (with the swing kicks)' },
               dtStackWithheldEraFullSetBeatsBaselines: { get: () => (S().full_set_beats_intercept_only && S().full_set_beats_no_correction ? 'yes' : 'no'), render: (v) => String(v), note: 'does the full set beat BOTH baselines out of sample' },
@@ -2150,9 +2162,9 @@ export const VALUES = {
               o[`dtStackWithheldEra${K}RmsFullSetSeconds`] = { get: () => SS().full_set_rms_s, render: s1, unit: 's', note: `held-out RMS of the full four-harmonic set with the shipped swing kicks, ${label}` };
               o[`dtStackWithheldEra${K}RmsInterceptOnlySeconds`] = { get: () => SS().intercept_only_rms_s, render: s1, unit: 's', note: `the same split: the trend anchor alone on the held-out half` };
               o[`dtStackWithheldEra${K}RmsNoCorrectionSeconds`] = { get: () => SS().no_correction_rms_s, render: s1, unit: 's', note: `the same split: no correction on the held-out half` };
-              o[`dtStackWithheldEra${K}RmsReducedMinSeconds`] = { get: () => SS().reduced_sets_rms_min_s, render: s1, unit: 's', note: `the same split: the best held-out RMS among the seven reduced sets` };
+              o[`dtStackWithheldEra${K}RmsReducedMinSeconds`] = { get: () => SS().reduced_sets_rms_min_s, render: s1, unit: 's', note: `the same split: the best held-out RMS among the seven recorded reduced rows, six distinct sets` };
               o[`dtStackWithheldEra${K}BestReducedSetLabel`] = { get: () => LABEL[sBest().flag_set], render: (v) => String(v), note: `the same split: the reduced set with the best held-out RMS` };
-              o[`dtStackWithheldEra${K}ReducedSetsBetterThanFull`] = { get: () => SS().reduced_sets_better_than_full.length, render: (v) => String(v), note: `the same split: how many of the seven reduced sets predict the held-out half better than the full set` };
+              o[`dtStackWithheldEra${K}ReducedSetsBetterThanFull`] = { get: () => betterThanFull(sReduced(), SS().full_set_rms_s).length, render: (v) => String(v), note: `the same split: how many DISTINCT reduced sets predict the held-out half better than the full set (deduped on the flags — see dtStackWithheldEraReducedSetsBetterThanFull)` };
               o[`dtStackWithheldEra${K}FullSetBeatsBaselines`] = { get: () => (SS().full_set_beats_intercept_only && SS().full_set_beats_no_correction ? 'yes' : 'no'), render: (v) => String(v), note: `the same split: does the full set beat BOTH baselines on the held-out half` };
               o[`dtStackWithheldEra${K}RmsWithoutHallstattSeconds`] = { get: () => sRow('without_hallstatt').held_out.rms_fitted_stack_s, render: s1, unit: 's', note: `the same split: the three-harmonic set without Hallstatt (with the swing kicks) on the held-out half` };
             }
