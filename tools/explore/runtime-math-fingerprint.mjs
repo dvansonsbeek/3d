@@ -5,7 +5,9 @@
 // browser-vs-Node last-bit difference is a twin-SPELLING defect (fixable) or a
 // runtime-arithmetic difference (a tolerance is the honest statement).
 //
-// MEASURED (2026-09, Node 22.19 / Playwright Chromium): 4,552 of 64,000
+// MEASURED (Node 22.19.0, V8 12.4.254, against Playwright Chromium 151.0.7922.34,
+// V8 15.1 — the pair the script prints on every run; the counts are unchanged since
+// the first read of 2026-09 on the earlier Chromium): 4,552 of 64,000
 // randomized evaluations differ — pow 399/4000, exp 423, log 303, sin 153,
 // cos 130, tan 152, atan2 628, cbrt 321, asin 251, acos 338, sinh 386,
 // cosh 321, exp2 396, powi 351; hypot and sqrt bit-identical. A hand-picked
@@ -33,8 +35,14 @@ const gen = `(() => { let s = 123456789; const r = () => { s = (s * 1103515245 +
   return vals; })()`;
 const s = await openSimulator();
 const browser = await s.page.evaluate(gen);
+// The two engines compared, named — a last-bit class is a statement about two V8 VERSIONS, and both move
+// with upgrades (Node's with the Node major, the browser's with Playwright's pinned Chromium), so the
+// measurement is re-run whenever either does and its header line names the pair it was read on.
+const browserAgent = await s.page.evaluate(() => navigator.userAgent);
+const chromeVersion = (browserAgent.match(/Chrome\/([\d.]+)/) || [])[1] || browserAgent;
 await s.dispose();
 const node = (0, eval)(gen);   // the same source in this runtime
+console.log(`engines: Node ${process.versions.node} (V8 ${process.versions.v8}) vs Playwright Chromium ${chromeVersion} (V8 ${chromeVersion.split('.')[0] / 10} by Chrome's numbering)`);
 let total = 0;
 for (const k of Object.keys(node)) {
   let d = 0; for (let i = 0; i < N; i++) if (!Object.is(node[k][i], browser[k][i])) d++;

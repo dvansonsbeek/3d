@@ -10,7 +10,8 @@
 //   manifest  the figure table (the website repo's docs/figures.json — ONE home for which picture is which
 //             panel, window and reference curves; this script knows the panels, the manifest knows the files)
 //   only      export the entries whose file name contains one of the substrings (default: all)
-//   out       where the files land (default: $ESSRT_SITE_DIR/public/img, else ./exports)
+//   out       where the files land (default: $ESSRT_SITE_DIR/public/img; with neither set the script REFUSES —
+//             there is no stray ./exports default)
 //   paper     where entries marked "paper": true are copied as well (default: $ESSRT_SITE_DIR/docs/paper/figures)
 //   list      print the manifest's entries and exit
 //
@@ -87,7 +88,10 @@ const manifest = JSON.parse(readFileSync(resolve(KV.manifest), 'utf8'));
 const ONLY = (KV.only || '').split(',').map((s) => s.trim()).filter(Boolean);
 const entries = manifest.figures.filter((f) => !ONLY.length || ONLY.some((s) => f.file.includes(s)));
 if (FLAGS.has('list')) { for (const f of entries) console.log(f.file.padEnd(52), f.kind.padEnd(8), JSON.stringify({ ...f, file: undefined, kind: undefined })); process.exit(0); }
-const OUT = KV.out ? resolve(KV.out) : SITE ? join(SITE, 'public', 'img') : resolve('exports');
+// No silent default: an export that lands in a stray ./exports folder is a stale by-product nothing reads
+// (74 PNGs sat there from 2026-12-28 to 2026-12-29). The pictures belong to the website repo — name it.
+if (!KV.out && !SITE) { console.error('export-figures: set ESSRT_SITE_DIR=<the website repo> or pass out=<dir> (and paper=<dir>) — refusing to write to ./exports'); process.exit(2); }
+const OUT = KV.out ? resolve(KV.out) : join(SITE, 'public', 'img');
 const PAPER = KV.paper ? resolve(KV.paper) : SITE ? join(SITE, 'docs', 'paper', 'figures') : null;
 mkdirSync(OUT, { recursive: true });
 
