@@ -83,6 +83,7 @@
     "check:surface-tiers": "node tools/verify/surface-tiers.js",
     "check:docs": "npm run lint && npm run typecheck && npm run check:boundaries && npm run test:literals && npm run test:artifact-inputs && npm run test:vocabulary && npm run test:docs-fresh && npm run check:artifacts && npm run docs:values && npm run docs:tables && npm run values:package",
     "figures:nbody": "node tools/explore/eccentricity-shapes.mjs && node tools/explore/deep-ecc-history.mjs",
+    "figures:export": "npm run build && node tools/docs/export-figures.mjs",
     "docs:values": "node tools/docs/render-doc-values.mjs",
     "docs:values:write": "node tools/docs/render-doc-values.mjs --write",
     "docs:tables": "python3 scripts/generate_doc97_tables.py --check && node tools/docs/render-calculation-map.mjs --check && node tools/docs/render-doc99-tables.mjs --check && node tools/docs/render-doc92-tables.mjs --check && node tools/docs/render-doc112-tables.mjs --check && node tools/docs/render-doc111-toc.mjs --check && node tools/docs/render-doc103-tables.mjs --check && node tools/docs/render-model-of-date.mjs --check && node tools/docs/render-package-readmes.mjs --check",

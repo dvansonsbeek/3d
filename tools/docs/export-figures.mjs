@@ -6,6 +6,8 @@
 //
 //   npm run build
 //   node tools/docs/export-figures.mjs manifest=<figures.json> [only=<substring,…>] [out=<dir>] [paper=<dir>] [list]
+//   — or both in one: ESSRT_SITE_DIR=<the website repo> npm run figures:export -- manifest=<figures.json> [...]
+//   (the website repo's CLAUDE.md "Commands" carries the runbook: repin THEN export, then its check:figures)
 //
 //   manifest  the figure table (the website repo's docs/figures.json — ONE home for which picture is which
 //             panel, window and reference curves; this script knows the panels, the manifest knows the files)
