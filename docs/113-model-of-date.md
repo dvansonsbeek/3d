@@ -37,6 +37,13 @@ Two cited histories drive everything deep. The **solar-mass history** (the Sun's
 <!-- generated:doc113-tier-deep -->
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
+| `tropicalYearSiDaysAtYear(year)` | `earth/year-day-counts.cjs:48` | year | `tropicalYearSecondsAtYear ⇐ publishedTropicalYearSecondsAtYear` | The tropical year of date in SI days of exactly 86,400 s — the published year in seconds over the SI day (the IAU convention; not the day of date). | — | *not exposed by name* |
+| `tropicalYearLodRealDaysAtYear(year)` | `earth/year-day-counts.cjs:50` | year | `lodRealSecondsAtYear`, `tropicalYearSecondsAtYear ⇐ publishedTropicalYearSecondsAtYear` | The tropical year of date in solar days OF DATE — the published year in seconds over LOD_real, the count the rock record keeps (365.24 today, ~402 at 380 Ma). | — | *not exposed by name* |
+| `siderealYearSiDaysAtYear(year)` | `earth/year-day-counts.cjs:52` | year | `siderealYearSecondsAtYear` | The sidereal year of date in SI days of exactly 86,400 s — the published λ̇-channel year in seconds over the SI day. | — | *not exposed by name* |
+| `siderealYearLodRealDaysAtYear(year)` | `earth/year-day-counts.cjs:54` | year | `lodRealSecondsAtYear`, `siderealYearSecondsAtYear` | The sidereal year of date in solar days OF DATE — the published λ̇-channel year in seconds over LOD_real. | — | *not exposed by name* |
+| `anomalisticYearSiDaysAtYear(year)` | `earth/year-day-counts.cjs:56` | year | — | The anomalistic year of date in SI days of exactly 86,400 s — the one-family perihelion-to-perihelion year over the SI day; NaN beyond the one-family window. | — | *not exposed by name* |
+| `anomalisticYearLodRealDaysAtYear(year)` | `earth/year-day-counts.cjs:58` | year | `lodRealSecondsAtYear` | The anomalistic year of date in solar days OF DATE — the same year over LOD_real; NaN beyond the one-family window. | — | *not exposed by name* |
+| `anomalisticYearSecondsAtYear(year)` | `earth/year-day-counts.cjs:74` | year | — | The one-family anomalistic year of date in SI s under the cardinal structure's key (the API's `anomalisticYearSeconds` row) — windowed by the factory. | — | 31,558,432.6 · 31,558,391.04 · 31,558,297.24 |
 | `planetaryRelAtYear(year)` | `earth/sidereal-year-channel.cjs:75` | year | — | The planetary λ̇ ratio to J2000 (1 outside the banked span). | — | 1 · 1 · 1.0000001 |
 | `meanObliquityDegAtAge(tMa)` | `earth/mean-obliquity-history.cjs:77` | age | — | the cited mean obliquity, degrees | null outside its span | 23.2545 · 22.997325 · 22.217694 · 19.730431 |
 | `siderealYearSecondsAtYear(year)` | `earth/sidereal-year-channel.cjs:77` | year | — | The sidereal year of date, SI seconds. @param {number} year | — | 31,558,149.76 · 31,558,148.66 · 31,558,139.18 |
@@ -85,7 +92,9 @@ Two cited histories drive everything deep. The **solar-mass history** (the Sun's
 | `meanPlanetOrbitalPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:718` | age | `driver2PeriodSecondsAtAge` | A planet's orbital period of date: its J2000 period on the solar-mass law, T(t) = T₀·(1 − f·t)² — Kepler's third law under the Sun's mass of date. | — | *needs (tMa, periodJ2000Seconds)* |
 | `meanEarthPlanetSynodicPeriodAtAge(tMa, periodJ2000Seconds)` | `deltat/deep-time-chain.js:720` | age | `driver2PeriodSecondsAtAge`, `meanSiderealYearSecondsAtAge` | The Earth–planet synodic period of date: the planet's Driver-2 period and the sidereal year of date composed as 1/\|1/T_planet − 1/T_Earth\|. | — | *needs (tMa, periodJ2000Seconds)* |
 
-47 functions in 7 modules: `deltat/deep-time-chain.js`, `deltat/deep-time.cjs`, `deltat/moon-distance-history.cjs`, `earth/deep-orbital-history.cjs`, `earth/mean-obliquity-history.cjs`, `earth/sidereal-year-channel.cjs`, `earth/year-lengths.cjs`.
+Aliases (one name standing for another, no computation): `tropicalYearSecondsAtYear` = `model.epoch.tropicalYearSecondsAtYear` (`earth/year-day-counts.cjs:71`) · `siderealYearSecondsAtYear` = `model.epoch.siderealYearSecondsAtYear` (`earth/year-day-counts.cjs:72`) · `lodRealSecondsAtYear` = `model.epoch.lodRealSecondsAtYear` (`earth/year-day-counts.cjs:75`)
+
+54 functions in 8 modules: `deltat/deep-time-chain.js`, `deltat/deep-time.cjs`, `deltat/moon-distance-history.cjs`, `earth/deep-orbital-history.cjs`, `earth/mean-obliquity-history.cjs`, `earth/sidereal-year-channel.cjs`, `earth/year-day-counts.cjs`, `earth/year-lengths.cjs`.
 <!-- /generated:doc113-tier-deep -->
 
 ## 3. The precession clock, the Laplace regime and the frame of date
@@ -374,18 +383,18 @@ Aliases (one name standing for another, no computation): `siderealYearSecondsAtY
 <!-- generated:doc113-measures -->
 | measure | value |
 |---|---|
-| of-date function definitions (distinct names) | 162 (159) |
-| by axis | of date 10 · age 94 · year 46 · JD 12 |
-| by form | function 82 · const 33 · property 46 · const (conditional) 1 |
-| aliases | 2 |
-| edges (an of-date body reading an of-date name) | 171 |
+| of-date function definitions (distinct names) | 169 (166) |
+| by axis | of date 10 · age 94 · year 53 · JD 12 |
+| by form | function 82 · const 33 · property 53 · const (conditional) 1 |
+| aliases | 5 |
+| edges (an of-date body reading an of-date name) | 178 |
 | names read from a deps parameter, resolved through their wiring | 12 |
 | names read and wired nowhere | 2 — `projOfDate`, `orbitTiltCosAtAge` |
 | one name defined in two files | 3 — `meanDeltaTSecondsAtAge` (deltat/deep-time-chain.js, model/delta-t.js); `lodSecondsAtAge` (deltat/deep-time.cjs, earth/day-length-law.cjs); `stateAtAge` (earth/day-length-law.cjs, moon/cassini-state.cjs) |
 | year/JD-functions reading an age-function | 20 (bridged 20, unbridged 0) |
-| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 162 |
+| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 169 |
 | functions declaring a window | 47 |
-| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 111 of 162 |
+| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 112 of 169 |
 | the epochs | engine years 2000 · −10,000 · −1,000,000; ages 0 · 100 · 400 · 2,460 Ma; JD 2451545.0 (J2000) · 1356182.5 (−1000 CE) |
 | modules with of-date functions and no tier | 2 — `climate/ice-response.cjs`, `earth/day-length-law.cjs` |
 | parse failures | 0 |

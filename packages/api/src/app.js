@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import { createModel, DEFAULT_CONSTANTS, FITTED_COEFFICIENTS, CANON_WINDOW_YEARS, RECURRENCE_DEFAULTS, moonAltitudeDegAt, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE, OBSERVER_ERA_REASON,
   riseSetAtDay, localMeanDayStartJDUT, localMeanTimeHours, utHours, calendarToJD } from '../../physics/src/index.js';
+import { yearDayCountsOfModel } from '../../physics/src/earth/year-day-counts.cjs';
 // Comparison curves from @essrt/reference (one-way: the api's
 // cross-validation endpoints COMPARE against them, nothing more;
 // migrated from @essrt/physics at its 4.0.0 major).
@@ -80,7 +81,7 @@ const PLANET_ELEMENT_FRAMES = Object.freeze({
   record: 'the body’s structural inputs (IAU J2000 longitude of perihelion, Souami & Souchay 2012 node and inclination, DE440 eccentricity, the orbital-period input, the axial tilt), the DERIVED J2000 obliquity, and the two secular PERIODS 1,296,000/g and 1,296,000/s from the same chain — apsidal prograde positive, nodal regression negative. For a value at an epoch read the at[] rows.',
 });
 
-const EPOCH_SECTIONS = Object.freeze(['lod', 'alpha', 'deltaT', 'siderealYearSeconds', 'tropicalYearSeconds', 'moonDistanceKm', 'axialPrecessionYears']);
+const EPOCH_SECTIONS = Object.freeze(['lod', 'alpha', 'deltaT', 'siderealYearSeconds', 'tropicalYearSeconds', 'yearLengthDays', 'moonDistanceKm', 'axialPrecessionYears']);
 const CARDINAL_TYPES = Object.freeze(['SS', 'WS', 'VE', 'AE']);
 
 /** Eclipse search: kinds and the per-request window cap (the finder scans
@@ -131,6 +132,9 @@ export function createApi() {
       new URL('../../../data/obliquity-beat-table.json', import.meta.url), 'utf8'));
   } catch { /* package-only install, or the table not yet generated */ }
   const model = createModel(undefined, { secularSeriesArtifact, spinCheckpointsArtifact, lunarCheckpointsArtifact, obliquityBeatTableArtifact });
+  // The year's two day counts over the model's published reads (ONE home earth/year-day-counts, the binding
+  // the website calculator shares) — the `yearLengthDays` section of /v1/epoch.
+  const yearDayCounts = yearDayCountsOfModel(model);
   const id = model.identity;
 
   /** Derivations metadata: structural explanation per quantity (§7 "derivations"). */
@@ -177,6 +181,22 @@ export function createApi() {
     // The one-family mean tropical year of date (SI s) inside ±2 Myr, the
     // tidal-chain mean beyond.
     if (sections.includes('tropicalYearSeconds')) rec.tropicalYearSeconds = model.epoch.tropicalYearSecondsAtYear(year);
+    // The three years of date COUNTED IN DAYS, in the two day units a reader may mean — SI days of
+    // exactly 86,400 s (the IAU convention) and solar days OF DATE on LOD_real (the count the rock
+    // record keeps: 365.24 today, ~402 at 380 Ma) — the simulator's Predictions "Model (SI days)" /
+    // "Model (LOD days)" rows, over the SAME seconds and Solar Day this record serves (ONE home
+    // earth/year-day-counts). The anomalistic pair is null beyond the one-family window, where the
+    // apsidal line is not resolved.
+    if (sections.includes('yearLengthDays')) {
+      const L = yearDayCounts;
+      const orNull = (/** @type {number} */ v) => (Number.isFinite(v) ? v : null);
+      rec.tropicalYearSiDays = L.tropicalYearSiDaysAtYear(year);
+      rec.tropicalYearLodDays = L.tropicalYearLodRealDaysAtYear(year);
+      rec.siderealYearSiDays = L.siderealYearSiDaysAtYear(year);
+      rec.siderealYearLodDays = L.siderealYearLodRealDaysAtYear(year);
+      rec.anomalisticYearSiDays = orNull(L.anomalisticYearSiDaysAtYear(year));
+      rec.anomalisticYearLodDays = orNull(L.anomalisticYearLodRealDaysAtYear(year));
+    }
     if (sections.includes('moonDistanceKm')) rec.moonDistanceKm = model.epoch.moonDistanceKmAtYear(year);
     // The of-date axial precession period: the one-family beat (the hybrid's
     // equinox regression) inside ±2 Myr, the unit's secular mean H(t)/13

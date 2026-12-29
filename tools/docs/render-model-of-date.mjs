@@ -109,7 +109,7 @@ const TIERS = [
   { id: 'time', title: 'The time axis', files: ['time/calendar.cjs', 'phase/deep-calendar.cjs', 'time/navigable-domain.cjs'] },
   { id: 'deep', title: 'The deep-time chain — the solar-mass law and the Earth–Moon history',
     files: ['deltat/deep-time.cjs', 'deltat/deep-time-chain.js', 'deltat/moon-distance-history.cjs', 'earth/deep-orbital-history.cjs',
-      'earth/mean-obliquity-history.cjs', 'earth/sidereal-year-channel.cjs', 'earth/year-lengths.cjs', 'earth/mass-chain.cjs'] },
+      'earth/mean-obliquity-history.cjs', 'earth/sidereal-year-channel.cjs', 'earth/year-lengths.cjs', 'earth/year-day-counts.cjs', 'earth/mass-chain.cjs'] },
   { id: 'precession', title: 'The precession clock, the Laplace regime and the frame of date',
     files: ['earth/precession-composed.cjs', 'earth/laplace-plane.cjs', 'earth/frame-of-date.cjs', 'earth/scene-obliquity.cjs'] },
   { id: 'deltat', title: 'ΔT of date — the stack, the swing and the GIA channel', files: ['deltat/cycles.cjs', 'deltat/gia-channel.cjs', 'deltat/stack.cjs'] },

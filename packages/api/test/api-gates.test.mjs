@@ -126,7 +126,19 @@ for (const url of SAMPLE_REQUESTS) {
   // the J2000 day length ω₀ is the SI day
   if (Math.abs(ep.lodMeanSeconds - 86400) > 1e-4) failures.push(`epoch lodMeanSeconds@2000: ${ep.lodMeanSeconds}`);
   if ('lodSeconds' in ep) failures.push('epoch still serves the unnamed lodSeconds');
+  // The 'yearLengthDays' section: the three years of date counted in BOTH day units — SI days (the
+  // IAU convention) and solar days OF DATE on LOD_real (the simulator's "Model (LOD days)" rows) — READS
+  // of the model's one home, so the LOD count is EXACTLY the seconds over the day the same record
+  // serves (doc 111 §1.69's class: a ratio multiplied onto a day counts THAT day).
+  if (Math.abs(ep.tropicalYearSiDays - 365.2421905) > 1e-6) failures.push(`epoch tropicalYearSiDays@2000: ${ep.tropicalYearSiDays}`);
+  if (ep.tropicalYearLodDays !== ep.tropicalYearSeconds / ep.lodRealSeconds) failures.push(`epoch tropicalYearLodDays@2000 is not the served seconds over the served LOD_real: ${ep.tropicalYearLodDays}`);
+  if (ep.siderealYearLodDays !== ep.siderealYearSeconds / ep.lodRealSeconds) failures.push(`epoch siderealYearLodDays@2000 is not the served seconds over the served LOD_real: ${ep.siderealYearLodDays}`);
+  if (Math.abs(ep.anomalisticYearSiDays - 365.2596) > 1e-3) failures.push(`epoch anomalisticYearSiDays@2000: ${ep.anomalisticYearSiDays}`);
   const dev = dataOf('/v1/epoch?year=-379998000').epochs[0];
+  // the Devonian day count — the rhythmite class (Wells 1963's ~400): the tropical year in solar days of date
+  if (Math.abs(dev.tropicalYearLodDays - 402.19) > 0.5) failures.push(`epoch tropicalYearLodDays@Devonian: ${dev.tropicalYearLodDays}`);
+  // the anomalistic pair is null beyond the one-family window — a refusal, never a fallback (doc 111 §1.31)
+  if (dev.anomalisticYearSiDays !== null || dev.anomalisticYearLodDays !== null) failures.push(`epoch anomalistic day counts@Devonian should be null: ${dev.anomalisticYearSiDays} / ${dev.anomalisticYearLodDays}`);
   // the published of-date family is the one-family route inside ±2 Myr (≈ IAU 25,771 yr at
   // J2000), the composed lunisolar period on the SAME derived anchor beyond (the Devonian record:
   // 21,282 yr at −380 Ma — 1,296,000/the precession RATE of date on the cited Earth–Moon history,

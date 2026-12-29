@@ -51,8 +51,8 @@ const TOOLS = Object.freeze({
     covers: ['/v1/versions', '/v1/versions/{id}'],
   },
   essrt_epoch: {
-    description: 'Deep-time epoch quantities at year(s)/JD(s): length of day (lodRealSeconds — the observable solar day of date — and lodMeanSeconds, the tidal + GIA base), alpha, deltaT, sidereal-year seconds, Moon distance. Valid ±500 Myr; refused outside, never extrapolated.',
-    inputSchema: { type: 'object', properties: { ...TIME_PROPS, sections: { type: 'string', description: 'comma-list of lod,alpha,deltaT,siderealYearSeconds,tropicalYearSeconds,moonDistanceKm,axialPrecessionYears (axialPrecessionYears and tropicalYearSeconds = the one-family OF-DATE values inside ±2 Myr of J2000, the composed lunisolar period and the tidal-chain mean year beyond; the J2000 identity lives in essrt_derivations)' } } },
+    description: 'Deep-time epoch quantities at year(s)/JD(s): length of day (lodRealSeconds — the observable solar day of date — and lodMeanSeconds, the tidal + GIA base), alpha, deltaT, sidereal- and tropical-year seconds, the three years counted in days in BOTH day units (…SiDays = SI days of 86,400 s, the IAU convention; …LodDays = solar days OF DATE on LOD_real, the count the rock record keeps — 365.24 today, ~402 at 380 Ma), Moon distance, the axial precession period of date. Valid ±500 Myr; refused outside, never extrapolated.',
+    inputSchema: { type: 'object', properties: { ...TIME_PROPS, sections: { type: 'string', description: 'comma-list of lod,alpha,deltaT,siderealYearSeconds,tropicalYearSeconds,yearLengthDays,moonDistanceKm,axialPrecessionYears (yearLengthDays = tropical/sidereal/anomalistic …SiDays and …LodDays, the anomalistic pair null beyond ±2 Myr; axialPrecessionYears and tropicalYearSeconds = the one-family OF-DATE values inside ±2 Myr of J2000, the composed lunisolar period and the tidal-chain mean year beyond; the J2000 identity lives in essrt_derivations)' } } },
     request: (/** @type {any} */ a) => ({ method: 'GET', path: `/${API_VERSION}/epoch`, query: queryOf(a) }),
     covers: ['/v1/epoch'],
   },
