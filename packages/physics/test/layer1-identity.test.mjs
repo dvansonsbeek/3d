@@ -25,6 +25,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { createEpochPrimitives } from '../src/layer0/index.js';
 import { createDerivedViews } from '../src/layer1/index.js';
+import { CROSS_RUNTIME_DEEP_ULPS } from '../../fixtures/src/index.js';
 
 const require = createRequire(import.meta.url);
 // Runtime-assembled path: tools/lib is pre-migration and outside the typecheck
@@ -63,8 +64,8 @@ const EPOCHS_MA = [...new Set(
     .map((k) => Number(k.slice('epoch@'.length, k.indexOf('Ma.')))),
 )].filter((t) => t !== 0);
 
-/** The cross-runtime class (header): the two V8s land 1–2 ULP apart on a Myr-deep chain. */
-const DEEP_ULPS = 4;
+/** The cross-runtime class (header), ONE home in @essrt/fixtures beside the goldens it qualifies. */
+const DEEP_ULPS = CROSS_RUNTIME_DEEP_ULPS;
 /** One ULP of a finite non-zero double. @param {number} x */
 const ulpOf = (x) => 2 ** (Math.floor(Math.log2(Math.abs(x))) - 52);
 /** The distance between two doubles in ULP of the recorded one. @param {number} got @param {number} want */

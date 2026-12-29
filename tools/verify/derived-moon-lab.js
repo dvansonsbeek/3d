@@ -58,6 +58,7 @@ const LABS = {
 // (modelSourceFiles — the composer and every slice), and the inputs those bind.
 const INPUT_FILES = [
   ...Object.values(LABS),
+  'public/input/meeus-lunar-tables.json',   // the ONE home of Meeus's table — the equation-of-centre term is read from it
   'tools/lib/constants.js',
   'tools/lib/deep-time.js',
   'tools/lib/orbital-engine.js',
@@ -69,7 +70,13 @@ const INPUT_FILES = [
   ...modelSourceFiles(),
 ];
 
-const MEEUS_EQUATION_OF_CENTRE_DEG = 6.288774;   // Meeus Ch. 47 Table 47.A, the (0,0,1,0) longitude term
+/** Meeus Ch. 47 Table 47.A's (0,0,1,0) longitude term in degrees, read from its ONE home (×1e-6 deg in the table). */
+function meeusEquationOfCentreDeg() {
+  const table = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/input/meeus-lunar-tables.json'), 'utf8'));
+  const row = table.longitudeTerms.terms.find((t) => t[0] === 0 && t[1] === 0 && t[2] === 1 && t[3] === 0);
+  if (!row) throw new Error('meeus-lunar-tables.json: the (0,0,1,0) longitude term is missing');
+  return row[4] * 1e-6;
+}
 
 const num = (s) => Number(String(s).replace('−', '-').replace('+', ''));
 
@@ -106,14 +113,16 @@ function measure() {
   const A = run('amplitudes');
   const eM = pick(A, /e_M\s+([\d.]+)/, 'the framework e_M');
   const eocDeg = (2 * eM - eM ** 3 / 4) * 180 / Math.PI;
+  const meeusEoc = meeusEquationOfCentreDeg();
   const lon = ampRows(A, /LONGITUDE amplitudes/, /LATITUDE amplitudes/);
   const lat = ampRows(A, /LATITUDE amplitudes/, /F-phase probe/);
   const latMain = lat.find((r) => r.args.join(',') === '0,0,0,1');
   if (!latMain) throw new Error('the latitude main term (0,0,0,1) is missing');
   const amplitudes = {
-    run: { years: 40, step_days: 0.01 },
+    // the protocol as the laboratory PRINTS it ("integrating 40 yr at dt=0.01 d"), never typed here
+    run: { years: pick(A, /^integrating ([\d.]+) yr at dt=/, 'the run length'), step_days: pick(A, /^integrating [\d.]+ yr at dt=([\d.]+) d/, 'the run step') },
     framework_e_m: eM,
-    equation_of_centre: { identity_deg: eocDeg, meeus_deg: MEEUS_EQUATION_OF_CENTRE_DEG, ppm: (eocDeg / MEEUS_EQUATION_OF_CENTRE_DEG - 1) * 1e6,
+    equation_of_centre: { identity_deg: eocDeg, meeus_deg: meeusEoc, ppm: (eocDeg / meeusEoc - 1) * 1e6,
       note: '2e − e³/4 at the framework e_M against Meeus\'s (0,0,1,0) term — the identity the e_M input is DEFINED by (the laboratory calibrates on it; this is the closure, not a free comparison)' },
     free_e: pick(A, /^free e\s+([\d.]+)/, 'free e'),
     free_i_deg: pick(A, /^free i\s+([\d.]+)/, 'free i'),
@@ -146,7 +155,8 @@ function measure() {
     throw new Error(`PART A row missing: ${label}`);
   };
   const planetary = {
-    run: { years: 600, step_days: 0.02, bodies: '8 + Earth J2' },
+    // the protocol as the laboratory PRINTS it ("planetary laboratory v2: 600 yr at dt=0.02 d — 8 bodies + Earth J2")
+    run: { years: pick(P, /^planetary laboratory v\d+: ([\d.]+) yr at dt=/, 'the planetary run length'), step_days: pick(P, /^planetary laboratory v\d+: [\d.]+ yr at dt=([\d.]+) d/, 'the planetary run step'), bodies: '8 + Earth J2' },
     force_models: [
       forceModel('base3', /^\s*base3 \(D1\)\s+apsidal ([\d.]+) d\s+nodal ([\d.]+) d\s+lat-main ([\d.]+)° \(([\d.]+)% of Meeus\)/),
       forceModel('base3_j2', /^\s*base3 \+ J2\s+apsidal ([\d.]+) d\s+nodal ([\d.]+) d\s+lat-main ([\d.]+)° \(([\d.]+)% of Meeus\)/),

@@ -43,6 +43,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { CROSS_RUNTIME_DEEP_ULPS } from '../packages/fixtures/src/index.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(join(ROOT, 'package.json'));
@@ -85,9 +86,9 @@ const jdOfYear = (year) => 2451545 + (year - 2000) * 365.25;
 const DEEP_YL_TOL_DAYS = 1e-7;
 // DEEP day of date (the lodReal probes beyond DEEP_YEARS): the GIA channel's
 // Myr-long response and the deep calendar carry the runtimes' last-bit Math
-// to 1 ULP of the day (measured at +5 Myr, 2026-12-29); 4 ULP, the class with
-// room — the same constant layer1-identity.test.mjs uses for its deep epochs.
-const DEEP_LOD_ULPS = 4;
+// to 1 ULP of the day (measured at +5 Myr, 2026-12-29) — the cross-runtime
+// class, ONE home in @essrt/fixtures, shared with layer1-identity.test.mjs.
+const DEEP_LOD_ULPS = CROSS_RUNTIME_DEEP_ULPS;
 // The Moon SERIES inputs (the shared Meeus series on the
 // framework-native arguments, at the scene's true TT): browser moonScene
 // lon/lat/dist vs the Node engine at the same UT JD. Measured before the fix:

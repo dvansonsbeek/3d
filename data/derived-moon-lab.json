@@ -686,6 +686,7 @@
       "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
       "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
       "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
+      "public/input/meeus-lunar-tables.json": "sha256-content:76d0245692ac15b1e27f7cd5e461fee9aa64fea54eaed144ee48982ba567f474",
       "tools/explore/derive-meeus-amplitudes.js": "sha256-tokens:a20a20406ac3d212aa1cffc0c12ef04fd60b78fa8f270b1edd7b1e0deba863f8",
       "tools/explore/derive-meeus-distance-amplitudes.js": "sha256-tokens:7fc4dd8d4dee0167eda763bef29d5b204b58918372e5e0910846934ee3d19180",
       "tools/explore/derive-planetary-lunar-terms.js": "sha256-tokens:db0053fab90a49b3426781c3a02d6fe8940c9ea3638a6a2da8973e80a5f5bfef",
