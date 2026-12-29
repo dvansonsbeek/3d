@@ -216,7 +216,7 @@
         "year_end": -10,
         "n": 72,
         "rms_fitted_stack_s": 334.3,
-        "r2_fitted_stack": -34.2134,
+        "r2_fitted_stack": -34.2133,
         "rms_intercept_only_s": 74.8,
         "rms_no_correction_s": 57
       },
@@ -1465,7 +1465,7 @@
           "kind": "full",
           "train": {
             "usno_target_lod_s": 86400.0012,
-            "deltaTStart_s": 32.81,
+            "deltaTStart_s": 32.82,
             "espenak_rms_s": 21.45,
             "full_window_rms_s": 29.73
           },
@@ -1481,7 +1481,7 @@
             "res_kick1",
             "res_kick2"
           ],
-          "intercept_s": 30.2,
+          "intercept_s": 30.21,
           "held_out": {
             "year_start": -720,
             "year_end": 890,
@@ -2140,7 +2140,7 @@
         "forward_beats_intercept_only": 8,
         "backward_beats_intercept_only": 0,
         "median_rms_forward_s": 127.9,
-        "median_rms_backward_s": 293.95000000000005,
+        "median_rms_backward_s": 293.9,
         "worst_rms_s": 828.9
       },
       "bond_hallstatt": {
@@ -3777,7 +3777,7 @@
           "year_end": 740,
           "n": 147,
           "rms_fitted_stack_s": 407.4,
-          "r2_fitted_stack": -13.5102,
+          "r2_fitted_stack": -13.5103,
           "rms_intercept_only_s": 107.2,
           "rms_no_correction_s": 126.5
         },
@@ -4481,19 +4481,19 @@
           "year_start": -720,
           "year_end": 1240,
           "n": 197,
-          "rms_fitted_stack_s": 324.6,
-          "r2_fitted_stack": -2.3386,
+          "rms_fitted_stack_s": 324.5,
+          "r2_fitted_stack": -2.3383,
           "rms_intercept_only_s": 195.7,
           "rms_no_correction_s": 178.6
         },
         "train": {
           "usno_target_lod_s": 86400.0021,
-          "deltaTStart_s": 60.78,
+          "deltaTStart_s": 60.79,
           "espenak_rms_s": 10.31,
           "full_window_rms_s": 14.67
         },
         "amplitudes_s": {
-          "bond": 222.4,
+          "bond": 222.42,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
@@ -4571,7 +4571,7 @@
           "year_end": 1240,
           "n": 197,
           "rms_fitted_stack_s": 281.9,
-          "r2_fitted_stack": -1.5184,
+          "r2_fitted_stack": -1.5183,
           "rms_intercept_only_s": 195.3,
           "rms_no_correction_s": 178.6
         },
@@ -4582,7 +4582,7 @@
           "full_window_rms_s": 14.02
         },
         "amplitudes_s": {
-          "bond": 192.81,
+          "bond": 192.82,
           "jose5": 50,
           "jose4": 50,
           "res_kick1": 773.34,
@@ -4616,7 +4616,7 @@
           "year_end": 1240,
           "n": 197,
           "rms_fitted_stack_s": 340.1,
-          "r2_fitted_stack": -2.6668,
+          "r2_fitted_stack": -2.6667,
           "rms_intercept_only_s": 196.2,
           "rms_no_correction_s": 178.6
         },
@@ -4834,18 +4834,18 @@
           "year_end": 1490,
           "n": 222,
           "rms_fitted_stack_s": 391.2,
-          "r2_fitted_stack": -4.3546,
+          "r2_fitted_stack": -4.3559,
           "rms_intercept_only_s": 185.2,
           "rms_no_correction_s": 169.7
         },
         "train": {
           "usno_target_lod_s": 86400.0022,
-          "deltaTStart_s": 58.66,
+          "deltaTStart_s": 58.63,
           "espenak_rms_s": 9.58,
-          "full_window_rms_s": 13.13
+          "full_window_rms_s": 13.15
         },
         "amplitudes_s": {
-          "bond": 108.27,
+          "bond": 108.32,
           "hallstatt": 80,
           "jose5": 50,
           "jose4": 50,
@@ -4922,19 +4922,19 @@
           "year_start": -720,
           "year_end": 1490,
           "n": 222,
-          "rms_fitted_stack_s": 401.6,
-          "r2_fitted_stack": -4.6432,
-          "rms_intercept_only_s": 185.6,
+          "rms_fitted_stack_s": 401.5,
+          "r2_fitted_stack": -4.6414,
+          "rms_intercept_only_s": 185.7,
           "rms_no_correction_s": 169.7
         },
         "train": {
           "usno_target_lod_s": 86400.0022,
-          "deltaTStart_s": 59.68,
+          "deltaTStart_s": 59.71,
           "espenak_rms_s": 9.61,
-          "full_window_rms_s": 12.62
+          "full_window_rms_s": 12.59
         },
         "amplitudes_s": {
-          "bond": 69.86,
+          "bond": 69.79,
           "jose5": 50,
           "jose4": 50,
           "res_kick1": 773.34,
@@ -4968,18 +4968,18 @@
           "year_end": 1490,
           "n": 222,
           "rms_fitted_stack_s": 430.6,
-          "r2_fitted_stack": -5.49,
+          "r2_fitted_stack": -5.4903,
           "rms_intercept_only_s": 185.4,
           "rms_no_correction_s": 169.7
         },
         "train": {
           "usno_target_lod_s": 86400.0021,
-          "deltaTStart_s": 59.28,
+          "deltaTStart_s": 59.27,
           "espenak_rms_s": 10.04,
-          "full_window_rms_s": 13.66
+          "full_window_rms_s": 13.67
         },
         "amplitudes_s": {
-          "bond": 48.4,
+          "bond": 48.36,
           "hallstatt": 80,
           "jose5": 50,
           "res_kick1": 773.34,
@@ -5938,15 +5938,15 @@
   },
   "inputs": {
     "generator": "node tools/verify/dt-stack-withheld-era.js --write",
-    "runtime_sec": 201,
+    "runtime_sec": 200,
     "files": {
       "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
       "data/core-mantle-resonator-stage1.json": "sha256-content:bd3e5765e50ce25791f87caa9377161f353d70b0d9281000a93fad33d1e3467c",
-      "data/ice-threshold-fit.json": "sha256-content:9302dab2097383d1d74866f65de191d4e4a64e5ccdb2adcbe0c658f76d1ae6b3",
+      "data/ice-threshold-fit.json": "sha256-content:c51f73b59a70bec0b5cfa89a1f58ed77524bdea6978ae595899a5c0de9198212",
       "packages/fitting/src/dt-corrections-fit.cjs": "sha256-tokens:e47b5ea268e79551654796b2bb8b786a50a2a45f70816677e9d173e2d994c8f2",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:5ae4795cfd43c5be0da53daae8f3e77431e3934310a4479378ab1b8cb13bdb14",
-      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:0006d1e1e3fac09b6c318df643a114fedde4ebd684fbfe7ad41383cc0368505c",
+      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:d60d21fb483ed98a6ed7002e7c77e8b29e0018dd091cbf3105e8f76ec5c5f0f5",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
       "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",

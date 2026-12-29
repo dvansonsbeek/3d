@@ -46,7 +46,7 @@
  */
 'use strict';
 
-const { mergeOrbitalHistories, createCo2OfDate, interpMonotoneCubic } = require('./ice-response.cjs');
+const { createCo2OfDate, interpMonotoneCubic } = require('./ice-response.cjs');
 const { createIceThresholdForecast, V_MAX: V_MAX_THRESHOLD } = require('./ice-threshold-model.cjs');
 const { createCommittedMelt } = require('./committed-melt.cjs');
 
@@ -83,7 +83,7 @@ const GIA_TABLE = Object.freeze({
  *   referees: { glacialPeakAmplitudeRel: number, giaOnlyJ2RateJ2000PerYr: number },
  *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
  *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
- *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[], smx65_wm2?: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any }, committedMelt: import('./committed-melt.cjs').CommittedMeltTable },
+ *   forecast: { forcing: { t_yr_from_j2000: number[], smx65_wm2: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any }, committedMelt: import('./committed-melt.cjs').CommittedMeltTable },
  *   iceThreshold: import('./ice-threshold-model.cjs').IceThresholdParams & { seaLevelInterceptM: number, seaLevelPerUnitM: number, stateJ2000: { regime: 'i'|'g'|'G', v: number } },
  *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
  *   iceMeanP2?: number, forecastScenarioId?: string,
@@ -137,7 +137,11 @@ function createGiaChannel(cfg) {
 
   // ── the forecast: the threshold model from its recorded J2000 state under the drawn scenario, the record's metres relative to J2000 ──
   const FC = cfg.forecast;
-  const histories = mergeOrbitalHistories(FC.forcing, null);
+  // the forcing's one read column, ages ascending (kyr BP; the forward rows negative — the furthest ahead first)
+  const histories = (() => {
+    const rows = FC.forcing.t_yr_from_j2000.map((t, i) => ({ t: -t / 1000, smx: FC.forcing.smx65_wm2[i] })).sort((a, b) => a.t - b.t);
+    return { tKyrBP: rows.map((r) => r.t), smx65Wm2: rows.map((r) => r.smx) };
+  })();
   const co2 = createCo2OfDate({ epica: FC.co2.epica, cenco2pip: FC.co2.cenco2pip, scenarios: FC.co2.scenarios });
   const scenarioId = cfg.forecastScenarioId ?? co2.drawnScenarioId;
   const forecastEndKyrAhead = -histories.tKyrBP[0];   // the forcing's reach (its oldest row is the furthest ahead)

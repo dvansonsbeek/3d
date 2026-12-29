@@ -11,6 +11,14 @@
  * they must land on these same numbers — and this test says so BEFORE the
  * rewiring, not after.
  *
+ * The deep epochs are compared at a measured ULP distance, not bit-exactly:
+ * the browser's V8 and Node's differ at the last bit of transcendental Math
+ * on 5–15 % of arguments (tools/explore/runtime-math-fingerprint.mjs,
+ * 2026-09-22; doc 111 §1.29's cross-runtime corollary), and a Myr-deep chain
+ * amplifies that — the +5 Myr day read 1 ULP apart on 2026-12-29 after a
+ * forward-only change, having agreed by luck before. DEEP_ULPS is the class's
+ * measured 1–2 ULP with room; a spelling defect reads thousands.
+ *
  *   node packages/physics/test/layer1-identity.test.mjs
  */
 import { createRequire } from 'node:module';
@@ -55,8 +63,15 @@ const EPOCHS_MA = [...new Set(
     .map((k) => Number(k.slice('epoch@'.length, k.indexOf('Ma.')))),
 )].filter((t) => t !== 0);
 
-let checked = 0;
-/** @type {{key: string, want: number, got: number|null}[]} */
+/** The cross-runtime class (header): the two V8s land 1–2 ULP apart on a Myr-deep chain. */
+const DEEP_ULPS = 4;
+/** One ULP of a finite non-zero double. @param {number} x */
+const ulpOf = (x) => 2 ** (Math.floor(Math.log2(Math.abs(x))) - 52);
+/** The distance between two doubles in ULP of the recorded one. @param {number} got @param {number} want */
+const ulpsBetween = (got, want) => Math.abs(got - want) / ulpOf(want);
+
+let checked = 0, exact = 0;
+/** @type {{key: string, want: number, got: number|null, ulps: number}[]} */
 const drift = [];
 for (const t of EPOCHS_MA) {
   const year = DT.EPOCH_PARAMS.epochYear - t * 1e6;
@@ -65,13 +80,15 @@ for (const t of EPOCHS_MA) {
     if (!(key in recorded)) continue;
     checked += 1;
     const got = view(year);
-    if (!Object.is(got, recorded[key])) drift.push({ key, want: recorded[key], got });
+    if (Object.is(got, recorded[key])) { exact += 1; continue; }
+    const ulps = got === null || !Number.isFinite(got) ? Infinity : ulpsBetween(got, recorded[key]);
+    if (ulps > DEEP_ULPS) drift.push({ key, want: recorded[key], got, ulps });
   }
 }
 
 console.log('LAYER 1 — vs the browser-recorded epoch globals');
 console.log('='.repeat(74));
-console.log(`  ${checked} comparisons across ${EPOCHS_MA.length} epochs`);
+console.log(`  ${checked} comparisons across ${EPOCHS_MA.length} epochs — ${exact} bit-exact, the rest within ${DEEP_ULPS} ULP (the cross-runtime class)`);
 
 for (const d of drift) {
   const got = d.got ?? NaN;
@@ -79,10 +96,10 @@ for (const d of drift) {
   console.log(`\n  DRIFT ${d.key}`);
   console.log(`    browser ${d.want}`);
   console.log(`    layer1  ${d.got}`);
-  console.log(`    delta   ${got - d.want}  (${rel.toExponential(3)} relative)`);
+  console.log(`    delta   ${got - d.want}  (${rel.toExponential(3)} relative, ${d.ulps.toFixed(1)} ULP > ${DEEP_ULPS})`);
 }
 if (drift.length) {
   console.log(`\nFAIL — ${drift.length} drifted.`);
   process.exit(1);
 }
-console.log('\nPASS — layer1 reproduces the browser globals exactly.');
+console.log(`\nPASS — layer1 reproduces the browser globals (${exact}/${checked} bit-exact, none beyond ${DEEP_ULPS} ULP).`);

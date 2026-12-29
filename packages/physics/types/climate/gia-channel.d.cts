@@ -4,7 +4,7 @@
  *   referees: { glacialPeakAmplitudeRel: number, giaOnlyJ2RateJ2000PerYr: number },
  *   iceInventory: { presentIceSeaLevelM: number, greenlandSeaLevelM: number, nhGlaciationOnsetMa: number, nhGlaciationWidthMyr: number, eotMa: number, eotWidthMyr: number },
  *   iceLoad: { seaLevel: { ageKyr: number[], metres: number[] }, lr04: { ageKyr: number[], permil: number[] } },
- *   forecast: { forcing: { t_yr_from_j2000: number[], e: number[], eps_deg: number[], e_sin_peri: number[], smx65_wm2?: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any }, committedMelt: import('./committed-melt.cjs').CommittedMeltTable },
+ *   forecast: { forcing: { t_yr_from_j2000: number[], smx65_wm2: number[] }, co2: { epica: {age_kyr_BP: number[], co2_ppm: number[]}, cenco2pip: {age_kyr_BP: number[], co2_ppm: number[]}, scenarios: any }, committedMelt: import('./committed-melt.cjs').CommittedMeltTable },
  *   iceThreshold: import('./ice-threshold-model.cjs').IceThresholdParams & { seaLevelInterceptM: number, seaLevelPerUnitM: number, stateJ2000: { regime: 'i'|'g'|'G', v: number } },
  *   j2J2000: number, alphaJ2000: number, earthMassKg: number,
  *   iceMeanP2?: number, forecastScenarioId?: string,
@@ -47,10 +47,7 @@ export function createGiaChannel(cfg: {
     forecast: {
         forcing: {
             t_yr_from_j2000: number[];
-            e: number[];
-            eps_deg: number[];
-            e_sin_peri: number[];
-            smx65_wm2?: number[];
+            smx65_wm2: number[];
         };
         co2: {
             epica: {

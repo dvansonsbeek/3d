@@ -103,7 +103,10 @@ const INPUT_FILES = [
   'packages/physics/src/climate/ice-threshold-model.cjs',
   'packages/physics/src/climate/committed-melt.cjs',
   'packages/physics/src/earth/day-length-law.cjs',
-  'data/ice-threshold-fit.json',
+  // the ice threshold fit is declared through the embed (constants/coefficients.js carries its `shipped` block by
+  // tokens); its record data/ice-threshold-fit.json carries diagnostics beside it — R² at the sixth decimal, the scan
+  // top, the forward tables — that move without the shipped set and cost this bank and the lunar bank a round each
+  // (plan 78's cascade; the loop's-grain measurement of 2026-12-28)
   'public/input/gia-load-physics.json',
   'packages/physics/src/constants/generated.js',
   'packages/physics/src/constants/coefficients.js',

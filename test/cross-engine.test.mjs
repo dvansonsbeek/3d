@@ -83,6 +83,11 @@ const jdOfYear = (year) => 2451545 + (year - 2000) * 365.25;
 // moved the Moon (and with it the geocentric Sun) at that epoch; the
 // certified window stays bit-exact.
 const DEEP_YL_TOL_DAYS = 1e-7;
+// DEEP day of date (the lodReal probes beyond DEEP_YEARS): the GIA channel's
+// Myr-long response and the deep calendar carry the runtimes' last-bit Math
+// to 1 ULP of the day (measured at +5 Myr, 2026-12-29); 4 ULP, the class with
+// room — the same constant layer1-identity.test.mjs uses for its deep epochs.
+const DEEP_LOD_ULPS = 4;
 // The Moon SERIES inputs (the shared Meeus series on the
 // framework-native arguments, at the scene's true TT): browser moonScene
 // lon/lat/dist vs the Node engine at the same UT JD. Measured before the fix:
@@ -158,9 +163,23 @@ for (const [key, browserVal] of Object.entries(fixture)) {
     nodeVal = OE.computeSolsticeRA(Number(m[2]), m[1]);
     klass = 'tol';
   } else if ((m = key.match(/^lodReal@(-?\d+(?:\.\d+)?)Ma$/))) {
-    // Phase 20.2 delegation gate: browser Layer-4 composite ≡ engine twin.
+    // Phase 20.2 delegation gate: browser Layer-4 composite ≡ engine twin —
+    // bit-exact inside the certified window; at the deep probes the day of
+    // date rides the GIA channel's Myr-long response and the two runtimes'
+    // last-bit Math (header) separates them: measured 1 ULP at +5 Myr on
+    // 2026-12-29 (layer1's deep epochs the same, DEEP_LOD_ULPS there too),
+    // bit-exact by luck before. A spelling defect reads thousands of ULP.
     nodeVal = DT.computeLodRealSecondsAtEpoch(2000 - Number(m[1]) * 1e6);
-    klass = 'exact';
+    if (Object.is(browserVal, nodeVal)) { exact++; continue; }
+    const deep = Math.abs(Number(m[1])) * 1e6 > DEEP_YEARS;
+    const lodTol = deep ? DEEP_LOD_ULPS * ulpOf(nodeVal) : 0;
+    const d = Math.abs(browserVal - nodeVal);
+    if (d <= lodTol) { withinTol++; continue; }
+    console.log(`  DIVERGED (${deep ? `deep day, >${DEEP_LOD_ULPS} ULP` : 'must be bit-exact'}) ${key}`);
+    console.log(`    browser ${browserVal}`);
+    console.log(`    node    ${nodeVal}  Δ=${d.toExponential(3)} s`);
+    failures++;
+    continue;
   } else {
     continue;
   }

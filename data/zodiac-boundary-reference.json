@@ -3,11 +3,11 @@
  "generated_by": "tools/pipeline/record-zodiac-boundaries.mjs --write; scripts/zodiac_boundary_reference.py --write",
  "inputs": {
   "generator": "npm run record:zodiac",
-  "runtime_sec": 50,
+  "runtime_sec": 51,
   "files": {
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
-   "data/spin-axis-checkpoints.json": "sha256-content:3b3ed78ea93174cf5faf78a5eeb45e944cb9947e76344506aecd02409a054b1d",
-   "packages/physics/src/constants/coefficients.js": "sha256-tokens:d3ab9a9ed3efb0c300c2bdce7c0923011d0de14ebd7ffb4674a14e9bc841ae8e",
+   "data/spin-axis-checkpoints.json": "sha256-content:26686f36d40fd7577e4cd74eaabe67a41baf94c26f4b5a0004fa1ba2f5e74179",
+   "packages/physics/src/constants/coefficients.js": "sha256-tokens:c5744cea9938e2a94c350dc861505b08ca2828d6ab118f9a0a2186626833daa9",
    "packages/physics/src/constants/generated.js": "sha256-tokens:3162a2ceaace37f2b56ea8df9599e3db30ee2d0b90207cd22ef36157aaf3361a",
    "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
    "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",
@@ -36,7 +36,8 @@
  },
  "modelVersion": {
   "_description": "The model version identifier (IP-unified-architecture §10). MAJOR = structural change (a law, a structural list, a J2000 value). MINOR = refit (coefficients move, structure does not). Deliberately OUTSIDE model-parameters.json: a version label must not change the model's content identity (CONSTANTS_HASH). Seeded at v10.0 continuing the repo's existing v9/v10 tag lineage (owner decision); MAJOR/MINOR bumps proceed from here under this scheme. Content identity is carried separately by CONSTANTS_HASH (model parameters) and COEFFICIENTS_HASH (the fit) in packages/physics/src/constants/.",
-  "modelVersion": "v33.0",
+  "modelVersion": "v34.0",
+  "_v34_0Note": "v33.0 → v34.0 (plan 78 B — the Laplace solve's ring on its own physics): a structural MAJOR — a law's form moves and the deep precession rate with it. The coupled spin–orbit solve's mutual torque pair runs on the PHYSICAL angular momenta — the ring's on the reduced mass M_M·GM_E/GM_tot, the spin's on the sidereal rotation C·(2π/LOD + 2π/T_sid) — and the J₂ ring coefficient carries its own factors: the semi-latus rectum (R/p)² = (R/a)²(1 − e²)⁻² and the inclination factor 1 − 3/2 sin² i_L unnormalised. The Moon's mean-plane tilt from the solve 8.3007 → 8.2497″ (a first-order ring model's residual above ELP's 8.045″ anchor, bracketed 7.90–8.22″ by the solar coefficient's two conventions; the anchor stays ELP's), the raw regime factor at J2000 1.0249 → 1.0035 (the p_A anchor's two conventions, every other factor named in the state), the regime factor R(t) moves 6.6e-5 at 100 Ma, 6.2e-4 at 1.4 Ga, 8.2e-4 at 2.46 Ga, 1.2e-2 at the genesis; 1 − R > 1 % inside 3,364 Ma. No fitted coefficient and no input moves: the GIA-only posterior −3.53 and the ΔT joint fit 58.484 s / χ²_red 0.4147 re-closed to identical content (three rounds of the forward-forcing loop — the forcing moves the ice ahead, the ice the day, the day the spin, the spin the forcing — the ice forecast embed a fixed point at the third); the era records identical (the eclipse audit's and the lunar campaigns' residuals re-measured at the µs). @essrt/physics 34.1.0 (a value change inside the published surface; the regime factory's constants gain siderealYearJ2000Seconds, passed by the chain), @essrt/model-values 32.8.0 (51 values move — the tilt, the deep precession and regime rows, the paleo anchors' predictions, the obliquity beat swings, the ΔT ladder's diagnostic rows and the genesis-edge first eclipse, which rephases under any model change; no key added or removed).",
   "_v33_0Note": "v32.0 → v33.0 (plan 76 — the cascade pass): a structural MAJOR by the scheme's letter — two published J2000 values move. The sidereal and stellar day of date count their year in LOD_real days (the day they are multiplied onto) where the Y had been the Layer-2 mean-day count — a mixed pair the simulator's Predictions panel never had: siderealDayJ2000Physical 86,164.092228 → 86,164.092224 s, stellarDayJ2000Physical 86,164.100604 → 86,164.100599 s (4.6 µs), the deep values by 9–16 µs. No law, no fitted coefficient and no input moves: the ΔT joint fit and the GIA-only posterior re-closed to identical content (stamps only), the constants and coefficients hashes unchanged. The rest of the pass is structure the registry does not see: the planets' whole element set of date published (planets.elementsAtYear, nodeOriginSSDeg — the browser's positions and the Node scene twin read it instead of wiring the chain and the series handover a second time), the chain's stellar-day projection of date (cos ε₀ × the cited mean obliquity's cosine ratio, 1 at J2000; plan 72's rider), the planets' AU ratios on the model's chain (≡ the adapter's), the eclipse finders' and the formula's Sun distance of date (−4.6 × 10⁻¹⁰ at the canon's edge, −4.1 × 10⁻⁴ at the genesis edge), and the lunar factories' pure-Meeus and snapshot branches deleted (every runtime ran framework-native deep time; pureMeeusArgs stays a method). The Laplace tilt's anchor stays ELP's 8.05″ under the pre-registered rule (the DE441 referee re-fit wants 8.152 ± 0.022″, the solve 8.30″; TODO §B). @essrt/physics 34.0.0 (the removed factory dep keys isDeepTime / isFrameworkNative are a breaking input change; the published surface grew), @essrt/model-values 32.5.0 (two values move, no key added or removed).",
   "_v32_0Note": "v31.0 → v32.0 (plan 71 B — the day's law): a structural MAJOR — a law changes form and the J2000 day-length budget's rows move. The deep day is no longer scalar angular-momentum conservation on the Kepler orbit (C ω + M_M √(GM a) √(1−e²) = L_EM) but conservation of the Earth–Moon system's VERTICAL angular momentum (the ecliptic-pole component the Sun's precession torques leave untouched; Daher, Arbic, Williams et al. 2021 eq. 55) up to the solar tide's vertical transfer: L_z = C(α, ω) ω cos ε̄(t) + L_orb(a) ⟨cos⟩(t), with the orbital angular momentum on the reduced mass and the Sun-perturbed mean motion (their S_A), the moment of inertia's spin dependence (their S_W; eqs. 16–17 after Dahlen 1976, Williams et al. 2001 — gia-load-physics.json earthMoiSpinDependence), the cited mean obliquity (Farhat 2022's column) and the orbit's ecliptic-pole tilt from the Laplace regime (earth/day-length-law.cjs, ONE home; the former scalar form kept as the regime's seed). The law reproduces the tide models' own per-constituent spin decelerations row by row (K1 +0.1 %, M2 −0.4 %, O1 −0.1 %, N2 −0.8 %) where the scalar form was the M2-only approximation (test:lunar-braking). At J2000 the lunar braking reads 2.08 ms/cy (2.12 under the scalar law; Daher's lunar constituents 2.06), the solar transfer 0.34 (0.35), lunar + solar 2.42 against the tide models' 2.40 — plan 69's recorded +0.07 excess dissolved; the deep day lengthens by 0.10 h at 2.46 Ga and 0.18 h at the genesis edge (the spin-dependent moment), inside every paleo band. The GIA-only posterior and the ΔT fit re-closed on the law (data/gia-rate-posterior.json, data/deltaT-4flag-fit.json); every deep artifact regenerated in ONE cascade.",
   "_v31_0Note": "v30.0 → v31.0 (plan 69 F2's follow-up — the ONE eclipse-constrained input, declared, and the ΔT referee's vintage): a structural MAJOR — a J2000 value moves and an input changes form. The GIA-only present J̇₂ the GIA channel's slow mode is solved on is no longer the satellite-minus-melt measure alone but the POSTERIOR of that measure (the prior, −4.5 ± 0.57 × 10⁻¹¹/yr) and the eclipse record's profile likelihood over the ΔT joint fit (packages/fitting/src/gia-rate-posterior.cjs → data/gia-rate-posterior.json, embedded as FITTED.GIA_RATE_POSTERIOR): −3.77 ± 0.10 × 10⁻¹¹/yr, a GIA share of −0.66 ms/cy where −0.79 had read; the budget lunar 2.123 + solar 0.349 + GIA −0.659 = 1.812 ms/cy against the eclipse era's 1.78 ± 0.03. The ΔT fitter's referee is the Addendum 2020 record (Morrison, Stephenson, Hohenkerk & Zawilski 2021 as the IERS long-term series tabulates it, ΔT and its own σ — public/input/morrison-2021-addendum-deltaT.json) in place of the 2016 spline weighted by the 2004 σ table (retired); the re-close reads deltaTStart 58.022 s, Espenak 11.272 s, full-window 45.59 s, χ²_red 0.4132, where the literature-valued budget at the independent GIA value read 28.25 (the BLIND reading, recorded and gated). The eclipse timings, the ΔT shape and the millennial structure remain the clock's tests; no tidal or millennial term is fitted to them (doc 111 §1.59).",
@@ -4594,17 +4595,17 @@
   {
    "label": "3000 d172",
    "nominalYear": 3000,
-   "engineYear": 3000.445069695612,
+   "engineYear": 3000.4450697002385,
    "frame": {
     "equinox": [
-     0.9702713518471081,
-     -0.22214973639927615,
-     -0.09603644309592685
+     0.9702713517212529,
+     -0.22214973686266642,
+     -0.09603644329555541
     ],
     "pole": [
-     0.0002975880268297204,
-     -0.3957172113794923,
-     0.9183723645991337
+     0.00029758802683158003,
+     -0.39571721137948296,
+     0.918372364599138
     ]
    },
    "crossings": [
@@ -4677,2162 +4678,2162 @@
    "samples": [
     {
      "lonDeg": 0,
-     "raDeg": 347.1040436916974,
-     "decDeg": -5.510976399184044,
+     "raDeg": 347.10404366407977,
+     "decDeg": -5.510976410675035,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 1,
-     "raDeg": 348.0303767470977,
-     "decDeg": -5.124607194522563,
+     "raDeg": 348.0303767195147,
+     "decDeg": -5.124607206054741,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 2,
-     "raDeg": 348.95558817875957,
-     "decDeg": -4.736907241821255,
+     "raDeg": 348.95558815120876,
+     "decDeg": -4.736907253391564,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 3,
-     "raDeg": 349.87976103337246,
-     "decDeg": -4.34797913179199,
+     "raDeg": 349.8797610058514,
+     "decDeg": -4.347979143397374,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 4,
-     "raDeg": 350.80297906903115,
-     "decDeg": -3.957925323551421,
+     "raDeg": 350.80297904153724,
+     "decDeg": -3.957925335188829,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 5,
-     "raDeg": 351.72532669198694,
-     "decDeg": -3.566848152471966,
+     "raDeg": 351.72532666451775,
+     "decDeg": -3.566848164138351,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 6,
-     "raDeg": 352.6468888944568,
-     "decDeg": -3.174849838836101,
+     "raDeg": 352.64688886700975,
+     "decDeg": -3.1748498505284206,
      "abbr": "Psc"
     },
     {
      "lonDeg": 7,
-     "raDeg": 353.56775119340847,
-     "decDeg": -2.7820324972192965,
+     "raDeg": 353.56775116598095,
+     "decDeg": -2.782032508934508,
      "abbr": "Psc"
     },
     {
      "lonDeg": 8,
-     "raDeg": 354.48799957023533,
-     "decDeg": -2.3884981465273625,
+     "raDeg": 354.4879995428248,
+     "decDeg": -2.388498158262427,
      "abbr": "Psc"
     },
     {
      "lonDeg": 9,
-     "raDeg": 355.4077204112325,
-     "decDeg": -1.9943487206145059,
+     "raDeg": 355.4077203838364,
+     "decDeg": -1.9943487323663887,
      "abbr": "Psc"
     },
     {
      "lonDeg": 10,
-     "raDeg": 356.3270004487803,
-     "decDeg": -1.599686079408825,
+     "raDeg": 356.3270004213961,
+     "decDeg": -1.5996860911744908,
      "abbr": "Psc"
     },
     {
      "lonDeg": 11,
-     "raDeg": 357.2459267031404,
-     "decDeg": -1.2046120204723694,
+     "raDeg": 357.2459266757655,
+     "decDeg": -1.2046120322487872,
      "abbr": "Psc"
     },
     {
      "lonDeg": 12,
-     "raDeg": 358.16458642476636,
-     "decDeg": -0.8092282909233022,
+     "raDeg": 358.16458639739807,
+     "decDeg": -0.8092283027074418,
      "abbr": "Psc"
     },
     {
      "lonDeg": 13,
-     "raDeg": 359.08306703702937,
-     "decDeg": -0.4136365996479917,
+     "raDeg": 359.0830670096651,
+     "decDeg": -0.4136366114368211,
      "abbr": "Psc"
     },
     {
      "lonDeg": 14,
-     "raDeg": 0.001456079257707188,
-     "decDeg": -0.01793862973110764,
+     "raDeg": 0.0014560518948201207,
+     "decDeg": -0.017938641521599352,
      "abbr": "Psc"
     },
     {
      "lonDeg": 15,
-     "raDeg": 0.9198411499872918,
-     "decDeg": 0.3777639489679499,
+     "raDeg": 0.9198411226232679,
+     "decDeg": 0.3777639371788269,
      "abbr": "Psc"
     },
     {
      "lonDeg": 16,
-     "raDeg": 1.838309850320968,
-     "decDeg": 0.7733694671639054,
+     "raDeg": 1.8383098229531356,
+     "decDeg": 0.7733694553791808,
      "abbr": "Psc"
     },
     {
      "lonDeg": 17,
-     "raDeg": 2.7569497272919534,
-     "decDeg": 1.1687762434911992,
+     "raDeg": 2.7569496999176977,
+     "decDeg": 1.168776231713901,
      "abbr": "Psc"
     },
     {
      "lonDeg": 18,
-     "raDeg": 3.675848217128589,
-     "decDeg": 1.563882571917838,
+     "raDeg": 3.675848189745352,
+     "decDeg": 1.5638825601509982,
      "abbr": "Psc"
     },
     {
      "lonDeg": 19,
-     "raDeg": 4.5950925883174705,
-     "decDeg": 1.9585867092990945,
+     "raDeg": 4.595092560922581,
+     "decDeg": 1.9585866975457442,
      "abbr": "Psc"
     },
     {
      "lonDeg": 20,
-     "raDeg": 5.514769884361328,
-     "decDeg": 2.352786863142668,
+     "raDeg": 5.5147698569522845,
+     "decDeg": 2.3527868514058423,
      "abbr": "Psc"
     },
     {
      "lonDeg": 21,
-     "raDeg": 6.4349668661319015,
-     "decDeg": 2.7463811796572837,
+     "raDeg": 6.434966838706089,
+     "decDeg": 2.746381167940017,
      "abbr": "Psc"
     },
     {
      "lonDeg": 22,
-     "raDeg": 7.355769953716333,
-     "decDeg": 3.1392677321568048,
+     "raDeg": 7.3557699262711935,
+     "decDeg": 3.139267720462136,
      "abbr": "Psc"
     },
     {
      "lonDeg": 23,
-     "raDeg": 8.27726516766046,
-     "decDeg": 3.531344509892354,
+     "raDeg": 8.277265140193435,
+     "decDeg": 3.531344498223324,
      "abbr": "Psc"
     },
     {
      "lonDeg": 24,
-     "raDeg": 9.199538069512641,
-     "decDeg": 3.922509407385234,
+     "raDeg": 9.199538042021175,
+     "decDeg": 3.9225093957448864,
      "abbr": "Psc"
     },
     {
      "lonDeg": 25,
-     "raDeg": 10.122673701575195,
-     "decDeg": 4.312660214333888,
+     "raDeg": 10.122673674056728,
+     "decDeg": 4.3126602027252705,
      "abbr": "Psc"
     },
     {
      "lonDeg": 26,
-     "raDeg": 11.046756525773787,
-     "decDeg": 4.701694606168603,
+     "raDeg": 11.046756498225875,
+     "decDeg": 4.701694594594766,
      "abbr": "Psc"
     },
     {
      "lonDeg": 27,
-     "raDeg": 11.971870361558388,
-     "decDeg": 5.089510135328058,
+     "raDeg": 11.97187033397853,
+     "decDeg": 5.0895101237920555,
      "abbr": "Psc"
     },
     {
      "lonDeg": 28,
-     "raDeg": 12.898098322753697,
-     "decDeg": 5.476004223332445,
+     "raDeg": 12.898098295139391,
+     "decDeg": 5.476004211837335,
      "abbr": "Psc"
     },
     {
      "lonDeg": 29,
-     "raDeg": 13.825522753280836,
-     "decDeg": 5.861074153728272,
+     "raDeg": 13.825522725629696,
+     "decDeg": 5.86107414227712,
      "abbr": "Psc"
     },
     {
      "lonDeg": 30,
-     "raDeg": 14.754225161678448,
-     "decDeg": 6.244617065980583,
+     "raDeg": 14.75422513398803,
+     "decDeg": 6.244617054576451,
      "abbr": "Psc"
     },
     {
      "lonDeg": 31,
-     "raDeg": 15.684286154354595,
-     "decDeg": 6.626529950388745,
+     "raDeg": 15.68428612662251,
+     "decDeg": 6.626529939034707,
      "abbr": "Psc"
     },
     {
      "lonDeg": 32,
-     "raDeg": 16.61578536750949,
-     "decDeg": 7.006709644102461,
+     "raDeg": 16.615785339733407,
+     "decDeg": 7.006709632801594,
      "abbr": "Psc"
     },
     {
      "lonDeg": 33,
-     "raDeg": 17.548801397673742,
-     "decDeg": 7.385052828315089,
+     "raDeg": 17.548801369851276,
+     "decDeg": 7.385052817070475,
      "abbr": "Psc"
     },
     {
      "lonDeg": 34,
-     "raDeg": 18.48341173081411,
-     "decDeg": 7.761456026711729,
+     "raDeg": 18.483411702942988,
+     "decDeg": 7.761456015526447,
      "abbr": "Psc"
     },
     {
      "lonDeg": 35,
-     "raDeg": 19.419692669967958,
-     "decDeg": 8.135815605249771,
+     "raDeg": 19.41969264204596,
+     "decDeg": 8.13581559412692,
      "abbr": "Psc"
     },
     {
      "lonDeg": 36,
-     "raDeg": 20.357719261373916,
-     "decDeg": 8.508027773350001,
+     "raDeg": 20.357719233398768,
+     "decDeg": 8.508027762292668,
      "abbr": "Psc"
     },
     {
      "lonDeg": 37,
-     "raDeg": 21.29756521907632,
-     "decDeg": 8.877988586576029,
+     "raDeg": 21.297565191045862,
+     "decDeg": 8.87798857558732,
      "abbr": "Psc"
     },
     {
      "lonDeg": 38,
-     "raDeg": 22.239302847990643,
-     "decDeg": 9.245593950880336,
+     "raDeg": 22.239302819902775,
+     "decDeg": 9.245593939963351,
      "abbr": "Psc"
     },
     {
      "lonDeg": 39,
-     "raDeg": 23.18300296542668,
-     "decDeg": 9.61073962849452,
+     "raDeg": 23.183002937279298,
+     "decDeg": 9.610739617652365,
      "abbr": "Psc"
     },
     {
      "lonDeg": 40,
-     "raDeg": 24.1287348210775,
-     "decDeg": 9.97332124554124,
+     "raDeg": 24.128734792868613,
+     "decDeg": 9.97332123477703,
      "abbr": "Psc"
     },
     {
      "lonDeg": 41,
-     "raDeg": 25.076566015493597,
-     "decDeg": 10.333234301444682,
+     "raDeg": 25.07656598722116,
+     "decDeg": 10.333234290761526,
      "abbr": "Psc"
     },
     {
      "lonDeg": 42,
-     "raDeg": 26.02656241707382,
-     "decDeg": 10.690374180215576,
+     "raDeg": 26.026562388735897,
+     "decDeg": 10.690374169616607,
      "abbr": "Psc"
     },
     {
      "lonDeg": 43,
-     "raDeg": 26.978788077617764,
-     "decDeg": 11.044636163685807,
+     "raDeg": 26.97878804921254,
+     "decDeg": 11.044636153174132,
      "abbr": "Ari"
     },
     {
      "lonDeg": 44,
-     "raDeg": 27.933305146497332,
-     "decDeg": 11.39591544676616,
+     "raDeg": 27.933305118022872,
+     "decDeg": 11.395915436344909,
      "abbr": "Ari"
     },
     {
      "lonDeg": 45,
-     "raDeg": 28.890173783519117,
-     "decDeg": 11.744107154799421,
+     "raDeg": 28.890173754973773,
+     "decDeg": 11.744107144471721,
      "abbr": "Ari"
     },
     {
      "lonDeg": 46,
-     "raDeg": 29.849452070565917,
-     "decDeg": 12.089106363078757,
+     "raDeg": 29.849452041947927,
+     "decDeg": 12.08910635284773,
      "abbr": "Ari"
     },
     {
      "lonDeg": 47,
-     "raDeg": 30.811195922117406,
-     "decDeg": 12.43080811859924,
+     "raDeg": 30.811195893425122,
+     "decDeg": 12.43080810846802,
      "abbr": "Ari"
     },
     {
      "lonDeg": 48,
-     "raDeg": 31.775458994770304,
-     "decDeg": 12.769107464107703,
+     "raDeg": 31.77545896600219,
+     "decDeg": 12.769107454079412,
      "abbr": "Ari"
     },
     {
      "lonDeg": 49,
-     "raDeg": 32.74229259589117,
-     "decDeg": 13.103899464512795,
+     "raDeg": 32.742292567045695,
+     "decDeg": 13.103899454590557,
      "abbr": "Ari"
     },
     {
      "lonDeg": 50,
-     "raDeg": 33.71174559155412,
-     "decDeg": 13.435079235713882,
+     "raDeg": 33.711745562629915,
+     "decDeg": 13.43507922590083,
      "abbr": "Ari"
     },
     {
      "lonDeg": 51,
-     "raDeg": 34.68386431393287,
-     "decDeg": 13.762541975903359,
+     "raDeg": 34.683864284928575,
+     "decDeg": 13.76254196620261,
      "abbr": "Ari"
     },
     {
      "lonDeg": 52,
-     "raDeg": 35.658692468332674,
-     "decDeg": 14.086182999392403,
+     "raDeg": 35.658692439247034,
+     "decDeg": 14.086182989807073,
      "abbr": "Ari"
     },
     {
      "lonDeg": 53,
-     "raDeg": 36.63627104006878,
-     "decDeg": 14.405897773005442,
+     "raDeg": 36.6362710109006,
+     "decDeg": 14.405897763538645,
      "abbr": "Ari"
     },
     {
      "lonDeg": 54,
-     "raDeg": 37.61663820141342,
-     "decDeg": 14.721581955083078,
+     "raDeg": 37.61663817216163,
+     "decDeg": 14.721581945737917,
      "abbr": "Ari"
     },
     {
      "lonDeg": 55,
-     "raDeg": 38.599829218853245,
-     "decDeg": 15.033131437127187,
+     "raDeg": 38.59982918951681,
+     "decDeg": 15.033131427906758,
      "abbr": "Ari"
     },
     {
      "lonDeg": 56,
-     "raDeg": 39.585876360917496,
-     "decDeg": 15.340442388115513,
+     "raDeg": 39.58587633149551,
+     "decDeg": 15.340442379022909,
      "abbr": "Ari"
     },
     {
      "lonDeg": 57,
-     "raDeg": 40.574808806855,
-     "decDeg": 15.643411301505797,
+     "raDeg": 40.574808777346675,
+     "decDeg": 15.643411292544098,
      "abbr": "Ari"
     },
     {
      "lonDeg": 58,
-     "raDeg": 41.5666525564568,
-     "decDeg": 15.941935044942111,
+     "raDeg": 41.56665252686139,
+     "decDeg": 15.941935036114383,
      "abbr": "Ari"
     },
     {
      "lonDeg": 59,
-     "raDeg": 42.561430341337484,
-     "decDeg": 16.235910912667507,
+     "raDeg": 42.56143031165436,
+     "decDeg": 16.235910903976794,
      "abbr": "Ari"
     },
     {
      "lonDeg": 60,
-     "raDeg": 43.55916153800786,
-     "decDeg": 16.52523668063863,
+     "raDeg": 43.5591615082364,
+     "decDeg": 16.525236672087985,
      "abbr": "Ari"
     },
     {
      "lonDeg": 61,
-     "raDeg": 44.55986208308531,
-     "decDeg": 16.80981066432842,
+     "raDeg": 44.55986205322523,
+     "decDeg": 16.809810655920845,
      "abbr": "Ari"
     },
     {
      "lonDeg": 62,
-     "raDeg": 45.563544391006246,
-     "decDeg": 17.089531779192964,
+     "raDeg": 45.563544361057154,
+     "decDeg": 17.089531770931487,
      "abbr": "Ari"
     },
     {
      "lonDeg": 63,
-     "raDeg": 46.57021727461711,
-     "decDeg": 17.364299603768686,
+     "raDeg": 46.57021724457883,
+     "decDeg": 17.36429959565627,
      "abbr": "Ari"
     },
     {
      "lonDeg": 64,
-     "raDeg": 47.57988586903656,
-     "decDeg": 17.634014445354254,
+     "raDeg": 47.57988583890898,
+     "decDeg": 17.634014437393866,
      "abbr": "Ari"
     },
     {
      "lonDeg": 65,
-     "raDeg": 48.5925515591905,
-     "decDeg": 17.89857740822098,
+     "raDeg": 48.59255152897367,
+     "decDeg": 17.898577400415547,
      "abbr": "Ari"
     },
     {
      "lonDeg": 66,
-     "raDeg": 49.608211911434125,
-     "decDeg": 18.157890464282985,
+     "raDeg": 49.60821188112811,
+     "decDeg": 18.157890456635425,
      "abbr": "Ari"
     },
     {
      "lonDeg": 67,
-     "raDeg": 50.626860609682296,
-     "decDeg": 18.411856526146465,
+     "raDeg": 50.62686057928738,
+     "decDeg": 18.41185651865965,
      "abbr": "Ari"
     },
     {
      "lonDeg": 68,
-     "raDeg": 51.64848739647664,
-     "decDeg": 18.66037952244439,
+     "raDeg": 51.64848736599316,
+     "decDeg": 18.660379515121168,
      "abbr": "Tau"
     },
     {
      "lonDeg": 69,
-     "raDeg": 52.673078019421894,
-     "decDeg": 18.903364475350422,
+     "raDeg": 52.673077988850366,
+     "decDeg": 18.9033644681936,
      "abbr": "Tau"
     },
     {
      "lonDeg": 70,
-     "raDeg": 53.700614183425785,
-     "decDeg": 19.140717580152142,
+     "raDeg": 53.700614152766775,
+     "decDeg": 19.1407175731645,
      "abbr": "Tau"
     },
     {
      "lonDeg": 71,
-     "raDeg": 54.731073509175644,
-     "decDeg": 19.37234628675066,
+     "raDeg": 54.73107347842995,
+     "decDeg": 19.372346279934938,
      "abbr": "Tau"
     },
     {
      "lonDeg": 72,
-     "raDeg": 55.76442949828282,
-     "decDeg": 19.598159382940008,
+     "raDeg": 55.76442946745124,
+     "decDeg": 19.598159376298906,
      "abbr": "Tau"
     },
     {
      "lonDeg": 73,
-     "raDeg": 56.80065150551741,
-     "decDeg": 19.818067079306218,
+     "raDeg": 56.8006514746009,
+     "decDeg": 19.818067072842382,
      "abbr": "Tau"
     },
     {
      "lonDeg": 74,
-     "raDeg": 57.83970471854832,
-     "decDeg": 20.031981095572682,
+     "raDeg": 57.83970468754802,
+     "decDeg": 20.031981089288724,
      "abbr": "Tau"
     },
     {
      "lonDeg": 75,
-     "raDeg": 58.8815501455901,
-     "decDeg": 20.239814748205053,
+     "raDeg": 58.88155011450726,
+     "decDeg": 20.239814742103533,
      "abbr": "Tau"
     },
     {
      "lonDeg": 76,
-     "raDeg": 59.926144611341385,
-     "decDeg": 20.441483039075987,
+     "raDeg": 59.92614458017732,
+     "decDeg": 20.441483033159404,
      "abbr": "Tau"
     },
     {
      "lonDeg": 77,
-     "raDeg": 60.9734407615822,
-     "decDeg": 20.63690274497749,
+     "raDeg": 60.97344073033838,
+     "decDeg": 20.6369027392483,
      "abbr": "Tau"
     },
     {
      "lonDeg": 78,
-     "raDeg": 62.02338707677211,
-     "decDeg": 20.825992507756563,
+     "raDeg": 62.023387045450136,
+     "decDeg": 20.82599250221717,
      "abbr": "Tau"
     },
     {
      "lonDeg": 79,
-     "raDeg": 63.075927894967776,
-     "decDeg": 21.00867292483836,
+     "raDeg": 63.07592786356935,
+     "decDeg": 21.00867291949109,
      "abbr": "Tau"
     },
     {
      "lonDeg": 80,
-     "raDeg": 64.13100344434577,
-     "decDeg": 21.18486663989022,
+     "raDeg": 64.13100341287276,
+     "decDeg": 21.18486663473735,
      "abbr": "Tau"
     },
     {
      "lonDeg": 81,
-     "raDeg": 65.18854988558621,
-     "decDeg": 21.354498433370246,
+     "raDeg": 65.18854985404062,
+     "decDeg": 21.35449842841398,
      "abbr": "Tau"
     },
     {
      "lonDeg": 82,
-     "raDeg": 66.24849936433435,
-     "decDeg": 21.51749531269497,
+     "raDeg": 66.24849933271821,
+     "decDeg": 21.517495307937445,
      "abbr": "Tau"
     },
     {
      "lonDeg": 83,
-     "raDeg": 67.31078007391812,
-     "decDeg": 21.673786601752862,
+     "raDeg": 67.31078004223355,
+     "decDeg": 21.673786597196173,
      "abbr": "Tau"
     },
     {
      "lonDeg": 84,
-     "raDeg": 68.37531632845815,
-     "decDeg": 21.82330402948372,
+     "raDeg": 68.37531629670758,
+     "decDeg": 21.823304025129843,
      "abbr": "Tau"
     },
     {
      "lonDeg": 85,
-     "raDeg": 69.44202864646013,
-     "decDeg": 21.965981817238497,
+     "raDeg": 69.44202861464595,
+     "decDeg": 21.965981813089357,
      "abbr": "Tau"
     },
     {
      "lonDeg": 86,
-     "raDeg": 70.5108338449312,
-     "decDeg": 22.10175676463026,
+     "raDeg": 70.51083381305591,
+     "decDeg": 22.1017567606877,
      "abbr": "Tau"
     },
     {
      "lonDeg": 87,
-     "raDeg": 71.58164514401363,
-     "decDeg": 22.230568333584245,
+     "raDeg": 71.58164511207985,
+     "decDeg": 22.230568329850033,
      "abbr": "Tau"
     },
     {
      "lonDeg": 88,
-     "raDeg": 72.65437228207497,
-     "decDeg": 22.35235873029401,
+     "raDeg": 72.65437225008554,
+     "decDeg": 22.35235872676983,
      "abbr": "Tau"
     },
     {
      "lonDeg": 89,
-     "raDeg": 73.72892164114108,
-     "decDeg": 22.467072984791415,
+     "raDeg": 73.72892160909873,
+     "decDeg": 22.467072981478854,
      "abbr": "Tau"
     },
     {
      "lonDeg": 90,
-     "raDeg": 74.80519638250342,
-     "decDeg": 22.57465902784024,
+     "raDeg": 74.80519635041117,
+     "decDeg": 22.57465902474081,
      "abbr": "Tau"
     },
     {
      "lonDeg": 91,
-     "raDeg": 75.88309659227656,
-     "decDeg": 22.67506776486761,
+     "raDeg": 75.8830965601374,
+     "decDeg": 22.675067761982735,
      "abbr": "Tau"
     },
     {
      "lonDeg": 92,
-     "raDeg": 76.96251943662548,
-     "decDeg": 22.76825314665279,
+     "raDeg": 76.9625194044425,
+     "decDeg": 22.768253143983785,
      "abbr": "Tau"
     },
     {
      "lonDeg": 93,
-     "raDeg": 78.04335932632677,
-     "decDeg": 22.8541722365007,
+     "raDeg": 78.04335929410314,
+     "decDeg": 22.854172234048796,
      "abbr": "Tau"
     },
     {
      "lonDeg": 94,
-     "raDeg": 79.12550809027317,
-     "decDeg": 22.932785273636917,
+     "raDeg": 79.1255080580122,
+     "decDeg": 22.932785271403255,
      "abbr": "Tau"
     },
     {
      "lonDeg": 95,
-     "raDeg": 80.20885515747648,
-     "decDeg": 23.004055732571633,
+     "raDeg": 80.20885512518146,
+     "decDeg": 23.00405573055726,
      "abbr": "Tau"
     },
     {
      "lonDeg": 96,
-     "raDeg": 81.29328774707153,
-     "decDeg": 23.06795037819322,
+     "raDeg": 81.29328771474587,
+     "decDeg": 23.067950376399068,
      "abbr": "Tau"
     },
     {
      "lonDeg": 97,
-     "raDeg": 82.3786910657754,
-     "decDeg": 23.124439316366136,
+     "raDeg": 82.37869103342251,
+     "decDeg": 23.12443931479305,
      "abbr": "Tau"
     },
     {
      "lonDeg": 98,
-     "raDeg": 83.46494851220626,
-     "decDeg": 23.17349603982425,
+     "raDeg": 83.46494847982973,
+     "decDeg": 23.173496038472965,
      "abbr": "Tau"
     },
     {
      "lonDeg": 99,
-     "raDeg": 84.55194188742507,
-     "decDeg": 23.21509746916779,
+     "raDeg": 84.55194185502836,
+     "decDeg": 23.21509746803895,
      "abbr": "Tau"
     },
     {
      "lonDeg": 100,
-     "raDeg": 85.6395516110199,
-     "decDeg": 23.249223988791446,
+     "raDeg": 85.63955157860664,
+     "decDeg": 23.24922398788559,
      "abbr": "Tau"
     },
     {
      "lonDeg": 101,
-     "raDeg": 86.72765694201883,
-     "decDeg": 23.2758594775909,
+     "raDeg": 86.72765690959255,
+     "decDeg": 23.275859476908437,
      "abbr": "Tau"
     },
     {
      "lonDeg": 102,
-     "raDeg": 87.81613620388265,
-     "decDeg": 23.29499133431662,
+     "raDeg": 87.81613617144706,
+     "decDeg": 23.294991333857883,
      "abbr": "Tau"
     },
     {
      "lonDeg": 103,
-     "raDeg": 88.90486701280417,
-     "decDeg": 23.306610497465975,
+     "raDeg": 88.90486698036295,
+     "decDeg": 23.306610497231183,
      "abbr": "Tau"
     },
     {
      "lonDeg": 104,
-     "raDeg": 89.9937265085158,
-     "decDeg": 23.310711459627736,
+     "raDeg": 89.99372647607254,
+     "decDeg": 23.31071145961699,
      "abbr": "Tau"
     },
     {
      "lonDeg": 105,
-     "raDeg": 91.08259158679175,
-     "decDeg": 23.307292276216746,
+     "raDeg": 91.08259155435019,
+     "decDeg": 23.307292276430065,
      "abbr": "Gem"
     },
     {
      "lonDeg": 106,
-     "raDeg": 92.17133913281998,
-     "decDeg": 23.296354568561124,
+     "raDeg": 92.17133910038376,
+     "decDeg": 23.2963545689984,
      "abbr": "Gem"
     },
     {
      "lonDeg": 107,
-     "raDeg": 93.25984625461155,
-     "decDeg": 23.277903521328124,
+     "raDeg": 93.25984622218425,
+     "decDeg": 23.277903521989145,
      "abbr": "Gem"
     },
     {
      "lonDeg": 108,
-     "raDeg": 94.34799051561572,
-     "decDeg": 23.251947874300328,
+     "raDeg": 94.3479904832011,
+     "decDeg": 23.251947875184783,
      "abbr": "Gem"
     },
     {
      "lonDeg": 109,
-     "raDeg": 95.43565016571563,
-     "decDeg": 23.21849990853751,
+     "raDeg": 95.43565013331721,
+     "decDeg": 23.218499909644986,
      "abbr": "Gem"
     },
     {
      "lonDeg": 110,
-     "raDeg": 96.52270436978722,
-     "decDeg": 23.177575426984355,
+     "raDeg": 96.52270433740864,
+     "decDeg": 23.17757542831432,
      "abbr": "Gem"
     },
     {
      "lonDeg": 111,
-     "raDeg": 97.6090334330247,
-     "decDeg": 23.129193729607625,
+     "raDeg": 97.60903340066949,
+     "decDeg": 23.129193731159464,
      "abbr": "Gem"
     },
     {
      "lonDeg": 112,
-     "raDeg": 98.69451902225438,
-     "decDeg": 23.073377583169904,
+     "raDeg": 98.694518989926,
+     "decDeg": 23.07337758494288,
      "abbr": "Gem"
     },
     {
      "lonDeg": 113,
-     "raDeg": 99.77904438248675,
-     "decDeg": 23.010153185768885,
+     "raDeg": 99.77904435018871,
+     "decDeg": 23.01015318776217,
      "abbr": "Gem"
     },
     {
      "lonDeg": 114,
-     "raDeg": 100.86249454798917,
-     "decDeg": 22.93955012629319,
+     "raDeg": 100.86249451572485,
+     "decDeg": 22.939550128505854,
      "abbr": "Gem"
     },
     {
      "lonDeg": 115,
-     "raDeg": 101.9447565471961,
-     "decDeg": 22.86160133896533,
+     "raDeg": 101.9447565149689,
+     "decDeg": 22.86160134139634,
      "abbr": "Gem"
     },
     {
      "lonDeg": 116,
-     "raDeg": 103.02571960081531,
-     "decDeg": 22.776343053161945,
+     "raDeg": 103.0257195686284,
+     "decDeg": 22.776343055810173,
      "abbr": "Gem"
     },
     {
      "lonDeg": 117,
-     "raDeg": 104.10527531253081,
-     "decDeg": 22.683814738718837,
+     "raDeg": 104.10527528038739,
+     "decDeg": 22.683814741583056,
      "abbr": "Gem"
     },
     {
      "lonDeg": 118,
-     "raDeg": 105.1833178517528,
-     "decDeg": 22.58405904694443,
+     "raDeg": 105.18331781965605,
+     "decDeg": 22.58405905002333,
      "abbr": "Gem"
     },
     {
      "lonDeg": 119,
-     "raDeg": 106.25974412791152,
-     "decDeg": 22.477121747580128,
+     "raDeg": 106.25974409586439,
+     "decDeg": 22.4771217508723,
      "abbr": "Gem"
     },
     {
      "lonDeg": 120,
-     "raDeg": 107.33445395584636,
-     "decDeg": 22.363051661958583,
+     "raDeg": 107.33445392385192,
+     "decDeg": 22.363051665462525,
      "abbr": "Gem"
     },
     {
      "lonDeg": 121,
-     "raDeg": 108.40735021189425,
-     "decDeg": 22.241900592622507,
+     "raDeg": 108.40735017995519,
+     "decDeg": 22.241900596336635,
      "abbr": "Gem"
     },
     {
      "lonDeg": 122,
-     "raDeg": 109.47833898033582,
-     "decDeg": 22.113723249675818,
+     "raDeg": 109.47833894845496,
+     "decDeg": 22.113723253598447,
      "abbr": "Gem"
     },
     {
      "lonDeg": 123,
-     "raDeg": 110.54732968991527,
-     "decDeg": 21.978577174146846,
+     "raDeg": 110.54732965809524,
+     "decDeg": 21.978577178276232,
      "abbr": "Gem"
     },
     {
      "lonDeg": 124,
-     "raDeg": 111.61423524020341,
-     "decDeg": 21.836522658649105,
+     "raDeg": 111.61423520844676,
+     "decDeg": 21.836522662983413,
      "abbr": "Gem"
     },
     {
      "lonDeg": 125,
-     "raDeg": 112.67897211763136,
-     "decDeg": 21.687622665629426,
+     "raDeg": 112.67897208594059,
+     "decDeg": 21.687622670166736,
      "abbr": "Gem"
     },
     {
      "lonDeg": 126,
-     "raDeg": 113.74146050107504,
-     "decDeg": 21.5319427434957,
+     "raDeg": 113.74146046945236,
+     "decDeg": 21.531942748234023,
      "abbr": "Gem"
     },
     {
      "lonDeg": 127,
-     "raDeg": 114.8016243569266,
-     "decDeg": 21.369550940917108,
+     "raDeg": 114.80162432537429,
+     "decDeg": 21.369550945854378,
      "abbr": "Gem"
     },
     {
      "lonDeg": 128,
-     "raDeg": 115.85939152363972,
-     "decDeg": 21.200517719589126,
+     "raDeg": 115.85939149215983,
+     "decDeg": 21.200517724723213,
      "abbr": "Gem"
     },
     {
      "lonDeg": 129,
-     "raDeg": 116.914693785787,
-     "decDeg": 21.02491586575286,
+     "raDeg": 116.91469375438152,
+     "decDeg": 21.02491587108155,
      "abbr": "Gem"
     },
     {
      "lonDeg": 130,
-     "raDeg": 117.96746693771479,
-     "decDeg": 20.842820400754594,
+     "raDeg": 117.9674669063856,
+     "decDeg": 20.842820406275635,
      "abbr": "Gem"
     },
     {
      "lonDeg": 131,
-     "raDeg": 119.01765083692811,
-     "decDeg": 20.6543084909261,
+     "raDeg": 119.01765080567691,
+     "decDeg": 20.65430849663715,
      "abbr": "Gem"
     },
     {
      "lonDeg": 132,
-     "raDeg": 120.06518944737923,
-     "decDeg": 20.459459357059462,
+     "raDeg": 120.06518941620766,
+     "decDeg": 20.459459362958142,
      "abbr": "Gem"
     },
     {
      "lonDeg": 133,
-     "raDeg": 121.1100308728748,
-     "decDeg": 20.25835418374287,
+     "raDeg": 121.1100308417843,
+     "decDeg": 20.258354189826733,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 134,
-     "raDeg": 122.15212738085268,
-     "decDeg": 20.0510760288143,
+     "raDeg": 122.15212734984465,
+     "decDeg": 20.051076035080833,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 135,
-     "raDeg": 123.19143541681257,
-     "decDeg": 19.837709733180912,
+     "raDeg": 123.19143538588821,
+     "decDeg": 19.837709739627567,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 136,
-     "raDeg": 124.22791560971558,
-     "decDeg": 19.618341831240713,
+     "raDeg": 124.22791557887604,
+     "decDeg": 19.618341837864893,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 137,
-     "raDeg": 125.26153276869275,
-     "decDeg": 19.393060462132105,
+     "raDeg": 125.26153273793892,
+     "decDeg": 19.39306046893115,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 138,
-     "raDeg": 126.29225587142815,
-     "decDeg": 19.16195528202438,
+     "raDeg": 126.29225584076102,
+     "decDeg": 19.161955288995607,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 139,
-     "raDeg": 127.32005804459948,
-     "decDeg": 18.925117377650363,
+     "raDeg": 127.32005801401971,
+     "decDeg": 18.925117384791026,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 140,
-     "raDeg": 128.34491653677628,
-     "decDeg": 18.68263918126878,
+     "raDeg": 128.3449165062845,
+     "decDeg": 18.682639188576115,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 141,
-     "raDeg": 129.36681268418982,
-     "decDeg": 18.434614387231274,
+     "raDeg": 129.3668126537866,
+     "decDeg": 18.434614394702475,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 142,
-     "raDeg": 130.3857318697967,
-     "decDeg": 18.181137870315187,
+     "raDeg": 130.38573183948233,
+     "decDeg": 18.1811378779474,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 143,
-     "raDeg": 131.40166347606635,
-     "decDeg": 17.92230560596992,
+     "raDeg": 131.40166344584117,
+     "decDeg": 17.92230561376028,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 144,
-     "raDeg": 132.41460083192544,
-     "decDeg": 17.658214592611305,
+     "raDeg": 132.41460080178945,
+     "decDeg": 17.658214600556903,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 145,
-     "raDeg": 133.42454115429393,
-     "decDeg": 17.388962776084597,
+     "raDeg": 133.4245411242473,
+     "decDeg": 17.38896278418251,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 146,
-     "raDeg": 134.43148548464558,
-     "decDeg": 17.1146489764041,
+     "raDeg": 134.4314854546882,
+     "decDeg": 17.114648984651353,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 147,
-     "raDeg": 135.43543862102092,
-     "decDeg": 16.835372816863643,
+     "raDeg": 135.4354385911525,
+     "decDeg": 16.83537282525727,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 148,
-     "raDeg": 136.43640904591587,
-     "decDeg": 16.551234655600297,
+     "raDeg": 136.43640901613617,
+     "decDeg": 16.55123466413729,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 149,
-     "raDeg": 137.43440885045982,
-     "decDeg": 16.262335519680615,
+     "raDeg": 137.43440882076834,
+     "decDeg": 16.26233552835796,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 150,
-     "raDeg": 138.42945365528738,
-     "decDeg": 15.96877704176712,
+     "raDeg": 138.42945362568378,
+     "decDeg": 15.968777050581778,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 151,
-     "raDeg": 139.42156252849566,
-     "decDeg": 15.670661399411424,
+     "raDeg": 139.42156249897914,
+     "decDeg": 15.670661408360347,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 152,
-     "raDeg": 140.4107579010664,
-     "decDeg": 15.368091257008777,
+     "raDeg": 140.41075787163635,
+     "decDeg": 15.368091266088895,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 153,
-     "raDeg": 141.3970654801177,
-     "decDeg": 15.061169710439128,
+     "raDeg": 141.3970654507733,
+     "decDeg": 15.061169719647362,
      "abbr": "Leo"
     },
     {
      "lonDeg": 154,
-     "raDeg": 142.38051416033437,
-     "decDeg": 14.750000234409066,
+     "raDeg": 142.38051413107473,
+     "decDeg": 14.750000243742335,
      "abbr": "Leo"
     },
     {
      "lonDeg": 155,
-     "raDeg": 143.361135933909,
-     "decDeg": 14.434686632500298,
+     "raDeg": 143.36113590473303,
+     "decDeg": 14.4346866419555,
      "abbr": "Leo"
     },
     {
      "lonDeg": 156,
-     "raDeg": 144.33896579931059,
-     "decDeg": 14.115332989920828,
+     "raDeg": 144.33896577021733,
+     "decDeg": 14.115332999494855,
      "abbr": "Leo"
     },
     {
      "lonDeg": 157,
-     "raDeg": 145.31404166917815,
-     "decDeg": 13.792043628947251,
+     "raDeg": 145.3140416401663,
+     "decDeg": 13.792043638637002,
      "abbr": "Leo"
     },
     {
      "lonDeg": 158,
-     "raDeg": 146.28640427761832,
-     "decDeg": 13.464923067038727,
+     "raDeg": 146.28640424868672,
+     "decDeg": 13.464923076841078,
      "abbr": "Leo"
     },
     {
      "lonDeg": 159,
-     "raDeg": 147.2560970871711,
-     "decDeg": 13.134075977595687,
+     "raDeg": 147.25609705831835,
+     "decDeg": 13.134075987507517,
      "abbr": "Leo"
     },
     {
      "lonDeg": 160,
-     "raDeg": 148.22316619568403,
-     "decDeg": 12.799607153330538,
+     "raDeg": 148.22316616690875,
+     "decDeg": 12.79960716334872,
      "abbr": "Leo"
     },
     {
      "lonDeg": 161,
-     "raDeg": 149.1876602433225,
-     "decDeg": 12.461621472210693,
+     "raDeg": 149.18766021462318,
+     "decDeg": 12.461621482332108,
      "abbr": "Leo"
     },
     {
      "lonDeg": 162,
-     "raDeg": 150.14963031992033,
-     "decDeg": 12.120223865929587,
+     "raDeg": 150.14963029129547,
+     "decDeg": 12.120223876151105,
      "abbr": "Leo"
     },
     {
      "lonDeg": 163,
-     "raDeg": 151.1091298728614,
-     "decDeg": 11.775519290855613,
+     "raDeg": 151.10912984430928,
+     "decDeg": 11.77551930117411,
      "abbr": "Leo"
     },
     {
      "lonDeg": 164,
-     "raDeg": 152.06621461566078,
-     "decDeg": 11.427612701405192,
+     "raDeg": 152.06621458717973,
+     "decDeg": 11.427612711817536,
      "abbr": "Leo"
     },
     {
      "lonDeg": 165,
-     "raDeg": 153.0209424374002,
-     "decDeg": 11.076609025781389,
+     "raDeg": 153.02094240898862,
+     "decDeg": 11.07660903628446,
      "abbr": "Leo"
     },
     {
      "lonDeg": 166,
-     "raDeg": 153.97337331315407,
-     "decDeg": 10.722613144016686,
+     "raDeg": 153.97337328481,
+     "decDeg": 10.722613154607359,
      "abbr": "Leo"
     },
     {
      "lonDeg": 167,
-     "raDeg": 154.92356921552323,
-     "decDeg": 10.365729868254892,
+     "raDeg": 154.92356918724477,
+     "decDeg": 10.365729878930047,
      "abbr": "Leo"
     },
     {
      "lonDeg": 168,
-     "raDeg": 155.87159402738416,
-     "decDeg": 10.006063925204565,
+     "raDeg": 155.87159399916936,
+     "decDeg": 10.006063935961075,
      "abbr": "Leo"
     },
     {
      "lonDeg": 169,
-     "raDeg": 156.81751345593784,
-     "decDeg": 9.643719940694265,
+     "raDeg": 156.81751342778477,
+     "decDeg": 9.64371995152902,
      "abbr": "Leo"
     },
     {
      "lonDeg": 170,
-     "raDeg": 157.76139494813515,
-     "decDeg": 9.278802426257498,
+     "raDeg": 157.76139492004177,
+     "decDeg": 9.278802437167384,
      "abbr": "Leo"
     },
     {
      "lonDeg": 171,
-     "raDeg": 158.70330760753438,
-     "decDeg": 8.911415767674063,
+     "raDeg": 158.70330757949864,
+     "decDeg": 8.911415778655973,
      "abbr": "Leo"
     },
     {
      "lonDeg": 172,
-     "raDeg": 159.64332211264048,
-     "decDeg": 8.541664215392698,
+     "raDeg": 159.6433220846602,
+     "decDeg": 8.54166422644353,
      "abbr": "Leo"
     },
     {
      "lonDeg": 173,
-     "raDeg": 160.58151063675473,
-     "decDeg": 8.169651876759284,
+     "raDeg": 160.58151060882778,
+     "decDeg": 8.169651887875938,
      "abbr": "Leo"
     },
     {
      "lonDeg": 174,
-     "raDeg": 161.517946769359,
-     "decDeg": 7.795482709973634,
+     "raDeg": 161.51794674148323,
+     "decDeg": 7.795482721153009,
      "abbr": "Leo"
     },
     {
      "lonDeg": 175,
-     "raDeg": 162.45270543904098,
-     "decDeg": 7.419260519697632,
+     "raDeg": 162.45270541121408,
+     "decDeg": 7.419260530936642,
      "abbr": "Leo"
     },
     {
      "lonDeg": 176,
-     "raDeg": 163.38586283795962,
-     "decDeg": 7.0410889542369475,
+     "raDeg": 163.38586281017922,
+     "decDeg": 7.0410889655325075,
      "abbr": "Leo"
     },
     {
      "lonDeg": 177,
-     "raDeg": 164.31749634783807,
-     "decDeg": 6.6610715042182065,
+     "raDeg": 164.317496320102,
+     "decDeg": 6.661071515567234,
      "abbr": "Leo"
     },
     {
      "lonDeg": 178,
-     "raDeg": 165.24768446746305,
-     "decDeg": 6.2793115026838136,
+     "raDeg": 165.24768443976882,
+     "decDeg": 6.279311514083232,
      "abbr": "Leo"
     },
     {
      "lonDeg": 179,
-     "raDeg": 166.17650674165884,
-     "decDeg": 5.895912126526209,
+     "raDeg": 166.17650671400406,
+     "decDeg": 5.895912137972946,
      "abbr": "Leo"
     },
     {
      "lonDeg": 180,
-     "raDeg": 167.10404369169737,
-     "decDeg": 5.510976399184047,
+     "raDeg": 167.10404366407977,
+     "decDeg": 5.510976410675036,
      "abbr": "Leo"
     },
     {
      "lonDeg": 181,
-     "raDeg": 168.03037674709776,
-     "decDeg": 5.12460719452256,
+     "raDeg": 168.03037671951472,
+     "decDeg": 5.124607206054738,
      "abbr": "Leo"
     },
     {
      "lonDeg": 182,
-     "raDeg": 168.95558817875963,
-     "decDeg": 4.736907241821257,
+     "raDeg": 168.95558815120876,
+     "decDeg": 4.736907253391566,
      "abbr": "Leo"
     },
     {
      "lonDeg": 183,
-     "raDeg": 169.87976103337246,
-     "decDeg": 4.3479791317919965,
+     "raDeg": 169.87976100585138,
+     "decDeg": 4.347979143397379,
      "abbr": "Leo"
     },
     {
      "lonDeg": 184,
-     "raDeg": 170.80297906903115,
-     "decDeg": 3.957925323551422,
+     "raDeg": 170.80297904153724,
+     "decDeg": 3.957925335188829,
      "abbr": "Leo"
     },
     {
      "lonDeg": 185,
-     "raDeg": 171.725326691987,
-     "decDeg": 3.5668481524719704,
+     "raDeg": 171.72532666451775,
+     "decDeg": 3.566848164138356,
      "abbr": "Leo"
     },
     {
      "lonDeg": 186,
-     "raDeg": 172.64688889445688,
-     "decDeg": 3.1748498388361006,
+     "raDeg": 172.6468888670098,
+     "decDeg": 3.17484985052842,
      "abbr": "Leo"
     },
     {
      "lonDeg": 187,
-     "raDeg": 173.5677511934084,
-     "decDeg": 2.7820324972193,
+     "raDeg": 173.567751165981,
+     "decDeg": 2.782032508934511,
      "abbr": "Leo"
     },
     {
      "lonDeg": 188,
-     "raDeg": 174.4879995702354,
-     "decDeg": 2.3884981465273603,
+     "raDeg": 174.4879995428248,
+     "decDeg": 2.3884981582624247,
      "abbr": "Vir"
     },
     {
      "lonDeg": 189,
-     "raDeg": 175.4077204112325,
-     "decDeg": 1.994348720614509,
+     "raDeg": 175.40772038383648,
+     "decDeg": 1.9943487323663918,
      "abbr": "Vir"
     },
     {
      "lonDeg": 190,
-     "raDeg": 176.32700044878038,
-     "decDeg": 1.5996860794088217,
+     "raDeg": 176.32700042139618,
+     "decDeg": 1.5996860911744875,
      "abbr": "Vir"
     },
     {
      "lonDeg": 191,
-     "raDeg": 177.2459267031404,
-     "decDeg": 1.204612020472371,
+     "raDeg": 177.24592667576553,
+     "decDeg": 1.2046120322487897,
      "abbr": "Vir"
     },
     {
      "lonDeg": 192,
-     "raDeg": 178.1645864247664,
-     "decDeg": 0.8092282909232991,
+     "raDeg": 178.16458639739812,
+     "decDeg": 0.8092283027074371,
      "abbr": "Vir"
     },
     {
      "lonDeg": 193,
-     "raDeg": 179.08306703702942,
-     "decDeg": 0.4136365996479925,
+     "raDeg": 179.08306700966511,
+     "decDeg": 0.4136366114368211,
      "abbr": "Vir"
     },
     {
      "lonDeg": 194,
-     "raDeg": 180.00145607925768,
-     "decDeg": 0.017938629731114004,
+     "raDeg": 180.00145605189482,
+     "decDeg": 0.01793864152160491,
      "abbr": "Vir"
     },
     {
      "lonDeg": 195,
-     "raDeg": 180.9198411499873,
-     "decDeg": -0.3777639489679507,
+     "raDeg": 180.91984112262327,
+     "decDeg": -0.3777639371788285,
      "abbr": "Vir"
     },
     {
      "lonDeg": 196,
-     "raDeg": 181.838309850321,
-     "decDeg": -0.7733694671639024,
+     "raDeg": 181.83830982295314,
+     "decDeg": -0.7733694553791768,
      "abbr": "Vir"
     },
     {
      "lonDeg": 197,
-     "raDeg": 182.75694972729193,
-     "decDeg": -1.1687762434911992,
+     "raDeg": 182.7569496999177,
+     "decDeg": -1.168776231713901,
      "abbr": "Vir"
     },
     {
      "lonDeg": 198,
-     "raDeg": 183.6758482171286,
-     "decDeg": -1.5638825719178353,
+     "raDeg": 183.67584818974532,
+     "decDeg": -1.5638825601509951,
      "abbr": "Vir"
     },
     {
      "lonDeg": 199,
-     "raDeg": 184.59509258831744,
-     "decDeg": -1.9585867092990974,
+     "raDeg": 184.5950925609226,
+     "decDeg": -1.958586697545747,
      "abbr": "Vir"
     },
     {
      "lonDeg": 200,
-     "raDeg": 185.51476988436133,
-     "decDeg": -2.3527868631426663,
+     "raDeg": 185.5147698569523,
+     "decDeg": -2.3527868514058405,
      "abbr": "Vir"
     },
     {
      "lonDeg": 201,
-     "raDeg": 186.4349668661319,
-     "decDeg": -2.746381179657287,
+     "raDeg": 186.43496683870612,
+     "decDeg": -2.74638116794002,
      "abbr": "Vir"
     },
     {
      "lonDeg": 202,
-     "raDeg": 187.3557699537163,
-     "decDeg": -3.1392677321568048,
+     "raDeg": 187.35576992627117,
+     "decDeg": -3.139267720462136,
      "abbr": "Vir"
     },
     {
      "lonDeg": 203,
-     "raDeg": 188.2772651676604,
-     "decDeg": -3.5313445098923495,
+     "raDeg": 188.2772651401934,
+     "decDeg": -3.5313444982233197,
      "abbr": "Vir"
     },
     {
      "lonDeg": 204,
-     "raDeg": 189.1995380695126,
-     "decDeg": -3.922509407385234,
+     "raDeg": 189.19953804202115,
+     "decDeg": -3.9225093957448864,
      "abbr": "Vir"
     },
     {
      "lonDeg": 205,
-     "raDeg": 190.12267370157517,
-     "decDeg": -4.312660214333883,
+     "raDeg": 190.12267367405673,
+     "decDeg": -4.312660202725267,
      "abbr": "Vir"
     },
     {
      "lonDeg": 206,
-     "raDeg": 191.0467565257738,
-     "decDeg": -4.701694606168604,
+     "raDeg": 191.04675649822588,
+     "decDeg": -4.701694594594767,
      "abbr": "Vir"
     },
     {
      "lonDeg": 207,
-     "raDeg": 191.97187036155836,
-     "decDeg": -5.089510135328059,
+     "raDeg": 191.97187033397853,
+     "decDeg": -5.0895101237920555,
      "abbr": "Vir"
     },
     {
      "lonDeg": 208,
-     "raDeg": 192.89809832275367,
-     "decDeg": -5.476004223332448,
+     "raDeg": 192.8980982951394,
+     "decDeg": -5.4760042118373375,
      "abbr": "Vir"
     },
     {
      "lonDeg": 209,
-     "raDeg": 193.82552275328084,
-     "decDeg": -5.861074153728272,
+     "raDeg": 193.8255227256297,
+     "decDeg": -5.861074142277116,
      "abbr": "Vir"
     },
     {
      "lonDeg": 210,
-     "raDeg": 194.75422516167845,
-     "decDeg": -6.244617065980589,
+     "raDeg": 194.75422513398803,
+     "decDeg": -6.244617054576456,
      "abbr": "Vir"
     },
     {
      "lonDeg": 211,
-     "raDeg": 195.68428615435457,
-     "decDeg": -6.626529950388745,
+     "raDeg": 195.68428612662248,
+     "decDeg": -6.626529939034707,
      "abbr": "Vir"
     },
     {
      "lonDeg": 212,
-     "raDeg": 196.6157853675095,
-     "decDeg": -7.006709644102458,
+     "raDeg": 196.61578533973338,
+     "decDeg": -7.0067096328015905,
      "abbr": "Vir"
     },
     {
      "lonDeg": 213,
-     "raDeg": 197.54880139767374,
-     "decDeg": -7.385052828315089,
+     "raDeg": 197.54880136985125,
+     "decDeg": -7.385052817070475,
      "abbr": "Vir"
     },
     {
      "lonDeg": 214,
-     "raDeg": 198.48341173081408,
-     "decDeg": -7.761456026711721,
+     "raDeg": 198.483411702943,
+     "decDeg": -7.761456015526439,
      "abbr": "Vir"
     },
     {
      "lonDeg": 215,
-     "raDeg": 199.41969266996796,
-     "decDeg": -8.135815605249775,
+     "raDeg": 199.41969264204596,
+     "decDeg": -8.135815594126923,
      "abbr": "Vir"
     },
     {
      "lonDeg": 216,
-     "raDeg": 200.3577192613739,
-     "decDeg": -8.50802777335,
+     "raDeg": 200.3577192333988,
+     "decDeg": -8.508027762292665,
      "abbr": "Vir"
     },
     {
      "lonDeg": 217,
-     "raDeg": 201.2975652190763,
-     "decDeg": -8.877988586576032,
+     "raDeg": 201.2975651910459,
+     "decDeg": -8.877988575587318,
      "abbr": "Vir"
     },
     {
      "lonDeg": 218,
-     "raDeg": 202.23930284799061,
-     "decDeg": -9.245593950880338,
+     "raDeg": 202.23930281990278,
+     "decDeg": -9.245593939963346,
      "abbr": "Vir"
     },
     {
      "lonDeg": 219,
-     "raDeg": 203.18300296542668,
-     "decDeg": -9.610739628494528,
+     "raDeg": 203.18300293727933,
+     "decDeg": -9.610739617652373,
      "abbr": "Vir"
     },
     {
      "lonDeg": 220,
-     "raDeg": 204.1287348210775,
-     "decDeg": -9.97332124554124,
+     "raDeg": 204.1287347928686,
+     "decDeg": -9.97332123477703,
      "abbr": "Vir"
     },
     {
      "lonDeg": 221,
-     "raDeg": 205.07656601549357,
-     "decDeg": -10.333234301444678,
+     "raDeg": 205.07656598722113,
+     "decDeg": -10.333234290761526,
      "abbr": "Vir"
     },
     {
      "lonDeg": 222,
-     "raDeg": 206.02656241707382,
-     "decDeg": -10.690374180215576,
+     "raDeg": 206.02656238873593,
+     "decDeg": -10.690374169616607,
      "abbr": "Vir"
     },
     {
      "lonDeg": 223,
-     "raDeg": 206.9787880776178,
-     "decDeg": -11.044636163685803,
+     "raDeg": 206.97878804921254,
+     "decDeg": -11.044636153174128,
      "abbr": "Vir"
     },
     {
      "lonDeg": 224,
-     "raDeg": 207.93330514649733,
-     "decDeg": -11.395915446766166,
+     "raDeg": 207.9333051180229,
+     "decDeg": -11.395915436344914,
      "abbr": "Vir"
     },
     {
      "lonDeg": 225,
-     "raDeg": 208.89017378351912,
-     "decDeg": -11.744107154799421,
+     "raDeg": 208.89017375497374,
+     "decDeg": -11.744107144471721,
      "abbr": "Vir"
     },
     {
      "lonDeg": 226,
-     "raDeg": 209.84945207056592,
-     "decDeg": -12.089106363078757,
+     "raDeg": 209.8494520419479,
+     "decDeg": -12.08910635284773,
      "abbr": "Vir"
     },
     {
      "lonDeg": 227,
-     "raDeg": 210.81119592211738,
-     "decDeg": -12.43080811859924,
+     "raDeg": 210.81119589342512,
+     "decDeg": -12.43080810846802,
      "abbr": "Vir"
     },
     {
      "lonDeg": 228,
-     "raDeg": 211.7754589947703,
-     "decDeg": -12.769107464107709,
+     "raDeg": 211.7754589660022,
+     "decDeg": -12.769107454079418,
      "abbr": "Vir"
     },
     {
      "lonDeg": 229,
-     "raDeg": 212.74229259589114,
-     "decDeg": -13.103899464512795,
+     "raDeg": 212.7422925670457,
+     "decDeg": -13.103899454590557,
      "abbr": "Vir"
     },
     {
      "lonDeg": 230,
-     "raDeg": 213.71174559155412,
-     "decDeg": -13.43507923571388,
+     "raDeg": 213.71174556262994,
+     "decDeg": -13.435079225900827,
      "abbr": "Vir"
     },
     {
      "lonDeg": 231,
-     "raDeg": 214.6838643139328,
-     "decDeg": -13.762541975903355,
+     "raDeg": 214.68386428492855,
+     "decDeg": -13.762541966202603,
      "abbr": "Vir"
     },
     {
      "lonDeg": 232,
-     "raDeg": 215.65869246833265,
-     "decDeg": -14.086182999392408,
+     "raDeg": 215.658692439247,
+     "decDeg": -14.08618298980708,
      "abbr": "Lib"
     },
     {
      "lonDeg": 233,
-     "raDeg": 216.63627104006875,
-     "decDeg": -14.405897773005442,
+     "raDeg": 216.6362710109006,
+     "decDeg": -14.405897763538645,
      "abbr": "Lib"
     },
     {
      "lonDeg": 234,
-     "raDeg": 217.6166382014134,
-     "decDeg": -14.721581955083074,
+     "raDeg": 217.6166381721616,
+     "decDeg": -14.721581945737912,
      "abbr": "Lib"
     },
     {
      "lonDeg": 235,
-     "raDeg": 218.59982921885322,
-     "decDeg": -15.033131437127176,
+     "raDeg": 218.59982918951678,
+     "decDeg": -15.033131427906754,
      "abbr": "Lib"
     },
     {
      "lonDeg": 236,
-     "raDeg": 219.58587636091747,
-     "decDeg": -15.340442388115516,
+     "raDeg": 219.5858763314955,
+     "decDeg": -15.340442379022916,
      "abbr": "Lib"
     },
     {
      "lonDeg": 237,
-     "raDeg": 220.57480880685503,
-     "decDeg": -15.6434113015058,
+     "raDeg": 220.5748087773467,
+     "decDeg": -15.643411292544098,
      "abbr": "Lib"
     },
     {
      "lonDeg": 238,
-     "raDeg": 221.5666525564568,
-     "decDeg": -15.941935044942108,
+     "raDeg": 221.56665252686136,
+     "decDeg": -15.94193503611438,
      "abbr": "Lib"
     },
     {
      "lonDeg": 239,
-     "raDeg": 222.56143034133746,
-     "decDeg": -16.2359109126675,
+     "raDeg": 222.5614303116543,
+     "decDeg": -16.235910903976794,
      "abbr": "Lib"
     },
     {
      "lonDeg": 240,
-     "raDeg": 223.5591615380078,
-     "decDeg": -16.525236680638628,
+     "raDeg": 223.55916150823637,
+     "decDeg": -16.52523667208798,
      "abbr": "Lib"
     },
     {
      "lonDeg": 241,
-     "raDeg": 224.55986208308533,
-     "decDeg": -16.80981066432842,
+     "raDeg": 224.55986205322523,
+     "decDeg": -16.809810655920856,
      "abbr": "Lib"
     },
     {
      "lonDeg": 242,
-     "raDeg": 225.56354439100625,
-     "decDeg": -17.089531779192967,
+     "raDeg": 225.56354436105715,
+     "decDeg": -17.089531770931487,
      "abbr": "Lib"
     },
     {
      "lonDeg": 243,
-     "raDeg": 226.5702172746171,
-     "decDeg": -17.364299603768682,
+     "raDeg": 226.57021724457883,
+     "decDeg": -17.36429959565627,
      "abbr": "Lib"
     },
     {
      "lonDeg": 244,
-     "raDeg": 227.57988586903653,
-     "decDeg": -17.634014445354246,
+     "raDeg": 227.57988583890898,
+     "decDeg": -17.63401443739386,
      "abbr": "Lib"
     },
     {
      "lonDeg": 245,
-     "raDeg": 228.59255155919053,
-     "decDeg": -17.89857740822098,
+     "raDeg": 228.5925515289737,
+     "decDeg": -17.89857740041555,
      "abbr": "Lib"
     },
     {
      "lonDeg": 246,
-     "raDeg": 229.60821191143415,
-     "decDeg": -18.15789046428299,
+     "raDeg": 229.60821188112814,
+     "decDeg": -18.157890456635425,
      "abbr": "Lib"
     },
     {
      "lonDeg": 247,
-     "raDeg": 230.62686060968227,
-     "decDeg": -18.411856526146465,
+     "raDeg": 230.62686057928732,
+     "decDeg": -18.411856518659647,
      "abbr": "Lib"
     },
     {
      "lonDeg": 248,
-     "raDeg": 231.64848739647658,
-     "decDeg": -18.66037952244439,
+     "raDeg": 231.64848736599313,
+     "decDeg": -18.660379515121164,
      "abbr": "Lib"
     },
     {
      "lonDeg": 249,
-     "raDeg": 232.67307801942184,
-     "decDeg": -18.90336447535042,
+     "raDeg": 232.67307798885034,
+     "decDeg": -18.9033644681936,
      "abbr": "Lib"
     },
     {
      "lonDeg": 250,
-     "raDeg": 233.70061418342578,
-     "decDeg": -19.140717580152145,
+     "raDeg": 233.7006141527668,
+     "decDeg": -19.1407175731645,
      "abbr": "Lib"
     },
     {
      "lonDeg": 251,
-     "raDeg": 234.73107350917564,
-     "decDeg": -19.372346286750663,
+     "raDeg": 234.73107347842998,
+     "decDeg": -19.372346279934945,
      "abbr": "Lib"
     },
     {
      "lonDeg": 252,
-     "raDeg": 235.76442949828282,
-     "decDeg": -19.598159382940008,
+     "raDeg": 235.76442946745127,
+     "decDeg": -19.598159376298902,
      "abbr": "Lib"
     },
     {
      "lonDeg": 253,
-     "raDeg": 236.80065150551735,
-     "decDeg": -19.81806707930621,
+     "raDeg": 236.8006514746009,
+     "decDeg": -19.818067072842375,
      "abbr": "Lib"
     },
     {
      "lonDeg": 254,
-     "raDeg": 237.83970471854832,
-     "decDeg": -20.03198109557269,
+     "raDeg": 237.83970468754805,
+     "decDeg": -20.03198108928873,
      "abbr": "Lib"
     },
     {
      "lonDeg": 255,
-     "raDeg": 238.88155014559007,
-     "decDeg": -20.239814748205053,
+     "raDeg": 238.8815501145072,
+     "decDeg": -20.239814742103533,
      "abbr": "Lib"
     },
     {
      "lonDeg": 256,
-     "raDeg": 239.92614461134139,
-     "decDeg": -20.441483039075987,
+     "raDeg": 239.92614458017732,
+     "decDeg": -20.441483033159404,
      "abbr": "Sco"
     },
     {
      "lonDeg": 257,
-     "raDeg": 240.9734407615822,
-     "decDeg": -20.636902744977483,
+     "raDeg": 240.97344073033838,
+     "decDeg": -20.6369027392483,
      "abbr": "Sco"
     },
     {
      "lonDeg": 258,
-     "raDeg": 242.0233870767721,
-     "decDeg": -20.825992507756563,
+     "raDeg": 242.02338704545014,
+     "decDeg": -20.825992502217165,
      "abbr": "Sco"
     },
     {
      "lonDeg": 259,
-     "raDeg": 243.07592789496778,
-     "decDeg": -21.008672924838365,
+     "raDeg": 243.07592786356935,
+     "decDeg": -21.008672919491094,
      "abbr": "Sco"
     },
     {
      "lonDeg": 260,
-     "raDeg": 244.13100344434574,
-     "decDeg": -21.18486663989022,
+     "raDeg": 244.13100341287276,
+     "decDeg": -21.18486663473735,
      "abbr": "Sco"
     },
     {
      "lonDeg": 261,
-     "raDeg": 245.1885498855862,
-     "decDeg": -21.35449843337025,
+     "raDeg": 245.18854985404056,
+     "decDeg": -21.35449842841398,
      "abbr": "Sco"
     },
     {
      "lonDeg": 262,
-     "raDeg": 246.24849936433432,
-     "decDeg": -21.517495312694965,
+     "raDeg": 246.24849933271815,
+     "decDeg": -21.517495307937452,
      "abbr": "Oph"
     },
     {
      "lonDeg": 263,
-     "raDeg": 247.31078007391812,
-     "decDeg": -21.673786601752862,
+     "raDeg": 247.31078004223357,
+     "decDeg": -21.673786597196173,
      "abbr": "Oph"
     },
     {
      "lonDeg": 264,
-     "raDeg": 248.37531632845815,
-     "decDeg": -21.82330402948372,
+     "raDeg": 248.37531629670758,
+     "decDeg": -21.823304025129843,
      "abbr": "Oph"
     },
     {
      "lonDeg": 265,
-     "raDeg": 249.44202864646013,
-     "decDeg": -21.965981817238493,
+     "raDeg": 249.44202861464592,
+     "decDeg": -21.965981813089357,
      "abbr": "Oph"
     },
     {
      "lonDeg": 266,
-     "raDeg": 250.51083384493114,
-     "decDeg": -22.10175676463026,
+     "raDeg": 250.51083381305588,
+     "decDeg": -22.1017567606877,
      "abbr": "Oph"
     },
     {
      "lonDeg": 267,
-     "raDeg": 251.5816451440136,
-     "decDeg": -22.23056833358424,
+     "raDeg": 251.58164511207985,
+     "decDeg": -22.23056832985003,
      "abbr": "Oph"
     },
     {
      "lonDeg": 268,
-     "raDeg": 252.65437228207497,
-     "decDeg": -22.352358730294018,
+     "raDeg": 252.65437225008554,
+     "decDeg": -22.352358726769832,
      "abbr": "Oph"
     },
     {
      "lonDeg": 269,
-     "raDeg": 253.72892164114108,
-     "decDeg": -22.467072984791415,
+     "raDeg": 253.72892160909876,
+     "decDeg": -22.467072981478854,
      "abbr": "Oph"
     },
     {
      "lonDeg": 270,
-     "raDeg": 254.80519638250342,
-     "decDeg": -22.57465902784024,
+     "raDeg": 254.80519635041117,
+     "decDeg": -22.57465902474081,
      "abbr": "Oph"
     },
     {
      "lonDeg": 271,
-     "raDeg": 255.88309659227656,
-     "decDeg": -22.675067764867606,
+     "raDeg": 255.88309656013735,
+     "decDeg": -22.67506776198273,
      "abbr": "Oph"
     },
     {
      "lonDeg": 272,
-     "raDeg": 256.9625194366255,
-     "decDeg": -22.768253146652786,
+     "raDeg": 256.9625194044425,
+     "decDeg": -22.768253143983785,
      "abbr": "Oph"
     },
     {
      "lonDeg": 273,
-     "raDeg": 258.0433593263267,
-     "decDeg": -22.8541722365007,
+     "raDeg": 258.04335929410314,
+     "decDeg": -22.854172234048796,
      "abbr": "Oph"
     },
     {
      "lonDeg": 274,
-     "raDeg": 259.1255080902731,
-     "decDeg": -22.932785273636913,
+     "raDeg": 259.1255080580122,
+     "decDeg": -22.932785271403255,
      "abbr": "Oph"
     },
     {
      "lonDeg": 275,
-     "raDeg": 260.2088551574764,
-     "decDeg": -23.00405573257163,
+     "raDeg": 260.2088551251814,
+     "decDeg": -23.00405573055726,
      "abbr": "Oph"
     },
     {
      "lonDeg": 276,
-     "raDeg": 261.29328774707153,
-     "decDeg": -23.067950378193217,
+     "raDeg": 261.2932877147458,
+     "decDeg": -23.067950376399065,
      "abbr": "Oph"
     },
     {
      "lonDeg": 277,
-     "raDeg": 262.3786910657754,
-     "decDeg": -23.12443931636614,
+     "raDeg": 262.37869103342257,
+     "decDeg": -23.124439314793054,
      "abbr": "Oph"
     },
     {
      "lonDeg": 278,
-     "raDeg": 263.46494851220626,
-     "decDeg": -23.17349603982425,
+     "raDeg": 263.46494847982973,
+     "decDeg": -23.17349603847297,
      "abbr": "Oph"
     },
     {
      "lonDeg": 279,
-     "raDeg": 264.5519418874251,
-     "decDeg": -23.21509746916779,
+     "raDeg": 264.5519418550283,
+     "decDeg": -23.21509746803895,
      "abbr": "Oph"
     },
     {
      "lonDeg": 280,
-     "raDeg": 265.6395516110199,
-     "decDeg": -23.249223988791446,
+     "raDeg": 265.6395515786066,
+     "decDeg": -23.249223987885586,
      "abbr": "Oph"
     },
     {
      "lonDeg": 281,
-     "raDeg": 266.7276569420188,
-     "decDeg": -23.2758594775909,
+     "raDeg": 266.72765690959255,
+     "decDeg": -23.275859476908444,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 282,
-     "raDeg": 267.81613620388265,
-     "decDeg": -23.294991334316624,
+     "raDeg": 267.81613617144706,
+     "decDeg": -23.29499133385788,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 283,
-     "raDeg": 268.9048670128042,
-     "decDeg": -23.306610497465975,
+     "raDeg": 268.90486698036295,
+     "decDeg": -23.306610497231183,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 284,
-     "raDeg": 269.9937265085158,
-     "decDeg": -23.310711459627736,
+     "raDeg": 269.9937264760725,
+     "decDeg": -23.31071145961699,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 285,
-     "raDeg": 271.08259158679175,
-     "decDeg": -23.307292276216746,
+     "raDeg": 271.0825915543501,
+     "decDeg": -23.307292276430065,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 286,
-     "raDeg": 272.17133913282,
-     "decDeg": -23.296354568561124,
+     "raDeg": 272.17133910038376,
+     "decDeg": -23.296354568998392,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 287,
-     "raDeg": 273.2598462546115,
-     "decDeg": -23.27790352132812,
+     "raDeg": 273.25984622218425,
+     "decDeg": -23.27790352198915,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 288,
-     "raDeg": 274.3479905156157,
-     "decDeg": -23.251947874300324,
+     "raDeg": 274.3479904832011,
+     "decDeg": -23.251947875184786,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 289,
-     "raDeg": 275.43565016571563,
-     "decDeg": -23.21849990853751,
+     "raDeg": 275.4356501333172,
+     "decDeg": -23.21849990964499,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 290,
-     "raDeg": 276.5227043697872,
-     "decDeg": -23.17757542698435,
+     "raDeg": 276.52270433740864,
+     "decDeg": -23.17757542831432,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 291,
-     "raDeg": 277.6090334330247,
-     "decDeg": -23.129193729607625,
+     "raDeg": 277.6090334006695,
+     "decDeg": -23.12919373115946,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 292,
-     "raDeg": 278.6945190222543,
-     "decDeg": -23.073377583169904,
+     "raDeg": 278.694518989926,
+     "decDeg": -23.07337758494288,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 293,
-     "raDeg": 279.7790443824867,
-     "decDeg": -23.01015318576889,
+     "raDeg": 279.77904435018866,
+     "decDeg": -23.01015318776217,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 294,
-     "raDeg": 280.8624945479891,
-     "decDeg": -22.939550126293184,
+     "raDeg": 280.86249451572485,
+     "decDeg": -22.939550128505857,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 295,
-     "raDeg": 281.94475654719616,
-     "decDeg": -22.86160133896532,
+     "raDeg": 281.9447565149689,
+     "decDeg": -22.861601341396334,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 296,
-     "raDeg": 283.0257196008153,
-     "decDeg": -22.776343053161945,
+     "raDeg": 283.0257195686284,
+     "decDeg": -22.776343055810177,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 297,
-     "raDeg": 284.1052753125308,
-     "decDeg": -22.683814738718837,
+     "raDeg": 284.1052752803874,
+     "decDeg": -22.683814741583056,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 298,
-     "raDeg": 285.18331785175275,
-     "decDeg": -22.584059046944432,
+     "raDeg": 285.183317819656,
+     "decDeg": -22.584059050023335,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 299,
-     "raDeg": 286.2597441279115,
-     "decDeg": -22.477121747580128,
+     "raDeg": 286.25974409586445,
+     "decDeg": -22.4771217508723,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 300,
-     "raDeg": 287.3344539558464,
-     "decDeg": -22.363051661958586,
+     "raDeg": 287.3344539238519,
+     "decDeg": -22.363051665462525,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 301,
-     "raDeg": 288.40735021189425,
-     "decDeg": -22.241900592622507,
+     "raDeg": 288.4073501799552,
+     "decDeg": -22.241900596336635,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 302,
-     "raDeg": 289.4783389803358,
-     "decDeg": -22.113723249675818,
+     "raDeg": 289.47833894845496,
+     "decDeg": -22.113723253598447,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 303,
-     "raDeg": 290.5473296899152,
-     "decDeg": -21.978577174146846,
+     "raDeg": 290.5473296580952,
+     "decDeg": -21.97857717827624,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 304,
-     "raDeg": 291.6142352402034,
-     "decDeg": -21.836522658649102,
+     "raDeg": 291.6142352084468,
+     "decDeg": -21.83652266298341,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 305,
-     "raDeg": 292.67897211763136,
-     "decDeg": -21.687622665629426,
+     "raDeg": 292.6789720859406,
+     "decDeg": -21.68762267016674,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 306,
-     "raDeg": 293.74146050107504,
-     "decDeg": -21.5319427434957,
+     "raDeg": 293.74146046945236,
+     "decDeg": -21.531942748234023,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 307,
-     "raDeg": 294.8016243569266,
-     "decDeg": -21.369550940917115,
+     "raDeg": 294.80162432537423,
+     "decDeg": -21.36955094585438,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 308,
-     "raDeg": 295.8593915236397,
-     "decDeg": -21.200517719589122,
+     "raDeg": 295.85939149215983,
+     "decDeg": -21.200517724723206,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 309,
-     "raDeg": 296.914693785787,
-     "decDeg": -21.02491586575286,
+     "raDeg": 296.9146937543815,
+     "decDeg": -21.024915871081546,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 310,
-     "raDeg": 297.9674669377148,
-     "decDeg": -20.8428204007546,
+     "raDeg": 297.9674669063856,
+     "decDeg": -20.842820406275635,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 311,
-     "raDeg": 299.0176508369281,
-     "decDeg": -20.6543084909261,
+     "raDeg": 299.0176508056769,
+     "decDeg": -20.65430849663715,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 312,
-     "raDeg": 300.06518944737917,
-     "decDeg": -20.45945935705947,
+     "raDeg": 300.0651894162076,
+     "decDeg": -20.459459362958153,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 313,
-     "raDeg": 301.1100308728748,
-     "decDeg": -20.25835418374287,
+     "raDeg": 301.1100308417843,
+     "decDeg": -20.258354189826726,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 314,
-     "raDeg": 302.1521273808527,
-     "decDeg": -20.0510760288143,
+     "raDeg": 302.1521273498446,
+     "decDeg": -20.051076035080836,
      "abbr": "Cap"
     },
     {
      "lonDeg": 315,
-     "raDeg": 303.19143541681257,
-     "decDeg": -19.837709733180912,
+     "raDeg": 303.1914353858882,
+     "decDeg": -19.837709739627567,
      "abbr": "Cap"
     },
     {
      "lonDeg": 316,
-     "raDeg": 304.2279156097155,
-     "decDeg": -19.61834183124072,
+     "raDeg": 304.227915578876,
+     "decDeg": -19.618341837864904,
      "abbr": "Cap"
     },
     {
      "lonDeg": 317,
-     "raDeg": 305.26153276869275,
-     "decDeg": -19.393060462132105,
+     "raDeg": 305.261532737939,
+     "decDeg": -19.393060468931143,
      "abbr": "Cap"
     },
     {
      "lonDeg": 318,
-     "raDeg": 306.29225587142815,
-     "decDeg": -19.161955282024383,
+     "raDeg": 306.292255840761,
+     "decDeg": -19.161955288995603,
      "abbr": "Cap"
     },
     {
      "lonDeg": 319,
-     "raDeg": 307.3200580445994,
-     "decDeg": -18.925117377650363,
+     "raDeg": 307.3200580140197,
+     "decDeg": -18.92511738479103,
      "abbr": "Cap"
     },
     {
      "lonDeg": 320,
-     "raDeg": 308.3449165367762,
-     "decDeg": -18.682639181268787,
+     "raDeg": 308.3449165062845,
+     "decDeg": -18.682639188576115,
      "abbr": "Cap"
     },
     {
      "lonDeg": 321,
-     "raDeg": 309.36681268418977,
-     "decDeg": -18.434614387231285,
+     "raDeg": 309.36681265378655,
+     "decDeg": -18.434614394702482,
      "abbr": "Cap"
     },
     {
      "lonDeg": 322,
-     "raDeg": 310.3857318697967,
-     "decDeg": -18.18113787031518,
+     "raDeg": 310.3857318394824,
+     "decDeg": -18.181137877947396,
      "abbr": "Cap"
     },
     {
      "lonDeg": 323,
-     "raDeg": 311.40166347606635,
-     "decDeg": -17.922305605969925,
+     "raDeg": 311.40166344584117,
+     "decDeg": -17.922305613760283,
      "abbr": "Cap"
     },
     {
      "lonDeg": 324,
-     "raDeg": 312.4146008319254,
-     "decDeg": -17.65821459261131,
+     "raDeg": 312.41460080178945,
+     "decDeg": -17.658214600556903,
      "abbr": "Cap"
     },
     {
      "lonDeg": 325,
-     "raDeg": 313.4245411542939,
-     "decDeg": -17.38896277608461,
+     "raDeg": 313.42454112424724,
+     "decDeg": -17.388962784182517,
      "abbr": "Cap"
     },
     {
      "lonDeg": 326,
-     "raDeg": 314.4314854846456,
-     "decDeg": -17.11464897640409,
+     "raDeg": 314.4314854546882,
+     "decDeg": -17.114648984651346,
      "abbr": "Cap"
     },
     {
      "lonDeg": 327,
-     "raDeg": 315.4354386210209,
-     "decDeg": -16.835372816863636,
+     "raDeg": 315.4354385911525,
+     "decDeg": -16.835372825257263,
      "abbr": "Cap"
     },
     {
      "lonDeg": 328,
-     "raDeg": 316.4364090459158,
-     "decDeg": -16.5512346556003,
+     "raDeg": 316.4364090161361,
+     "decDeg": -16.551234664137294,
      "abbr": "Cap"
     },
     {
      "lonDeg": 329,
-     "raDeg": 317.43440885045976,
-     "decDeg": -16.262335519680615,
+     "raDeg": 317.43440882076834,
+     "decDeg": -16.26233552835796,
      "abbr": "Cap"
     },
     {
      "lonDeg": 330,
-     "raDeg": 318.4294536552873,
-     "decDeg": -15.968777041767135,
+     "raDeg": 318.4294536256837,
+     "decDeg": -15.968777050581792,
      "abbr": "Cap"
     },
     {
      "lonDeg": 331,
-     "raDeg": 319.4215625284956,
-     "decDeg": -15.67066139941142,
+     "raDeg": 319.42156249897914,
+     "decDeg": -15.670661408360344,
      "abbr": "Cap"
     },
     {
      "lonDeg": 332,
-     "raDeg": 320.41075790106635,
-     "decDeg": -15.368091257008777,
+     "raDeg": 320.41075787163635,
+     "decDeg": -15.368091266088898,
      "abbr": "Cap"
     },
     {
      "lonDeg": 333,
-     "raDeg": 321.3970654801177,
-     "decDeg": -15.061169710439128,
+     "raDeg": 321.3970654507733,
+     "decDeg": -15.061169719647362,
      "abbr": "Cap"
     },
     {
      "lonDeg": 334,
-     "raDeg": 322.3805141603343,
-     "decDeg": -14.750000234409073,
+     "raDeg": 322.3805141310747,
+     "decDeg": -14.75000024374234,
      "abbr": "Cap"
     },
     {
      "lonDeg": 335,
-     "raDeg": 323.361135933909,
-     "decDeg": -14.434686632500291,
+     "raDeg": 323.36113590473303,
+     "decDeg": -14.434686641955492,
      "abbr": "Cap"
     },
     {
      "lonDeg": 336,
-     "raDeg": 324.33896579931064,
-     "decDeg": -14.11533298992082,
+     "raDeg": 324.3389657702173,
+     "decDeg": -14.115332999494852,
      "abbr": "Cap"
     },
     {
      "lonDeg": 337,
-     "raDeg": 325.31404166917815,
-     "decDeg": -13.792043628947257,
+     "raDeg": 325.3140416401663,
+     "decDeg": -13.792043638637006,
      "abbr": "Cap"
     },
     {
      "lonDeg": 338,
-     "raDeg": 326.2864042776183,
-     "decDeg": -13.46492306703873,
+     "raDeg": 326.2864042486867,
+     "decDeg": -13.464923076841078,
      "abbr": "Cap"
     },
     {
      "lonDeg": 339,
-     "raDeg": 327.25609708717104,
-     "decDeg": -13.134075977595698,
+     "raDeg": 327.2560970583183,
+     "decDeg": -13.134075987507526,
      "abbr": "Cap"
     },
     {
      "lonDeg": 340,
-     "raDeg": 328.2231661956841,
-     "decDeg": -12.79960715333053,
+     "raDeg": 328.22316616690875,
+     "decDeg": -12.799607163348716,
      "abbr": "Cap"
     },
     {
      "lonDeg": 341,
-     "raDeg": 329.18766024332245,
-     "decDeg": -12.461621472210695,
+     "raDeg": 329.1876602146232,
+     "decDeg": -12.46162148233211,
      "abbr": "Cap"
     },
     {
      "lonDeg": 342,
-     "raDeg": 330.14963031992033,
-     "decDeg": -12.120223865929587,
+     "raDeg": 330.1496302912954,
+     "decDeg": -12.120223876151107,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 343,
-     "raDeg": 331.10912987286133,
-     "decDeg": -11.775519290855627,
+     "raDeg": 331.1091298443092,
+     "decDeg": -11.775519301174125,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 344,
-     "raDeg": 332.0662146156607,
-     "decDeg": -11.427612701405183,
+     "raDeg": 332.06621458717973,
+     "decDeg": -11.427612711817535,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 345,
-     "raDeg": 333.0209424374003,
-     "decDeg": -11.076609025781384,
+     "raDeg": 333.0209424089886,
+     "decDeg": -11.076609036284454,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 346,
-     "raDeg": 333.9733733131541,
-     "decDeg": -10.72261314401669,
+     "raDeg": 333.97337328480995,
+     "decDeg": -10.722613154607362,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 347,
-     "raDeg": 334.92356921552323,
-     "decDeg": -10.365729868254896,
+     "raDeg": 334.92356918724477,
+     "decDeg": -10.365729878930049,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 348,
-     "raDeg": 335.87159402738405,
-     "decDeg": -10.006063925204579,
+     "raDeg": 335.8715939991693,
+     "decDeg": -10.006063935961087,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 349,
-     "raDeg": 336.81751345593784,
-     "decDeg": -9.64371994069426,
+     "raDeg": 336.81751342778483,
+     "decDeg": -9.643719951529015,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 350,
-     "raDeg": 337.7613949481351,
-     "decDeg": -9.2788024262575,
+     "raDeg": 337.76139492004177,
+     "decDeg": -9.278802437167387,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 351,
-     "raDeg": 338.7033076075344,
-     "decDeg": -8.911415767674065,
+     "raDeg": 338.70330757949864,
+     "decDeg": -8.911415778655977,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 352,
-     "raDeg": 339.6433221126404,
-     "decDeg": -8.54166421539271,
+     "raDeg": 339.6433220846602,
+     "decDeg": -8.54166422644354,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 353,
-     "raDeg": 340.58151063675473,
-     "decDeg": -8.169651876759279,
+     "raDeg": 340.58151060882784,
+     "decDeg": -8.16965188787593,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 354,
-     "raDeg": 341.517946769359,
-     "decDeg": -7.795482709973628,
+     "raDeg": 341.51794674148323,
+     "decDeg": -7.795482721153003,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 355,
-     "raDeg": 342.45270543904104,
-     "decDeg": -7.419260519697633,
+     "raDeg": 342.4527054112141,
+     "decDeg": -7.419260530936645,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 356,
-     "raDeg": 343.3858628379596,
-     "decDeg": -7.041088954236949,
+     "raDeg": 343.3858628101792,
+     "decDeg": -7.041088965532509,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 357,
-     "raDeg": 344.317496347838,
-     "decDeg": -6.661071504218218,
+     "raDeg": 344.3174963201019,
+     "decDeg": -6.6610715155672455,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 358,
-     "raDeg": 345.24768446746305,
-     "decDeg": -6.279311502683808,
+     "raDeg": 345.2476844397688,
+     "decDeg": -6.279311514083225,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 359,
-     "raDeg": 346.1765067416588,
-     "decDeg": -5.895912126526212,
+     "raDeg": 346.17650671400406,
+     "decDeg": -5.8959121379729496,
      "abbr": "Aqr"
     }
    ]
@@ -9096,17 +9097,17 @@
   {
    "label": "10000 d172",
    "nominalYear": 10000,
-   "engineYear": 10000.294185111052,
+   "engineYear": 10000.294185130722,
    "frame": {
     "equinox": [
-     -0.39820115680446727,
-     -0.848179058773081,
-     -0.3493252395381625
+     -0.3982011588651236,
+     -0.848179057952415,
+     -0.34932523918180847
     ],
     "pole": [
-     0.006916725215301622,
-     -0.3835852433839026,
-     0.9234795720374156
+     0.006916725215329517,
+     -0.3835852433838763,
+     0.9234795720374264
     ]
    },
    "crossings": [
@@ -9188,2168 +9189,2168 @@
     {
      "abbr": "Sco",
      "name": "Scorpius",
-     "lonDeg": 355.90563011169434
+     "lonDeg": 355.90563106536865
     }
    ],
    "samples": [
     {
      "lonDeg": 0,
-     "raDeg": 244.8509913181249,
-     "decDeg": -20.44604931139459,
+     "raDeg": 244.85099118273837,
+     "decDeg": -20.446049289604243,
      "abbr": "Sco"
     },
     {
      "lonDeg": 1,
-     "raDeg": 245.90397235654655,
-     "decDeg": -20.612152156710494,
+     "raDeg": 245.90397222086574,
+     "decDeg": -20.61215213573821,
      "abbr": "Oph"
     },
     {
      "lonDeg": 2,
-     "raDeg": 246.959207813513,
-     "decDeg": -20.771864937882903,
+     "raDeg": 246.95920767754612,
+     "decDeg": -20.77186491773753,
      "abbr": "Oph"
     },
     {
      "lonDeg": 3,
-     "raDeg": 248.016631731272,
-     "decDeg": -20.925119960597264,
+     "raDeg": 248.0166315950279,
+     "decDeg": -20.925119941287377,
      "abbr": "Oph"
     },
     {
      "lonDeg": 4,
-     "raDeg": 249.07617458792726,
-     "decDeg": -21.07185180905073,
+     "raDeg": 249.07617445141497,
+     "decDeg": -21.071851790584603,
      "abbr": "Oph"
     },
     {
      "lonDeg": 5,
-     "raDeg": 250.13776337360716,
-     "decDeg": -21.21199742544732,
+     "raDeg": 250.13776323683635,
+     "decDeg": -21.21199740783291,
      "abbr": "Oph"
     },
     {
      "lonDeg": 6,
-     "raDeg": 251.2013216759209,
-     "decDeg": -21.34549618813191,
+     "raDeg": 251.20132153890162,
+     "decDeg": -21.345496171376862,
      "abbr": "Oph"
     },
     {
      "lonDeg": 7,
-     "raDeg": 252.26676977469043,
-     "decDeg": -21.472289988107484,
+     "raDeg": 252.26676963743316,
+     "decDeg": -21.472289972219112,
      "abbr": "Oph"
     },
     {
      "lonDeg": 8,
-     "raDeg": 253.33402474590457,
-     "decDeg": -21.592323303679304,
+     "raDeg": 253.33402460842018,
+     "decDeg": -21.59232328866458,
      "abbr": "Oph"
     },
     {
      "lonDeg": 9,
-     "raDeg": 254.40300057479544,
-     "decDeg": -21.705543272970274,
+     "raDeg": 254.4030004370952,
+     "decDeg": -21.705543258835846,
      "abbr": "Oph"
     },
     {
      "lonDeg": 10,
-     "raDeg": 255.47360827789095,
-     "decDeg": -21.811899764053717,
+     "raDeg": 255.4736081399865,
+     "decDeg": -21.811899750805843,
      "abbr": "Oph"
     },
     {
      "lonDeg": 11,
-     "raDeg": 256.5457560338508,
-     "decDeg": -21.911345442453122,
+     "raDeg": 256.54575589575416,
+     "decDeg": -21.911345430097718,
      "abbr": "Oph"
     },
     {
      "lonDeg": 12,
-     "raDeg": 257.61934932284527,
-     "decDeg": -22.003835835763553,
+     "raDeg": 257.6193491845687,
+     "decDeg": -22.003835824306154,
      "abbr": "Oph"
     },
     {
      "lonDeg": 13,
-     "raDeg": 258.69429107418944,
-     "decDeg": -22.089329395155527,
+     "raDeg": 258.69429093574564,
+     "decDeg": -22.08932938460131,
      "abbr": "Oph"
     },
     {
      "lonDeg": 14,
-     "raDeg": 259.7704818218999,
-     "decDeg": -22.167787553530296,
+     "raDeg": 259.7704816833018,
+     "decDeg": -22.167787543884003,
      "abbr": "Oph"
     },
     {
      "lonDeg": 15,
-     "raDeg": 260.84781986779325,
-     "decDeg": -22.23917478010442,
+     "raDeg": 260.84781972905415,
+     "decDeg": -22.239174771370454,
      "abbr": "Oph"
     },
     {
      "lonDeg": 16,
-     "raDeg": 261.9262014517037,
-     "decDeg": -22.30345863121294,
+     "raDeg": 261.92620131283707,
+     "decDeg": -22.303458623395255,
      "abbr": "Oph"
     },
     {
      "lonDeg": 17,
-     "raDeg": 263.0055209283531,
-     "decDeg": -22.36060979713178,
+     "raDeg": 263.00552078937255,
+     "decDeg": -22.36060979023396,
      "abbr": "Oph"
     },
     {
      "lonDeg": 18,
-     "raDeg": 264.08567095036705,
-     "decDeg": -22.410602144734355,
+     "raDeg": 264.08567081128655,
+     "decDeg": -22.41060213875954,
      "abbr": "Oph"
     },
     {
      "lonDeg": 19,
-     "raDeg": 265.16654265689294,
-     "decDeg": -22.453412755811524,
+     "raDeg": 265.1665425177266,
+     "decDeg": -22.453412750762467,
      "abbr": "Oph"
     },
     {
      "lonDeg": 20,
-     "raDeg": 266.24802586724087,
-     "decDeg": -22.48902196090027,
+     "raDeg": 266.248025728003,
+     "decDeg": -22.489021956779297,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 21,
-     "raDeg": 267.33000927893613,
-     "decDeg": -22.51741336848352,
+     "raDeg": 267.33000913964105,
+     "decDeg": -22.517413365292537,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 22,
-     "raDeg": 268.41238066954554,
-     "decDeg": -22.538573889441444,
+     "raDeg": 268.4123805302077,
+     "decDeg": -22.53857388718191,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 23,
-     "raDeg": 269.49502710161323,
-     "decDeg": -22.55249375665343,
+     "raDeg": 269.49502696224727,
+     "decDeg": -22.55249375532639,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 24,
-     "raDeg": 270.57783513002494,
-     "decDeg": -22.559166539669775,
+     "raDeg": 270.5778349906455,
+     "decDeg": -22.559166539275846,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 25,
-     "raDeg": 271.66069101109986,
-     "decDeg": -22.558589154391935,
+     "raDeg": 271.66069087172156,
+     "decDeg": -22.55858915493129,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 26,
-     "raDeg": 272.74348091270167,
-     "decDeg": -22.55076186772115,
+     "raDeg": 272.74348077333923,
+     "decDeg": -22.550761869193547,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 27,
-     "raDeg": 273.82609112465195,
-     "decDeg": -22.535688297156025,
+     "raDeg": 273.8260909853199,
+     "decDeg": -22.53568829956078,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 28,
-     "raDeg": 274.9084082687264,
-     "decDeg": -22.51337540534062,
+     "raDeg": 274.90840812943935,
+     "decDeg": -22.513375408676634,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 29,
-     "raDeg": 275.99031950751925,
-     "decDeg": -22.483833489586104,
+     "raDeg": 275.99031936829164,
+     "decDeg": -22.483833493851822,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 30,
-     "raDeg": 277.07171275146675,
-     "decDeg": -22.447076166409147,
+     "raDeg": 277.07171261231304,
+     "decDeg": -22.44707617160261,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 31,
-     "raDeg": 278.15247686333356,
-     "decDeg": -22.403120351151692,
+     "raDeg": 278.1524767242679,
+     "decDeg": -22.40312035727052,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 32,
-     "raDeg": 279.23250185948126,
-     "decDeg": -22.351986232766144,
+     "raDeg": 279.23250172051775,
+     "decDeg": -22.351986239807523,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 33,
-     "raDeg": 280.31167910726083,
-     "decDeg": -22.293697243869847,
+     "raDeg": 280.3116789684133,
+     "decDeg": -22.293697251830555,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 34,
-     "raDeg": 281.3899015178932,
-     "decDeg": -22.228280026191435,
+     "raDeg": 281.3899013791754,
+     "decDeg": -22.228280035067826,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 35,
-     "raDeg": 282.4670637342333,
-     "decDeg": -22.15576439154938,
+     "raDeg": 282.4670635956587,
+     "decDeg": -22.15576440133743,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 36,
-     "raDeg": 283.543062312843,
-     "decDeg": -22.07618327852018,
+     "raDeg": 283.54306217442473,
+     "decDeg": -22.076183289215447,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 37,
-     "raDeg": 284.61779589983405,
-     "decDeg": -21.989572704969063,
+     "raDeg": 284.617795761585,
+     "decDeg": -21.989572716566716,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 38,
-     "raDeg": 285.69116539998225,
-     "decDeg": -21.89597171663105,
+     "raDeg": 285.6911652619151,
+     "decDeg": -21.895971729125865,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 39,
-     "raDeg": 286.7630741386522,
-     "decDeg": -21.795422331943143,
+     "raDeg": 286.76307400077917,
+     "decDeg": -21.795422345329534,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 40,
-     "raDeg": 287.83342801611616,
-     "decDeg": -21.687969483340684,
+     "raDeg": 287.8334278784492,
+     "decDeg": -21.687969497612674,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 41,
-     "raDeg": 288.9021356538947,
-     "decDeg": -21.573660955241255,
+     "raDeg": 288.90213551644536,
+     "decDeg": -21.573660970392513,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 42,
-     "raDeg": 289.9691085327931,
-     "decDeg": -21.452547318948643,
+     "raDeg": 289.9691083955726,
+     "decDeg": -21.45254733497249,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 43,
-     "raDeg": 291.0342611223531,
-     "decDeg": -21.324681864717174,
+     "raDeg": 291.03426098537227,
+     "decDeg": -21.324681881606566,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 44,
-     "raDeg": 292.09751100148765,
-     "decDeg": -21.190120531222583,
+     "raDeg": 292.09751086475694,
+     "decDeg": -21.19012054897017,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 45,
-     "raDeg": 293.1587789701131,
-     "decDeg": -21.048921832690603,
+     "raDeg": 293.15877883364243,
+     "decDeg": -21.048921851288686,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 46,
-     "raDeg": 294.2179891516398,
-     "decDeg": -20.90114678393726,
+     "raDeg": 294.2179890154387,
+     "decDeg": -20.90114680337782,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 47,
-     "raDeg": 295.2750690862294,
-     "decDeg": -20.74685882357701,
+     "raDeg": 295.27506895030706,
+     "decDeg": -20.746858843851733,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 48,
-     "raDeg": 296.32994981477117,
-     "decDeg": -20.586123735654887,
+     "raDeg": 296.3299496791362,
+     "decDeg": -20.586123756755164,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 49,
-     "raDeg": 297.38256595357416,
-     "decDeg": -20.419009569957982,
+     "raDeg": 297.3825658182347,
+     "decDeg": -20.4190095918749,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 50,
-     "raDeg": 298.43285575981383,
-     "decDeg": -20.245586561259213,
+     "raDeg": 298.4328556247776,
+     "decDeg": -20.245586583983616,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 51,
-     "raDeg": 299.48076118781296,
-     "decDeg": -20.065927047742882,
+     "raDeg": 299.48076105308724,
+     "decDeg": -20.065927071265303,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 52,
-     "raDeg": 300.5262279362739,
-     "decDeg": -19.88010538885658,
+     "raDeg": 300.5262278018654,
+     "decDeg": -19.880105413167335,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 53,
-     "raDeg": 301.56920548661554,
-     "decDeg": -19.68819788282865,
+     "raDeg": 301.5692053525305,
+     "decDeg": -19.688197907917786,
      "abbr": "Sgr"
     },
     {
      "lonDeg": 54,
-     "raDeg": 302.6096471326018,
-     "decDeg": -19.490282684083176,
+     "raDeg": 302.609646998846,
+     "decDeg": -19.49028270994053,
      "abbr": "Cap"
     },
     {
      "lonDeg": 55,
-     "raDeg": 303.64751000147965,
-     "decDeg": -19.286439720777214,
+     "raDeg": 303.6475098680584,
+     "decDeg": -19.286439747392386,
      "abbr": "Cap"
     },
     {
      "lonDeg": 56,
-     "raDeg": 304.68275506687144,
-     "decDeg": -19.07675061267621,
+     "raDeg": 304.6827549337895,
+     "decDeg": -19.076750640038583,
      "abbr": "Cap"
     },
     {
      "lonDeg": 57,
-     "raDeg": 305.71534715369313,
-     "decDeg": -18.86129858957458,
+     "raDeg": 305.71534702095477,
+     "decDeg": -18.861298617673345,
      "abbr": "Cap"
     },
     {
      "lonDeg": 58,
-     "raDeg": 306.7452549353909,
-     "decDeg": -18.640168410458525,
+     "raDeg": 306.7452548029999,
+     "decDeg": -18.640168439282675,
      "abbr": "Cap"
     },
     {
      "lonDeg": 59,
-     "raDeg": 307.77245092380974,
-     "decDeg": -18.413446283597874,
+     "raDeg": 307.7724507917695,
+     "decDeg": -18.41344631313623,
      "abbr": "Cap"
     },
     {
      "lonDeg": 60,
-     "raDeg": 308.7969114520229,
-     "decDeg": -18.181219787742958,
+     "raDeg": 308.79691132033605,
+     "decDeg": -18.181219817984154,
      "abbr": "Cap"
     },
     {
      "lonDeg": 61,
-     "raDeg": 309.818616650465,
-     "decDeg": -17.943577794591487,
+     "raDeg": 309.81861651913397,
+     "decDeg": -17.943577825524002,
      "abbr": "Cap"
     },
     {
      "lonDeg": 62,
-     "raDeg": 310.83755041672464,
-     "decDeg": -17.700610392679117,
+     "raDeg": 310.83755028575115,
+     "decDeg": -17.700610424291288,
      "abbr": "Cap"
     },
     {
      "lonDeg": 63,
-     "raDeg": 311.85370037935763,
-     "decDeg": -17.452408812835667,
+     "raDeg": 311.85370024874317,
+     "decDeg": -17.452408845115684,
      "abbr": "Cap"
     },
     {
      "lonDeg": 64,
-     "raDeg": 312.8670578560914,
-     "decDeg": -17.199065355337744,
+     "raDeg": 312.8670577258367,
+     "decDeg": -17.19906538827364,
      "abbr": "Cap"
     },
     {
      "lonDeg": 65,
-     "raDeg": 313.8776178067906,
-     "decDeg": -16.94067331887646,
+     "raDeg": 313.8776176768962,
+     "decDeg": -16.940673352456184,
      "abbr": "Cap"
     },
     {
      "lonDeg": 66,
-     "raDeg": 314.8853787815601,
-     "decDeg": -16.677326931447958,
+     "raDeg": 314.88537865202596,
+     "decDeg": -16.677326965659326,
      "abbr": "Cap"
     },
     {
      "lonDeg": 67,
-     "raDeg": 315.8903428643544,
-     "decDeg": -16.409121283262536,
+     "raDeg": 315.89034273517996,
+     "decDeg": -16.409121318093238,
      "abbr": "Cap"
     },
     {
      "lonDeg": 68,
-     "raDeg": 316.8925156124652,
-     "decDeg": -16.136152261757182,
+     "raDeg": 316.8925154836496,
+     "decDeg": -16.13615229719484,
      "abbr": "Cap"
     },
     {
      "lonDeg": 69,
-     "raDeg": 317.8919059922504,
-     "decDeg": -15.858516488785535,
+     "raDeg": 317.89190586379215,
+     "decDeg": -15.858516524817666,
      "abbr": "Cap"
     },
     {
      "lonDeg": 70,
-     "raDeg": 318.88852631146136,
-     "decDeg": -15.576311260048135,
+     "raDeg": 318.88852618335875,
+     "decDeg": -15.576311296662174,
      "abbr": "Cap"
     },
     {
      "lonDeg": 71,
-     "raDeg": 319.8823921485194,
-     "decDeg": -15.28963448681591,
+     "raDeg": 319.8823920207702,
+     "decDeg": -15.289634523999215,
      "abbr": "Cap"
     },
     {
      "lonDeg": 72,
-     "raDeg": 320.87352227907945,
-     "decDeg": -14.998584639989575,
+     "raDeg": 320.8735221516811,
+     "decDeg": -14.998584677729447,
      "abbr": "Cap"
     },
     {
      "lonDeg": 73,
-     "raDeg": 321.86193860021075,
-     "decDeg": -14.703260696528176,
+     "raDeg": 321.8619384731602,
+     "decDeg": -14.703260734811831,
      "abbr": "Cap"
     },
     {
      "lonDeg": 74,
-     "raDeg": 322.847666052511,
-     "decDeg": -14.403762088270613,
+     "raDeg": 322.8476659258048,
+     "decDeg": -14.403762127085233,
      "abbr": "Cap"
     },
     {
      "lonDeg": 75,
-     "raDeg": 323.8307325404579,
-     "decDeg": -14.100188653165654,
+     "raDeg": 323.83073241409227,
+     "decDeg": -14.100188692498364,
      "abbr": "Cap"
     },
     {
      "lonDeg": 76,
-     "raDeg": 324.81116885128876,
-     "decDeg": -13.792640588917061,
+     "raDeg": 324.8111687252596,
+     "decDeg": -13.79264062875494,
      "abbr": "Cap"
     },
     {
      "lonDeg": 77,
-     "raDeg": 325.78900857268354,
-     "decDeg": -13.48121840904325,
+     "raDeg": 325.7890084469864,
+     "decDeg": -13.481218449373344,
      "abbr": "Cap"
     },
     {
      "lonDeg": 78,
-     "raDeg": 326.76428800951294,
-     "decDeg": -13.166022901343151,
+     "raDeg": 326.76428788414285,
+     "decDeg": -13.166022942152473,
      "abbr": "Cap"
     },
     {
      "lonDeg": 79,
-     "raDeg": 327.7370460998973,
-     "decDeg": -12.84715508875318,
+     "raDeg": 327.73704597484914,
+     "decDeg": -12.847155130028703,
      "abbr": "Cap"
     },
     {
      "lonDeg": 80,
-     "raDeg": 328.7073243308072,
-     "decDeg": -12.524716192573946,
+     "raDeg": 328.70732420607544,
+     "decDeg": -12.524716234302643,
      "abbr": "Cap"
     },
     {
      "lonDeg": 81,
-     "raDeg": 329.67516665342,
-     "decDeg": -12.198807598039265,
+     "raDeg": 329.6751665289989,
+     "decDeg": -12.198807640208065,
      "abbr": "Cap"
     },
     {
      "lonDeg": 82,
-     "raDeg": 330.6406193984324,
-     "decDeg": -11.869530822194525,
+     "raDeg": 330.6406192743158,
+     "decDeg": -11.869530864790361,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 83,
-     "raDeg": 331.6037311915122,
-     "decDeg": -11.536987484046742,
+     "raDeg": 331.60373106769373,
+     "decDeg": -11.536987527056532,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 84,
-     "raDeg": 332.56455286905765,
-     "decDeg": -11.201279276943652,
+     "raDeg": 332.56455274553053,
+     "decDeg": -11.201279320354294,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 85,
-     "raDeg": 333.52313739441655,
-     "decDeg": -10.862507943135357,
+     "raDeg": 333.52313727117394,
+     "decDeg": -10.86250798693376,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 86,
-     "raDeg": 334.4795397747049,
-     "decDeg": -10.520775250468168,
+     "raDeg": 334.4795396517396,
+     "decDeg": -10.520775294641227,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 87,
-     "raDeg": 335.43381697834576,
-     "decDeg": -10.176182971156873,
+     "raDeg": 335.4338168556502,
+     "decDeg": -10.176183015691489,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 88,
-     "raDeg": 336.3860278534393,
-     "decDeg": -9.828832862578833,
+     "raDeg": 336.38602773100587,
+     "decDeg": -9.828832907461909,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 89,
-     "raDeg": 337.33623304705765,
-     "decDeg": -9.478826650030525,
+     "raDeg": 337.33623292487846,
+     "decDeg": -9.478826695248975,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 90,
-     "raDeg": 338.28449492554705,
-     "decDeg": -9.126266011384851,
+     "raDeg": 338.28449480361394,
+     "decDeg": -9.126266056925584,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 91,
-     "raDeg": 339.2308774959052,
-     "decDeg": -8.771252563585643,
+     "raDeg": 339.23087737420974,
+     "decDeg": -8.771252609435589,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 92,
-     "raDeg": 340.1754463282902,
-     "decDeg": -8.41388785091397,
+     "raDeg": 340.175446206824,
+     "decDeg": -8.413887897060059,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 93,
-     "raDeg": 341.11826847970605,
-     "decDeg": -8.054273334959408,
+     "raDeg": 341.1182683584602,
+     "decDeg": -8.054273381388589,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 94,
-     "raDeg": 342.05941241889565,
-     "decDeg": -7.692510386228302,
+     "raDeg": 342.0594122978614,
+     "decDeg": -7.692510432927534,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 95,
-     "raDeg": 342.99894795246604,
-     "decDeg": -7.328700277320016,
+     "raDeg": 342.9989478316343,
+     "decDeg": -7.328700324276266,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 96,
-     "raDeg": 343.9369461522555,
-     "decDeg": -6.962944177601309,
+     "raDeg": 343.936946031617,
+     "decDeg": -6.962944224801564,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 97,
-     "raDeg": 344.8734792839453,
-     "decDeg": -6.595343149308587,
+     "raDeg": 344.87347916349074,
+     "decDeg": -6.5953431967398455,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 98,
-     "raDeg": 345.8086207369101,
-     "decDeg": -6.225998145007057,
+     "raDeg": 345.80862061662987,
+     "decDeg": -6.225998192656332,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 99,
-     "raDeg": 346.7424449552894,
-     "decDeg": -5.85501000633584,
+     "raDeg": 346.74244483517396,
+     "decDeg": -5.855010054190157,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 100,
-     "raDeg": 347.6750273702584,
-     "decDeg": -5.482479463967588,
+     "raDeg": 347.6750272502979,
+     "decDeg": -5.482479512013991,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 101,
-     "raDeg": 348.60644433346545,
-     "decDeg": -5.108507138711386,
+     "raDeg": 348.60644421365004,
+     "decDeg": -5.1085071869369285,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 102,
-     "raDeg": 349.5367730515991,
-     "decDeg": -4.73319354368758,
+     "raDeg": 349.5367729319188,
+     "decDeg": -4.733193592079331,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 103,
-     "raDeg": 350.4660915220395,
-     "decDeg": -4.356639087503331,
+     "raDeg": 350.46609140248415,
+     "decDeg": -4.356639136048371,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 104,
-     "raDeg": 351.3944784695437,
-     "decDeg": -3.9789440783578756,
+     "raDeg": 351.39447835010316,
+     "decDeg": -3.9789441270433006,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 105,
-     "raDeg": 352.32201328390863,
-     "decDeg": -3.600208729006657,
+     "raDeg": 352.32201316457264,
+     "decDeg": -3.6002087778195744,
      "abbr": "Aqr"
     },
     {
      "lonDeg": 106,
-     "raDeg": 353.248775958551,
-     "decDeg": -3.2205331625137883,
+     "raDeg": 353.24877583930925,
+     "decDeg": -3.2205332114413134,
      "abbr": "Psc"
     },
     {
      "lonDeg": 107,
-     "raDeg": 354.17484702993806,
-     "decDeg": -2.8400174187225056,
+     "raDeg": 354.17484691078016,
+     "decDeg": -2.8400174677517684,
      "abbr": "Psc"
     },
     {
      "lonDeg": 108,
-     "raDeg": 355.10030751779965,
-     "decDeg": -2.4587614613736974,
+     "raDeg": 355.10030739871513,
+     "decDeg": -2.4587615104918377,
      "abbr": "Psc"
     },
     {
      "lonDeg": 109,
-     "raDeg": 356.025238866048,
-     "decDeg": -2.0768651858026805,
+     "raDeg": 356.0252387470264,
+     "decDeg": -2.0768652349968386,
      "abbr": "Psc"
     },
     {
      "lonDeg": 110,
-     "raDeg": 356.949722884329,
-     "decDeg": -1.6944284271448677,
+     "raDeg": 356.94972276535964,
+     "decDeg": -1.6944284764022,
      "abbr": "Psc"
     },
     {
      "lonDeg": 111,
-     "raDeg": 357.8738416901245,
-     "decDeg": -1.311550968981128,
+     "raDeg": 357.87384157119686,
+     "decDeg": -1.311551018288793,
      "abbr": "Psc"
     },
     {
      "lonDeg": 112,
-     "raDeg": 358.79767765132516,
-     "decDeg": -0.9283325523539177,
+     "raDeg": 358.7976775324286,
+     "decDeg": -0.9283326016990784,
      "abbr": "Psc"
     },
     {
      "lonDeg": 113,
-     "raDeg": 359.7213133291884,
-     "decDeg": -0.5448728850854639,
+     "raDeg": 359.7213132103123,
+     "decDeg": -0.5448729344552878,
      "abbr": "Psc"
     },
     {
      "lonDeg": 114,
-     "raDeg": 0.644831421596507,
-     "decDeg": -0.16127165132949361,
+     "raDeg": 0.6448313027302675,
+     "decDeg": -0.16127170071115135,
      "abbr": "Psc"
     },
     {
      "lonDeg": 115,
-     "raDeg": 1.568314706528838,
-     "decDeg": 0.22237147871188764,
+     "raDeg": 1.568314587661746,
+     "decDeg": 0.22237142933122556,
      "abbr": "Psc"
     },
     {
      "lonDeg": 116,
-     "raDeg": 2.4918459856581876,
-     "decDeg": 0.60595683897447,
+     "raDeg": 2.491845866779613,
+     "decDeg": 0.6059567896076319,
      "abbr": "Psc"
     },
     {
      "lonDeg": 117,
-     "raDeg": 3.4155080279854815,
-     "decDeg": 0.9893847576894581,
+     "raDeg": 3.415507909084795,
+     "decDeg": 0.9893847083492756,
      "abbr": "Psc"
     },
     {
      "lonDeg": 118,
-     "raDeg": 4.339383513422604,
-     "decDeg": 1.3725555475806521,
+     "raDeg": 4.3393833944891185,
+     "decDeg": 1.3725554982799586,
      "abbr": "Psc"
     },
     {
      "lonDeg": 119,
-     "raDeg": 5.26355497623581,
-     "decDeg": 1.7553694961692312,
+     "raDeg": 5.263554857258896,
+     "decDeg": 1.7553694469208647,
      "abbr": "Psc"
     },
     {
      "lonDeg": 120,
-     "raDeg": 6.1881047482621625,
-     "decDeg": 2.137726856254704,
+     "raDeg": 6.188104629231304,
+     "decDeg": 2.1377268070715028,
      "abbr": "Psc"
     },
     {
      "lonDeg": 121,
-     "raDeg": 7.113114901811969,
-     "decDeg": 2.5195278366402034,
+     "raDeg": 7.113114782716593,
+     "decDeg": 2.51952778753502,
      "abbr": "Cet"
     },
     {
      "lonDeg": 122,
-     "raDeg": 8.038667192171715,
-     "decDeg": 2.9006725931707864,
+     "raDeg": 8.038667073001307,
+     "decDeg": 2.900672544156473,
      "abbr": "Psc"
     },
     {
      "lonDeg": 123,
-     "raDeg": 8.964842999624636,
-     "decDeg": 3.281061220153534,
+     "raDeg": 8.964842880368735,
+     "decDeg": 3.2810611712429543,
      "abbr": "Psc"
     },
     {
      "lonDeg": 124,
-     "raDeg": 9.891723270906311,
-     "decDeg": 3.660593742228233,
+     "raDeg": 9.891723151554572,
+     "decDeg": 3.6605936934342638,
      "abbr": "Psc"
     },
     {
      "lonDeg": 125,
-     "raDeg": 10.819388460016967,
-     "decDeg": 4.0391701067580925,
+     "raDeg": 10.819388340559044,
+     "decDeg": 4.039170058093616,
      "abbr": "Psc"
     },
     {
      "lonDeg": 126,
-     "raDeg": 11.747918468313742,
-     "decDeg": 4.416690176809705,
+     "raDeg": 11.747918348739404,
+     "decDeg": 4.416690128287619,
      "abbr": "Psc"
     },
     {
      "lonDeg": 127,
-     "raDeg": 12.677392583810843,
-     "decDeg": 4.793053724792316,
+     "raDeg": 12.677392464109914,
+     "decDeg": 4.793053676425525,
      "abbr": "Psc"
     },
     {
      "lonDeg": 128,
-     "raDeg": 13.607889419617152,
-     "decDeg": 5.1681604268261205,
+     "raDeg": 13.607889299779572,
+     "decDeg": 5.168160378627545,
      "abbr": "Psc"
     },
     {
      "lonDeg": 129,
-     "raDeg": 14.539486851448089,
-     "decDeg": 5.541909857910261,
+     "raDeg": 14.539486731463853,
+     "decDeg": 5.541909809892833,
      "abbr": "Psc"
     },
     {
      "lonDeg": 130,
-     "raDeg": 15.47226195414936,
-     "decDeg": 5.914201487960859,
+     "raDeg": 15.472261834008634,
+     "decDeg": 5.9142014401375285,
      "abbr": "Psc"
     },
     {
      "lonDeg": 131,
-     "raDeg": 16.406290937179165,
-     "decDeg": 6.284934678790056,
+     "raDeg": 16.406290816872172,
+     "decDeg": 6.284934631173782,
      "abbr": "Psc"
     },
     {
      "lonDeg": 132,
-     "raDeg": 17.341649078998046,
-     "decDeg": 6.654008682097198,
+     "raDeg": 17.34164895851518,
+     "decDeg": 6.6540086347009595,
      "abbr": "Psc"
     },
     {
      "lonDeg": 133,
-     "raDeg": 18.27841066032306,
-     "decDeg": 7.0213226385431815,
+     "raDeg": 18.27841053965483,
+     "decDeg": 7.021322591379963,
      "abbr": "Psc"
     },
     {
      "lonDeg": 134,
-     "raDeg": 19.21664889620928,
-     "decDeg": 7.386775577979529,
+     "raDeg": 19.216648775346357,
+     "decDeg": 7.386775531062336,
      "abbr": "Psc"
     },
     {
      "lonDeg": 135,
-     "raDeg": 20.156435866928575,
-     "decDeg": 7.750266420903283,
+     "raDeg": 20.1564357458617,
+     "decDeg": 7.750266374245137,
      "abbr": "Psc"
     },
     {
      "lonDeg": 136,
-     "raDeg": 21.09784244762301,
-     "decDeg": 8.111693981209255,
+     "raDeg": 21.097842326343198,
+     "decDeg": 8.111693934823185,
      "abbr": "Psc"
     },
     {
      "lonDeg": 137,
-     "raDeg": 22.040938236719,
-     "decDeg": 8.470956970310391,
+     "raDeg": 22.040938115217273,
+     "decDeg": 8.470956924209439,
      "abbr": "Psc"
     },
     {
      "lonDeg": 138,
-     "raDeg": 22.985791483096193,
-     "decDeg": 8.827954002697346,
+     "raDeg": 22.985791361363965,
+     "decDeg": 8.827953956894573,
      "abbr": "Psc"
     },
     {
      "lonDeg": 139,
-     "raDeg": 23.932469012015247,
-     "decDeg": 9.182583603007288,
+     "raDeg": 23.932468890043936,
+     "decDeg": 9.182583557515759,
      "abbr": "Psc"
     },
     {
      "lonDeg": 140,
-     "raDeg": 24.88103614981685,
-     "decDeg": 9.534744214671736,
+     "raDeg": 24.881036027598157,
+     "decDeg": 9.53474416950453,
      "abbr": "Psc"
     },
     {
      "lonDeg": 141,
-     "raDeg": 25.83155664741747,
-     "decDeg": 9.88433421021235,
+     "raDeg": 25.831556524943323,
+     "decDeg": 9.884334165382548,
      "abbr": "Psc"
     },
     {
      "lonDeg": 142,
-     "raDeg": 26.784092602634587,
-     "decDeg": 10.231251903252325,
+     "raDeg": 26.784092479897083,
+     "decDeg": 10.231251858773021,
      "abbr": "Psc"
     },
     {
      "lonDeg": 143,
-     "raDeg": 27.738704381388857,
-     "decDeg": 10.575395562310204,
+     "raDeg": 27.73870425838038,
+     "decDeg": 10.575395518194494,
      "abbr": "Ari"
     },
     {
      "lonDeg": 144,
-     "raDeg": 28.695450537840884,
-     "decDeg": 10.916663426441009,
+     "raDeg": 28.695450414554045,
+     "decDeg": 10.916663382701998,
      "abbr": "Ari"
     },
     {
      "lonDeg": 145,
-     "raDeg": 29.6543877335331,
-     "decDeg": 11.254953722788274,
+     "raDeg": 29.654387609960622,
+     "decDeg": 11.254953679439064,
      "abbr": "Ari"
     },
     {
      "lonDeg": 146,
-     "raDeg": 30.61557065562033,
-     "decDeg": 11.590164686107961,
+     "raDeg": 30.615570531755395,
+     "decDeg": 11.590164643161641,
      "abbr": "Ari"
     },
     {
      "lonDeg": 147,
-     "raDeg": 31.57905193428695,
-     "decDeg": 11.922194580323554,
+     "raDeg": 31.579051810122905,
+     "decDeg": 11.922194537793215,
      "abbr": "Ari"
     },
     {
      "lonDeg": 148,
-     "raDeg": 32.54488205946075,
-     "decDeg": 12.250941722168244,
+     "raDeg": 32.54488193499117,
+     "decDeg": 12.250941680066983,
      "abbr": "Ari"
     },
     {
      "lonDeg": 149,
-     "raDeg": 33.51310929694944,
-     "decDeg": 12.576304506967631,
+     "raDeg": 33.5131091721683,
+     "decDeg": 12.576304465308512,
      "abbr": "Ari"
     },
     {
      "lonDeg": 150,
-     "raDeg": 34.48377960414075,
-     "decDeg": 12.898181436612623,
+     "raDeg": 34.48377947904231,
+     "decDeg": 12.898181395408704,
      "abbr": "Ari"
     },
     {
      "lonDeg": 151,
-     "raDeg": 35.45693654541981,
-     "decDeg": 13.216471149768443,
+     "raDeg": 35.456936419998556,
+     "decDeg": 13.216471109032765,
      "abbr": "Ari"
     },
     {
      "lonDeg": 152,
-     "raDeg": 36.432621207476245,
-     "decDeg": 13.531072454361675,
+     "raDeg": 36.43262108172706,
+     "decDeg": 13.531072414107246,
      "abbr": "Ari"
     },
     {
      "lonDeg": 153,
-     "raDeg": 37.410872114685844,
-     "decDeg": 13.841884362382197,
+     "raDeg": 37.410871988604015,
+     "decDeg": 13.841884322622,
      "abbr": "Ari"
     },
     {
      "lonDeg": 154,
-     "raDeg": 38.391725144769566,
-     "decDeg": 14.148806127032257,
+     "raDeg": 38.3917250183506,
+     "decDeg": 14.148806087779246,
      "abbr": "Ari"
     },
     {
      "lonDeg": 155,
-     "raDeg": 39.37521344494587,
-     "decDeg": 14.451737282248986,
+     "raDeg": 39.37521331818567,
+     "decDeg": 14.451737243516076,
      "abbr": "Ari"
     },
     {
      "lonDeg": 156,
-     "raDeg": 40.3613673488112,
-     "decDeg": 14.750577684620975,
+     "raDeg": 40.361367221706075,
+     "decDeg": 14.750577646421034,
      "abbr": "Ari"
     },
     {
      "lonDeg": 157,
-     "raDeg": 41.350214294195894,
-     "decDeg": 15.045227557712812,
+     "raDeg": 41.35021416674249,
+     "decDeg": 15.045227520058653,
      "abbr": "Ari"
     },
     {
      "lonDeg": 158,
-     "raDeg": 42.34177874225884,
-     "decDeg": 15.33558753880463,
+     "raDeg": 42.3417786144542,
+     "decDeg": 15.335587501709016,
      "abbr": "Ari"
     },
     {
      "lonDeg": 159,
-     "raDeg": 43.33608209810035,
-     "decDeg": 15.621558728046528,
+     "raDeg": 43.336081969941915,
+     "decDeg": 15.62155869152216,
      "abbr": "Ari"
     },
     {
      "lonDeg": 160,
-     "raDeg": 44.33314263318459,
-     "decDeg": 15.903042740019247,
+     "raDeg": 44.33314250467021,
+     "decDeg": 15.903042704078754,
      "abbr": "Ari"
     },
     {
      "lonDeg": 161,
-     "raDeg": 45.33297540987826,
-     "decDeg": 16.17994175768492,
+     "raDeg": 45.33297528100621,
+     "decDeg": 16.179941722340846,
      "abbr": "Ari"
     },
     {
      "lonDeg": 162,
-     "raDeg": 46.335592208424316,
-     "decDeg": 16.45215858870204,
+     "raDeg": 46.335592079193304,
+     "decDeg": 16.452158553966864,
      "abbr": "Ari"
     },
     {
      "lonDeg": 163,
-     "raDeg": 47.341001456680715,
-     "decDeg": 16.71959672407045,
+     "raDeg": 47.341001327089884,
+     "decDeg": 16.719596689956546,
      "abbr": "Ari"
     },
     {
      "lonDeg": 164,
-     "raDeg": 48.34920816296648,
-     "decDeg": 16.98216039906157,
+     "raDeg": 48.34920803301537,
+     "decDeg": 16.98216036558122,
      "abbr": "Ari"
     },
     {
      "lonDeg": 165,
-     "raDeg": 49.36021385236478,
-     "decDeg": 17.23975465637985,
+     "raDeg": 49.36021372205346,
+     "decDeg": 17.23975462354521,
      "abbr": "Ari"
     },
     {
      "lonDeg": 166,
-     "raDeg": 50.37401650684245,
-     "decDeg": 17.492285411490347,
+     "raDeg": 50.37401637617137,
+     "decDeg": 17.49228537931347,
      "abbr": "Ari"
     },
     {
      "lonDeg": 167,
-     "raDeg": 51.39061050955064,
-     "decDeg": 17.739659520037087,
+     "raDeg": 51.39061037852082,
+     "decDeg": 17.739659488529902,
      "abbr": "Tau"
     },
     {
      "lonDeg": 168,
-     "raDeg": 52.40998659367676,
-     "decDeg": 17.98178484726557,
+     "raDeg": 52.40998646228957,
+     "decDeg": 17.981784816439877,
      "abbr": "Tau"
     },
     {
      "lonDeg": 169,
-     "raDeg": 53.432131796219835,
-     "decDeg": 18.21857033935152,
+     "raDeg": 53.4321316644772,
+     "decDeg": 18.218570309218954,
      "abbr": "Tau"
     },
     {
      "lonDeg": 170,
-     "raDeg": 54.457029417063154,
-     "decDeg": 18.449926096526774,
+     "raDeg": 54.45702928496746,
+     "decDeg": 18.449926067098843,
      "abbr": "Tau"
     },
     {
      "lonDeg": 171,
-     "raDeg": 55.48465898371529,
-     "decDeg": 18.675763447881415,
+     "raDeg": 55.48465885126939,
+     "decDeg": 18.67576341916944,
      "abbr": "Tau"
     },
     {
      "lonDeg": 172,
-     "raDeg": 56.51499622208843,
-     "decDeg": 18.895995027709816,
+     "raDeg": 56.51499608929572,
+     "decDeg": 18.89599499972495,
      "abbr": "Tau"
     },
     {
      "lonDeg": 173,
-     "raDeg": 57.548013033674465,
-     "decDeg": 19.110534853256528,
+     "raDeg": 57.54801290053882,
+     "decDeg": 19.110534826009765,
      "abbr": "Tau"
     },
     {
      "lonDeg": 174,
-     "raDeg": 58.58367747947318,
-     "decDeg": 19.31929840370683,
+     "raDeg": 58.58367734599892,
+     "decDeg": 19.319298377208938,
      "abbr": "Tau"
     },
     {
      "lonDeg": 175,
-     "raDeg": 59.6219537710121,
-     "decDeg": 19.52220270025486,
+     "raDeg": 59.621953637204115,
+     "decDeg": 19.52220267451642,
      "abbr": "Tau"
     },
     {
      "lonDeg": 176,
-     "raDeg": 60.662802268786436,
-     "decDeg": 19.719166387071766,
+     "raDeg": 60.662802134650065,
+     "decDeg": 19.719166362103156,
      "abbr": "Tau"
     },
     {
      "lonDeg": 177,
-     "raDeg": 61.70617948842823,
-     "decDeg": 19.910109812985496,
+     "raDeg": 61.70617935396939,
+     "decDeg": 19.91010978879684,
      "abbr": "Tau"
     },
     {
      "lonDeg": 178,
-     "raDeg": 62.75203811489439,
-     "decDeg": 20.094955113673237,
+     "raDeg": 62.75203798011927,
+     "decDeg": 20.094955090274446,
      "abbr": "Tau"
     },
     {
      "lonDeg": 179,
-     "raDeg": 63.800327024940884,
-     "decDeg": 20.273626294158415,
+     "raDeg": 63.80032688985642,
+     "decDeg": 20.273626271559145,
      "abbr": "Tau"
     },
     {
      "lonDeg": 180,
-     "raDeg": 64.8509913181249,
-     "decDeg": 20.44604931139459,
+     "raDeg": 64.85099118273837,
+     "decDeg": 20.44604928960424,
      "abbr": "Tau"
     },
     {
      "lonDeg": 181,
-     "raDeg": 65.90397235654655,
-     "decDeg": 20.6121521567105,
+     "raDeg": 65.90397222086574,
+     "decDeg": 20.612152135738214,
      "abbr": "Tau"
     },
     {
      "lonDeg": 182,
-     "raDeg": 66.95920781351299,
-     "decDeg": 20.771864937882896,
+     "raDeg": 66.95920767754615,
+     "decDeg": 20.77186491773753,
      "abbr": "Tau"
     },
     {
      "lonDeg": 183,
-     "raDeg": 68.01663173127201,
-     "decDeg": 20.92511996059726,
+     "raDeg": 68.01663159502789,
+     "decDeg": 20.92511994128738,
      "abbr": "Tau"
     },
     {
      "lonDeg": 184,
-     "raDeg": 69.07617458792731,
-     "decDeg": 21.07185180905073,
+     "raDeg": 69.076174451415,
+     "decDeg": 21.071851790584603,
      "abbr": "Tau"
     },
     {
      "lonDeg": 185,
-     "raDeg": 70.13776337360719,
-     "decDeg": 21.211997425447322,
+     "raDeg": 70.13776323683635,
+     "decDeg": 21.21199740783291,
      "abbr": "Tau"
     },
     {
      "lonDeg": 186,
-     "raDeg": 71.2013216759209,
-     "decDeg": 21.34549618813191,
+     "raDeg": 71.20132153890165,
+     "decDeg": 21.345496171376862,
      "abbr": "Tau"
     },
     {
      "lonDeg": 187,
-     "raDeg": 72.26676977469043,
-     "decDeg": 21.472289988107484,
+     "raDeg": 72.26676963743319,
+     "decDeg": 21.472289972219112,
      "abbr": "Tau"
     },
     {
      "lonDeg": 188,
-     "raDeg": 73.33402474590457,
-     "decDeg": 21.5923233036793,
+     "raDeg": 73.33402460842024,
+     "decDeg": 21.592323288664584,
      "abbr": "Tau"
     },
     {
      "lonDeg": 189,
-     "raDeg": 74.40300057479544,
-     "decDeg": 21.705543272970274,
+     "raDeg": 74.40300043709522,
+     "decDeg": 21.705543258835842,
      "abbr": "Tau"
     },
     {
      "lonDeg": 190,
-     "raDeg": 75.473608277891,
-     "decDeg": 21.811899764053724,
+     "raDeg": 75.47360813998654,
+     "decDeg": 21.811899750805846,
      "abbr": "Tau"
     },
     {
      "lonDeg": 191,
-     "raDeg": 76.54575603385086,
-     "decDeg": 21.91134544245312,
+     "raDeg": 76.54575589575416,
+     "decDeg": 21.911345430097718,
      "abbr": "Tau"
     },
     {
      "lonDeg": 192,
-     "raDeg": 77.61934932284527,
-     "decDeg": 22.003835835763553,
+     "raDeg": 77.6193491845687,
+     "decDeg": 22.003835824306158,
      "abbr": "Tau"
     },
     {
      "lonDeg": 193,
-     "raDeg": 78.69429107418944,
-     "decDeg": 22.089329395155527,
+     "raDeg": 78.69429093574564,
+     "decDeg": 22.08932938460131,
      "abbr": "Tau"
     },
     {
      "lonDeg": 194,
-     "raDeg": 79.77048182189992,
-     "decDeg": 22.167787553530296,
+     "raDeg": 79.7704816833018,
+     "decDeg": 22.167787543884003,
      "abbr": "Tau"
     },
     {
      "lonDeg": 195,
-     "raDeg": 80.8478198677933,
-     "decDeg": 22.23917478010442,
+     "raDeg": 80.84781972905415,
+     "decDeg": 22.239174771370454,
      "abbr": "Tau"
     },
     {
      "lonDeg": 196,
-     "raDeg": 81.92620145170372,
-     "decDeg": 22.303458631212937,
+     "raDeg": 81.92620131283707,
+     "decDeg": 22.30345862339525,
      "abbr": "Tau"
     },
     {
      "lonDeg": 197,
-     "raDeg": 83.00552092835312,
-     "decDeg": 22.36060979713178,
+     "raDeg": 83.00552078937255,
+     "decDeg": 22.36060979023396,
      "abbr": "Tau"
     },
     {
      "lonDeg": 198,
-     "raDeg": 84.08567095036705,
-     "decDeg": 22.410602144734355,
+     "raDeg": 84.08567081128655,
+     "decDeg": 22.41060213875954,
      "abbr": "Tau"
     },
     {
      "lonDeg": 199,
-     "raDeg": 85.166542656893,
-     "decDeg": 22.453412755811517,
+     "raDeg": 85.16654251772661,
+     "decDeg": 22.453412750762467,
      "abbr": "Tau"
     },
     {
      "lonDeg": 200,
-     "raDeg": 86.24802586724087,
-     "decDeg": 22.48902196090027,
+     "raDeg": 86.24802572800297,
+     "decDeg": 22.489021956779297,
      "abbr": "Tau"
     },
     {
      "lonDeg": 201,
-     "raDeg": 87.33000927893619,
-     "decDeg": 22.517413368483524,
+     "raDeg": 87.33000913964105,
+     "decDeg": 22.517413365292537,
      "abbr": "Tau"
     },
     {
      "lonDeg": 202,
-     "raDeg": 88.41238066954554,
-     "decDeg": 22.538573889441444,
+     "raDeg": 88.41238053020771,
+     "decDeg": 22.53857388718191,
      "abbr": "Ori"
     },
     {
      "lonDeg": 203,
-     "raDeg": 89.49502710161323,
-     "decDeg": 22.55249375665343,
+     "raDeg": 89.49502696224727,
+     "decDeg": 22.552493755326392,
      "abbr": "Ori"
     },
     {
      "lonDeg": 204,
-     "raDeg": 90.57783513002494,
-     "decDeg": 22.559166539669775,
+     "raDeg": 90.5778349906455,
+     "decDeg": 22.559166539275846,
      "abbr": "Gem"
     },
     {
      "lonDeg": 205,
-     "raDeg": 91.66069101109986,
-     "decDeg": 22.55858915439194,
+     "raDeg": 91.66069087172156,
+     "decDeg": 22.558589154931294,
      "abbr": "Gem"
     },
     {
      "lonDeg": 206,
-     "raDeg": 92.74348091270167,
-     "decDeg": 22.550761867721153,
+     "raDeg": 92.74348077333923,
+     "decDeg": 22.550761869193554,
      "abbr": "Gem"
     },
     {
      "lonDeg": 207,
-     "raDeg": 93.82609112465195,
-     "decDeg": 22.535688297156025,
+     "raDeg": 93.82609098531992,
+     "decDeg": 22.53568829956078,
      "abbr": "Gem"
     },
     {
      "lonDeg": 208,
-     "raDeg": 94.90840826872642,
-     "decDeg": 22.51337540534062,
+     "raDeg": 94.90840812943935,
+     "decDeg": 22.513375408676634,
      "abbr": "Gem"
     },
     {
      "lonDeg": 209,
-     "raDeg": 95.99031950751925,
-     "decDeg": 22.483833489586107,
+     "raDeg": 95.99031936829164,
+     "decDeg": 22.48383349385182,
      "abbr": "Gem"
     },
     {
      "lonDeg": 210,
-     "raDeg": 97.0717127514668,
-     "decDeg": 22.447076166409147,
+     "raDeg": 97.07171261231304,
+     "decDeg": 22.447076171602607,
      "abbr": "Gem"
     },
     {
      "lonDeg": 211,
-     "raDeg": 98.15247686333356,
-     "decDeg": 22.403120351151692,
+     "raDeg": 98.1524767242679,
+     "decDeg": 22.40312035727052,
      "abbr": "Gem"
     },
     {
      "lonDeg": 212,
-     "raDeg": 99.23250185948126,
-     "decDeg": 22.351986232766144,
+     "raDeg": 99.23250172051775,
+     "decDeg": 22.35198623980752,
      "abbr": "Gem"
     },
     {
      "lonDeg": 213,
-     "raDeg": 100.31167910726083,
-     "decDeg": 22.293697243869847,
+     "raDeg": 100.31167896841328,
+     "decDeg": 22.293697251830555,
      "abbr": "Gem"
     },
     {
      "lonDeg": 214,
-     "raDeg": 101.38990151789312,
-     "decDeg": 22.22828002619143,
+     "raDeg": 101.3899013791754,
+     "decDeg": 22.228280035067833,
      "abbr": "Gem"
     },
     {
      "lonDeg": 215,
-     "raDeg": 102.4670637342333,
-     "decDeg": 22.155764391549376,
+     "raDeg": 102.46706359565871,
+     "decDeg": 22.155764401337432,
      "abbr": "Gem"
     },
     {
      "lonDeg": 216,
-     "raDeg": 103.543062312843,
-     "decDeg": 22.076183278520176,
+     "raDeg": 103.54306217442473,
+     "decDeg": 22.076183289215447,
      "abbr": "Gem"
     },
     {
      "lonDeg": 217,
-     "raDeg": 104.61779589983405,
-     "decDeg": 21.989572704969063,
+     "raDeg": 104.617795761585,
+     "decDeg": 21.989572716566716,
      "abbr": "Gem"
     },
     {
      "lonDeg": 218,
-     "raDeg": 105.69116539998225,
-     "decDeg": 21.89597171663105,
+     "raDeg": 105.6911652619151,
+     "decDeg": 21.89597172912587,
      "abbr": "Gem"
     },
     {
      "lonDeg": 219,
-     "raDeg": 106.76307413865226,
-     "decDeg": 21.795422331943143,
+     "raDeg": 106.76307400077917,
+     "decDeg": 21.79542234532953,
      "abbr": "Gem"
     },
     {
      "lonDeg": 220,
-     "raDeg": 107.83342801611616,
-     "decDeg": 21.687969483340687,
+     "raDeg": 107.83342787844919,
+     "decDeg": 21.687969497612677,
      "abbr": "Gem"
     },
     {
      "lonDeg": 221,
-     "raDeg": 108.90213565389467,
-     "decDeg": 21.573660955241255,
+     "raDeg": 108.90213551644536,
+     "decDeg": 21.57366097039252,
      "abbr": "Gem"
     },
     {
      "lonDeg": 222,
-     "raDeg": 109.96910853279309,
-     "decDeg": 21.452547318948643,
+     "raDeg": 109.96910839557262,
+     "decDeg": 21.45254733497249,
      "abbr": "Gem"
     },
     {
      "lonDeg": 223,
-     "raDeg": 111.03426112235309,
-     "decDeg": 21.32468186471717,
+     "raDeg": 111.03426098537227,
+     "decDeg": 21.32468188160657,
      "abbr": "Gem"
     },
     {
      "lonDeg": 224,
-     "raDeg": 112.0975110014877,
-     "decDeg": 21.190120531222583,
+     "raDeg": 112.09751086475694,
+     "decDeg": 21.190120548970167,
      "abbr": "Gem"
     },
     {
      "lonDeg": 225,
-     "raDeg": 113.15877897011313,
-     "decDeg": 21.048921832690606,
+     "raDeg": 113.15877883364243,
+     "decDeg": 21.048921851288686,
      "abbr": "Gem"
     },
     {
      "lonDeg": 226,
-     "raDeg": 114.21798915163981,
-     "decDeg": 20.90114678393726,
+     "raDeg": 114.21798901543872,
+     "decDeg": 20.90114680337782,
      "abbr": "Gem"
     },
     {
      "lonDeg": 227,
-     "raDeg": 115.2750690862294,
-     "decDeg": 20.74685882357701,
+     "raDeg": 115.27506895030706,
+     "decDeg": 20.746858843851737,
      "abbr": "Gem"
     },
     {
      "lonDeg": 228,
-     "raDeg": 116.32994981477123,
-     "decDeg": 20.586123735654883,
+     "raDeg": 116.32994967913623,
+     "decDeg": 20.58612375675516,
      "abbr": "Gem"
     },
     {
      "lonDeg": 229,
-     "raDeg": 117.38256595357416,
-     "decDeg": 20.419009569957982,
+     "raDeg": 117.3825658182347,
+     "decDeg": 20.4190095918749,
      "abbr": "Gem"
     },
     {
      "lonDeg": 230,
-     "raDeg": 118.43285575981383,
-     "decDeg": 20.245586561259213,
+     "raDeg": 118.43285562477763,
+     "decDeg": 20.245586583983613,
      "abbr": "Gem"
     },
     {
      "lonDeg": 231,
-     "raDeg": 119.48076118781296,
-     "decDeg": 20.065927047742885,
+     "raDeg": 119.48076105308724,
+     "decDeg": 20.065927071265307,
      "abbr": "Gem"
     },
     {
      "lonDeg": 232,
-     "raDeg": 120.52622793627393,
-     "decDeg": 19.88010538885658,
+     "raDeg": 120.52622780186545,
+     "decDeg": 19.880105413167332,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 233,
-     "raDeg": 121.56920548661554,
-     "decDeg": 19.68819788282865,
+     "raDeg": 121.56920535253056,
+     "decDeg": 19.688197907917786,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 234,
-     "raDeg": 122.60964713260182,
-     "decDeg": 19.490282684083173,
+     "raDeg": 122.60964699884607,
+     "decDeg": 19.49028270994053,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 235,
-     "raDeg": 123.64751000147965,
-     "decDeg": 19.286439720777217,
+     "raDeg": 123.64750986805836,
+     "decDeg": 19.28643974739239,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 236,
-     "raDeg": 124.6827550668715,
-     "decDeg": 19.076750612676207,
+     "raDeg": 124.68275493378957,
+     "decDeg": 19.07675064003858,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 237,
-     "raDeg": 125.71534715369313,
-     "decDeg": 18.861298589574584,
+     "raDeg": 125.71534702095477,
+     "decDeg": 18.861298617673345,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 238,
-     "raDeg": 126.7452549353909,
-     "decDeg": 18.64016841045853,
+     "raDeg": 126.74525480299991,
+     "decDeg": 18.640168439282686,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 239,
-     "raDeg": 127.77245092380974,
-     "decDeg": 18.41344628359788,
+     "raDeg": 127.77245079176942,
+     "decDeg": 18.413446313136234,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 240,
-     "raDeg": 128.79691145202287,
-     "decDeg": 18.181219787742965,
+     "raDeg": 128.79691132033605,
+     "decDeg": 18.181219817984157,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 241,
-     "raDeg": 129.81861665046506,
-     "decDeg": 17.943577794591484,
+     "raDeg": 129.81861651913403,
+     "decDeg": 17.943577825524002,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 242,
-     "raDeg": 130.83755041672464,
-     "decDeg": 17.700610392679117,
+     "raDeg": 130.8375502857512,
+     "decDeg": 17.700610424291284,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 243,
-     "raDeg": 131.85370037935763,
-     "decDeg": 17.45240881283567,
+     "raDeg": 131.85370024874317,
+     "decDeg": 17.452408845115684,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 244,
-     "raDeg": 132.86705785609132,
-     "decDeg": 17.199065355337748,
+     "raDeg": 132.86705772583673,
+     "decDeg": 17.19906538827365,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 245,
-     "raDeg": 133.87761780679062,
-     "decDeg": 16.940673318876453,
+     "raDeg": 133.8776176768963,
+     "decDeg": 16.94067335245618,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 246,
-     "raDeg": 134.88537878156012,
-     "decDeg": 16.67732693144796,
+     "raDeg": 134.88537865202596,
+     "decDeg": 16.677326965659322,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 247,
-     "raDeg": 135.8903428643544,
-     "decDeg": 16.40912128326254,
+     "raDeg": 135.89034273517996,
+     "decDeg": 16.40912131809324,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 248,
-     "raDeg": 136.89251561246522,
-     "decDeg": 16.136152261757186,
+     "raDeg": 136.89251548364962,
+     "decDeg": 16.136152297194844,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 249,
-     "raDeg": 137.89190599225037,
-     "decDeg": 15.858516488785543,
+     "raDeg": 137.89190586379215,
+     "decDeg": 15.858516524817674,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 250,
-     "raDeg": 138.88852631146136,
-     "decDeg": 15.576311260048131,
+     "raDeg": 138.88852618335875,
+     "decDeg": 15.57631129666217,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 251,
-     "raDeg": 139.88239214851944,
-     "decDeg": 15.289634486815903,
+     "raDeg": 139.88239202077023,
+     "decDeg": 15.289634523999215,
      "abbr": "Cnc"
     },
     {
      "lonDeg": 252,
-     "raDeg": 140.87352227907945,
-     "decDeg": 14.998584639989579,
+     "raDeg": 140.87352215168107,
+     "decDeg": 14.998584677729447,
      "abbr": "Leo"
     },
     {
      "lonDeg": 253,
-     "raDeg": 141.86193860021075,
-     "decDeg": 14.703260696528181,
+     "raDeg": 141.8619384731602,
+     "decDeg": 14.703260734811835,
      "abbr": "Leo"
     },
     {
      "lonDeg": 254,
-     "raDeg": 142.84766605251104,
-     "decDeg": 14.403762088270609,
+     "raDeg": 142.8476659258048,
+     "decDeg": 14.403762127085226,
      "abbr": "Leo"
     },
     {
      "lonDeg": 255,
-     "raDeg": 143.83073254045792,
-     "decDeg": 14.100188653165652,
+     "raDeg": 143.83073241409227,
+     "decDeg": 14.10018869249836,
      "abbr": "Leo"
     },
     {
      "lonDeg": 256,
-     "raDeg": 144.81116885128876,
-     "decDeg": 13.792640588917063,
+     "raDeg": 144.81116872525962,
+     "decDeg": 13.79264062875494,
      "abbr": "Leo"
     },
     {
      "lonDeg": 257,
-     "raDeg": 145.78900857268354,
-     "decDeg": 13.481218409043258,
+     "raDeg": 145.78900844698637,
+     "decDeg": 13.48121844937335,
      "abbr": "Leo"
     },
     {
      "lonDeg": 258,
-     "raDeg": 146.76428800951294,
-     "decDeg": 13.16602290134316,
+     "raDeg": 146.76428788414285,
+     "decDeg": 13.16602294215248,
      "abbr": "Leo"
     },
     {
      "lonDeg": 259,
-     "raDeg": 147.73704609989738,
-     "decDeg": 12.847155088753173,
+     "raDeg": 147.73704597484914,
+     "decDeg": 12.847155130028701,
      "abbr": "Leo"
     },
     {
      "lonDeg": 260,
-     "raDeg": 148.70732433080718,
-     "decDeg": 12.524716192573944,
+     "raDeg": 148.70732420607544,
+     "decDeg": 12.52471623430264,
      "abbr": "Leo"
     },
     {
      "lonDeg": 261,
-     "raDeg": 149.67516665341998,
-     "decDeg": 12.198807598039267,
+     "raDeg": 149.67516652899883,
+     "decDeg": 12.198807640208068,
      "abbr": "Leo"
     },
     {
      "lonDeg": 262,
-     "raDeg": 150.64061939843236,
-     "decDeg": 11.86953082219453,
+     "raDeg": 150.64061927431578,
+     "decDeg": 11.869530864790367,
      "abbr": "Leo"
     },
     {
      "lonDeg": 263,
-     "raDeg": 151.60373119151228,
-     "decDeg": 11.536987484046739,
+     "raDeg": 151.6037310676938,
+     "decDeg": 11.536987527056526,
      "abbr": "Leo"
     },
     {
      "lonDeg": 264,
-     "raDeg": 152.5645528690577,
-     "decDeg": 11.201279276943653,
+     "raDeg": 152.5645527455306,
+     "decDeg": 11.201279320354292,
      "abbr": "Leo"
     },
     {
      "lonDeg": 265,
-     "raDeg": 153.5231373944166,
-     "decDeg": 10.862507943135366,
+     "raDeg": 153.52313727117394,
+     "decDeg": 10.862507986933762,
      "abbr": "Leo"
     },
     {
      "lonDeg": 266,
-     "raDeg": 154.4795397747049,
-     "decDeg": 10.520775250468173,
+     "raDeg": 154.47953965173951,
+     "decDeg": 10.520775294641233,
      "abbr": "Leo"
     },
     {
      "lonDeg": 267,
-     "raDeg": 155.4338169783457,
-     "decDeg": 10.17618297115688,
+     "raDeg": 155.4338168556502,
+     "decDeg": 10.176183015691496,
      "abbr": "Leo"
     },
     {
      "lonDeg": 268,
-     "raDeg": 156.38602785343937,
-     "decDeg": 9.828832862578826,
+     "raDeg": 156.38602773100592,
+     "decDeg": 9.828832907461905,
      "abbr": "Leo"
     },
     {
      "lonDeg": 269,
-     "raDeg": 157.3362330470577,
-     "decDeg": 9.478826650030523,
+     "raDeg": 157.33623292487846,
+     "decDeg": 9.47882669524897,
      "abbr": "Leo"
     },
     {
      "lonDeg": 270,
-     "raDeg": 158.28449492554705,
-     "decDeg": 9.126266011384853,
+     "raDeg": 158.28449480361394,
+     "decDeg": 9.126266056925587,
      "abbr": "Leo"
     },
     {
      "lonDeg": 271,
-     "raDeg": 159.23087749590513,
-     "decDeg": 8.771252563585652,
+     "raDeg": 159.23087737420974,
+     "decDeg": 8.771252609435596,
      "abbr": "Leo"
     },
     {
      "lonDeg": 272,
-     "raDeg": 160.17544632829026,
-     "decDeg": 8.413887850913962,
+     "raDeg": 160.17544620682406,
+     "decDeg": 8.413887897060052,
      "abbr": "Leo"
     },
     {
      "lonDeg": 273,
-     "raDeg": 161.1182684797061,
-     "decDeg": 8.054273334959404,
+     "raDeg": 161.11826835846023,
+     "decDeg": 8.054273381388587,
      "abbr": "Leo"
     },
     {
      "lonDeg": 274,
-     "raDeg": 162.0594124188956,
-     "decDeg": 7.692510386228306,
+     "raDeg": 162.0594122978614,
+     "decDeg": 7.692510432927536,
      "abbr": "Leo"
     },
     {
      "lonDeg": 275,
-     "raDeg": 162.9989479524661,
-     "decDeg": 7.328700277320024,
+     "raDeg": 162.99894783163427,
+     "decDeg": 7.328700324276272,
      "abbr": "Leo"
     },
     {
      "lonDeg": 276,
-     "raDeg": 163.93694615225547,
-     "decDeg": 6.962944177601319,
+     "raDeg": 163.93694603161703,
+     "decDeg": 6.962944224801578,
      "abbr": "Leo"
     },
     {
      "lonDeg": 277,
-     "raDeg": 164.87347928394524,
-     "decDeg": 6.595343149308579,
+     "raDeg": 164.87347916349074,
+     "decDeg": 6.5953431967398375,
      "abbr": "Leo"
     },
     {
      "lonDeg": 278,
-     "raDeg": 165.80862073691014,
-     "decDeg": 6.225998145007055,
+     "raDeg": 165.80862061662992,
+     "decDeg": 6.22599819265633,
      "abbr": "Leo"
     },
     {
      "lonDeg": 279,
-     "raDeg": 166.74244495528933,
-     "decDeg": 5.855010006335845,
+     "raDeg": 166.74244483517396,
+     "decDeg": 5.85501005419016,
      "abbr": "Leo"
     },
     {
      "lonDeg": 280,
-     "raDeg": 167.67502737025836,
-     "decDeg": 5.4824794639675964,
+     "raDeg": 167.67502725029794,
+     "decDeg": 5.482479512013997,
      "abbr": "Leo"
     },
     {
      "lonDeg": 281,
-     "raDeg": 168.60644433346545,
-     "decDeg": 5.1085071387113805,
+     "raDeg": 168.6064442136501,
+     "decDeg": 5.108507186936921,
      "abbr": "Leo"
     },
     {
      "lonDeg": 282,
-     "raDeg": 169.53677305159908,
-     "decDeg": 4.733193543687578,
+     "raDeg": 169.5367729319188,
+     "decDeg": 4.7331935920793295,
      "abbr": "Leo"
     },
     {
      "lonDeg": 283,
-     "raDeg": 170.4660915220395,
-     "decDeg": 4.356639087503334,
+     "raDeg": 170.46609140248415,
+     "decDeg": 4.356639136048373,
      "abbr": "Leo"
     },
     {
      "lonDeg": 284,
-     "raDeg": 171.39447846954363,
-     "decDeg": 3.9789440783578827,
+     "raDeg": 171.3944783501031,
+     "decDeg": 3.9789441270433077,
      "abbr": "Leo"
     },
     {
      "lonDeg": 285,
-     "raDeg": 172.32201328390863,
-     "decDeg": 3.600208729006668,
+     "raDeg": 172.32201316457258,
+     "decDeg": 3.6002087778195864,
      "abbr": "Leo"
     },
     {
      "lonDeg": 286,
-     "raDeg": 173.24877595855105,
-     "decDeg": 3.2205331625137794,
+     "raDeg": 173.24877583930925,
+     "decDeg": 3.2205332114413054,
      "abbr": "Leo"
     },
     {
      "lonDeg": 287,
-     "raDeg": 174.17484702993806,
-     "decDeg": 2.840017418722504,
+     "raDeg": 174.17484691078016,
+     "decDeg": 2.8400174677517667,
      "abbr": "Leo"
     },
     {
      "lonDeg": 288,
-     "raDeg": 175.1003075177996,
-     "decDeg": 2.4587614613736997,
+     "raDeg": 175.10030739871513,
+     "decDeg": 2.45876151049184,
      "abbr": "Vir"
     },
     {
      "lonDeg": 289,
-     "raDeg": 176.02523886604808,
-     "decDeg": 2.0768651858026876,
+     "raDeg": 176.02523874702638,
+     "decDeg": 2.0768652349968475,
      "abbr": "Vir"
     },
     {
      "lonDeg": 290,
-     "raDeg": 176.94972288432905,
-     "decDeg": 1.6944284271448606,
+     "raDeg": 176.94972276535964,
+     "decDeg": 1.6944284764021929,
      "abbr": "Vir"
     },
     {
      "lonDeg": 291,
-     "raDeg": 177.87384169012455,
-     "decDeg": 1.3115509689811262,
+     "raDeg": 177.87384157119686,
+     "decDeg": 1.31155101828879,
      "abbr": "Vir"
     },
     {
      "lonDeg": 292,
-     "raDeg": 178.79767765132522,
-     "decDeg": 0.9283325523539194,
+     "raDeg": 178.79767753242868,
+     "decDeg": 0.9283326016990799,
      "abbr": "Vir"
     },
     {
      "lonDeg": 293,
-     "raDeg": 179.72131332918832,
-     "decDeg": 0.5448728850854718,
+     "raDeg": 179.72131321031225,
+     "decDeg": 0.5448729344552957,
      "abbr": "Vir"
     },
     {
      "lonDeg": 294,
-     "raDeg": 180.64483142159648,
-     "decDeg": 0.16127165132950635,
+     "raDeg": 180.64483130273024,
+     "decDeg": 0.1612717007111641,
      "abbr": "Vir"
     },
     {
      "lonDeg": 295,
-     "raDeg": 181.56831470652884,
-     "decDeg": -0.2223714787118956,
+     "raDeg": 181.56831458766175,
+     "decDeg": -0.2223714293312335,
      "abbr": "Vir"
     },
     {
      "lonDeg": 296,
-     "raDeg": 182.4918459856582,
-     "decDeg": -0.6059568389744667,
+     "raDeg": 182.4918458667796,
+     "decDeg": -0.6059567896076302,
      "abbr": "Vir"
     },
     {
      "lonDeg": 297,
-     "raDeg": 183.41550802798548,
-     "decDeg": -0.9893847576894533,
+     "raDeg": 183.41550790908477,
+     "decDeg": -0.9893847083492738,
      "abbr": "Vir"
     },
     {
      "lonDeg": 298,
-     "raDeg": 184.33938351342258,
-     "decDeg": -1.3725555475806395,
+     "raDeg": 184.33938339448906,
+     "decDeg": -1.3725554982799473,
      "abbr": "Vir"
     },
     {
      "lonDeg": 299,
-     "raDeg": 185.26355497623584,
-     "decDeg": -1.7553694961692397,
+     "raDeg": 185.26355485725892,
+     "decDeg": -1.755369446920871,
      "abbr": "Vir"
     },
     {
      "lonDeg": 300,
-     "raDeg": 186.1881047482622,
-     "decDeg": -2.1377268562547114,
+     "raDeg": 186.18810462923133,
+     "decDeg": -2.1377268070715103,
      "abbr": "Vir"
     },
     {
      "lonDeg": 301,
-     "raDeg": 187.11311490181194,
-     "decDeg": -2.5195278366402025,
+     "raDeg": 187.11311478271656,
+     "decDeg": -2.519527787535018,
      "abbr": "Vir"
     },
     {
      "lonDeg": 302,
-     "raDeg": 188.0386671921717,
-     "decDeg": -2.9006725931707833,
+     "raDeg": 188.0386670730013,
+     "decDeg": -2.9006725441564716,
      "abbr": "Vir"
     },
     {
      "lonDeg": 303,
-     "raDeg": 188.96484299962458,
-     "decDeg": -3.281061220153521,
+     "raDeg": 188.9648428803687,
+     "decDeg": -3.2810611712429436,
      "abbr": "Vir"
     },
     {
      "lonDeg": 304,
-     "raDeg": 189.8917232709063,
-     "decDeg": -3.6605937422282393,
+     "raDeg": 189.8917231515546,
+     "decDeg": -3.66059369343427,
      "abbr": "Vir"
     },
     {
      "lonDeg": 305,
-     "raDeg": 190.81938846001694,
-     "decDeg": -4.03917010675809,
+     "raDeg": 190.81938834055902,
+     "decDeg": -4.039170058093613,
      "abbr": "Vir"
     },
     {
      "lonDeg": 306,
-     "raDeg": 191.7479184683137,
-     "decDeg": -4.416690176809703,
+     "raDeg": 191.7479183487394,
+     "decDeg": -4.416690128287614,
      "abbr": "Vir"
     },
     {
      "lonDeg": 307,
-     "raDeg": 192.67739258381079,
-     "decDeg": -4.793053724792305,
+     "raDeg": 192.67739246410986,
+     "decDeg": -4.793053676425512,
      "abbr": "Vir"
     },
     {
      "lonDeg": 308,
-     "raDeg": 193.60788941961718,
-     "decDeg": -5.168160426826128,
+     "raDeg": 193.6078892997796,
+     "decDeg": -5.168160378627552,
      "abbr": "Vir"
     },
     {
      "lonDeg": 309,
-     "raDeg": 194.5394868514481,
-     "decDeg": -5.541909857910269,
+     "raDeg": 194.53948673146388,
+     "decDeg": -5.541909809892841,
      "abbr": "Vir"
     },
     {
      "lonDeg": 310,
-     "raDeg": 195.47226195414933,
-     "decDeg": -5.914201487960854,
+     "raDeg": 195.47226183400863,
+     "decDeg": -5.914201440137525,
      "abbr": "Vir"
     },
     {
      "lonDeg": 311,
-     "raDeg": 196.40629093717914,
-     "decDeg": -6.284934678790055,
+     "raDeg": 196.40629081687217,
+     "decDeg": -6.284934631173781,
      "abbr": "Vir"
     },
     {
      "lonDeg": 312,
-     "raDeg": 197.34164907899802,
-     "decDeg": -6.654008682097188,
+     "raDeg": 197.34164895851512,
+     "decDeg": -6.654008634700947,
      "abbr": "Vir"
     },
     {
      "lonDeg": 313,
-     "raDeg": 198.27841066032306,
-     "decDeg": -7.021322638543187,
+     "raDeg": 198.27841053965483,
+     "decDeg": -7.021322591379971,
      "abbr": "Vir"
     },
     {
      "lonDeg": 314,
-     "raDeg": 199.21664889620928,
-     "decDeg": -7.386775577979527,
+     "raDeg": 199.2166487753463,
+     "decDeg": -7.386775531062335,
      "abbr": "Vir"
     },
     {
      "lonDeg": 315,
-     "raDeg": 200.15643586692858,
-     "decDeg": -7.750266420903277,
+     "raDeg": 200.15643574586167,
+     "decDeg": -7.7502663742451325,
      "abbr": "Vir"
     },
     {
      "lonDeg": 316,
-     "raDeg": 201.097842447623,
-     "decDeg": -8.11169398120924,
+     "raDeg": 201.09784232634314,
+     "decDeg": -8.111693934823172,
      "abbr": "Vir"
     },
     {
      "lonDeg": 317,
-     "raDeg": 202.040938236719,
-     "decDeg": -8.4709569703104,
+     "raDeg": 202.0409381152173,
+     "decDeg": -8.470956924209448,
      "abbr": "Vir"
     },
     {
      "lonDeg": 318,
-     "raDeg": 202.98579148309622,
-     "decDeg": -8.82795400269735,
+     "raDeg": 202.98579136136397,
+     "decDeg": -8.82795395689458,
      "abbr": "Vir"
     },
     {
      "lonDeg": 319,
-     "raDeg": 203.93246901201522,
-     "decDeg": -9.182583603007284,
+     "raDeg": 203.9324688900439,
+     "decDeg": -9.182583557515757,
      "abbr": "Vir"
     },
     {
      "lonDeg": 320,
-     "raDeg": 204.88103614981682,
-     "decDeg": -9.534744214671733,
+     "raDeg": 204.88103602759816,
+     "decDeg": -9.534744169504524,
      "abbr": "Vir"
     },
     {
      "lonDeg": 321,
-     "raDeg": 205.83155664741744,
-     "decDeg": -9.88433421021234,
+     "raDeg": 205.8315565249433,
+     "decDeg": -9.884334165382539,
      "abbr": "Vir"
     },
     {
      "lonDeg": 322,
-     "raDeg": 206.78409260263456,
-     "decDeg": -10.231251903252328,
+     "raDeg": 206.78409247989708,
+     "decDeg": -10.231251858773026,
      "abbr": "Vir"
     },
     {
      "lonDeg": 323,
-     "raDeg": 207.73870438138886,
-     "decDeg": -10.5753955623102,
+     "raDeg": 207.7387042583804,
+     "decDeg": -10.575395518194492,
      "abbr": "Vir"
     },
     {
      "lonDeg": 324,
-     "raDeg": 208.69545053784088,
-     "decDeg": -10.91666342644101,
+     "raDeg": 208.69545041455402,
+     "decDeg": -10.916663382701996,
      "abbr": "Vir"
     },
     {
      "lonDeg": 325,
-     "raDeg": 209.65438773353307,
-     "decDeg": -11.254953722788265,
+     "raDeg": 209.6543876099606,
+     "decDeg": -11.254953679439048,
      "abbr": "Vir"
     },
     {
      "lonDeg": 326,
-     "raDeg": 210.61557065562036,
-     "decDeg": -11.590164686107967,
+     "raDeg": 210.6155705317554,
+     "decDeg": -11.590164643161648,
      "abbr": "Vir"
     },
     {
      "lonDeg": 327,
-     "raDeg": 211.57905193428698,
-     "decDeg": -11.922194580323561,
+     "raDeg": 211.57905181012288,
+     "decDeg": -11.922194537793226,
      "abbr": "Vir"
     },
     {
      "lonDeg": 328,
-     "raDeg": 212.54488205946072,
-     "decDeg": -12.250941722168244,
+     "raDeg": 212.54488193499114,
+     "decDeg": -12.250941680066981,
      "abbr": "Vir"
     },
     {
      "lonDeg": 329,
-     "raDeg": 213.51310929694947,
-     "decDeg": -12.576304506967631,
+     "raDeg": 213.51310917216833,
+     "decDeg": -12.576304465308512,
      "abbr": "Vir"
     },
     {
      "lonDeg": 330,
-     "raDeg": 214.48377960414072,
-     "decDeg": -12.89818143661261,
+     "raDeg": 214.48377947904228,
+     "decDeg": -12.898181395408693,
      "abbr": "Vir"
     },
     {
      "lonDeg": 331,
-     "raDeg": 215.45693654541978,
-     "decDeg": -13.216471149768449,
+     "raDeg": 215.45693641999856,
+     "decDeg": -13.216471109032765,
      "abbr": "Lib"
     },
     {
      "lonDeg": 332,
-     "raDeg": 216.4326212074762,
-     "decDeg": -13.531072454361674,
+     "raDeg": 216.43262108172706,
+     "decDeg": -13.531072414107246,
      "abbr": "Lib"
     },
     {
      "lonDeg": 333,
-     "raDeg": 217.41087211468587,
-     "decDeg": -13.841884362382196,
+     "raDeg": 217.41087198860401,
+     "decDeg": -13.841884322622,
      "abbr": "Lib"
     },
     {
      "lonDeg": 334,
-     "raDeg": 218.39172514476954,
-     "decDeg": -14.148806127032246,
+     "raDeg": 218.39172501835057,
+     "decDeg": -14.148806087779239,
      "abbr": "Lib"
     },
     {
      "lonDeg": 335,
-     "raDeg": 219.37521344494587,
-     "decDeg": -14.451737282248994,
+     "raDeg": 219.3752133181857,
+     "decDeg": -14.45173724351608,
      "abbr": "Lib"
     },
     {
      "lonDeg": 336,
-     "raDeg": 220.36136734881126,
-     "decDeg": -14.750577684620986,
+     "raDeg": 220.3613672217061,
+     "decDeg": -14.750577646421041,
      "abbr": "Lib"
     },
     {
      "lonDeg": 337,
-     "raDeg": 221.3502142941959,
-     "decDeg": -15.045227557712812,
+     "raDeg": 221.3502141667425,
+     "decDeg": -15.045227520058653,
      "abbr": "Lib"
     },
     {
      "lonDeg": 338,
-     "raDeg": 222.34177874225884,
-     "decDeg": -15.335587538804626,
+     "raDeg": 222.34177861445417,
+     "decDeg": -15.335587501709016,
      "abbr": "Lib"
     },
     {
      "lonDeg": 339,
-     "raDeg": 223.3360820981003,
-     "decDeg": -15.621558728046518,
+     "raDeg": 223.3360819699419,
+     "decDeg": -15.621558691522154,
      "abbr": "Lib"
     },
     {
      "lonDeg": 340,
-     "raDeg": 224.33314263318456,
-     "decDeg": -15.903042740019256,
+     "raDeg": 224.3331425046702,
+     "decDeg": -15.903042704078759,
      "abbr": "Lib"
     },
     {
      "lonDeg": 341,
-     "raDeg": 225.33297540987826,
-     "decDeg": -16.17994175768492,
+     "raDeg": 225.3329752810062,
+     "decDeg": -16.17994172234085,
      "abbr": "Lib"
     },
     {
      "lonDeg": 342,
-     "raDeg": 226.3355922084243,
-     "decDeg": -16.452158588702037,
+     "raDeg": 226.33559207919328,
+     "decDeg": -16.45215855396686,
      "abbr": "Lib"
     },
     {
      "lonDeg": 343,
-     "raDeg": 227.34100145668071,
-     "decDeg": -16.719596724070446,
+     "raDeg": 227.34100132708986,
+     "decDeg": -16.719596689956532,
      "abbr": "Lib"
     },
     {
      "lonDeg": 344,
-     "raDeg": 228.3492081629665,
-     "decDeg": -16.982160399061577,
+     "raDeg": 228.3492080330154,
+     "decDeg": -16.982160365581226,
      "abbr": "Lib"
     },
     {
      "lonDeg": 345,
-     "raDeg": 229.3602138523648,
-     "decDeg": -17.239754656379855,
+     "raDeg": 229.36021372205346,
+     "decDeg": -17.239754623545213,
      "abbr": "Lib"
     },
     {
      "lonDeg": 346,
-     "raDeg": 230.37401650684245,
-     "decDeg": -17.492285411490347,
+     "raDeg": 230.37401637617137,
+     "decDeg": -17.492285379313465,
      "abbr": "Lib"
     },
     {
      "lonDeg": 347,
-     "raDeg": 231.39061050955064,
-     "decDeg": -17.739659520037083,
+     "raDeg": 231.39061037852076,
+     "decDeg": -17.739659488529902,
      "abbr": "Lib"
     },
     {
      "lonDeg": 348,
-     "raDeg": 232.40998659367673,
-     "decDeg": -17.981784847265565,
+     "raDeg": 232.4099864622895,
+     "decDeg": -17.981784816439863,
      "abbr": "Lib"
     },
     {
      "lonDeg": 349,
-     "raDeg": 233.43213179621986,
-     "decDeg": -18.21857033935152,
+     "raDeg": 233.4321316644772,
+     "decDeg": -18.218570309218954,
      "abbr": "Lib"
     },
     {
      "lonDeg": 350,
-     "raDeg": 234.45702941706315,
-     "decDeg": -18.449926096526774,
+     "raDeg": 234.4570292849674,
+     "decDeg": -18.449926067098843,
      "abbr": "Lib"
     },
     {
      "lonDeg": 351,
-     "raDeg": 235.4846589837153,
-     "decDeg": -18.675763447881415,
+     "raDeg": 235.4846588512694,
+     "decDeg": -18.67576341916944,
      "abbr": "Lib"
     },
     {
      "lonDeg": 352,
-     "raDeg": 236.5149962220884,
-     "decDeg": -18.8959950277098,
+     "raDeg": 236.51499608929566,
+     "decDeg": -18.895994999724945,
      "abbr": "Lib"
     },
     {
      "lonDeg": 353,
-     "raDeg": 237.54801303367452,
-     "decDeg": -19.11053485325653,
+     "raDeg": 237.54801290053885,
+     "decDeg": -19.11053482600977,
      "abbr": "Lib"
     },
     {
      "lonDeg": 354,
-     "raDeg": 238.58367747947318,
-     "decDeg": -19.319298403706835,
+     "raDeg": 238.58367734599892,
+     "decDeg": -19.31929837720895,
      "abbr": "Lib"
     },
     {
      "lonDeg": 355,
-     "raDeg": 239.62195377101207,
-     "decDeg": -19.522202700254855,
+     "raDeg": 239.62195363720411,
+     "decDeg": -19.52220267451642,
      "abbr": "Lib"
     },
     {
      "lonDeg": 356,
-     "raDeg": 240.66280226878644,
-     "decDeg": -19.719166387071766,
+     "raDeg": 240.66280213465006,
+     "decDeg": -19.719166362103156,
      "abbr": "Sco"
     },
     {
      "lonDeg": 357,
-     "raDeg": 241.70617948842823,
-     "decDeg": -19.910109812985496,
+     "raDeg": 241.70617935396933,
+     "decDeg": -19.910109788796838,
      "abbr": "Sco"
     },
     {
      "lonDeg": 358,
-     "raDeg": 242.75203811489436,
-     "decDeg": -20.094955113673237,
+     "raDeg": 242.75203798011927,
+     "decDeg": -20.094955090274446,
      "abbr": "Sco"
     },
     {
      "lonDeg": 359,
-     "raDeg": 243.80032702494088,
-     "decDeg": -20.273626294158415,
+     "raDeg": 243.80032688985642,
+     "decDeg": -20.27362627155915,
      "abbr": "Sco"
     }
    ]
@@ -17175,92 +17176,92 @@
      {
       "abbr": "Psc",
       "solverLonDeg": 5.651625633239746,
-      "astropyLonDeg": 5.653409856464714,
-      "offsetArcsec": 6.423203609885064,
+      "astropyLonDeg": 5.6534098862670366,
+      "offsetArcsec": 6.42331089824566,
       "entered": "Psc"
      },
      {
       "abbr": "Ari",
       "solverLonDeg": 42.66366004943848,
-      "astropyLonDeg": 42.66174191031605,
-      "offsetArcsec": -6.905300840725204,
+      "astropyLonDeg": 42.661741940118375,
+      "offsetArcsec": -6.905193552364608,
       "entered": "Ari"
      },
      {
       "abbr": "Tau",
       "solverLonDeg": 67.39202690124512,
-      "astropyLonDeg": 67.38797731772067,
-      "offsetArcsec": -14.578500688014628,
+      "astropyLonDeg": 67.38797734752299,
+      "offsetArcsec": -14.578393399654033,
       "entered": "Tau"
      },
      {
       "abbr": "Gem",
       "solverLonDeg": 104.1437759399414,
-      "astropyLonDeg": 104.13797667324543,
-      "offsetArcsec": -20.877360105504295,
+      "astropyLonDeg": 104.13797670304776,
+      "offsetArcsec": -20.8772528171437,
       "entered": "Gem"
      },
      {
       "abbr": "Cnc",
       "solverLonDeg": 132.01342582702637,
-      "astropyLonDeg": 132.00780277820306,
-      "offsetArcsec": -20.242975763915183,
+      "astropyLonDeg": 132.00780280791227,
+      "offsetArcsec": -20.24286881074886,
       "entered": "Cnc"
      },
      {
       "abbr": "Leo",
       "solverLonDeg": 152.0670461654663,
-      "astropyLonDeg": 152.06235703770074,
-      "offsetArcsec": -16.880859956063432,
+      "astropyLonDeg": 152.06235706750306,
+      "offsetArcsec": -16.880752667702836,
       "entered": "Leo"
      },
      {
       "abbr": "Vir",
       "solverLonDeg": 187.85570526123047,
-      "astropyLonDeg": 187.85394925409932,
-      "offsetArcsec": -6.321625672137543,
+      "astropyLonDeg": 187.85394928390164,
+      "offsetArcsec": -6.321518383776947,
       "entered": "Vir"
      },
      {
       "abbr": "Lib",
       "solverLonDeg": 231.78360271453857,
-      "astropyLonDeg": 231.7861611183733,
-      "offsetArcsec": 9.210253804963031,
+      "astropyLonDeg": 231.78616114817564,
+      "offsetArcsec": 9.210361093425945,
       "entered": "Lib"
      },
      {
       "abbr": "Sco",
       "solverLonDeg": 255.60535717010498,
-      "astropyLonDeg": 255.60973230767996,
-      "offsetArcsec": 15.750495269935527,
+      "astropyLonDeg": 255.60973233748228,
+      "offsetArcsec": 15.750602558296123,
       "entered": "Sco"
      },
      {
       "abbr": "Oph",
       "solverLonDeg": 261.6218214035034,
-      "astropyLonDeg": 261.62658753897995,
-      "offsetArcsec": 17.158087715506554,
+      "astropyLonDeg": 261.6265875687822,
+      "offsetArcsec": 17.158195003662513,
       "entered": "Oph"
      },
      {
       "abbr": "Sgr",
       "solverLonDeg": 280.2380142211914,
-      "astropyLonDeg": 280.2435313274153,
-      "offsetArcsec": 19.861582406110756,
+      "astropyLonDeg": 280.24353135721765,
+      "offsetArcsec": 19.86168969447135,
       "entered": "Sgr"
      },
      {
       "abbr": "Cap",
       "solverLonDeg": 313.6827449798584,
-      "astropyLonDeg": 313.6880958317779,
-      "offsetArcsec": 19.26306691020727,
+      "astropyLonDeg": 313.6880958615802,
+      "offsetArcsec": 19.263174198567867,
       "entered": "Cap"
      },
      {
       "abbr": "Aqr",
       "solverLonDeg": 341.51339530944824,
-      "astropyLonDeg": 341.51722578872005,
-      "offsetArcsec": 13.789725378524054,
+      "astropyLonDeg": 341.5172258185224,
+      "offsetArcsec": 13.78983266688465,
       "entered": "Aqr"
      }
     ]
@@ -18105,113 +18106,113 @@
      {
       "abbr": "Oph",
       "solverLonDeg": 0.9360666275024414,
-      "astropyLonDeg": 0.9408331842161716,
-      "offsetArcsec": 17.15960416942859,
+      "astropyLonDeg": 0.9408333129249512,
+      "offsetArcsec": 17.160067521035273,
       "entered": "Oph"
      },
      {
       "abbr": "Sgr",
       "solverLonDeg": 19.66660499572754,
-      "astropyLonDeg": 19.67212294256315,
-      "offsetArcsec": 19.864608608196477,
+      "astropyLonDeg": 19.672123071271926,
+      "offsetArcsec": 19.865071959793568,
       "entered": "Sgr"
      },
      {
       "abbr": "Cap",
       "solverLonDeg": 53.23717498779297,
-      "astropyLonDeg": 53.242513279896244,
-      "offsetArcsec": 19.21785157178988,
+      "astropyLonDeg": 53.242513408605014,
+      "offsetArcsec": 19.21831492336139,
       "entered": "Cap"
      },
      {
       "abbr": "Aqr",
       "solverLonDeg": 81.00629329681396,
-      "astropyLonDeg": 81.01010424541309,
-      "offsetArcsec": 13.719414956847231,
+      "astropyLonDeg": 81.01010437412188,
+      "offsetArcsec": 13.719878308495481,
       "entered": "Aqr"
      },
      {
       "abbr": "Psc",
       "solverLonDeg": 105.7637767791748,
-      "astropyLonDeg": 105.76562159806491,
-      "offsetArcsec": 6.641348004382053,
+      "astropyLonDeg": 105.7656217267737,
+      "offsetArcsec": 6.641811356030303,
       "entered": "Psc"
      },
      {
       "abbr": "Cet",
       "solverLonDeg": 120.44843292236328,
-      "astropyLonDeg": 120.44865033300593,
-      "offsetArcsec": 0.7826783135328697,
+      "astropyLonDeg": 120.44865046171469,
+      "offsetArcsec": 0.7831416650788015,
       "entered": "Cet"
      },
      {
       "abbr": "Psc",
       "solverLonDeg": 121.45045375823975,
-      "astropyLonDeg": 121.45073865856973,
-      "offsetArcsec": 1.0256411879538518,
+      "astropyLonDeg": 121.45073878727851,
+      "offsetArcsec": 1.0261045395509427,
       "entered": "Psc"
      },
      {
       "abbr": "Ari",
       "solverLonDeg": 142.89092826843262,
-      "astropyLonDeg": 142.88909125011412,
-      "offsetArcsec": -6.613265946589308,
+      "astropyLonDeg": 142.8890913788229,
+      "offsetArcsec": -6.6128025949410585,
       "entered": "Ari"
      },
      {
       "abbr": "Tau",
       "solverLonDeg": 166.63393306732178,
-      "astropyLonDeg": 166.62988589955495,
-      "offsetArcsec": -14.56980396058043,
+      "astropyLonDeg": 166.6298860282637,
+      "offsetArcsec": -14.569340609034498,
       "entered": "Tau"
      },
      {
       "abbr": "Ori",
       "solverLonDeg": 201.0542116165161,
-      "astropyLonDeg": 201.04846228901295,
-      "offsetArcsec": -20.697579011402922,
+      "astropyLonDeg": 201.04846241772174,
+      "offsetArcsec": -20.697115659754672,
       "entered": "Ori"
      },
      {
       "abbr": "Gem",
       "solverLonDeg": 203.59519004821777,
-      "astropyLonDeg": 203.58938981555403,
-      "offsetArcsec": -20.88083758948187,
+      "astropyLonDeg": 203.5893899442628,
+      "offsetArcsec": -20.88037423793594,
       "entered": "Gem"
      },
      {
       "abbr": "Cnc",
       "solverLonDeg": 231.56644248962402,
-      "astropyLonDeg": 231.56083186324685,
-      "offsetArcsec": -20.19825495783607,
+      "astropyLonDeg": 231.56083199195564,
+      "offsetArcsec": -20.19779160618782,
       "entered": "Cnc"
      },
      {
       "abbr": "Leo",
       "solverLonDeg": 251.5975980758667,
-      "astropyLonDeg": 251.5929285976104,
-      "offsetArcsec": -16.81012172264218,
+      "astropyLonDeg": 251.59292872631923,
+      "offsetArcsec": -16.80965837089161,
       "entered": "Leo"
      },
      {
       "abbr": "Vir",
       "solverLonDeg": 287.1953544616699,
-      "astropyLonDeg": 287.1936083291657,
-      "offsetArcsec": -6.28607701510191,
+      "astropyLonDeg": 287.1936084578746,
+      "offsetArcsec": -6.285613663249023,
       "entered": "Vir"
      },
      {
       "abbr": "Lib",
       "solverLonDeg": 330.9843006134033,
-      "astropyLonDeg": 330.9868527277373,
-      "offsetArcsec": 9.187611602328616,
+      "astropyLonDeg": 330.98685285644603,
+      "offsetArcsec": 9.18807495377223,
       "entered": "Lib"
      },
      {
       "abbr": "Sco",
-      "solverLonDeg": 355.90563011169434,
-      "astropyLonDeg": 355.9101036042907,
-      "offsetArcsec": 16.10457334700186,
+      "solverLonDeg": 355.90563106536865,
+      "astropyLonDeg": 355.91010373299935,
+      "offsetArcsec": 16.10160347049714,
       "entered": "Sco"
      }
     ]

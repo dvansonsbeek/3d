@@ -2103,6 +2103,7 @@ export const VALUES = {
               dtStackWithheldEraRmsReducedMinSeconds: { get: () => S().reduced_sets_rms_min_s, render: s1, unit: 's', note: 'the best held-out RMS among the seven reduced sets (four leave-one-out triples, the nested cascade)' },
               dtStackWithheldEraRmsReducedMaxSeconds: { get: () => S().reduced_sets_rms_max_s, render: s1, unit: 's', note: 'the worst held-out RMS among the seven reduced sets' },
               dtStackWithheldEraBestReducedSetLabel: { get: () => LABEL[bestReduced().flag_set], render: (v) => String(v), note: 'the reduced set with the best held-out RMS' },
+              dtStackWithheldEraWorstReducedSetLabel: { get: () => LABEL[reduced().reduce((a, r) => (!a || r.held_out.rms_fitted_stack_s > a.held_out.rms_fitted_stack_s ? r : a), null).flag_set], render: (v) => String(v), note: 'the reduced set with the worst held-out RMS — the set a surface names beside dtStackWithheldEraRmsReducedMaxSeconds (a typed name beside a keyed number drifted apart: the prose read "without Bond" while the record\'s worst was "without Jose5")' },
               dtStackWithheldEraReducedSetsBetterThanFull: { get: () => S().reduced_sets_better_than_full.length, render: (v) => String(v), note: 'how many of the seven reduced sets predict the withheld era better than the full set' },
               dtStackWithheldEraRmsFullSetNoSwingSeconds: { get: () => wh().summary.no_swing.full_set_rms_s, render: s1, unit: 's', note: 'the full four-harmonic set with NO swing columns (the harmonics alone), held-out RMS' },
               dtStackWithheldEraRmsBondHallstattSeconds: { get: () => row('shipped_kicks', 'bond_hallstatt').held_out.rms_fitted_stack_s, render: s1, unit: 's', note: 'held-out RMS of Bond and Hallstatt alone (with the swing kicks)' },
@@ -2635,8 +2636,13 @@ export const VALUES = {
      *  without the lunar torque's growth and the obliquity factor (the paper's "pure spin scaling") */
     out.wuPrecession650MaArcsecPerYr = { get: () => 67.64, render: (v) => Number(v).toFixed(2), unit: '″/yr', note: 'Wu et al. 2024 (sciadv.ado2412): the cyclostratigraphic precession constant inferred at 650 Ma — a citation value, the leg-1 referee' };
     out.earthPrecSpinOnly650MaArcsecPerYr = { get: () => dtl().precessionRateJ2000ArcsecPerYr() * dtl().meanLodSecondsAtAge(0) / dtl().meanLodSecondsAtAge(650), render: (v) => Number(v).toFixed(1), unit: '″/yr', note: 'p₀ scaled by the spin alone, ω(650 Ma)/ω₀ on the chain\'s LOD — no lunar-torque growth, no obliquity factor' };
-    out.earthPrecSpinOnlyShortfall650MaPct = { get: () => 100 * (1 - out.earthPrecSpinOnly650MaArcsecPerYr.get() / 67.64), render: (v) => String(Math.round(v)), unit: '%', note: 'how far the spin-only rate falls short of Wu 2024\'s 650 Ma constant' };
-    out.earthPrecComposedVsWu650MaPct = { get: () => 100 * (composedAt(650) / 67.64 - 1), render: (v) => String(Math.round(v)), unit: '%', note: 'the composed precession rate of date at 650 Ma against Wu 2024\'s cyclostratigraphic constant, (ψ̇(650 Ma)/67.64 − 1) × 100 — leg 1\'s headline margin (the abstract\'s "to within"; a typed "4%" until 25.45.0). Rendered to the integer like its shortfall sibling: the unrounded value is 3.9 while the PRINTED 70.2/67.64 reads 3.8, and an integer keeps the two consistent' };
+    /** The two percentages are read beside their PRINTED operands ("70.0″/yr against 67.64", "59.2″/yr"), so each is
+     *  computed from the operand AS RENDERED and shown to one decimal: the printed pair reproduces the printed percentage
+     *  by construction. An integer computed from the unrounded rate failed this when 3.52 % rounded up while the printed
+     *  70.0/67.64 read 3.49 % (the shortfall alike: 12.52 against the printed 12.48). */
+    const printedRateArcsecPerYr = (/** @type {string} */ key) => registryNumber(out[key].render(out[key].get()));
+    out.earthPrecSpinOnlyShortfall650MaPct = { get: () => 100 * (1 - printedRateArcsecPerYr('earthPrecSpinOnly650MaArcsecPerYr') / 67.64), render: (v) => Number(v).toFixed(1), unit: '%', note: 'how far the spin-only rate falls short of Wu 2024\'s 650 Ma constant — on the rate as PRINTED (earthPrecSpinOnly650MaArcsecPerYr), one decimal, so the printed pair reproduces it' };
+    out.earthPrecComposedVsWu650MaPct = { get: () => 100 * (printedRateArcsecPerYr('earthPrecComposed650MaArcsecPerYr') / 67.64 - 1), render: (v) => Number(v).toFixed(1), unit: '%', note: 'the composed precession rate of date at 650 Ma against Wu 2024\'s cyclostratigraphic constant, (ψ̇(650 Ma)/67.64 − 1) × 100 — leg 1\'s headline margin (the abstract\'s "to within"), on the rate as PRINTED (earthPrecComposed650MaArcsecPerYr), one decimal, so the printed pair reproduces it' };
     out.earthPrecObliquityFactorDevonianPct = { get: () => 100 * (dtl().precessionObliquityFactorAtAge(380) - 1), render: (v) => Number(v).toFixed(2), unit: '%', note: 'cos ε̄(t)/cos ε̄(0) − 1 at the Devonian — what the cited mean obliquity adds to the precession rate of date' };
     return out;
   })(),
@@ -3904,6 +3910,12 @@ export const VALUES = {
       genesisFirstSolarEclipseGamma: { get: () => genesisEclipse().gamma, render: (v) => Number(v).toFixed(4), unit: '' },
       genesisFirstSolarEclipseUmbraRadiusKm: { get: () => Math.abs(genesisEclipse().umbraKm), render: (v) => thousands(Math.round(v)), unit: 'km', note: 'on the fundamental plane; total where the finder\'s umbra radius is negative' },
       genesisFirstSolarEclipsePenumbraRadiusKm: { get: () => genesisEclipse().penumbraKm, render: (v) => thousands(Math.round(v)), unit: 'km' },
+      // the modern comparator of the genesis umbra, on the SAME instrument and the SAME plane: the largest umbra radius
+      // on the fundamental plane among the total-geometry solar eclipses the finder lists over 1900–2100 (the JPL-gated
+      // century on each side of J2000). A typed comparator had drifted two ways ("under 100 km" in the paper, "a tenth"
+      // of 1,551 km on the website): measured 2026-12-28, the maximum 101.9 km (mid-2000, the Moon near perigee), the
+      // median 51.9, the 2024-04-08 eclipse 65.2 — the ground path is wider by the oblique projection (doc 111 §1.35).
+      solarUmbraRadiusModernMaxKm: { get: () => { const m = physModel(); let best = 0; for (const ev of m.eclipse.findSolarInRange(2415020.5, 2488069.5)) { const u = m.eclipse.shadowRadiiAtJD(ev.jd).umbraKm; if (u < 0 && -u > best) best = -u; } return best; }, render: (v) => String(Math.round(v)), unit: 'km', note: 'the largest umbra radius on the fundamental plane among the total-geometry solar eclipses of 1900–2100, the model\'s own finder and Besselian tier (the genesis row\'s instrument)' },
       genesisFirstSolarEclipseMoonDistanceKm: { get: () => genesisEclipse().moonDistanceKm, render: (v) => thousands(Math.round(v)), unit: 'km' },
       genesisFirstSolarEclipseSynodicMonthDays: { get: () => genesisEclipse().synodicMonthDays, render: (v) => Number(v).toFixed(4), unit: 'd', note: 'the month OF DATE the finder stepped with' },
       tidalLockDaysPerYear: { get: () => C.meanSolarYearDays / Math.round(lockLodSeconds() / 86400), render: (v) => Number(v).toFixed(1), unit: 'd/yr', note: 'over the rounded 47-day lock LOD (site convention)' },

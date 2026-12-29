@@ -1,7 +1,7 @@
 ---
 docVersion: 1.0
-modelVersion: v34.0
-coefficients: sha256:0f5b5242462ad2eb
+modelVersion: v34.1
+coefficients: sha256:f958c725d0b22916
 status: current
 ---
 
@@ -425,7 +425,7 @@ corpus moved with the Moon: its −400 century's standard error fell from 188 to
 |:---|:---|
 | lunar-canon-TD | 2499.6511 / 0.731 / 3.9× / stands; 1666.4340 / 0.379 / 1.0× / stands |
 | lunar-canon-TD-anomaly-term-removed | 2499.6511 / 0.731 / 3.8× / stands; 1666.4340 / 0.380 / 1.0× / stands |
-| lunar-canon-TD-opposition | 3.6174 / 7.038 / 94.0× / stands; 1.2033 / 2.278 / 10.8× / stands; 1.3822 / 1.646 / 5.6× / stands; 1.8030 / 1.587 / 5.1× / stands; 3.6135 / 1.434 / 4.3× / stands; 1.8087 / 1.373 / 3.9× / stands |
+| lunar-canon-TD-opposition | 3.6174 / 7.038 / 94.0× / stands; 1.2033 / 2.279 / 10.8× / stands; 1.3822 / 1.646 / 5.6× / stands; 1.8030 / 1.587 / 5.1× / stands; 3.6135 / 1.434 / 4.3× / stands; 1.8087 / 1.373 / 3.9× / stands |
 | lunar-canon-TD-opposition-node-term-removed | 1.1274 / 4.148 / 273.3× / stands; 1.1270 / 0.913 / 13.2× / stands; 3.6174 / 0.870 / 11.0× / stands; 1.1278 / 0.828 / 10.9× / stands; 2499.6511 / 0.738 / 8.6× / stands; 1.0593 / 0.600 / 5.7× / stands |
 | lunar-canon-TD-opposition-five-term-removed | 2499.6511 / 0.737 / 4.7× / stands; 1666.4340 / 0.379 / 1.3× / stands |
 <!-- /generated:doc112-lunar -->

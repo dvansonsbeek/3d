@@ -65,7 +65,8 @@ const SELF_REL = 'tools/explore/t7-export-orbital-histories.mjs';
 // the J₂ ratio of date rides, the embed (the generated constants and the fitted
 // coefficients) and the two fitted inputs. The forecast → J₂ ratio → forward ε
 // → ice fit → forecast loop is closed by the cascade's fixed point: the rows are
-// recorded at six decimals and ε moves < 1e-9° per 1e-4 of ice coefficient.
+// recorded at the referee's precision (RECORDED_DIGITS below) and a round moves
+// them by a thousandth of the change before it.
 const INPUTS = ['data/nbody-secular-series.json', 'data/nbody-deep-secular-modes.json',
   'packages/physics/src/earth/deep-orbital-history.cjs', 'packages/physics/src/planets/chain-artifact.js',
   'tools/lib/deep-orbital-history.js', 'tools/lib/deep-time.js', 'tools/lib/constants.js', SELF_REL,
@@ -89,16 +90,23 @@ const T_MAX_FWD_YR = 1000000;   // plan 68 A: the forward artifact's reach (insi
 const LAT_DEG = 65, SOLAR_LON_DEG = 90, S0_WM2 = 1361;
 const SMX_SCAN_STEP_DEG = 0.5;  // the summer-maximum scan over the solar longitude (plan 68: Ganopolski 2016's smx65 metric)
 // The columns are RECORDED at their physical precision (CLAUDE.md §1.32, doc 111 §1.32). Ahead of J2000 the rows
-// run on the GIA channel's forecast — the ice-response fit on the forward forcing these rows ARE, through the
-// embed's forecast artifact — so a raw double never settles. Measured 2026-12-15 (plan 69 C), the per-pass change
-// of the forward rows on identical declared inputs: ε 1.4e-11° → 1.5e-13°, ϖ 9.8e-10° → 1.4e-12°, e·sin ϖ
-// 6.6e-13 → 5.9e-16, the insolations 6.4e-10 → 2.9e-12 W/m² (gain 0.001–0.01 per pass; e does not move), each
-// pass re-staling the two banks (3.5 h). The grains sit four to six orders below the model's own accuracy (the
-// obliquity vs La2004 over the last Myr 0.034° RMS; the precession phase at +1 Myr a few degrees) and five orders
-// above the loop's jitter, so one export reaches the fixed point by construction; each column's distance to its
-// nearest rounding boundary is printed and flagged when within ten times the jitter (the T1 export's precedent).
-const RECORDED_DIGITS = { e: 9, eps_deg: 6, peri_of_date_deg: 5, e_sin_peri: 8, q65n_june_wm2: 5, smx65_wm2: 5 };
-const LOOP_JITTER = { e: 0, eps_deg: 1.5e-13, peri_of_date_deg: 1.4e-12, e_sin_peri: 5.9e-16, q65n_june_wm2: 2.9e-12, smx65_wm2: 2.9e-12 };
+// run on the GIA channel's forecast — the threshold ice on the forward forcing these rows ARE, through the embed's
+// forecast artifact — so a raw double never settles: the loop is a smooth CONTRACTION of ~1e-3 per cascade round
+// (measured 2026-12-28 on the unseated walk with the forecast embed swapped: a physics change that moved smx65 by
+// 3.5e-3 W/m² moved the next round's rows by ε 1.1e-7°, ϖ 2.8e-6°, e·sin ϖ 1.8e-9, the insolations 3.6e-6 W/m²,
+// zero at J2000 and growing to +1 Myr; no regime switch moved — a switch moves only under ≥ 1e-2 W/m² of forcing
+// noise; e does not ride the loop). The physical precision is the referee's: against La2004 over 0–100 kyr the
+// columns read e 2.4e-5, ε 5.4e-3°, ϖ 0.44°, e·sin ϖ 1.7e-4, the insolations 0.17 W/m² RMS (over 1 Myr 0.035°,
+// 4.3°, 1.7e-3, 1.8 W/m²); the grains sit ten times below that, so the drawn CO₂ scenario's own effect on the forward
+// orbit (ε 5e-3°, smx65 0.27 W/m² between the natural and the 1000-GtC inception) stays resolved while a round's
+// contraction flips a recorded digit with a probability of order rows × δ/(2·grain) per column per round, and the
+// former six-decimal grains flipped 10–42 rows every round (plan 78's three rounds, plan 70's four). LOOP_DELTA is
+// that measured round-2 movement per column (its maximum, reached at +1 Myr; the past rows do not ride the loop);
+// the EXPECTED number of forward rows whose recorded digit the next round flips is printed per column and flagged
+// from 0.2 up — a nearest-boundary distance says nothing here, since among 6,400 rows one always sits within a
+// row-count-th of the grain from a boundary.
+const RECORDED_DIGITS = { e: 6, eps_deg: 4, peri_of_date_deg: 2, e_sin_peri: 5, q65n_june_wm2: 2, smx65_wm2: 2 };
+const LOOP_DELTA = { e: 0, eps_deg: 1.1e-7, peri_of_date_deg: 2.8e-6, e_sin_peri: 1.8e-9, q65n_june_wm2: 3.6e-6, smx65_wm2: 3.5e-6 };
 /** @type {Record<string, number>} the smallest distance of any raw value to a rounding boundary, per column */
 const boundaryDistance = Object.fromEntries(Object.keys(RECORDED_DIGITS).map((k) => [k, Infinity]));
 /** The recorded value of column k: the raw double at the column's grain (the shortest decimal), the boundary tracked. */
@@ -164,10 +172,11 @@ console.log(`  J2000: e ${j2000.e.toFixed(7)} · ε ${j2000.epsDeg.toFixed(5)}°
 for (const k of ['e', 'eps_deg', 'e_sin_peri', 'q65n_june_wm2', 'smx65_wm2']) { const s = stats(rows[k]); console.log(`  ${k.padEnd(14)} min ${s.min.toFixed(5)}  max ${s.max.toFixed(5)}  mean ${s.mean.toFixed(5)}`); }
 console.log(`Forward (plan 68 A): ${rowsFwd.e.length} rows, 0 … +${T_MAX_FWD_YR} yr`);
 for (const k of ['e', 'eps_deg', 'e_sin_peri', 'q65n_june_wm2', 'smx65_wm2']) { const s = stats(rowsFwd[k]); console.log(`  ${k.padEnd(14)} min ${s.min.toFixed(5)}  max ${s.max.toFixed(5)}  mean ${s.mean.toFixed(5)}`); }
-console.log('Recorded grain per column (both artifacts) and the nearest rounding boundary over every row:');
+console.log('Recorded grain per column (both artifacts), the nearest rounding boundary over every row, and the forward rows the next cascade round is expected to flip (rows × δ/(2·grain)):');
 for (const [k, d] of Object.entries(RECORDED_DIGITS)) {
   const dist = boundaryDistance[k];
-  console.log(`  ${k.padEnd(18)} 1e-${d}  boundary ${dist.toExponential(2)} away${dist < 10 * LOOP_JITTER[k] ? ' — WITHIN THE LOOP JITTER: the next cascade may flip the last digit' : ''}`);
+  const expectedFlips = rowsFwd.e.length * LOOP_DELTA[k] / (2 * 10 ** -d);
+  console.log(`  ${k.padEnd(18)} 1e-${d}  boundary ${dist.toExponential(2)} away  expected flips ${expectedFlips.toFixed(3)}${expectedFlips >= 0.2 ? ' — THE GRAIN IS INSIDE THE LOOP\'S ROUND DELTA: another cascade round is likely' : ''}`);
 }
 
 if (process.argv.includes('--write')) {

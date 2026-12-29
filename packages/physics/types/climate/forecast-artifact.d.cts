@@ -8,9 +8,6 @@ export const FORECAST_ARTIFACT: Readonly<{
     };
     forcing: {
         t_yr_from_j2000: number[];
-        e: number[];
-        eps_deg: number[];
-        e_sin_peri: number[];
         smx65_wm2: number[];
     };
     co2: {
@@ -102,4 +99,4 @@ export const FORECAST_ARTIFACT: Readonly<{
         };
     };
 }>;
-export const FORECAST_ARTIFACT_HASH: "ed9d334c1621d970";
+export const FORECAST_ARTIFACT_HASH: "68b8a9ea05ef50db";

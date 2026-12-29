@@ -22,7 +22,7 @@
     "planetaryPart": 0.36
    },
    "atPlus3000": {
-    "total": 0.05,
+    "total": 0.049,
     "lunisolarPart": -0.128,
     "planetaryPart": 0.178
    },
@@ -363,7 +363,7 @@
     "obliquityArcsec": 0.102,
     "eclipticPoleArcsec": 0.364,
     "solarTorqueFactorMinusOne": -0.000001671,
-    "ellipticityFactorMinusOne": -0.000007744
+    "ellipticityFactorMinusOne": -0.000007743
    },
    {
     "year": 2500,
@@ -378,11 +378,11 @@
     "obliquityArcsec": 0.191,
     "eclipticPoleArcsec": 0.307,
     "solarTorqueFactorMinusOne": -0.000003355,
-    "ellipticityFactorMinusOne": -0.000011275
+    "ellipticityFactorMinusOne": -0.000011274
    },
    {
     "year": 2750,
-    "equinoxArcsec": 0.113,
+    "equinoxArcsec": 0.112,
     "secularOnlyArcsec": -0.297,
     "solarTorqueOnlyArcsec": -0.202,
     "ellipticityOnlyArcsec": 0.017,
@@ -393,22 +393,22 @@
     "obliquityArcsec": 0.293,
     "eclipticPoleArcsec": 0.298,
     "solarTorqueFactorMinusOne": -0.000005061,
-    "ellipticityFactorMinusOne": -0.000010416
+    "ellipticityFactorMinusOne": -0.000010412
    },
    {
     "year": 3000,
-    "equinoxArcsec": 0.05,
+    "equinoxArcsec": 0.049,
     "secularOnlyArcsec": -0.574,
     "solarTorqueOnlyArcsec": -0.404,
     "ellipticityOnlyArcsec": -0.121,
     "lunisolarPartArcsec": -0.128,
     "planetaryPartArcsec": 0.178,
-    "iau2006Arcsec": 0.018,
+    "iau2006Arcsec": 0.017,
     "vondrakMinusIau2006Arcsec": -0.032,
     "obliquityArcsec": 0.367,
     "eclipticPoleArcsec": 0.233,
     "solarTorqueFactorMinusOne": -0.00000678,
-    "ellipticityFactorMinusOne": -0.000012624
+    "ellipticityFactorMinusOne": -0.000012619
    }
   ]
  },
@@ -473,13 +473,13 @@
   "generator": "node tools/verify/equinox-vs-vondrak.js --write",
   "runtime_sec": 3,
   "files": {
-   "data/ice-threshold-fit.json": "sha256-content:9302dab2097383d1d74866f65de191d4e4a64e5ccdb2adcbe0c658f76d1ae6b3",
+   "data/ice-threshold-fit.json": "sha256-content:c51f73b59a70bec0b5cfa89a1f58ed77524bdea6978ae595899a5c0de9198212",
    "data/la2004-earth-51myr-back.asc": "sha256:3f13b9f8e69085baf40bc67a2669e6f6af4148fef9218ed2158772aa91e35f8c",
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
    "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:5ae4795cfd43c5be0da53daae8f3e77431e3934310a4479378ab1b8cb13bdb14",
-   "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
+   "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:0006d1e1e3fac09b6c318df643a114fedde4ebd684fbfe7ad41383cc0368505c",
+   "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:d60d21fb483ed98a6ed7002e7c77e8b29e0018dd091cbf3105e8f76ec5c5f0f5",
    "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
    "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
    "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",

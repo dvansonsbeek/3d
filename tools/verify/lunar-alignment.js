@@ -88,7 +88,8 @@ const INPUT_FILES = [
   'packages/physics/src/climate/ice-threshold-model.cjs',
   'packages/physics/src/climate/committed-melt.cjs',
   'packages/physics/src/earth/day-length-law.cjs',
-  'data/ice-threshold-fit.json',
+  // the ice threshold fit is declared through the embed (constants/coefficients.js, its `shipped` block by tokens),
+  // never through its record's diagnostics (the loop's-grain measurement of 2026-12-28)
   'public/input/gia-load-physics.json',
   // THE REST OF WHAT THIS CAMPAIGN ACTUALLY RUNS ON (measured, 2026-09-30):
   // the deep-eccentricity slope anchor (e338d1bd) moved the per-century

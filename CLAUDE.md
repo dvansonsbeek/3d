@@ -437,6 +437,12 @@ the gate it became.
   REFUSES a history it cannot read (a depth-1 checkout read every version as
   covered — CI blind on two pushes); `check:package-bumps`, ci.yml
   `fetch-depth: 0`. (§1.70)
+- **A record's DIAGNOSTIC digits are not an input, and a loop's grain is set on
+  its consumer's sensitivity** — a tier declares the embed that carries the
+  values it runs on, never the fit record beside it (two banks re-ran on an R²'s
+  sixth decimal); an embed carries only what is READ; a loop's round movement is
+  MEASURED on a swapped vintage and the exporter prints the rows the next round
+  flips (`t7-export-orbital-histories.mjs`). (§1.71)
 
 ---
 

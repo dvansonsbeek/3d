@@ -16,8 +16,9 @@
 //
 // RECORDED, never fitted: the rule's CO₂ slope; the source's five parameters. RECORDED AT PHYSICAL PRECISION (doc 111 §1.32 — the fit sits in
 // the cascade loop through the channel and the ΔT fit): the window's normalisation (the forcing's mean and sd at
-// 1e-4 W m⁻², the truncated series' at 1e-6), the metre line at 1 mm, the state at J2000 (v at 1e-6) — a re-run on
-// identical physics writes identical content.
+// 1e-4 W m⁻², the truncated series' at 1e-6), the metre line at 1 mm, the state at J2000 (v at 1e-6), the scores at
+// 1e-4 (an R² at six decimals moved under 1e-4 W m⁻² of forcing noise while no switch and no shipped value moved —
+// the loop's-grain measurement of 2026-12-28) — a re-run on identical physics writes identical content.
 //
 // THE RULES (plan 70 §3), printed and recorded: (1) the fitted switch level in W m⁻² above the rule's β (the switch
 // precedes the 15-m state); (2) the stack's terminations (mid-rise instants) each matched by the model's mid-rise
@@ -81,7 +82,7 @@ const TERMINATION_RATE_M_PER_KYR = 6;           // the stack's terminations: ris
 const TERMINATION_SEPARATION_KYR = 40;
 const RULE2_TOL_KYR = 6;
 const RULE4_WINDOW_KYR = [0, 20];
-const PRECISION = { forcingWm2: 4, truncated: 6, metres: 3, state: 6, score: 6 };
+const PRECISION = { forcingWm2: 4, truncated: 6, metres: 3, state: 6, score: 4 };
 const CROSS_TOL = 1e-9;
 /** the scan, the source's robust ranges as integer grids (the shipped values are exact decimals) */
 const SCAN = {

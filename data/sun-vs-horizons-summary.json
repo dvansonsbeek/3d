@@ -12,8 +12,8 @@
     "unit": "arcsec (model − Horizons)",
     "all": {
       "n": 219152,
-      "mean": 0.555119,
-      "sd": 3.143503
+      "mean": 0.555123,
+      "sd": 3.143499
     },
     "window1970to2049": {
       "n": 2922,
@@ -61,8 +61,8 @@
         "from": 2000,
         "to": 3000,
         "n": 36525,
-        "mean": -0.930972,
-        "sd": 1.263349
+        "mean": -0.930946,
+        "sd": 1.263326
       }
     ],
     "perCentury": [
@@ -381,50 +381,50 @@
       {
         "century": 2200,
         "n": 3652,
-        "mean": -0.402167,
+        "mean": -0.402166,
         "sd": 0.709722
       },
       {
         "century": 2300,
         "n": 3653,
-        "mean": -0.391163,
+        "mean": -0.39116,
         "sd": 0.707834
       },
       {
         "century": 2400,
         "n": 3652,
-        "mean": -0.743402,
+        "mean": -0.743395,
         "sd": 0.771794
       },
       {
         "century": 2500,
         "n": 3653,
-        "mean": -1.292234,
+        "mean": -1.292218,
         "sd": 0.786614
       },
       {
         "century": 2600,
         "n": 3652,
-        "mean": -1.237796,
+        "mean": -1.237767,
         "sd": 0.712981
       },
       {
         "century": 2700,
         "n": 3653,
-        "mean": -1.646002,
-        "sd": 0.747062
+        "mean": -1.645955,
+        "sd": 0.747061
       },
       {
         "century": 2800,
         "n": 3652,
-        "mean": -2.264761,
-        "sd": 0.693189
+        "mean": -2.264693,
+        "sd": 0.693187
       },
       {
         "century": 2900,
         "n": 3653,
-        "mean": -2.571177,
-        "sd": 0.609277
+        "mean": -2.571084,
+        "sd": 0.609276
       }
     ]
   },
@@ -432,8 +432,8 @@
     "unit": "minutes (model − Horizons, TT)",
     "all": {
       "n": 24001,
-      "mean": -0.22648,
-      "sd": 1.272923
+      "mean": -0.226482,
+      "sd": 1.272922
     },
     "perMillennium": [
       {
@@ -475,8 +475,8 @@
         "from": 2000,
         "to": 3000,
         "n": 4000,
-        "mean": 0.372136,
-        "sd": 0.525641
+        "mean": 0.372125,
+        "sd": 0.525632
       }
     ],
     "perCentury": [
@@ -795,63 +795,63 @@
       {
         "century": 2200,
         "n": 400,
-        "mean": 0.158388,
+        "mean": 0.158387,
         "sd": 0.301731
       },
       {
         "century": 2300,
         "n": 400,
-        "mean": 0.151822,
+        "mean": 0.151821,
         "sd": 0.304286
       },
       {
         "century": 2400,
         "n": 400,
-        "mean": 0.295453,
+        "mean": 0.29545,
         "sd": 0.331494
       },
       {
         "century": 2500,
         "n": 400,
-        "mean": 0.519473,
+        "mean": 0.519466,
         "sd": 0.346417
       },
       {
         "century": 2600,
         "n": 400,
-        "mean": 0.49506,
+        "mean": 0.495048,
         "sd": 0.323738
       },
       {
         "century": 2700,
         "n": 400,
-        "mean": 0.663641,
-        "sd": 0.332276
+        "mean": 0.663622,
+        "sd": 0.332275
       },
       {
         "century": 2800,
         "n": 400,
-        "mean": 0.912747,
-        "sd": 0.312207
+        "mean": 0.912719,
+        "sd": 0.312206
       },
       {
         "century": 2900,
         "n": 400,
-        "mean": 1.038792,
-        "sd": 0.27502
+        "mean": 1.038754,
+        "sd": 0.275019
       }
     ]
   },
   "inputs": {
     "generator": "node tools/verify/sun-vs-horizons.js --write",
-    "runtime_sec": 54,
+    "runtime_sec": 46,
     "files": {
-      "data/ice-threshold-fit.json": "sha256-content:9302dab2097383d1d74866f65de191d4e4a64e5ccdb2adcbe0c658f76d1ae6b3",
+      "data/ice-threshold-fit.json": "sha256-content:c51f73b59a70bec0b5cfa89a1f58ed77524bdea6978ae595899a5c0de9198212",
       "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
       "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
       "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
-      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:5ae4795cfd43c5be0da53daae8f3e77431e3934310a4479378ab1b8cb13bdb14",
-      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:b4a04e9d2ca4aec918d2c8c993170a3c3b26ef488fe9f636d0a3938f73dcebff",
+      "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:0006d1e1e3fac09b6c318df643a114fedde4ebd684fbfe7ad41383cc0368505c",
+      "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:d60d21fb483ed98a6ed7002e7c77e8b29e0018dd091cbf3105e8f76ec5c5f0f5",
       "packages/physics/src/climate/ice-load-artifact.cjs": "sha256-tokens:9ffd158782f4b483399be71da4f605e7cd05585e72efff7f37ee6ae994b3ed13",
       "packages/physics/src/climate/ice-response.cjs": "sha256-tokens:10be6a74ff863c2f48f80e5e8d9c91c9265800280fff5e0daf7835a6d4a0afa0",
       "packages/physics/src/climate/ice-threshold-model.cjs": "sha256-tokens:e6d178d68b5f49bfa361dd9764af0515689585b66c17228e923f9f7cd32794c5",

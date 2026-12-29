@@ -376,11 +376,12 @@ module.exports = { MOON_DISTANCE_ARTIFACT, MOON_DISTANCE_ARTIFACT_HASH };
 // embedded VERBATIM so the package, the browser and the Node twin read ONE table (climate/gia-channel.cjs maps LR04 onto
 // the stack's metres by its own least-squares line at construction). The forecast's forcing: the model's own orbital
 // histories ahead of J2000 (data/model-orbital-histories-forward.json, +1 Myr) with the last 10 kyr of the past export
-// (data/t7-model-orbital-histories.json — the fitted lag reads them), the measured CO₂ (public/input/epica-co2-data.json
-// whole; public/input/cenco2pip-data.json to 1 Ma, the relaxation's warm-up) and the cited scenarios
-// (public/input/co2-scenarios.json) — the fit's own evaluator (climate/ice-response.cjs) runs on exactly these, so the
-// channel's forward ≡ the fit artifact's forward table. check:artifacts pins the governed JSON sources; this module's
-// check mode pins the embeds ↔ their sources.
+// (data/t7-model-orbital-histories.json — the continuity rows), ONE column — smx65, the summer-maximum insolation the
+// threshold model reads (plan 70) —, the measured CO₂ (public/input/epica-co2-data.json whole;
+// public/input/cenco2pip-data.json to 1 Ma, the relaxation's warm-up) and the cited scenarios
+// (public/input/co2-scenarios.json) — the one-home evaluator (climate/ice-threshold-model.cjs) runs on exactly these,
+// so the channel's forward ≡ the fit artifact's forward table. check:artifacts pins the governed JSON sources; this
+// module's check mode pins the embeds ↔ their sources.
 const ICE_LOAD_SEA_LEVEL_PATH = join(ROOT, 'data/spratt-lisiecki-2016-sea-level.txt');
 const ICE_LOAD_LR04_PATH = join(ROOT, 'data/lr04-stack.txt');
 const OUT_ICE_LOAD = join(ROOT, 'packages/physics/src/climate/ice-load-artifact.cjs');
@@ -441,8 +442,11 @@ module.exports = { ICE_LOAD_ARTIFACT, ICE_LOAD_ARTIFACT_HASH };
 function buildForecastArtifact() {
   const past = readData('t7-model-orbital-histories.json');
   const fwd = readData('model-orbital-histories-forward.json');
-  const forcing = { t_yr_from_j2000: [], e: [], eps_deg: [], e_sin_peri: [], smx65_wm2: [] };
-  const push = (src, i) => { forcing.t_yr_from_j2000.push(src.t_yr_from_j2000[i]); forcing.e.push(src.e[i]); forcing.eps_deg.push(src.eps_deg[i]); forcing.e_sin_peri.push(src.e_sin_peri[i]); forcing.smx65_wm2.push(src.smx65_wm2[i]); };
+  // ONLY the column the channel READS (plan 70: the threshold model on smx65 of date — the linear response's design
+  // row on e, ε and e·sin ϖ is retired). The embed is declared by TOKENS by the spin and lunar banks, so every copied
+  // leaf is a leaf whose last digit can re-stale 4 h of banks: three unread columns did exactly that (plan 78's rounds).
+  const forcing = { t_yr_from_j2000: [], smx65_wm2: [] };
+  const push = (src, i) => { forcing.t_yr_from_j2000.push(src.t_yr_from_j2000[i]); forcing.smx65_wm2.push(src.smx65_wm2[i]); };
   for (let i = 0; i < past.t_yr_from_j2000.length; i++) if (past.t_yr_from_j2000[i] >= FORECAST_PAST_REACH_YR) push(past, i);
   for (let i = 0; i < fwd.t_yr_from_j2000.length; i++) if (fwd.t_yr_from_j2000[i] > 0) push(fwd, i);
   const epicaRaw = read('epica-co2-data.json'), cenRaw = read('cenco2pip-data.json'), scenRaw = read('co2-scenarios.json');
@@ -451,7 +455,7 @@ function buildForecastArtifact() {
   for (let i = 0; i < cenRaw.age_kyr_BP.length; i++) if (cenRaw.age_kyr_BP[i] <= FORECAST_CO2_COARSE_REACH_KYR) { cenco2pip.age_kyr_BP.push(cenRaw.age_kyr_BP[i]); cenco2pip.co2_ppm.push(cenRaw.co2_ppm[i]); }
   const payload = {
     source: {
-      forcing: `the model's own orbital histories: data/t7-model-orbital-histories.json (the rows from ${FORECAST_PAST_REACH_YR} yr) and data/model-orbital-histories-forward.json (0 … +1 Myr at 1 kyr) — e, the obliquity of date, e·sin ϖ of date and the summer-maximum insolation at 65° N of date (the threshold model's forcing, plan 70)`,
+      forcing: `the model's own orbital histories: data/t7-model-orbital-histories.json (the rows from ${FORECAST_PAST_REACH_YR} yr) and data/model-orbital-histories-forward.json (0 … +1 Myr at 1 kyr) — the summer-maximum insolation at 65° N of date, the one column the threshold model reads (plan 70)`,
       epica: `${epicaRaw.source} (${epicaRaw.doi})`,
       cenco2pip: `${cenRaw.source} (${cenRaw.doi}) — the bins to ${FORECAST_CO2_COARSE_REACH_KYR} ka`,
       scenarios: 'public/input/co2-scenarios.json — the cited CO₂ scenarios ahead of J2000',
@@ -476,8 +480,9 @@ function emitForecastArtifact({ hash, payload }) {
  *
  * The GIA channel's FORECAST forcing (plan 69 C; plan 70's driver): the
  * model's own orbital histories ahead of J2000 with the last 10 kyr of the
- * past export — e, ε, e·sin ϖ and the summer-maximum insolation at 65° N of
- * date —, the measured CO₂ (EPICA whole, CenCO2PIP to 1 Ma) and the cited CO₂
+ * past export — the summer-maximum insolation at 65° N of date, the one
+ * column the threshold model reads —, the measured CO₂ (EPICA whole,
+ * CenCO2PIP to 1 Ma) and the cited CO₂
  * scenarios, VERBATIM from their records. climate/ice-threshold-model.cjs runs
  * the threshold model from its recorded J2000 state (FITTED_COEFFICIENTS.
  * ICE_THRESHOLD) on exactly these, so the channel's forward ≡ the fit
