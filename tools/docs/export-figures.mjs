@@ -17,6 +17,10 @@
 //   paper     where entries marked "paper": true are copied as well (default: $ESSRT_SITE_DIR/docs/paper/figures)
 //   list      print the manifest's entries and exit
 //
+//   kind node   an entry { "file", "kind": "node", "script": "<repo-relative Node script>" } is drawn by that
+//               script (run with out=<the file's path>, from the shipped artifacts — no browser) and stamped
+//               like the panel figures; the two 109_*.svg of the N-body page are of this kind.
+//
 // Manifest entry: { "file": "05_Obliquity_longterm.png", "kind": "vfp", "panel": "obliquity", "tab": "quaternary",
 //                   "refs": ["Berger (1978)"], "checks": ["input[data-vfppi='inv']"], "paper": true }
 //   kind vfp      a Framework Verification category: panel = its id, tab = recent|era|quaternary|myr (a category
@@ -45,6 +49,7 @@
 // while the gate, comparing the paper's copy to the website's copy of the same old bytes, read green.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openSimulator } from '../../test/browser/harness.mjs';
@@ -245,9 +250,23 @@ try {
 
   for (const f of entries) {
     try {
+      const file = join(OUT, f.file);
+      if (f.kind === 'node') {
+        // A Node-drawn figure (kind "node"): the entry names a repo script that takes out=<path> and draws from
+        // the shipped artifacts (the eccentricity shapes from the planet chains, Earth's deep eccentricity from
+        // the secular series). It runs HERE, not in the page, and is stamped like every other entry, so the
+        // website's check:figures sees it age with the model — these two SVGs had sat under "_notScripted" as
+        // "hand-made" while their captions' numbers moved with two cascades.
+        const r = spawnSync(process.execPath, [join(ROOT, f.script), `out=${file}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+        if (r.status !== 0) throw new Error(`${f.script} exited ${r.status}: ${(r.stderr || '').trim().split('\n').slice(-3).join(' | ')}`);
+        if (f.paper && PAPER) { mkdirSync(PAPER, { recursive: true }); copyFileSync(file, join(PAPER, f.file)); }
+        f.exported = { ...STAMP };
+        written++;
+        console.log(`wrote ${f.file.padEnd(52)} node ${(readFileSync(file).length / 1024).toFixed(0)} kB${f.paper && PAPER ? ' (+paper)' : ''}  (${f.script})`);
+        continue;
+      }
       const r = await sim.page.evaluate((f) => window.__exportFigure(f), f);
       const buf = Buffer.from(r.pngB64, 'base64');
-      const file = join(OUT, f.file);
       writeFileSync(file, buf);
       if (f.paper && PAPER) { mkdirSync(PAPER, { recursive: true }); copyFileSync(file, join(PAPER, f.file)); }
       f.exported = { ...STAMP };   // the entry object IS the manifest's — the stamp lands in the write-back below
