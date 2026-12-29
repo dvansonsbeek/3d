@@ -474,6 +474,39 @@ table plus the derived extension tails) is the source of the PERIODIC
 perturbation terms and drives the displayed position; the secular geometry
 does not depend on it.
 
+**The tilt the series rides is derived, not only anchored** (plans 31 and
+78; the measurements doc 111 §1.42–§1.43). Meeus's "flattening of the
+Earth" latitude term, −2235 µ° sin L′ =
+<!--v:lunarMeanPlaneTiltJ2000Arcsec-->8.05<!--/v-->″, IS the Laplace plane's
+J2000 tilt from the ecliptic: inside the Laplace radius
+(<!--v:laplaceRadiusJ2000RE-->8.40<!--/v--> R⊕ today on the J2000
+oblateness) the Moon's mean plane precesses about a plane between the
+ecliptic and the equator, and the coupled spin–orbit solve — the Earth's
+spin and the lunar mean plane precessing together about the ecliptic pole at
+one rate, the mutual oblateness torque one action–reaction pair on the two
+physical angular momenta (the orbit's on the reduced mass, the spin's on the
+sidereal rotation) — reads
+<!--v:lunarMeanPlaneTiltModelJ2000Arcsec-->8.25<!--/v-->″ for it on the
+model's own constants with nothing fitted: a first-order ring model's
+residual above the anchor, bracketed by the solar coefficient's two
+conventions (the numbers in doc 111 §1.43). The series keeps ELP's anchor
+and takes the solve's SHAPE θ(t)/θ(0) into deep time:
+<!--v:lunarMeanPlaneFromEclipticAtHadeanDeg-->11.8<!--/v-->° from the
+ecliptic at the cited history's end, the free inclination to that plane
+<!--v:lunarFreeInclinationAtHadeanDeg-->16.3<!--/v-->°
+(<!--v:lunarFreeInclinationAtHadeanBandDeg-->9.1<!--/v-->° under κ = 1/4,
+the band every reader carries). The same regime factor R(t) moves the
+composed precession law's lunar term by more than 1 % only inside
+<!--v:lunarRegimeOnePercentAgeMa-->3,364<!--/v--> Ma
+(<!--v:lunarRegimeOnePercentMoonRE-->43.2<!--/v--> R⊕) and by
+<!--v:lunarRegimeLunarTermShiftAt2460MaPct-->0.44<!--/v--> % at the Lantink
+2.46-Ga anchor, where the paleo referees' σ is 8 % (ONE home
+`earth/laplace-plane.cjs`). The physics is classical — Laplace's plane,
+Goldreich 1966, Touma & Wisdom 1994, the test-particle closed form of
+Tremaine, Touma & Namouni 2009 bracketing the solve — and the claim is the
+one this document makes throughout: the model's own constants reproduce a
+lunar constant it had adopted, the residual named rather than absorbed.
+
 ### Application: Two-Stage Correction
 
 The correction is applied in `updatePositions()` (not `moveModel()`) because
