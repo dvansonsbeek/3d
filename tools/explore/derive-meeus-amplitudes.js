@@ -178,14 +178,17 @@ function analyzeRun(S) {
   eFree /= T.length; siFree /= T.length;
   // mean OSCULATING magnitudes (include the solar-forced parts — the
   // classical "mean element" definitions candidate)
-  let eOsc = 0, iOsc = 0, aOsc = 0;
+  let eOsc = 0, iOsc = 0, aOsc = 0, iOscMin = Infinity, iOscMax = -Infinity;
   for (let i = 0; i < T.length; i++) {
     eOsc += Math.hypot(osc.evx[i], osc.evy[i]);
-    iOsc += Math.asin(Math.hypot(osc.tx[i], osc.ty[i]));
+    const iNow = Math.asin(Math.hypot(osc.tx[i], osc.ty[i]));
+    iOsc += iNow;
+    if (iNow < iOscMin) iOscMin = iNow;
+    if (iNow > iOscMax) iOscMax = iNow;
     aOsc += osc.aArr[i];
   }
   eOsc /= T.length; iOsc /= T.length; aOsc /= T.length;
-  return { T, lam, lamS, beta, fLam, fLamS, fW, fOm, eFree, iFree: Math.asin(siFree), eOsc, iOsc, aOsc };
+  return { T, lam, lamS, beta, fLam, fLamS, fW, fOm, eFree, iFree: Math.asin(siFree), eOsc, iOsc, iOscMin, iOscMax, aOsc };
 }
 
 // ── IC calibration: free elements → framework mean elements ────────────────
@@ -285,6 +288,7 @@ console.log('free e            ', A.eFree.toFixed(7), '   (framework e_M      ',
 console.log('mean osculating e ', A.eOsc.toFixed(7), '   (definitional probe)');
 console.log('free i            ', (A.iFree * 180 / Math.PI).toFixed(4), '°   (framework i        ', (INC * 180 / Math.PI).toFixed(3), '°)');
 console.log('mean osculating i ', (A.iOsc * 180 / Math.PI).toFixed(4), '°   (definitional probe)');
+console.log('osculating i swing', (A.iOscMin * 180 / Math.PI).toFixed(4), '–', (A.iOscMax * 180 / Math.PI).toFixed(4), '°   (min – max over the run: the node-cycle swing the Sun drives)');
 console.log('sidereal month    ', sidMonthDays.toFixed(7), 'd  (framework input   ', C.moonSiderealMonthInput ?? 27.32166156, ')');
 console.log('apsidal period    ', apsidalDays.toFixed(2), 'd   (framework input   3231.493)');
 console.log('nodal period      ', nodalDays.toFixed(2), 'd   (framework input   6798.38)');

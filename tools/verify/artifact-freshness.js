@@ -57,6 +57,9 @@ const REQUIRED = [
   'data/lod-climate-correlation-summary.json',
   // plan 38 §7.1 — the ΔT stack's withheld-era ladder (the fitter's cross-validation hook, recorded):
   'data/dt-stack-withheld-era.json',
+  // plan 73's leftover (b), the rider of 2026-12-29 — the derived Moon's laboratory readings (the four live
+  // amplitude laboratories and the Laplace tilt's candidate re-solve, recorded instead of typed):
+  'data/derived-moon-lab.json',
   // plan 39 blind spot 3 — the solar audit's 26 events tallied against Stephenson 2016's solar tables:
   'data/solar-audit-corpus-overlap.json',
   // plan 42 — the 405-kyr period's solar-mass exponents measured by the engine itself, both systems (the REBOUND leg's reference):
