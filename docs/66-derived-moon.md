@@ -377,7 +377,10 @@ Same table-driven summation as Σl but with **cosine** of the argument
 framework-native arguments are shared with the longitude/latitude
 evaluation, and the trailing ratio carries the cited distance history at
 the engine age. Source: `public/input/meeus-lunar-tables.json → distanceTerms`,
-single-sourced to all three runtimes through the constants generator.
+single-sourced to all three runtimes through the constants generator. The
+3-body laboratory recovers the family's amplitudes at
+<!--v:moonLabDistanceRecoveryPct-->100.0<!--/v--> % amplitude-weighted
+(`data/derived-moon-lab.json`, `derive-meeus-distance-amplitudes.js`).
 The full series is load-bearing at syzygy — the 2D-family terms
 (evection, variation, …) all peak there; the series lands 0.1 km from
 JPL at the 2024 Apr 8 eclipse, and the lunar-canon gate reads
@@ -488,8 +491,14 @@ physical angular momenta (the orbit's on the reduced mass, the spin's on the
 sidereal rotation) — reads
 <!--v:lunarMeanPlaneTiltModelJ2000Arcsec-->8.25<!--/v-->″ for it on the
 model's own constants with nothing fitted: a first-order ring model's
-residual above the anchor, bracketed by the solar coefficient's two
-conventions (the numbers in doc 111 §1.43). The series keeps ELP's anchor
+residual above the anchor — the DE441 referee re-fit reads
+<!--v:laplaceTiltRefereeJplArcsec-->8.082<!--/v-->″, and the solve re-run on
+its candidate factor sets (the physical inclination factor, the third-law
+share, cos i₀ on β_M, the solar rate as observed) spans
+<!--v:laplaceTiltCandidateMinArcsec-->8.12<!--/v-->–<!--v:laplaceTiltCandidateMaxArcsec-->8.28<!--/v-->″,
+the third-law-share candidate inside the comparison's own resolution of the
+DE441 value (`data/derived-moon-lab.json`; the decomposition doc 111 §1.43).
+The series keeps ELP's anchor
 and takes the solve's SHAPE θ(t)/θ(0) into deep time:
 <!--v:lunarMeanPlaneFromEclipticAtHadeanDeg-->11.8<!--/v-->° from the
 ecliptic at the cited history's end, the free inclination to that plane
