@@ -41,6 +41,8 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   // the observer tier (plan 66, ONE home observer/): the Sun's and the Moon's rise, set and transit at a place on a
   // local mean day — the Tools › Analysis "Sunrise, Sunset, Moonrise, and Moonset" panel reads these on the seated tier model
   riseSetAtDay, localMeanTimeHours, utHours, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE } from '@essrt/physics';
+// The year's two day counts (SI days / solar days of date) — ONE home, the binding the API and the website share.
+import { yearDayCountsOfModel } from '../packages/physics/src/earth/year-day-counts.cjs';
 // K8 — the reference package: ONE-WAY imports (comparison only;
 // @essrt/reference is private-by-construction and nothing in the model
 // chain depends on it). publishedCurves migrated here from
@@ -3929,15 +3931,17 @@ if (typeof window !== 'undefined') {
     // Delegation gate (Phase 20.2): the ONE Layer-4 composite, pure.
     computeLodRealSecondsAtEpoch,
     // The Predictions panel's "Model (LOD days)" rows as a pure function of the
-    // year — the one-source year rows over the Layer-4 day, the same formula the
-    // panel's update applies to its displayed rows; the epoch-consistency gate
-    // pins the solar count to the engine's meanYearInDaysAtAge.
+    // year — READS of the package's one home (earth/year-day-counts bound to the
+    // tier model, the same binding the panel's update displays); NaN before the
+    // series has loaded, as the rows are; the epoch-consistency gate pins the
+    // solar count to the engine's meanYearInDaysAtAge.
     yearLodDaysAtYear: (year) => {
-      const lod = computeLodRealSecondsAtEpoch(year);
+      if (!_hybridSpinActive()) return { solar: NaN, sidereal: NaN, anomalistic: NaN };
+      const c = _yearDayCounts();
       return {
-        solar: _cardinalYearSeconds(year, 'MEAN') / lod,
-        sidereal: _siderealYearOneSourceSeconds(year) / lod,
-        anomalistic: _cardinalYearSeconds(year, 'ANOM') / lod,
+        solar: c.tropicalYearLodRealDaysAtYear(year),
+        sidereal: c.siderealYearLodRealDaysAtYear(year),
+        anomalistic: c.anomalisticYearLodRealDaysAtYear(year),
       };
     },
     // PLAN 30 item A: the Predictions panel's live fields by name, as the update
@@ -15348,6 +15352,13 @@ function _oscWobbleAt(year) {
 // a 9.3e-14 factor on every year length (plan 75 §10 A (iv); an age has ONE
 // anchor, doc 111 §1.53).
 function _yearLengthsM() { return _tierModelB().yearLengths; }
+/** The Predictions panel's six day-count rows — the three published years of date
+ *  in SI days of 86,400 s and in solar days OF DATE — as READS of the package's one
+ *  home `earth/year-day-counts` bound to the tier model (the same binding the API's
+ *  `yearLengthDays` section and the website calculator read): the published seconds
+ *  (`epoch.*`, the rows above) over the SI day and over the chain's LOD_real (the
+ *  Solar Day row). Identical by construction to the former per-row divisions. */
+function _yearDayCounts() { return yearDayCountsOfModel(_tierModelB()); }
 function _siderealYearOneSourceSeconds(year) {
   return _tierModelB().epoch.siderealYearSecondsAtYear(year);   // the published sidereal year of date (plan 75 I2)
 }
@@ -35835,11 +35846,16 @@ function updatePredictions() {
   predictions.solarYearSeconds = _hybridSpinActive()
     ? _cardinalYearSeconds(engineYear, 'MEAN')
     : o.solarYearSeconds;
-  if (_hybridSpinActive()) predictions.solarYearDays = predictions.solarYearSeconds / SECONDS_PER_DAY;
-  // The year in solar days OF DATE: the displayed seconds row over the displayed
-  // Solar Day (s) row — the panel's own ratio, so the three rows stay consistent
-  // by construction (the browser gate pins it to the engine's meanYearInDaysAtAge).
-  predictions.solarYearLodDays = predictions.solarYearSeconds / predictions.lodReal;
+  // The two day counts — SI days of 86,400 s and solar days OF DATE — are READS of the
+  // package's one home (earth/year-day-counts on the tier model: the published seconds
+  // over the SI day and over the chain's LOD_real, the Solar Day row), the binding the
+  // API's `yearLengthDays` section and the website calculator read; the pre-load
+  // fallback keeps the panel's own ratio (the browser gate pins the solar count to
+  // the engine's meanYearInDaysAtAge).
+  if (_hybridSpinActive()) predictions.solarYearDays = _yearDayCounts().tropicalYearSiDaysAtYear(engineYear);
+  predictions.solarYearLodDays = _hybridSpinActive()
+    ? _yearDayCounts().tropicalYearLodRealDaysAtYear(engineYear)
+    : predictions.solarYearSeconds / predictions.lodReal;
   // Axial precession = sid_sec / (sid_sec − sol_sec). Both sec values consistently
   // derived from measured days × o.lodKinematic, equal to the pure days ratio.
   o.axialPrecession = computeAxialPrecessionYears(o.siderealYearSeconds, o.solarYearDays, o.lodKinematic);
@@ -35891,9 +35907,11 @@ function updatePredictions() {
   
   // DISPLAY (D6): one-source of-date days (SI); o.siderealYearDays stays kinematic.
   predictions.siderealYearDays = _hybridSpinActive()
-    ? predictions.siderealYearSeconds / SECONDS_PER_DAY
+    ? _yearDayCounts().siderealYearSiDaysAtYear(engineYear)
     : o.siderealYearDays;
-  predictions.siderealYearLodDays = predictions.siderealYearSeconds / predictions.lodReal;
+  predictions.siderealYearLodDays = _hybridSpinActive()
+    ? _yearDayCounts().siderealYearLodRealDaysAtYear(engineYear)
+    : predictions.siderealYearSeconds / predictions.lodReal;
   // Anomalistic year in days = MEASURED (Fourier-fitted) directly, no round-trip.
   // Anomalistic year in seconds = MEASURED days × meanlengthofday (framework kinematic day unit).
   {
@@ -35908,9 +35926,11 @@ function updatePredictions() {
       ? _cardinalYearSeconds(engineYear, 'ANOM')
       : o.anomalisticYearSeconds;
     predictions.anomalisticYearDays = _hybridSpinActive()
-      ? predictions.anomalisticYearSeconds / SECONDS_PER_DAY
+      ? _yearDayCounts().anomalisticYearSiDaysAtYear(engineYear)
       : o.anomalisticYearDays;
-    predictions.anomalisticYearLodDays = predictions.anomalisticYearSeconds / predictions.lodReal;
+    predictions.anomalisticYearLodDays = _hybridSpinActive()
+      ? _yearDayCounts().anomalisticYearLodRealDaysAtYear(engineYear)
+      : predictions.anomalisticYearSeconds / predictions.lodReal;
   }
 
   o.perihelionPrecession = o.anomalisticYearSeconds/(o.anomalisticYearSeconds-o.solarYearSeconds);
