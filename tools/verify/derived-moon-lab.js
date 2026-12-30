@@ -66,6 +66,9 @@ const INPUT_FILES = [
   'packages/physics/src/earth/mass-chain.cjs',   // constants.js binds these two directly (plan 74 C)
   'packages/physics/src/math/angles.cjs',
   'packages/physics/src/deltat/deep-time-chain.js',
+  // the Laplace re-solve and the series' m of date run on the month chain's periods — the module a tier runs on
+  // is declared, never only the chain that imports it (doc 111 §1.16)
+  'packages/physics/src/moon/month-chain.cjs',
   'public/input/astro-reference.json',
   ...modelSourceFiles(),
 ];

@@ -488,7 +488,6 @@ export function createDeepTimeChain(deps) {
       aMoonNowMetres: EPOCH_PARAMS.moonDistanceNowM,
       gmEarthMoonM3PerS2: EPOCH_PARAMS.gmEarthMoonM3S2,
       massRatioEarthMoon: MASS_RATIO_EARTH_MOON,
-      moonSiderealMonthInputDays: moonSiderealMonthInput,
       meanSiderealYearJ2000Seconds: meanSiderealYearSeconds,
       moonApsidalJ2000Seconds,
       moonNodalJ2000Seconds,
@@ -497,10 +496,8 @@ export function createDeepTimeChain(deps) {
       sPerigee: moonEccSensitivities.perigeePhysical, sNode: moonEccSensitivities.nodePhysical,
     },
     fns: {
-      // the solar Δa term's day rides the day-length law's SEED: the Laplace regime reads this chain's solar node
-      // and perigee forms, and the law reads the regime's tilt — the seed cuts the cycle (plan 71 B); the term is a
-      // 1e-4 correction whose own day-dependence is below 1e-6 at the genesis edge
-      meanLodSecondsAtAge: dayLengthLaw.scalarSeedLodSecondsAtAge,
+      // no day enters this chain: the solar Δa is a·μ·T_M/Y in one unit (the former day-mixed form rode the
+      // day-length law's SEED to cut the regime cycle — plan 71 B; the cycle is gone with the day)
       meanSiderealYearSecondsAtAge,
       precessionPeriodYearsAtAge: meanLunisolarPrecessionPeriodYearsAtAge,
       modulation: eCompModulation,

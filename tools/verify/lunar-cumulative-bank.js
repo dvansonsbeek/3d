@@ -53,6 +53,10 @@ const INPUT_FILES = [
   'packages/physics/src/planets/orbit-chain.cjs',
   'packages/physics/src/deltat/deep-time-chain.js',
   'packages/physics/src/deltat/deep-time.cjs',
+  // the five chains are keyed on the month chain's periods of date (lunar-theory.js names them from
+  // moonChain.*SecondsAtAge) — the module a tier runs on is declared, never only the chain that imports it
+  // (doc 111 §1.16; the gap left this bank unstamped by a month-chain edit until 2026-12-30)
+  'packages/physics/src/moon/month-chain.cjs',
   'packages/physics/src/earth/laplace-plane.cjs',
   // the UT↔TT bridge: the read-path gate's recorded rows cross it (doc 111 §1.16)
   'packages/physics/src/phase/deep-calendar.cjs',

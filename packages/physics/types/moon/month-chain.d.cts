@@ -4,7 +4,6 @@
  *     aMoonNowMetres: number,
  *     gmEarthMoonM3PerS2: number,
  *     massRatioEarthMoon: number,
- *     moonSiderealMonthInputDays: number,
  *     meanSiderealYearJ2000Seconds: number,
  *     moonApsidalJ2000Seconds: number,
  *     moonNodalJ2000Seconds: number,
@@ -13,7 +12,6 @@
  *     sNode: number,
  *   },
  *   fns: {
- *     meanLodSecondsAtAge: (tMa: number) => (number | null),
  *     meanSiderealYearSecondsAtAge: (tMa: number) => number,
  *     precessionPeriodYearsAtAge: (tMa: number) => (number | null),
  *     modulation: (tMa: number, s: number) => number,
@@ -39,7 +37,6 @@ export function createMoonMonthChain({ constants, fns }: {
         aMoonNowMetres: number;
         gmEarthMoonM3PerS2: number;
         massRatioEarthMoon: number;
-        moonSiderealMonthInputDays: number;
         meanSiderealYearJ2000Seconds: number;
         moonApsidalJ2000Seconds: number;
         moonNodalJ2000Seconds: number;
@@ -48,7 +45,6 @@ export function createMoonMonthChain({ constants, fns }: {
         sNode: number;
     };
     fns: {
-        meanLodSecondsAtAge: (tMa: number) => (number | null);
         meanSiderealYearSecondsAtAge: (tMa: number) => number;
         precessionPeriodYearsAtAge: (tMa: number) => (number | null);
         modulation: (tMa: number, s: number) => number;

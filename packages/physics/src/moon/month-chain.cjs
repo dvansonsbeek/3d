@@ -6,10 +6,10 @@
  *
  * The chain, by dependency (doc 99 / doc 66):
  *
- *   Farhat distance a(t) ──► solar Δa (doc 24) ──► corrected a
- *        │                                              │
- *        ▼                                              ▼
- *   (engine LOD layer, injected)              Kepler sidereal month
+ *   Farhat distance a(t) ──► solar Δa (doc 24: a·μ·T_M/Y, one unit) ──► corrected a
+ *                                                                           │
+ *                                                                           ▼
+ *                                                                 Kepler sidereal month
  *                                              ├─► synodic month (beat with sidereal year)
  *                                              ├─► tropical month (one equinox turn per T_p(t))
  *                                              └─► perigee/node precession
@@ -48,7 +48,6 @@
  *     aMoonNowMetres: number,
  *     gmEarthMoonM3PerS2: number,
  *     massRatioEarthMoon: number,
- *     moonSiderealMonthInputDays: number,
  *     meanSiderealYearJ2000Seconds: number,
  *     moonApsidalJ2000Seconds: number,
  *     moonNodalJ2000Seconds: number,
@@ -57,7 +56,6 @@
  *     sNode: number,
  *   },
  *   fns: {
- *     meanLodSecondsAtAge: (tMa: number) => (number | null),
  *     meanSiderealYearSecondsAtAge: (tMa: number) => number,
  *     precessionPeriodYearsAtAge: (tMa: number) => (number | null),
  *     modulation: (tMa: number, s: number) => number,
@@ -81,13 +79,13 @@
 function createMoonMonthChain({ constants, fns }) {
   const {
     aMoonNowMetres,
-    gmEarthMoonM3PerS2, massRatioEarthMoon, moonSiderealMonthInputDays,
+    gmEarthMoonM3PerS2, massRatioEarthMoon,
     meanSiderealYearJ2000Seconds,
     moonApsidalJ2000Seconds, moonNodalJ2000Seconds,
     moonSiderealMonthJ2000Seconds,
     sPerigee, sNode,
   } = constants;
-  const { meanLodSecondsAtAge, meanSiderealYearSecondsAtAge, precessionPeriodYearsAtAge, modulation, distanceMetresAtAge, laplaceRegime } = fns;
+  const { meanSiderealYearSecondsAtAge, precessionPeriodYearsAtAge, modulation, distanceMetresAtAge, laplaceRegime } = fns;
   if (typeof distanceMetresAtAge !== 'function') throw new Error('month-chain: fns.distanceMetresAtAge (the cited distance history) is required');
   void aMoonNowMetres;
 
@@ -97,15 +95,28 @@ function createMoonMonthChain({ constants, fns }) {
     return m === null ? null : m / 1000;
   }
 
-  /** Solar Δa correction (km) for the Moon's apparent semi-major axis
-   *  (doc 24). @param {number} tMa @param {number} aApparentKm
-   *  @returns {number | null} */
+  /** Solar Δa correction (km) for the Moon's apparent semi-major axis (doc 24): Δa = a · μ · m(t), the
+   *  Moon's mass fraction times the solar small parameter OF DATE m = T_M / Y — the Kepler month on the
+   *  corrected distance over the sidereal year of date, both in SI SECONDS, one unit. A fixed point from
+   *  the apparent distance: Δa/a is 1e-2 and the month answers it at 3/2, so each step gains two decades
+   *  and six reach the double's grain. No day enters: the former form divided the J2000 month's SI-DAY
+   *  COUNT by the year in days OF DATE (doc 111 §1.69's class — a ratio multiplied onto a day counts that
+   *  day) and froze the J2000 month inside it (§1.45's); it read the Devonian m 3.5 % low, the month 97 s
+   *  short, and the two engines parted by the day each one multiplied (the law's against its seed, 5 s).
+   *  At J2000 the fixed point is the mass chain's shift to the double's grain (the input month IS the
+   *  Kepler month on the corrected J2000 distance by construction). The same m the series' amplitudes
+   *  ride (moon/solar-perturbation-scales reads this chain's month over the same year).
+   *  @param {number} tMa @param {number} aApparentKm @returns {number | null} */
   function solarDeltaAKmAtAge(tMa, aApparentKm) {
-    const lodS = meanLodSecondsAtAge(tMa);
-    if (lodS === null) return null;
-    const tSidDaysAtEpoch = meanSiderealYearSecondsAtAge(tMa) / lodS;
-    return aApparentKm * (1 / (massRatioEarthMoon + 1)) *
-           (moonSiderealMonthInputDays / tSidDaysAtEpoch);
+    const yearS = meanSiderealYearSecondsAtAge(tMa);
+    if (!(yearS > 0) || !(aApparentKm > 0)) return null;
+    const mu = 1 / (massRatioEarthMoon + 1);
+    let aCorrKm = aApparentKm;
+    for (let i = 0; i < 6; i++) {
+      const monthS = 2 * Math.PI * Math.sqrt(Math.pow(aCorrKm * 1000, 3) / gmEarthMoonM3PerS2);
+      aCorrKm = aApparentKm * (1 + mu * monthS / yearS);
+    }
+    return aCorrKm - aApparentKm;
   }
 
   /** Kepler-effective distance in km (a_apparent + solar Δa).

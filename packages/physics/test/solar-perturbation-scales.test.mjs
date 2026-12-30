@@ -85,6 +85,39 @@ check('era: the ratios within 1e-5 at 3 kyr', s3k !== null && Math.abs(s3k.mRati
 const s400 = scales(400);
 check('400 Ma: m/m₀ 0.92–0.95', s400 !== null && s400.mRatio > 0.92 && s400.mRatio < 0.95, JSON.stringify(s400));
 const sE = scales(EDGE_MA);
+
+// ── the solar shift Δa rides the SAME m of date (one unit, no day) ──
+// Δa = a·μ·m(t) with m = T_M/Y, the chain's Kepler month on the corrected distance over the sidereal year of
+// date, both in SI seconds — the fixed point month-chain.cjs solves; here read back as the identity
+// (a_corr − a) ≡ a·μ·T_M(a_corr)/Y to the subtraction's grain at every age — Δa/a is 9e-4 today and 4e-4 at the
+// edge, so a_corr − a keeps 12–13 of the double's 16 decades (measured 1.8e-12 at the edge). At J2000 the shift is the mass
+// chain's (the input month IS the month on the corrected J2000 distance). The former form divided the J2000
+// month's SI-DAY COUNT by the year in days OF DATE (doc 111 §1.69's class; the J2000 month frozen, §1.45's):
+// planted below, it must be rejected at 400 Ma (it read m 3.5 % low there).
+{
+  const { createModel } = await import(join(ROOT, 'packages/physics/src/index.js'));
+  const massChain = createModel().massChain;
+  const mu = massChain.moonMassFraction;
+  /** @param {number} tMa @returns {{ ok: boolean, rel: number } | null} the identity's relative gap at an age */
+  const shiftIdentity = (tMa) => {
+    const a = DT.meanMoonDistanceAtAge(tMa), aCorr = DT.meanMoonDistanceCorrectedAtAge(tMa);
+    const tM = DT.meanMoonSiderealMonthAtAge(tMa), y = DT.meanSiderealYearSecondsAtAge(tMa);
+    if (a === null || aCorr === null || tM === null || !(y > 0)) return null;
+    const rel = Math.abs((aCorr - a) - a * mu * tM / y) / (aCorr - a);
+    return { ok: rel < 1e-11, rel };
+  };
+  for (const tMa of [0, 0.003, 400, 2460, EDGE_MA]) {
+    const r = shiftIdentity(tMa);
+    check(`Δa ≡ a·μ·T_M/Y at ${tMa} Ma`, r !== null && r.ok, r === null ? 'null (the chain refused inside the history)' : `relative gap ${r.rel}`);
+  }
+  const dA0 = DT.meanMoonDistanceCorrectedAtAge(0) - DT.meanMoonDistanceAtAge(0);
+  check('Δa at J2000 is the mass chain\'s shift', Math.abs(dA0 - massChain.solarTidalShiftKm) < 1e-9, `${dA0} vs ${massChain.solarTidalShiftKm} km`);
+  // fail-proof: the former day-mixed form at 400 Ma against the same identity
+  const a400 = DT.meanMoonDistanceAtAge(400), lod400 = DT.meanLodSecondsAtAge(400), y400 = DT.meanSiderealYearSecondsAtAge(400);
+  const formerShift = a400 * mu * (massChain.moonSiderealMonthDays / (y400 / lod400));
+  const formerRel = Math.abs(formerShift - a400 * mu * DT.meanMoonSiderealMonthAtAge(400) / y400) / formerShift;
+  check('FAIL-PROOF: the former day-mixed Δa is rejected at 400 Ma', formerRel > 1e-2, `relative gap ${formerRel} — the identity would accept the J2000 month's day count on the day of date`);
+}
 check('edge: m/m₀ 0.03–0.04, a/a′ 0.09–0.12', sE !== null && sE.mRatio > 0.03 && sE.mRatio < 0.04 && sE.aRatio > 0.09 && sE.aRatio < 0.12, JSON.stringify(sE));
 check('edge: the evection of date 0.03–0.06° (1.274° today)', sE !== null && 1.274027 * sE.mRatio > 0.03 && 1.274027 * sE.mRatio < 0.06, `${sE && 1.274027 * sE.mRatio}`);
 check('beyond the histories: null (the series keeps the era form)', scales(5000) === null, `${JSON.stringify(scales(5000))}`);
