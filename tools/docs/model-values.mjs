@@ -355,7 +355,7 @@ export const VALUES = {
     get: () => dtFit.optimum.espenak_rms_s,
     render: (v) => Number(v).toFixed(1),
     unit: 's',
-    note: 'joint-fit RMS over the Espenak window. NOT the validate-resonator sweep figure (different window) — the two differ and have been confused before',
+    note: 'joint-fit RMS over the Espenak window (1650–2015), the fit record\'s own figure — NOT a full-window residual: the two have been confused before',
   },
   deltaTStackChi2Reduced: {
     get: () => dtFit.optimum.chi2_reduced,
@@ -367,12 +367,6 @@ export const VALUES = {
     render: (v) => Number(v).toFixed(0),
     unit: 's',
     note: 'the same residual as a plain RMS in seconds — dominated by the ancient window, where the record\'s σ is hundreds of seconds; reported, never the judge',
-  },
-  stephensonFullWindowRmsSeconds: {
-    get: () => rd('data/core-mantle-resonator-stage3-validation.json').on.steph_rms_demeaned,
-    render: (v) => Number(v).toFixed(2),
-    unit: 's',
-    note: 'joint-world ON Stephenson full-window RMS (stage-3 validation artifact) — the doc-105 shipped-configuration column',
   },
   // ── Layer-4 solar-day family (§12h) — engine twins of the tweakpane ─────
   // Website contract: lodRealPhysical / lodH5Only / stackNetLodJ2000Ms in

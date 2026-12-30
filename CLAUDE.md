@@ -555,7 +555,7 @@ Phase B, required in CI).
 
 `/gates` runs the standalone model checks. **Never run a generator as a
 test** — every script in `tools/verify/` either FAILS or WRITES (`npm run
-test:verify:list`: 22 generators, 13 gates, each with its header's one-line
+test:verify:list`: 22 generators, 14 gates, each with its header's one-line
 contract; `npm run regen:cascade` lists the stale generators in regeneration
 order WITH their measured price — the only home of a generator's cost is its
 record, plan 62 C). The generators: the campaign's seed record

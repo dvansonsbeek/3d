@@ -32,8 +32,8 @@
  *     as FIT.DT_ANCHOR — plan 14: it no longer touches astro-reference.json). The
  *     engines read the JSONs directly; the website consumes the published
  *     packages — regenerate + republish @essrt/model-values after a refit
- *     (npm run values:package:write). Then re-run
- *     tools/fit/validate-resonator.js.
+ *     (npm run values:package:write). Then run the gate
+ *     tools/verify/resonator-invariants.js (the swing's OFF/ON invariants).
  *   Shipped state (the ecliptic term on the nodal period):
  *   USNO 86400.0021 (fit measured-day basis), deltaTStart 54.55, Espenak
  *   13.4 s, full-window 28.8 s; episode −1600 → +1600;
