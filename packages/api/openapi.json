@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ESSRT Model API",
-    "version": "0.10.0",
-    "description": "HTTP surface over the assembled ESSRT model (@essrt/physics createModel). Deterministic: same model version + same request => byte-identical body, verifiable by ETag. Every response carries the provenance envelope; out-of-domain epochs are refused (RFC 9457 problem+json), never extrapolated. JD inputs are JD(TT).",
+    "version": "0.11.0",
+    "description": "HTTP surface over the assembled ESSRT model (@essrt/physics createModel). Deterministic: same model version + same request => byte-identical body, verifiable by ETag. Every response carries the provenance envelope; out-of-domain epochs are refused (RFC 9457 problem+json), never extrapolated. JD inputs are JD(TT) except where a route says UT (the eclipse search and the rise/set tier). Every data payload is described by a named schema under components.schemas; the API gate holds each served payload to its schema in both directions (no undeclared field is served, no declared field goes unserved).",
     "license": { "name": "AGPL-3.0-or-later" }
   },
   "components": {
@@ -16,7 +16,7 @@
           "modelVersion": { "type": "string" },
           "constantsHash": { "type": "string" },
           "coefficientsHash": { "type": "string" },
-          "timescale": { "type": "string", "enum": ["TT"] },
+          "timescale": { "type": "string", "enum": ["TT", "UT"], "description": "the time axis of the payload's instants: TT for the model's epochs, UT for the eclipse search and the rise/set tier" },
           "inputEcho": { "type": "object" },
           "citation": { "type": "string" }
         }
@@ -36,6 +36,478 @@
           "detail": { "type": "string" }
         },
         "additionalProperties": true
+      },
+      "ValiditySpan": {
+        "type": "object",
+        "properties": {
+          "minYear": { "type": "number", "description": "first served model year" },
+          "maxYear": { "type": "number", "description": "last served model year" },
+          "note": { "type": "string", "description": "what the span rests on and which quantities are served inside a narrower domain" }
+        }
+      },
+      "VersionRecord": {
+        "type": "object",
+        "description": "one model release",
+        "properties": {
+          "modelVersion": { "type": "string", "description": "the shipped model identity (vMAJOR.MINOR)" },
+          "status": { "type": "string", "enum": ["current"] },
+          "constantsHash": { "type": "string", "description": "content hash of the injected constants" },
+          "coefficientsHash": { "type": "string", "description": "content hash of the shipped fitted coefficients" },
+          "citation": { "type": "string", "description": "doi:… of the preprint" },
+          "validitySpan": { "$ref": "#/components/schemas/ValiditySpan" }
+        }
+      },
+      "VersionsData": {
+        "type": "object",
+        "properties": {
+          "versions": { "type": "array", "items": { "$ref": "#/components/schemas/VersionRecord" } },
+          "current": { "type": "string", "description": "the live model version" }
+        }
+      },
+      "EpochRecord": {
+        "type": "object",
+        "description": "one epoch's quantities. Each field belongs to a section, named in brackets; the `sections` query parameter selects sections, `year` and `jd` are always present. A field a published surface refuses at the epoch is null — never a fallback.",
+        "properties": {
+          "year": { "type": "number", "description": "the model year (decimal, SI axis)" },
+          "jd": { "type": "number", "description": "JD(TT) of the epoch" },
+          "lodRealSeconds": { "type": "number", "description": "[lod] LOD_real, the observable solar day of date in SI seconds — the kinematic day + the ecliptic term + the calibrated ΔT cycle stack (the simulator's Solar Day row; 86,400.0017 at J2000)" },
+          "lodMeanSeconds": { "type": ["number", "null"], "description": "[lod] the Layer-2 mean day of date in SI seconds — the tidal + GIA base the deep-time law gives, the day the paleo anchors and the ΔT integrand ride (the SI day at J2000)" },
+          "alpha": { "type": "number", "description": "[alpha] the Earth's moment-of-inertia factor α(t) of date (the GIA channel; IERS 2010 at J2000)" },
+          "deltaTSeconds": { "type": "number", "description": "[deltaT] ΔT = TT − UT of date in seconds, absolute (the joint fit's anchor + the integrated day)" },
+          "siderealYearSeconds": { "type": "number", "description": "[siderealYearSeconds] the sidereal year of date in SI seconds — the mass-loss law and the banked planetary λ̇ ratio" },
+          "tropicalYearSeconds": { "type": "number", "description": "[tropicalYearSeconds] the mean tropical year of date in SI seconds — the one-family value inside ±2 Myr of J2000, the tidal-chain mean beyond" },
+          "tropicalYearSiDays": { "type": "number", "description": "[yearLengthDays] the tropical year of date counted in SI days of 86,400 s (the IAU convention; 365.2422 at J2000)" },
+          "tropicalYearLodDays": { "type": "number", "description": "[yearLengthDays] the tropical year of date counted in solar days OF DATE on LOD_real — the count the rock record keeps (365.24 today, ~402 at 380 Ma); exactly tropicalYearSeconds / lodRealSeconds" },
+          "siderealYearSiDays": { "type": "number", "description": "[yearLengthDays] the sidereal year of date in SI days" },
+          "siderealYearLodDays": { "type": "number", "description": "[yearLengthDays] the sidereal year of date in solar days of date; exactly siderealYearSeconds / lodRealSeconds" },
+          "anomalisticYearSiDays": { "type": ["number", "null"], "description": "[yearLengthDays] the anomalistic year of date in SI days (the one-family apsidal line); null beyond ±2 Myr, where the apsidal line is not resolved" },
+          "anomalisticYearLodDays": { "type": ["number", "null"], "description": "[yearLengthDays] the anomalistic year of date in solar days of date; null beyond ±2 Myr" },
+          "siderealDaySeconds": { "type": "number", "description": "[dayLengths] the sidereal day of date in SI seconds — the tropical year in solar days of date and one equinox turn per T_p(t), on LOD_real (86,164.09 at J2000)" },
+          "stellarDaySeconds": { "type": "number", "description": "[dayLengths] the stellar day of date in SI seconds — one rotation against the stars, 8.4 ms longer than the sidereal day at J2000" },
+          "solarDayTidalBaselineSeconds": { "type": ["number", "null"], "description": "[dayLengths] the Solar Day's tidal baseline in SI seconds — the tidal law with α at its 3-Myr climate mean, plus the ecliptic missing-motion term (the climate-detrended day the full model oscillates about)" },
+          "solarDayTidalGiaSeconds": { "type": ["number", "null"], "description": "[dayLengths] the Solar Day's tidal + GIA layer in SI seconds — lodMeanSeconds (α of date) plus the ecliptic term" },
+          "solarDayAllCyclesSeconds": { "type": "number", "description": "[dayLengths] the Solar Day with the ΔT stack's four flagged millennial lines, without the core-mantle swing, in SI seconds; lodRealSeconds adds the swing" },
+          "dLodDtTidalMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] dLOD/dt from the Earth–Moon system's own braking on the cited histories (the recession, the mean obliquity's rate and the orbit tilt's), ms per century; +2.08 at J2000" },
+          "dLodDtSolarMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] dLOD/dt from the Sun's tide's transfer of vertical angular momentum out of the Earth–Moon system, ms per century" },
+          "dLodDtGiaMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] dLOD/dt from α(t)'s rate (the GIA channel), ms per century; negative in the Holocene" },
+          "dLodDtStackMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] dLOD/dt from the ΔT stack's four flagged lines (a 50-yr central difference; the shortest harmonic 716 yr), ms per century" },
+          "dLodDtResonatorMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] dLOD/dt from the core-mantle swing (its analytic rate), ms per century" },
+          "dLodDtNetTidalGiaMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] tidal + solar + gia — the secular net (the IERS +1.75 ms/cy class at J2000)" },
+          "dLodDtNetAllCyclesMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] the secular net + the stack" },
+          "dLodDtNetRealMsPerCentury": { "type": ["number", "null"], "description": "[dayLengths] the secular net + the stack + the swing — the observable's rate" },
+          "moonDistanceKm": { "type": "number", "description": "[moonDistanceKm] the Moon's mean distance of date in km — the cited Earth–Moon history (Farhat et al. 2022, AstroGeo22)" },
+          "axialPrecessionYears": { "type": "number", "description": "[axialPrecessionYears] T_p(t), the axial precession period of date in years — the one-family beat inside ±2 Myr of J2000 (25,771.6 at J2000), the composed lunisolar period beyond (21,282 at 380 Ma)" },
+          "apsidalPeriodYears": { "type": ["number", "null"], "description": "[precessionPeriods] T_aps(t), the apsidal period of date in Julian years — the perihelion against the stars, the one movement's own apsidal rate (111,581 at J2000); null beyond ±2 Myr" },
+          "apsidalPerPrecession": { "type": ["number", "null"], "description": "[precessionPeriods] T_aps / T_p (4.33 at J2000); null beyond ±2 Myr" },
+          "perihelionPeriodYears": { "type": ["number", "null"], "description": "[precessionPeriods] T_peri(t) = 1/(1/T_p + 1/T_aps), the perihelion-of-date period in Julian years — the equinox precession plus the perihelion's own motion (20,936 at J2000); null beyond ±2 Myr" },
+          "perihelionPerPrecession": { "type": ["number", "null"], "description": "[precessionPeriods] T_peri / T_p (0.812 at J2000); null beyond ±2 Myr" },
+          "obliquityBeatYears": { "type": "number", "description": "[precessionPeriods] the obliquity beat 2π/(ψ̇ᵢₙ(t) − |s₃|) at the instant, years — the shipped deep-time obliquity period (41,098 at J2000; a dated record sees the beat of the pole rate's mean over its window)" },
+          "nodalPeriodYears": { "type": "number", "description": "[precessionPeriods] the nodal period 1,296,000/|s₃| of Earth's orbit, years (68,751) — an orbital quantity, fixed at every epoch" },
+          "astronomicalUnitKm": { "type": "number", "description": "[precessionPeriods] the astronomical unit of date in km — Earth's semi-major axis on the solar-mass law (the IAU 2012 AU at J2000, smaller in the past)" }
+        }
+      },
+      "EpochData": {
+        "type": "object",
+        "properties": { "epochs": { "type": "array", "items": { "$ref": "#/components/schemas/EpochRecord" } } }
+      },
+      "CardinalPoint": {
+        "type": "object",
+        "properties": {
+          "jd": { "type": "number", "description": "the crossing instant, model JD on the UT axis — the apparent Sun of the one certified Sun" },
+          "raDeg": { "type": "number", "description": "the Sun's right ascension at the crossing, degrees (0/90/180/270 by construction)" },
+          "yearLengthDays": { "type": "number", "description": "the interval to the next crossing of the same type, SI days" }
+        }
+      },
+      "CardinalPointsRow": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "number" },
+          "points": {
+            "type": "object",
+            "description": "keyed by type; only the requested types are present",
+            "properties": {
+              "SS": { "$ref": "#/components/schemas/CardinalPoint" },
+              "WS": { "$ref": "#/components/schemas/CardinalPoint" },
+              "VE": { "$ref": "#/components/schemas/CardinalPoint" },
+              "AE": { "$ref": "#/components/schemas/CardinalPoint" }
+            }
+          }
+        }
+      },
+      "CardinalPointsData": {
+        "type": "object",
+        "properties": { "years": { "type": "array", "items": { "$ref": "#/components/schemas/CardinalPointsRow" } } }
+      },
+      "CardinalStructurePoint": {
+        "type": "object",
+        "properties": {
+          "yearLengthSeconds": { "type": "number", "description": "the per-point year length of date, SI seconds — the mean tropical year plus the equation-of-centre layer on the movement's own e(t)/ϖ(t)" },
+          "eocOffsetSeconds": { "type": "number", "description": "the crossing's equation-of-centre offset from the mean Sun, seconds" },
+          "spreadSeconds": { "type": "number", "description": "the point's share of the e(t)-proportional spread about the mean tropical year, seconds" }
+        }
+      },
+      "CardinalStructureRow": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "number" },
+          "meanTropicalYearSeconds": { "type": "number", "description": "the mean tropical year of date the four points spread about, SI seconds" },
+          "anomalisticYearSeconds": { "type": "number", "description": "the anomalistic year of date from the engine's ϖ(t), SI seconds" },
+          "points": {
+            "type": "object",
+            "description": "keyed by type; only the requested types are present",
+            "properties": {
+              "SS": { "$ref": "#/components/schemas/CardinalStructurePoint" },
+              "WS": { "$ref": "#/components/schemas/CardinalStructurePoint" },
+              "VE": { "$ref": "#/components/schemas/CardinalStructurePoint" },
+              "AE": { "$ref": "#/components/schemas/CardinalStructurePoint" }
+            }
+          }
+        }
+      },
+      "CardinalStructureData": {
+        "type": "object",
+        "properties": { "years": { "type": "array", "items": { "$ref": "#/components/schemas/CardinalStructureRow" } } }
+      },
+      "ObliquityBand": {
+        "type": "object",
+        "description": "the hybrid obliquity sampled over one beat period centred on the year — the quantity the model predicts at depth",
+        "properties": {
+          "minDeg": { "type": "number" },
+          "maxDeg": { "type": "number" },
+          "periodYears": { "type": "number", "description": "the beat period at the year" }
+        }
+      },
+      "SceneObliquityBand": {
+        "type": "object",
+        "description": "the drawn tilt's band: the centre is the cited mean of date, min/max the hybrid's swing about it, hybridMeanDeg the hybrid's own beat mean",
+        "properties": {
+          "centreDeg": { "type": "number" },
+          "minDeg": { "type": "number" },
+          "maxDeg": { "type": "number" },
+          "hybridMeanDeg": { "type": "number" }
+        }
+      },
+      "EarthRecord": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "number" },
+          "obliquityDeg": { "type": ["number", "null"], "description": "the hybrid obliquity of date — one torque law integrated on the N-body orbit plane, no fitted constant; served inside the banked series' span (±10 Myr) only, null beyond" },
+          "obliquityBand": { "oneOf": [{ "$ref": "#/components/schemas/ObliquityBand" }, { "type": "null" }], "description": "the hybrid's beat band at the year; null beyond ±10 Myr" },
+          "meanObliquityCitedDeg": { "type": "number", "description": "the cited mean obliquity of date ε̄(t), degrees — Farhat et al. 2022's column, a Myr-scale mean; NaN beyond 4,429 Ma" },
+          "sceneObliquityDeg": { "type": "number", "description": "the one tilt the simulator draws — the hybrid inside its domain, beyond it the cited mean carrying the hybrid's wobble about its beat mean, handed over C¹; a rendering rule, not a claim" },
+          "sceneObliquityBand": { "$ref": "#/components/schemas/SceneObliquityBand" },
+          "eccentricity": { "type": "number", "description": "Earth's orbital eccentricity of date — the banked N-body secular series" },
+          "inclinationDeg": { "type": "number", "description": "Earth's orbital inclination to the model's invariable plane, degrees" },
+          "perihelionLongitudeDeg": { "type": "number", "description": "the ecliptic longitude of perihelion of date, degrees" },
+          "ascendingNodeDeg": { "type": "number", "description": "the ascending node on the invariable plane, degrees" }
+        }
+      },
+      "EarthData": {
+        "type": "object",
+        "properties": { "years": { "type": "array", "items": { "$ref": "#/components/schemas/EarthRecord" } } }
+      },
+      "MoonAxialTilt": {
+        "type": "object",
+        "description": "the Moon's Cassini state of date — a labelled band, never a dated event",
+        "properties": {
+          "obliquityToOrbitDeg": { "type": "number", "description": "the spin axis's tilt to the orbit normal, degrees, signed: negative in today's state 2, positive in state 1 early" },
+          "obliquityToLaplacePoleDeg": { "type": "number", "description": "the tilt to the Laplace pole, degrees" },
+          "state": { "type": "number", "description": "the occupied Cassini state (1 or 2)" },
+          "moonDistanceRE": { "type": "number", "description": "the Moon's distance of date in Earth radii" },
+          "band": { "type": "object", "description": "the figure's two readings × the inclination's two exponents", "properties": { "minDeg": { "type": "number" }, "maxDeg": { "type": "number" } } }
+        }
+      },
+      "EclipseOfDate": {
+        "type": "object",
+        "description": "the first eclipse after the epoch's instant by the eclipse formula of date (the finders' condition in closed form on the model's arguments of date)",
+        "properties": {
+          "k": { "type": "number", "description": "the lunation number" },
+          "jdUT": { "type": "number", "description": "greatest eclipse, JD on the UT axis" },
+          "jdTT": { "type": "number", "description": "the same instant on TT (the model's ΔT)" },
+          "deltaTSeconds": { "type": "number" },
+          "jdSyzygyUT": { "type": "number", "description": "the opposition / conjunction, JD(UT)" },
+          "type": { "type": "string", "description": "the eclipse class" },
+          "gamma": { "type": "number", "description": "the shadow axis's least distance from Earth's centre in Earth radii, signed for lunar" },
+          "betaDeg": { "type": "number", "description": "the Moon's ecliptic latitude at syzygy, degrees" },
+          "nodeDistanceDeg": { "type": "number", "description": "the Moon's distance from the node, degrees" },
+          "moonDistanceKm": { "type": "number" },
+          "sunDistanceKm": { "type": "number" },
+          "regime": { "type": "string", "enum": ["certified", "reproducible"] },
+          "magnitudeUmbral": { "type": "number", "description": "lunar only" },
+          "magnitudePenumbral": { "type": "number", "description": "lunar only" },
+          "moonSunRatio": { "type": "number", "description": "solar only — the apparent Moon/Sun diameter ratio" }
+        }
+      },
+      "Recurrence": {
+        "type": "object",
+        "description": "a primitive (months, cycles) pair of date whose argument shift per cycle is within the tolerance",
+        "properties": {
+          "synodicMonths": { "type": "number" },
+          "cycles": { "type": "number", "description": "the argument's cycles over the span (draconic, anomalistic or Sun-longitude)" },
+          "shiftDegPerCycle": { "type": "number" },
+          "spanDays": { "type": "number", "description": "the span in SI days" },
+          "spanSolarDays": { "type": "number", "description": "the span in solar days of date" },
+          "spanYears": { "type": "number" },
+          "name": { "type": ["string", "null"], "description": "today's name where the pair is today's (tritos, Saros, inex, Metonic); null otherwise" }
+        }
+      },
+      "EclipseLimits": {
+        "type": "object",
+        "properties": {
+          "penumbral": { "type": "number" }, "partial": { "type": "number" }, "total": { "type": "number" }, "central": { "type": "number" }
+        }
+      },
+      "EclipseStatistics": {
+        "type": "object",
+        "description": "the eclipses per year by class on the MEAN elements of date — a band, never a count of dated events",
+        "properties": {
+          "eclipseYearDays": { "type": "number" },
+          "nodeRegressionDays": { "type": "number", "description": "the node's regression period of date, days" },
+          "seasonsPerYear": { "type": "number" },
+          "synodicMonthsPerYear": { "type": "number" },
+          "inclinationDeg": { "type": "number", "description": "the Moon's orbital inclination of date" },
+          "laplaceTiltDeg": { "type": "number", "description": "the Laplace plane's tilt from the ecliptic of date" },
+          "approximate": { "type": "boolean", "description": "true inside the Laplace-plane regime, where the ecliptic-plane statistics are approximate" },
+          "lunar": { "type": "object", "properties": { "limitDeg": { "$ref": "#/components/schemas/EclipseLimits" }, "sinFLimit": { "$ref": "#/components/schemas/EclipseLimits" }, "perYear": { "type": "object", "properties": { "any": { "type": "number" }, "umbral": { "type": "number" }, "total": { "type": "number" } } } } },
+          "solar": { "type": "object", "properties": { "limitDeg": { "$ref": "#/components/schemas/EclipseLimits" }, "sinFLimit": { "$ref": "#/components/schemas/EclipseLimits" }, "perYear": { "type": "object", "properties": { "any": { "type": "number" }, "central": { "type": "number" } } } } }
+        }
+      },
+      "EclipseFormula": {
+        "type": "object",
+        "properties": {
+          "regime": { "type": "string", "enum": ["certified", "reproducible"], "description": "certified inside the NASA Five Millennium Canon span, where the formula is gated to minutes against dated records; reproducible beyond, where the Moon's phase is the model's and the statistics are the prediction" },
+          "certifiedWindowYears": { "type": "object", "properties": { "min": { "type": "number" }, "max": { "type": "number" } } },
+          "nextLunar": { "oneOf": [{ "$ref": "#/components/schemas/EclipseOfDate" }, { "type": "null" }] },
+          "nextSolar": { "oneOf": [{ "$ref": "#/components/schemas/EclipseOfDate" }, { "type": "null" }] },
+          "recurrences": {
+            "type": "object",
+            "properties": {
+              "node": { "type": "array", "items": { "$ref": "#/components/schemas/Recurrence" } },
+              "anomaly": { "type": "array", "items": { "$ref": "#/components/schemas/Recurrence" } },
+              "year": { "type": "array", "items": { "$ref": "#/components/schemas/Recurrence" } }
+            }
+          },
+          "statistics": { "$ref": "#/components/schemas/EclipseStatistics" }
+        }
+      },
+      "MoonRecord": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "number" },
+          "distanceKm": { "type": "number", "description": "the Moon's mean distance of date, km — the cited Earth–Moon history" },
+          "siderealMonthDays": { "type": "number", "description": "the sidereal month of date, SI days" },
+          "axialTiltOfDate": { "oneOf": [{ "$ref": "#/components/schemas/MoonAxialTilt" }, { "type": "null" }], "description": "null beyond the cited history" },
+          "eclipseFormula": { "oneOf": [{ "$ref": "#/components/schemas/EclipseFormula" }, { "type": "null" }] }
+        }
+      },
+      "MoonData": {
+        "type": "object",
+        "properties": {
+          "years": { "type": "array", "items": { "$ref": "#/components/schemas/MoonRecord" } },
+          "note": { "type": "string" }
+        }
+      },
+      "PlanetAccuracy": {
+        "type": "object",
+        "properties": {
+          "statement": { "type": "string" },
+          "residualDegRange": { "type": "array", "items": { "type": "number" }, "description": "[min, max] position residual against JPL Horizons, degrees" },
+          "reference": { "type": "string" }
+        }
+      },
+      "BodiesData": {
+        "type": "object",
+        "properties": {
+          "bodies": { "type": "array", "items": { "type": "string" }, "description": "the seven planets of the N-body chain" },
+          "accuracy": { "$ref": "#/components/schemas/PlanetAccuracy" }
+        }
+      },
+      "BodyRecord": {
+        "type": "object",
+        "description": "the body's structural inputs and the derived J2000 values (see frames.record)",
+        "properties": {
+          "name": { "type": "string" },
+          "orbitalPeriodInputDays": { "type": "number" },
+          "longitudePerihelion": { "type": "number", "description": "IAU J2000 longitude of perihelion, degrees" },
+          "ascendingNodeInvPlane": { "type": "number", "description": "Souami & Souchay 2012 node on the invariable plane, degrees" },
+          "invPlaneInclinationJ2000": { "type": "number", "description": "degrees" },
+          "orbitalEccentricityJ2000": { "type": "number", "description": "DE440" },
+          "axialTiltJ2000": { "type": "number", "description": "degrees" },
+          "obliquityMean": { "type": "number", "description": "the derived J2000 obliquity, degrees" },
+          "perihelionEclipticYears": { "type": "number", "description": "1,296,000/g — the apsidal period from the chain, prograde positive" },
+          "ascendingNodePeriod": { "type": "number", "description": "1,296,000/s — the nodal period from the chain, regression negative" }
+        }
+      },
+      "BodyElements": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "number" },
+          "perihelionLongitudeDeg": { "type": "number", "description": "ecliptic longitude of perihelion of date, J2000 ecliptic and equinox" },
+          "ascendingNodeInvPlaneDeg": { "type": "number", "description": "ascending node on the invariable plane, from the plane's node on the ICRF equator" },
+          "invPlaneInclinationDeg": { "type": "number" },
+          "eccentricity": { "type": "number", "description": "the modulus of the chain's secular eccentricity vector" }
+        }
+      },
+      "BodyFrames": {
+        "type": "object",
+        "description": "the elements' source and frames, one sentence per field",
+        "properties": {
+          "source": { "type": "string" }, "perihelionLongitudeDeg": { "type": "string" }, "ascendingNodeInvPlaneDeg": { "type": "string" },
+          "invPlaneInclinationDeg": { "type": "string" }, "eccentricity": { "type": "string" }, "epoch": { "type": "string" }, "record": { "type": "string" }
+        }
+      },
+      "BodyData": {
+        "type": "object",
+        "properties": {
+          "body": { "type": "string" },
+          "record": { "$ref": "#/components/schemas/BodyRecord" },
+          "at": { "type": "array", "items": { "$ref": "#/components/schemas/BodyElements" }, "description": "the elements at the requested epoch(s); J2000 when none is given" },
+          "accuracy": { "$ref": "#/components/schemas/PlanetAccuracy" },
+          "frames": { "$ref": "#/components/schemas/BodyFrames" }
+        }
+      },
+      "ValuesData": {
+        "type": "object",
+        "properties": {
+          "keyCount": { "type": "number" },
+          "coefficients": { "type": "string", "description": "the coefficients hash the registry was rendered on" },
+          "keys": { "type": "array", "items": { "type": "string" }, "description": "every registry key, sorted" }
+        }
+      },
+      "ValueData": {
+        "type": "object",
+        "properties": {
+          "key": { "type": "string" },
+          "value": { "type": "string", "description": "the rendered value — a string with its display precision and typographic sign" }
+        }
+      },
+      "DerivationData": {
+        "type": "object",
+        "properties": {
+          "quantity": { "type": "string" },
+          "formula": { "type": "string", "description": "the quantity's structural derivation in words" },
+          "periodYears": { "type": "number", "description": "the J2000 period, years (the of-date values are on /v1/epoch)" },
+          "doc": { "type": "string", "description": "the repository document that carries the derivation" },
+          "registryKey": { "type": "string", "description": "the @essrt/model-values key the rendered value is published under" },
+          "status": { "type": "string", "enum": ["current"], "description": "every served quantity is current — an unpublished quantity is a 404, never a record" }
+        }
+      },
+      "ClimateRow": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "number" },
+          "l1OrbitalPermil": { "type": "number", "description": "the L1 orbital-forcing component of the climate formula, permil" }
+        }
+      },
+      "ClimateData": {
+        "type": "object",
+        "properties": { "years": { "type": "array", "items": { "$ref": "#/components/schemas/ClimateRow" } }, "note": { "type": "string" } }
+      },
+      "CrossValidationRow": {
+        "type": "object",
+        "properties": {
+          "year": { "type": "number" },
+          "model": { "type": "number", "description": "the model's value" },
+          "published": { "type": ["number", "null"], "description": "the reference curve's value; null where the curve is not defined" },
+          "delta": { "type": ["number", "null"], "description": "model − published" }
+        }
+      },
+      "CrossValidationData": {
+        "type": "object",
+        "properties": {
+          "curve": { "type": "string" },
+          "unit": { "type": "string" },
+          "years": { "type": "array", "items": { "$ref": "#/components/schemas/CrossValidationRow" } },
+          "note": { "type": "string" }
+        }
+      },
+      "LocalCircumstances": {
+        "type": "object",
+        "description": "solar local circumstances at the observer (the location tier)",
+        "properties": {
+          "kind": { "type": "string", "enum": ["none", "partial", "annular", "total"] },
+          "magnitude": { "type": "number", "description": "Besselian magnitude, > 1 inside totality" },
+          "maxJd": { "type": "number", "description": "local maximum, JD(UT)" },
+          "contacts": { "type": "object", "description": "contact instants, JD(UT): C1/C4 penumbral, C2/C3 central; null where a contact does not occur", "properties": { "c1": { "type": ["number", "null"] }, "c2": { "type": ["number", "null"] }, "c3": { "type": ["number", "null"] }, "c4": { "type": ["number", "null"] } } },
+          "centralDurationSeconds": { "type": ["number", "null"] }
+        }
+      },
+      "EclipseEvent": {
+        "type": "object",
+        "description": "a geocentric eclipse at greatest eclipse. Solar events carry moonAppR_topo, sunAppR and moonSunRatio; lunar events jdOpposition, leastDistanceDeg and the two magnitudes. With an observer, lunar events gain moonAltitudeDeg and visible, solar events local and visible.",
+        "properties": {
+          "jd": { "type": "number", "description": "greatest eclipse (minimum gamma for solar, opposition for lunar), JD on the UT axis" },
+          "jdTT": { "type": "number", "description": "the same instant on TT" },
+          "deltaTSeconds": { "type": "number" },
+          "type": { "type": "string", "description": "the eclipse class" },
+          "beta": { "type": "number", "description": "the Moon's ecliptic latitude at syzygy, degrees" },
+          "moonDistance_km": { "type": "number" },
+          "jdOpposition": { "type": "number", "description": "lunar: the opposition instant, JD(UT)" },
+          "leastDistanceDeg": { "type": "number", "description": "lunar: the Moon's least distance from the shadow axis, degrees" },
+          "magnitudeUmbral": { "type": "number", "description": "lunar" },
+          "magnitudePenumbral": { "type": "number", "description": "lunar" },
+          "moonAppR_topo": { "type": "number", "description": "solar: the Moon's apparent radius, topocentric, degrees" },
+          "sunAppR": { "type": "number", "description": "solar: the Sun's apparent radius, degrees" },
+          "moonSunRatio": { "type": "number", "description": "solar: the apparent diameter ratio" },
+          "moonAltitudeDeg": { "type": "number", "description": "lunar with an observer: the geometric Moon altitude at maximum eclipse (no refraction, no topocentric parallax)" },
+          "local": { "$ref": "#/components/schemas/LocalCircumstances" },
+          "visible": { "type": "boolean", "description": "with an observer: lunar — the Moon above the geometric horizon at maximum; solar — local.kind is not none" }
+        }
+      },
+      "EclipsesData": {
+        "type": "object",
+        "properties": {
+          "kind": { "type": "string", "enum": ["solar", "lunar"] },
+          "jdStart": { "type": "number", "description": "the window, JD(UT)" },
+          "jdEnd": { "type": "number" },
+          "count": { "type": "number", "description": "events returned" },
+          "visibleCount": { "type": "number", "description": "with an observer: the visible events before any visibleOnly filter" },
+          "events": { "type": "array", "items": { "$ref": "#/components/schemas/EclipseEvent" } },
+          "note": { "type": "string" }
+        }
+      },
+      "RiseSetInstant": {
+        "type": "object",
+        "properties": {
+          "jdUT": { "type": "number" },
+          "ut": { "type": "string", "description": "hh:mm:ss UT" },
+          "localMeanTime": { "type": "string", "description": "hh:mm:ss, UT + λ/15 — no civil zone, no daylight saving" }
+        }
+      },
+      "RiseSetBody": {
+        "type": "object",
+        "properties": {
+          "state": { "type": "string", "enum": ["normal", "no-rise", "no-set", "always-up", "always-down"] },
+          "rise": { "oneOf": [{ "$ref": "#/components/schemas/RiseSetInstant" }, { "type": "null" }] },
+          "set": { "oneOf": [{ "$ref": "#/components/schemas/RiseSetInstant" }, { "type": "null" }] },
+          "transit": { "oneOf": [{ "$ref": "#/components/schemas/RiseSetInstant" }, { "type": "null" }], "description": "the upper meridian passage; null on the Moon's transit-less day" },
+          "transitAltitudeDeg": { "type": "number" },
+          "thresholdDeg": { "type": "number", "description": "the rise/set altitude threshold applied (Meeus ch. 15: the Sun −0°50′, the Moon 0.7275 π − 34′ on its parallax of date)" },
+          "rises": { "type": "array", "items": { "type": "number" }, "description": "every rise inside the local mean day, JD(UT)" },
+          "sets": { "type": "array", "items": { "type": "number" } }
+        }
+      },
+      "RiseSetData": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "latDeg": { "type": "number" },
+          "lonDeg": { "type": "number" },
+          "localMeanDayStartJdUT": { "type": "number", "description": "the civil date's local mean midnight, JD(UT) = midnight − λ/360" },
+          "localMeanOffsetHours": { "type": "number", "description": "λ/15" },
+          "bodies": { "type": "object", "properties": { "sun": { "$ref": "#/components/schemas/RiseSetBody" }, "moon": { "$ref": "#/components/schemas/RiseSetBody" } } },
+          "note": { "type": "string" }
+        }
+      },
+      "CounterfactualData": {
+        "type": "object",
+        "properties": {
+          "overrides": { "type": "object", "additionalProperties": { "type": "number" }, "description": "the injected constants, echoed" },
+          "year": { "type": "number" },
+          "periodsYears": { "type": "object", "description": "the physical periods of date under the altered constants", "properties": { "axialPrecession": { "type": "number" }, "apsidal": { "type": ["number", "null"] }, "perihelionOfDate": { "type": ["number", "null"] } } },
+          "epoch": { "type": "object", "properties": { "lodRealSeconds": { "type": "number" }, "lodMeanSeconds": { "type": ["number", "null"] }, "deltaTSeconds": { "type": "number" } } },
+          "earth": { "type": "object", "properties": { "obliquityDeg": { "type": ["number", "null"] }, "meanObliquityCitedDeg": { "type": "number" }, "eccentricity": { "type": "number" }, "inclinationDeg": { "type": "number" } } }
+        }
       }
     },
     "parameters": {
@@ -43,9 +515,9 @@
       "jd": { "name": "jd", "in": "query", "schema": { "type": "number" }, "description": "single epoch as JD(TT)" },
       "years": { "name": "years", "in": "query", "schema": { "type": "string" }, "description": "comma-separated model years (max 10000)" },
       "jds": { "name": "jds", "in": "query", "schema": { "type": "string" }, "description": "comma-separated JD(TT) epochs (max 10000)" },
-      "start": { "name": "start", "in": "query", "schema": { "type": "number" } },
-      "stop": { "name": "stop", "in": "query", "schema": { "type": "number" } },
-      "step": { "name": "step", "in": "query", "schema": { "type": "number", "exclusiveMinimum": 0 } }
+      "start": { "name": "start", "in": "query", "schema": { "type": "number" }, "description": "range start, model year (with stop and step)" },
+      "stop": { "name": "stop", "in": "query", "schema": { "type": "number" }, "description": "range stop, model year" },
+      "step": { "name": "step", "in": "query", "schema": { "type": "number", "exclusiveMinimum": 0 }, "description": "range step in years" }
     },
     "responses": {
       "Problem": {
@@ -56,52 +528,52 @@
   },
   "paths": {
     "/v1/versions": {
-      "get": { "summary": "List model releases (changelog, hashes, citation, validity spans)", "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } } } }
+      "get": { "summary": "List model releases (changelog, hashes, citation, validity spans)", "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/VersionsData" } } }] } } } } } }
     },
     "/v1/versions/{id}": {
-      "get": { "summary": "One model release, immutable (cacheable forever)", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "Envelope (Cache-Control: immutable)" }, "404": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "One model release, immutable (cacheable forever)", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "a model version as /v1/versions lists it (vMAJOR.MINOR); any other id is a 404" }], "responses": { "200": { "description": "Envelope (Cache-Control: immutable)", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/VersionRecord" } } }] } } } }, "404": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/epoch": {
-      "get": { "summary": "Deep-time epoch quantities: LOD (two named day bases), alpha, deltaT, sidereal- and tropical-year seconds, the three years counted in SI days and in solar days of date, the sidereal and stellar days with the Solar Day's layers and the dLOD/dt budget, Moon distance, dynamical axial precession, the lunisolar clock's periods and the AU of date", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }, { "name": "sections", "in": "query", "schema": { "type": "string" }, "description": "comma-list of lod,alpha,deltaT,siderealYearSeconds,tropicalYearSeconds,yearLengthDays,dayLengths,moonDistanceKm,axialPrecessionYears,precessionPeriods (yearLengthDays = the tropical, sidereal and anomalistic years of date counted in SI days of 86,400 s (…SiDays) and in solar days OF DATE on LOD_real (…LodDays), the simulator's Predictions rows; the anomalistic pair is null beyond ±2 Myr; dayLengths = the sidereal and stellar days of date (s), the Solar Day's layers under LOD_real — solarDayTidalBaselineSeconds (the tidal law with α at its 3-Myr climate mean), solarDayTidalGiaSeconds (α of date), solarDayAllCyclesSeconds (+ the ΔT stack's flagged lines, without the core-mantle swing), each with the ecliptic term; lodRealSeconds adds the swing — and the dLOD/dt budget in ms per century, dLodDt{Tidal,Solar,Gia,Stack,Resonator}MsPerCentury with the nets dLodDtNet{TidalGia,AllCycles,Real}MsPerCentury (null where the chain cannot read a channel); axialPrecessionYears and tropicalYearSeconds = the one-family of-date values inside ±2 Myr of J2000, the composed lunisolar period and the tidal-chain mean year beyond; precessionPeriods = the lunisolar clock's other faces: apsidalPeriodYears (T_aps, the perihelion against the stars) and perihelionPeriodYears (T_peri = 1/(1/T_p + 1/T_aps)) with their ratios to T_p (apsidalPerPrecession, perihelionPerPrecession) — null beyond ±2 Myr —, obliquityBeatYears (2π/(ψ̇ᵢₙ − |s₃|) at the instant), nodalPeriodYears (1,296,000/|s₃|, epoch-fixed) and astronomicalUnitKm (Earth's semi-major axis of date on the solar-mass law); the J2000 identities live in /v1/derivations)" }, { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["csv"] }, "description": "CSV rendering for time series" }], "responses": { "200": { "description": "Envelope (or text/csv)" }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "Deep-time epoch quantities at year(s) or JD(s), by section: the solar day's two bases, α, ΔT, the sidereal and tropical years in seconds and in both day units, the sidereal and stellar days with the Solar Day's layers and the dLOD/dt budget, the Moon's distance, the axial precession period of date and the lunisolar clock's other periods with the AU of date — every field documented in the EpochRecord schema", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }, { "name": "sections", "in": "query", "schema": { "type": "string" }, "description": "comma-list of lod, alpha, deltaT, siderealYearSeconds, tropicalYearSeconds, yearLengthDays, dayLengths, moonDistanceKm, axialPrecessionYears, precessionPeriods (default: all). Each EpochRecord field names its section in brackets." }, { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["csv"] }, "description": "CSV rendering for time series (one column per field)" }], "responses": { "200": { "description": "Envelope (or text/csv)", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/EpochData" } } }] } } } }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/cardinal-points": {
-      "get": { "summary": "Solstice/equinox JD, RA, per-point year length", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }, { "name": "types", "in": "query", "schema": { "type": "string" }, "description": "comma-list of SS,WS,VE,AE" }], "responses": { "200": { "description": "Envelope" }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "Solstice and equinox instants at epoch(s): the crossing JD, the Sun's RA at the crossing and the per-point year length", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }, { "name": "types", "in": "query", "schema": { "type": "string" }, "description": "comma-list of SS,WS,VE,AE (default: all)" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/CardinalPointsData" } } }] } } } }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/cardinal-structure": {
-      "get": { "summary": "One-source cardinal structure: per-point year length, EoC crossing offset, the e(t)-proportional spread and the anomalistic year (SI seconds) — every epoch; absolute dates deliberately absent (see /v1/cardinal-points)", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }, { "name": "types", "in": "query", "schema": { "type": "string" }, "description": "comma-list of SS,WS,VE,AE" }], "responses": { "200": { "description": "Envelope" }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "One-source cardinal structure at epoch(s): per-point year length, equation-of-centre crossing offset, the e(t)-proportional spread and the anomalistic year (SI seconds) — every epoch; absolute dates deliberately absent (see /v1/cardinal-points)", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }, { "name": "types", "in": "query", "schema": { "type": "string" }, "description": "comma-list of SS,WS,VE,AE (default: all)" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/CardinalStructureData" } } }] } } } }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/earth": {
-      "get": { "summary": "Earth elements at epoch(s): obliquity (the hybrid inside ±10 Myr, the cited mean of date, and the drawn-scene tilt with its band — the one tilt the simulator draws, a rendering rule), eccentricity, inclination, perihelion, ascending node", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "Earth at epoch(s): the hybrid obliquity with its band (inside ±10 Myr), the cited mean obliquity of date, the drawn-scene tilt with its band, eccentricity, inclination, perihelion longitude and ascending node", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/EarthData" } } }] } } } }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/moon": {
-      "get": { "summary": "Moon distance and sidereal month at epoch(s), with the eclipse formula of date (eclipseFormula): the next lunar and solar eclipse after the epoch, the recurrences of date (node / anomaly / season pairs, today's names where the pair is today's) and the eclipse statistics on the mean elements, tagged by regime — certified inside the canon's span (−1999…+3000), reproducible beyond", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "The Moon at epoch(s): distance, sidereal month, the Cassini-state tilt of date, and the eclipse formula of date — the next lunar and solar eclipse after the epoch, the recurrences of date and the eclipse statistics on the mean elements, tagged by regime (certified inside the canon's span −1999…+3000, reproducible beyond)", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/MoonData" } } }] } } } }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/bodies": {
-      "get": { "summary": "List bodies (the seven planets of the model's N-body chain) + the accuracy statement", "responses": { "200": { "description": "Envelope" } } }
+      "get": { "summary": "List the bodies (the seven planets of the model's N-body chain) with the accuracy statement", "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/BodiesData" } } }] } } } } } }
     },
     "/v1/bodies/{body}": {
-      "get": { "summary": "One body: structural record + elements at epoch(s) from the model's N-body chain (perihelion longitude, invariable-plane node and inclination; a frames block names source and frames), with accuracy statement", "parameters": [{ "name": "body", "in": "path", "required": true, "schema": { "type": "string" } }, { "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }], "responses": { "200": { "description": "Envelope" }, "404": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "One body: its structural record and its elements of date from the N-body chain (perihelion longitude, invariable-plane node and inclination, eccentricity), with the frames block and the accuracy statement", "parameters": [{ "name": "body", "in": "path", "required": true, "schema": { "type": "string", "enum": ["mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune"] }, "description": "a planet of the chain as /v1/bodies lists them; Earth is served by /v1/earth, the Moon by /v1/moon" }, { "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/BodyData" } } }] } } } }, "404": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/values": {
-      "get": { "summary": "The rendered model-values registry: key list + coefficients identity", "responses": { "200": { "description": "Envelope" } } }
+      "get": { "summary": "The rendered model-values registry: the key list and the coefficients identity", "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/ValuesData" } } }] } } } } } }
     },
     "/v1/values/{key}": {
-      "get": { "summary": "One rendered value", "parameters": [{ "name": "key", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "Envelope" }, "404": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "One rendered registry value", "parameters": [{ "name": "key", "in": "path", "required": true, "schema": { "type": "string" }, "description": "a @essrt/model-values registry key as /v1/values lists them" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/ValueData" } } }] } } } }, "404": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/derivations/{quantity}": {
-      "get": { "summary": "Derivation for a quantity: formula, J2000 period, status (current / device / retired), the retired lattice label kept for the record, docs, registry key", "parameters": [{ "name": "quantity", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "Envelope" }, "404": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "The structural derivation of a published period: its formula in words, the J2000 period, the document and the registry key that carry it (the of-date values are on /v1/epoch)", "parameters": [{ "name": "quantity", "in": "path", "required": true, "schema": { "type": "string", "enum": ["axialPrecession", "inclinationPrecession", "perihelionPrecession", "eclipticPrecession", "obliquityCycle", "bondCycle", "hallstattCycle"] }, "description": "the published quantity; any other name is a 404 carrying the list" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/DerivationData" } } }] } } } }, "404": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/climate": {
-      "get": { "summary": "L1 orbital-forcing component (permil) at epoch(s) — the 28-line engine-beat formula (doc 92 §2)", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "The L1 orbital-forcing component of the climate formula (permil) at epoch(s) — the engine's own physical line set", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/ClimateData" } } }] } } } }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/cross-validation/{curve}": {
-      "get": { "summary": "Model vs published reference curve (Berger 1978, La2004, Stephenson 2016)", "parameters": [{ "name": "curve", "in": "path", "required": true, "schema": { "type": "string", "enum": ["obliquity-berger1978", "eccentricity-berger1978", "obliquity-la2004", "eccentricity-la2004", "deltat-stephenson2016"] } }, { "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope" }, "404": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "The model against a published reference curve at epoch(s) — Berger 1978, La2004 or Stephenson 2016; the model is the source, the curve the comparison", "parameters": [{ "name": "curve", "in": "path", "required": true, "schema": { "type": "string", "enum": ["obliquity-berger1978", "eccentricity-berger1978", "obliquity-la2004", "eccentricity-la2004", "deltat-stephenson2016"] }, "description": "the reference curve; any other name is a 404 carrying the list" }, { "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/CrossValidationData" } } }] } } } }, "404": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/eclipses/{kind}": {
       "get": {
-        "summary": "Geocentric eclipse search over a window: type, greatest-eclipse JD (UT + TT), magnitudes/ratio, beta, Moon distance. lat+lon add an observer: lunar events gain geometric horizon visibility at maximum eclipse (moonAltitudeDeg, visible); solar events gain local circumstances (local.kind none/partial/annular/total, Besselian magnitude, contact JDs, central duration; observer windows max 20 years). Ground tracks are a documented non-goal.",
+        "summary": "Geocentric eclipse search over a window (max 500 years): type, greatest-eclipse JD (UT, with TT alongside), magnitudes or diameter ratio, beta, Moon distance. lat+lon add an observer: lunar events gain geometric horizon visibility at maximum eclipse, solar events gain local circumstances (observer windows max 20 years). Ground tracks are a documented non-goal.",
         "parameters": [
-          { "name": "kind", "in": "path", "required": true, "schema": { "type": "string", "enum": ["solar", "lunar"] } },
+          { "name": "kind", "in": "path", "required": true, "schema": { "type": "string", "enum": ["solar", "lunar"] }, "description": "solar or lunar" },
           { "name": "startYear", "in": "query", "schema": { "type": "number" }, "description": "window start as a model year (pair with stopYear)" },
           { "name": "stopYear", "in": "query", "schema": { "type": "number" }, "description": "window end as a model year" },
           { "name": "startJd", "in": "query", "schema": { "type": "number" }, "description": "window start as JD on the UT axis (pair with stopJd)" },
@@ -111,7 +583,7 @@
           { "name": "visibleOnly", "in": "query", "schema": { "type": "boolean" }, "description": "return only events visible from the observer (requires lat+lon); visibleCount always reports the unfiltered count" }
         ],
         "responses": {
-          "200": { "description": "Envelope (meta.timescale = UT; events at greatest eclipse)", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "200": { "description": "Envelope (meta.timescale = UT; events at greatest eclipse)", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/EclipsesData" } } }] } } } },
           "400": { "$ref": "#/components/responses/Problem" },
           "404": { "$ref": "#/components/responses/Problem" },
           "422": { "$ref": "#/components/responses/Problem" }
@@ -128,14 +600,14 @@
           { "name": "body", "in": "query", "schema": { "type": "string", "enum": ["sun", "moon", "both"] }, "description": "sun, moon or both (default both)" }
         ],
         "responses": {
-          "200": { "description": "Envelope (meta.timescale = UT; data.bodies.sun / .moon with rise, set, transit, state)", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Envelope" } } } },
+          "200": { "description": "Envelope (meta.timescale = UT; data.bodies.sun / .moon with rise, set, transit, state)", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/RiseSetData" } } }] } } } },
           "400": { "$ref": "#/components/responses/Problem" },
           "422": { "$ref": "#/components/responses/Problem" }
         }
       }
     },
     "/v1/counterfactual": {
-      "post": { "summary": "Inject overridden constants (§2d) — outputs carry the counterfactual's OWN constants hash; validation targets are refused", "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["overrides"], "properties": { "overrides": { "type": "object", "additionalProperties": { "type": "number" }, "maxProperties": 20 }, "year": { "type": "number", "default": 2000 } } } } } }, "responses": { "200": { "description": "Envelope (meta.constantsHash is the counterfactual's own; Cache-Control: no-store)" }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "post": { "summary": "Inject overridden constants and read the resulting solar system at a year — the output carries the counterfactual's OWN constants hash; validation targets are refused", "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "required": ["overrides"], "properties": { "overrides": { "type": "object", "additionalProperties": { "type": "number" }, "maxProperties": 20, "description": "dotted paths into the injectable constants, each to a finite number" }, "year": { "type": "number", "default": 2000 } } } } } }, "responses": { "200": { "description": "Envelope (meta.constantsHash is the counterfactual's own; Cache-Control: no-store)", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/CounterfactualData" } } }] } } } }, "400": { "$ref": "#/components/responses/Problem" }, "422": { "$ref": "#/components/responses/Problem" } } }
     }
   }
 }

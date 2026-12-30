@@ -18,11 +18,32 @@
  * version, hashes, timescale, input echo, citation. Errors surface the
  * RFC 9457 problem body with isError: true.
  */
+import { readFileSync } from 'node:fs';
+import { URL } from 'node:url';
 import { createApi, ROUTE_TEMPLATES } from './app.js';
 import { API_VERSION } from './envelope.js';
 
 /** The MCP protocol revision this server implements. */
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
+
+/** The contract beside this file — the ONE home of every served field's name and meaning. */
+const OPENAPI = JSON.parse(readFileSync(new URL('../openapi.json', import.meta.url), 'utf8'));
+
+/** The epoch sections and their fields, read off the contract's EpochRecord schema: a field's section is the
+ *  bracketed tag that opens its description, so the tool's text cannot part from the served record (the API
+ *  gate holds the tags to the handler's sections in both directions). @type {Map<string, string[]>} */
+const EPOCH_SECTION_FIELDS = (() => {
+  /** @type {Map<string, string[]>} */
+  const m = new Map();
+  for (const [field, p] of Object.entries(/** @type {Record<string, {description?: string}>} */ (OPENAPI.components.schemas.EpochRecord.properties))) {
+    const tag = /^\[([A-Za-z]+)\]/.exec(p.description ?? '');
+    if (!tag) continue;
+    if (!m.has(tag[1])) m.set(tag[1], []);
+    /** @type {string[]} */ (m.get(tag[1])).push(field);
+  }
+  return m;
+})();
+const EPOCH_SECTIONS_TEXT = [...EPOCH_SECTION_FIELDS].map(([section, fields]) => `${section}: ${fields.join(', ')}`).join('; ');
 
 const SERVER_INFO = Object.freeze({ name: 'essrt-model', version: '0.1.0' });
 
@@ -52,7 +73,7 @@ const TOOLS = Object.freeze({
   },
   essrt_epoch: {
     description: 'Deep-time epoch quantities at year(s)/JD(s): length of day (lodRealSeconds — the observable solar day of date — and lodMeanSeconds, the tidal + GIA base), alpha, deltaT, sidereal- and tropical-year seconds, the three years counted in days in BOTH day units (…SiDays = SI days of 86,400 s, the IAU convention; …LodDays = solar days OF DATE on LOD_real, the count the rock record keeps — 365.24 today, ~402 at 380 Ma), the sidereal and stellar days of date with the Solar Day\'s layers (tidal baseline, tidal + GIA, + all cycles; LOD_real adds the core-mantle swing) and the dLOD/dt budget by channel in ms per century, Moon distance, the axial precession period of date T_p, the lunisolar clock\'s other periods (the apsidal T_aps and the perihelion-of-date T_peri with their ratios to T_p, the obliquity beat, the nodal period) and the astronomical unit of date. Valid ±500 Myr; refused outside, never extrapolated.',
-    inputSchema: { type: 'object', properties: { ...TIME_PROPS, sections: { type: 'string', description: 'comma-list of lod,alpha,deltaT,siderealYearSeconds,tropicalYearSeconds,yearLengthDays,dayLengths,moonDistanceKm,axialPrecessionYears,precessionPeriods (yearLengthDays = tropical/sidereal/anomalistic …SiDays and …LodDays, the anomalistic pair null beyond ±2 Myr; dayLengths = siderealDaySeconds, stellarDaySeconds, solarDay{TidalBaseline,TidalGia,AllCycles}Seconds and dLodDt{Tidal,Solar,Gia,Stack,Resonator,NetTidalGia,NetAllCycles,NetReal}MsPerCentury (null where the chain cannot read a channel); axialPrecessionYears and tropicalYearSeconds = the one-family OF-DATE values inside ±2 Myr of J2000, the composed lunisolar period and the tidal-chain mean year beyond; precessionPeriods = apsidalPeriodYears, perihelionPeriodYears, apsidalPerPrecession, perihelionPerPrecession (null beyond ±2 Myr), obliquityBeatYears, nodalPeriodYears (epoch-fixed), astronomicalUnitKm; the J2000 identities live in essrt_derivations)' } } },
+    inputSchema: { type: 'object', properties: { ...TIME_PROPS, sections: { type: 'string', description: `comma-list of section names, default all — ${EPOCH_SECTIONS_TEXT}. A field's meaning: the contract's EpochRecord schema (packages/api/openapi.json) and packages/api/README.md; a value a published surface refuses at the epoch is null, never a fallback (the anomalistic and apsidal fields beyond ±2 Myr of J2000); the J2000 identities live in essrt_derivations.` } } },
     request: (/** @type {any} */ a) => ({ method: 'GET', path: `/${API_VERSION}/epoch`, query: queryOf(a) }),
     covers: ['/v1/epoch'],
   },

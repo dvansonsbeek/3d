@@ -453,6 +453,146 @@ for (const url of SAMPLE_REQUESTS) {
   // The contract's version IS the package's version (plan 57: the two had parted, 0.2.0 against 0.3.0, unseen).
   const pkgVersion = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
   if (spec.info.version !== pkgVersion) failures.push(`openapi.json info.version ${spec.info.version} ≠ packages/api/package.json version ${pkgVersion}`);
+
+  // ── Payload conformance: every served body ≡ its route's response schema, BOTH directions ──
+  // The field documentation lives in components.schemas (one named data schema per route), so a field
+  // the handler serves without its schema line fails here, and a schema line no sample serves fails too
+  // (a stale description cannot survive). Every success response is walked against
+  // allOf[Envelope, {data: XData}]: a served key the schema does not declare, a type outside the declared
+  // union, a value outside an enum — each a failure naming its path.
+  /** @param {any} s @returns {any} */
+  const resolve = (s) => (s && s.$ref ? spec.components.schemas[String(s.$ref).split('/').pop() ?? ''] : s);
+  /** @param {any} s @returns {string} */
+  const nameOf = (s) => (s && s.$ref ? String(s.$ref).split('/').pop() ?? '' : '');
+  /** @param {unknown} v @returns {string} */
+  const typeOf = (v) => (v === null ? 'null' : Array.isArray(v) ? 'array' : typeof v);
+  /** @type {Set<string>} */
+  const served = new Set();
+  /**
+   * @param {any} schema @param {unknown} value @param {string} path @param {string} owner the declaring schema's name for inline objects
+   * @param {Set<string>} seen @returns {string[]}
+   */
+  const walk = (schema, value, path, owner, seen) => {
+    /** @type {string[]} */
+    const defects = [];
+    const s = resolve(schema);
+    if (!s) { defects.push(`${path}: unresolved schema`); return defects; }
+    const name = nameOf(schema) || owner;
+    if (s.oneOf) {
+      const branches = s.oneOf.map((/** @type {any} */ b) => walk(b, value, path, owner, seen));
+      if (!branches.some((/** @type {string[]} */ d) => d.length === 0)) defects.push(`${path}: ${typeOf(value)} matches no oneOf branch`);
+      return defects;
+    }
+    if (s.allOf) {
+      // the branches together declare the object: one merged property map, named after the first referenced schema
+      const merged = { type: 'object', properties: Object.assign({}, ...s.allOf.map((/** @type {any} */ b) => resolve(b)?.properties ?? {})) };
+      const mergedName = s.allOf.map(nameOf).find((/** @type {string} */ n) => n) ?? owner;
+      return walk(merged, value, path, mergedName, seen);
+    }
+    const t = typeOf(value);
+    if (s.type !== undefined) {
+      const types = /** @type {string[]} */ ([]).concat(s.type);
+      if (!types.includes(t) && !(t === 'number' && types.includes('integer'))) { defects.push(`${path}: ${t} served where ${types.join('|')} is declared`); return defects; }
+    }
+    if (s.enum && !s.enum.includes(value)) defects.push(`${path}: ${JSON.stringify(value)} is not in the enum ${JSON.stringify(s.enum)}`);
+    if (t === 'object' && s.properties) {
+      for (const [k, v] of Object.entries(/** @type {Record<string, unknown>} */ (value))) {
+        if (k in s.properties) { seen.add(`${name}.${k}`); defects.push(...walk(s.properties[k], v, `${path}.${k}`, `${name}.${k}`, seen)); }
+        else if (s.additionalProperties) { if (typeof s.additionalProperties === 'object') defects.push(...walk(s.additionalProperties, v, `${path}.${k}`, name, seen)); }
+        else defects.push(`${path}.${k}: served but not declared in ${name}`);
+      }
+    }
+    if (t === 'array' && s.items) for (const [i, x] of /** @type {unknown[]} */ (value).entries()) defects.push(...walk(s.items, x, `${path}[${i}]`, name, seen));
+    return defects;
+  };
+  /** every declared property, named as the walk names a served one @param {any} s @param {string} name @param {Set<string>} out */
+  const declare = (s, name, out) => {
+    if (!s || s.$ref) return;
+    if (s.oneOf) { for (const b of s.oneOf) declare(b, name, out); return; }
+    if (s.properties) for (const [k, p] of Object.entries(/** @type {Record<string, any>} */ (s.properties))) { out.add(`${name}.${k}`); declare(p, `${name}.${k}`, out); }
+    if (s.items) declare(s.items, name, out);
+  };
+  /** @type {Set<string>} */
+  const declared = new Set();
+  for (const [name, s] of Object.entries(/** @type {Record<string, any>} */ (spec.components.schemas))) declare(s, name, declared);
+  /** the route template a concrete path belongs to @param {string} p */
+  const templateOf = (p) => ROUTE_TEMPLATES.find((tpl) => new RegExp(`^${tpl.replace(/\{[a-z]+\}/g, '[^/]+')}$`).test(p));
+  /** @param {string} method @param {string} url @param {string} [body] */
+  const conform = (method, url, body) => {
+    const { path, query } = parseUrl(url);
+    const r = handle({ method, path, query, body });
+    if (r.status !== 200) { failures.push(`conformance ${method} ${url}: status ${r.status}`); return; }
+    const tpl = templateOf(path);
+    const op = tpl && spec.paths[tpl]?.[method.toLowerCase()];
+    const schema = op?.responses?.['200']?.content?.['application/json']?.schema;
+    if (!schema) { failures.push(`conformance ${method} ${url}: no 200 application/json schema in openapi.json for ${tpl}`); return; }
+    for (const d of walk(schema, JSON.parse(r.body), 'body', '', served)) failures.push(`conformance ${method} ${url}: ${d}`);
+  };
+  // Fail-proofs: an undeclared served key and a declared unserved key must each be caught.
+  {
+    const epochSchema = spec.paths['/v1/epoch'].get.responses['200'].content['application/json'].schema;
+    const real = JSON.parse(handle({ method: 'GET', path: '/v1/epoch', query: { year: '2000' } }).body);
+    const planted = { ...real, data: { epochs: [{ ...real.data.epochs[0], h: 1 }] } };
+    if (!walk(epochSchema, planted, 'body', '', new Set()).some((d) => /\.h: served but not declared/.test(d))) failures.push('FAIL-PROOF: the conformance walk accepted an undeclared served key');
+    const typed = { ...real, data: { epochs: [{ ...real.data.epochs[0], year: 'two thousand' }] } };
+    if (!walk(epochSchema, typed, 'body', '', new Set()).some((d) => /year: string served where number/.test(d))) failures.push('FAIL-PROOF: the conformance walk accepted a type outside the declared union');
+    const extra = new Set(declared); extra.add('EpochRecord.h');
+    if ([...extra].filter((k) => !served.has(k) && k === 'EpochRecord.h').length !== 1) failures.push('FAIL-PROOF: the reverse check cannot see a declared unserved key');
+  }
+  for (const url of SAMPLE_REQUESTS) conform('GET', url);
+  for (const url of [
+    '/v1/versions', `/v1/versions/${LIVE_VERSION}`, '/v1/epoch?year=-379998000', '/v1/cardinal-points?year=2000', '/v1/cardinal-structure?year=2000',
+    '/v1/earth?year=-50000000', '/v1/moon?year=-379998000', '/v1/bodies/neptune',
+    '/v1/eclipses/solar?startYear=2024&stopYear=2025&lat=32.78&lon=-96.80', '/v1/eclipses/lunar?startYear=2024&stopYear=2025&lat=-22.9&lon=-43.2',
+    '/v1/observer/rise-set?lat=78.2&lon=15.6&date=2026-06-21&body=sun',
+  ]) conform('GET', url);
+  conform('POST', '/v1/counterfactual', JSON.stringify({ overrides: { 'earthOrbital.obliquityJ2000_deg': 23.5 }, year: 2000 }));
+  // The Problem schema describes the error bodies the RFC 9457 block below exercises — not a payload a
+  // success sample serves; everything else declared must be served by some sample above.
+  for (const k of declared) if (!served.has(k) && !/^Problem\./.test(k)) failures.push(`openapi.json declares ${k} but no sample request serves it — a stale schema line`);
+
+  // ── The epoch sections ≡ the EpochRecord's bracketed section tags, both directions ──
+  // The handler's section list is read off its own 400 (an unknown section names the known ones); each
+  // section's served keys (minus year and jd) must be exactly the fields the schema tags with it.
+  {
+    const bad = JSON.parse(handle({ method: 'GET', path: '/v1/epoch', query: { year: '2000', sections: 'nope' } }).body);
+    /** @type {string[]} */
+    const sectionsServed = bad.sections ?? [];
+    if (sectionsServed.length === 0) failures.push('epoch: the unknown-section problem does not name the sections');
+    /** @type {Map<string, Set<string>>} */
+    const tagged = new Map();
+    for (const [field, p] of Object.entries(/** @type {Record<string, any>} */ (spec.components.schemas.EpochRecord.properties))) {
+      const tag = /^\[([A-Za-z]+)\]/.exec(p.description ?? '');
+      if (!tag) { if (field !== 'year' && field !== 'jd') failures.push(`EpochRecord.${field} carries no [section] tag`); continue; }
+      if (!tagged.has(tag[1])) tagged.set(tag[1], new Set());
+      /** @type {Set<string>} */ (tagged.get(tag[1])).add(field);
+    }
+    for (const section of sectionsServed) {
+      const keys = Object.keys(JSON.parse(handle({ method: 'GET', path: '/v1/epoch', query: { year: '2000', sections: section } }).body).data.epochs[0]).filter((k) => k !== 'year' && k !== 'jd');
+      const want = tagged.get(section) ?? new Set();
+      const missing = keys.filter((k) => !want.has(k)), stale = [...want].filter((k) => !keys.includes(k));
+      if (missing.length || stale.length) failures.push(`epoch section ${section}: served ${JSON.stringify(missing)} without a tagged schema line; schema tags ${JSON.stringify(stale)} the handler does not serve`);
+    }
+    for (const section of tagged.keys()) if (!sectionsServed.includes(section)) failures.push(`EpochRecord tags a section the handler does not know: ${section}`);
+  }
+
+  // ── Path-parameter enums ≡ the handler's own lists (each 404 names the known values) ──
+  {
+    /** @param {string} tpl @param {string} param @returns {string[]} */
+    const enumOf = (tpl, param) => (spec.paths[tpl].get.parameters.find((/** @type {any} */ p) => p.name === param)?.schema?.enum ?? []);
+    /** @param {string} path @param {string} listKey @returns {string[]} */
+    const listOf404 = (path, listKey) => JSON.parse(handle({ method: 'GET', path, query: {} }).body)[listKey] ?? [];
+    /** @type {Array<[string, string[], string[]]>} */
+    const pairs = [
+      ['bodies/{body}', enumOf('/v1/bodies/{body}', 'body'), JSON.parse(handle({ method: 'GET', path: '/v1/bodies', query: {} }).body).data.bodies],
+      ['derivations/{quantity}', enumOf('/v1/derivations/{quantity}', 'quantity'), listOf404('/v1/derivations/nope', 'quantities')],
+      ['cross-validation/{curve}', enumOf('/v1/cross-validation/{curve}', 'curve'), listOf404('/v1/cross-validation/nope', 'curves')],
+      ['eclipses/{kind}', enumOf('/v1/eclipses/{kind}', 'kind'), listOf404('/v1/eclipses/nope', 'kinds')],
+    ];
+    for (const [label, declaredList, servedList] of pairs) {
+      if (JSON.stringify([...declaredList].sort()) !== JSON.stringify([...servedList].sort())) failures.push(`openapi.json ${label} enum ${JSON.stringify(declaredList)} ≠ the handler's ${JSON.stringify(servedList)}`);
+    }
+  }
 }
 
 // ── RFC 9457: errors are problem+json with typed members, correct statuses ──
@@ -641,4 +781,4 @@ if (failures.length) {
   for (const f of failures) console.error('  ' + f);
   process.exit(1);
 }
-console.log('api gates — determinism (fail-proven) + provenance envelope (fail-proven per field) + immutability caching + RFC 9457 errors + observer tier (antipodal identity + refusals): PASS');
+console.log('api gates — determinism (fail-proven) + provenance envelope (fail-proven per field) + immutability caching + OpenAPI conformance (routes ≡ paths, payloads ≡ schemas both directions (fail-proven), epoch sections ≡ schema tags, path enums ≡ the handler) + RFC 9457 errors + observer tier (antipodal identity + refusals): PASS');

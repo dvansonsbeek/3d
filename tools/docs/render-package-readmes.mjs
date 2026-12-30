@@ -11,6 +11,12 @@
  *     physics-readme-groups    the groups createModel() returns (Object.keys), complete
  *   packages/model-values/README.md
  *     model-values-readme-example   the usage with the live key value, model version, key count
+ *   packages/api/README.md  (private — the repository's page for the API and the MCP server)
+ *     api-readme-identity     the package version and the model it serves
+ *     api-readme-routes       every route of openapi.json with its summary
+ *     api-readme-fields       every data schema of openapi.json, field by field — the human rendering of
+ *                             the contract the API gate holds the served payloads to, both directions
+ *     api-readme-mcp          every MCP tool with the routes it covers and its description
  *
  *   node tools/docs/render-package-readmes.mjs --check    exit 1 if a block is stale
  *   node tools/docs/render-package-readmes.mjs --write    re-render the blocks
@@ -30,8 +36,13 @@ const { createModel, DEFAULT_CONSTANTS } = await import(join(ROOT, 'packages', '
 
 const PHYSICS_README = join(ROOT, 'packages/physics/README.md');
 const VALUES_README = join(ROOT, 'packages/model-values/README.md');
+const API_README = join(ROOT, 'packages/api/README.md');
 const physicsPkg = JSON.parse(readFileSync(join(ROOT, 'packages/physics/package.json'), 'utf8'));
 const valuesGenerated = JSON.parse(readFileSync(join(ROOT, 'packages/model-values/src/model-values.generated.json'), 'utf8'));
+const apiPkg = JSON.parse(readFileSync(join(ROOT, 'packages/api/package.json'), 'utf8'));
+const openapi = JSON.parse(readFileSync(join(ROOT, 'packages/api/openapi.json'), 'utf8'));
+const { createMcp } = await import(join(ROOT, 'packages', 'api', 'src', 'mcp.js'));
+const mcp = createMcp();   // builds the API's model once; its tool registry is the MCP block's source
 
 const model = createModel();
 const series = createModel(undefined, { secularSeriesArtifact: require(join(ROOT, 'data', 'nbody-secular-series.json')) });
@@ -102,9 +113,82 @@ function blockValuesExample() {
   ].join('\n');
 }
 
+// ── the API README: the contract and the tool registry rendered for a reader ──
+/** @param {string} s */
+const cell = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
+/** @param {string} ref */
+const refName = (ref) => ref.split('/').pop() ?? ref;
+/** the type column of a field: the union, the referenced schema (linked), or an array of either @param {any} p */
+function fieldType(p) {
+  if (p.$ref) return `[${refName(p.$ref)}](#${refName(p.$ref).toLowerCase()})`;
+  if (p.oneOf) return p.oneOf.map((/** @type {any} */ b) => fieldType(b)).join(' \\| ');
+  if (p.type === 'array') return `${p.items ? fieldType(p.items) : 'any'}[]`;
+  if (p.type === 'object' && p.properties) return 'object (fields below)';
+  if (p.type === 'object' && p.additionalProperties) return `map of ${fieldType(p.additionalProperties)}`;
+  const t = [].concat(p.type ?? 'any').join(' \\| ');
+  return p.enum ? `${t}: ${p.enum.map((/** @type {string} */ e) => `\`${e}\``).join(', ')}` : t;
+}
+
+function blockApiIdentity() {
+  const identity = JSON.parse(mcp.dispatch({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'essrt_versions', arguments: {} } }).result.content[0].text).meta;
+  return `\`@essrt/api\` ${apiPkg.version} (the OpenAPI contract's \`info.version\`) over model **${identity.modelVersion}** — constants ${identity.constantsHash.slice(0, 19)}…, coefficients ${identity.coefficientsHash.slice(0, 19)}…, citation \`${identity.citation}\`. The routes below are the ${Object.keys(openapi.paths).length} of \`openapi.json\`; the API gate (\`npm run test:api\`) holds the handler to them in both directions, and the MCP gate (\`npm run test:mcp\`) holds the ${Object.keys(mcp.tools).length} tools to the routes.`;
+}
+
+function blockApiRoutes() {
+  const rows = [];
+  for (const [path, item] of Object.entries(openapi.paths)) {
+    for (const [method, op] of Object.entries(/** @type {Record<string, any>} */ (item))) {
+      const params = (op.parameters ?? []).map((/** @type {any} */ p) => (p.$ref ? refName(p.$ref) : `${p.name}${p.in === 'path' ? '' : '?'}`)).join(', ');
+      const dataRef = op.responses?.['200']?.content?.['application/json']?.schema?.allOf?.[1]?.properties?.data?.$ref;
+      rows.push(`| \`${method.toUpperCase()} ${path}\` | ${cell(op.summary)} | ${params || (op.requestBody ? 'JSON body' : '—')} | ${dataRef ? `[${refName(dataRef)}](#${refName(dataRef).toLowerCase()})` : '—'} |`);
+    }
+  }
+  return ['| Route | Serves | Parameters | Data schema |', '|---|---|---|---|', ...rows].join('\n');
+}
+
+function blockApiFields() {
+  /** every schema reached from a route's data schema, in first-reference order @type {string[]} */
+  const order = [];
+  /** @param {any} s */
+  const visit = (s) => {
+    if (!s) return;
+    if (s.$ref) { const n = refName(s.$ref); if (!order.includes(n)) { order.push(n); visit(openapi.components.schemas[n]); } return; }
+    if (s.oneOf) { for (const b of s.oneOf) visit(b); return; }
+    if (s.properties) for (const p of Object.values(s.properties)) visit(p);
+    if (s.items) visit(s.items);
+    if (s.additionalProperties && typeof s.additionalProperties === 'object') visit(s.additionalProperties);
+  };
+  for (const item of Object.values(openapi.paths)) for (const op of Object.values(/** @type {Record<string, any>} */ (item))) visit(op.responses?.['200']?.content?.['application/json']?.schema?.allOf?.[1]?.properties?.data);
+  const out = [];
+  for (const name of order) {
+    const s = openapi.components.schemas[name];
+    out.push(`#### ${name}`, '');
+    if (s.description) out.push(cell(s.description), '');
+    if (s.properties) {
+      out.push('| Field | Type | Meaning |', '|---|---|---|');
+      /** @param {Record<string, any>} props @param {string} prefix */
+      const rows = (props, prefix) => {
+        for (const [k, p] of Object.entries(props)) {
+          out.push(`| \`${prefix}${k}\` | ${fieldType(p)} | ${cell(p.description ?? '')} |`);
+          if (p.type === 'object' && p.properties) rows(p.properties, `${prefix}${k}.`);
+        }
+      };
+      rows(s.properties, '');
+      out.push('');
+    }
+  }
+  return out.join('\n').trimEnd();
+}
+
+function blockApiMcp() {
+  const rows = Object.entries(mcp.tools).map(([name, t]) => `| \`${name}\` | ${t.covers.map((/** @type {string} */ c) => `\`${c}\``).join(', ')} | ${cell(t.description)} |`);
+  return ['| Tool | Routes | Description |', '|---|---|---|', ...rows].join('\n');
+}
+
 const TARGETS = [
   { file: PHYSICS_README, blocks: { 'physics-readme-example': blockPhysicsExample, 'physics-readme-series': blockPhysicsSeries, 'physics-readme-exports': blockPhysicsExports, 'physics-readme-groups': blockPhysicsGroups } },
   { file: VALUES_README, blocks: { 'model-values-readme-example': blockValuesExample } },
+  { file: API_README, blocks: { 'api-readme-identity': blockApiIdentity, 'api-readme-routes': blockApiRoutes, 'api-readme-fields': blockApiFields, 'api-readme-mcp': blockApiMcp } },
 ];
 
 const write = process.argv.includes('--write');
