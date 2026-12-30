@@ -139,6 +139,39 @@ for (const url of SAMPLE_REQUESTS) {
   if (Math.abs(dev.tropicalYearLodDays - 402.19) > 0.5) failures.push(`epoch tropicalYearLodDays@Devonian: ${dev.tropicalYearLodDays}`);
   // the anomalistic pair is null beyond the one-family window — a refusal, never a fallback (doc 111 §1.31)
   if (dev.anomalisticYearSiDays !== null || dev.anomalisticYearLodDays !== null) failures.push(`epoch anomalistic day counts@Devonian should be null: ${dev.anomalisticYearSiDays} / ${dev.anomalisticYearLodDays}`);
+  // The 'dayLengths' section — READS of the published days (lengths.*) and of the deep-time chain the
+  // 'lod' section's two bases come from, so the layers close on the served bases EXACTLY: tidal + GIA
+  // = the mean day + the ecliptic term (3.4 ms at J2000), + all cycles = LOD_real − the core-mantle
+  // swing, and the dLOD/dt nets are the channel sums. The sidereal day of date rides LOD_real (the
+  // IAU 86,164.0905 s is the nominal-day value; the stellar day is 8.4 ms longer — one precession
+  // turn per T_p); the tidal + GIA net at J2000 is the IERS +1.75 ms/cy class (plan 69 F2's finding).
+  if (Math.abs(ep.siderealDaySeconds - 86164.0922) > 1e-3) failures.push(`epoch siderealDaySeconds@2000: ${ep.siderealDaySeconds}`);
+  if (Math.abs((ep.stellarDaySeconds - ep.siderealDaySeconds) - 0.00838) > 1e-4) failures.push(`epoch stellar − sidereal day@2000: ${ep.stellarDaySeconds - ep.siderealDaySeconds}`);
+  if (Math.abs((ep.solarDayTidalGiaSeconds - ep.lodMeanSeconds) - 0.00344) > 1e-4) failures.push(`epoch solarDayTidalGiaSeconds@2000 is not the mean day + the ecliptic term: ${ep.solarDayTidalGiaSeconds - ep.lodMeanSeconds}`);
+  if (!(ep.solarDayTidalBaselineSeconds < ep.solarDayTidalGiaSeconds)) failures.push(`epoch solarDayTidalBaselineSeconds@2000 should sit under the α-of-date layer (today's un-relaxed rebound): ${ep.solarDayTidalBaselineSeconds} vs ${ep.solarDayTidalGiaSeconds}`);
+  if (Math.abs((ep.lodRealSeconds - ep.solarDayAllCyclesSeconds) - 0.0006) > 2e-4) failures.push(`epoch LOD_real − solarDayAllCyclesSeconds@2000 should be the swing's ms-class δLOD: ${ep.lodRealSeconds - ep.solarDayAllCyclesSeconds}`);
+  if (Math.abs(ep.dLodDtNetTidalGiaMsPerCentury - 1.75) > 0.1) failures.push(`epoch dLodDtNetTidalGiaMsPerCentury@2000 (IERS +1.75 class): ${ep.dLodDtNetTidalGiaMsPerCentury}`);
+  if (ep.dLodDtNetTidalGiaMsPerCentury !== ep.dLodDtTidalMsPerCentury + ep.dLodDtSolarMsPerCentury + ep.dLodDtGiaMsPerCentury) failures.push('epoch dLodDtNetTidalGiaMsPerCentury is not the three channels\' sum');
+  if (ep.dLodDtNetRealMsPerCentury !== ep.dLodDtNetTidalGiaMsPerCentury + ep.dLodDtStackMsPerCentury + ep.dLodDtResonatorMsPerCentury) failures.push('epoch dLodDtNetRealMsPerCentury is not the net + the stack + the swing');
+  if (!(dev.siderealDaySeconds < ep.siderealDaySeconds && dev.solarDayTidalGiaSeconds < ep.solarDayTidalGiaSeconds)) failures.push(`epoch days@Devonian should be shorter than today's: ${dev.siderealDaySeconds} / ${dev.solarDayTidalGiaSeconds}`);
+  if (!(dev.dLodDtTidalMsPerCentury > 0 && dev.dLodDtTidalMsPerCentury < ep.dLodDtTidalMsPerCentury)) failures.push(`epoch dLodDtTidalMsPerCentury@Devonian should be positive and under today's: ${dev.dLodDtTidalMsPerCentury}`);
+  // The 'precessionPeriods' section — the lunisolar surface's faces: the ratios and T_peri are EXACT
+  // arithmetic on the served T_p (axialPrecessionYears) and T_aps; the beat at J2000 is the shipped
+  // 41,098 yr; the nodal period is the derivations route's; the AU of date at J2000 is the IAU 2012
+  // AU, smaller in the past (the Sun heavier, the orbit tighter); the apsidal family is null beyond
+  // ±2 Myr.
+  if (Math.abs(ep.apsidalPeriodYears - 111581) > 60) failures.push(`epoch apsidalPeriodYears@2000: ${ep.apsidalPeriodYears}`);
+  if (ep.apsidalPerPrecession !== ep.apsidalPeriodYears / ep.axialPrecessionYears) failures.push(`epoch apsidalPerPrecession@2000 is not T_aps/T_p on the served values: ${ep.apsidalPerPrecession}`);
+  if (ep.perihelionPeriodYears !== 1 / (1 / ep.axialPrecessionYears + 1 / ep.apsidalPeriodYears)) failures.push(`epoch perihelionPeriodYears@2000 is not 1/(1/T_p + 1/T_aps) on the served values: ${ep.perihelionPeriodYears}`);
+  if (ep.perihelionPerPrecession !== ep.perihelionPeriodYears / ep.axialPrecessionYears) failures.push(`epoch perihelionPerPrecession@2000 is not T_peri/T_p on the served values: ${ep.perihelionPerPrecession}`);
+  if (Math.abs(ep.obliquityBeatYears - 41098.5) > 1) failures.push(`epoch obliquityBeatYears@2000: ${ep.obliquityBeatYears}`);
+  if (ep.nodalPeriodYears !== dataOf('/v1/derivations/eclipticPrecession').periodYears) failures.push(`epoch nodalPeriodYears is not the derivations route's T_s₃: ${ep.nodalPeriodYears}`);
+  if (Math.abs(ep.astronomicalUnitKm - 149597870.7) > 0.01) failures.push(`epoch astronomicalUnitKm@2000 (IAU 2012): ${ep.astronomicalUnitKm}`);
+  if (!(dev.astronomicalUnitKm < ep.astronomicalUnitKm && ep.astronomicalUnitKm - dev.astronomicalUnitKm < 1e4)) failures.push(`epoch astronomicalUnitKm@Devonian should be a few thousand km under today's: ${dev.astronomicalUnitKm}`);
+  for (const k of ['apsidalPeriodYears', 'apsidalPerPrecession', 'perihelionPeriodYears', 'perihelionPerPrecession']) {
+    if (dev[k] !== null) failures.push(`epoch ${k}@Devonian should be null beyond the published window: ${dev[k]}`);
+  }
+  if (!(dev.obliquityBeatYears > 0 && dev.obliquityBeatYears < ep.obliquityBeatYears)) failures.push(`epoch obliquityBeatYears@Devonian should be under today's (the faster spin): ${dev.obliquityBeatYears}`);
   // the published of-date family is the one-family route inside ±2 Myr (≈ IAU 25,771 yr at
   // J2000), the composed lunisolar period on the SAME derived anchor beyond (the Devonian record:
   // 21,282 yr at −380 Ma — 1,296,000/the precession RATE of date on the cited Earth–Moon history,

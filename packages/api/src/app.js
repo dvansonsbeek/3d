@@ -81,7 +81,7 @@ const PLANET_ELEMENT_FRAMES = Object.freeze({
   record: 'the body’s structural inputs (IAU J2000 longitude of perihelion, Souami & Souchay 2012 node and inclination, DE440 eccentricity, the orbital-period input, the axial tilt), the DERIVED J2000 obliquity, and the two secular PERIODS 1,296,000/g and 1,296,000/s from the same chain — apsidal prograde positive, nodal regression negative. For a value at an epoch read the at[] rows.',
 });
 
-const EPOCH_SECTIONS = Object.freeze(['lod', 'alpha', 'deltaT', 'siderealYearSeconds', 'tropicalYearSeconds', 'yearLengthDays', 'moonDistanceKm', 'axialPrecessionYears']);
+const EPOCH_SECTIONS = Object.freeze(['lod', 'alpha', 'deltaT', 'siderealYearSeconds', 'tropicalYearSeconds', 'yearLengthDays', 'dayLengths', 'moonDistanceKm', 'axialPrecessionYears', 'precessionPeriods']);
 const CARDINAL_TYPES = Object.freeze(['SS', 'WS', 'VE', 'AE']);
 
 /** Eclipse search: kinds and the per-request window cap (the finder scans
@@ -135,6 +135,12 @@ export function createApi() {
   // The year's two day counts over the model's published reads (ONE home earth/year-day-counts, the binding
   // the website calculator shares) — the `yearLengthDays` section of /v1/epoch.
   const yearDayCounts = yearDayCountsOfModel(model);
+  // The Solar Day's tidal baseline rides α at its CLIMATE MEAN — the GIA channel's own mean over the
+  // last 3 Myr of glacial cycles, ⟨α⟩ = α₀ + (2/3)·J₂₀·⟨δJ₂/J₂₀⟩ (the simulator's "Tidal baseline"
+  // row and the Solar Day chart's climate-detrended curve); the J2000 snapshot sits above it.
+  const chain = model.deepTimeChain;
+  const alphaClimateMean = DEFAULT_CONSTANTS.physicalConstants.earthMoiFactorJ2000
+    + chain.alphaGia.alphaPerDeltaJ2Rel * chain.alphaGia.readings.mean3MyrRel;
   const id = model.identity;
 
   /** Derivations metadata: structural explanation per quantity (§7 "derivations"). */
@@ -197,11 +203,66 @@ export function createApi() {
       rec.anomalisticYearSiDays = orNull(L.anomalisticYearSiDaysAtYear(year));
       rec.anomalisticYearLodDays = orNull(L.anomalisticYearLodRealDaysAtYear(year));
     }
+    // The DAYS of date beside the Solar Day the 'lod' section serves — the simulator's Predictions
+    // "Days" and "Solar Day decomposition" folders, every value a READ of the model's published
+    // surfaces (lengths.*, the deep-time chain): the sidereal and stellar days of date (the tropical
+    // year in solar days of date and the RA projection on the published ε, one equinox turn per
+    // T_p(t)); the Solar Day's layers under LOD_real — the tidal baseline (the tidal law with α at
+    // its 3-Myr climate mean), tidal + GIA (α(t) of date), + all cycles (the ΔT stack's four flagged
+    // lines without the core-mantle swing) — each with the ecliptic missing-motion term, LOD_real
+    // itself (the fourth layer, + the swing) the 'lod' section's lodRealSeconds; and the dLOD/dt
+    // budget in ms per century by channel — the Earth–Moon braking (tidal), the Sun's tide's
+    // transfer (solar), α's rate (gia), the stack's and the swing's rates — with the three nets
+    // (tidal + solar + gia; + the stack; + the swing = the observable's rate). A channel the chain
+    // cannot read at an age is null, never 0.
+    if (sections.includes('dayLengths')) {
+      const tMa = model.epoch.yearToTMa(year);
+      const orNull = (/** @type {number|null} */ v) => (v !== null && Number.isFinite(v) ? v : null);
+      const eclipticTerm = chain.h5Correction(year);
+      rec.siderealDaySeconds = model.lengths.siderealDaySeconds(year);
+      rec.stellarDaySeconds = model.lengths.stellarDaySeconds(year);
+      const tidalBaseline = chain.deepLod.lodSecondsAtAgeWithAlpha(tMa, alphaClimateMean);
+      const tidalGia = chain.meanLodSecondsAtAge(tMa);
+      rec.solarDayTidalBaselineSeconds = tidalBaseline === null ? null : tidalBaseline + eclipticTerm;
+      rec.solarDayTidalGiaSeconds = tidalGia === null ? null : tidalGia + eclipticTerm;
+      rec.solarDayAllCyclesSeconds = chain.computeLodKinematicSecondsAtEpoch(year) + eclipticTerm
+        + chain.dtCycleLodCorrectionSum(year) - chain.resonatorSwingLodCorrection(year);
+      const d = chain.dLodDtDecompositionAtAge(tMa);
+      rec.dLodDtTidalMsPerCentury = orNull(d.tidal);
+      rec.dLodDtSolarMsPerCentury = orNull(d.solar);
+      rec.dLodDtGiaMsPerCentury = orNull(d.gia);
+      rec.dLodDtStackMsPerCentury = orNull(d.stack);
+      rec.dLodDtResonatorMsPerCentury = orNull(d.resonator);
+      rec.dLodDtNetTidalGiaMsPerCentury = orNull(d.net_L2);
+      rec.dLodDtNetAllCyclesMsPerCentury = orNull(d.net_L3);
+      rec.dLodDtNetRealMsPerCentury = orNull(d.net_L4);
+    }
     if (sections.includes('moonDistanceKm')) rec.moonDistanceKm = model.epoch.moonDistanceKmAtYear(year);
     // The of-date axial precession period: the one-family beat (the hybrid's
-    // equinox regression) inside ±2 Myr, the unit's secular mean H(t)/13
+    // equinox regression) inside ±2 Myr, the composed lunisolar period of date
     // beyond; /v1/derivations carries the J2000 identity.
     if (sections.includes('axialPrecessionYears')) rec.axialPrecessionYears = model.epoch.axialPrecessionYearsAtYear(year);
+    // The lunisolar clock's other faces of date (model.lunisolar — the simulator's Precession Periods
+    // and Lunisolar folders; T_p itself is axialPrecessionYears above): the apsidal period T_aps (the
+    // perihelion against the stars — the ONE movement's own apsidal rate; the panel's "Apsidal" row),
+    // the perihelion-of-date period T_peri = 1/(1/T_p + 1/T_aps) (the equinox precession plus the
+    // perihelion's motion — the panel's "Perihelion" row), their ratios to T_p, the obliquity beat
+    // 2π/(ψ̇ᵢₙ(t) − |s₃|) at the instant (the shipped deep-time obliquity period, falsification leg 1),
+    // the nodal period 1,296,000/|s₃| (an orbital quantity, fixed at every epoch; the simulator's
+    // "Ecliptic Cycle" row is the node's of-date tangent on the invariable plane — a scene instrument)
+    // and the astronomical unit of date, km (Earth's semi-major axis on the solar-mass law — Driver 2;
+    // the panel's "Length of AU"). The apsidal family is published inside the one-family window only
+    // (±2 Myr) — null beyond, a refusal, never a fallback.
+    if (sections.includes('precessionPeriods')) {
+      const L = model.lunisolar;
+      rec.apsidalPeriodYears = L.apsidalPeriodYearsAtYear(year);
+      rec.apsidalPerPrecession = L.apsidalPerPrecessionAtYear(year);
+      rec.perihelionPeriodYears = L.periOfDatePeriodYearsAtYear(year);
+      rec.perihelionPerPrecession = L.periOfDatePerPrecessionAtYear(year);
+      rec.obliquityBeatYears = L.obliquityBeatYearsAtYear(year);
+      rec.nodalPeriodYears = L.nodalPeriodYears;
+      rec.astronomicalUnitKm = chain.meanAuAtAge(model.epoch.yearToTMa(year));
+    }
     return rec;
   };
 
