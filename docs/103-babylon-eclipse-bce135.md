@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -128,7 +128,7 @@ At NASA-UT the two land ~5,000 km apart for this event. The spread is definition
 | Moon arguments (D/M coupling) | ≤ 0.0061° / ~39 km | Exonerated |
 | Greatest-eclipse convention | Definitional spread between catalog conventions | Not physics |
 
-What remains in the BestGap is the composite of the along-track dial degeneracy, the certified series' own instant residual class vs DE441 (a series-accuracy topic), and scan-grid sampling. The theory-difference drift against ELP-class reductions is Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy² ([doc 102](102-gia-alpha-lunar-validation.md)).
+What remains in the BestGap is the composite of the along-track dial degeneracy, the certified series' own instant residual class vs DE441 (a series-accuracy topic), and scan-grid sampling. The theory-difference drift against ELP-class reductions is Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.22<!--/v--> ″/cy² ([doc 102](102-gia-alpha-lunar-validation.md)).
 
 ---
 
@@ -165,21 +165,21 @@ blocks, `npm run docs:doc103:write` re-renders them):
 | 1239 Jun 3 Total | Tuscany (Cerchiari) | ↻ off-peak observer | 12 | +0h20 |
 | 1185 May 1 Total | Russia (Igor’s Tale) | ↶ regional match | 894 | +1h11 |
 | 1133 Aug 2 Total | England (Henry I) | ↶ regional match | 334 | -0h30 |
-| 1004 Jan 24 Hybrid | Cairo record (Ibn Yunus) | ↻ off-peak observer | 91 | +1h39 |
+| 1004 Jan 24 Hybrid | Cairo record (Ibn Yunus) | ↻ off-peak observer | 81 | +1h39 |
 | 993 Aug 20 Total | Cairo record (Ibn Yunus) | ↻ off-peak observer | 249 | -1h15 |
 | 985 Jul 20 Total | Cairo record (Said) | ⚠ geographic offset | 3,246 | +1h40 |
-| 979 May 28 Annular | Cairo record (Said) | ⚠ geographic offset | 2,488 | +1h18 |
+| 979 May 28 Annular | Cairo record (Said) | ⚠ geographic offset | 2,492 | +1h18 |
 | 978 Jun 8 Annular | Cairo record (Said) | ⚠ geographic offset | 1,751 | +1h27 |
-| 977 Dec 13 Total | Cairo record (Ibn Yunus) | ⚠ geographic offset | 1,531 | -1h17 |
-| 71 Mar 20 Hybrid | Aegean (Plutarch) | ↻ off-peak observer | 89 | +0h07 |
-| -135 Apr 15 Total | Babylon | ↻ off-peak observer | 113 | -0h50 |
+| 977 Dec 13 Total | Cairo record (Ibn Yunus) | ⚠ geographic offset | 1,530 | -1h17 |
+| 71 Mar 20 Hybrid | Aegean (Plutarch) | ↻ off-peak observer | 87 | +0h07 |
+| -135 Apr 15 Total | Babylon | ↻ off-peak observer | 114 | -0h51 |
 | -309 Aug 15 Total | Babylon (Antigonus) | ↶ regional match | 810 | -0h48 |
-| -430 Aug 3 Annular | Athens (Thucydides) | ↶ regional match | 813 | +1h04 |
-| -556 May 19 Total | Babylon (Nabonidus) | ↻ off-peak observer | 158 | +1h48 |
-| -584 May 28 Total | Anatolia (Thales/Halys) | ↻ off-peak observer | 246 | +1h32 |
-| -647 Apr 6 Total | Babylon (early diary) | ⚠ geographic offset | 1,587 | +0h10 |
-| -708 Jul 17 Total | Lu State (Chinese) | ↻ off-peak observer | 119 | +1h09 |
-| -762 Jun 15 Total | Nineveh (Bur-Sagale) | ↻ off-peak observer | 157 | -0h19 |
+| -430 Aug 3 Annular | Athens (Thucydides) | ↶ regional match | 815 | +1h03 |
+| -556 May 19 Total | Babylon (Nabonidus) | ↻ off-peak observer | 163 | +1h48 |
+| -584 May 28 Total | Anatolia (Thales/Halys) | ↻ off-peak observer | 223 | +1h31 |
+| -647 Apr 6 Total | Babylon (early diary) | ⚠ geographic offset | 1,585 | +0h10 |
+| -708 Jul 17 Total | Lu State (Chinese) | ↻ off-peak observer | 117 | +1h09 |
+| -762 Jun 15 Total | Nineveh (Bur-Sagale) | ↻ off-peak observer | 156 | -0h19 |
 <!-- /generated:doc103-audit26-events -->
 
 Reading the table: the modern eclipses (1900+) all sit within ~130 km best gap; the mid-CE records (1004–1715) are off-peak or regional; the first-hand ancient corpus (Lu, Plutarch, Nabonidus, Nineveh, Babylon, Thales) is the confirmed / off-peak class; the regional rows are Antigonus and Athens; the geographic rows are the early −647 diary partial and the four Cairo rows (977/978/979/985 — [doc 107](107-ancient-record-review.md) adjudicates 978/979/985 as second-hand or misdated; 977 is the first-hand Ibn Yunus record).

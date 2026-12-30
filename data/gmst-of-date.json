@@ -139,7 +139,7 @@
       "halfSpanDays": 1,
       "measuredDeg": 1.971292,
       "predictedDeg": 1.971292,
-      "diffDeg": 2.96e-12,
+      "diffDeg": 2.36e-10,
       "frozenRateOffDeg": 0,
       "boundDeg": 0.00001
     },
@@ -166,7 +166,7 @@
       "halfSpanDays": 10000,
       "measuredDeg": -113.684906,
       "predictedDeg": -113.684869,
-      "diffDeg": -0.0000369,
+      "diffDeg": -0.000037,
       "frozenRateOffDeg": -26.63,
       "boundDeg": 0.1
     },
@@ -175,16 +175,16 @@
       "halfSpanDays": 10000,
       "measuredDeg": 115.154907,
       "predictedDeg": 115.154926,
-      "diffDeg": -0.0000192,
+      "diffDeg": -0.0000193,
       "frozenRateOffDeg": -157.79,
       "boundDeg": 0.2
     },
     {
       "year": -4428963000,
       "halfSpanDays": 10000,
-      "measuredDeg": -0.70752,
-      "predictedDeg": -0.706953,
-      "diffDeg": -0.000567,
+      "measuredDeg": -0.707275,
+      "predictedDeg": -0.707614,
+      "diffDeg": 0.000339,
       "frozenRateOffDeg": 86.35,
       "boundDeg": 0.5
     }
@@ -192,6 +192,9 @@
   "inputs": {
     "generator": "node tools/verify/gmst-of-date.js --write",
     "files": {
+      "data/lunar-cumulative-checkpoints.json": "sha256-content:c27ef8219cb82e91734ebefa68339a2cadb3782208922525a3b04a6b7de1d633",
+      "data/obliquity-beat-table.json": "sha256-content:0f2755498a5e349ce50aea8737107e5f15ed90155d33e807f68788ddc0645fd0",
+      "data/spin-axis-checkpoints.json": "sha256-content:69964528a24ad780f564df0bd515a0d26c4802483c691d0ea95933e2390c5d96",
       "packages/physics/src/earth/frame-of-date.cjs": "sha256-tokens:f91c739fe07bb2466cb7e56b76d05909f6c0a61e66aa7723eafbb01aa0eec8f4",
       "packages/physics/src/eclipse/besselian.cjs": "sha256-tokens:4f40cdbf46fad9a923d839082c87345ec599fe95d4422cddcef406842dd896b1",
       "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
@@ -203,7 +206,7 @@
       "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
       "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
       "packages/physics/src/model/lunar-theory.js": "sha256-tokens:f2a42cba07f16b781c008c0ba6c2e7086fe57a132e326105158e3412b04ffa28",
-      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:c8067612f8d79f21251313d23c5493ec14b807ab93a1e93ebfce72a089418a33",
       "packages/physics/src/model/one-source-movement.js": "sha256-tokens:c32bedaceb5796907c0db0ad88b058909a1db2045049ae79cfaf267e3b3b9f3e",
       "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:7e928fa821b176fe889fcb3aad108bd32167bbba7793ad61ea7fad7e377cd499",
       "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",
@@ -216,7 +219,7 @@
       "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
       "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
       "tools/lib/deep-orbital-history.js": "sha256-tokens:5c987766502aac219c1e167484056257c79a9a1690d5011e48cb4207ce515cb9",
-      "tools/verify/gmst-of-date.js": "sha256-tokens:e484ef7311cd5ebb7ca0e7ef88a472324ba08d6272d0bef2dfdbbde1770d0438"
+      "tools/verify/gmst-of-date.js": "sha256-tokens:85c95ff7659cdaa15e3326cf9fd607535ab7621934f0c06c65fd5c7dd598d613"
     }
   }
 }

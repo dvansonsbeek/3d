@@ -661,8 +661,9 @@
   },
   "inputs": {
     "generator": "node tools/verify/derived-moon-lab.js --write",
+    "runtime_sec": 76,
     "files": {
-      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:1c1aa03cf38afa82d19e7f7d71bcd0cdb61ded9cf9c861de9b13a4ffb6d00c59",
+      "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:37d5386a9f33299bb24b2a22f5833d009102abc0a632e9f36d66727a3b2e1987",
       "packages/physics/src/earth/mass-chain.cjs": "sha256-tokens:5903310631f3c1a6841a9240f45061956bc30601982090c475ebf27e49dcff86",
       "packages/physics/src/math/angles.cjs": "sha256-tokens:7170906fa798ffb1642fc069dba206261e2ea0f82383c34acda5bd3c652db21d",
       "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
@@ -674,7 +675,7 @@
       "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
       "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
       "packages/physics/src/model/lunar-theory.js": "sha256-tokens:f2a42cba07f16b781c008c0ba6c2e7086fe57a132e326105158e3412b04ffa28",
-      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:c8067612f8d79f21251313d23c5493ec14b807ab93a1e93ebfce72a089418a33",
       "packages/physics/src/model/one-source-movement.js": "sha256-tokens:c32bedaceb5796907c0db0ad88b058909a1db2045049ae79cfaf267e3b3b9f3e",
       "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:7e928fa821b176fe889fcb3aad108bd32167bbba7793ad61ea7fad7e377cd499",
       "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",
@@ -685,6 +686,7 @@
       "packages/physics/src/model/surface.js": "sha256-tokens:7924906047e0c6b524c78919d59e42ca7006aee07a3ef393f028c19a2c665757",
       "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
       "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
+      "packages/physics/src/moon/month-chain.cjs": "sha256-tokens:ab6c9795b933bd005d7c91cbecc9f28918cdddb17a99b3e44cd4ec614e1d4cf0",
       "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
       "public/input/meeus-lunar-tables.json": "sha256-content:76d0245692ac15b1e27f7cd5e461fee9aa64fea54eaed144ee48982ba567f474",
       "tools/explore/derive-meeus-amplitudes.js": "sha256-tokens:a20a20406ac3d212aa1cffc0c12ef04fd60b78fa8f270b1edd7b1e0deba863f8",

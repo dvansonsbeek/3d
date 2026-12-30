@@ -2391,16 +2391,16 @@
    "tMin": -9996,
    "tMax": 0,
    "unit": "″",
-   "rms": 1348.542609098597,
-   "rmsRaw": 1350.3479718062933,
+   "rms": 1348.5425394433348,
+   "rmsRaw": 1350.3479021552087,
    "detrend": "linear",
    "trend": {
-    "slope": -0.011269193620339249,
-    "intercept": 5.439102203289337
+    "slope": -0.011269193291386172,
+    "intercept": 5.439102402675377
    },
    "ar1": {
-    "rho": 0.9500567537377699,
-    "tau": 39.036916032205326
+    "rho": 0.9500567535681747,
+    "tau": 39.03691589619086
    },
    "grid": {
     "fMin": 0.000025010004001600642,
@@ -2408,20 +2408,20 @@
     "nFreq": 4998,
     "oversample": 4
    },
-   "floorAr1p99": 0.12089283248608336,
+   "floorAr1p99": 0.12089283218646513,
    "floorWhitep99": 0.005773028799120583,
    "surrogates": 1000,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 40.80000000000059,
-     "amplitude": 1277.8934426681917,
-     "power": 0.44889566946255277,
-     "overAr1Floor": 3.7131702536147264,
-     "overWhiteFloor": 77.75739305699184,
-     "amplitudeInterior": 1289.8610090986106,
-     "amplitudeFirstHalf": 1944.2652628183905,
-     "amplitudeSecondHalf": 620.4814395418042,
+     "amplitude": 1277.8933777125712,
+     "power": 0.44889567019956406,
+     "overAr1Floor": 3.7131702689137707,
+     "overWhiteFloor": 77.75739318465642,
+     "amplitudeInterior": 1289.8609499115746,
+     "amplitudeFirstHalf": 1944.2651521506143,
+     "amplitudeSecondHalf": 620.4814218137681,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -2447,22 +2447,22 @@
    "tMin": -9996,
    "tMax": 0,
    "unit": "″",
-   "rms": 1348.532297915062,
-   "rmsRaw": 1350.3479718062933,
+   "rms": 1348.5322282612046,
+   "rmsRaw": 1350.3479021552087,
    "detrend": "quadratic",
    "trend": {
     "quadratic": true,
     "t0": -4998,
     "halfSpan": 4998,
-    "c0": 67.6585091168473,
-    "c1": -56.32342971445541,
-    "c2": -17.680856424668217,
-    "slope": -0.011269193620339218,
-    "curvaturePerUnit2": -7.078003840459039e-7
+    "c0": 67.65850711966993,
+    "c1": -56.323428070347106,
+    "c2": -17.680854767963396,
+    "slope": -0.011269193291385976,
+    "curvaturePerUnit2": -7.078003177246648e-7
    },
    "ar1": {
-    "rho": 0.9500524830985676,
-    "tau": 39.03349129531756
+    "rho": 0.9500524829291843,
+    "tau": 39.0334911594963
    },
    "grid": {
     "fMin": 0.000025010004001600642,
@@ -2470,20 +2470,20 @@
     "nFreq": 4998,
     "oversample": 4
    },
-   "floorAr1p99": 0.1208852880179885,
+   "floorAr1p99": 0.12088528771876919,
    "floorWhitep99": 0.005773028799120583,
    "surrogates": 1000,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 40.80000000000059,
-     "amplitude": 1277.8928793438886,
-     "power": 0.44890213827595316,
-     "overAr1Floor": 3.7134555050996254,
-     "overWhiteFloor": 77.75851358031252,
-     "amplitudeInterior": 1289.8615764455667,
-     "amplitudeFirstHalf": 1944.2499523210863,
-     "amplitudeSecondHalf": 620.4942211695968,
+     "amplitude": 1277.8928143884355,
+     "power": 0.448902139012502,
+     "overAr1Floor": 3.7134555203842514,
+     "overWhiteFloor": 77.758513707897,
+     "amplitudeInterior": 1289.8615172584337,
+     "amplitudeFirstHalf": 1944.249841654779,
+     "amplitudeSecondHalf": 620.4942034404635,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -2509,16 +2509,16 @@
    "tMin": -9996,
    "tMax": 0,
    "unit": "″",
-   "rms": 23408.758911355282,
-   "rmsRaw": 164807.84327948897,
+   "rms": 23408.758427679575,
+   "rmsRaw": 164807.8336471768,
    "detrend": "linear",
    "trend": {
-    "slope": 28.944767851472015,
-    "intercept": 4541.773857926078
+    "slope": 28.94476567134728,
+    "intercept": 4541.770458645381
    },
    "ar1": {
-    "rho": 0.20408814999933722,
-    "tau": 1.2584922501496474
+    "rho": 0.20408811727667117,
+    "tau": 1.2584921231793964
    },
    "grid": {
     "fMin": 0.000025010004001600642,
@@ -2526,20 +2526,20 @@
     "nFreq": 4998,
     "oversample": 4
    },
-   "floorAr1p99": 0.007027585430675419,
+   "floorAr1p99": 0.0070275850043119955,
    "floorWhitep99": 0.005773028799120583,
    "surrogates": 1000,
    "linesAboveAr1": 3,
    "lines": [
     {
      "periodYears": 6663.999999999999,
-     "amplitude": 10838.995990473517,
-     "power": 0.1065068819106723,
-     "overAr1Floor": 15.155544242232848,
-     "overWhiteFloor": 18.449047392054705,
-     "amplitudeInterior": 12264.957083713763,
-     "amplitudeFirstHalf": 18447.693856065678,
-     "amplitudeSecondHalf": 1803.7552960903602,
+     "amplitude": 10838.99536448684,
+     "power": 0.10650687452129491,
+     "overAr1Floor": 15.155544110237624,
+     "overWhiteFloor": 18.449046112071937,
+     "amplitudeInterior": 12264.956568454534,
+     "amplitudeFirstHalf": 18447.691542191307,
+     "amplitudeSecondHalf": 1803.7563338377463,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -2548,13 +2548,13 @@
     },
     {
      "periodYears": 4997.999999999999,
-     "amplitude": 10338.292535630328,
-     "power": 0.09751354330995904,
-     "overAr1Floor": 13.875824672911452,
-     "overWhiteFloor": 16.891227586602977,
-     "amplitudeInterior": 9326.93298960683,
-     "amplitudeFirstHalf": 18194.256664229088,
-     "amplitudeSecondHalf": 2548.1233060777904,
+     "amplitude": 10338.291920860844,
+     "power": 0.09751353574054354,
+     "overAr1Floor": 13.875824437656897,
+     "overWhiteFloor": 16.891226275434132,
+     "amplitudeInterior": 9326.932812466162,
+     "amplitudeFirstHalf": 18194.254517624355,
+     "amplitudeSecondHalf": 2548.124466845842,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -2563,13 +2563,13 @@
     },
     {
      "periodYears": 40.80000000000059,
-     "amplitude": 3983.2612734492955,
-     "power": 0.014480301793354487,
-     "overAr1Floor": 2.0604945946509523,
-     "overWhiteFloor": 2.508267721713133,
-     "amplitudeInterior": 4145.563659171913,
-     "amplitudeFirstHalf": 6018.245613593377,
-     "amplitudeSecondHalf": 1966.7073663002761,
+     "amplitude": 3983.2610774624077,
+     "power": 0.01448030096681317,
+     "overAr1Floor": 2.0604946020472648,
+     "overWhiteFloor": 2.5082675785402255,
+     "amplitudeInterior": 4145.563494814265,
+     "amplitudeFirstHalf": 6018.245267039653,
+     "amplitudeSecondHalf": 1966.707319181893,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -2595,22 +2595,22 @@
    "tMin": -9996,
    "tMax": 0,
    "unit": "″",
-   "rms": 22806.226666647803,
-   "rmsRaw": 164807.84327948897,
+   "rms": 22806.226525570888,
+   "rmsRaw": 164807.8336471768,
    "detrend": "quadratic",
    "trend": {
     "quadratic": true,
     "t0": -4998,
     "halfSpan": 4998,
-    "c0": -134224.38536508824,
-    "c1": 144665.94972165622,
-    "c2": -17692.291747330077,
-    "slope": 28.94476785147183,
-    "curvaturePerUnit2": -0.0007082581631023788
+    "c0": -134224.37958528998,
+    "c1": 144665.93882539126,
+    "c2": -17692.286597837265,
+    "slope": 28.94476567134679,
+    "curvaturePerUnit2": -0.0007082579569577837
    },
    "ar1": {
-    "rho": 0.16153641008972788,
-    "tau": 1.097077832545409
+    "rho": 0.16153639986284601,
+    "tau": 1.0970777944460477
    },
    "grid": {
     "fMin": 0.000025010004001600642,
@@ -2618,20 +2618,20 @@
     "nFreq": 4998,
     "oversample": 4
    },
-   "floorAr1p99": 0.006494623710414364,
+   "floorAr1p99": 0.00649462358732585,
    "floorWhitep99": 0.005773028799120583,
    "surrogates": 1000,
    "linesAboveAr1": 2,
    "lines": [
     {
      "periodYears": 6663.999999999999,
-     "amplitude": 10589.213032682212,
-     "power": 0.10752790411126187,
-     "overAr1Floor": 16.556448672898014,
-     "overWhiteFloor": 18.62590814160529,
-     "amplitudeInterior": 12323.164785149143,
-     "amplitudeFirstHalf": 12323.364406490342,
-     "amplitudeSecondHalf": 8006.052609540922,
+     "amplitude": 10589.212704258598,
+     "power": 0.10752789880461108,
+     "overAr1Floor": 16.556448169598312,
+     "overWhiteFloor": 18.625907222390964,
+     "amplitudeInterior": 12323.164391317943,
+     "amplitudeFirstHalf": 12323.363896034556,
+     "amplitudeSecondHalf": 8006.052399751219,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -2640,13 +2640,13 @@
     },
     {
      "periodYears": 40.80000000000059,
-     "amplitude": 3978.4243896547523,
-     "power": 0.015218510476469724,
-     "overAr1Floor": 2.343247454362335,
-     "overWhiteFloor": 2.6361397121019023,
-     "amplitudeInterior": 4147.953054436273,
-     "amplitudeFirstHalf": 6016.46875180094,
-     "amplitudeSecondHalf": 1961.071585870522,
+     "amplitude": 3978.424195073694,
+     "power": 0.015218509176112213,
+     "overAr1Floor": 2.343247298551818,
+     "overWhiteFloor": 2.636139486854886,
+     "amplitudeInterior": 4147.952889384277,
+     "amplitudeFirstHalf": 6016.468405286998,
+     "amplitudeSecondHalf": 1961.0715407151474,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -2669,13 +2669,13 @@
    "tMin": -3200,
    "tMax": 0,
    "unit": "relative (observed/predicted − 1)",
-   "rms": 0.007120747249509063,
-   "rmsRaw": 0.007120747249509063,
+   "rms": 0.007121188199907957,
+   "rmsRaw": 0.007121188199907957,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.16198918731367282,
-    "tau": 67.61629818133969
+    "rho": 0.16234441127037283,
+    "tau": 67.69776665463453
    },
    "grid": {
     "fMin": 0.0000390625,
@@ -2683,20 +2683,20 @@
     "nFreq": 290,
     "oversample": 8
    },
-   "floorAr1p99": 0.9160645880152498,
-   "floorWhitep99": 0.7437124394178494,
+   "floorAr1p99": 0.9161699864640587,
+   "floorWhitep99": 0.7437112983214206,
    "surrogates": 1000,
    "linesAboveAr1": 0,
    "lines": [
     {
      "periodYears": 117.4311926605506,
-     "amplitude": 0.007826245656408479,
-     "power": 0.20656617767837954,
-     "overAr1Floor": 0.22549302787255085,
-     "overWhiteFloor": 0.2777500640436671,
-     "amplitudeInterior": 0.008096670426702654,
-     "amplitudeFirstHalf": 0.07642671457698232,
-     "amplitudeSecondHalf": 0.007819345273264887,
+     "amplitude": 0.007830655539425335,
+     "power": 0.20661289107560044,
+     "overAr1Floor": 0.22551807429647322,
+     "overWhiteFloor": 0.2778133014006001,
+     "amplitudeInterior": 0.00810954586673716,
+     "amplitudeFirstHalf": 0.0764267014422534,
+     "amplitudeSecondHalf": 0.007823765214879165,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2705,13 +2705,13 @@
     },
     {
      "periodYears": 382.08955223880577,
-     "amplitude": 0.005434527096654288,
-     "power": 0.1856603528312171,
-     "overAr1Floor": 0.20267168413689013,
-     "overWhiteFloor": 0.24963997237500177,
-     "amplitudeInterior": 0.004899283021947922,
-     "amplitudeFirstHalf": 0.10314276330412872,
-     "amplitudeSecondHalf": 0.005466034851905152,
+     "amplitude": 0.005432522499272609,
+     "power": 0.18548067944655675,
+     "overAr1Floor": 0.2024522546982968,
+     "overWhiteFloor": 0.24939876517298093,
+     "amplitudeInterior": 0.0049040960467595825,
+     "amplitudeFirstHalf": 0.10314279772004001,
+     "amplitudeSecondHalf": 0.005464022036643243,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2720,13 +2720,13 @@
     },
     {
      "periodYears": 609.5238095238092,
-     "amplitude": 0.005649751254591209,
-     "power": 0.17130258945741558,
-     "overAr1Floor": 0.18699837511300446,
-     "overWhiteFloor": 0.2303344416176566,
-     "amplitudeInterior": 0.004534574108773077,
-     "amplitudeFirstHalf": 0.010203602591234857,
-     "amplitudeSecondHalf": 0.005686499485576267,
+     "amplitude": 0.00565300131735943,
+     "power": 0.17126929413314806,
+     "overAr1Floor": 0.1869405204968117,
+     "overWhiteFloor": 0.2302900258738951,
+     "amplitudeInterior": 0.004546297758493568,
+     "amplitudeFirstHalf": 0.01020359944111768,
+     "amplitudeSecondHalf": 0.005689870171045969,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2735,13 +2735,13 @@
     },
     {
      "periodYears": 154.2168674698794,
-     "amplitude": 0.006943738097506828,
-     "power": 0.1704687533276877,
-     "overAr1Floor": 0.18608813784301625,
-     "overWhiteFloor": 0.22921326078816748,
-     "amplitudeInterior": 0.0028699941531063933,
-     "amplitudeFirstHalf": 0.021114077880003884,
-     "amplitudeSecondHalf": 0.006970428456286145,
+     "amplitude": 0.006943239162138311,
+     "power": 0.17035716984223445,
+     "overAr1Floor": 0.18594493637553533,
+     "overWhiteFloor": 0.22906357645330366,
+     "amplitudeInterior": 0.0028539496833570625,
+     "amplitudeFirstHalf": 0.021114085694893658,
+     "amplitudeSecondHalf": 0.006969952396811347,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2750,13 +2750,13 @@
     },
     {
      "periodYears": 294.2528735632182,
-     "amplitude": 0.005615088251639923,
-     "power": 0.152691494589839,
-     "overAr1Floor": 0.1666820184815365,
-     "overWhiteFloor": 0.2053098570051622,
-     "amplitudeInterior": 0.0026527871140116076,
-     "amplitudeFirstHalf": 0.010059465143756793,
-     "amplitudeSecondHalf": 0.005609983113794823,
+     "amplitude": 0.005613670068283501,
+     "power": 0.15253950999048863,
+     "overAr1Floor": 0.16649695170566772,
+     "overWhiteFloor": 0.20510581234247083,
+     "amplitudeInterior": 0.00265408559180091,
+     "amplitudeFirstHalf": 0.010059460091196156,
+     "amplitudeSecondHalf": 0.005608552577344069,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2765,13 +2765,13 @@
     },
     {
      "periodYears": 139.1304347826086,
-     "amplitude": 0.0049326577959596255,
-     "power": 0.1384076804152191,
-     "overAr1Floor": 0.1510894343324567,
-     "overWhiteFloor": 0.18610375876401838,
-     "amplitudeInterior": 0.0030059707579221853,
-     "amplitudeFirstHalf": 0.014926720043322869,
-     "amplitudeSecondHalf": 0.004951019490064018,
+     "amplitude": 0.004932768187011941,
+     "power": 0.13830865566669265,
+     "overAr1Floor": 0.1509639670695745,
+     "overWhiteFloor": 0.18597089486049165,
+     "amplitudeInterior": 0.002998539949062164,
+     "amplitudeFirstHalf": 0.014926705907310243,
+     "amplitudeSecondHalf": 0.004951170728803563,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2780,13 +2780,13 @@
     },
     {
      "periodYears": 1279.9999999999998,
-     "amplitude": 0.010314621281916155,
-     "power": 0.10659727956555302,
-     "overAr1Floor": 0.11636437098448181,
-     "overWhiteFloor": 0.1433313118293321,
-     "amplitudeInterior": 0.003856290122163418,
-     "amplitudeFirstHalf": 0.011092029303420821,
-     "amplitudeSecondHalf": 0.010374032292884505,
+     "amplitude": 0.01031900067592607,
+     "power": 0.10652200774096514,
+     "overAr1Floor": 0.11626882490670196,
+     "overWhiteFloor": 0.1432303206652751,
+     "amplitudeInterior": 0.0038513298951747296,
+     "amplitudeFirstHalf": 0.011092024198069846,
+     "amplitudeSecondHalf": 0.010378446682591119,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2795,13 +2795,13 @@
     },
     {
      "periodYears": 248.54368932038818,
-     "amplitude": 0.004621840206294282,
-     "power": 0.09162224952156937,
-     "overAr1Floor": 0.10001723756190446,
-     "overWhiteFloor": 0.12319580077655806,
-     "amplitudeInterior": 0.0044640492651884175,
-     "amplitudeFirstHalf": 0.1949846640857717,
-     "amplitudeSecondHalf": 0.004626081440925561,
+     "amplitude": 0.004621076285607962,
+     "power": 0.09155199248790188,
+     "overAr1Floor": 0.09992904574536994,
+     "overWhiteFloor": 0.12310152164494148,
+     "amplitudeInterior": 0.004467263520363724,
+     "amplitudeFirstHalf": 0.19498468082267603,
+     "amplitudeSecondHalf": 0.004625308239397494,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -2827,8 +2827,8 @@
      "quantity": "moonDistanceRE",
      "observed": 60.27,
      "isRange": false,
-     "predicted": 60.32301322580574,
-     "rel": -0.0008788225748487255,
+     "predicted": 60.32301322580573,
+     "rel": -0.0008788225748486145,
      "tolRel": 0.005,
      "source": "wu2024"
     },
@@ -2838,8 +2838,8 @@
      "quantity": "daysPerYear",
      "observed": 371,
      "isRange": false,
-     "predicted": 371.24347643820516,
-     "rel": -0.000655840314127909,
+     "predicted": 371.2434764381673,
+     "rel": -0.0006558403140259905,
      "tolRel": 0.005,
      "source": "wells1963"
     },
@@ -2849,8 +2849,8 @@
      "quantity": "daysPerYear",
      "observed": 372,
      "isRange": false,
-     "predicted": 371.66306419379794,
-     "rel": 0.0009065625257460574,
+     "predicted": 371.6630641937569,
+     "rel": 0.0009065625258566357,
      "tolRel": 0.005,
      "source": "winter2020"
     },
@@ -2860,8 +2860,8 @@
      "quantity": "daysPerYear",
      "observed": 372.6,
      "isRange": false,
-     "predicted": 373.28583646698877,
-     "rel": -0.0018372957127973377,
+     "predicted": 373.28583646693676,
+     "rel": -0.0018372957126582268,
      "tolRel": 0.005,
      "source": "pannella1972"
     },
@@ -2871,9 +2871,9 @@
      "quantity": "lodHr",
      "observed": 23.65,
      "isRange": true,
-     "predicted": 23.432347205825593,
-     "rel": 0.009288561332015943,
-     "tolRel": 0.006401407365742189,
+     "predicted": 23.43234720582848,
+     "rel": 0.009288561331891598,
+     "tolRel": 0.0064014073657414,
      "source": "wu2024"
     },
     {
@@ -2882,9 +2882,9 @@
      "quantity": "moonDistanceRE",
      "observed": 59.5,
      "isRange": true,
-     "predicted": 59.72584705541242,
-     "rel": -0.003781395602525106,
-     "tolRel": 0.008371584910903151,
+     "predicted": 59.72635155730866,
+     "rel": -0.0037898105510676405,
+     "tolRel": 0.008371514197049852,
      "source": "wu2024"
     },
     {
@@ -2893,8 +2893,8 @@
      "quantity": "daysPerYear",
      "observed": 377,
      "isRange": false,
-     "predicted": 376.89278814731153,
-     "rel": 0.0002844624680018448,
+     "predicted": 376.8927881472333,
+     "rel": 0.00028446246820945653,
      "tolRel": 0.005,
      "source": "wells1963"
     },
@@ -2904,8 +2904,8 @@
      "quantity": "daysPerYear",
      "observed": 381,
      "isRange": false,
-     "predicted": 380.53898975470355,
-     "rel": 0.0012114665190907647,
+     "predicted": 380.53898975459583,
+     "rel": 0.0012114665193740937,
      "tolRel": 0.005,
      "source": "wells1963"
     },
@@ -2915,8 +2915,8 @@
      "quantity": "daysPerYear",
      "observed": 385.9,
      "isRange": false,
-     "predicted": 382.2441583988591,
-     "rel": 0.009564152965618744,
+     "predicted": 382.24415839873694,
+     "rel": 0.009564152965941375,
      "tolRel": 0.012,
      "source": "triassic"
     },
@@ -2926,9 +2926,9 @@
      "quantity": "lodHr",
      "observed": 23.700000000000003,
      "isRange": true,
-     "predicted": 22.93155944338543,
-     "rel": 0.03351017441756343,
-     "tolRel": 0.004360802423702783,
+     "predicted": 22.93155944339131,
+     "rel": 0.03351017441729853,
+     "tolRel": 0.004360802423701665,
      "source": "wu2024"
     },
     {
@@ -2937,9 +2937,9 @@
      "quantity": "moonDistanceRE",
      "observed": 58.5,
      "isRange": true,
-     "predicted": 59.172293400408634,
-     "rel": -0.01136162487161585,
-     "tolRel": 0.008449900642122941,
+     "predicted": 59.17320112074398,
+     "rel": -0.011376790641599799,
+     "tolRel": 0.008449771020157266,
      "source": "wu2024"
     },
     {
@@ -2948,8 +2948,8 @@
      "quantity": "daysPerYear",
      "observed": 385,
      "isRange": false,
-     "predicted": 384.7695484942949,
-     "rel": 0.0005989338465242078,
+     "predicted": 384.76954849414955,
+     "rel": 0.0005989338469023497,
      "tolRel": 0.005,
      "source": "wells1963"
     },
@@ -2959,8 +2959,8 @@
      "quantity": "daysPerYear",
      "observed": 390,
      "isRange": false,
-     "predicted": 387.2213898769686,
-     "rel": 0.0071757661009228535,
+     "predicted": 387.22138987680137,
+     "rel": 0.007175766101357839,
      "tolRel": 0.05,
      "source": "wells1963"
     },
@@ -2970,9 +2970,9 @@
      "quantity": "lodHr",
      "observed": 22.75,
      "isRange": true,
-     "predicted": 22.461795181271913,
-     "rel": 0.012830889802093237,
-     "tolRel": 0.011130009778044979,
+     "predicted": 22.461795181281065,
+     "rel": 0.012830889801680456,
+     "tolRel": 0.011130009778040444,
      "source": "wu2024"
     },
     {
@@ -2981,9 +2981,9 @@
      "quantity": "moonDistanceRE",
      "observed": 58.599999999999994,
      "isRange": true,
-     "predicted": 58.63305944104015,
-     "rel": -0.0005638361933578695,
-     "tolRel": 0.005116567391501594,
+     "predicted": 58.634314356572794,
+     "rel": -0.0005852265341438345,
+     "tolRel": 0.005116457884637501,
      "source": "wu2024"
     },
     {
@@ -2992,8 +2992,8 @@
      "quantity": "daysPerYear",
      "observed": 396,
      "isRange": false,
-     "predicted": 400.7895866601153,
-     "rel": -0.011950377004622648,
+     "predicted": 400.78958665979127,
+     "rel": -0.011950377003823953,
      "tolRel": 0.05,
      "source": "wells1963"
     },
@@ -3003,8 +3003,8 @@
      "quantity": "daysPerYear",
      "observed": 400,
      "isRange": false,
-     "predicted": 402.185179694141,
-     "rel": -0.0054332675704331646,
+     "predicted": 402.185179693798,
+     "rel": -0.005433267569584843,
      "tolRel": 0.05,
      "source": "wells1963"
     },
@@ -3014,9 +3014,9 @@
      "quantity": "lodHr",
      "observed": 21.75,
      "isRange": true,
-     "predicted": 21.774322194060016,
-     "rel": -0.0011170126832535932,
-     "tolRel": 0.011481413647318923,
+     "predicted": 21.774322194075026,
+     "rel": -0.0011170126839421535,
+     "tolRel": 0.01148141364731101,
      "source": "wu2024"
     },
     {
@@ -3025,9 +3025,9 @@
      "quantity": "moonDistanceRE",
      "observed": 57.7,
      "isRange": true,
-     "predicted": 57.806744379941954,
-     "rel": -0.0018465731133440189,
-     "tolRel": 0.005189705859029419,
+     "predicted": 57.808451533019344,
+     "rel": -0.0018760497841288082,
+     "tolRel": 0.005189552600775772,
      "source": "wu2024"
     },
     {
@@ -3036,8 +3036,8 @@
      "quantity": "daysPerYear",
      "observed": 402,
      "isRange": false,
-     "predicted": 402.63919512926776,
-     "rel": -0.0015875134288964032,
+     "predicted": 402.6391951289182,
+     "rel": -0.001587513428029541,
      "tolRel": 0.005,
      "source": "wells1963"
     },
@@ -3047,8 +3047,8 @@
      "quantity": "daysPerYear",
      "observed": 412,
      "isRange": false,
-     "predicted": 405.64251484657126,
-     "rel": 0.015672630261237108,
+     "predicted": 405.6425148461785,
+     "rel": 0.015672630262220544,
      "tolRel": 0.05,
      "source": "wells1963"
     },
@@ -3058,9 +3058,9 @@
      "quantity": "lodHr",
      "observed": 21.2,
      "isRange": true,
-     "predicted": 21.607493574166586,
-     "rel": -0.018858900629445396,
-     "tolRel": 0.013884072160904109,
+     "predicted": 21.607493574183255,
+     "rel": -0.018858900630202236,
+     "tolRel": 0.013884072160893397,
      "source": "wu2024"
     },
     {
@@ -3069,9 +3069,9 @@
      "quantity": "moonDistanceRE",
      "observed": 57.5,
      "isRange": true,
-     "predicted": 57.599206862989305,
-     "rel": -0.0017223650878611663,
-     "tolRel": 0.006944540068953985,
+     "predicted": 57.60101354156995,
+     "rel": -0.001753676460867215,
+     "tolRel": 0.006944322250706986,
      "source": "wu2024"
     },
     {
@@ -3080,8 +3080,8 @@
      "quantity": "daysPerYear",
      "observed": 424,
      "isRange": false,
-     "predicted": 426.16087868093143,
-     "rel": -0.0050705702682514175,
+     "predicted": 426.16087868016604,
+     "rel": -0.005070570266464514,
      "tolRel": 0.01,
      "source": "wells1963"
     },
@@ -3091,8 +3091,8 @@
      "quantity": "daysPerYear",
      "observed": 400.3,
      "isRange": false,
-     "predicted": 428.19153714501226,
-     "rel": -0.06513799252311336,
+     "predicted": 428.1915371442018,
+     "rel": -0.06513799252134389,
      "tolRel": 0.05,
      "source": "williams2000"
     },
@@ -3102,9 +3102,9 @@
      "quantity": "lodHr",
      "observed": 21.5,
      "isRange": true,
-     "predicted": 20.397220176307336,
-     "rel": 0.054065201736343216,
-     "tolRel": 0.024513144226426583,
+     "predicted": 20.397220176339143,
+     "rel": 0.05406520173469942,
+     "tolRel": 0.02451314422638836,
      "source": "mitchellKirscher2023"
     },
     {
@@ -3113,8 +3113,8 @@
      "quantity": "lodHr",
      "observed": 20.94,
      "isRange": false,
-     "predicted": 20.397220176307336,
-     "rel": 0.026610480202745368,
+     "predicted": 20.397220176339143,
+     "rel": 0.026610480201144426,
      "tolRel": 0.05,
      "source": "wu2024"
     },
@@ -3124,8 +3124,8 @@
      "quantity": "moonDistanceRE",
      "observed": 56.73,
      "isRange": false,
-     "predicted": 56.004348996306675,
-     "rel": 0.012957047384680287,
+     "predicted": 56.00675340842466,
+     "rel": 0.0129135603754984,
      "tolRel": 0.02,
      "source": "wu2024"
     },
@@ -3135,8 +3135,8 @@
      "quantity": "lodHr",
      "observed": 18.94,
      "isRange": false,
-     "predicted": 19.218482685884993,
-     "rel": -0.014490357560304368,
+     "predicted": 19.218482685939378,
+     "rel": -0.014490357563093137,
      "tolRel": 0.040999999999999995,
      "source": "nanfen2023"
     },
@@ -3146,8 +3146,8 @@
      "quantity": "precArcsecPerYr",
      "observed": 84.15,
      "isRange": false,
-     "predicted": 82.13530277695573,
-     "rel": 0.024529004641467456,
+     "predicted": 82.13530388862507,
+     "rel": 0.024528990774866477,
      "tolRel": 0.05,
      "source": "zhou2024"
     },
@@ -3157,8 +3157,8 @@
      "quantity": "lodHr",
      "observed": 18.86,
      "isRange": false,
-     "predicted": 18.989014333268702,
-     "rel": -0.006794156400349305,
+     "predicted": 18.989014333328694,
+     "rel": -0.006794156403487128,
      "tolRel": 0.02,
      "source": "zhou2024"
     },
@@ -3179,8 +3179,8 @@
      "quantity": "lodHr",
      "observed": 18.68,
      "isRange": false,
-     "predicted": 18.61883530551391,
-     "rel": 0.0032850977777312274,
+     "predicted": 18.618835305583982,
+     "rel": 0.003285097773955581,
      "tolRel": 0.027000000000000003,
      "source": "meyersMalinverno2018"
     },
@@ -3190,8 +3190,8 @@
      "quantity": "precArcsecPerYr",
      "observed": 85.79,
      "isRange": false,
-     "predicted": 85.97186775197608,
-     "rel": -0.0021154333008182036,
+     "predicted": 85.9718690875323,
+     "rel": -0.002115448802760378,
      "tolRel": 0.032,
      "source": "meyersMalinverno2018"
     },
@@ -3201,8 +3201,8 @@
      "quantity": "precArcsecPerYr",
      "observed": 92.62,
      "isRange": false,
-     "predicted": 87.62806704452191,
-     "rel": 0.056967283700801064,
+     "predicted": 87.6280684837998,
+     "rel": 0.05696726634027183,
      "tolRel": 0.05,
      "source": "zhou2024"
     },
@@ -3212,8 +3212,8 @@
      "quantity": "lodHr",
      "observed": 18.12,
      "isRange": false,
-     "predicted": 18.46813044636726,
-     "rel": -0.01885033503408784,
+     "predicted": 18.46813044644198,
+     "rel": -0.01885033503805733,
      "tolRel": 0.021,
      "source": "zhou2024"
     },
@@ -3234,8 +3234,8 @@
      "quantity": "precArcsecPerYr",
      "observed": 96.4,
      "isRange": false,
-     "predicted": 90.62635084744238,
-     "rel": 0.06370828239875626,
+     "predicted": 90.62635248186076,
+     "rel": 0.0637082632151047,
      "tolRel": 0.05,
      "source": "zhou2024"
     },
@@ -3245,8 +3245,8 @@
      "quantity": "lodHr",
      "observed": 17.82,
      "isRange": false,
-     "predicted": 18.208004246275628,
-     "rel": -0.021309542826748462,
+     "predicted": 18.208004246358836,
+     "rel": -0.021309542831220885,
      "tolRel": 0.05,
      "source": "zhou2024"
     },
@@ -3267,8 +3267,8 @@
      "quantity": "lodHr",
      "observed": 17.95,
      "isRange": false,
-     "predicted": 16.961292670485804,
-     "rel": 0.05829197978728562,
+     "predicted": 16.961292670624452,
+     "rel": 0.05829197977863476,
      "tolRel": 0.15,
      "source": "farhat2022"
     },
@@ -3278,8 +3278,8 @@
      "quantity": "lodHr",
      "observed": 16.9,
      "isRange": false,
-     "predicted": 16.946211941852305,
-     "rel": -0.002726977687454446,
+     "predicted": 16.94621194199136,
+     "rel": -0.0027269776956379,
      "tolRel": 0.024,
      "source": "lantink2022"
     },
@@ -3289,8 +3289,8 @@
      "quantity": "precArcsecPerYr",
      "observed": 108.6,
      "isRange": false,
-     "predicted": 108.21495661216863,
-     "rel": 0.003558134659807921,
+     "predicted": 108.21495961232891,
+     "rel": 0.003558106837081132,
      "tolRel": 0.078,
      "source": "lantink2022"
     },
@@ -3321,8 +3321,8 @@
    "tMin": -600,
    "tMax": 0,
    "unit": "relative (observed/predicted − 1)",
-   "rms": 0.006601923237916679,
-   "rmsRaw": 0.006601923237916679,
+   "rms": 0.00660254566371829,
+   "rmsRaw": 0.00660254566371829,
    "detrend": "none",
    "trend": null,
    "ar1": {
@@ -3335,20 +3335,20 @@
     "nFreq": 68,
     "oversample": 8
    },
-   "floorAr1p99": 0.7929816969683082,
-   "floorWhitep99": 0.8249039960741051,
+   "floorAr1p99": 0.7929803006111601,
+   "floorWhitep99": 0.8249042880128782,
    "surrogates": 1000,
    "linesAboveAr1": 0,
    "lines": [
     {
      "periodYears": 85.71428571428581,
-     "amplitude": 0.009354292635692133,
-     "power": 0.3757396144132543,
-     "overAr1Floor": 0.4738313833090537,
-     "overWhiteFloor": 0.4554949620822297,
-     "amplitudeInterior": 0.009643399835728783,
-     "amplitudeFirstHalf": 0.0027078466842994095,
-     "amplitudeSecondHalf": 0.009292445175233843,
+     "amplitude": 0.009353242355942596,
+     "power": 0.37544540676231464,
+     "overAr1Floor": 0.47346120259602165,
+     "overWhiteFloor": 0.45513814416788834,
+     "amplitudeInterior": 0.009642428416406449,
+     "amplitudeFirstHalf": 0.0027031852876433383,
+     "amplitudeSecondHalf": 0.009288981528952354,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -3357,13 +3357,13 @@
     },
     {
      "periodYears": 117.07317073170742,
-     "amplitude": 0.007805921626710166,
-     "power": 0.22564986903440207,
-     "overAr1Floor": 0.2845587355888496,
-     "overWhiteFloor": 0.2735468249739584,
-     "amplitudeInterior": 0.007486496395191953,
-     "amplitudeFirstHalf": 0.002705306278601557,
-     "amplitudeSecondHalf": 0.008493674315624514,
+     "amplitude": 0.0078109892611900895,
+     "power": 0.22570551044155326,
+     "overAr1Floor": 0.28462940411962206,
+     "overWhiteFloor": 0.2736141801193178,
+     "amplitudeInterior": 0.00749280469672208,
+     "amplitudeFirstHalf": 0.002717301869999306,
+     "amplitudeSecondHalf": 0.008493307111475435,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -3372,13 +3372,13 @@
     },
     {
      "periodYears": 400,
-     "amplitude": 0.005123045596814618,
-     "power": 0.2057554069608501,
-     "overAr1Floor": 0.2594705624953071,
-     "overWhiteFloor": 0.2494295189986764,
-     "amplitudeInterior": 0.00687734423980962,
-     "amplitudeFirstHalf": 0.002157673197792558,
-     "amplitudeSecondHalf": 0.005299842449630479,
+     "amplitude": 0.005120655087344605,
+     "power": 0.20553901016227002,
+     "overAr1Floor": 0.25919812888650384,
+     "overWhiteFloor": 0.2491671011401764,
+     "amplitudeInterior": 0.006881029507306994,
+     "amplitudeFirstHalf": 0.0021614895778759293,
+     "amplitudeSecondHalf": 0.005296509909454076,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -3387,13 +3387,13 @@
     },
     {
      "periodYears": 600,
-     "amplitude": 0.005545319932097986,
-     "power": 0.2033377264723509,
-     "overAr1Floor": 0.25642171471263775,
-     "overWhiteFloor": 0.24649865613462743,
-     "amplitudeInterior": 0.008708588764287624,
-     "amplitudeFirstHalf": 0.0029667111030578937,
-     "amplitudeSecondHalf": 0.004783421453000506,
+     "amplitude": 0.005548282848349201,
+     "power": 0.2032623535719141,
+     "overAr1Floor": 0.25632711609009357,
+     "overWhiteFloor": 0.24640719720533302,
+     "amplitudeInterior": 0.008713406993672894,
+     "amplitudeFirstHalf": 0.0029840854781761753,
+     "amplitudeSecondHalf": 0.0047826733417584075,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -3402,13 +3402,13 @@
     },
     {
      "periodYears": 150.0000000000001,
-     "amplitude": 0.006140925916352977,
-     "power": 0.17416902792405997,
-     "overAr1Floor": 0.21963814371748444,
-     "overWhiteFloor": 0.21113854309467245,
-     "amplitudeInterior": 0.005837855989542025,
-     "amplitudeFirstHalf": 0.0022342895966303666,
-     "amplitudeSecondHalf": 0.008172061485826956,
+     "amplitude": 0.006141010736918365,
+     "power": 0.17404459471974854,
+     "overAr1Floor": 0.21948161207234296,
+     "overWhiteFloor": 0.21098762274470248,
+     "amplitudeInterior": 0.005838949404468816,
+     "amplitudeFirstHalf": 0.0022312313436043275,
+     "amplitudeSecondHalf": 0.008171707853086602,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": false,
@@ -3434,13 +3434,13 @@
    "tMin": -2999.5,
    "tMax": 2999.5,
    "unit": "″ (yearly mean)",
-   "rms": 3.078225980380895,
-   "rmsRaw": 3.078225980380895,
+   "rms": 3.078225829090539,
+   "rmsRaw": 3.078225829090539,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9693145643371454,
-    "tau": 32.086153146090844
+    "rho": 0.9693145591234119,
+    "tau": 32.08614760851974
    },
    "grid": {
     "fMin": 0.00004167361226871145,
@@ -3448,20 +3448,20 @@
     "nFreq": 11998,
     "oversample": 4
    },
-   "floorAr1p99": 0.1590960855758699,
+   "floorAr1p99": 0.15909606245918742,
    "floorWhitep99": 0.004335349204757383,
    "surrogates": 1000,
    "linesAboveAr1": 0,
    "lines": [
     {
      "periodYears": 2666.2222222222217,
-     "amplitude": 1.5999910088823959,
-     "power": 0.1458470170507176,
-     "overAr1Floor": 0.9167228503630651,
-     "overWhiteFloor": 33.64135393999468,
-     "amplitudeInterior": 0.541438514350505,
-     "amplitudeFirstHalf": 3.0423668725625284,
-     "amplitudeSecondHalf": 1.7816258596117462,
+     "amplitude": 1.5999909114094242,
+     "power": 0.1458470234689196,
+     "overAr1Floor": 0.9167230239047143,
+     "overWhiteFloor": 33.64135542042951,
+     "amplitudeInterior": 0.5414383233072865,
+     "amplitudeFirstHalf": 3.042366572665018,
+     "amplitudeSecondHalf": 1.781625878950533,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3470,13 +3470,13 @@
     },
     {
      "periodYears": 1713.9999999999998,
-     "amplitude": 1.1071029989745094,
-     "power": 0.06576054034164802,
-     "overAr1Floor": 0.4133385186921401,
-     "overWhiteFloor": 15.168452928655869,
-     "amplitudeInterior": 0.35760999107380653,
-     "amplitudeFirstHalf": 1.7043974174490408,
-     "amplitudeSecondHalf": 0.8728662271508122,
+     "amplitude": 1.1071030445909875,
+     "power": 0.06576055634104745,
+     "overAr1Floor": 0.4133386793146868,
+     "overWhiteFloor": 15.168456619108165,
+     "amplitudeInterior": 0.35760983085430187,
+     "amplitudeFirstHalf": 1.7043974316003951,
+     "amplitudeSecondHalf": 0.8728663031173547,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3485,13 +3485,13 @@
     },
     {
      "periodYears": 1333.1111111111113,
-     "amplitude": 0.9055813384122204,
-     "power": 0.04427678137078333,
-     "overAr1Floor": 0.27830214181899887,
-     "overWhiteFloor": 10.2129676940894,
-     "amplitudeInterior": 0.5371047668034139,
-     "amplitudeFirstHalf": 1.2429776541762187,
-     "amplitudeSecondHalf": 0.6655990041747774,
+     "amplitude": 0.9055813364829659,
+     "power": 0.04427678829972818,
+     "overAr1Floor": 0.2783022258083,
+     "overWhiteFloor": 10.212969292333169,
+     "amplitudeInterior": 0.5371047291390698,
+     "amplitudeFirstHalf": 1.2429776538446717,
+     "amplitudeSecondHalf": 0.6655990452417214,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3500,13 +3500,13 @@
     },
     {
      "periodYears": 1090.727272727273,
-     "amplitude": 0.7685395630227709,
-     "power": 0.031994774299346586,
-     "overAr1Floor": 0.20110346639602825,
-     "overWhiteFloor": 7.379976280627454,
-     "amplitudeInterior": 0.45523542650510235,
-     "amplitudeFirstHalf": 1.0731191653195231,
-     "amplitudeSecondHalf": 0.5423201824897648,
+     "amplitude": 0.7685394985973918,
+     "power": 0.03199477408128659,
+     "overAr1Floor": 0.2011034942457746,
+     "overWhiteFloor": 7.379976230329316,
+     "amplitudeInterior": 0.4552354724228321,
+     "amplitudeFirstHalf": 1.0731190515232616,
+     "amplitudeSecondHalf": 0.5423201776993422,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3515,13 +3515,13 @@
     },
     {
      "periodYears": 799.8666666666664,
-     "amplitude": 0.5173682322211548,
-     "power": 0.014544435474617545,
-     "overAr1Floor": 0.09141919125145023,
-     "overWhiteFloor": 3.3548475077064723,
-     "amplitudeInterior": 0.19060788715375818,
-     "amplitudeFirstHalf": 0.8181299398623645,
-     "amplitudeSecondHalf": 0.4832848950588019,
+     "amplitude": 0.5173682348000254,
+     "power": 0.014544437959069977,
+     "overAr1Floor": 0.09141922015072516,
+     "overWhiteFloor": 3.354848080775057,
+     "amplitudeInterior": 0.1906078406725741,
+     "amplitudeFirstHalf": 0.8181299249231316,
+     "amplitudeSecondHalf": 0.4832848876088524,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3530,13 +3530,13 @@
     },
     {
      "periodYears": 3.983399734396215,
-     "amplitude": 0.4879630563479093,
-     "power": 0.012984934464049396,
-     "overAr1Floor": 0.08161693241570753,
-     "overWhiteFloor": 2.995130000093283,
-     "amplitudeInterior": 0.48245905140805956,
-     "amplitudeFirstHalf": 0.8189512201089583,
-     "amplitudeSecondHalf": 0.1574007070451578,
+     "amplitude": 0.4879630542892305,
+     "power": 0.012984936442913242,
+     "overAr1Floor": 0.08161695671283027,
+     "overWhiteFloor": 2.99513045654183,
+     "amplitudeInterior": 0.48245905289646984,
+     "amplitudeFirstHalf": 0.818951216538138,
+     "amplitudeSecondHalf": 0.15740070636699693,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3545,13 +3545,13 @@
     },
     {
      "periodYears": 705.7647058823527,
-     "amplitude": 0.45727933655459757,
-     "power": 0.011371121817492447,
-     "overAr1Floor": 0.07147329726141989,
-     "overWhiteFloor": 2.6228848658867845,
-     "amplitudeInterior": 0.23630852398176785,
-     "amplitudeFirstHalf": 0.6573940311355395,
-     "amplitudeSecondHalf": 0.3475718637519368,
+     "amplitude": 0.45727932296726514,
+     "power": 0.011371122970227007,
+     "overAr1Floor": 0.07147331489202643,
+     "overWhiteFloor": 2.6228851317787587,
+     "amplitudeInterior": 0.2363084582148157,
+     "amplitudeFirstHalf": 0.6573940113139113,
+     "amplitudeSecondHalf": 0.3475718659830708,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3560,13 +3560,13 @@
     },
     {
      "periodYears": 922.9230769230769,
-     "amplitude": 0.4152921721740728,
-     "power": 0.009359993751389286,
-     "overAr1Floor": 0.058832332156441916,
-     "overWhiteFloor": 2.1589941915447373,
-     "amplitudeInterior": 0.5446030511513603,
-     "amplitudeFirstHalf": 0.7045332298993653,
-     "amplitudeSecondHalf": 0.298468512810865,
+     "amplitude": 0.4152921847002579,
+     "power": 0.009359995821425984,
+     "overAr1Floor": 0.05883235371602666,
+     "overWhiteFloor": 2.15899466902339,
+     "amplitudeInterior": 0.5446030074328632,
+     "amplitudeFirstHalf": 0.7045331711004705,
+     "amplitudeSecondHalf": 0.29846855511658194,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3575,13 +3575,13 @@
     },
     {
      "periodYears": 307.6410256410259,
-     "amplitude": 0.41159496471868406,
-     "power": 0.009233757196289409,
-     "overAr1Floor": 0.05803887105623353,
-     "overWhiteFloor": 2.129876224539599,
-     "amplitudeInterior": 0.3764994301615233,
-     "amplitudeFirstHalf": 0.5248837108891476,
-     "amplitudeSecondHalf": 0.3105895107790568,
+     "amplitude": 0.41159495806484847,
+     "power": 0.009233758382788084,
+     "overAr1Floor": 0.05803888694704057,
+     "overWhiteFloor": 2.1298764982196694,
+     "amplitudeInterior": 0.37649941863036335,
+     "amplitudeFirstHalf": 0.524883681063485,
+     "amplitudeSecondHalf": 0.3105895200715737,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3590,13 +3590,13 @@
     },
     {
      "periodYears": 631.473684210526,
-     "amplitude": 0.4115507157583408,
-     "power": 0.009215671460786636,
-     "overAr1Floor": 0.057925192989062305,
-     "overWhiteFloor": 2.125704533944773,
-     "amplitudeInterior": 0.3196084969009049,
-     "amplitudeFirstHalf": 0.6255866336243251,
-     "amplitudeSecondHalf": 0.3519733269795128,
+     "amplitude": 0.41155069312269627,
+     "power": 0.0092156719293248,
+     "overAr1Floor": 0.057925204350603436,
+     "overWhiteFloor": 2.1257046420186883,
+     "amplitudeInterior": 0.31960846904519236,
+     "amplitudeFirstHalf": 0.6255865797471281,
+     "amplitudeSecondHalf": 0.35197334095271127,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -3622,13 +3622,13 @@
    "tMin": -2499.986310746064,
    "tMax": -2200.0273785078716,
    "unit": "″",
-   "rms": 3.9019799928766004,
-   "rmsRaw": 3.9019799928766004,
+   "rms": 3.901979943267969,
+   "rmsRaw": 3.901979943267969,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9919090719906815,
-    "tau": 3.3701448224010475
+    "rho": 0.9919044236014609,
+    "tau": 3.3682018414710586
    },
    "grid": {
     "fMin": 0.0008334474260679092,
@@ -3636,20 +3636,20 @@
     "nFreq": 3999,
     "oversample": 4
    },
-   "floorAr1p99": 0.2689199027889586,
+   "floorAr1p99": 0.2688100869651185,
    "floorWhitep99": 0.0022374207455816046,
    "surrogates": 1000,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 3.9861652124676596,
-     "amplitude": 1.196206597381494,
-     "power": 0.2766441478542897,
-     "overAr1Floor": 1.0287232182714006,
-     "overWhiteFloor": 123.64422221461867,
-     "amplitudeInterior": 1.2001608049883055,
-     "amplitudeFirstHalf": 1.208368580476722,
-     "amplitudeSecondHalf": 1.1998074409301676,
+     "amplitude": 1.1962065503594344,
+     "power": 0.276643297127468,
+     "overAr1Floor": 1.0291403133371477,
+     "overWhiteFloor": 123.64384198804599,
+     "amplitudeInterior": 1.200160830277053,
+     "amplitudeFirstHalf": 1.2083685333831469,
+     "amplitudeSecondHalf": 1.199807395294959,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3675,13 +3675,13 @@
    "tMin": -399.9863107460642,
    "tMax": -100.02737850787116,
    "unit": "″",
-   "rms": 3.681863784065145,
-   "rmsRaw": 3.681863784065145,
+   "rms": 3.681864501014542,
+   "rmsRaw": 3.681864501014542,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.98604888192933,
-    "tau": 1.9487384556125913
+    "rho": 0.9860473557802497,
+    "tau": 1.9485237969868896
    },
    "grid": {
     "fMin": 0.0008334474260679079,
@@ -3689,20 +3689,20 @@
     "nFreq": 3999,
     "oversample": 4
    },
-   "floorAr1p99": 0.17751276907082836,
+   "floorAr1p99": 0.17749958932308008,
    "floorWhitep99": 0.0022374207455919254,
    "surrogates": 1000,
    "linesAboveAr1": 2,
    "lines": [
     {
      "periodYears": 0.9998631074606246,
-     "amplitude": 0.754984311368478,
-     "power": 0.23263962779456993,
-     "overAr1Floor": 1.3105515113774475,
-     "overWhiteFloor": 103.97670096378027,
-     "amplitudeInterior": 0.7737971845975876,
-     "amplitudeFirstHalf": 0.684990780210282,
-     "amplitudeSecondHalf": 0.8352577995311726,
+     "amplitude": 0.7549843156710021,
+     "power": 0.23263939695854993,
+     "overAr1Floor": 1.310647522316831,
+     "overWhiteFloor": 103.97659779318955,
+     "amplitudeInterior": 0.7737971969507826,
+     "amplitudeFirstHalf": 0.6849907817167976,
+     "amplitudeSecondHalf": 0.835257810390545,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3711,13 +3711,13 @@
     },
     {
      "periodYears": 3.9861652124676605,
-     "amplitude": 0.6667079165910823,
-     "power": 0.1815406885838087,
-     "overAr1Floor": 1.0226908719528407,
-     "overWhiteFloor": 81.1383772772612,
-     "amplitudeInterior": 0.666978221152083,
-     "amplitudeFirstHalf": 0.6872020252555763,
-     "amplitudeSecondHalf": 0.6488804620165961,
+     "amplitude": 0.6667079023833521,
+     "power": 0.1815404986345416,
+     "overAr1Floor": 1.0227657389342257,
+     "overWhiteFloor": 81.1382923807269,
+     "amplitudeInterior": 0.6669782198743448,
+     "amplitudeFirstHalf": 0.6872020251878618,
+     "amplitudeSecondHalf": 0.6488804367664862,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3743,13 +3743,13 @@
    "tMin": 1700,
    "tMax": 1999.9863107460644,
    "unit": "″",
-   "rms": 1.5805705319609253,
-   "rmsRaw": 1.5805705319609253,
+   "rms": 1.5805705324567532,
+   "rmsRaw": 1.5805705324567532,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9823412469042666,
-    "tau": 1.5366914503601476
+    "rho": 0.9823412365250129,
+    "tau": 1.5366905390481953
    },
    "grid": {
     "fMin": 0.0008333713607739342,
@@ -3757,20 +3757,20 @@
     "nFreq": 3999,
     "oversample": 4
    },
-   "floorAr1p99": 0.1514774589394154,
+   "floorAr1p99": 0.15147740016661967,
    "floorWhitep99": 0.0023022202238163272,
    "surrogates": 1000,
    "linesAboveAr1": 2,
    "lines": [
     {
      "periodYears": 0.9999543691535774,
-     "amplitude": 0.8337623689269879,
-     "power": 0.4118063902714181,
-     "overAr1Floor": 2.718598484254501,
-     "overWhiteFloor": 178.87358733595778,
-     "amplitudeInterior": 0.8438497351418344,
-     "amplitudeFirstHalf": 0.8577912461530303,
-     "amplitudeSecondHalf": 0.8126554941610674,
+     "amplitude": 0.8337623688124974,
+     "power": 0.41180638922421575,
+     "overAr1Floor": 2.718599532149638,
+     "overWhiteFloor": 178.8735868810915,
+     "amplitudeInterior": 0.8438497349049475,
+     "amplitudeFirstHalf": 0.8577912458773163,
+     "amplitudeSecondHalf": 0.8126554941903976,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3779,13 +3779,13 @@
     },
     {
      "periodYears": 399.98174766141926,
-     "amplitude": 0.6263841837918988,
-     "power": 0.25820697540930126,
-     "overAr1Floor": 1.7045900902824966,
-     "overWhiteFloor": 112.15563686660639,
-     "amplitudeInterior": 0.6858171754838588,
-     "amplitudeFirstHalf": 0.7372360381571119,
-     "amplitudeSecondHalf": 0.7517827686204065,
+     "amplitude": 0.6263841825988397,
+     "power": 0.2582069743006081,
+     "overAr1Floor": 1.704590744339352,
+     "overWhiteFloor": 112.15563638503076,
+     "amplitudeInterior": 0.6858171758130391,
+     "amplitudeFirstHalf": 0.73723605621182,
+     "amplitudeSecondHalf": 0.7517827846400021,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3811,13 +3811,13 @@
    "tMin": -2999.675990974344,
    "tMax": 2999.19501901892,
    "unit": "min",
-   "rms": 1.3272519369691376,
-   "rmsRaw": 1.3272519369691376,
+   "rms": 1.32725172468786,
+   "rmsRaw": 1.32725172468786,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9099450621262182,
-    "tau": 10.596241863433491
+    "rho": 0.9099453840486206,
+    "tau": 10.596281587220293
    },
    "grid": {
     "fMin": 0.00004167450835057724,
@@ -3825,20 +3825,20 @@
     "nFreq": 11997,
     "oversample": 4
    },
-   "floorAr1p99": 0.06322035791108707,
+   "floorAr1p99": 0.06322054517458767,
    "floorWhitep99": 0.00435763421387564,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.1648933303395,
-     "amplitude": 0.6533537337356066,
-     "power": 0.12669963671402004,
-     "overAr1Floor": 2.0040955303070263,
-     "overWhiteFloor": 29.07532631136897,
-     "amplitudeInterior": 0.2893246958560628,
-     "amplitudeFirstHalf": 1.2894084522445661,
-     "amplitudeSecondHalf": 0.6565086890753015,
+     "amplitude": 0.653353690164645,
+     "power": 0.12669966430283613,
+     "overAr1Floor": 2.0040900304315112,
+     "overWhiteFloor": 29.075332642514436,
+     "amplitudeInterior": 0.28932461558089173,
+     "amplitudeFirstHalf": 1.2894083448981395,
+     "amplitudeSecondHalf": 0.6565086834212014,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3864,13 +3864,13 @@
    "tMin": -2999.41852483802,
    "tMax": 2999.4468377437797,
    "unit": "min",
-   "rms": 1.2683232876897366,
-   "rmsRaw": 1.2683232876897366,
+   "rms": 1.2683237263350498,
+   "rmsRaw": 1.2683237263350498,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.8986599409603573,
-    "tau": 9.358653543268188
+    "rho": 0.8986587593902969,
+    "tau": 9.358538384894302
    },
    "grid": {
     "fMin": 0.00004167454758351247,
@@ -3878,20 +3878,20 @@
     "nFreq": 11997,
     "oversample": 4
    },
-   "floorAr1p99": 0.05717259229056594,
+   "floorAr1p99": 0.057172009551732565,
    "floorWhitep99": 0.004357532387492127,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.1623833696895,
-     "amplitude": 0.6566339240286682,
-     "power": 0.14113406278851487,
-     "overAr1Floor": 2.468561545560764,
-     "overWhiteFloor": 32.388528698863254,
-     "amplitudeInterior": 0.1850649492407901,
-     "amplitudeFirstHalf": 1.211032361341961,
-     "amplitudeSecondHalf": 0.8136626613005182,
+     "amplitude": 0.6566339018495652,
+     "power": 0.1411339588290134,
+     "overAr1Floor": 2.468584888577463,
+     "overWhiteFloor": 32.388504841438404,
+     "amplitudeInterior": 0.1850648811131107,
+     "amplitudeFirstHalf": 1.211032233405471,
+     "amplitudeSecondHalf": 0.8136626590797884,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3917,13 +3917,13 @@
    "tMin": -2999.172350027432,
    "tMax": 2999.703974306767,
    "unit": "min",
-   "rms": 1.256141918464826,
-   "rmsRaw": 1.256141918464826,
+   "rms": 1.256142281672299,
+   "rmsRaw": 1.256142281672299,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9461217044090506,
-    "tau": 18.055362221685087
+    "rho": 0.9461206528532319,
+    "tau": 18.05499989675582
    },
    "grid": {
     "fMin": 0.000041674471431572126,
@@ -3931,20 +3931,20 @@
     "nFreq": 11997,
     "oversample": 4
    },
-   "floorAr1p99": 0.09644199568195441,
+   "floorAr1p99": 0.09644008513324837,
    "floorWhitep99": 0.004357488175076702,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.167255259644,
-     "amplitude": 0.6458453047178675,
-     "power": 0.14958108563465322,
-     "overAr1Floor": 1.550995337424792,
-     "overWhiteFloor": 34.32736467082214,
-     "amplitudeInterior": 0.15523453650455366,
-     "amplitudeFirstHalf": 1.16891557702222,
-     "amplitudeSecondHalf": 0.7719484906309477,
+     "amplitude": 0.6458452779375136,
+     "power": 0.14958099301896702,
+     "overAr1Floor": 1.5510251034338622,
+     "overWhiteFloor": 34.32734341644749,
+     "amplitudeInterior": 0.15523446388368584,
+     "amplitudeFirstHalf": 1.1689154324256643,
+     "amplitudeSecondHalf": 0.7719485057191736,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -3970,13 +3970,13 @@
    "tMin": -2999.929691004845,
    "tMax": 2999.9520462713463,
    "unit": "min",
-   "rms": 1.31846516368452,
-   "rmsRaw": 1.31846516368452,
+   "rms": 1.3184648919909434,
+   "rmsRaw": 1.3184648919909434,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9529902903533517,
-    "tau": 20.767779415990788
+    "rho": 0.9529908747414795,
+    "tau": 20.768043904611126
    },
    "grid": {
     "fMin": 0.000041667487951769904,
@@ -3984,20 +3984,20 @@
     "nFreq": 11999,
     "oversample": 4
    },
-   "floorAr1p99": 0.11210356398675213,
+   "floorAr1p99": 0.1121045429371689,
    "floorWhitep99": 0.004369298822547068,
    "surrogates": 300,
    "linesAboveAr1": 1,
    "lines": [
     {
      "periodYears": 2666.614105456085,
-     "amplitude": 0.6415966502023791,
-     "power": 0.1335512124682826,
-     "overAr1Floor": 1.1913199520049609,
-     "overWhiteFloor": 30.565822547799414,
-     "amplitudeInterior": 0.24516624608222115,
-     "amplitudeFirstHalf": 1.2439400707116717,
-     "amplitudeSecondHalf": 0.6333155919986309,
+     "amplitude": 0.6415966043275159,
+     "power": 0.13355126656769212,
+     "overAr1Floor": 1.1913100314100868,
+     "overWhiteFloor": 30.565834929513667,
+     "amplitudeInterior": 0.2451661808771429,
+     "amplitudeFirstHalf": 1.2439399845017143,
+     "amplitudeSecondHalf": 0.633315591890099,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4022,38 +4022,38 @@
     "unit": "min (canon UT − model UT, the finder's greatest-eclipse instant)"
    },
    "n": 12056,
-   "span": 4999.302130435835,
-   "tMin": -1998.4816556204514,
-   "tMax": 3000.8204748153835,
+   "span": 4999.302131002769,
+   "tMin": -1998.4816562595192,
+   "tMax": 3000.820474743249,
    "unit": "min (canon UT − model UT, the finder's greatest-eclipse instant)",
-   "rms": 7.497241355274041,
-   "rmsRaw": 7.497241355274041,
+   "rms": 7.400658220068141,
+   "rmsRaw": 7.400658220068141,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9962912178280899,
-    "tau": 111.6102917669536
+    "rho": 0.9962277620814519,
+    "tau": 109.72931587144657
    },
    "grid": {
-    "fMin": 0.00005000697966982147,
-    "fMax": 0.9999895724576175,
+    "fMin": 0.00005000697966415056,
+    "fMax": 0.9999895723443641,
     "nFreq": 19997,
     "oversample": 4
    },
-   "floorAr1p99": 0.4410500032152126,
-   "floorWhitep99": 0.002400614649179285,
+   "floorAr1p99": 0.4359092584486545,
+   "floorWhitep99": 0.0024006146011355213,
    "surrogates": 300,
    "linesAboveAr1": 0,
    "lines": [
     {
-     "periodYears": 1999.7208521743344,
-     "amplitude": 5.471141069625028,
-     "power": 0.318269842458245,
-     "overAr1Floor": 0.7216185016167965,
-     "overWhiteFloor": 132.57848050167243,
-     "amplitudeInterior": 1.9809724609423938,
-     "amplitudeFirstHalf": 5.767217952505005,
-     "amplitudeSecondHalf": 4.186321134158812,
+     "periodYears": 1999.7208524011078,
+     "amplitude": 5.456891554142036,
+     "power": 0.32247915740565347,
+     "overAr1Floor": 0.7397850611233073,
+     "overWhiteFloor": 134.33191535747417,
+     "amplitudeInterior": 2.000437258880978,
+     "amplitudeFirstHalf": 5.764672062866056,
+     "amplitudeSecondHalf": 4.195701252156216,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4061,14 +4061,14 @@
      "named": null
     },
     {
-     "periodYears": 1333.1472347828892,
-     "amplitude": 4.49660632330408,
-     "power": 0.22620912917564653,
-     "overAr1Floor": 0.5128877168724714,
-     "overWhiteFloor": 94.22967124398005,
-     "amplitudeInterior": 0.9267423138160633,
-     "amplitudeFirstHalf": 6.152097707174592,
-     "amplitudeSecondHalf": 3.082149511015933,
+     "periodYears": 1333.1472349340715,
+     "amplitude": 4.477134107181545,
+     "power": 0.2283902201315714,
+     "overAr1Floor": 0.5239398239541483,
+     "overWhiteFloor": 95.13822836182864,
+     "amplitudeInterior": 0.9534764243912364,
+     "amplitudeFirstHalf": 6.110757072050969,
+     "amplitudeSecondHalf": 3.081027575254123,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4076,14 +4076,14 @@
      "named": null
     },
     {
-     "periodYears": 1052.484659039123,
-     "amplitude": 4.400312076513014,
-     "power": 0.20995986008488846,
-     "overAr1Floor": 0.4760454790937559,
-     "overWhiteFloor": 87.46087597052234,
-     "amplitudeInterior": 1.3041901680943748,
-     "amplitudeFirstHalf": 5.663765461421723,
-     "amplitudeSecondHalf": 2.241601321558884,
+     "periodYears": 1052.4846591584774,
+     "amplitude": 4.383666123488848,
+     "power": 0.21220722499926506,
+     "overAr1Floor": 0.48681513614664557,
+     "overWhiteFloor": 88.39704003253514,
+     "amplitudeInterior": 1.3154880641209263,
+     "amplitudeFirstHalf": 5.6565926824388635,
+     "amplitudeSecondHalf": 2.2482486634156578,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4091,14 +4091,14 @@
      "named": null
     },
     {
-     "periodYears": 3332.868086957224,
-     "amplitude": 3.899369841484566,
-     "power": 0.1615118058459316,
-     "overAr1Floor": 0.3661984007902186,
-     "overWhiteFloor": 67.2793552689303,
-     "amplitudeInterior": 1.194976938887051,
-     "amplitudeFirstHalf": 10.75640084798388,
-     "amplitudeSecondHalf": 2.8113182347246988,
+     "periodYears": 3332.868087335179,
+     "amplitude": 3.8780804176338117,
+     "power": 0.16277053407547332,
+     "overAr1Floor": 0.3734046270426852,
+     "overWhiteFloor": 67.80369243712872,
+     "amplitudeInterior": 1.1319897171225461,
+     "amplitudeFirstHalf": 10.695152535649532,
+     "amplitudeSecondHalf": 2.835994636980417,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4106,14 +4106,14 @@
      "named": null
     },
     {
-     "periodYears": 833.2170217393059,
-     "amplitude": 2.681863274817716,
-     "power": 0.07716584800233875,
-     "overAr1Floor": 0.17495940922754122,
-     "overWhiteFloor": 32.14420441394873,
-     "amplitudeInterior": 0.7302147109400213,
-     "amplitudeFirstHalf": 2.4470619125538047,
-     "amplitudeSecondHalf": 2.9657992397276116,
+     "periodYears": 833.2170218337945,
+     "amplitude": 2.667047254990117,
+     "power": 0.0777204821245231,
+     "overAr1Floor": 0.1782950938025964,
+     "overWhiteFloor": 32.37524344297511,
+     "amplitudeInterior": 0.7245573617916394,
+     "amplitudeFirstHalf": 2.4172521555250572,
+     "amplitudeSecondHalf": 2.9656352154195513,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4121,14 +4121,14 @@
      "named": null
     },
     {
-     "periodYears": 714.1860186336909,
-     "amplitude": 2.5375021492257908,
-     "power": 0.06899144479254816,
-     "overAr1Floor": 0.1564254490184947,
-     "overWhiteFloor": 28.739075143165834,
-     "amplitudeInterior": 1.4207265012648806,
-     "amplitudeFirstHalf": 2.677453237296664,
-     "amplitudeSecondHalf": 1.680799466790178,
+     "periodYears": 714.1860187146809,
+     "amplitude": 2.522234974586085,
+     "power": 0.06941897934578689,
+     "overAr1Floor": 0.15925098630123202,
+     "overWhiteFloor": 28.91716950857119,
+     "amplitudeInterior": 1.4128837700361636,
+     "amplitudeFirstHalf": 2.6706137587662853,
+     "amplitudeSecondHalf": 1.6867279504926864,
      "stands": true,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4136,14 +4136,14 @@
      "named": null
     },
     {
-     "periodYears": 624.9127663044796,
-     "amplitude": 2.0324009937184666,
-     "power": 0.044205241039472015,
-     "overAr1Floor": 0.10022727744523299,
-     "overWhiteFloor": 18.414134502838582,
-     "amplitudeInterior": 0.45305104544012165,
-     "amplitudeFirstHalf": 2.696229723066816,
-     "amplitudeSecondHalf": 1.1933404982330273,
+     "periodYears": 624.9127663753458,
+     "amplitude": 2.0174609236976053,
+     "power": 0.044359873731252566,
+     "overAr1Floor": 0.10176400907180476,
+     "overWhiteFloor": 18.478548664275298,
+     "amplitudeInterior": 0.45263435027502547,
+     "amplitudeFirstHalf": 2.673722730879881,
+     "amplitudeSecondHalf": 1.1919930817522613,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4151,14 +4151,14 @@
      "named": null
     },
     {
-     "periodYears": 555.4780144928709,
-     "amplitude": 1.619672220175155,
-     "power": 0.028052284994545765,
-     "overAr1Floor": 0.0636034118355,
-     "overWhiteFloor": 11.685459390217499,
-     "amplitudeInterior": 0.3800816739031654,
-     "amplitudeFirstHalf": 1.4602245383429049,
-     "amplitudeSecondHalf": 0.9924583514919105,
+     "periodYears": 555.478014555863,
+     "amplitude": 1.6051645720993475,
+     "power": 0.028059443728769704,
+     "overAr1Floor": 0.06436991916306088,
+     "overWhiteFloor": 11.688441666353787,
+     "amplitudeInterior": 0.3881330362495514,
+     "amplitudeFirstHalf": 1.4554954387307744,
+     "amplitudeSecondHalf": 0.9964157895570585,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4166,14 +4166,14 @@
      "named": null
     },
     {
-     "periodYears": 454.4820118578035,
-     "amplitude": 1.4593851968710925,
-     "power": 0.022787490566541075,
-     "overAr1Floor": 0.05166645595833224,
-     "overWhiteFloor": 9.49235670720063,
-     "amplitudeInterior": 0.35045588143660894,
-     "amplitudeFirstHalf": 1.4432547092980053,
-     "amplitudeSecondHalf": 0.9526304828134131,
+     "periodYears": 454.48201190934236,
+     "amplitude": 1.4512261808271698,
+     "power": 0.022948374390463953,
+     "overAr1Floor": 0.05264484281002494,
+     "overWhiteFloor": 9.559374661642515,
+     "amplitudeInterior": 0.34457186581781046,
+     "amplitudeFirstHalf": 1.4424591160512756,
+     "amplitudeSecondHalf": 0.9564977691129558,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4181,14 +4181,14 @@
      "named": null
     },
     {
-     "periodYears": 499.9302130435838,
-     "amplitude": 1.3770513341508883,
-     "power": 0.0203064210449231,
-     "overAr1Floor": 0.04604108581088589,
-     "overWhiteFloor": 8.458842426819897,
-     "amplitudeInterior": 0.19679888263522163,
-     "amplitudeFirstHalf": 1.7733819321852948,
-     "amplitudeSecondHalf": 1.074165076187909,
+     "periodYears": 499.9302131002766,
+     "amplitude": 1.3681881603752364,
+     "power": 0.020415002581802635,
+     "overAr1Floor": 0.04683314746389427,
+     "overWhiteFloor": 8.504073320284764,
+     "amplitudeInterior": 0.20005905006970803,
+     "amplitudeFirstHalf": 1.7552180867747431,
+     "amplitudeSecondHalf": 1.0732590291015984,
      "stands": false,
      "aboveAr1": false,
      "aboveWhite": true,
@@ -4213,54 +4213,39 @@
     "unit": "min (canon TD − model TT, the finder's greatest-eclipse instant)"
    },
    "n": 12056,
-   "span": 4999.302130435835,
-   "tMin": -1998.4816556204514,
-   "tMax": 3000.8204748153835,
+   "span": 4999.302131002769,
+   "tMin": -1998.4816562595192,
+   "tMax": 3000.820474743249,
    "unit": "min (canon TD − model TT, the finder's greatest-eclipse instant)",
-   "rms": 1.4587070982305794,
-   "rmsRaw": 1.4587070982305794,
+   "rms": 1.5315086197984136,
+   "rmsRaw": 1.5315086197984136,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9192356168706042,
-    "tau": 4.92452144780742
+    "rho": 0.9292691986959648,
+    "tau": 5.653296118799601
    },
    "grid": {
-    "fMin": 0.00005000697966982147,
-    "fMax": 0.9999895724576175,
+    "fMin": 0.00005000697966415056,
+    "fMax": 0.9999895723443641,
     "nFreq": 19997,
     "oversample": 4
    },
-   "floorAr1p99": 0.03481418884911654,
-   "floorWhitep99": 0.002400614649179285,
+   "floorAr1p99": 0.03881398057731968,
+   "floorWhitep99": 0.0024006146011355213,
    "surrogates": 300,
-   "linesAboveAr1": 2,
+   "linesAboveAr1": 1,
    "lines": [
     {
-     "periodYears": 2499.651065217918,
-     "amplitude": 0.7309423241933671,
-     "power": 0.13478927326268894,
-     "overAr1Floor": 3.871676397426948,
-     "overWhiteFloor": 56.14781752197101,
-     "amplitudeInterior": 0.5275162031205127,
-     "amplitudeFirstHalf": 1.2278869457749517,
-     "amplitudeSecondHalf": 0.37174450816713245,
-     "stands": true,
-     "aboveAr1": true,
-     "aboveWhite": true,
-     "longFamily": true,
-     "named": null
-    },
-    {
-     "periodYears": 1666.4340434786118,
-     "amplitude": 0.3792245022595435,
-     "power": 0.03636506800272499,
-     "overAr1Floor": 1.044547329835255,
-     "overWhiteFloor": 15.1482321476116,
-     "amplitudeInterior": 0.2443107281663169,
-     "amplitudeFirstHalf": 0.28812354860402656,
-     "amplitudeSecondHalf": 0.30925894405631194,
-     "stands": true,
+     "periodYears": 2499.6510655013844,
+     "amplitude": 0.7826743608259873,
+     "power": 0.1351200153054987,
+     "overAr1Floor": 3.4812202535200387,
+     "overWhiteFloor": 56.28559254850204,
+     "amplitudeInterior": 0.5562953318593509,
+     "amplitudeFirstHalf": 1.3195044138509044,
+     "amplitudeSecondHalf": 0.391204736221127,
+     "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
      "longFamily": true,
@@ -4284,54 +4269,39 @@
     "unit": "min (the greatest-eclipse instant after the fitted cos M′/sin M′ pair — the finder's own remainder)"
    },
    "n": 12056,
-   "span": 4999.302130435835,
-   "tMin": -1998.4816556204514,
-   "tMax": 3000.8204748153835,
+   "span": 4999.302131002769,
+   "tMin": -1998.4816562595192,
+   "tMax": 3000.820474743249,
    "unit": "min (the greatest-eclipse instant after the fitted cos M′/sin M′ pair — the finder's own remainder)",
-   "rms": 1.4047973367483977,
-   "rmsRaw": 1.4047973367483977,
+   "rms": 1.5025508936745453,
+   "rmsRaw": 1.5025508936745453,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.9216921434456956,
-    "tau": 5.085692459343554
+    "rho": 0.9314553651163928,
+    "tau": 5.840378052063994
    },
    "grid": {
-    "fMin": 0.00005000697966982147,
-    "fMax": 0.9999895724576175,
+    "fMin": 0.00005000697966415056,
+    "fMax": 0.9999895723443641,
     "nFreq": 19997,
     "oversample": 4
    },
-   "floorAr1p99": 0.035834685807584254,
-   "floorWhitep99": 0.002400614649179285,
+   "floorAr1p99": 0.03961394370807032,
+   "floorWhitep99": 0.0024006146011355213,
    "surrogates": 300,
-   "linesAboveAr1": 2,
+   "linesAboveAr1": 1,
    "lines": [
     {
-     "periodYears": 2499.651065217918,
-     "amplitude": 0.7308261904459694,
-     "power": 0.1349786586914032,
-     "overAr1Floor": 3.76670412058798,
-     "overWhiteFloor": 56.22670791313771,
-     "amplitudeInterior": 0.5272976329641637,
-     "amplitudeFirstHalf": 1.2275567831999639,
-     "amplitudeSecondHalf": 0.37158064790388984,
-     "stands": true,
-     "aboveAr1": true,
-     "aboveWhite": true,
-     "longFamily": true,
-     "named": null
-    },
-    {
-     "periodYears": 1666.4340434786118,
-     "amplitude": 0.3795509116099111,
-     "power": 0.03649032601006385,
-     "overAr1Floor": 1.0182962453194115,
-     "overWhiteFloor": 15.200409621152254,
-     "amplitudeInterior": 0.24397780739315955,
-     "amplitudeFirstHalf": 0.28818816526264,
-     "amplitudeSecondHalf": 0.3089488114533274,
-     "stands": true,
+     "periodYears": 2499.6510655013844,
+     "amplitude": 0.782557381751102,
+     "power": 0.13528572438897116,
+     "overAr1Floor": 3.4151036661722265,
+     "overWhiteFloor": 56.35462032305364,
+     "amplitudeInterior": 0.5560749083411879,
+     "amplitudeFirstHalf": 1.3191738072367503,
+     "amplitudeSecondHalf": 0.39103799326034977,
+     "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
      "longFamily": true,
@@ -4355,12 +4325,12 @@
     "unit": "min (canon TD − model TT at the OPPOSITION in longitude — the pre-follow-up instant)"
    },
    "n": 12056,
-   "span": 4999.302130435835,
-   "tMin": -1998.4816556204514,
-   "tMax": 3000.8204748153835,
+   "span": 4999.302131002769,
+   "tMin": -1998.4816562595192,
+   "tMax": 3000.820474743249,
    "unit": "min (canon TD − model TT at the OPPOSITION in longitude — the pre-follow-up instant)",
-   "rms": 9.907306951939349,
-   "rmsRaw": 9.907306951939349,
+   "rms": 9.91868173265712,
+   "rmsRaw": 9.91868173265712,
    "detrend": "none",
    "trend": null,
    "ar1": {
@@ -4368,25 +4338,25 @@
     "tau": 0
    },
    "grid": {
-    "fMin": 0.00005000697966982147,
-    "fMax": 0.9999895724576175,
+    "fMin": 0.00005000697966415056,
+    "fMax": 0.9999895723443641,
     "nFreq": 19997,
     "oversample": 4
    },
-   "floorAr1p99": 0.0024592815795443142,
-   "floorWhitep99": 0.002400614649179285,
+   "floorAr1p99": 0.0024592817698769823,
+   "floorWhitep99": 0.0024006146011355213,
    "surrogates": 300,
    "linesAboveAr1": 13,
    "lines": [
     {
-     "periodYears": 3.6174400364950907,
-     "amplitude": 7.038178442781448,
-     "power": 0.23113194578893195,
-     "overAr1Floor": 93.98352255041853,
-     "overWhiteFloor": 96.28031965394806,
-     "amplitudeInterior": 7.079798324458464,
-     "amplitudeFirstHalf": 7.071406375882082,
-     "amplitudeSecondHalf": 7.044248809696454,
+     "periodYears": 3.617440036905045,
+     "amplitude": 7.042357502575856,
+     "power": 0.2307244442737428,
+     "overAr1Floor": 93.81781587608974,
+     "overWhiteFloor": 96.11057275274723,
+     "amplitudeInterior": 7.082332917703279,
+     "amplitudeFirstHalf": 7.074343563263993,
+     "amplitudeSecondHalf": 7.044255848427341,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4394,14 +4364,14 @@
      "named": "the node-distance sawtooth (12F under full-moon sampling — the opposition-vs-greatest-eclipse definition term, §7)"
     },
     {
-     "periodYears": 1.2032738745857041,
-     "amplitude": 2.2785137788854093,
-     "power": 0.026549473914718354,
-     "overAr1Floor": 10.795621833445264,
-     "overWhiteFloor": 11.0594484307571,
-     "amplitudeInterior": 2.2896598437167817,
-     "amplitudeFirstHalf": 2.3330796027668206,
-     "amplitudeSecondHalf": 2.228511007614962,
+     "periodYears": 1.203273874721987,
+     "amplitude": 2.2785765686079804,
+     "power": 0.026472680403705498,
+     "overAr1Floor": 10.764395006689172,
+     "overWhiteFloor": 11.027459547727313,
+     "amplitudeInterior": 2.2899181884937776,
+     "amplitudeFirstHalf": 2.333289911336081,
+     "amplitudeSecondHalf": 2.228437488933604,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4409,14 +4379,14 @@
      "named": null
     },
     {
-     "periodYears": 1.3821681311681082,
-     "amplitude": 1.6458493645759884,
-     "power": 0.013672898880495003,
-     "overAr1Floor": 5.559712638935996,
-     "overWhiteFloor": 5.695582539733919,
-     "amplitudeInterior": 1.663643923953316,
-     "amplitudeFirstHalf": 1.6849897004725785,
-     "amplitudeSecondHalf": 1.6634317767508455,
+     "periodYears": 1.3821681313246597,
+     "amplitude": 1.6448002726608575,
+     "power": 0.013615221821570359,
+     "overAr1Floor": 5.536259402374791,
+     "overWhiteFloor": 5.671556698493038,
+     "amplitudeInterior": 1.6628325518074074,
+     "amplitudeFirstHalf": 1.6847174851765343,
+     "amplitudeSecondHalf": 1.6633802143152328,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4424,14 +4394,14 @@
      "named": null
     },
     {
-     "periodYears": 1.803012219073219,
-     "amplitude": 1.5870072149417953,
-     "power": 0.012661088363566544,
-     "overAr1Floor": 5.148287397782464,
-     "overWhiteFloor": 5.274102766928911,
-     "amplitudeInterior": 1.6288603454019701,
-     "amplitudeFirstHalf": 1.6846260143711078,
-     "amplitudeSecondHalf": 1.476962687823046,
+     "periodYears": 1.8030122192774583,
+     "amplitude": 1.5881340334606426,
+     "power": 0.012641699773320256,
+     "overAr1Floor": 5.140403156793464,
+     "overWhiteFloor": 5.266026361474504,
+     "amplitudeInterior": 1.6297679681811563,
+     "amplitudeFirstHalf": 1.6856275204409246,
+     "amplitudeSecondHalf": 1.4767702339576574,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4439,14 +4409,14 @@
      "named": null
     },
     {
-     "periodYears": 3.613517983690794,
-     "amplitude": 1.4340020323661915,
-     "power": 0.010466228147771374,
-     "overAr1Floor": 4.255807157190469,
-     "overWhiteFloor": 4.3598118304199875,
-     "amplitudeInterior": 0.8979570751049,
-     "amplitudeFirstHalf": 2.3136077248454914,
-     "amplitudeSecondHalf": 1.9983095398036252,
+     "periodYears": 3.613517984100303,
+     "amplitude": 1.4337800722300968,
+     "power": 0.010432115180757243,
+     "overAr1Floor": 4.24193571819917,
+     "overWhiteFloor": 4.345601820393294,
+     "amplitudeInterior": 0.9056441111871096,
+     "amplitudeFirstHalf": 2.297902403235788,
+     "amplitudeSecondHalf": 1.9969120004393466,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4454,14 +4424,14 @@
      "named": null
     },
     {
-     "periodYears": 1.8087200182472036,
-     "amplitude": 1.373314455015621,
-     "power": 0.0095168008857152,
-     "overAr1Floor": 3.869748370773626,
-     "overWhiteFloor": 3.9643184252702843,
-     "amplitudeInterior": 1.404279983578948,
-     "amplitudeFirstHalf": 1.4317446208408804,
-     "amplitudeSecondHalf": 1.2685676312778262,
+     "periodYears": 1.8087200184520897,
+     "amplitude": 1.378304934292058,
+     "power": 0.009557856670189487,
+     "overAr1Floor": 3.8864422886636487,
+     "overWhiteFloor": 3.9814207018771355,
+     "amplitudeInterior": 1.407317834051926,
+     "amplitudeFirstHalf": 1.4353103729339929,
+     "amplitudeSecondHalf": 1.2685394774520993,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4469,14 +4439,14 @@
      "named": "the node-distance sawtooth's harmonic 2"
     },
     {
-     "periodYears": 3.621370612413051,
-     "amplitude": 1.2821215281760776,
-     "power": 0.008438423862922062,
-     "overAr1Floor": 3.431255669586903,
-     "overWhiteFloor": 3.515109709843254,
-     "amplitudeInterior": 1.0882618486507387,
-     "amplitudeFirstHalf": 1.5328544352750768,
-     "amplitudeSecondHalf": 1.9107489021172928,
+     "periodYears": 3.6213706128234513,
+     "amplitude": 1.285119191158353,
+     "power": 0.008452894885432143,
+     "overAr1Floor": 3.4371396514905945,
+     "overWhiteFloor": 3.5211378292183246,
+     "amplitudeInterior": 1.0830795118112022,
+     "amplitudeFirstHalf": 1.54732335279329,
+     "amplitudeSecondHalf": 1.912191047905369,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4484,14 +4454,14 @@
      "named": null
     },
     {
-     "periodYears": 1.0592863927184826,
-     "amplitude": 1.1469352462933042,
-     "power": 0.006711199141037075,
-     "overAr1Floor": 2.7289266901599,
-     "overWhiteFloor": 2.795617007224162,
-     "amplitudeInterior": 1.1236825347774124,
-     "amplitudeFirstHalf": 1.1740286600440433,
-     "amplitudeSecondHalf": 1.1495631340785686,
+     "periodYears": 1.0592863928384535,
+     "amplitude": 1.147991319914348,
+     "power": 0.006703745923550201,
+     "overAr1Floor": 2.725895830913891,
+     "overWhiteFloor": 2.792512350953478,
+     "amplitudeInterior": 1.1242667655850294,
+     "amplitudeFirstHalf": 1.1743720079806679,
+     "amplitudeSecondHalf": 1.1495800711138269,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4499,14 +4469,14 @@
      "named": null
     },
     {
-     "periodYears": 2.2368242194342254,
-     "amplitude": 0.843125473358615,
-     "power": 0.0035677269117868173,
-     "overAr1Floor": 1.4507191618325743,
-     "overWhiteFloor": 1.4861722655098106,
-     "amplitudeInterior": 0.8356378340118025,
-     "amplitudeFirstHalf": 0.8214208022435937,
-     "amplitudeSecondHalf": 0.8758250271710273,
+     "periodYears": 2.236824219687633,
+     "amplitude": 0.8430093228555906,
+     "power": 0.0035562308273304087,
+     "overAr1Floor": 1.446044479689002,
+     "overWhiteFloor": 1.481383486398969,
+     "amplitudeInterior": 0.835625218243879,
+     "amplitudeFirstHalf": 0.822116678614253,
+     "amplitudeSecondHalf": 0.8757557734260429,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4514,14 +4484,14 @@
      "named": null
     },
     {
-     "periodYears": 3.610908003204198,
-     "amplitude": 0.8274252341885087,
-     "power": 0.003485463353967414,
-     "overAr1Floor": 1.4172689223383859,
-     "overWhiteFloor": 1.4519045591757151,
-     "amplitudeInterior": 0.1306580187964752,
-     "amplitudeFirstHalf": 1.0256284664932633,
-     "amplitudeSecondHalf": 1.1367090302054081,
+     "periodYears": 3.610908003613411,
+     "amplitude": 0.827373114076699,
+     "power": 0.003474727276816809,
+     "overAr1Floor": 1.4129032790702227,
+     "overWhiteFloor": 1.4474323680165981,
+     "amplitudeInterior": 0.12484595575696497,
+     "amplitudeFirstHalf": 1.0321864112080543,
+     "amplitudeSecondHalf": 1.1372743988103782,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4546,12 +4516,12 @@
     "unit": "min (the opposition instant after the sin 2F node term)"
    },
    "n": 12056,
-   "span": 4999.302130435835,
-   "tMin": -1998.4816556204514,
-   "tMax": 3000.8204748153835,
+   "span": 4999.302131002769,
+   "tMin": -1998.4816562595192,
+   "tMax": 3000.820474743249,
    "unit": "min (the opposition instant after the sin 2F node term)",
-   "rms": 3.5746239418070553,
-   "rmsRaw": 3.5746239418070553,
+   "rms": 3.6143473469511918,
+   "rmsRaw": 3.6143473469511918,
    "detrend": "none",
    "trend": null,
    "ar1": {
@@ -4559,25 +4529,25 @@
     "tau": 0
    },
    "grid": {
-    "fMin": 0.00005000697966982147,
-    "fMax": 0.9999895724576175,
+    "fMin": 0.00005000697966415056,
+    "fMax": 0.9999895723443641,
     "nFreq": 19997,
     "oversample": 4
    },
-   "floorAr1p99": 0.0024592815795443142,
-   "floorWhitep99": 0.002400614649179285,
+   "floorAr1p99": 0.0024592817698769823,
+   "floorWhitep99": 0.0024006146011355213,
    "surrogates": 300,
-   "linesAboveAr1": 22,
+   "linesAboveAr1": 23,
    "lines": [
     {
-     "periodYears": 1.1274290196617047,
-     "amplitude": 4.147915786224262,
-     "power": 0.6720228478253546,
-     "overAr1Floor": 273.25982246810275,
-     "overWhiteFloor": 279.9378267791142,
-     "amplitudeInterior": 4.152574983010765,
-     "amplitudeFirstHalf": 4.187912680071278,
-     "amplitudeSecondHalf": 4.134116551670299,
+     "periodYears": 1.1274290197893952,
+     "amplitude": 4.147328474498756,
+     "power": 0.6571461617032218,
+     "overAr1Floor": 267.21060179130814,
+     "overWhiteFloor": 273.74080012359474,
+     "amplitudeInterior": 4.1520328660899795,
+     "amplitudeFirstHalf": 4.1877421927705525,
+     "amplitudeSecondHalf": 4.134120169002653,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4585,14 +4555,14 @@
      "named": null
     },
     {
-     "periodYears": 1.1270477665411518,
-     "amplitude": 0.9125495046092789,
-     "power": 0.03255516299843683,
-     "overAr1Floor": 13.23767203772943,
-     "overWhiteFloor": 13.56117817974938,
-     "amplitudeInterior": 0.5693521354564106,
-     "amplitudeFirstHalf": 1.2580471367064183,
-     "amplitudeSecondHalf": 1.487602679796065,
+     "periodYears": 1.127047766668799,
+     "amplitude": 0.912401507013008,
+     "power": 0.03183316116677848,
+     "overAr1Floor": 12.944088618349264,
+     "overWhiteFloor": 13.260421373643645,
+     "amplitudeInterior": 0.5675960062282436,
+     "amplitudeFirstHalf": 1.2616858598749194,
+     "amplitudeSecondHalf": 1.4879562385502467,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4600,14 +4570,14 @@
      "named": null
     },
     {
-     "periodYears": 3.6174400364950907,
-     "amplitude": 0.8702062840297341,
-     "power": 0.02710677675762344,
-     "overAr1Floor": 11.022233884517654,
-     "overWhiteFloor": 11.291598494115089,
-     "amplitudeInterior": 0.8649064856439354,
-     "amplitudeFirstHalf": 0.8520761056395034,
-     "amplitudeSecondHalf": 0.8313617795856053,
+     "periodYears": 3.617440036905045,
+     "amplitude": 0.8742367531047824,
+     "power": 0.026760408186162717,
+     "overAr1Floor": 10.881391678636858,
+     "overWhiteFloor": 11.14731543060044,
+     "amplitudeInterior": 0.8673049162677283,
+     "amplitudeFirstHalf": 0.8548487798711425,
+     "amplitudeSecondHalf": 0.8312115231252689,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4615,14 +4585,14 @@
      "named": "the node-distance sawtooth (12F under full-moon sampling — the opposition-vs-greatest-eclipse definition term, §7)"
     },
     {
-     "periodYears": 1.1278105308070419,
-     "amplitude": 0.8283717352938696,
-     "power": 0.026832644789791672,
-     "overAr1Floor": 10.910765571937294,
-     "overWhiteFloor": 11.177406085964332,
-     "amplitudeInterior": 0.7114211944002902,
-     "amplitudeFirstHalf": 1.1996665668493656,
-     "amplitudeSecondHalf": 0.9938041901761715,
+     "periodYears": 1.1278105309347755,
+     "amplitude": 0.8275583482304041,
+     "power": 0.0261946208772657,
+     "overAr1Floor": 10.651329667920079,
+     "overWhiteFloor": 10.911631073507305,
+     "amplitudeInterior": 0.7119510221540352,
+     "amplitudeFirstHalf": 1.196032666249155,
+     "amplitudeSecondHalf": 0.9935099803989732,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4630,29 +4600,29 @@
      "named": null
     },
     {
-     "periodYears": 2499.651065217918,
-     "amplitude": 0.738137945419469,
-     "power": 0.021264764699843394,
-     "overAr1Floor": 8.646738493354466,
-     "overWhiteFloor": 8.858050044438963,
-     "amplitudeInterior": 0.538852186051616,
-     "amplitudeFirstHalf": 1.235220812112561,
-     "amplitudeSecondHalf": 0.3720275289808731,
-     "stands": true,
+     "periodYears": 2499.6510655013844,
+     "amplitude": 0.789849055751608,
+     "power": 0.023817119849371737,
+     "overAr1Floor": 9.684583580905864,
+     "overWhiteFloor": 9.921259263401105,
+     "amplitudeInterior": 0.5676178670264981,
+     "amplitudeFirstHalf": 1.3268468019096835,
+     "amplitudeSecondHalf": 0.3913421684961933,
+     "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
      "longFamily": true,
      "named": null
     },
     {
-     "periodYears": 1.0592863927184826,
-     "amplitude": 0.599943955279221,
-     "power": 0.014085281157997199,
-     "overAr1Floor": 5.727396681679327,
-     "overWhiteFloor": 5.867364494677491,
-     "amplitudeInterior": 0.5850209557204792,
-     "amplitudeFirstHalf": 0.6111504837516765,
-     "amplitudeSecondHalf": 0.598300307404638,
+     "periodYears": 1.0592863928384535,
+     "amplitude": 0.6009878453500704,
+     "power": 0.013825359923030855,
+     "overAr1Floor": 5.621706342223008,
+     "overWhiteFloor": 5.759091824439993,
+     "amplitudeInterior": 0.5855937681256683,
+     "amplitudeFirstHalf": 0.6114796764838996,
+     "amplitudeSecondHalf": 0.5983016606390298,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4660,14 +4630,14 @@
      "named": null
     },
     {
-     "periodYears": 1.1267937410119826,
-     "amplitude": 0.5389040584586603,
-     "power": 0.011342140842367872,
-     "overAr1Floor": 4.611973243206044,
-     "overWhiteFloor": 4.724682008520396,
-     "amplitudeInterior": 0.08160988372711829,
-     "amplitudeFirstHalf": 0.7634972902081532,
-     "amplitudeSecondHalf": 0.6599847626460835,
+     "periodYears": 1.1267937411396012,
+     "amplitude": 0.5387020324999005,
+     "power": 0.01108587483515676,
+     "overAr1Floor": 4.507769288962483,
+     "overWhiteFloor": 4.617931937060201,
+     "amplitudeInterior": 0.08292967726798971,
+     "amplitudeFirstHalf": 0.7621110880132439,
+     "amplitudeSecondHalf": 0.659816802589214,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4675,14 +4645,14 @@
      "named": null
     },
     {
-     "periodYears": 1.1280650150470841,
-     "amplitude": 0.5131532029052749,
-     "power": 0.010285013519760645,
-     "overAr1Floor": 4.182121154937605,
-     "overWhiteFloor": 4.284325067864121,
-     "amplitudeInterior": 0.08645116293522294,
-     "amplitudeFirstHalf": 0.8127407016714403,
-     "amplitudeSecondHalf": 0.7733990886889842,
+     "periodYears": 1.1280650151748466,
+     "amplitude": 0.5130365389556883,
+     "power": 0.010055629590720773,
+     "overAr1Floor": 4.088848099428547,
+     "overWhiteFloor": 4.188772985869673,
+     "amplitudeInterior": 0.08758466631914096,
+     "amplitudeFirstHalf": 0.8138827281684007,
+     "amplitudeSecondHalf": 0.7734405058830656,
      "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4690,14 +4660,14 @@
      "named": null
     },
     {
-     "periodYears": 1.4979182413288714,
-     "amplitude": 0.4604468775739898,
-     "power": 0.008304137362556722,
-     "overAr1Floor": 3.376651714723702,
-     "overWhiteFloor": 3.4591713273913895,
-     "amplitudeInterior": 0.45327154553058047,
-     "amplitudeFirstHalf": 0.45040963278839474,
-     "amplitudeSecondHalf": 0.4692333030878744,
+     "periodYears": 1.4979182414985381,
+     "amplitude": 0.4605285673840045,
+     "power": 0.008125489987771404,
+     "overAr1Floor": 3.3040093604962784,
+     "overWhiteFloor": 3.3847540475376365,
+     "amplitudeInterior": 0.4530338512063921,
+     "amplitudeFirstHalf": 0.4500205269545828,
+     "amplitudeSecondHalf": 0.4692294358166343,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4705,14 +4675,14 @@
      "named": null
     },
     {
-     "periodYears": 1666.4340434786118,
-     "amplitude": 0.386092091242258,
-     "power": 0.005832238187216318,
-     "overAr1Floor": 2.3715211123961604,
-     "overWhiteFloor": 2.42947704630988,
-     "amplitudeInterior": 0.24141998343936266,
-     "amplitudeFirstHalf": 0.2967314127500392,
-     "amplitudeSecondHalf": 0.30905487448485813,
+     "periodYears": 1666.4340436675895,
+     "amplitude": 0.41604915310519025,
+     "power": 0.006621850717720336,
+     "overAr1Floor": 2.6925953743200286,
+     "overWhiteFloor": 2.7583980846355414,
+     "amplitudeInterior": 0.25224273571036143,
+     "amplitudeFirstHalf": 0.30581792888580345,
+     "amplitudeSecondHalf": 0.31756137285809083,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4737,53 +4707,53 @@
     "unit": "min (the opposition instant after the five-term fit: sin 2F, its anomaly sidebands, and the direct cos M′/sin M′ phase)"
    },
    "n": 12056,
-   "span": 4999.302130435835,
-   "tMin": -1998.4816556204514,
-   "tMax": 3000.8204748153835,
+   "span": 4999.302131002769,
+   "tMin": -1998.4816562595192,
+   "tMax": 3000.820474743249,
    "unit": "min (the opposition instant after the five-term fit: sin 2F, its anomaly sidebands, and the direct cos M′/sin M′ phase)",
-   "rms": 1.4352033441342993,
-   "rmsRaw": 1.4352033441342993,
+   "rms": 1.5317431328565,
+   "rmsRaw": 1.5317431328565,
    "detrend": "none",
    "trend": null,
    "ar1": {
-    "rho": 0.8978478565697746,
-    "tau": 3.8486298990267964
+    "rho": 0.9102363166357392,
+    "tau": 4.409391273132991
    },
    "grid": {
-    "fMin": 0.00005000697966982147,
-    "fMax": 0.9999895724576175,
+    "fMin": 0.00005000697966415056,
+    "fMax": 0.9999895723443641,
     "nFreq": 19997,
     "oversample": 4
    },
-   "floorAr1p99": 0.02785249723123061,
-   "floorWhitep99": 0.002400614649179285,
+   "floorAr1p99": 0.03151459875207228,
+   "floorWhitep99": 0.0024006146011355213,
    "surrogates": 300,
    "linesAboveAr1": 2,
    "lines": [
     {
-     "periodYears": 2499.651065217918,
-     "amplitude": 0.7369317972873431,
-     "power": 0.13149268670694672,
-     "overAr1Floor": 4.721037600876443,
-     "overWhiteFloor": 54.774591478853566,
-     "amplitudeInterior": 0.5310433168003301,
-     "amplitudeFirstHalf": 1.2411649561396305,
-     "amplitudeSecondHalf": 0.37403428090662266,
-     "stands": true,
+     "periodYears": 2499.6510655013844,
+     "amplitude": 0.7886693981960543,
+     "power": 0.13222236033093798,
+     "overAr1Floor": 4.195590791783238,
+     "overWhiteFloor": 55.07854541432645,
+     "amplitudeInterior": 0.5598168072194678,
+     "amplitudeFirstHalf": 1.3328047687363387,
+     "amplitudeSecondHalf": 0.3934524158456109,
+     "stands": false,
      "aboveAr1": true,
      "aboveWhite": true,
      "longFamily": true,
      "named": null
     },
     {
-     "periodYears": 1666.4340434786118,
-     "amplitude": 0.3790146837649504,
-     "power": 0.03485981302036444,
-     "overAr1Floor": 1.2515866254633938,
-     "overWhiteFloor": 14.521203156150952,
-     "amplitudeInterior": 0.24691343383713857,
-     "amplitudeFirstHalf": 0.285470860867682,
-     "amplitudeSecondHalf": 0.31186324847620817,
+     "periodYears": 1666.4340436675895,
+     "amplitude": 0.40923474609517346,
+     "power": 0.035665781537372425,
+     "overAr1Floor": 1.1317225333553447,
+     "overWhiteFloor": 14.856937686083413,
+     "amplitudeInterior": 0.2582618176003824,
+     "amplitudeFirstHalf": 0.29467762993890506,
+     "amplitudeSecondHalf": 0.3207270756508173,
      "stands": true,
      "aboveAr1": true,
      "aboveWhite": true,
@@ -4801,115 +4771,115 @@
      -2200
     ],
     "n": 10957,
-    "rmsArcsec": 3.9019799928766004,
+    "rmsArcsec": 3.901979943267969,
     "terms": [
      {
       "label": "D (the barycentre term)",
       "periodYears": 0.08085034593566051,
-      "amplitudeArcsec": 0.020816263554209662,
-      "phaseDeg": -90.85082976764598
+      "amplitudeArcsec": 0.021181328368407703,
+      "phaseDeg": -90.86860702638198
      },
      {
       "label": "D − M′",
       "periodYears": 1.127404326494982,
-      "amplitudeArcsec": 0.04146423415578041,
-      "phaseDeg": -16.0178819520194
+      "amplitudeArcsec": 0.04146431382610336,
+      "phaseDeg": -16.01801327017768
      },
      {
       "label": "D + M′",
       "periodYears": 0.039025829476138446,
-      "amplitudeArcsec": 0.0006564090630770082,
-      "phaseDeg": 107.02090717744487
+      "amplitudeArcsec": 0.0006742877474582114,
+      "phaseDeg": 107.83879450412354
      },
      {
       "label": "D − M",
       "periodYears": 0.08796190909868767,
-      "amplitudeArcsec": 0.0003551800761251064,
-      "phaseDeg": -27.203158046702317
+      "amplitudeArcsec": 0.0003624370608414305,
+      "phaseDeg": -28.483947345178688
      },
      {
       "label": "D + M",
       "periodYears": 0.07480268271062039,
-      "amplitudeArcsec": 0.0004072352505015897,
-      "phaseDeg": 89.04145114671147
+      "amplitudeArcsec": 0.0004109753579437212,
+      "phaseDeg": 88.87553989784075
      },
      {
       "label": "M′",
       "periodYears": 0.07544024607255305,
-      "amplitudeArcsec": 0.07103509892233677,
-      "phaseDeg": -42.58405008386112
+      "amplitudeArcsec": 0.0710349732408512,
+      "phaseDeg": -42.58400392421772
      },
      {
       "label": "annual (M)",
       "periodYears": 1.000026381930185,
-      "amplitudeArcsec": 0.5541168278048749,
-      "phaseDeg": 109.02301375950653
+      "amplitudeArcsec": 0.5541168440378559,
+      "phaseDeg": 109.0230127123939
      },
      {
       "label": "semi-annual (2M)",
       "periodYears": 0.5000131909650924,
-      "amplitudeArcsec": 0.0025798370308430687,
-      "phaseDeg": 70.74623988696217
+      "amplitudeArcsec": 0.0025798848923287493,
+      "phaseDeg": 70.74551018658119
      },
      {
       "label": "V − E",
       "periodYears": 1.5986875499380433,
-      "amplitudeArcsec": 0.2316837343625367,
-      "phaseDeg": 103.09896891582837
+      "amplitudeArcsec": 0.23168375818282047,
+      "phaseDeg": 103.0989544888883
      },
      {
       "label": "2V − 2E",
       "periodYears": 0.7993437749690216,
-      "amplitudeArcsec": 0.5136685135380684,
-      "phaseDeg": -148.7748851396257
+      "amplitudeArcsec": 0.5136685515467165,
+      "phaseDeg": -148.774884724475
      },
      {
       "label": "2V − 3E",
       "periodYears": 3.983371590258813,
-      "amplitudeArcsec": 1.2017324258131659,
-      "phaseDeg": 52.0324181614132
+      "amplitudeArcsec": 1.2017323811389287,
+      "phaseDeg": 52.032418274491754
      },
      {
       "label": "3V − 4E",
       "periodYears": 1.140827498989753,
-      "amplitudeArcsec": 0.8313541098931911,
-      "phaseDeg": -21.219863559749975
+      "amplitudeArcsec": 0.8313540829820126,
+      "phaseDeg": -21.21986651554155
      },
      {
       "label": "3V − 5E",
       "periodYears": 8.10202926608845,
-      "amplitudeArcsec": 0.13417520644319267,
-      "phaseDeg": -48.603336576953474
+      "amplitudeArcsec": 0.1341751605858794,
+      "phaseDeg": -48.603342946399984
      },
      {
       "label": "E − J",
       "periodYears": 1.0920850037593568,
-      "amplitudeArcsec": 0.24333034733233383,
-      "phaseDeg": -121.87301131752515
+      "amplitudeArcsec": 0.24333037113526543,
+      "phaseDeg": -121.87301655607048
      },
      {
       "label": "2E − 2J",
       "periodYears": 0.5460425018796784,
-      "amplitudeArcsec": 0.188015384764138,
-      "phaseDeg": 127.62732202890767
+      "amplitudeArcsec": 0.18801536342634548,
+      "phaseDeg": 127.62731942668661
      },
      {
       "label": "J",
       "periodYears": 11.861982203969884,
-      "amplitudeArcsec": 0.5683854859980888,
-      "phaseDeg": -38.470670241343186
+      "amplitudeArcsec": 0.5683854320920705,
+      "phaseDeg": -38.47067393736518
      },
      {
       "label": "2E − 2Mars",
       "periodYears": 1.0676743315260036,
-      "amplitudeArcsec": 0.12516481565077647,
-      "phaseDeg": 55.28967638039834
+      "amplitudeArcsec": 0.12516480620960527,
+      "phaseDeg": 55.28970344389366
      },
      {
       "label": "the lunar node Ω (nutation)",
       "periodYears": 18.612950034223132,
-      "amplitudeArcsec": 0.7497502976393878,
-      "phaseDeg": -160.32972251828397
+      "amplitudeArcsec": 0.7497502601505368,
+      "phaseDeg": -160.32959532178427
      }
     ]
    },
@@ -4919,115 +4889,115 @@
      -100
     ],
     "n": 10957,
-    "rmsArcsec": 3.681863784065145,
+    "rmsArcsec": 3.681864501014542,
     "terms": [
      {
       "label": "D (the barycentre term)",
       "periodYears": 0.08085034593566051,
-      "amplitudeArcsec": 0.010565799624298997,
-      "phaseDeg": -92.69916929741147
+      "amplitudeArcsec": 0.010679272108050772,
+      "phaseDeg": -92.71979984539483
      },
      {
       "label": "D − M′",
       "periodYears": 1.127404326494982,
-      "amplitudeArcsec": 0.02962409900189227,
-      "phaseDeg": -50.78916447219408
+      "amplitudeArcsec": 0.029624111522768642,
+      "phaseDeg": -50.789114849868525
      },
      {
       "label": "D + M′",
       "periodYears": 0.039025829476138446,
-      "amplitudeArcsec": 0.0005678905826583929,
-      "phaseDeg": 142.3142509276551
+      "amplitudeArcsec": 0.0005740463821968566,
+      "phaseDeg": 142.32849096923613
      },
      {
       "label": "D − M",
       "periodYears": 0.08796190909868767,
-      "amplitudeArcsec": 0.00007953647037992715,
-      "phaseDeg": -58.78514877126146
+      "amplitudeArcsec": 0.00008256701114359376,
+      "phaseDeg": -59.53347537347669
      },
      {
       "label": "D + M",
       "periodYears": 0.07480268271062039,
-      "amplitudeArcsec": 0.0006327129618320201,
-      "phaseDeg": 91.356683507382
+      "amplitudeArcsec": 0.0006337812113570378,
+      "phaseDeg": 91.31464638170249
      },
      {
       "label": "M′",
       "periodYears": 0.07544024607255305,
-      "amplitudeArcsec": 0.07085405157166673,
-      "phaseDeg": -31.949926797166697
+      "amplitudeArcsec": 0.07085408150057902,
+      "phaseDeg": -31.949891724259285
      },
      {
       "label": "annual (M)",
       "periodYears": 1.000026381930185,
-      "amplitudeArcsec": 0.7632106149893326,
-      "phaseDeg": 129.02381662118208
+      "amplitudeArcsec": 0.7632106195147534,
+      "phaseDeg": 129.02381640050348
      },
      {
       "label": "semi-annual (2M)",
       "periodYears": 0.5000131909650924,
-      "amplitudeArcsec": 0.009182025819019883,
-      "phaseDeg": 178.28318503195476
+      "amplitudeArcsec": 0.0091820035107911,
+      "phaseDeg": 178.28319839119214
      },
      {
       "label": "V − E",
       "periodYears": 1.5986875499380433,
-      "amplitudeArcsec": 0.18089233856663578,
-      "phaseDeg": 106.58883292130213
+      "amplitudeArcsec": 0.18089233030111215,
+      "phaseDeg": 106.58883088268966
      },
      {
       "label": "2V − 2E",
       "periodYears": 0.7993437749690216,
-      "amplitudeArcsec": 0.41709471221161115,
-      "phaseDeg": -148.24000819931226
+      "amplitudeArcsec": 0.4170947174723811,
+      "phaseDeg": -148.2400068247716
      },
      {
       "label": "2V − 3E",
       "periodYears": 3.983371590258813,
-      "amplitudeArcsec": 0.6679748382161823,
-      "phaseDeg": 49.63495688566981
+      "amplitudeArcsec": 0.6679748265362998,
+      "phaseDeg": 49.63495620276386
      },
      {
       "label": "3V − 4E",
       "periodYears": 1.140827498989753,
-      "amplitudeArcsec": 0.49093387814676387,
-      "phaseDeg": -22.254979208395103
+      "amplitudeArcsec": 0.49093386727461086,
+      "phaseDeg": -22.254978324018353
      },
      {
       "label": "3V − 5E",
       "periodYears": 8.10202926608845,
-      "amplitudeArcsec": 0.14535766770617425,
-      "phaseDeg": 6.263342300621365
+      "amplitudeArcsec": 0.14535765353765168,
+      "phaseDeg": 6.263336991641902
      },
      {
       "label": "E − J",
       "periodYears": 1.0920850037593568,
-      "amplitudeArcsec": 0.14247266657358199,
-      "phaseDeg": -117.88044219021208
+      "amplitudeArcsec": 0.14247267917989884,
+      "phaseDeg": -117.88044641161072
      },
      {
       "label": "2E − 2J",
       "periodYears": 0.5460425018796784,
-      "amplitudeArcsec": 0.10542019918908595,
-      "phaseDeg": 126.12851934078218
+      "amplitudeArcsec": 0.1054202011691482,
+      "phaseDeg": 126.12852490565075
      },
      {
       "label": "J",
       "periodYears": 11.861982203969884,
-      "amplitudeArcsec": 0.3110683297085778,
-      "phaseDeg": -16.955843292196512
+      "amplitudeArcsec": 0.31106831909979665,
+      "phaseDeg": -16.95584231717331
      },
      {
       "label": "2E − 2Mars",
       "periodYears": 1.0676743315260036,
-      "amplitudeArcsec": 0.14333460195630232,
-      "phaseDeg": 58.65676104543289
+      "amplitudeArcsec": 0.14333461194359814,
+      "phaseDeg": 58.65677017188039
      },
      {
       "label": "the lunar node Ω (nutation)",
       "periodYears": 18.612950034223132,
-      "amplitudeArcsec": 0.3788101887928311,
-      "phaseDeg": -162.86032717614756
+      "amplitudeArcsec": 0.3788101963984538,
+      "phaseDeg": -162.86027895999524
      }
     ]
    },
@@ -5037,115 +5007,115 @@
      2000
     ],
     "n": 10958,
-    "rmsArcsec": 1.5805705319609253,
+    "rmsArcsec": 1.5805705324567532,
     "terms": [
      {
       "label": "D (the barycentre term)",
       "periodYears": 0.08085034593566051,
-      "amplitudeArcsec": 0.008387169732655155,
-      "phaseDeg": -92.42110628861266
+      "amplitudeArcsec": 0.008387838997046267,
+      "phaseDeg": -92.42136053042414
      },
      {
       "label": "D − M′",
       "periodYears": 1.127404326494982,
-      "amplitudeArcsec": 0.012175826405224473,
-      "phaseDeg": -84.05515005221834
+      "amplitudeArcsec": 0.012175826797301803,
+      "phaseDeg": -84.05514443871729
      },
      {
       "label": "D + M′",
       "periodYears": 0.039025829476138446,
-      "amplitudeArcsec": 0.0005174535867600868,
-      "phaseDeg": 147.6298421744418
+      "amplitudeArcsec": 0.0005174899302522243,
+      "phaseDeg": 147.6297861514565
      },
      {
       "label": "D − M",
       "periodYears": 0.08796190909868767,
-      "amplitudeArcsec": 0.00009877919242923219,
-      "phaseDeg": -81.3767785640492
+      "amplitudeArcsec": 0.0000987973631044736,
+      "phaseDeg": -81.3769717082378
      },
      {
       "label": "D + M",
       "periodYears": 0.07480268271062039,
-      "amplitudeArcsec": 0.00020865417775000128,
-      "phaseDeg": 127.42245549399031
+      "amplitudeArcsec": 0.00020865651604546817,
+      "phaseDeg": 127.42074145922095
      },
      {
       "label": "M′",
       "periodYears": 0.07544024607255305,
-      "amplitudeArcsec": 0.07116860994940195,
-      "phaseDeg": -27.636503075234142
+      "amplitudeArcsec": 0.07116861127251778,
+      "phaseDeg": -27.636503366465003
      },
      {
       "label": "annual (M)",
       "periodYears": 1.000026381930185,
-      "amplitudeArcsec": 0.8349216989886307,
-      "phaseDeg": 147.1347070660677
+      "amplitudeArcsec": 0.8349216988929894,
+      "phaseDeg": 147.1347070465632
      },
      {
       "label": "semi-annual (2M)",
       "periodYears": 0.5000131909650924,
-      "amplitudeArcsec": 0.0184318774526353,
-      "phaseDeg": 168.99520475583859
+      "amplitudeArcsec": 0.018431877263262817,
+      "phaseDeg": 168.99520456861666
      },
      {
       "label": "V − E",
       "periodYears": 1.5986875499380433,
-      "amplitudeArcsec": 0.13372862339771577,
-      "phaseDeg": 107.91385176840761
+      "amplitudeArcsec": 0.13372862348994366,
+      "phaseDeg": 107.91385196776599
      },
      {
       "label": "2V − 2E",
       "periodYears": 0.7993437749690216,
-      "amplitudeArcsec": 0.32225323530122296,
-      "phaseDeg": -146.9010068088003
+      "amplitudeArcsec": 0.3222532352339709,
+      "phaseDeg": -146.90100676520115
      },
      {
       "label": "2V − 3E",
       "periodYears": 3.983371590258813,
-      "amplitudeArcsec": 0.14248200644843215,
-      "phaseDeg": 56.83804500252963
+      "amplitudeArcsec": 0.14248200705741,
+      "phaseDeg": 56.83804461918989
      },
      {
       "label": "3V − 4E",
       "periodYears": 1.140827498989753,
-      "amplitudeArcsec": 0.14702375088937353,
-      "phaseDeg": -13.536313950137659
+      "amplitudeArcsec": 0.14702375055078293,
+      "phaseDeg": -13.536313936046328
      },
      {
       "label": "3V − 5E",
       "periodYears": 8.10202926608845,
-      "amplitudeArcsec": 0.12516599371188739,
-      "phaseDeg": -14.852814143140591
+      "amplitudeArcsec": 0.12516599544497162,
+      "phaseDeg": -14.85281361711153
      },
      {
       "label": "E − J",
       "periodYears": 1.0920850037593568,
-      "amplitudeArcsec": 0.0812449125654917,
-      "phaseDeg": -106.90389811763255
+      "amplitudeArcsec": 0.0812449127834886,
+      "phaseDeg": -106.90389801058652
      },
      {
       "label": "2E − 2J",
       "periodYears": 0.5460425018796784,
-      "amplitudeArcsec": 0.05888416250131761,
-      "phaseDeg": 122.22267215381575
+      "amplitudeArcsec": 0.058884162682322,
+      "phaseDeg": 122.22267225532286
      },
      {
       "label": "J",
       "periodYears": 11.861982203969884,
-      "amplitudeArcsec": 0.10752291662549975,
-      "phaseDeg": 60.457337659896254
+      "amplitudeArcsec": 0.10752290967607664,
+      "phaseDeg": 60.457340435574785
      },
      {
       "label": "2E − 2Mars",
       "periodYears": 1.0676743315260036,
-      "amplitudeArcsec": 0.12168006381124126,
-      "phaseDeg": 53.730823245315285
+      "amplitudeArcsec": 0.12168006376886377,
+      "phaseDeg": 53.730823376373635
      },
      {
       "label": "the lunar node Ω (nutation)",
       "periodYears": 18.612950034223132,
-      "amplitudeArcsec": 0.014638126659811743,
-      "phaseDeg": 159.22786008345636
+      "amplitudeArcsec": 0.014638241368054998,
+      "phaseDeg": 159.22729667517132
      }
     ]
    }
@@ -5160,73 +5130,73 @@
      {
       "periodDays": 1455.9468438538127,
       "periodYears": 3.9861652124676596,
-      "amplitudeArcsec": 1.196206597381494,
+      "amplitudeArcsec": 1.1962065503594344,
       "yearlyAliasYears": 3.9861652124676605
      },
      {
       "periodDays": 416.5779467680546,
       "periodYears": 1.1405282594607928,
-      "amplitudeArcsec": 0.8192470947369365,
+      "amplitudeArcsec": 0.819247068044251,
       "yearlyAliasYears": 8.114599998511286
      },
      {
       "periodDays": 6742.153846153833,
       "periodYears": 18.459011214657995,
-      "amplitudeArcsec": 0.7556379855086097,
+      "amplitudeArcsec": 0.7556379459303577,
       "yearlyAliasYears": 18.459011214657988
      },
      {
       "periodDays": 219119.99999999968,
       "periodYears": 599.9178644763851,
-      "amplitudeArcsec": 0.7117855794753818,
+      "amplitudeArcsec": 0.7117855101196058,
       "yearlyAliasYears": 599.9178644763588
      },
      {
       "periodDays": 4339.009900990097,
       "periodYears": 11.879561672799719,
-      "amplitudeArcsec": 0.5695915142886656,
+      "amplitudeArcsec": 0.5695914622512606,
       "yearlyAliasYears": 11.879561672799731
      },
      {
       "periodDays": 5766.315789473672,
       "periodYears": 15.787312223062758,
-      "amplitudeArcsec": 0.558055580959001,
+      "amplitudeArcsec": 0.5580555650233416,
       "yearlyAliasYears": 15.787312223062738
      },
      {
       "periodDays": 365.1999999999931,
       "periodYears": 0.9998631074606246,
-      "amplitudeArcsec": 0.5546168677085676,
+      "amplitudeArcsec": 0.5546168866676355,
       "yearlyAliasYears": 8653.843625777266
      },
      {
       "periodDays": 291.96535642904803,
       "periodYears": 0.7993575809145738,
-      "amplitudeArcsec": 0.5136971775469155,
+      "amplitudeArcsec": 0.5136972163127528,
       "yearlyAliasYears": 3.9843299357896163
      },
      {
       "periodDays": 439.11823647294,
       "periodYears": 1.202240209371499,
-      "amplitudeArcsec": 0.4216743802847268,
+      "amplitudeArcsec": 0.421674383038288,
       "yearlyAliasYears": 5.943860552943284
      },
      {
       "periodDays": 1427.4918566775175,
       "periodYears": 3.908259703429206,
-      "amplitudeArcsec": 0.27206416446665305,
+      "amplitudeArcsec": 0.2720641718911152,
       "yearlyAliasYears": 3.9082597034292053
      },
      {
       "periodDays": 6260.571428571415,
       "periodYears": 17.140510413610993,
-      "amplitudeArcsec": 0.2615974490661258,
+      "amplitudeArcsec": 0.2615974529509599,
       "yearlyAliasYears": 17.14051041361097
      },
      {
       "periodDays": 10688.780487804868,
       "periodYears": 29.264286072018802,
-      "amplitudeArcsec": 0.25423022934296835,
+      "amplitudeArcsec": 0.25423021185038147,
       "yearlyAliasYears": 29.264286072018738
      }
     ]
@@ -5240,73 +5210,73 @@
      {
       "periodDays": 365.1999999999931,
       "periodYears": 0.9998631074606246,
-      "amplitudeArcsec": 0.754984311368478,
+      "amplitudeArcsec": 0.7549843156710021,
       "yearlyAliasYears": 8653.843625777266
      },
      {
       "periodDays": 1455.946843853813,
       "periodYears": 3.9861652124676605,
-      "amplitudeArcsec": 0.6667079165910823,
+      "amplitudeArcsec": 0.6667079023833521,
       "yearlyAliasYears": 3.9861652124676605
      },
      {
       "periodDays": 416.5779467680546,
       "periodYears": 1.1405282594607928,
-      "amplitudeArcsec": 0.48629369183684795,
+      "amplitudeArcsec": 0.48629367954935926,
       "yearlyAliasYears": 8.114599998511286
      },
      {
       "periodDays": 87648.00000000001,
       "periodYears": 239.96714579055444,
-      "amplitudeArcsec": 0.43977225232317263,
+      "amplitudeArcsec": 0.43977224997588854,
       "yearlyAliasYears": 239.9671457905499
      },
      {
       "periodDays": 291.96535642904803,
       "periodYears": 0.7993575809145738,
-      "amplitudeArcsec": 0.4170769350784227,
+      "amplitudeArcsec": 0.4170769405446321,
       "yearlyAliasYears": 3.9843299357896163
      },
      {
       "periodDays": 6742.153846153836,
       "periodYears": 18.459011214658005,
-      "amplitudeArcsec": 0.37709786672529916,
+      "amplitudeArcsec": 0.377097872977119,
       "yearlyAliasYears": 18.459011214657988
      },
      {
       "periodDays": 4339.009900990099,
       "periodYears": 11.879561672799722,
-      "amplitudeArcsec": 0.31485146436042155,
+      "amplitudeArcsec": 0.3148514523250203,
       "yearlyAliasYears": 11.879561672799731
      },
      {
       "periodDays": 439.11823647294,
       "periodYears": 1.202240209371499,
-      "amplitudeArcsec": 0.22663745797410087,
+      "amplitudeArcsec": 0.22663745452357664,
       "yearlyAliasYears": 5.943860552943284
      },
      {
       "periodDays": 2864.3137254901994,
       "periodYears": 7.842063587926624,
-      "amplitudeArcsec": 0.21455569160691434,
+      "amplitudeArcsec": 0.21455567889052585,
       "yearlyAliasYears": 7.842063587926621
      },
      {
       "periodDays": 5766.315789473675,
       "periodYears": 15.787312223062765,
-      "amplitudeArcsec": 0.2111389797607417,
+      "amplitudeArcsec": 0.21113896479721825,
       "yearlyAliasYears": 15.787312223062793
      },
      {
       "periodDays": 1068.8780487804897,
       "periodYears": 2.9264286072018884,
-      "amplitudeArcsec": 0.20240488031553086,
+      "amplitudeArcsec": 0.2024048786891405,
       "yearlyAliasYears": 2.926428607201889
      },
      {
       "periodDays": 367.0351758793901,
       "periodYears": 1.0048875451865575,
-      "amplitudeArcsec": 0.19091345783971905,
+      "amplitudeArcsec": 0.19091346305743617,
       "yearlyAliasYears": 204.70288639989505
      }
     ]
@@ -5320,73 +5290,73 @@
      {
       "periodDays": 365.23333333334415,
       "periodYears": 0.9999543691535774,
-      "amplitudeArcsec": 0.8337623689269879,
+      "amplitudeArcsec": 0.8337623688124974,
       "yearlyAliasYears": 41190.84971414295
      },
      {
       "periodDays": 146093.3333333334,
       "periodYears": 399.98174766141926,
-      "amplitudeArcsec": 0.6263841837918988,
+      "amplitudeArcsec": 0.6263841825988397,
       "yearlyAliasYears": 399.98174766142637
      },
      {
       "periodDays": 291.9920053297829,
       "periodYears": 0.7994305416284269,
-      "amplitudeArcsec": 0.321115110652462,
+      "amplitudeArcsec": 0.32111511055459296,
       "yearlyAliasYears": 3.9861432599069526
      },
      {
       "periodDays": 14609.333333333336,
       "periodYears": 39.99817476614192,
-      "amplitudeArcsec": 0.20646581519643306,
+      "amplitudeArcsec": 0.20646581280684773,
       "yearlyAliasYears": 39.99817476614192
      },
      {
       "periodDays": 1068.9756097560944,
       "periodYears": 2.926695714595741,
-      "amplitudeArcsec": 0.20521439694531435,
+      "amplitudeArcsec": 0.20521439677832576,
       "yearlyAliasYears": 2.9266957145957404
      },
      {
       "periodDays": 2902.5165562913876,
       "periodYears": 7.946657238306332,
-      "amplitudeArcsec": 0.18228005773641603,
+      "amplitudeArcsec": 0.1822800576314193,
       "yearlyAliasYears": 7.946657238306339
      },
      {
       "periodDays": 363.4162520729791,
       "periodYears": 0.9949794717946039,
-      "amplitudeArcsec": 0.1721905287009711,
+      "amplitudeArcsec": 0.1721905284055885,
       "yearlyAliasYears": 199.02456464133368
      },
      {
       "periodDays": 367.06867671692874,
       "periodYears": 1.0049792654809822,
-      "amplitudeArcsec": 0.1694929293589678,
+      "amplitudeArcsec": 0.16949292965748064,
       "yearlyAliasYears": 200.96661209889032
      },
      {
       "periodDays": 450.90534979424854,
       "periodYears": 1.234511566856259,
-      "amplitudeArcsec": 0.15621731344755138,
+      "amplitudeArcsec": 0.1562173130699038,
       "yearlyAliasYears": 5.263590256569118
      },
      {
       "periodDays": 728.0398671096324,
       "periodYears": 1.9932645232296573,
-      "amplitudeArcsec": 0.15108976468879184,
+      "amplitudeArcsec": 0.15108976480663744,
       "yearlyAliasYears": 2.006695151725859
      },
      {
       "periodDays": 416.6159695817595,
       "periodYears": 1.1406323602512236,
-      "amplitudeArcsec": 0.1483048678886886,
+      "amplitudeArcsec": 0.14830486758790745,
       "yearlyAliasYears": 8.109334316734055
      },
      {
       "periodDays": 1456.0797342192654,
       "periodYears": 3.9865290464593164,
-      "amplitudeArcsec": 0.14408363031764038,
+      "amplitudeArcsec": 0.14408363108745062,
       "yearlyAliasYears": 3.9865290464593164
      }
     ]
@@ -5396,129 +5366,129 @@
    "split": {
     "VE": {
      "n": 6000,
-     "rmsTotalMin": 1.3272519369691376,
-     "rmsSunPartMin": 1.2977860101434735,
-     "rmsTierPartMin": 0.03474420351458174,
+     "rmsTotalMin": 1.32725172468786,
+     "rmsSunPartMin": 1.297785785625989,
+     "rmsTierPartMin": 0.034744221892345,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.010734311757306556,
-       "doubletA": 0.008909974415108227,
-       "doubletB": 0.004848239976930369,
-       "venus2V3E": 0.3526526521193559,
-       "venus3V5E": 0.13307568424292565,
-       "dMinusMpAlias": 0.002770201405441273
+       "dAlias": 0.01067598192687028,
+       "doubletA": 0.00890999413462996,
+       "doubletB": 0.004848229066010903,
+       "venus2V3E": 0.3526526779190619,
+       "venus3V5E": 0.13307567459261008,
+       "dMinusMpAlias": 0.002770208484145146
       },
       "sunPart": {
-       "dAlias": 0.010621834247403329,
-       "doubletA": 0.008776882406665484,
-       "doubletB": 0.004821490512656897,
-       "venus2V3E": 0.34509927926120304,
-       "venus3V5E": 0.12974604177515336,
-       "dMinusMpAlias": 0.002684126353743367
+       "dAlias": 0.010564985655539462,
+       "doubletA": 0.008776899358594705,
+       "doubletB": 0.004821473699320536,
+       "venus2V3E": 0.3450993167182517,
+       "venus3V5E": 0.12974603590834097,
+       "dMinusMpAlias": 0.0026841327770908727
       },
       "tierPart": {
-       "dAlias": 0.00012337570657700866,
-       "doubletA": 0.00013663319155287365,
-       "doubletB": 0.000052202701624049955,
-       "venus2V3E": 0.007696914817456534,
-       "venus3V5E": 0.0036308714625627953,
-       "dMinusMpAlias": 0.00008930910522534341
+       "dAlias": 0.00012203069250757321,
+       "doubletA": 0.0001366377911381219,
+       "doubletB": 0.00005220798366937423,
+       "venus2V3E": 0.007696903315917154,
+       "venus3V5E": 0.003630870211021607,
+       "dMinusMpAlias": 0.00008930998717924504
       }
      }
     },
     "SS": {
      "n": 6000,
-     "rmsTotalMin": 1.2683232876897366,
-     "rmsSunPartMin": 1.2398356963279735,
-     "rmsTierPartMin": 0.030613187507720317,
+     "rmsTotalMin": 1.2683237263350498,
+     "rmsSunPartMin": 1.2398361186233513,
+     "rmsTierPartMin": 0.030613195616873354,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.011169234598525025,
-       "doubletA": 0.004473144018583504,
-       "doubletB": 0.002480480956851007,
-       "venus2V3E": 0.3996792224382548,
-       "venus3V5E": 0.1812763090548336,
-       "dMinusMpAlias": 0.0019591590134521455
+       "dAlias": 0.011227067897065892,
+       "doubletA": 0.004473142323905618,
+       "doubletB": 0.002480520550856206,
+       "venus2V3E": 0.3996792691517319,
+       "venus3V5E": 0.18127633750549926,
+       "dMinusMpAlias": 0.0019591769081114298
       },
       "sunPart": {
-       "dAlias": 0.01095613950219871,
-       "doubletA": 0.0044040289416435825,
-       "doubletB": 0.002450315053944895,
-       "venus2V3E": 0.3895365805419492,
-       "venus3V5E": 0.1770187441985967,
-       "dMinusMpAlias": 0.0019190531631687643
+       "dAlias": 0.011012748712404031,
+       "doubletA": 0.004404025194826595,
+       "doubletB": 0.0024503421964541298,
+       "venus2V3E": 0.38953662524572674,
+       "venus3V5E": 0.17701877173148092,
+       "dMinusMpAlias": 0.0019190714961641725
       },
       "tierPart": {
-       "dAlias": 0.00021713383996667363,
-       "doubletA": 0.0000714258656741686,
-       "doubletB": 0.000030310512151137305,
-       "venus2V3E": 0.010145118054325396,
-       "venus3V5E": 0.004272165049134021,
-       "dMinusMpAlias": 0.00004061967931384722
+       "dAlias": 0.00021833046731182588,
+       "doubletA": 0.00007142837993430064,
+       "doubletB": 0.00003032363575987833,
+       "venus2V3E": 0.010145120063929612,
+       "venus3V5E": 0.004272166397992162,
+       "dMinusMpAlias": 0.00004061969699267447
       }
      }
     },
     "AE": {
      "n": 6000,
-     "rmsTotalMin": 1.256141918464826,
-     "rmsSunPartMin": 1.2801804430276031,
-     "rmsTierPartMin": 0.029879874726941473,
+     "rmsTotalMin": 1.256142281672299,
+     "rmsSunPartMin": 1.2801808149442966,
+     "rmsTierPartMin": 0.02987987697791832,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.01853513501311974,
-       "doubletA": 0.0069822097708791145,
-       "doubletB": 0.004712285684774815,
-       "venus2V3E": 0.20968368075925198,
-       "venus3V5E": 0.1970881981179743,
-       "dMinusMpAlias": 0.0024093634066221148
+       "dAlias": 0.01859091097089949,
+       "doubletA": 0.006982193317978503,
+       "doubletB": 0.004712313243995249,
+       "venus2V3E": 0.20968370526070665,
+       "venus3V5E": 0.19708821399573936,
+       "dMinusMpAlias": 0.0024093953932090963
       },
       "sunPart": {
-       "dAlias": 0.018869527789755994,
-       "doubletA": 0.007067333759642073,
-       "doubletB": 0.0047334039786950475,
-       "venus2V3E": 0.2134956662020993,
-       "venus3V5E": 0.20092515154996396,
-       "dMinusMpAlias": 0.002440384830270683
+       "dAlias": 0.018926808810129606,
+       "doubletA": 0.007067325783841988,
+       "doubletB": 0.004733444537129289,
+       "venus2V3E": 0.21349569749669817,
+       "venus3V5E": 0.2009251625622153,
+       "dMinusMpAlias": 0.0024404331878184827
       },
       "tierPart": {
-       "dAlias": 0.0003359215290588312,
-       "doubletA": 0.00008703859049155579,
-       "doubletB": 0.000041505529285227066,
-       "venus2V3E": 0.003925388928341348,
-       "venus3V5E": 0.00386739306191709,
-       "dMinusMpAlias": 0.00003616410699513842
+       "dAlias": 0.0003374191024318886,
+       "doubletA": 0.00008704647598048073,
+       "doubletB": 0.00004151383508465013,
+       "venus2V3E": 0.003925394845930382,
+       "venus3V5E": 0.003867388160284107,
+       "dMinusMpAlias": 0.000036174834632266996
       }
      }
     },
     "WS": {
      "n": 6000,
-     "rmsTotalMin": 1.3185449573243866,
-     "rmsSunPartMin": 1.352136257643301,
-     "rmsTierPartMin": 0.035606975449518304,
+     "rmsTotalMin": 1.3185446857189094,
+     "rmsSunPartMin": 1.3521359709476695,
+     "rmsTierPartMin": 0.035606966794254694,
      "amplitudesMin": {
       "total": {
-       "dAlias": 0.0047664238647027865,
-       "doubletA": 0.005363199248127835,
-       "doubletB": 0.004187516570774382,
-       "venus2V3E": 0.13592241706315814,
-       "venus3V5E": 0.17999334610613724,
-       "dMinusMpAlias": 0.002517561731331961
+       "dAlias": 0.004740430854061166,
+       "doubletA": 0.005363212040658548,
+       "doubletB": 0.004187479108448008,
+       "venus2V3E": 0.13592250063472208,
+       "venus3V5E": 0.1799933855014676,
+       "dMinusMpAlias": 0.002517555953242468
       },
       "sunPart": {
-       "dAlias": 0.004752382599484856,
-       "doubletA": 0.005496700833387966,
-       "doubletB": 0.0043003407569942665,
-       "venus2V3E": 0.13878775115650432,
-       "venus3V5E": 0.18474685870142554,
-       "dMinusMpAlias": 0.0025464989676710604
+       "dAlias": 0.004727176836582834,
+       "doubletA": 0.005496716849852203,
+       "doubletB": 0.004300308448658242,
+       "venus2V3E": 0.13878782890315597,
+       "venus3V5E": 0.18474689656147533,
+       "dMinusMpAlias": 0.002546499576548429
       },
       "tierPart": {
-       "dAlias": 0.00013196201751057942,
-       "doubletA": 0.0001364134215309126,
-       "doubletB": 0.00011317498969731596,
-       "venus2V3E": 0.0028723953013171477,
-       "venus3V5E": 0.004763854145710271,
-       "dMinusMpAlias": 0.000032785809113511744
+       "dAlias": 0.00013313620537961848,
+       "doubletA": 0.00013641603224974375,
+       "doubletB": 0.00011318012011500038,
+       "venus2V3E": 0.0028723896401970667,
+       "venus3V5E": 0.004763852925838114,
+       "dMinusMpAlias": 0.000032793924038771046
       }
      }
     }
@@ -5527,40 +5497,40 @@
     "cubic4": {
      "type": "VE",
      "n": 6000,
-     "rmsSunPartMin": 1.3690842825914133,
+     "rmsSunPartMin": 1.3690843803640214,
      "amplitudesMin": {
-      "dAlias": 0.5221077740298511,
-      "doubletA": 0.20546366982490533,
-      "doubletB": 0.20854872864947407,
-      "venus2V3E": 0.34505240083038485,
-      "venus3V5E": 0.129890193304301,
-      "dMinusMpAlias": 0.00378328469066971
+      "dAlias": 0.5221075624577819,
+      "doubletA": 0.20546368214152683,
+      "doubletB": 0.20854873829713763,
+      "venus2V3E": 0.3450524402535913,
+      "venus3V5E": 0.1298901882752217,
+      "dMinusMpAlias": 0.003783287241948066
      }
     },
     "quintic6": {
      "type": "VE",
      "n": 6000,
-     "rmsSunPartMin": 1.322919529295696,
+     "rmsSunPartMin": 1.3229196276039328,
      "amplitudesMin": {
-      "dAlias": 0.3478898712780927,
-      "doubletA": 0.14333365742991397,
-      "doubletB": 0.1457962522067184,
-      "venus2V3E": 0.34506731336896845,
-      "venus3V5E": 0.12986661904723412,
-      "dMinusMpAlias": 0.003451636853471346
+      "dAlias": 0.3478900110996535,
+      "doubletA": 0.14333366572201078,
+      "doubletB": 0.14579626008779667,
+      "venus2V3E": 0.3450673504415042,
+      "venus3V5E": 0.12986661318342052,
+      "dMinusMpAlias": 0.0034516412871328124
      }
     },
     "cubic4Dewobbled": {
      "type": "VE",
      "n": 6000,
-     "rmsSunPartMin": 1.2977860101434735,
+     "rmsSunPartMin": 1.297785785625989,
      "amplitudesMin": {
-      "dAlias": 0.010621834247403329,
-      "doubletA": 0.008776882406665484,
-      "doubletB": 0.004821490512656897,
-      "venus2V3E": 0.34509927926120304,
-      "venus3V5E": 0.12974604177515336,
-      "dMinusMpAlias": 0.002684126353743367
+      "dAlias": 0.010564985655539462,
+      "doubletA": 0.008776899358594705,
+      "doubletB": 0.004821473699320536,
+      "venus2V3E": 0.3450993167182517,
+      "venus3V5E": 0.12974603590834097,
+      "dMinusMpAlias": 0.0026841327770908727
      }
     }
    }
@@ -5568,63 +5538,63 @@
   "lunarNode": {
    "instant": "dTDOpposition",
    "n": 12056,
-   "meanUTMin": -3.0790870037691835,
-   "sdUTMin": 6.835777290290483,
-   "meanTDMin": -0.3765184057946919,
-   "sdTDMin": 9.900149742809125,
+   "meanUTMin": -2.9810806484747734,
+   "sdUTMin": 6.773691774619811,
+   "meanTDMin": -0.2784512853036698,
+   "sdTDMin": 9.914772422776963,
    "uRangeDeg": [
     -22.200182085856795,
     22.271362762898207
    ],
    "onNodeDistance": {
-    "slope": -0.8602891142493125,
-    "intercept": -0.3921660592362513,
-    "r": -0.9302799037834777
+    "slope": -0.8603113420795695,
+    "intercept": -0.2940993430434806,
+    "r": -0.9289318927042035
    },
    "onSin2F": {
-    "slope": -25.899402475279462,
-    "intercept": -0.3907852164534351,
-    "r": -0.9325396195049385
+    "slope": -25.90003705299392,
+    "intercept": -0.2927184455226049,
+    "r": -0.9311870899825372
    },
    "onGamma": {
-    "slope": 0.000623597155014583,
-    "intercept": -0.3765201209661835,
-    "r": 0.00005731178077302111
+    "slope": 0.00011062680554191135,
+    "intercept": -0.2784515895769359,
+    "r": 0.000010152176580196153
    },
-   "sdAfterSin2FMin": 3.574623941807055,
+   "sdAfterSin2FMin": 3.6143473469511913,
    "byType": {
     "Penumbral": {
      "n": 4370,
-     "slope": -0.9054095986646503,
-     "intercept": -0.40782429295984424,
-     "r": -0.9615679486154374
+     "slope": -0.9054543103711197,
+     "intercept": -0.30907068676122124,
+     "r": -0.9608785344319197
     },
     "Partial": {
      "n": 4207,
-     "slope": -0.8298459656064329,
-     "intercept": -0.38697375977393905,
-     "r": -0.9027705941332445
+     "slope": -0.8298353063729856,
+     "intercept": -0.2889165184609409,
+     "r": -0.9008446840682208
     },
     "Total": {
      "n": 3479,
-     "slope": -0.4057093543135932,
-     "intercept": -0.4068268231509862,
-     "r": -0.5811982020592079
+     "slope": -0.4055823692559784,
+     "intercept": -0.3096215642082095,
+     "r": -0.5734300185493554
     }
    },
    "correlationSin2FSinMp": -0.3223413013675415,
    "fiveTerm": {
     "coefficients": {
-     "intercept": -0.37977558018554997,
-     "sin2F": -29.394710202343628,
-     "cosMp": -0.06458717002536703,
-     "sinMp": -4.707540865819039,
-     "sin2FcosMp": 4.217384583162746,
-     "sin2FsinMp": 0.006790890513959949
+     "intercept": -0.2816193072390695,
+     "sin2F": -29.39521174374042,
+     "cosMp": -0.065006779528919,
+     "sinMp": -4.707329564919775,
+     "sin2FcosMp": 4.217358624652318,
+     "sin2FsinMp": 0.007519377028920337
     },
-    "sdAfterMin": 1.4352033441342997,
-    "anomalyModulationCosMp": -0.14347426983057976,
-    "directAnomalyAmplitudeMin": 4.70798391096318,
+    "sdAfterMin": 1.5317431328565003,
+    "anomalyModulationCosMp": -0.1434709387847967,
+    "directAnomalyAmplitudeMin": 4.707778405378965,
     "predicted": {
      "slopeMinPerSin2F": -29.615918093141854,
      "anomalyModulationCosMp": -0.12755511564267197
@@ -5632,74 +5602,74 @@
    },
    "anomalyTwoTerm": {
     "coefficients": {
-     "intercept": -0.37264532301854913,
-     "cosMp": -0.05394274025224011,
-     "sinMp": 0.04915462265138453
+     "intercept": -0.27454818080999244,
+     "cosMp": -0.05435904107193091,
+     "sinMp": 0.04944600695478397
     },
-    "amplitudeMin": 0.07297942281164363,
-    "sdAfterMin": 9.900016052745194
+    "amplitudeMin": 0.07348341955864884,
+    "sdAfterMin": 9.914637079835027
    }
   },
   "lunarGreatest": {
    "instant": "dTD",
    "n": 12056,
-   "meanUTMin": -3.0790870037691835,
-   "sdUTMin": 6.835777290290483,
-   "meanTDMin": -0.38854798378531624,
-   "sdTDMin": 1.406007419157043,
+   "meanUTMin": -2.9810806484747734,
+   "sdUTMin": 6.773691774619811,
+   "meanTDMin": -0.29054167608754594,
+   "sdTDMin": 1.503696840115416,
    "uRangeDeg": [
     -22.200182085856795,
     22.271362762898207
    ],
    "onNodeDistance": {
-    "slope": 0.00011255108881352796,
-    "intercept": -0.38854593661256576,
-    "r": 0.0008569846904477617
+    "slope": 0.00009042146699588846,
+    "intercept": -0.29054003142675017,
+    "r": 0.0006437574038021906
    },
    "onSin2F": {
-    "slope": 0.004435281308005336,
-    "intercept": -0.3885455405892348,
-    "r": 0.0011244829345789021
+    "slope": 0.0038062913916889493,
+    "intercept": -0.2905395793735909,
+    "r": 0.000902320982813912
    },
    "onGamma": {
-    "slope": -0.007074785953112629,
-    "intercept": -0.38852852495507956,
-    "r": -0.004578331485355129
+    "slope": -0.007660126750333243,
+    "intercept": -0.29052060730793705,
+    "r": -0.004635079740333668
    },
-   "sdAfterSin2FMin": 1.406006530235377,
+   "sdAfterSin2FMin": 1.5036962279729722,
    "byType": {
     "Penumbral": {
      "n": 4370,
-     "slope": -0.000022205984246204,
-     "intercept": -0.39358615341739994,
-     "r": -0.00023629192434939517
+     "slope": -0.00006916933188825635,
+     "intercept": -0.29496181895497975,
+     "r": -0.0006876457377523354
     },
     "Partial": {
      "n": 4207,
-     "slope": 0.0009931546532385151,
-     "intercept": -0.3830157255540803,
-     "r": 0.006304739442320521
+     "slope": 0.0010052884753992948,
+     "intercept": -0.2849184569892734,
+     "r": 0.005970086473632263
     },
     "Total": {
      "n": 3479,
-     "slope": -0.0022625596302897817,
-     "intercept": -0.38879911995470934,
-     "r": -0.007410677598566427
+     "slope": -0.002111106270324212,
+     "intercept": -0.2916921128084149,
+     "r": -0.006468068408449061
     }
    },
    "correlationSin2FSinMp": -0.3223413013675415,
    "fiveTerm": {
     "coefficients": {
-     "intercept": -0.38221752991366037,
-     "sin2F": 0.03558854712021349,
-     "cosMp": -0.06473079371946554,
-     "sinMp": 0.05792839574683841,
-     "sin2FcosMp": 0.04814262149061722,
-     "sin2FsinMp": 0.02041054330749369
+     "intercept": -0.28411673823088507,
+     "sin2F": 0.03506236976106397,
+     "cosMp": -0.06517959116980973,
+     "sinMp": 0.05813806040206872,
+     "sin2FcosMp": 0.04836439550919199,
+     "sin2FsinMp": 0.021178141455931995
     },
-    "sdAfterMin": 1.40466880691058,
-    "anomalyModulationCosMp": 1.3527560236723823,
-    "directAnomalyAmplitudeMin": 0.08686641865159589,
+    "sdAfterMin": 1.5024312281892374,
+    "anomalyModulationCosMp": 1.3793818226998347,
+    "directAnomalyAmplitudeMin": 0.08734078756444853,
     "predicted": {
      "slopeMinPerSin2F": -29.615918093141854,
      "anomalyModulationCosMp": -0.12755511564267197
@@ -5707,12 +5677,12 @@
    },
    "anomalyTwoTerm": {
     "coefficients": {
-     "intercept": -0.3839016513690397,
-     "cosMp": -0.06456438393498615,
-     "sinMp": 0.05172424145366882
+     "intercept": -0.2858632300080829,
+     "cosMp": -0.06500928765149389,
+     "sinMp": 0.05201606957944912
     },
-    "amplitudeMin": 0.08272821058660539,
-    "sdAfterMin": 1.4047973367483977
+    "amplitudeMin": 0.08325790638401116,
+    "sdAfterMin": 1.5025508936745458
    }
   },
   "lunarThirdInstrument": {
@@ -5737,45 +5707,45 @@
      "sdAfter": 1.9661400693179707
     },
     "modelMinusMeeus": {
-     "mean": 1.4726926218539071,
-     "sd": 0.4281240324262351,
+     "mean": 1.374625501362885,
+     "sd": 0.4773008213641751,
      "coefficients": {
-      "intercept": 1.4704279630842285,
-      "sin2F": -0.02128149645513044,
-      "cosMp": 0.08950536396641179,
-      "sinMp": -0.03515861117771187,
-      "sin2FcosMp": -0.009570301294103533,
-      "sin2FsinMp": -0.014713778245091626
+      "intercept": 1.3723553119562524,
+      "sin2F": -0.020500070059105473,
+      "cosMp": 0.08992882334210425,
+      "sinMp": -0.03545031442136084,
+      "sin2FcosMp": -0.009482585585839724,
+      "sin2FsinMp": -0.015437187000824734
      },
-     "sdAfter": 0.4225866946786159
+     "sdAfter": 0.4722924817935592
     },
     "canonMinusModelOpposition": {
-     "mean": -0.3765184057946919,
-     "sd": 9.900149742809125,
+     "mean": -0.2784512853036698,
+     "sd": 9.914772422776963,
      "coefficients": {
-      "intercept": -0.39543440478936,
-      "sin2F": -28.198136620997975,
-      "cosMp": -0.05998592479452169,
-      "sinMp": 0.4320160069849002,
-      "sin2FcosMp": 4.058026245517733,
-      "sin2FsinMp": -0.010439527597020147
+      "intercept": -0.29736175366138357,
+      "sin2F": -28.198918047394134,
+      "cosMp": -0.06040938417021314,
+      "sinMp": 0.4323077102285507,
+      "sin2FcosMp": 4.05793852980949,
+      "sin2FsinMp": -0.009716118841285697
      },
-     "sdAfter": 2.119336158055615
+     "sdAfter": 2.185436155672331
     },
     "canonMinusModel": {
-     "mean": -0.38854798378531624,
-     "sd": 1.406007419157043,
+     "mean": -0.29054167608754594,
+     "sd": 1.503696840115416,
      "coefficients": {
-      "intercept": -0.3868350597522713,
-      "sin2F": 0.04736959517533282,
-      "cosMp": -0.062267338447402225,
-      "sinMp": 0.04985887428959443,
-      "sin2FcosMp": 0.02776655994489173,
-      "sin2FsinMp": -0.0124793710851157
+      "intercept": -0.2888227717321901,
+      "sin2F": 0.04659398467488066,
+      "cosMp": -0.0627196090337418,
+      "sinMp": 0.05015258085632205,
+      "sin2FcosMp": 0.0279449175320666,
+      "sin2FsinMp": -0.011705949833587184
      },
-     "sdAfter": 1.404743230085344
+     "sdAfter": 1.5025038028089392
     },
-    "impliedModelMpPhaseDeg": -0.008768664197378767,
+    "impliedModelMpPhaseDeg": -0.008810149678272093,
     "meeusMpTailAtMidpointDeg": null
    },
    "byEra": [
@@ -5799,45 +5769,45 @@
       "sdAfter": 1.7687117995607267
      },
      "modelMinusMeeus": {
-      "mean": 1.2555087951995445,
-      "sd": 0.4838510947238718,
+      "mean": 0.9870680334212187,
+      "sd": 0.49234877617615697,
       "coefficients": {
-       "intercept": 1.2456363167551923,
-       "sin2F": -0.0059109496363867675,
-       "cosMp": 0.34603441519431644,
-       "sinMp": -0.010830495686977323,
-       "sin2FcosMp": -0.021936404623079764,
-       "sin2FsinMp": -0.04759267927146165
+       "intercept": 0.9771493913220982,
+       "sin2F": -0.005151032081074532,
+       "cosMp": 0.34770258475087523,
+       "sinMp": -0.010597708754786833,
+       "sin2FcosMp": -0.022797527956106213,
+       "sin2FsinMp": -0.04806225819528963
       },
-      "sdAfter": 0.41726140100793635
+      "sdAfter": 0.4264092757798907
      },
      "canonMinusModelOpposition": {
-      "mean": 1.8681992573396624,
-      "sd": 9.90235457402402,
+      "mean": 2.136640019117988,
+      "sd": 9.904889896257844,
       "coefficients": {
-       "intercept": 1.835029918370479,
-       "sin2F": -28.134202684553816,
-       "cosMp": -0.32564591752194544,
-       "sinMp": 0.4244928318103739,
-       "sin2FcosMp": 4.098515253283918,
-       "sin2FsinMp": -0.019011568361256854
+       "intercept": 2.1035168438035727,
+       "sin2F": -28.134962602109127,
+       "cosMp": -0.3273140870785039,
+       "sinMp": 0.4242600448781834,
+       "sin2FcosMp": 4.099376376616944,
+       "sin2FsinMp": -0.018541989437427436
       },
-      "sdAfter": 1.840241857798319
+      "sdAfter": 1.8523300920087657
      },
      "canonMinusModel": {
-      "mean": 1.833113416334341,
-      "sd": 0.7474244580173299,
+      "mean": 2.1013406567932207,
+      "sd": 0.7764715555948879,
       "coefficients": {
-       "intercept": 1.8430153099926354,
-       "sin2F": 0.054215156868158816,
-       "cosMp": -0.32378615783720816,
-       "sinMp": 0.03537518151350281,
-       "sin2FcosMp": 0.047702424025787914,
-       "sin2FsinMp": -0.07190490782743499
+       "intercept": 2.111285432433461,
+       "sin2F": 0.053760882702728205,
+       "cosMp": -0.32541165814448103,
+       "sinMp": 0.0352546962781407,
+       "sin2FcosMp": 0.0489714418364714,
+       "sin2FsinMp": -0.07121663229229062
       },
-      "sdAfter": 0.710657913263171
+      "sdAfter": 0.7407991185851671
      },
-     "impliedModelMpPhaseDeg": -0.03390031002738509,
+     "impliedModelMpPhaseDeg": -0.034063737312829606,
      "meeusMpTailAtMidpointDeg": -0.7168233227761223
     },
     {
@@ -5860,45 +5830,45 @@
       "sdAfter": 1.6634558496466487
      },
      "modelMinusMeeus": {
-      "mean": 1.25579450504209,
-      "sd": 0.38707396627697027,
+      "mean": 1.1099969369843508,
+      "sd": 0.3964998189445657,
       "coefficients": {
-       "intercept": 1.2511900872771546,
-       "sin2F": -0.12202010354798212,
-       "cosMp": 0.16837416492234417,
-       "sinMp": -0.02407598951284396,
-       "sin2FcosMp": 0.023241061122680613,
-       "sin2FsinMp": 0.042173942480925264
+       "intercept": 1.1053731244785232,
+       "sin2F": -0.12150062527776825,
+       "cosMp": 0.16963440275366445,
+       "sinMp": -0.02396966994583725,
+       "sin2FcosMp": 0.0239899587625426,
+       "sin2FsinMp": 0.041024977231242106
       },
-      "sdAfter": 0.3653732541019342
+      "sdAfter": 0.37509141655993067
      },
      "canonMinusModelOpposition": {
-      "mean": 0.3590710779669947,
-      "sd": 9.69773651663146,
+      "mean": 0.5048686460247337,
+      "sd": 9.699514723654394,
       "coefficients": {
-       "intercept": 0.31011498029964457,
-       "sin2F": -28.050747098419325,
-       "cosMp": -0.15635734592984465,
-       "sinMp": 0.4227877747868996,
-       "sin2FcosMp": 4.006427860630909,
-       "sin2FsinMp": -0.11379874089967414
+       "intercept": 0.45593194309827595,
+       "sin2F": -28.05126657668953,
+       "cosMp": -0.15761758376116472,
+       "sinMp": 0.42268145521989303,
+       "sin2FcosMp": 4.005678962991048,
+       "sin2FsinMp": -0.11264977564999155
       },
-      "sdAfter": 1.73959370980805
+      "sdAfter": 1.7484419115433916
      },
      "canonMinusModel": {
-      "mean": 0.30876916326398274,
-      "sd": 0.6257550745112764,
+      "mean": 0.4544742342988267,
+      "sd": 0.6506261316370456,
       "coefficients": {
-       "intercept": 0.3132150301923426,
-       "sin2F": 0.16678595231929944,
-       "cosMp": -0.15653982656916518,
-       "sinMp": 0.042943489758949564,
-       "sin2FcosMp": 0.0012968564529430235,
-       "sin2FsinMp": -0.0468315700672447
+       "intercept": 0.4589417069962114,
+       "sin2F": 0.16636807576832904,
+       "cosMp": -0.1576892835826692,
+       "sinMp": 0.042854106591501635,
+       "sin2FcosMp": 0.0007066125008349464,
+       "sin2FsinMp": -0.04623428675431776
       },
-      "sdAfter": 0.6122912117209384
+      "sdAfter": 0.637566201158038
      },
-     "impliedModelMpPhaseDeg": -0.016495285268848848,
+     "impliedModelMpPhaseDeg": -0.016618748286728175,
      "meeusMpTailAtMidpointDeg": -0.2507297067936288
     },
     {
@@ -5921,45 +5891,45 @@
       "sdAfter": 1.5620684139657557
      },
      "modelMinusMeeus": {
-      "mean": 1.68494143838385,
-      "sd": 0.32944260597977276,
+      "mean": 1.6287055426746382,
+      "sd": 0.32728674916827777,
       "coefficients": {
-       "intercept": 1.68420233474538,
-       "sin2F": 0.12991905971128836,
-       "cosMp": 0.023063422737283415,
-       "sinMp": -0.03440412042599373,
-       "sin2FcosMp": -0.067140422694371,
-       "sin2FsinMp": 0.01402497078402325
+       "intercept": 1.6279690588803601,
+       "sin2F": 0.128982317967614,
+       "cosMp": 0.023039219085529302,
+       "sinMp": -0.034345995565979726,
+       "sin2FcosMp": -0.06512150515185627,
+       "sin2FsinMp": 0.014751925750437649
       },
-      "sdAfter": 0.32506285572159155
+      "sdAfter": 0.3229367689899853
      },
      "canonMinusModelOpposition": {
-      "mean": -1.0577814139537793,
-      "sd": 9.775762508497834,
+      "mean": -1.0015455182445676,
+      "sd": 9.775746247037194,
       "coefficients": {
-       "intercept": -1.0976443976944792,
-       "sin2F": -28.335055156240614,
-       "cosMp": 0.026687562830740606,
-       "sinMp": 0.4329972333852603,
-       "sin2FcosMp": 4.055223165414609,
-       "sin2FsinMp": 0.008319484692505557
+       "intercept": -1.0414111218294595,
+       "sin2F": -28.334118414496945,
+       "cosMp": 0.026711766482494473,
+       "sinMp": 0.43293910852524614,
+       "sin2FcosMp": 4.053204247872094,
+       "sin2FsinMp": 0.0075925297260905815
       },
-      "sdAfter": 1.625018537691731
+      "sdAfter": 1.6267666477928509
      },
      "canonMinusModel": {
-      "mean": -1.0850888655934119,
-      "sd": 0.38086693458716586,
+      "mean": -1.0289247291988897,
+      "sd": 0.3895717293305638,
       "coefficients": {
-       "intercept": -1.0854577829404797,
-       "sin2F": -0.10385932668271983,
-       "cosMp": 0.01153156592685718,
-       "sinMp": 0.04384757295735004,
-       "sin2FcosMp": 0.03265759626570733,
-       "sin2FsinMp": -0.012587720491393678
+       "intercept": -1.0292926180429387,
+       "sin2F": -0.10345460703437183,
+       "cosMp": 0.011389018661443817,
+       "sinMp": 0.04377178901463187,
+       "sin2FcosMp": 0.03094548712088974,
+       "sin2FsinMp": -0.013029173552026641
       },
-      "sdAfter": 0.3778806154660259
+      "sdAfter": 0.38667392036418236
      },
-     "impliedModelMpPhaseDeg": -0.0022594780945343154,
+     "impliedModelMpPhaseDeg": -0.00225710691044906,
      "meeusMpTailAtMidpointDeg": -0.05186357099042546
     },
     {
@@ -5982,45 +5952,45 @@
       "sdAfter": 1.517953084551005
      },
      "modelMinusMeeus": {
-      "mean": 1.4757069712762017,
-      "sd": 0.2960290010640363,
+      "mean": 1.4627266708164584,
+      "sd": 0.29705390296417994,
       "coefficients": {
-       "intercept": 1.4765898839202265,
-       "sin2F": 0.07984169855458814,
-       "cosMp": -0.043292135442725664,
-       "sinMp": -0.051379188013755614,
-       "sin2FcosMp": -0.06082432379957963,
-       "sin2FsinMp": -0.026888084981007823
+       "intercept": 1.4636081353492387,
+       "sin2F": 0.07962591879595368,
+       "cosMp": -0.043356491675839964,
+       "sinMp": -0.051408802770801794,
+       "sin2FcosMp": -0.05993025242376357,
+       "sin2FsinMp": -0.02628681265489697
       },
-      "sdAfter": 0.2906031582803502
+      "sdAfter": 0.29165936792386
      },
      "canonMinusModelOpposition": {
-      "mean": -1.3827663341290137,
-      "sd": 9.860409740610187,
+      "mean": -1.3697860336692704,
+      "sd": 9.86037615500096,
       "coefficients": {
-       "intercept": -1.3479663487038918,
-       "sin2F": -28.321639170846552,
-       "cosMp": 0.04809690230789308,
-       "sinMp": 0.42940997392041336,
-       "sin2FcosMp": 4.037869296249054,
-       "sin2FsinMp": -0.06724249508718616
+       "intercept": -1.3349846001329044,
+       "sin2F": -28.321423391087905,
+       "cosMp": 0.04816125854100743,
+       "sinMp": 0.42943958867745974,
+       "sin2FcosMp": 4.03697522487324,
+       "sin2FsinMp": -0.06784376741329641
       },
-      "sdAfter": 1.5768208527989827
+      "sdAfter": 1.577093035774747
      },
      "canonMinusModel": {
-      "mean": -1.341243320098404,
-      "sd": 0.3400897187138529,
+      "mean": -1.3282507568217032,
+      "sd": 0.3422002099772372,
       "coefficients": {
-       "intercept": -1.342395377929887,
-       "sin2F": -0.061364136240397105,
-       "cosMp": 0.06121068363706146,
-       "sinMp": 0.05670821400145807,
-       "sin2FcosMp": 0.05181179915506703,
-       "sin2FsinMp": -0.0031513707379428255
+       "intercept": -1.3294007200748985,
+       "sin2F": -0.06124319320489431,
+       "cosMp": 0.06111481414189123,
+       "sinMp": 0.056755227411370304,
+       "sin2FcosMp": 0.05208284804984903,
+       "sin2FsinMp": -0.0031662038066394274
       },
-      "sdAfter": 0.33414638075056863
+      "sdAfter": 0.33629925429196994
      },
-     "impliedModelMpPhaseDeg": 0.004241245231147897,
+     "impliedModelMpPhaseDeg": 0.004247550084535224,
      "meeusMpTailAtMidpointDeg": -0.005084361101021505
     },
     {
@@ -6043,45 +6013,45 @@
       "sdAfter": 1.4870002038590067
      },
      "modelMinusMeeus": {
-      "mean": 1.7982271056236891,
-      "sd": 0.3059734605929478,
+      "mean": 1.7972202432052842,
+      "sd": 0.3061831276210777,
       "coefficients": {
-       "intercept": 1.8004784828584346,
-       "sin2F": -0.06755054801880063,
-       "cosMp": -0.05997096698277736,
-       "sinMp": -0.04029365092401204,
-       "sin2FcosMp": 0.023031545561214523,
-       "sin2FsinMp": -0.05201492117261337
+       "intercept": 1.7994684108958405,
+       "sin2F": -0.06746070546777996,
+       "cosMp": -0.05992008211521769,
+       "sinMp": -0.04028124351021223,
+       "sin2FcosMp": 0.023034931196150757,
+       "sin2FsinMp": -0.051736028141896796
       },
-      "sdAfter": 0.3004789286617879
+      "sdAfter": 0.3007033431992592
      },
      "canonMinusModelOpposition": {
-      "mean": -1.8356266969750668,
-      "sd": 9.785926512315685,
+      "mean": -1.8346198345566618,
+      "sd": 9.78598761242729,
       "coefficients": {
-       "intercept": -1.7991718474896072,
-       "sin2F": -28.20312026385458,
-       "cosMp": 0.09730954879967176,
-       "sinMp": 0.4247074827735473,
-       "sin2FcosMp": 4.152095940931218,
-       "sin2FsinMp": 0.02423426199216478
+       "intercept": -1.7981617755270136,
+       "sin2F": -28.203210106405606,
+       "cosMp": 0.09725866393211237,
+       "sinMp": 0.4246950753597477,
+       "sin2FcosMp": 4.152092555296284,
+       "sin2FsinMp": 0.023955368961448068
       },
-      "sdAfter": 1.538814004876176
+      "sdAfter": 1.539006478832335
      },
      "canonMinusModel": {
-      "mean": -1.7851905394730896,
-      "sd": 0.344117960771284,
+      "mean": -1.7842015498157204,
+      "sd": 0.3444318084751265,
       "coefficients": {
-       "intercept": -1.7886552156723852,
-       "sin2F": 0.09577367493739508,
-       "cosMp": 0.10108626219448502,
-       "sinMp": 0.040941819230454854,
-       "sin2FcosMp": 0.00874477910262245,
-       "sin2FsinMp": 0.007539164683185798
+       "intercept": -1.787666682185855,
+       "sin2F": 0.09580376000649626,
+       "cosMp": 0.10109234142696501,
+       "sinMp": 0.04094936283865911,
+       "sin2FcosMp": 0.008859759612231025,
+       "sin2FsinMp": 0.007509087107393832
       },
-      "sdAfter": 0.3335942726219182
+      "sdAfter": 0.3339150188092865
      },
-     "impliedModelMpPhaseDeg": 0.005875237502652943,
+     "impliedModelMpPhaseDeg": 0.005870252412412695,
      "meeusMpTailAtMidpointDeg": -0.000014415379864482294
     },
     {
@@ -6104,45 +6074,45 @@
       "sdAfter": 1.472132634615843
      },
      "modelMinusMeeus": {
-      "mean": 1.504351873283886,
-      "sd": 0.37278929622142104,
+      "mean": 1.490214187671016,
+      "sd": 0.379071330361228,
       "coefficients": {
-       "intercept": 1.5053661801457119,
-       "sin2F": -0.1477590979483213,
-       "cosMp": -0.036621129681390044,
-       "sinMp": -0.05976734449416361,
-       "sin2FcosMp": 0.053619705440938824,
-       "sin2FsinMp": -0.003914047612149715
+       "intercept": 1.4912304628095865,
+       "sin2F": -0.14754134136574576,
+       "cosMp": -0.03658125720653304,
+       "sinMp": -0.0598684948854107,
+       "sin2FcosMp": 0.053606253237123945,
+       "sin2FsinMp": -0.004175474276010985
       },
-      "sdAfter": 0.3656403477438628
+      "sdAfter": 0.3720469640401898
      },
      "canonMinusModelOpposition": {
-      "mean": -1.3997254152720044,
-      "sd": 9.849434796525838,
+      "mean": -1.3855877296591343,
+      "sd": 9.849827412568658,
       "coefficients": {
-       "intercept": -1.4238305483748843,
-       "sin2F": -28.139334427005668,
-       "cosMp": 0.0730658580018898,
-       "sinMp": 0.43663081839062023,
-       "sin2FcosMp": 3.973915598709869,
-       "sin2FsinMp": 0.051182170581438015
+       "intercept": -1.4096948310387591,
+       "sin2F": -28.1395521835883,
+       "cosMp": 0.07302598552703261,
+       "sinMp": 0.4367319687818684,
+       "sin2FcosMp": 3.973929050913691,
+       "sin2FsinMp": 0.05144359724530325
       },
-      "sdAfter": 1.5441714945565914
+      "sdAfter": 1.5462101430868105
      },
      "canonMinusModel": {
-      "mean": -1.4086936392035538,
-      "sd": 0.4422886352401013,
+      "mean": -1.3944632885068318,
+      "sd": 0.44943381073166633,
       "coefficients": {
-       "intercept": -1.4103822698945008,
-       "sin2F": 0.17673822565672137,
-       "cosMp": 0.06330751688548764,
-       "sinMp": 0.054396389746396094,
-       "sin2FcosMp": -0.01051993300917051,
-       "sin2FsinMp": 0.0111987892103551
+       "intercept": -1.396148929998068,
+       "sin2F": 0.1766276406256208,
+       "cosMp": 0.06318771018822857,
+       "sinMp": 0.05434184586474302,
+       "sin2FcosMp": -0.010834904377463716,
+       "sin2FsinMp": 0.011205153077273034
       },
-      "sdAfter": 0.4338193309962523
+      "sdAfter": 0.4411200405302983
      },
-     "impliedModelMpPhaseDeg": 0.0035876999374615604,
+     "impliedModelMpPhaseDeg": 0.003583793709641843,
      "meeusMpTailAtMidpointDeg": 0.0030109488043986482
     }
    ]
@@ -6152,336 +6122,336 @@
     "year": -3000,
     "T": -50,
     "modelMinusPolynomialArcsec": {
-     "Lp": 19.767558574676514,
-     "D": 39.54801857471466,
-     "M": -66.39192597940564,
-     "Mp": -155.8853879570961,
-     "F": 12.226943671703339
+     "Lp": 33.93408805131912,
+     "D": 53.71454805135727,
+     "M": -66.39192430302501,
+     "Mp": -141.63762778043747,
+     "F": 26.363901793956757
     },
-    "perigeeArcsec": 175.6529465317726,
-    "nodeArcsec": 7.540614902973175,
+    "perigeeArcsec": 175.5717158317566,
+    "nodeArcsec": 7.570186257362366,
     "polynomialTailArcsec": {
      "perigee": 6805.447902931582,
      "node": -1333.9353947678055
     },
     "shareOfTailCarried": {
-     "perigee": 1.0258106371596947,
-     "node": 0.9943470913714785
+     "perigee": 1.0257987010312908,
+     "node": 0.9943249228657883
     }
    },
    {
     "year": -2500,
     "T": -45,
     "modelMinusPolynomialArcsec": {
-     "Lp": 18.733084201812744,
-     "D": 35.601697862148285,
-     "M": -40.76204588636756,
-     "Mp": -162.35557347536087,
-     "F": 21.080687642097473
+     "Lp": 30.969978868961334,
+     "D": 47.838592529296875,
+     "M": -40.762044209986925,
+     "Mp": -150.0485524535179,
+     "F": 33.29785466194153
     },
-    "perigeeArcsec": 181.08865767717361,
-    "nodeArcsec": -2.347603440284729,
+    "perigeeArcsec": 181.01853132247925,
+    "nodeArcsec": -2.327875792980194,
     "polynomialTailArcsec": {
      "perigee": 4874.840425217569,
      "node": -945.3794240781306
     },
     "shareOfTailCarried": {
-     "perigee": 1.0371476072817485,
-     "node": 1.0024832394068381
+     "perigee": 1.0371332219175975,
+     "node": 1.0024623719680066
     }
    },
    {
     "year": -2000,
     "T": -40,
     "modelMinusPolynomialArcsec": {
-     "Lp": 17.611169815063477,
-     "D": 31.314320862293243,
-     "M": -33.7638096883893,
-     "Mp": -150.83874464035034,
-     "F": 25.028537213802338
+     "Lp": 27.830949425697327,
+     "D": 41.53410047292709,
+     "M": -33.763808850198984,
+     "Mp": -140.56047946214676,
+     "F": 35.2317675948143
     },
-    "perigeeArcsec": 168.44991445541382,
-    "nodeArcsec": -7.417367398738861,
+    "perigeeArcsec": 168.39142888784409,
+    "nodeArcsec": -7.400818169116974,
     "polynomialTailArcsec": {
      "perigee": 3363.1231502735022,
      "node": -644.9654486004276
     },
     "shareOfTailCarried": {
-     "perigee": 1.0500873464718992,
-     "node": 1.0115004104713432
+     "perigee": 1.0500699562173779,
+     "node": 1.0114747513764912
     }
    },
    {
     "year": -1500,
     "T": -35,
     "modelMinusPolynomialArcsec": {
-     "Lp": 16.030074656009674,
-     "D": 26.628032326698303,
-     "M": -15.429357904940844,
-     "Mp": -128.7830337882042,
-     "F": 25.268353521823883
+     "Lp": 24.189314246177673,
+     "D": 34.787265211343765,
+     "M": -15.429357066750526,
+     "Mp": -120.57993337512016,
+     "F": 33.413565158843994
     },
-    "perigeeArcsec": 144.81310844421387,
-    "nodeArcsec": -9.238278865814209,
+    "perigeeArcsec": 144.76924762129784,
+    "nodeArcsec": -9.22425091266632,
     "polynomialTailArcsec": {
      "perigee": 2212.410334677931,
      "node": -419.34477375224327
     },
     "shareOfTailCarried": {
-     "perigee": 1.0654549050754163,
-     "node": 1.022030270660467
+     "perigee": 1.0654350801712253,
+     "node": 1.0219968185846908
     }
    },
    {
     "year": -1000,
     "T": -30,
     "modelMinusPolynomialArcsec": {
-     "Lp": 13.83533701300621,
-     "D": 21.563686430454254,
+     "Lp": 20.0288325548172,
+     "D": 27.757181972265244,
      "M": -16.23888798058033,
-     "Mp": -101.93232446908951,
-     "F": 22.809351235628128
+     "Mp": -95.70597186684608,
+     "F": 28.993117064237595
     },
-    "perigeeArcsec": 115.76766148209572,
-    "nodeArcsec": -8.974014222621918,
+    "perigeeArcsec": 115.73480442166328,
+    "nodeArcsec": -8.964284509420395,
     "polynomialTailArcsec": {
      "perigee": 1367.6584110100455,
      "node": -256.0595519867648
     },
     "shareOfTailCarried": {
-     "perigee": 1.0846466197627511,
-     "node": 1.0350465903458497
+     "perigee": 1.08462259544486,
+     "node": 1.0350085924929047
     }
    },
    {
     "year": -584,
     "T": -25.84,
     "modelMinusPolynomialArcsec": {
-     "Lp": 11.592641472816467,
-     "D": 17.176491022109985,
-     "M": -5.3736519534140825,
-     "Mp": -78.92465740442276,
-     "F": 19.353747367858887
+     "Lp": 16.290530562400818,
+     "D": 21.874380111694336,
+     "M": -5.373651115223765,
+     "Mp": -74.20292347669601,
+     "F": 24.046466499567032
     },
-    "perigeeArcsec": 90.51729887723923,
-    "nodeArcsec": -7.761105895042419,
+    "perigeeArcsec": 90.49345403909683,
+    "nodeArcsec": -7.755935937166214,
     "polynomialTailArcsec": {
      "perigee": 860.3599563453797,
      "node": -159.36423597115896
     },
     "shareOfTailCarried": {
-     "perigee": 1.1052086376285304,
-     "node": 1.0487004242058864
+     "perigee": 1.1051809226727534,
+     "node": 1.0486679830634638
     }
    },
    {
     "year": -500,
     "T": -25,
     "modelMinusPolynomialArcsec": {
-     "Lp": 11.138134449720383,
-     "D": 16.30835384130478,
-     "M": -4.0001321118324995,
-     "Mp": -74.46363419294357,
-     "F": 18.612565845251083
+     "Lp": 15.553586930036545,
+     "D": 20.72380632162094,
+     "M": -4.000131273642182,
+     "Mp": -70.02685815095901,
+     "F": 23.0231836438179
     },
-    "perigeeArcsec": 85.60176864266396,
-    "nodeArcsec": -7.474431395530701,
+    "perigeeArcsec": 85.58044508099556,
+    "nodeArcsec": -7.469596713781357,
     "polynomialTailArcsec": {
      "perigee": 776.6659878496827,
      "node": -143.5427827928209
     },
     "shareOfTailCarried": {
-     "perigee": 1.1102169658280845,
-     "node": 1.0520711055624352
+     "perigee": 1.1101895105744723,
+     "node": 1.0520374244420385
     }
    },
    {
     "year": -135,
     "T": -21.35,
     "modelMinusPolynomialArcsec": {
-     "Lp": 8.930421620607376,
-     "D": 12.505236268043518,
-     "M": -5.84846455603838,
-     "Mp": -55.67856207489967,
-     "F": 14.921443909406662
+     "Lp": 12.202857434749603,
+     "D": 15.777672082185745,
+     "M": -5.848464136943221,
+     "Mp": -52.39110589027405,
+     "F": 18.190788477659225
     },
-    "perigeeArcsec": 64.60898369550705,
-    "nodeArcsec": -5.991022288799286,
+    "perigeeArcsec": 64.59396332502365,
+    "nodeArcsec": -5.987931042909622,
     "polynomialTailArcsec": {
      "perigee": 477.0049488950481,
      "node": -87.29400156522661
     },
     "shareOfTailCarried": {
-     "perigee": 1.1354471978648644,
-     "node": 1.068630400501491
+     "perigee": 1.1354157089452668,
+     "node": 1.0685949886079562
     }
    },
    {
     "year": 0,
     "T": -20,
     "modelMinusPolynomialArcsec": {
-     "Lp": 8.132752776145935,
-     "D": 11.163541674613953,
-     "M": -6.262583378702402,
-     "Mp": -49.29603114724159,
-     "F": 13.573412597179413
+     "Lp": 11.02064698934555,
+     "D": 14.05142918229103,
+     "M": -6.2625829596072435,
+     "Mp": -46.39534279704094,
+     "F": 16.4589062333107
     },
-    "perigeeArcsec": 57.42878392338753,
-    "nodeArcsec": -5.440659821033478,
+    "perigeeArcsec": 57.41598978638649,
+    "nodeArcsec": -5.438259243965149,
     "polynomialTailArcsec": {
      "perigee": 390.0738497773208,
      "node": -71.11831269488124
     },
     "shareOfTailCarried": {
-     "perigee": 1.147225413741966,
-     "node": 1.07650153124942
+     "perigee": 1.1471926144732933,
+     "node": 1.0764677765528115
     }
    },
    {
     "year": 500,
     "T": -15,
     "modelMinusPolynomialArcsec": {
-     "Lp": 5.142183601856232,
-     "D": 6.49445615708828,
-     "M": -0.2412265632301569,
-     "Mp": -28.34247015416622,
-     "F": 8.504962921142578
+     "Lp": 6.794638931751251,
+     "D": 8.1469114869833,
+     "M": -0.24122614413499832,
+     "Mp": -26.682092249393463,
+     "F": 10.158051922917366
     },
-    "perigeeArcsec": 33.48465375602245,
-    "nodeArcsec": -3.3627793192863464,
+    "perigeeArcsec": 33.476731181144714,
+    "nodeArcsec": -3.363412991166115,
     "polynomialTailArcsec": {
      "perigee": 161.36495737408293,
      "node": -29.00083525305674
     },
     "shareOfTailCarried": {
-     "perigee": 1.207508831538913,
-     "node": 1.1159545678579
+     "perigee": 1.20745973429372,
+     "node": 1.1159764179830511
     }
    },
    {
     "year": 1000,
     "T": -10,
     "modelMinusPolynomialArcsec": {
-     "Lp": 2.544095367193222,
-     "D": 2.700568735599518,
+     "Lp": 3.2900478690862656,
+     "D": 3.44652459025383,
      "M": -2.459955937229097,
-     "Mp": -12.76710033416748,
-     "F": 4.135245457291603
+     "Mp": -12.019893899559975,
+     "F": 4.884849116206169
     },
-    "perigeeArcsec": 15.311195701360703,
-    "nodeArcsec": -1.591150090098381,
+    "perigeeArcsec": 15.30994176864624,
+    "nodeArcsec": -1.5948012471199036,
     "polynomialTailArcsec": {
      "perigee": 46.864447221735915,
      "node": -8.295891063099393
     },
     "shareOfTailCarried": {
-     "perigee": 1.3267123930624174,
-     "node": 1.1917997811200667
+     "perigee": 1.3266856364742403,
+     "node": 1.1922398974371389
     }
    },
    {
     "year": 1500,
     "T": -5,
     "modelMinusPolynomialArcsec": {
-     "Lp": 0.6988177075982094,
-     "D": 0.17388928681612015,
+     "Lp": 0.8859051391482353,
+     "D": 0.3609767183661461,
      "M": 1.4641992514953017,
-     "Mp": -3.212565556168556,
-     "F": 1.1151636019349098
+     "Mp": -3.0260615050792694,
+     "F": 1.3058887794613838
     },
-    "perigeeArcsec": 3.9113832637667656,
-    "nodeArcsec": -0.41634589433670044,
+    "perigeeArcsec": 3.9119666442275047,
+    "nodeArcsec": -0.4199836403131485,
     "polynomialTailArcsec": {
      "perigee": 5.7396319026901645,
      "node": -0.9998677564023765
     },
     "shareOfTailCarried": {
-     "perigee": 1.6814693572829125,
-     "node": 1.416400960697797
+     "perigee": 1.6815709980275855,
+     "node": 1.4200391878064869
     }
    },
    {
     "year": 2500,
     "T": 5,
     "modelMinusPolynomialArcsec": {
-     "Lp": 0.6729377433657646,
-     "D": 0.2273406833410263,
+     "Lp": 0.8980656042695045,
+     "D": 0.45246854424476624,
      "M": 1.678789488505572,
-     "Mp": -3.329038806259632,
-     "F": 1.2300677597522736
+     "Mp": -3.097892738878727,
+     "F": 1.450956054031849
     },
-    "perigeeArcsec": 4.001976549625397,
-    "nodeArcsec": -0.5571300163865089,
+    "perigeeArcsec": 3.9959583431482315,
+    "nodeArcsec": -0.5528904497623444,
     "polynomialTailArcsec": {
      "perigee": -5.502783902636517,
      "node": 0.925630503432281
     },
     "shareOfTailCarried": {
-     "perigee": 0.2727360149999797,
-     "node": 0.3981075447269241
+     "perigee": 0.2738296807850893,
+     "node": 0.40268773802051594
     }
    },
    {
     "year": 3000,
     "T": 10,
     "modelMinusPolynomialArcsec": {
-     "Lp": 2.976185828447342,
-     "D": 2.984071522951126,
+     "Lp": 4.1307661682367325,
+     "D": 4.138651862740517,
      "M": 6.349418428726494,
-     "Mp": -13.694772496819496,
-     "F": 4.900721088051796
+     "Mp": -12.523337826132774,
+     "F": 6.044408306479454
     },
-    "perigeeArcsec": 16.670958325266838,
-    "nodeArcsec": -1.924535259604454,
+    "perigeeArcsec": 16.654103994369507,
+    "nodeArcsec": -1.9136421382427216,
     "polynomialTailArcsec": {
      "perigee": -43.074879220877534,
      "node": 7.108095015577867
     },
     "shareOfTailCarried": {
-     "perigee": 0.6129772473700459,
-     "node": 0.7292473925310923
+     "perigee": 0.6133685271879394,
+     "node": 0.7307798877126929
     }
    },
    {
     "year": 4000,
     "T": 20,
     "modelMinusPolynomialArcsec": {
-     "Lp": 12.682925909757614,
-     "D": 14.878327399492264,
-     "M": 9.000990958884358,
-     "Mp": -56.48706033825874,
-     "F": 21.400360018014908
+     "Lp": 17.095857113599777,
+     "D": 19.291258603334427,
+     "M": 9.0009905397892,
+     "Mp": -52.02234908938408,
+     "F": 25.78308954834938
     },
-    "perigeeArcsec": 69.16998624801636,
-    "nodeArcsec": -8.717434108257294,
+    "perigeeArcsec": 69.11820620298386,
+    "nodeArcsec": -8.687232434749603,
     "polynomialTailArcsec": {
      "perigee": -329.4407617635868,
      "node": 52.11357593453683
     },
     "shareOfTailCarried": {
-     "perigee": 0.790038166868816,
-     "node": 0.8327223961908157
+     "perigee": 0.790195342455575,
+     "node": 0.8333019318102026
     }
    },
    {
     "year": 5000,
     "T": 30,
     "modelMinusPolynomialArcsec": {
-     "Lp": 28.24607491493225,
-     "D": 35.04961207509041,
-     "M": 5.3014070726931095,
-     "Mp": -134.2887505888939,
-     "F": 51.715799421072006
+     "Lp": 37.167779356241226,
+     "D": 43.97131651639938,
+     "M": 5.301406234502792,
+     "Mp": -125.27257204055786,
+     "F": 60.58385968208313
     },
-    "perigeeArcsec": 162.53482550382614,
-    "nodeArcsec": -23.469724506139755,
+    "perigeeArcsec": 162.4403513967991,
+    "nodeArcsec": -23.416080325841904,
     "polynomialTailArcsec": {
      "perigee": -1060.7034029405172,
      "node": 159.84807213752123
     },
     "shareOfTailCarried": {
-     "perigee": 0.846766942527721,
-     "node": 0.8531748040980552
+     "perigee": 0.8468560099397471,
+     "node": 0.8535103988886618
     }
    }
   ],
@@ -6506,97 +6476,97 @@
  "decision": {
   "seriesAnalysed": 33,
   "linesAboveRedNoiseFloor": 38,
-  "linesInLongPeriodFamilies": 17,
+  "linesInLongPeriodFamilies": 15,
   "linesNamedByAnArgumentOrTone": 23,
   "linesAboveFloorUnnamed": [
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 1.2032738745857041,
-    "amplitude": 2.2785137788854093,
+    "periodYears": 1.203273874721987,
+    "amplitude": 2.2785765686079804,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 1.3821681311681082,
-    "amplitude": 1.6458493645759884,
+    "periodYears": 1.3821681313246597,
+    "amplitude": 1.6448002726608575,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 1.803012219073219,
-    "amplitude": 1.5870072149417953,
+    "periodYears": 1.8030122192774583,
+    "amplitude": 1.5881340334606426,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 3.613517983690794,
-    "amplitude": 1.4340020323661915,
+    "periodYears": 3.613517984100303,
+    "amplitude": 1.4337800722300968,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 3.621370612413051,
-    "amplitude": 1.2821215281760776,
+    "periodYears": 3.6213706128234513,
+    "amplitude": 1.285119191158353,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 1.0592863927184826,
-    "amplitude": 1.1469352462933042,
+    "periodYears": 1.0592863928384535,
+    "amplitude": 1.147991319914348,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 2.2368242194342254,
-    "amplitude": 0.843125473358615,
+    "periodYears": 2.236824219687633,
+    "amplitude": 0.8430093228555906,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition",
-    "periodYears": 3.610908003204198,
-    "amplitude": 0.8274252341885087,
+    "periodYears": 3.610908003613411,
+    "amplitude": 0.827373114076699,
     "stands": false
    },
    {
     "series": "lunar-canon-TD-opposition-node-term-removed",
-    "periodYears": 1.1274290196617047,
-    "amplitude": 4.147915786224262,
+    "periodYears": 1.1274290197893952,
+    "amplitude": 4.147328474498756,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition-node-term-removed",
-    "periodYears": 1.1270477665411518,
-    "amplitude": 0.9125495046092789,
+    "periodYears": 1.127047766668799,
+    "amplitude": 0.912401507013008,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition-node-term-removed",
-    "periodYears": 1.1278105308070419,
-    "amplitude": 0.8283717352938696,
+    "periodYears": 1.1278105309347755,
+    "amplitude": 0.8275583482304041,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition-node-term-removed",
-    "periodYears": 1.0592863927184826,
-    "amplitude": 0.599943955279221,
+    "periodYears": 1.0592863928384535,
+    "amplitude": 0.6009878453500704,
     "stands": true
    },
    {
     "series": "lunar-canon-TD-opposition-node-term-removed",
-    "periodYears": 1.1267937410119826,
-    "amplitude": 0.5389040584586603,
+    "periodYears": 1.1267937411396012,
+    "amplitude": 0.5387020324999005,
     "stands": false
    },
    {
     "series": "lunar-canon-TD-opposition-node-term-removed",
-    "periodYears": 1.1280650150470841,
-    "amplitude": 0.5131532029052749,
+    "periodYears": 1.1280650151748466,
+    "amplitude": 0.5130365389556883,
     "stands": false
    },
    {
     "series": "lunar-canon-TD-opposition-node-term-removed",
-    "periodYears": 1.4979182413288714,
-    "amplitude": 0.4604468775739898,
+    "periodYears": 1.4979182414985381,
+    "amplitude": 0.4605285673840045,
     "stands": true
    }
   ],
@@ -6606,8 +6576,8 @@
     "series": "lunar-canon-TD",
     "periodYears": 1.127404326494982,
     "name": "the full-moon cycle (the anomaly at full moon)",
-    "amplitudeMin": 0.08272821058660539,
-    "amplitudeUnderTheDefinitionTermMin": 4.70798391096318,
+    "amplitudeMin": 0.08325790638401116,
+    "amplitudeUnderTheDefinitionTermMin": 4.707778405378965,
     "amplitudeBeforeTheCompletionMin": 1.69,
     "modelMinusPolynomialMpArcsecBefore": {
      "0": 325,
@@ -6620,41 +6590,41 @@
     },
     "physics": "the cos M′ term of the shipped instant's residual (the span mean of a term growing into the past: −0.5 / −2.0 / −5.7 min per millennium before 1000 in probes.lunarThirdInstrument; the sin M′ part of the opposition instant's 5-min pair was the definition offset's own form and left with the instant) — the model's perigee and node ride the deep eccentricity channel (the physical exponents s_ϖ, s_Ω on the model's own e(t)), Meeus-exact in T² by construction; their T³ is the channel's own ë, about a seventh of the secular-theory ë that ELP's polynomials embody — L′ carries that convention through lpSecularCompletion, ϖ and Ω do not (doc 66's \"predicted-ë-vs-secular-ë\" drift, here measured): the model's M′ runs ahead of the polynomial's by the complement, 0 in the fit window, 0.2° at −500, 0.54° at −1500, 1.66° at −3000",
     "modelMinusPolynomialMpArcsec": {
-     "0": -49.29603114724159,
-     "500": -28.34247015416622,
-     "1000": -12.76710033416748,
-     "1500": -3.212565556168556,
-     "2500": -3.329038806259632,
-     "3000": -13.694772496819496,
-     "4000": -56.48706033825874,
-     "5000": -134.2887505888939,
-     "-3000": -155.8853879570961,
-     "-2500": -162.35557347536087,
-     "-2000": -150.83874464035034,
-     "-1500": -128.7830337882042,
-     "-1000": -101.93232446908951,
-     "-584": -78.92465740442276,
-     "-500": -74.46363419294357,
-     "-135": -55.67856207489967
+     "0": -46.39534279704094,
+     "500": -26.682092249393463,
+     "1000": -12.019893899559975,
+     "1500": -3.0260615050792694,
+     "2500": -3.097892738878727,
+     "3000": -12.523337826132774,
+     "4000": -52.02234908938408,
+     "5000": -125.27257204055786,
+     "-3000": -141.63762778043747,
+     "-2500": -150.0485524535179,
+     "-2000": -140.56047946214676,
+     "-1500": -120.57993337512016,
+     "-1000": -95.70597186684608,
+     "-584": -74.20292347669601,
+     "-500": -70.02685815095901,
+     "-135": -52.39110589027405
     },
     "closedBy": "apsidalNodalSecularCompletion (moon/arguments.cjs): L′'s secular-ë carrier scaled to ϖ and Ω — the model's M′ within 0.04° of the polynomial over ±3,000 yr",
     "modelMinusPolynomialMpArcsecAfter": {
-     "0": -49.29603114724159,
-     "500": -28.34247015416622,
-     "1000": -12.76710033416748,
-     "1500": -3.212565556168556,
-     "2500": -3.329038806259632,
-     "3000": -13.694772496819496,
-     "4000": -56.48706033825874,
-     "5000": -134.2887505888939,
-     "-3000": -155.8853879570961,
-     "-2500": -162.35557347536087,
-     "-2000": -150.83874464035034,
-     "-1500": -128.7830337882042,
-     "-1000": -101.93232446908951,
-     "-584": -78.92465740442276,
-     "-500": -74.46363419294357,
-     "-135": -55.67856207489967
+     "0": -46.39534279704094,
+     "500": -26.682092249393463,
+     "1000": -12.019893899559975,
+     "1500": -3.0260615050792694,
+     "2500": -3.097892738878727,
+     "3000": -12.523337826132774,
+     "4000": -52.02234908938408,
+     "5000": -125.27257204055786,
+     "-3000": -141.63762778043747,
+     "-2500": -150.0485524535179,
+     "-2000": -140.56047946214676,
+     "-1500": -120.57993337512016,
+     "-1000": -95.70597186684608,
+     "-584": -74.20292347669601,
+     "-500": -70.02685815095901,
+     "-135": -52.39110589027405
     }
    }
   ],
@@ -6663,13 +6633,13 @@
  },
  "inputs": {
   "generator": "node tools/explore/residual-spectra/write-sweep.mjs --write",
-  "runtime_sec": 3008,
+  "runtime_sec": 2970,
   "files": {
    "data/deltaT-4flag-fit.json": "sha256-content:a5564c414aae6ef9b5fe34a230f8f869846ce578328605151bc29417b37e51f8",
    "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
    "data/la2004-earth-51myr-back.asc": "sha256:3f13b9f8e69085baf40bc67a2669e6f6af4148fef9218ed2158772aa91e35f8c",
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
-   "data/lunar-cumulative-checkpoints.json": "sha256-content:8cdb8fa2b943eff8f078416af55ebbd7d0e9025e8684b54e8646eff26883b32f",
+   "data/lunar-cumulative-checkpoints.json": "sha256-content:c27ef8219cb82e91734ebefa68339a2cadb3782208922525a3b04a6b7de1d633",
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
    "data/paleo-validation-anchors.json": "sha256-content:19d9b1578a38f764f40063f49e82b382ce6cc992b7c6226fa14917bac6287f32",
    "data/rspa20160404supp2/Table-S01.txt": "sha256:9dbb9523275f9ecd3ffd644a5ec9f276d0ae9209294eb00d54968b47dac3e028",
@@ -6681,7 +6651,7 @@
    "data/rspa20160404supp2/Table-S07.txt": "sha256:113eb913705bc106797ec63bf150d9f0276505d47ca22948e64257b72b9dfd44",
    "data/rspa20160404supp2/Table-S08.txt": "sha256:01c14ec2e51a770c70a635658de6da3e73ebbf5d991747b292869d99174e233f",
    "data/rspa20160404supp2/Table-S09.txt": "sha256:87911eb88e5700535003ffa2c2c365a44fffc03913a06384cc9bcd221cb96471",
-   "data/spin-axis-checkpoints.json": "sha256-content:26686f36d40fd7577e4cd74eaabe67a41baf94c26f4b5a0004fa1ba2f5e74179",
+   "data/spin-axis-checkpoints.json": "sha256-content:69964528a24ad780f564df0bd515a0d26c4802483c691d0ea95933e2390c5d96",
    "packages/physics/src/eclipse/finders.cjs": "sha256-tokens:f97dde39b69216ac079ce17cbb6b04ec4fe03a085d2d87083c13d20936617e28",
    "packages/physics/src/eclipse/formula.cjs": "sha256-tokens:43674baf55b3dc0bef89d6999edab1ab996d8dfcd9b7c9d37e6a17733befc078",
    "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
@@ -6693,7 +6663,7 @@
    "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
    "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
    "packages/physics/src/model/lunar-theory.js": "sha256-tokens:f2a42cba07f16b781c008c0ba6c2e7086fe57a132e326105158e3412b04ffa28",
-   "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+   "packages/physics/src/model/moon-epoch.js": "sha256-tokens:c8067612f8d79f21251313d23c5493ec14b807ab93a1e93ebfce72a089418a33",
    "packages/physics/src/model/one-source-movement.js": "sha256-tokens:c32bedaceb5796907c0db0ad88b058909a1db2045049ae79cfaf267e3b3b9f3e",
    "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:7e928fa821b176fe889fcb3aad108bd32167bbba7793ad61ea7fad7e377cd499",
    "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",

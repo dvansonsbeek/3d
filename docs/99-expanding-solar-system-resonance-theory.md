@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -264,7 +264,7 @@ At Earth-Moon genesis (4.43 Gyr, the cited history's end): T_Earth was ~26,000 s
 The two drivers act independently in physics — tidal coupling cares about Earth-Moon angular momentum; mass loss cares about Sun→planet gravitational binding. They meet in the day count per year, `days/yr = tropical_year_s(t) / LOD(t)`:
 
 - Earth's *rotation* slows (Driver 1) → LOD grows, fewer days per year
-- Earth's *orbit period* shrinks toward the past (Driver 2) → a shorter year in seconds; the tropical year also carries the precession of date (rate form, 1/T_trop = 1/T_sid + ψ̇(t)/1,296,000″ per Julian year — equivalently 1/T_sid + 1/T_p(t)). The relation holds at every epoch and is large where the clock is short: at the end of the cited history T_p is <!--v:axialPrecAtHadeanYr-->2021.23<!--/v--> yr, so the tropical year is <!--v:tropicalYearAtHadeanSiDays-->364.8<!--/v--> SI days against a sidereal year of <!--v:siderealYearAtHadeanSiDays-->364.96<!--/v--> — <!--v:tropicalYearAtHadeanSolarDays-->1,541<!--/v--> solar days of <!--v:lodAtHadeanHr-->5.68<!--/v--> h, a ratio of <!--v:tropicalYearAtHadeanOverJ2000-->0.9987<!--/v--> to today's (doc 11 works it; the clock there is the law's edge value, §Interpretation 2 below). The relation is Hipparchus's — the tropical year as the sidereal year less the equinox's return is how precession was found — and the deep-time coupling of the day, the Moon's distance and the precession constant is Berger, Loutre & Dehant 1989's and Lambeck 1980's (Berger, Loutre & Laskar 1992 for the frequencies over Earth's history); what the model adds is holding every such relation on ONE axis at once — one cited history, one engine year, one clock every period reads, no fitted line — and gating the result end to end
+- Earth's *orbit period* shrinks toward the past (Driver 2) → a shorter year in seconds; the tropical year also carries the precession of date (rate form, 1/T_trop = 1/T_sid + ψ̇(t)/1,296,000″ per Julian year — equivalently 1/T_sid + 1/T_p(t)). The relation holds at every epoch and is large where the clock is short: at the end of the cited history T_p is <!--v:axialPrecAtHadeanYr-->2021.72<!--/v--> yr, so the tropical year is <!--v:tropicalYearAtHadeanSiDays-->364.8<!--/v--> SI days against a sidereal year of <!--v:siderealYearAtHadeanSiDays-->364.96<!--/v--> — <!--v:tropicalYearAtHadeanSolarDays-->1,541<!--/v--> solar days of <!--v:lodAtHadeanHr-->5.68<!--/v--> h, a ratio of <!--v:tropicalYearAtHadeanOverJ2000-->0.9987<!--/v--> to today's (doc 11 works it; the clock there is the law's edge value, §Interpretation 2 below). The relation is Hipparchus's — the tropical year as the sidereal year less the equinox's return is how precession was found — and the deep-time coupling of the day, the Moon's distance and the precession constant is Berger, Loutre & Dehant 1989's and Lambeck 1980's (Berger, Loutre & Laskar 1992 for the frequencies over Earth's history); what the model adds is holding every such relation on ONE axis at once — one cited history, one engine year, one clock every period reads, no fitted line — and gating the result end to end
 
 Driver 1 dominates the count by ~10× in fractional terms at the Devonian.
 
@@ -879,7 +879,7 @@ Wu, Malinverno, et al. 2024 ("A 650-Myr history of Earth's axial precession freq
 | 300 | LOD 22.5–23.0 hr, Moon 58.3–58.9 R⊕ | <!--v:anchorWuLod300Pred-->22.46<!--/v--> hr, <!--v:anchorWuMoon300Pred-->58.63<!--/v--> R⊕ | within range ✓ |
 | 400 | LOD 21.5–22.0 hr, Moon 57.4–58.0 R⊕ | <!--v:anchorWuLod400Pred-->21.77<!--/v--> hr, <!--v:anchorWuMoon400Pred-->57.81<!--/v--> R⊕ | within range ✓ |
 | 500 | LOD 20.9–21.5 hr, Moon 57.1–57.9 R⊕ | <!--v:anchorWuLod500Pred-->21.61<!--/v--> hr, <!--v:anchorWuMoon500Pred-->57.60<!--/v--> R⊕ | within range ✓ |
-| **650** | **LOD 20.94 hr, Moon 56.73 R⊕** | **<!--v:anchorWuLod650Pred-->20.40<!--/v--> hr, <!--v:anchorWuMoon650Pred-->56.00<!--/v--> R⊕** | **LOD <!--v:anchorWuLod650DeltaPct-->−2.59<!--/v--> % (documented band), Moon within 1.3 %** |
+| **650** | **LOD 20.94 hr, Moon 56.73 R⊕** | **<!--v:anchorWuLod650Pred-->20.40<!--/v--> hr, <!--v:anchorWuMoon650Pred-->56.01<!--/v--> R⊕** | **LOD <!--v:anchorWuLod650DeltaPct-->−2.59<!--/v--> % (documented band), Moon within 1.3 %** |
 
 **The 650 Ma endpoint agrees to ~1–3 % between two completely independent methods** — Wu's Bayesian inversion of 34 cyclostratigraphic records vs the vertical angular-momentum law on Farhat 2022's ocean-model history (nothing fitted to Wu). The LOD gap at 650 Ma is the cited history reading a lower pre-Snowball dissipation than Wu's inversion, the same disagreement the Williams 620 Ma row shows; it is a band, not an adjustment.
 
@@ -909,7 +909,7 @@ A spin-only scaling of the precession period (T_p ∝ 1/ω, the day length alone
 
 2. **Physical axial precession** = solar torque term + lunar torque term. Standard celestial-mechanics formula:
    `ψ̇ = -(3/ω) × [n_S² + n_M² × (factor)] × (J₂/2) × cos(ε)`
-   The solar term scales as ω (linear in spin rate). The lunar term scales as ω × a_moon⁻³ (because n_M² ∝ a_moon⁻³ by Kepler). When the Moon was <!--v:anchorWuMoon650Pred-->56.00<!--/v--> R⊕ (the model's 650 Ma value; Wu's anchor reads 56.73), the lunar contribution was (60.27/56.31)³ = **1.23× stronger** — pushing physical precession faster than spin-rate scaling alone predicts.
+   The solar term scales as ω (linear in spin rate). The lunar term scales as ω × a_moon⁻³ (because n_M² ∝ a_moon⁻³ by Kepler). When the Moon was <!--v:anchorWuMoon650Pred-->56.01<!--/v--> R⊕ (the model's 650 Ma value; Wu's anchor reads 56.73), the lunar contribution was (60.27/56.31)³ = **1.23× stronger** — pushing physical precession faster than spin-rate scaling alone predicts.
 
 Quantitative reconciliation at 650 Ma using the physical formula:
 
@@ -1142,7 +1142,7 @@ The shipped chain, written by the engine on the cited history — LOD by the ver
 <!-- generated:doc99-genesis-table -->
 | Age (Gyr) | LOD (hr) | Moon distance (km) | T_p (yr) — the composed precession period | obliquity beat (kyr) |
 |---:|---:|---:|---:|---:|
-| **4.429 (genesis — the cited history's end, Farhat 2022's lunar age)** | 5.68 | 39,509 | 2,021 | — (ψ̇ ≫ \|s₃\|: the beat ≈ T_p) |
+| **4.429 (genesis — the cited history's end, Farhat 2022's lunar age)** | 5.68 | 39,509 | 2,022 | — (ψ̇ ≫ \|s₃\|: the beat ≈ T_p) |
 | 4.20 | 10.64 | 209,977 | 2,483 | — (ψ̇ ≫ \|s₃\|: the beat ≈ T_p) |
 | 3.20 | 15.22 | 298,256 | 8,961 | — (ψ̇ ≫ \|s₃\|: the beat ≈ T_p) |
 | 2.46 | 16.95 | 321,186 | 11,976 | 14.47 |
@@ -1154,7 +1154,7 @@ The shipped chain, written by the engine on the cited history — LOD by the ver
 
 Near genesis the Moon's torque dominates by orders of magnitude ((a₀/a_M)³ ≈ 921 at the input's end, 4.429 Ga), so the precession period collapses to years — a statement of the composition law at the edge of the input's domain, not a calibrated prediction (the distance there is Farhat et al. 2022's solution, read as the ratio a(t)/a(0) on the J2000 distance; the model refuses beyond 4,429 Ma).
 
-The first solar eclipse of the cited history (the registry's `genesisFirstSolarEclipse*` keys: the eclipse tier's finder on the seated model, walking the months of date from the navigable past edge): JD (UT) −2451034625643.08887, 0.43 solar days of date after the edge (4428.9850 Ma), total, γ 0.5194, umbra 1,551 km and penumbra 1,925 km on the fundamental plane, the Moon at 40,733 km, the synodic month of date 0.9068 d — reproducible, not converged (the clock, the lunar node and perigee and the lunar latitude of date — the mean plane's tilt and the derived free inclination — carry the Laplace-plane regime, plan 31 A and A2). The simulator's Solar Eclipses folder lands on it ("Genesis").
+The first solar eclipse of the cited history (the registry's `genesisFirstSolarEclipse*` keys: the eclipse tier's finder on the seated model, walking the months of date from the navigable past edge): JD (UT) −2451034645790.17383, 41.58 solar days of date after the edge (4428.9850 Ma), partial, γ 1.2457, umbra 1,548 km and penumbra 1,928 km on the fundamental plane, the Moon at 41,533 km, the synodic month of date 0.9066 d — reproducible, not converged (the clock, the lunar node and perigee and the lunar latitude of date — the mean plane's tilt and the derived free inclination — carry the Laplace-plane regime, plan 31 A and A2). The simulator's Solar Eclipses folder lands on it ("Genesis").
 <!-- /generated:doc99-genesis-table -->
 
 **The eclipse formula of date** (plan 33; [doc 11](11-length-day-year-formulas.md)'s section): the finders' condition — a syzygy of the model's own Moon and Sun, the least distance from the shadow axis, Danjon's shadow at the Moon's distance — written in closed form on the arguments of date (the mean syzygy from the cumulative counts, the series' periodic corrections with their amplitudes of date, greatest eclipse at t* = t₀ − β·β̇/(λ̇² + β̇²), the civil instant through the one ΔT bridge): Meeus Ch. 54 generalised to every epoch, agreeing with the finders event for event over the canon's span (the instants to 0.3 s, the finders' own bisection grain). Its corollary is the recurrence of date — the smallest month counts after which the node, the anomaly or the season nearly repeats: today the tritos, the Saros, the inex and the Metonic cycle; 82 months against 88.5 node returns and 53 months = 4 years at 400 Ma; at the genesis the node locks near 1:1 with the 22-h month and the eclipse year is the year. **Standing by regime:** inside the NASA Five Millennium Canon's span (−1999…+3000) the formula names dates to minutes against the record (`certified`); beyond a few hundred thousand years the Moon's phase in its orbit is reproducible, not certifiable ([doc 111 §1.36](111-measured-traps-and-gate-origins.md)), so the formula's prediction there is STATISTICAL — eclipses per year by class, the seasons per year, the limits in the node distance on the mean elements of date (2.3 lunar and 2.3 solar per year today; at the genesis nearly every syzygy in season, the Moon at 6 R⊕ inside a 9°-wide umbra), flagged approximate inside the Laplace-plane regime. At the genesis edge the clock's own grain bounds every instant — a UT Julian Day of 2.5e12 has a 47-s ulp and the bridge's residual ~1e-3 d of jitter: ~3 min of syzygy, ~1 h of greatest eclipse ([doc 111 §1.46](111-measured-traps-and-gate-origins.md)) — the finders and the genesis eclipse above included. Run over the full canon span the formula reproduces the finder's recall exactly (99.93 %, tight 99.48 %) and matches it on all 12,079 events, the type agreement 100 %, the instants within a second; the API serves it on `/v1/moon` (`eclipseFormula`: the next lunar and solar eclipse, the recurrences, the statistics, the regime) and the MCP tool `essrt_moon`.
@@ -1257,7 +1257,7 @@ Two layers: a CITED distance history and exact conservation on it (plan 12 optio
 | 550 (Cambrian) | 75,800.1 | 21.056 | 362,576 | 19,808 | 27.75 |
 | 1,000 (Mesoproterozoic) | 70,033.7 | 19.454 | 348,253 | 16,671 | 21.95 |
 | 2,500 (Archean) | 60,771.6 | 16.881 | 320,391 | 11,858 | 14.30 |
-| 4,429 (Earth-Moon genesis — the cited history's end) | 20,451.3 | 5.681 | 39,509 | 2,021 | — |
+| 4,429 (Earth-Moon genesis — the cited history's end) | 20,451.3 | 5.681 | 39,509 | 2,022 | — |
 | **−200 (+200 Ma future)** | 90,767.4 | 25.213 | 392,039 | 28,285 | 47.90 |
 | **−1,000 (+1 Gyr future)** | 113,466.2 | 31.518 | 422,599 | 41,565 | 104.61 |
 | **−4,500 (+4.5 Gyr future)** | — | — | — | — | beyond tidal lock (LLR rate held forward) |

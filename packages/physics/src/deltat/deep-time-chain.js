@@ -496,8 +496,8 @@ export function createDeepTimeChain(deps) {
       sPerigee: moonEccSensitivities.perigeePhysical, sNode: moonEccSensitivities.nodePhysical,
     },
     fns: {
-      // no day enters this chain: the solar Δa is a·μ·T_M/Y in one unit (the former day-mixed form rode the
-      // day-length law's SEED to cut the regime cycle — plan 71 B; the cycle is gone with the day)
+      // no day enters this chain: the solar Δa is a·μ·T_M/Y in one unit (a ratio of two periods), so the
+      // day-length law's SEED — plan 71 B's cut of the regime cycle — has nothing to feed here
       meanSiderealYearSecondsAtAge,
       precessionPeriodYearsAtAge: meanLunisolarPrecessionPeriodYearsAtAge,
       modulation: eCompModulation,

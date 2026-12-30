@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -319,6 +319,26 @@ the embed, the model's slices) through `buildInputsBlock`, its command
 `npm run record:zodiac` builds the bundle it drives, and the star-catalogue
 gate reads the table's entry through the stamp's ONE parser; the cascade
 plans the record after the banks (43 governed nodes).
+
+The same class one import deeper (2026-12-30): the lunar cumulative bank's
+five chains are keyed on the month chain's periods of date
+(`model/lunar-theory.js` names them from `moonChain.*SecondsAtAge`), and the
+bank declared `deltat/deep-time-chain.js`, which imports the month chain,
+but not `moon/month-chain.cjs` itself — nor did the derived-Moon lab, whose
+Laplace re-solve runs on the chain's solar forms. `modelSourceFiles()` is
+the composer and the `model/` slices only; a `.cjs` module under
+`packages/physics/src` is declared where a record's author named it. So a
+month-chain edit alone (the solar shift's fix, §1.69) would have left the
+2.9-h bank stale with the freshness gate green. The rule: a declaration
+names the MODULE a tier runs on, never only the chain that imports it; both
+generators declare the month chain now. The cascade that followed caught the
+class a third time: `gmst-of-date.js` SEATS its model on the three banks and
+declared none, so the planner ran it in round 1 before the banks and it wrote
+its deep rate rows on an inconsistent state (a seat is bit-identical to the
+walk only when the bank was walked on the same code; 3e-5° at 400 Ma) — its
+own gate failed in the chain, and it declares the banks now. The class stays
+open — a declaration built from the import closure (and the seat list) would
+close it for every record.
 
 The same class through a SHIM (plan 72, 2026-12-22): the orbital-history
 exporter `tools/explore/t7-export-orbital-histories.mjs` (the Pleistocene
@@ -3554,6 +3574,21 @@ star (Spica at 77 pc and Betelgeuse at 170 pc could go much sooner).
 
 **The rule.** A rule written before a run is applied as written when the run fails it — the failure is the result, not a reason to widen the tolerance or to prefer the integrator that agrees with the prediction. Diagnose by isolating layers from the outside in (the forces alone, the reading alone, then the integration), and record what each layer excludes. And measure the instrument's RESOLUTION on the quantity before writing its tolerance: the twin's window-to-window wander was that resolution, available from the engine's own dumps before the REBOUND run, and it was forty times larger for the system the rule was about than for the one the tolerance had been calibrated on. Then compare like with like: a cross-integrator rule reads both integrators' output through ONE extractor — the record's own instrument, never a re-implementation — and an implementation check compares the same quantity on the same instrument; a reading method is a layer of its own, isolated before the integrator is blamed.
 
+**The same rule at the genesis edge (2026-12-30, the Δa cascade).** The browser tier's "genesis eclipse
+browser/registry" row asked one finder in two runtimes for the FIRST solar eclipse after the navigable edge and
+pinned the instant to 150 s and γ to 5e-4. It had passed because the first candidate was robust (γ 0.52); after the
+month chain's change (§1.69) the first candidate sat near the type rule's partial limit and the two finders split by
+one conjunction — Chromium's 37.74 d after the edge, Node's 41.58. Measured at the SAME instant on the two Moons
+before any twin defect was hunted: β 11.36° (Chromium) against 11.72° (Node), the partial limit 11.39° between
+them; the distance 2.6 km apart, γ 0.005. The resolution is the double's: the lunar arguments at 4.4 Ga are cycle
+COUNTS near 2e12 whose ULP is 0.16° of phase, so a last-bit difference in a within-segment sum (Math.pow, sin, cos
+differ between the two V8s on 5–15 % of arguments) moves any argument by a few tenths of a degree — the grain the
+row's tolerance has to be written in, and "the same first event" is not a quantity that grain can judge. The row
+now compares the two Moons at the browser's instant when the finders split: a conjunction of Node's Moon within 2°,
+the latitudes within 0.5°, Node's margin to the limit inside 0.5° (the candidate marginal in both), the umbra
+within 1 km; the strict pins stay where the finders agree. The registry's genesis keys stay Node's and say
+"reproducible, not converged"; the simulator's genesis button shows its own runtime's event.
+
 ### 1.57 A resolution rule is set on the axis it is read on — a difference of two lines inherits their resolution scaled by the line-to-beat ratio, and a polynomial through p + 1 points is an interpolation, not a fit
 
 **The case (plan 45, 2026-11-30).** The 405-kyr mass exponent's departure from first order rests on an order argument (first order in the planetary masses ∝ M¹ under solar mass loss, second order ∝ M⁰, the added rates ∝ M⁴) that the ramp protocol measures as one response coefficient and never tests. Plan 45 built the second experiment: every planetary GM × ε at fixed GM☉, ε ∈ {0.5, 0.75, 1, 1.25}, one 4 Myr/ε window per cell, both systems, the engine's NAFF (`tools/verify/w6-mass-order-scan.js` → `data/w6-mass-order-scan.json`, 2.8 h wall; the ε = 1 cells bit-identical to the ramp record's twin W0); the quadratic fit of every line in ε separates the three parts and predicts the solar-mass exponent as (4a₀ + a₁)/(a₀ + a₁ + a₂). Plan 42's lesson was applied first: R0 defined the instrument's resolution as the spread between the quadratic's prediction and the exact cubic's on the beat, at most 0.010 per system, read before any comparison. It read 0.023 (Newtonian) and 0.015 (real system), and the plan stopped with the scan recorded. Both beat predictions sit inside their own spread of the ramp record (1.159 against 1.153, 1.244 against 1.262) — and R1 and R2 are still not decided: a spread the rule rejected does not become a tolerance after the data, and no surface sentence rests on the predictions (doc 109 §14 carries them as a record on keys).
@@ -3687,6 +3722,35 @@ shaded; plant `ESSRT_LUNAR_SHADE_PLANT=1` puts the cylinder back (magnitude 1.4,
 **The case (plans 75 §10 I and 76 A/B/D/E, 2026-12-25/26).** The mean sidereal day is the solar day of date times Y/(Y + 1), Y the tropical year in solar days — the exact identity T·d/(T + d) only when Y is counted in the SAME day d it multiplies. Four homes carried the composition and three counted a different day: the package's `siderealDaySeconds` multiplied LOD_real by a Y in Layer-2 MEAN days (2 ms shorter at J2000) — 4.6 µs off the Predictions panel at 2000, 16 µs at −25000; the registry tool `tools/docs/model-values.mjs` composed its two J2000 day keys itself on the KINEMATIC day count (found when the first `values:package:write` after the package fix moved no value); the Solar Day panel's two chart lines counted Y in SI days of 86,400 s — +4.6 µs at J2000, −2.3 ms at −25 kyr, −0.33 s at −5 Myr, −19.8 s at −400 Myr; only the Predictions panel's rows were self-consistent. Each disagreement sat below the panels' displayed precision in the era and grew with the day's departure from 86,400 s.
 
 **The rule.** A composition of two measures of one quantity names the base both ride, and the ratio is formed on that base: `model/one-source-movement.js` `tropicalYearLodRealDays` = T_trop/LOD_real (plan 76 B2), the stellar day's Y the same function. Every surface that shows the composed quantity READS the one function — the Predictions rows, the panel's lines, the registry's `siderealDayJ2000Physical` / `stellarDayJ2000Physical` (the registry copy was a docs-tool twin, §1.58's reader class) — and the twins probe's `dayRows` pair measures the panel against the publish at eight instants. The published J2000 values moved at the µs (86,164.092228 → 86,164.092224 s; 86,164.100604 → 86,164.100599 s), the model label with them (v33.0).
+
+**The same class in the Moon's solar shift (2026-12-30, found while the API gained the Moon's month chain of
+date).** The shift of the Moon's orbit by the Sun, Δa = a·μ·m (doc 24), takes m = n_S/n_M, the Sun's mean motion
+over the Moon's — a ratio of two periods. Two homes computed it as (the J2000 sidereal month in SI DAYS) /
+(the sidereal year of date in seconds / the day of date): a J2000 day COUNT multiplied onto the day of date, and
+the J2000 month frozen inside the small parameter (§1.45's class — plan 33 had moved the m-family's amplitudes to
+the m of date and left the shift behind). Exact at J2000, where the day is 86,400 s and the month is its own
+anchor; at the Devonian m read 0.0678 where the chain's own m of date (`moon/solar-perturbation-scales`) is
+0.0702 — Δa 3.5 % low (303.6 against 314.5 km), the sidereal month 97 s short; at 2.46 Ga 8.8 %, 18 km, 152 s.
+The two homes also parted from EACH OTHER by the day each multiplied: the month chain the day-length law's SEED
+(plan 71 B's loop cut), the published slice `model/moon-epoch.js` the law's day — 142 s apart at 380 Ma, 5 s of
+month — so the simulator's Moon rows and the eclipse tier (the chain) disagreed with the API's `siderealMonthDays`
+and the website calculator (the slice). The rule applied: Δa = a·μ·T_M(a + Δa)/Y with both periods in SI
+seconds, a six-step fixed point in `month-chain.cjs` (no day enters, so the seed/law split is gone by
+construction), the slice a READ of the chain's month over the mean day of date, the gate
+`solar-perturbation-scales.test.mjs` pinning Δa ≡ a·μ·T_M/Y to the subtraction's grain (1e-11; Δa/a is 4e-4 at the
+edge) at five ages, the J2000 shift ≡ the mass chain's, and the former day-mixed form planted and rejected.
+
+**Measured after the build (2026-12-30, the cascade).** The deep rows moved as predicted (the sidereal month
++98 s at 400 Ma, +152 s at 2.46 Ga; the Kepler-effective distance +10.9 and +18.0 km). The historical era moved
+too, and not through the value: the month of date's SLOPE changed by 0.05 % of the recession slope (7.5e-14/yr
+relative — the day's rate, 2e-8 per century, had been riding inside Δa's rate), and the lunar arguments integrate
+the month of date, so the eclipse instants shift ∝ t²: ≈ 5″ of mean longitude, 6–10 s at −700..−400, 0.3 min at
+−2000 — the effective Δṅ against the canon 0.21 → 0.22 ″/cy², the canon geometry's rms 0.8805 → 0.8797 min, the
+dense-target χ² 34.1 → 33.6, the tight recall 91.87 → 92.13 % (the recall itself unchanged). Every pre-registered
+eclipse-audit rule REPRODUCED; the shipped ΔT is identical at every historical year, so the GIA posterior, the
+embed and the ΔT fit came back value-identical (stamps only). Two campaign records refused on the shift and were
+re-baselined on this cause (`lunar-alignment`, `lunar-canon-recall`); the deep obliquity records moved at 4e-9
+(the hybrid verdict) and 5e-4° (the secular walk's deep band — the lunar torque's month of date).
 
 ### 1.70 A gate's finding is a failure or it is nothing — a warning inside a green chain is unread, and a gate that judges history fails on a history it cannot read
 

@@ -5,37 +5,37 @@
  "eraRms16002400Arcsec": 0.09165559902,
  "rateJ2000ArcsecPerCy": -46.78709372,
  "iauRateArcsecPerCy": -46.836769,
- "deep200KyrRmsDeg": 0.009944037085,
- "deep1000KyrRmsDeg": 0.03470854752,
- "deep1000KyrMaxDeg": 0.09486225395,
+ "deep200KyrRmsDeg": 0.009944037073,
+ "deep1000KyrRmsDeg": 0.0347085473,
+ "deep1000KyrMaxDeg": 0.09486225325,
  "spanEdgeSeamInclDeg": 0.1094515089,
  "alphaHt": {
   "eraMaxAbsDiffArcsec": 0.000006712953393,
-  "myrMaxAbsDiffDeg": 0.02171304878,
+  "myrMaxAbsDiffDeg": 0.02171304935,
   "deepDeepBandDeg": [
-   21.84859681,
-   24.57555896
+   21.84914579,
+   24.57537643
   ],
   "forkRows": [
    {
     "tMa": -500,
-    "epsHybridDeg": 23.74451983,
-    "epsKDeviceDeg": 22.92853273
+    "epsHybridDeg": 23.74459952,
+    "epsKDeviceDeg": 22.9286452
    },
    {
     "tMa": -100,
-    "epsHybridDeg": 22.88054385,
-    "epsKDeviceDeg": 23.40819283
+    "epsHybridDeg": 22.88054799,
+    "epsKDeviceDeg": 23.40819832
    },
    {
     "tMa": -50,
-    "epsHybridDeg": 23.30152441,
-    "epsKDeviceDeg": 23.5049938
+    "epsHybridDeg": 23.30152706,
+    "epsKDeviceDeg": 23.50499138
    },
    {
     "tMa": -10,
-    "epsHybridDeg": 23.15686729,
-    "epsKDeviceDeg": 23.11991551
+    "epsHybridDeg": 23.15686736,
+    "epsKDeviceDeg": 23.11991543
    },
    {
     "tMa": -1,
@@ -49,23 +49,23 @@
    },
    {
     "tMa": 10,
-    "epsHybridDeg": 22.6903818,
-    "epsKDeviceDeg": 23.00877932
+    "epsHybridDeg": 22.69038179,
+    "epsKDeviceDeg": 23.00877929
    },
    {
     "tMa": 50,
-    "epsHybridDeg": 23.62569675,
-    "epsKDeviceDeg": 23.58810932
+    "epsHybridDeg": 23.62569728,
+    "epsKDeviceDeg": 23.58810788
    },
    {
     "tMa": 100,
-    "epsHybridDeg": 22.37925132,
-    "epsKDeviceDeg": 23.41204847
+    "epsHybridDeg": 22.37925146,
+    "epsKDeviceDeg": 23.41204303
    },
    {
     "tMa": 500,
-    "epsHybridDeg": 22.11530047,
-    "epsKDeviceDeg": 24.00479918
+    "epsHybridDeg": 22.11504812,
+    "epsKDeviceDeg": 24.0046544
    }
   ],
   "note": "D1-revised: α(t) = ψ̇(t)/cos ε₀ (the model's own composed precession). In-era it is a numerical no-op (gate ≤0.01″); the forkRows are the RENDERED falsification leg 1 — the hybrid beat vs the retired spin-only curve at deep time"
@@ -83,7 +83,7 @@
  },
  "inputs": {
   "generator": "node tools/verify/secular-series.js --write",
-  "runtime_sec": 318,
+  "runtime_sec": 312,
   "files": {
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
    "data/nbody-secular-frequencies.json": "sha256-content:ddca9bdad8149696e3da1f68fa29a3317ff4dab6b76a35d286dc2bf0e12eee85",
@@ -108,7 +108,7 @@
    "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
    "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
    "packages/physics/src/model/lunar-theory.js": "sha256-tokens:f2a42cba07f16b781c008c0ba6c2e7086fe57a132e326105158e3412b04ffa28",
-   "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+   "packages/physics/src/model/moon-epoch.js": "sha256-tokens:c8067612f8d79f21251313d23c5493ec14b807ab93a1e93ebfce72a089418a33",
    "packages/physics/src/model/one-source-movement.js": "sha256-tokens:c32bedaceb5796907c0db0ad88b058909a1db2045049ae79cfaf267e3b3b9f3e",
    "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:7e928fa821b176fe889fcb3aad108bd32167bbba7793ad61ea7fad7e377cd499",
    "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",

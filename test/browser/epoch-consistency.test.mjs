@@ -71,6 +71,14 @@ const TOL_CLOCK_YEAR = 1e-6, TOL_CLOCK_TT_DAYS = 1e-3, TOL_RING_REL = 1e-9, TOL_
 // seam's bound below; measured 2 ulp = 9.8e-4 d between the runtimes), γ to what that grain spans at the edge's lunar
 // rate (0.24 per day → 5e-4), the umbra radius to the registry's rendered 1 km.
 const TOL_GENESIS_JD_DAYS = 150 / 86400, TOL_GENESIS_GAMMA = 5e-4, TOL_GENESIS_UMBRA_KM = 1;
+// When the two finders SPLIT (the first eclipse is another conjunction in each runtime — doc 111 §1.53's class, measured
+// 2026-12-30: the browser read the conjunction one before Node's, β 11.36° against Node's 11.72° at the SAME instant, the
+// type rule's partial limit 11.38° between them), the row compares the two Moons at the browser's instant instead: the
+// lunar arguments at 4.4 Ga are cycle COUNTS near 2e12, whose double ULP is 0.16° of phase, so a last-bit difference in a
+// within-segment sum moves any argument by a few tenths of a degree between runtimes — the measured grain 0.36° of
+// latitude, 2.6 km of distance, 0.005 of γ. A candidate whose margin to the limit is inside that grain is marginal in
+// BOTH runtimes and the split is the grain, not a defect; a candidate outside it must agree.
+const TOL_GENESIS_BETA_CROSS_DEG = 0.5, TOL_GENESIS_CONJ_DEG = 2;   // the grain (3 ULP of the count); the greatest-eclipse refine's reach from the conjunction
 const TOL_TOUR_REL = 1e-9, TOL_TOUR_REGISTRY_REL = 5e-3;   // one model, two runtimes; the registry's rounded keys (and their own year definition)
 // The placed Moon against its ring: the lunar eccentricity of date bounds the ratio (0.055 at
 // J2000, the deep channel below 0.08) — at the genesis the ring once sat 27 % from the Moon,
@@ -556,7 +564,25 @@ for (const jd of DOMAIN_EDGE_JDS) {
     const regJD = registryNumber(reg.genesisFirstSolarEclipseJD), regGamma = registryNumber(reg.genesisFirstSolarEclipseGamma);
     const regUmbraKm = registryNumber(reg.genesisFirstSolarEclipseUmbraRadiusKm);
     const dJD = g ? g.jd - regJD : NaN, dGamma = g ? g.gamma - regGamma : NaN, dUmbra = g ? Math.abs(g.umbraKm) - regUmbraKm : NaN;
-    const okG = Number.isFinite(dJD) && Math.abs(dJD) <= TOL_GENESIS_JD_DAYS && Number.isFinite(dGamma) && Math.abs(dGamma) <= TOL_GENESIS_GAMMA && Number.isFinite(dUmbra) && Math.abs(dUmbra) <= TOL_GENESIS_UMBRA_KM;
+    let okG = Number.isFinite(dJD) && Math.abs(dJD) <= TOL_GENESIS_JD_DAYS && Number.isFinite(dGamma) && Math.abs(dGamma) <= TOL_GENESIS_GAMMA && Number.isFinite(dUmbra) && Math.abs(dUmbra) <= TOL_GENESIS_UMBRA_KM;
+    let genesisBranch = 'the same first eclipse';
+    if (!okG && g && Number.isFinite(dJD) && Math.abs(dJD) > TOL_GENESIS_JD_DAYS) {
+      // the finders split: judge the browser's candidate on the Node Moon at the SAME instant (the comment at the tolerances)
+      const { solarShadowGeometry, wrap180 } = require('@essrt/physics/eclipse/formula');
+      const tMa = m.epoch.yearToTMa(m.time.engineYearFromJDUT(g.jd));
+      const sr = m.eclipse.shadowRadiiAtJD(g.jd);
+      const G = solarShadowGeometry(sr.moonDistanceKm, m.deepTimeChain.meanAuAtAge(tMa), {
+        rEarthMetres: (DEFAULT_CONSTANTS.bodyDiametersKm.earth / 2) * 1000, moonDiameterKm: DEFAULT_CONSTANTS.bodyDiametersKm.moon, sunDiameterKm: DEFAULT_CONSTANTS.bodyDiametersKm.sun,
+      });
+      const betaNode = m.moon.betaDegAtJD(g.jd), conjNodeDeg = wrap180(m.moon.lonDegAtJD(g.jd) - m.eclipse.sunLonDegAtJD(g.jd));
+      const dBeta = g.beta - betaNode, marginNode = Math.abs(betaNode) - G.partialLim, dUmbraSame = Math.abs(g.umbraKm) - Math.abs(sr.umbraKm);
+      const okConj = Math.abs(conjNodeDeg) <= TOL_GENESIS_CONJ_DEG;
+      const okBeta = Number.isFinite(dBeta) && Math.abs(dBeta) <= TOL_GENESIS_BETA_CROSS_DEG;
+      const okMarginal = Number.isFinite(marginNode) && marginNode > 0 && marginNode <= TOL_GENESIS_BETA_CROSS_DEG;   // Node rejects it by less than the grain
+      const okUmbraSame = Number.isFinite(dUmbraSame) && Math.abs(dUmbraSame) <= TOL_GENESIS_UMBRA_KM;
+      okG = okConj && okBeta && okMarginal && okUmbraSame;
+      genesisBranch = `the finders split on a marginal candidate — at the browser's instant Node's Moon: conjunction ${conjNodeDeg.toFixed(3)}° (≤ ${TOL_GENESIS_CONJ_DEG}°), β browser ${g.beta.toFixed(3)}° / Node ${betaNode.toFixed(3)}° Δ ${dBeta.toFixed(3)}° (≤ ${TOL_GENESIS_BETA_CROSS_DEG}°), Node's margin above the partial limit ${G.partialLim.toFixed(3)}°: ${marginNode.toFixed(3)}° (in (0, ${TOL_GENESIS_BETA_CROSS_DEG}]), umbra Δ ${dUmbraSame.toFixed(2)} km (≤ ${TOL_GENESIS_UMBRA_KM}), distance browser ${g.moonDistanceKm.toFixed(1)} / Node ${sr.moonDistanceKm.toFixed(1)} km`;
+    }
     if (!okG) fail++;
     {
       const u = domainRows.genesisUmbra;
@@ -572,7 +598,7 @@ for (const jd of DOMAIN_EDGE_JDS) {
       if (!okU) fail++;
       console.log(`${okU ? '  ok ' : 'FAIL '} genesis umbra on the drawn globe: the tier's ground point ${u && u.tier ? `${u.tier.lat.toFixed(3)}° ${u.tier.lon.toFixed(3)}°` : 'null'} vs the rendered axis's ${u && u.axisKind ? u.axisKind : 'piercing'} ${u && u.axis ? `${u.axis.lat.toFixed(3)}° ${u.axis.lon.toFixed(3)}°` : 'null'}  sep ${u && Number.isFinite(u.sepKm) ? u.sepKm.toFixed(1) : 'NaN'} km (≤ ${Number.isFinite(tolSepKm) ? tolSepKm.toFixed(0) : 'NaN'} km = the clocks' ${TOL_GENESIS_UMBRA_SEAM_S} s × the shadow's ${Number.isFinite(vShadowKmS) ? vShadowKmS.toFixed(2) : 'NaN'} km/s of date; visible ${u ? u.visible : 'null'}${hiddenByRule ? ` — hidden by the shade's own rule: the axis misses the globe by ${u.axisMissKm.toFixed(0)} km, the rim reaches ${u.rimKm.toFixed(0)} km` : ''})`);
     }
-    console.log(`${okG ? '  ok ' : 'FAIL '} genesis eclipse browser/registry  JD${g ? g.jd.toFixed(5) : 'null'} / ${regJD.toFixed(5)}  Δ ${Number(dJD).toExponential(2)} d · γ Δ ${Number(dGamma).toExponential(2)} · umbra Δ ${Number(dUmbra).toExponential(2)} km`);
+    console.log(`${okG ? '  ok ' : 'FAIL '} genesis eclipse browser/registry  JD${g ? g.jd.toFixed(5) : 'null'} / ${regJD.toFixed(5)}  Δ ${Number(dJD).toExponential(2)} d · γ Δ ${Number(dGamma).toExponential(2)} · umbra Δ ${Number(dUmbra).toExponential(2)} km — ${genesisBranch}`);
     // plan 27 step D: the tour's stations against the Node model at the same engine year
     for (const st of domainRows.tour) {
       const y = st.year;

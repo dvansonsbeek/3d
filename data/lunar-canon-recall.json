@@ -9,41 +9,41 @@
   "canonEvents": 12064,
   "modelEvents": 12079,
   "matched": 12001,
-  "matchedTight": 11083,
+  "matchedTight": 11115,
   "typeMismatch": 55,
   "modelOnly": 23,
   "nasaOnly": 8,
   "recallPercent": 99.93,
-  "tightRecallPercent": 91.87,
+  "tightRecallPercent": 92.13,
   "typeAccuracyPercent": 99.54,
   "byEra": {
     "-2000..-1501": {
       "n": 1218,
-      "signedMedianMinutes": -21.32
+      "signedMedianMinutes": -21.02
     },
     "-1500..-1001": {
       "n": 1210,
-      "signedMedianMinutes": -0.91
+      "signedMedianMinutes": -0.68
     },
     "-1000..-501": {
       "n": 1198,
-      "signedMedianMinutes": -2.38
+      "signedMedianMinutes": -2.21
     },
     "-500..-1": {
       "n": 1189,
-      "signedMedianMinutes": 0.17
+      "signedMedianMinutes": 0.27
     },
     "0..499": {
       "n": 1189,
-      "signedMedianMinutes": -3.42
+      "signedMedianMinutes": -3.35
     },
     "500..999": {
       "n": 1205,
-      "signedMedianMinutes": -1.4
+      "signedMedianMinutes": -1.36
     },
     "1000..1499": {
       "n": 1217,
-      "signedMedianMinutes": 1.46
+      "signedMedianMinutes": 1.48
     },
     "1500..1999": {
       "n": 1215,
@@ -51,26 +51,26 @@
     },
     "2000..2499": {
       "n": 1208,
-      "signedMedianMinutes": -5.53
+      "signedMedianMinutes": -5.52
     },
     "2500..2999": {
       "n": 1204,
-      "signedMedianMinutes": 2.75
+      "signedMedianMinutes": 2.77
     },
     "3000..3499": {
       "n": 3,
-      "signedMedianMinutes": 14.18
+      "signedMedianMinutes": 14.22
     }
   },
   "formula": {
     "events": 12079,
     "matched": 12001,
-    "matchedTight": 11083,
+    "matchedTight": 11115,
     "typeMismatch": 55,
     "modelOnly": 23,
     "nasaOnly": 8,
     "recallPercent": 99.93,
-    "tightRecallPercent": 91.87,
+    "tightRecallPercent": 92.13,
     "typeAccuracyPercent": 99.54,
     "vsFinder": {
       "matched": 12079,
@@ -78,7 +78,7 @@
       "finderOnly": 0,
       "typeAgreementPercent": 100,
       "medianAbsSeconds": 0.001,
-      "maxAbsSeconds": 0.921
+      "maxAbsSeconds": 0.904
     }
   },
   "inputs": {
@@ -112,7 +112,7 @@
       "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
       "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
       "packages/physics/src/model/lunar-theory.js": "sha256-tokens:f2a42cba07f16b781c008c0ba6c2e7086fe57a132e326105158e3412b04ffa28",
-      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:c8067612f8d79f21251313d23c5493ec14b807ab93a1e93ebfce72a089418a33",
       "packages/physics/src/model/one-source-movement.js": "sha256-tokens:c32bedaceb5796907c0db0ad88b058909a1db2045049ae79cfaf267e3b3b9f3e",
       "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:7e928fa821b176fe889fcb3aad108bd32167bbba7793ad61ea7fad7e377cd499",
       "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",
@@ -126,7 +126,7 @@
       "packages/physics/src/moon/apparent.cjs": "sha256-tokens:9bc3f09eba62e6f4ee94f3fddc6a2a65864f7c097dc6682ef20e31a8fc1e90b8",
       "packages/physics/src/moon/arguments.cjs": "sha256-tokens:6a02dd3423d82f6267215c6e73db919a9d74bd397ab0192827fde3ec78467d6a",
       "packages/physics/src/moon/deep-ecc-channel.cjs": "sha256-tokens:ddee4bc66d609cd5ee9f926ea4f995c697d41268cab126a7f985a371ec1d4cc2",
-      "packages/physics/src/moon/month-chain.cjs": "sha256-tokens:debbc01d2ab8fbbd8abf9cba40208dbb45aca9b4deba919d9d48ac247a22330f",
+      "packages/physics/src/moon/month-chain.cjs": "sha256-tokens:ab6c9795b933bd005d7c91cbecc9f28918cdddb17a99b3e44cd4ec614e1d4cf0",
       "packages/physics/src/moon/plane-of-date.cjs": "sha256-tokens:25741cf0405897c5c9bcab9fb3ada5c91306e4aa726cf2237401774ef7e4c8b7",
       "packages/physics/src/moon/series-extension.cjs": "sha256-tokens:2a46f71d48d25bed9180cb03b052e91a3fd210c1f4ea0776bf421177673b1e31",
       "packages/physics/src/moon/series.cjs": "sha256-tokens:5107f49da313914b16131e1ea46b4d9b62809fa226ada8e30155707749d68818",

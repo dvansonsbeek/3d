@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -55,7 +55,7 @@ moves is T_p. Today the clock is 25,772 yr and the tropical year is 20 min
 shorter than the sidereal. At the end of the cited Earth–Moon history (the
 Hadean edge: the Moon at <!--v:moonDistanceAtHadeanRE-->6.19<!--/v--> R⊕, the day
 <!--v:lodAtHadeanHr-->5.68<!--/v--> h) the composed clock is
-<!--v:axialPrecAtHadeanYr-->2021.23<!--/v--> yr, so the equinox runs round the orbit
+<!--v:axialPrecAtHadeanYr-->2021.72<!--/v--> yr, so the equinox runs round the orbit
 once every nine years and the tropical year is
 <!--v:tropicalYearAtHadeanSiDays-->364.8<!--/v--> SI days against a sidereal year
 of <!--v:siderealYearAtHadeanSiDays-->364.96<!--/v--> —

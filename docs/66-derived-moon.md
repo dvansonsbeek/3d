@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -273,9 +273,9 @@ classical constant:
   The scene Moon is prograde at every epoch of the navigable domain by construction.
 
 Certified references of the framework-native default: argument drift vs
-the Meeus polynomial M′ <!--v:lunarArgumentMpAheadAtMinus135Deg-->−0.02<!--/v-->° at −135 /
+the Meeus polynomial M′ <!--v:lunarArgumentMpAheadAtMinus135Deg-->−0.01<!--/v-->° at −135 /
 <!--v:lunarArgumentMpAheadAtMinus584Deg-->−0.02<!--/v-->° at −584 /
-<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.04<!--/v-->° at −1500, F
+<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.03<!--/v-->° at −1500, F
 <!--v:lunarArgumentFAheadAtMinus584Deg-->0.01<!--/v-->° at −584 — the
 predicted-ë-vs-secular-ë difference: ϖ and Ω ride the e channel's own
 curvature (about a seventh of the secular-theory ë, see the
@@ -291,7 +291,7 @@ remainder once the opposition-vs-greatest-eclipse term is removed
 (doc 112 §7, doc 111 §1.41 d — written by the sweep's artifact), with
 in-window rows at zero (a pure-ICRF comparison drifts +1.4°/century).
 NASA full-canon recall <!--v:lunarCanonRecallPercent-->99.93<!--/v--> % /
-tight-window <!--v:lunarCanonRecallTightPercent-->91.87<!--/v--> % / type
+tight-window <!--v:lunarCanonRecallTightPercent-->92.13<!--/v--> % / type
 <!--v:lunarCanonRecallTypeAccuracyPercent-->99.54<!--/v--> %
 (<!--v:lunarCanonRecallModelOnly-->23<!--/v--> model-only events against
 NASA's <!--v:lunarCanonRecallEvents-->12,064<!--/v-->; the mismatches

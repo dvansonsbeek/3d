@@ -9,7 +9,7 @@ decision: run it locally from a checkout of the
 [public repository](https://github.com/dvansonsbeek/3d).
 
 <!-- generated:api-readme-identity -->
-`@essrt/api` 0.12.0 (the OpenAPI contract's `info.version`) over model **v34.1** — constants eebad9971bf1862d…, coefficients f958c725d0b22916…, citation `doi:10.21203/rs.3.rs-8758810/v5`. The routes below are the 17 of `openapi.json`; the API gate (`npm run test:api`) holds the handler to them in both directions, and the MCP gate (`npm run test:mcp`) holds the 14 tools to the routes.
+`@essrt/api` 0.12.0 (the OpenAPI contract's `info.version`) over model **v35.0** — constants eebad9971bf1862d…, coefficients f958c725d0b22916…, citation `doi:10.21203/rs.3.rs-8758810/v5`. The routes below are the 17 of `openapi.json`; the API gate (`npm run test:api`) holds the handler to them in both directions, and the MCP gate (`npm run test:mcp`) holds the 14 tools to the routes.
 <!-- /generated:api-readme-identity -->
 
 ## Running it

@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -453,7 +453,7 @@ Type accuracy on matched events <!--v:lunarCanonRecallTypeAccuracyPercent-->99.5
 the <!--v:lunarCanonRecallTypeMismatches-->55<!--/v--> mismatches are boundary-straddlers
 (Total↔Partial with umbral magnitude within ~0.02 of 1.0, or
 Penumbral↔Partial within ~0.03 of 0). Tight (15 min) UT recall
-<!--v:lunarCanonRecallTightPercent-->91.87<!--/v--> % — what remains is the model ↔ NASA
+<!--v:lunarCanonRecallTightPercent-->92.13<!--/v--> % — what remains is the model ↔ NASA
 ΔT divergence, captured quantitatively by the per-century diagnostic. Certified under the framework-native lunar
 argument skeleton (the shipped form, `moon.arguments.argsAt`) with the
 fully-derived e_E fluctuation (doc 66 §1): statistically
@@ -632,20 +632,20 @@ month evolution is chain-integrated on the model's own recession history. The `t
 section of the same gate measures the difference directly, on the TT axis
 (model opposition vs the NASA canon's greatest-eclipse instant, era
 bins ±40 yr, modern definitional baseline subtracted): a smooth secular
-drift reaching <!--v:lunarDrift800Minutes-->−2.5<!--/v--> min at the −750 era
+drift reaching <!--v:lunarDrift800Minutes-->−2.7<!--/v--> min at the −750 era
 and vanishing toward the present — an effective
-Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy² between the two
+Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.22<!--/v--> ″/cy² between the two
 theories. A re-reduction of the tablets with the model's own Moon
 shifts each century's implied ΔT by exactly that drift, which converts
 the one-sided residual column above into sign-mixed, noise-class scatter:
 
 | Century | residual today | **pre-registered** residual after model re-reduction |
 |---|---:|---:|
-| -800…-701 | <!--v:lunarCentury800ResidualHours-->−0.06<!--/v--> hr | <!--v:lunarPredictedReduced800Minutes-->−1.0<!--/v--> min |
-| -700…-601 | <!--v:lunarCentury700ResidualHours-->−0.12<!--/v--> hr | <!--v:lunarPredictedReduced700Minutes-->−4.9<!--/v--> min |
-| -600…-501 | <!--v:lunarCentury600ResidualHours-->−0.11<!--/v--> hr | <!--v:lunarPredictedReduced600Minutes-->−4.2<!--/v--> min |
-| -500…-401 | <!--v:lunarCentury500ResidualHours-->−0.17<!--/v--> hr | <!--v:lunarPredictedReduced500Minutes-->−8.2<!--/v--> min |
-| -400…-301 | <!--v:lunarCentury400ResidualHours-->−0.21<!--/v--> hr | <!--v:lunarPredictedReduced400Minutes-->−10.8<!--/v--> min |
+| -800…-701 | <!--v:lunarCentury800ResidualHours-->−0.06<!--/v--> hr | <!--v:lunarPredictedReduced800Minutes-->−0.9<!--/v--> min |
+| -700…-601 | <!--v:lunarCentury700ResidualHours-->−0.12<!--/v--> hr | <!--v:lunarPredictedReduced700Minutes-->−4.8<!--/v--> min |
+| -600…-501 | <!--v:lunarCentury600ResidualHours-->−0.11<!--/v--> hr | <!--v:lunarPredictedReduced600Minutes-->−4.1<!--/v--> min |
+| -500…-401 | <!--v:lunarCentury500ResidualHours-->−0.17<!--/v--> hr | <!--v:lunarPredictedReduced500Minutes-->−8.1<!--/v--> min |
+| -400…-301 | <!--v:lunarCentury400ResidualHours-->−0.21<!--/v--> hr | <!--v:lunarPredictedReduced400Minutes-->−10.7<!--/v--> min |
 
 These predictions are recorded in the gate BEFORE the contact-time
 re-reduction machinery exists — first-order only (contacts assumed to
@@ -720,17 +720,17 @@ n = <!--v:lunarDenseNPlus1000-->39<!--/v-->; −400: ±<!--v:lunarDenseSeMinus40
 stack, out of sample (the cycle fit window is 1650–2017). The
 per-cycle ablation χ² (<!--v:lunarDenseCenturies-->13<!--/v--> centuries with n ≥ 5), under the certified
 framework-native Sun with the derived torque term, all from the governed
-artifact's `denseTargets.ablationChi2`: full stack <!--v:lunarDenseChi2FullStack-->34.1<!--/v-->
+artifact's `denseTargets.ablationChi2`: full stack <!--v:lunarDenseChi2FullStack-->33.6<!--/v-->
 (the Meeus-basis class, as it must be, since the torque term restores
-Meeus-class BCE timing); **minus resonator <!--v:lunarDenseChi2MinusResonator-->54.0<!--/v--> — the
+Meeus-class BCE timing); **minus resonator <!--v:lunarDenseChi2MinusResonator-->53.3<!--/v--> — the
 Core-mantle swing is confirmed outright by the eclipse record (removing
 it more than doubles the misfit)**; minus bond <!--v:lunarDenseChi2MinusBond-->45.2<!--/v--> — the
 Bond cycle receives no support from this corpus since the plan-32
 follow-up re-timed the ancient records with the completed lunar
 arguments (removing it leaves the misfit unchanged; before the
-completion it raised it by about a tenth); no cycles <!--v:lunarDenseChi2NoCycles-->51.4<!--/v-->
+completion it raised it by about a tenth); no cycles <!--v:lunarDenseChi2NoCycles-->51.2<!--/v-->
 (the stack takes a quarter off the misfit); minus
-jose5/hallstatt/jose4 = <!--v:lunarDenseChi2MinusJose5-->36.1<!--/v-->/<!--v:lunarDenseChi2MinusHallstatt-->33.7<!--/v-->/<!--v:lunarDenseChi2MinusJose4-->31.8<!--/v--> — the Joses receive
+jose5/hallstatt/jose4 = <!--v:lunarDenseChi2MinusJose5-->35.6<!--/v-->/<!--v:lunarDenseChi2MinusHallstatt-->33.2<!--/v-->/<!--v:lunarDenseChi2MinusJose4-->31.3<!--/v--> — the Joses receive
 no independent support from this corpus (removing either lowers the
 misfit, consistent with their ~179-yr period averaging out in century
 bins), and Hallstatt is supported by it since the plan-32 follow-up

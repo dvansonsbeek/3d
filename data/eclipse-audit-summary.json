@@ -101,8 +101,8 @@
         "label": "1239 Jun 3 Total",
         "site": "Tuscany (Cerchiari)",
         "verdict": "offPeak",
-        "gapAtDateKm": 877,
-        "gapAtModelKm": 1103,
+        "gapAtDateKm": 876,
+        "gapAtModelKm": 1102,
         "bestGapKm": 12,
         "bestDeltaUT": "+0h20"
       },
@@ -110,7 +110,7 @@
         "label": "1185 May 1 Total",
         "site": "Russia (Igor’s Tale)",
         "verdict": "regional",
-        "gapAtDateKm": 4898,
+        "gapAtDateKm": 4897,
         "gapAtModelKm": 5238,
         "bestGapKm": 894,
         "bestDeltaUT": "+1h11"
@@ -119,8 +119,8 @@
         "label": "1133 Aug 2 Total",
         "site": "England (Henry I)",
         "verdict": "regional",
-        "gapAtDateKm": 1468,
-        "gapAtModelKm": 1604,
+        "gapAtDateKm": 1469,
+        "gapAtModelKm": 1605,
         "bestGapKm": 334,
         "bestDeltaUT": "-0h30"
       },
@@ -128,17 +128,17 @@
         "label": "1004 Jan 24 Hybrid",
         "site": "Cairo record (Ibn Yunus)",
         "verdict": "offPeak",
-        "gapAtDateKm": 6451,
-        "gapAtModelKm": 6555,
-        "bestGapKm": 91,
+        "gapAtDateKm": 6449,
+        "gapAtModelKm": 6554,
+        "bestGapKm": 81,
         "bestDeltaUT": "+1h39"
       },
       {
         "label": "993 Aug 20 Total",
         "site": "Cairo record (Ibn Yunus)",
         "verdict": "offPeak",
-        "gapAtDateKm": 3348,
-        "gapAtModelKm": 3243,
+        "gapAtDateKm": 3350,
+        "gapAtModelKm": 3244,
         "bestGapKm": 249,
         "bestDeltaUT": "-1h15"
       },
@@ -146,8 +146,8 @@
         "label": "985 Jul 20 Total",
         "site": "Cairo record (Said)",
         "verdict": "geographic",
-        "gapAtDateKm": 5352,
-        "gapAtModelKm": 5275,
+        "gapAtDateKm": 5351,
+        "gapAtModelKm": 5274,
         "bestGapKm": 3246,
         "bestDeltaUT": "+1h40"
       },
@@ -155,17 +155,17 @@
         "label": "979 May 28 Annular",
         "site": "Cairo record (Said)",
         "verdict": "geographic",
-        "gapAtDateKm": 7134,
+        "gapAtDateKm": 7132,
         "gapAtModelKm": 7460,
-        "bestGapKm": 2488,
+        "bestGapKm": 2492,
         "bestDeltaUT": "+1h18"
       },
       {
         "label": "978 Jun 8 Annular",
         "site": "Cairo record (Said)",
         "verdict": "geographic",
-        "gapAtDateKm": 3705,
-        "gapAtModelKm": 3673,
+        "gapAtDateKm": 3704,
+        "gapAtModelKm": 3672,
         "bestGapKm": 1751,
         "bestDeltaUT": "+1h27"
       },
@@ -173,35 +173,35 @@
         "label": "977 Dec 13 Total",
         "site": "Cairo record (Ibn Yunus)",
         "verdict": "geographic",
-        "gapAtDateKm": 3837,
-        "gapAtModelKm": 3950,
-        "bestGapKm": 1531,
+        "gapAtDateKm": 3839,
+        "gapAtModelKm": 3951,
+        "bestGapKm": 1530,
         "bestDeltaUT": "-1h17"
       },
       {
         "label": "71 Mar 20 Hybrid",
         "site": "Aegean (Plutarch)",
         "verdict": "offPeak",
-        "gapAtDateKm": 331,
-        "gapAtModelKm": 501,
-        "bestGapKm": 89,
+        "gapAtDateKm": 326,
+        "gapAtModelKm": 499,
+        "bestGapKm": 87,
         "bestDeltaUT": "+0h07"
       },
       {
         "label": "-135 Apr 15 Total",
         "site": "Babylon",
         "verdict": "offPeak",
-        "gapAtDateKm": 2457,
-        "gapAtModelKm": 2128,
-        "bestGapKm": 113,
-        "bestDeltaUT": "-0h50"
+        "gapAtDateKm": 2464,
+        "gapAtModelKm": 2130,
+        "bestGapKm": 114,
+        "bestDeltaUT": "-0h51"
       },
       {
         "label": "-309 Aug 15 Total",
         "site": "Babylon (Antigonus)",
         "verdict": "regional",
-        "gapAtDateKm": 2133,
-        "gapAtModelKm": 2043,
+        "gapAtDateKm": 2140,
+        "gapAtModelKm": 2045,
         "bestGapKm": 810,
         "bestDeltaUT": "-0h48"
       },
@@ -209,54 +209,54 @@
         "label": "-430 Aug 3 Annular",
         "site": "Athens (Thucydides)",
         "verdict": "regional",
-        "gapAtDateKm": 4109,
+        "gapAtDateKm": 4101,
         "gapAtModelKm": 3432,
-        "bestGapKm": 813,
-        "bestDeltaUT": "+1h04"
+        "bestGapKm": 815,
+        "bestDeltaUT": "+1h03"
       },
       {
         "label": "-556 May 19 Total",
         "site": "Babylon (Nabonidus)",
         "verdict": "offPeak",
-        "gapAtDateKm": 6100,
-        "gapAtModelKm": 5728,
-        "bestGapKm": 158,
+        "gapAtDateKm": 6091,
+        "gapAtModelKm": 5725,
+        "bestGapKm": 163,
         "bestDeltaUT": "+1h48"
       },
       {
         "label": "-584 May 28 Total",
         "site": "Anatolia (Thales/Halys)",
         "verdict": "offPeak",
-        "gapAtDateKm": 6586,
-        "gapAtModelKm": 6720,
-        "bestGapKm": 246,
-        "bestDeltaUT": "+1h32"
+        "gapAtDateKm": 6576,
+        "gapAtModelKm": 6717,
+        "bestGapKm": 223,
+        "bestDeltaUT": "+1h31"
       },
       {
         "label": "-647 Apr 6 Total",
         "site": "Babylon (early diary)",
         "verdict": "geographic",
-        "gapAtDateKm": 1665,
-        "gapAtModelKm": 1593,
-        "bestGapKm": 1587,
+        "gapAtDateKm": 1660,
+        "gapAtModelKm": 1591,
+        "bestGapKm": 1585,
         "bestDeltaUT": "+0h10"
       },
       {
         "label": "-708 Jul 17 Total",
         "site": "Lu State (Chinese)",
         "verdict": "offPeak",
-        "gapAtDateKm": 3364,
-        "gapAtModelKm": 2905,
-        "bestGapKm": 119,
+        "gapAtDateKm": 3354,
+        "gapAtModelKm": 2902,
+        "bestGapKm": 117,
         "bestDeltaUT": "+1h09"
       },
       {
         "label": "-762 Jun 15 Total",
         "site": "Nineveh (Bur-Sagale)",
         "verdict": "offPeak",
-        "gapAtDateKm": 753,
-        "gapAtModelKm": 1040,
-        "bestGapKm": 157,
+        "gapAtDateKm": 763,
+        "gapAtModelKm": 1044,
+        "bestGapKm": 156,
         "bestDeltaUT": "-0h19"
       }
     ]
@@ -358,7 +358,7 @@
           },
           {
             "utc": "18:30",
-            "groundGapKm": 7.9,
+            "groundGapKm": 8,
             "sunAltDeg": 7.6,
             "shadowPlaneKm": 2.3,
             "shadowPlaneArcsec": 1.3
@@ -686,7 +686,7 @@
       "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
       "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
       "packages/physics/src/model/lunar-theory.js": "sha256-tokens:f2a42cba07f16b781c008c0ba6c2e7086fe57a132e326105158e3412b04ffa28",
-      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+      "packages/physics/src/model/moon-epoch.js": "sha256-tokens:c8067612f8d79f21251313d23c5493ec14b807ab93a1e93ebfce72a089418a33",
       "packages/physics/src/model/one-source-movement.js": "sha256-tokens:c32bedaceb5796907c0db0ad88b058909a1db2045049ae79cfaf267e3b3b9f3e",
       "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:7e928fa821b176fe889fcb3aad108bd32167bbba7793ad61ea7fad7e377cd499",
       "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",

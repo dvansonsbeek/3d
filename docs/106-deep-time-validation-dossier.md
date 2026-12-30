@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -72,7 +72,7 @@ fossil data it is tested against.
   longer precesses the spin about the ecliptic pole: the composed law's lunar
   term carries the Laplace-plane regime factor (plan 31 A, doc 111 §1.42),
   the edge's clock is the coupled spin–orbit precession,
-  <!--v:axialPrecAtHadeanYr-->2021.23<!--/v--> yr (the ecliptic form it
+  <!--v:axialPrecAtHadeanYr-->2021.72<!--/v--> yr (the ecliptic form it
   replaced read <!--v:axialPrecAtHadeanEclipticFormYr-->9.09<!--/v-->), and
   everything on it (the tropical year of
   <!--v:tropicalYearAtHadeanSiDays-->364.8<!--/v--> SI days, the obliquity
@@ -152,7 +152,7 @@ The climate formula's orbital lines against the Cenozoic isotope record (the shi
   <!--v:lunarDtBoundsBabylon135HighSeconds-->12,140<!--/v-->] s contains the
   model's <!--v:lunarDtBoundsBabylon135FrameworkSeconds-->11,983<!--/v--> s);
   and the measured framework-vs-ELP lunar-theory drift
-  (Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.21<!--/v--> ″/cy²) with the
+  (Δṅ ≈ <!--v:lunarTheoryDriftDeltaNdot-->0.22<!--/v--> ″/cy²) with the
   PRE-REGISTERED re-reduction prediction pinned before the contact-time
   machinery existed — and now MEASURED against it: the Phase C
   differential re-reduction (<!--v:lunarPhaseCIdentified-->70<!--/v-->/<!--v:lunarPhaseCTotal-->75<!--/v--> Babylonian observations identified)

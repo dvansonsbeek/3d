@@ -1,6 +1,6 @@
 ---
 docVersion: 1.0
-modelVersion: v34.1
+modelVersion: v35.0
 coefficients: sha256:f958c725d0b22916
 status: current
 ---
@@ -37,7 +37,7 @@ arguments drift; the Horizons swap gate's cardinal statistic is partly its own i
 the lunar finder timed opposition where the canon times greatest eclipse (the follow-up's step A);
 and under that definition term the model's lunar mean anomaly ran
 <!--v:lunarArgumentMpAheadAtMinus1500DegBeforeCompletion-->0.54<!--/v-->° ahead of the ephemeris's
-at −1500 (<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.04<!--/v-->° since the completion, step B).
+at −1500 (<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.03<!--/v-->° since the completion, step B).
 
 ---
 
@@ -93,10 +93,10 @@ the series at its own cadence; the floor the AR(1) p < 0.01 level of normalised 
 | 4 | LR04 − the formula, the full-record fit | 2,115 | -5,320 … 0.000 kyr | 0.251 ‰ | 0.893 | 0.158 | 0 | 41.16 kyr | 0.0876 | 0.38 | yes | (unnamed — see the probes) |
 | 5 | the certified Sun − Horizons, yearly means | 6,000 | -2,999 … 3,000 yr | 3.08 ″ | 0.969 | 0.159 | 0 | 2,666 yr | 1.60 | 0.92 | no | a span-scale family (2.25 cycles) |
 | 5 | the Sun − Horizons, 10-d cadence, −2500…−2200 | 10,957 | -2,500 … -2,200 yr | 3.90 ″ | 0.992 | 0.269 | 1 | 3.986 yr | 1.20 | 1.03 | yes | 2V − 3E |
-| 5 | the Sun − Horizons, 10-d cadence, −400…−100 | 10,957 | -400.0 … -100.0 yr | 3.68 ″ | 0.986 | 0.178 | 2 | 1.000 yr | 0.755 | 1.31 | yes | annual (M) |
+| 5 | the Sun − Horizons, 10-d cadence, −400…−100 | 10,957 | -400.0 … -100.0 yr | 3.68 ″ | 0.986 | 0.177 | 2 | 1.000 yr | 0.755 | 1.31 | yes | annual (M) |
 | 5 | the Sun − Horizons, 10-d cadence, 1700…2000 | 10,958 | 1,700 … 2,000 yr | 1.58 ″ | 0.982 | 0.151 | 2 | 1.000 yr | 0.834 | 2.72 | yes | annual (M) |
-| 6 | the lunar canon − the finder, UT | 12,056 | -1,998 … 3,001 yr | 7.50 min | 0.996 | 0.441 | 0 | 2,000 yr | 5.47 | 0.72 | no | a span-scale family (2.50 cycles) |
-| 6 | the lunar canon − the finder, dynamical time | 12,056 | -1,998 … 3,001 yr | 1.46 min | 0.919 | 0.035 | 2 | 2,500 yr | 0.731 | 3.87 | yes | a span-scale family (2.00 cycles) |
+| 6 | the lunar canon − the finder, UT | 12,056 | -1,998 … 3,001 yr | 7.40 min | 0.996 | 0.436 | 0 | 2,000 yr | 5.46 | 0.74 | no | a span-scale family (2.50 cycles) |
+| 6 | the lunar canon − the finder, dynamical time | 12,056 | -1,998 … 3,001 yr | 1.53 min | 0.929 | 0.039 | 1 | 2,500 yr | 0.783 | 3.48 | no | a span-scale family (2.00 cycles) |
 | 7 | e − La2004 (×10³), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 0.129 ‰ | 0.570 | 0.015 | 6 | 94.97 kyr | 0.0605 | 7.28 | yes | the solutions' own eccentricity line eccentricity g4−g5 (94.9 kyr) |
 | 7 | ε − La2004 (″), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 1349 ″ | 0.950 | 0.121 | 1 | 40.80 kyr | 1278 | 3.71 | no | the solutions' own obliquity line obliquity p+s3 (40.9 kyr) |
 | 7 | ϖ of date − La2004 (″), a linear trend removed | 4,999 | -9,996 … 0.000 kyr | 23409 ″ | 0.204 | 0.007 | 3 | 6,664 kyr | 10839 | 15.16 | no | a span-scale family (1.50 cycles) |
@@ -205,8 +205,8 @@ row with its window named, ≤ 1.3″ at −2650 inside the Sun's ancient scatte
 |:---|---:|---:|---:|---:|
 | D (the barycentre term) | 0.0809 | 0.021″ -91° | 0.011″ -93° | 0.008″ -92° |
 | D − M′ | 1.1274 | 0.041″ -16° | 0.030″ -51° | 0.012″ -84° |
-| D + M′ | 0.0390 | 0.001″ 107° | 0.001″ 142° | 0.001″ 148° |
-| D − M | 0.0880 | 0.000″ -27° | 0.000″ -59° | 0.000″ -81° |
+| D + M′ | 0.0390 | 0.001″ 108° | 0.001″ 142° | 0.001″ 148° |
+| D − M | 0.0880 | 0.000″ -28° | 0.000″ -60° | 0.000″ -81° |
 | D + M | 0.0748 | 0.000″ 89° | 0.001″ 91° | 0.000″ 127° |
 | M′ | 0.0754 | 0.071″ -43° | 0.071″ -32° | 0.071″ -28° |
 | annual (M) | 1.0000 | 0.554″ 109° | 0.763″ 129° | 0.835″ 147° |
@@ -296,8 +296,8 @@ cos M′, sin M′ pair — reads the node coefficient as
 <!--v:lunarCanonNodeTermPredictedMin-->−29.6<!--/v--> (−i²Ḟ/2λ̇²), its cos M′ modulation −0.144
 against the speed-of-date −0.128, a direct pair of
 <!--v:lunarCanonDirectAnomalyTermMin-->4.7<!--/v--> min where the geometry predicts zero, and an sd
-of <!--v:lunarCanonTimingSdAfterFiveTermMin-->1.4<!--/v--> min after it (what the remainder still
-holds at the full-moon cycle, <!--v:lunarCanonFiveTermRemainderFmcLineMin-->0.7<!--/v--> min, is a
+of <!--v:lunarCanonTimingSdAfterFiveTermMin-->1.5<!--/v--> min after it (what the remainder still
+holds at the full-moon cycle, <!--v:lunarCanonFiveTermRemainderFmcLineMin-->0.8<!--/v--> min, is a
 term growing with age that one span-wide coefficient cannot take out). The direct pair is two
 things, which the follow-up separated: its sin M′ part (4.7 min) is the offset's own form beyond
 the five regressors — it vanishes with the instant — and its cos M′ part (1.7 min) is the span
@@ -307,11 +307,11 @@ mean of a term that grows into the past, the one that stands.
 from the shadow axis and classifies by it (`findLunarEclipsesInRange`, doc 111 §1.41 b, where the
 second cancellation that re-measurement exposed — Chauvenet's ×1.02 shadow where the canon uses
 Danjon's 1/85 — is recorded). Against the canon the residual is
-<!--v:lunarCanonTimingSdGreatestMin-->1.4<!--/v--> min sd with the node term gone
+<!--v:lunarCanonTimingSdGreatestMin-->1.5<!--/v--> min sd with the node term gone
 (<!--v:lunarCanonGreatestNodeTermMin-->0.04<!--/v--> min), the direct anomaly term at
 <!--v:lunarCanonGreatestAnomalyTermMin-->0.1<!--/v--> min (it stood at
 <!--v:lunarCanonGreatestAnomalyTermBeforeCompletionMin-->1.7<!--/v--> min in cos M′ before the ϖ/Ω
-completion below), and <!--v:lunarCanonGreatestRemainderMin-->1.4<!--/v--> min after it — the
+completion below), and <!--v:lunarCanonGreatestRemainderMin-->1.5<!--/v--> min after it — the
 finder's own remainder, whose spectrum holds no line but the span-scale swing (the series table).
 
 A cos M′ term in a timing residual is a phase of M′, and a third instrument places it: Meeus
@@ -329,7 +329,7 @@ construction — and carried 0.13 and 0.20 of their T³ + T⁴ tails at −1500;
 the model's cubic had the opposite sign). Since the completion (below) the same reads carry
 <!--v:lunarPerigeeTailShareAtMinus1500-->1.07<!--/v--> and
 <!--v:lunarNodeTailShareAtMinus1500-->1.02<!--/v--> of the tails, the model's M′ sits
-<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.04<!--/v-->° from the polynomial at −1500 and
+<!--v:lunarArgumentMpAheadAtMinus1500Deg-->−0.03<!--/v-->° from the polynomial at −1500 and
 <!--v:lunarArgumentMpAheadAtMinus3000Deg-->−0.04<!--/v-->° at −3000, and the model − Meeus cos M′
 term by era is <!--v:lunarCanonModelAnomalyTermMinus1000To0Min-->0.2<!--/v--> and
 <!--v:lunarCanonModelAnomalyTermMinus1999ToMinus1000Min-->0.3<!--/v--> min (the era table below).
@@ -355,79 +355,79 @@ scalings, no new constant, zero through T², bounded at the taper edge and froze
 <!--v:lunarCompletionFrozenNodePastDeg-->−14.4<!--/v-->° on Ω on the past side — doc 66); the
 bundle's secular Taylor check had already reproduced Meeus's ϖ T³ at 96.6 %. Since it the shipped
 lunar-canon residual holds no full-moon-cycle line (the series table below), the tight canon
-recall is <!--v:lunarCanonRecallTightPercent-->91.87<!--/v--> %, and doc 102's dense-target
+recall is <!--v:lunarCanonRecallTightPercent-->92.13<!--/v--> %, and doc 102's dense-target
 corpus moved with the Moon: its −400 century's standard error fell from 188 to
 <!--v:lunarDenseSeMinus400Seconds-->168<!--/v--> s while its full-stack ablation χ² rose from
-34.0 to <!--v:lunarDenseChi2FullStack-->34.1<!--/v--> — the century medians moved by up to
+34.0 to <!--v:lunarDenseChi2FullStack-->33.6<!--/v--> — the century medians moved by up to
 47 s as the corrected Moon re-timed the ancient records, out of sample for the ΔT stack.
 
 <!-- generated:doc112-lunar -->
 | the lunar canon against the finder | value |
 |:---|---:|
 | matched eclipses | 12,056 |
-| residual in UT (canon UT − model UT, the shipped greatest-eclipse instant) | -3.08 ± 6.84 min |
-| residual in dynamical time (canon TD − model TT, the shipped instant) | -0.39 ± 1.41 min |
+| residual in UT (canon UT − model UT, the shipped greatest-eclipse instant) | -2.98 ± 6.77 min |
+| residual in dynamical time (canon TD − model TT, the shipped instant) | -0.29 ± 1.50 min |
 | its node term in the five-term fit (sin 2F) | 0.04 min |
-| its direct anomaly term (cos M′, sin M′) — the model's M′ against the ephemeris's | 0.08 min; remainder 1.405 min sd |
-| the same residual at the OPPOSITION instant the finder bisects first (the record of §1.41 b) | -0.38 ± 9.90 min |
+| its direct anomaly term (cos M′, sin M′) — the model's M′ against the ephemeris's | 0.08 min; remainder 1.503 min sd |
+| the same residual at the OPPOSITION instant the finder bisects first (the record of §1.41 b) | -0.28 ± 9.91 min |
 | the node distance u of the mean argument of latitude at the canon instant spans | -22.2° … 22.3° |
-| regression of the dynamical-time residual on u | slope -0.8603 min/°, r = -0.9303 |
-| regression on sin 2F | slope -25.90 min, r = -0.9325 |
-| regression on gamma (its sign flips between the nodes) | r = 0.0001 |
-| residual after the sin 2F term | 3.575 min sd |
+| regression of the dynamical-time residual on u | slope -0.8603 min/°, r = -0.9289 |
+| regression on sin 2F | slope -25.90 min, r = -0.9312 |
+| regression on gamma (its sign flips between the nodes) | r = 0.0000 |
+| residual after the sin 2F term | 3.614 min sd |
 | correlation of sin 2F with sin M′ under eclipse sampling (the one-term slope's bias) | -0.322 |
 
 | the five-term fit of the dynamical-time residual | fitted (min) | the shadow geometry predicts |
 |:---|---:|---:|
-| sin 2F (the node term) | -29.39 | -29.62 (−i²Ḟ/2λ̇²) |
+| sin 2F (the node term) | -29.40 | -29.62 (−i²Ḟ/2λ̇²) |
 | sin 2F · cos M′ (the speed of date on it), as a ratio to the node term | -0.143 | -0.128 (≈ −2.3 e) |
 | sin 2F · sin M′ | 0.01 | 0 |
-| cos M′ (direct) | -0.06 | 0 |
+| cos M′ (direct) | -0.07 | 0 |
 | sin M′ (direct) | -4.71 | 0 |
 | the direct anomaly term's amplitude | 4.71 | 0 |
-| residual after the five terms | 1.435 min sd | |
+| residual after the five terms | 1.532 min sd | |
 
 | by eclipse type | n | slope on u (min/°) | r |
 |:---|---:|---:|---:|
-| Penumbral | 4,370 | -0.9054 | -0.9616 |
-| Partial | 4,207 | -0.8298 | -0.9028 |
-| Total | 3,479 | -0.4057 | -0.5812 |
+| Penumbral | 4,370 | -0.9055 | -0.9609 |
+| Partial | 4,207 | -0.8298 | -0.9008 |
+| Total | 3,479 | -0.4056 | -0.5734 |
 
 | era | n | canon − Meeus 49: sd → after the definition terms (min) | its cos M′ | model − Meeus 49: sd (min) | its cos M′ (min) | the model's M′ phase it implies | the polynomial's own T³+T⁴ in M′ at the midpoint |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| -1999 … -1000 | 2,428 | 9.89 → 1.77 | 0.02 | 0.48 | 0.35 | -0.034° | -0.717° |
-| -1000 … 0 | 2,387 | 9.72 → 1.66 | 0.01 | 0.39 | 0.17 | -0.016° | -0.251° |
+| -1999 … -1000 | 2,428 | 9.89 → 1.77 | 0.02 | 0.49 | 0.35 | -0.034° | -0.717° |
+| -1000 … 0 | 2,387 | 9.72 → 1.66 | 0.01 | 0.40 | 0.17 | -0.017° | -0.251° |
 | 0 … 1000 | 2,394 | 9.72 → 1.56 | 0.05 | 0.33 | 0.02 | -0.002° | -0.052° |
 | 1000 … 1600 | 1,448 | 9.82 → 1.52 | 0.00 | 0.30 | -0.04 | 0.004° | -0.005° |
 | 1600 … 2200 | 1,450 | 9.80 → 1.49 | 0.04 | 0.31 | -0.06 | 0.006° | -0.000° |
-| 2200 … 3000 | 1,946 | 9.89 → 1.47 | 0.04 | 0.37 | -0.04 | 0.004° | 0.003° |
+| 2200 … 3000 | 1,946 | 9.89 → 1.47 | 0.04 | 0.38 | -0.04 | 0.004° | 0.003° |
 
 | epoch | model − polynomial: L′ (″) | M′ (″) | F (″) | perigee ϖ (″) | the polynomial's T³+T⁴ in ϖ (″) | share the model carries | node Ω (″) | the polynomial's T³+T⁴ in Ω (″) | share |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| -3000 | 20 | -156 | 12 | 176 | 6805 | 1.03 | 8 | -1334 | 0.99 |
-| -2500 | 19 | -162 | 21 | 181 | 4875 | 1.04 | -2 | -945 | 1.00 |
-| -2000 | 18 | -151 | 25 | 168 | 3363 | 1.05 | -7 | -645 | 1.01 |
-| -1500 | 16 | -129 | 25 | 145 | 2212 | 1.07 | -9 | -419 | 1.02 |
-| -1000 | 14 | -102 | 23 | 116 | 1368 | 1.08 | -9 | -256 | 1.04 |
-| -584 | 12 | -79 | 19 | 91 | 860 | 1.11 | -8 | -159 | 1.05 |
-| -500 | 11 | -74 | 19 | 86 | 777 | 1.11 | -7 | -144 | 1.05 |
-| -135 | 9 | -56 | 15 | 65 | 477 | 1.14 | -6 | -87 | 1.07 |
-| 0 | 8 | -49 | 14 | 57 | 390 | 1.15 | -5 | -71 | 1.08 |
-| 500 | 5 | -28 | 9 | 33 | 161 | 1.21 | -3 | -29 | — |
-| 1000 | 3 | -13 | 4 | 15 | 47 | 1.33 | -2 | -8 | — |
+| -3000 | 34 | -142 | 26 | 176 | 6805 | 1.03 | 8 | -1334 | 0.99 |
+| -2500 | 31 | -150 | 33 | 181 | 4875 | 1.04 | -2 | -945 | 1.00 |
+| -2000 | 28 | -141 | 35 | 168 | 3363 | 1.05 | -7 | -645 | 1.01 |
+| -1500 | 24 | -121 | 33 | 145 | 2212 | 1.07 | -9 | -419 | 1.02 |
+| -1000 | 20 | -96 | 29 | 116 | 1368 | 1.08 | -9 | -256 | 1.04 |
+| -584 | 16 | -74 | 24 | 90 | 860 | 1.11 | -8 | -159 | 1.05 |
+| -500 | 16 | -70 | 23 | 86 | 777 | 1.11 | -7 | -144 | 1.05 |
+| -135 | 12 | -52 | 18 | 65 | 477 | 1.14 | -6 | -87 | 1.07 |
+| 0 | 11 | -46 | 16 | 57 | 390 | 1.15 | -5 | -71 | 1.08 |
+| 500 | 7 | -27 | 10 | 33 | 161 | 1.21 | -3 | -29 | — |
+| 1000 | 3 | -12 | 5 | 15 | 47 | 1.33 | -2 | -8 | — |
 | 1500 | 1 | -3 | 1 | 4 | 6 | — | -0 | -1 | — |
 | 2500 | 1 | -3 | 1 | 4 | -6 | — | -1 | 1 | — |
-| 3000 | 3 | -14 | 5 | 17 | -43 | 0.61 | -2 | 7 | — |
-| 4000 | 13 | -56 | 21 | 69 | -329 | 0.79 | -9 | 52 | 0.83 |
-| 5000 | 28 | -134 | 52 | 163 | -1061 | 0.85 | -23 | 160 | 0.85 |
+| 3000 | 4 | -13 | 6 | 17 | -43 | 0.61 | -2 | 7 | — |
+| 4000 | 17 | -52 | 26 | 69 | -329 | 0.79 | -9 | 52 | 0.83 |
+| 5000 | 37 | -125 | 61 | 162 | -1061 | 0.85 | -23 | 160 | 0.85 |
 
 | series | strongest lines (period yr, amplitude min, × floor, stands) |
 |:---|:---|
-| lunar-canon-TD | 2499.6511 / 0.731 / 3.9× / stands; 1666.4340 / 0.379 / 1.0× / stands |
-| lunar-canon-TD-anomaly-term-removed | 2499.6511 / 0.731 / 3.8× / stands; 1666.4340 / 0.380 / 1.0× / stands |
-| lunar-canon-TD-opposition | 3.6174 / 7.038 / 94.0× / stands; 1.2033 / 2.279 / 10.8× / stands; 1.3822 / 1.646 / 5.6× / stands; 1.8030 / 1.587 / 5.1× / stands; 3.6135 / 1.434 / 4.3× / stands; 1.8087 / 1.373 / 3.9× / stands |
-| lunar-canon-TD-opposition-node-term-removed | 1.1274 / 4.148 / 273.3× / stands; 1.1270 / 0.913 / 13.2× / stands; 3.6174 / 0.870 / 11.0× / stands; 1.1278 / 0.828 / 10.9× / stands; 2499.6511 / 0.738 / 8.6× / stands; 1.0593 / 0.600 / 5.7× / stands |
-| lunar-canon-TD-opposition-five-term-removed | 2499.6511 / 0.737 / 4.7× / stands; 1666.4340 / 0.379 / 1.3× / stands |
+| lunar-canon-TD | 2499.6511 / 0.783 / 3.5× / unstable |
+| lunar-canon-TD-anomaly-term-removed | 2499.6511 / 0.783 / 3.4× / unstable |
+| lunar-canon-TD-opposition | 3.6174 / 7.042 / 93.8× / stands; 1.2033 / 2.279 / 10.8× / stands; 1.3822 / 1.645 / 5.5× / stands; 1.8030 / 1.588 / 5.1× / stands; 3.6135 / 1.434 / 4.2× / stands; 1.8087 / 1.378 / 3.9× / stands |
+| lunar-canon-TD-opposition-node-term-removed | 1.1274 / 4.147 / 267.2× / stands; 1.1270 / 0.912 / 12.9× / stands; 3.6174 / 0.874 / 10.9× / stands; 1.1278 / 0.828 / 10.7× / stands; 2499.6511 / 0.790 / 9.7× / unstable; 1.0593 / 0.601 / 5.6× / stands |
+| lunar-canon-TD-opposition-five-term-removed | 2499.6511 / 0.789 / 4.2× / unstable; 1666.4340 / 0.409 / 1.1× / stands |
 <!-- /generated:doc112-lunar -->
 
 ## 8. The Earth's elements against La2004
@@ -476,15 +476,15 @@ either.
 | residual series analysed | 33 |
 | lines above the red-noise floor (p < 0.01 over each grid), span-scale families excluded | 38 |
 | of them named by an astronomical argument or a primary-family mixing tone within half the resolution | 23 |
-| span-scale families (a smooth curvature's Fourier terms, ≤ 6 cycles of the span) | 17 |
+| span-scale families (a smooth curvature's Fourier terms, ≤ 6 cycles of the span) | 15 |
 | lines above the floor the classifiers did not name, read against the probes (§3–§5) | 15 |
 | lines standing against their record with physics the instruments do not supply (one series each) | 0 |
 | lines that stood with named physics and were closed by a follow-up | 1 |
 | survivors without external physics in two independent series | 0 |
 
-Unnamed lines by series: lunar-canon-TD-opposition 1.203 (2.28); lunar-canon-TD-opposition 1.382 (1.65); lunar-canon-TD-opposition 1.803 (1.59); lunar-canon-TD-opposition 3.614 (1.43); lunar-canon-TD-opposition 3.621 (1.28); lunar-canon-TD-opposition 1.059 (1.15); lunar-canon-TD-opposition 2.237 (0.843); lunar-canon-TD-opposition 3.611 (0.827, unstable); lunar-canon-TD-opposition-node-term-removed 1.127 (4.15); lunar-canon-TD-opposition-node-term-removed 1.127 (0.913); lunar-canon-TD-opposition-node-term-removed 1.128 (0.828); lunar-canon-TD-opposition-node-term-removed 1.059 (0.600); lunar-canon-TD-opposition-node-term-removed 1.127 (0.539, unstable); lunar-canon-TD-opposition-node-term-removed 1.128 (0.513, unstable); lunar-canon-TD-opposition-node-term-removed 1.498 (0.460).
+Unnamed lines by series: lunar-canon-TD-opposition 1.203 (2.28); lunar-canon-TD-opposition 1.382 (1.64); lunar-canon-TD-opposition 1.803 (1.59); lunar-canon-TD-opposition 3.614 (1.43); lunar-canon-TD-opposition 3.621 (1.29); lunar-canon-TD-opposition 1.059 (1.15); lunar-canon-TD-opposition 2.237 (0.843); lunar-canon-TD-opposition 3.611 (0.827, unstable); lunar-canon-TD-opposition-node-term-removed 1.127 (4.15); lunar-canon-TD-opposition-node-term-removed 1.127 (0.912); lunar-canon-TD-opposition-node-term-removed 1.128 (0.828); lunar-canon-TD-opposition-node-term-removed 1.059 (0.601); lunar-canon-TD-opposition-node-term-removed 1.127 (0.539, unstable); lunar-canon-TD-opposition-node-term-removed 1.128 (0.513, unstable); lunar-canon-TD-opposition-node-term-removed 1.498 (0.461).
 
-Closed by the follow-up: lunar-canon-TD at 1.1274 yr (the full-moon cycle (the anomaly at full moon)) stood at 1.69 min over the whole span — the cos M′ term of the shipped instant's residual (the span mean of a term growing into the past: −0.5 / −2.0 / −5.7 min per millennium before 1000 in probes.lunarThirdInstrument; the sin M′ part of the opposition instant's 5-min pair was the definition offset's own form and left with the instant) — the model's perigee and node ride the deep eccentricity channel (the physical exponents s_ϖ, s_Ω on the model's own e(t)), Meeus-exact in T² by construction; their T³ is the channel's own ë, about a seventh of the secular-theory ë that ELP's polynomials embody — L′ carries that convention through lpSecularCompletion, ϖ and Ω do not (doc 66's "predicted-ë-vs-secular-ë" drift, here measured): the model's M′ runs ahead of the polynomial's by the complement, 0 in the fit window, 0.2° at −500, 0.54° at −1500, 1.66° at −3000 — and reads 0.08 min since apsidalNodalSecularCompletion (moon/arguments.cjs): L′'s secular-ë carrier scaled to ϖ and Ω — the model's M′ within 0.04° of the polynomial over ±3,000 yr; the model's M′ against the polynomial, before → after: 5965″ → -156″ at -3000, 1935″ → -129″ at -1500, 665″ → -74″ at -500, 325″ → -49″ at 0.
+Closed by the follow-up: lunar-canon-TD at 1.1274 yr (the full-moon cycle (the anomaly at full moon)) stood at 1.69 min over the whole span — the cos M′ term of the shipped instant's residual (the span mean of a term growing into the past: −0.5 / −2.0 / −5.7 min per millennium before 1000 in probes.lunarThirdInstrument; the sin M′ part of the opposition instant's 5-min pair was the definition offset's own form and left with the instant) — the model's perigee and node ride the deep eccentricity channel (the physical exponents s_ϖ, s_Ω on the model's own e(t)), Meeus-exact in T² by construction; their T³ is the channel's own ë, about a seventh of the secular-theory ë that ELP's polynomials embody — L′ carries that convention through lpSecularCompletion, ϖ and Ω do not (doc 66's "predicted-ë-vs-secular-ë" drift, here measured): the model's M′ runs ahead of the polynomial's by the complement, 0 in the fit window, 0.2° at −500, 0.54° at −1500, 1.66° at −3000 — and reads 0.08 min since apsidalNodalSecularCompletion (moon/arguments.cjs): L′'s secular-ë carrier scaled to ϖ and Ω — the model's M′ within 0.04° of the polynomial over ±3,000 yr; the model's M′ against the polynomial, before → after: 5965″ → -142″ at -3000, 1935″ → -121″ at -1500, 665″ → -70″ at -500, 325″ → -46″ at 0.
 <!-- /generated:doc112-decision -->
 
 By the plan's rule the framework stands as what it is: no line stands without physics, and the

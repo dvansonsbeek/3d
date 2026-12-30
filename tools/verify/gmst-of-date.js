@@ -75,6 +75,10 @@ const OUT = path.join(ROOT, 'data', 'gmst-of-date.json');
 const INPUT_FILES = [
   'tools/verify/gmst-of-date.js', 'tools/lib/deep-orbital-history.js', 'packages/physics/src/eclipse/besselian.cjs',
   'packages/physics/src/earth/frame-of-date.cjs', 'public/input/astro-reference.json', ...modelSourceFiles(),
+  // the banks the model below is SEATED on (doc 111 §1.16): a seat is bit-identical to the walk only when the bank
+  // was walked on the same code — written before the banks in a cascade, this record read an inconsistent state
+  // (the deep rate rows moved 3e-5° and its own gate caught it, 2026-12-30)
+  'data/spin-axis-checkpoints.json', 'data/lunar-cumulative-checkpoints.json', 'data/obliquity-beat-table.json',
 ];
 const record = { referee: [], shipped: [], rate: [] };
 

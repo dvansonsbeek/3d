@@ -24,11 +24,11 @@
    "modelFit": {
     "pArcsecPerYr": 50.508500000000176,
     "periodYr": 40937.62708972524,
-    "rmsArcsec": 744.1465374039475
+    "rmsArcsec": 744.1465402730091
    },
    "modelPredicted": {
-    "pMeanArcsecPerYr": 50.50314339374856,
-    "periodYr": 40944.55502056452
+    "pMeanArcsecPerYr": 50.5031433950138,
+    "periodYr": 40944.55501892785
    },
    "la2004Fit": {
     "pArcsecPerYr": 50.53800000000019,
@@ -44,76 +44,76 @@
    "13": {
     "hybridRmsArcsec": 529.2476569442083,
     "hybridCorr": 0.9948674108187114,
-    "modeTableRmsArcsec": 529.863172875559,
-    "modeTableCorr": 0.9947930048823271
+    "modeTableRmsArcsec": 529.863172875772,
+    "modeTableCorr": 0.9947930048823096
    },
    "50": {
     "hybridRmsArcsec": 388.51527105787665,
     "hybridCorr": 0.998130176513613,
-    "modeTableRmsArcsec": 389.642676836111,
-    "modeTableCorr": 0.9981564557146531
+    "modeTableRmsArcsec": 389.6426768362914,
+    "modeTableCorr": 0.9981564557146336
    },
    "130": {
     "hybridRmsArcsec": 379.9072713735999,
     "hybridCorr": 0.9961814700941122,
-    "modeTableRmsArcsec": 374.4043809989162,
-    "modeTableCorr": 0.996629560576202
+    "modeTableRmsArcsec": 374.4043810045857,
+    "modeTableCorr": 0.996629560575794
    },
    "270": {
     "hybridRmsArcsec": 429.2581076727405,
     "hybridCorr": 0.992461552403612,
-    "modeTableRmsArcsec": 424.0632719053781,
-    "modeTableCorr": 0.9930995564392813
+    "modeTableRmsArcsec": 424.0632719649206,
+    "modeTableCorr": 0.9930995564354385
    },
    "600": {
     "hybridRmsArcsec": 586.3751215407631,
     "hybridCorr": 0.9732954978785183,
-    "modeTableRmsArcsec": 576.7732897625999,
-    "modeTableCorr": 0.9750962972508839
+    "modeTableRmsArcsec": 576.7732900690256,
+    "modeTableCorr": 0.9750962972168996
    },
    "1000": {
     "hybridRmsArcsec": 685.980442527142,
     "hybridCorr": 0.9483355600551645,
-    "modeTableRmsArcsec": 684.0287835991605,
-    "modeTableCorr": 0.9499960580198793
+    "modeTableRmsArcsec": 684.0287841936112,
+    "modeTableCorr": 0.9499960579139441
    }
   },
   "windowsEra": {
    "13": {
     "hybridRmsArcsec": 49.94415695669994,
     "hybridCorr": 0.9998292700133361,
-    "modeTableRmsArcsec": 529.863172875559,
-    "modeTableCorr": 0.9947930048823271
+    "modeTableRmsArcsec": 529.863172875772,
+    "modeTableCorr": 0.9947930048823096
    },
    "50": {
     "hybridRmsArcsec": 426.79760691247645,
     "hybridCorr": 0.990569439189949,
-    "modeTableRmsArcsec": 389.642676836111,
-    "modeTableCorr": 0.9981564557146531
+    "modeTableRmsArcsec": 389.6426768362914,
+    "modeTableCorr": 0.9981564557146336
    },
    "130": {
     "hybridRmsArcsec": 488.2114759878196,
     "hybridCorr": 0.9820574951036035,
-    "modeTableRmsArcsec": 374.4043809989162,
-    "modeTableCorr": 0.996629560576202
+    "modeTableRmsArcsec": 374.4043810045857,
+    "modeTableCorr": 0.996629560575794
    },
    "270": {
     "hybridRmsArcsec": 489.73940389267403,
     "hybridCorr": 0.9821222320716145,
-    "modeTableRmsArcsec": 424.0632719053781,
-    "modeTableCorr": 0.9930995564392813
+    "modeTableRmsArcsec": 424.0632719649206,
+    "modeTableCorr": 0.9930995564354385
    },
    "600": {
     "hybridRmsArcsec": 547.8313768143058,
     "hybridCorr": 0.9724534892707589,
-    "modeTableRmsArcsec": 576.7732897625999,
-    "modeTableCorr": 0.9750962972508839
+    "modeTableRmsArcsec": 576.7732900690256,
+    "modeTableCorr": 0.9750962972168996
    },
    "1000": {
     "hybridRmsArcsec": 643.8617805820004,
     "hybridCorr": 0.9496615211707274,
-    "modeTableRmsArcsec": 684.0287835991605,
-    "modeTableCorr": 0.9499960580198793
+    "modeTableRmsArcsec": 684.0287841936112,
+    "modeTableCorr": 0.9499960579139441
    }
   }
  },
@@ -125,7 +125,7 @@
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
    "data/nbody-deep-secular-modes.json": "sha256-content:b22d244d2db21cdd9dc62eb950efe676ef04f94ad82d4f4d65d45b7335f5f80f",
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
-   "data/nbody-secular-walk.json": "sha256-content:55815e07203232278b775d59029a3e89e7ee80d1fd82016729fd84424a629151",
+   "data/nbody-secular-walk.json": "sha256-content:df620bb4773bf27bc97603d7205614d0350cc106504e93ce888e319ee01691b3",
    "packages/physics/src/climate/committed-melt.cjs": "sha256-tokens:1d991fb2e67fc1aa9c94b4a6d37a8ddc9f8a3111a4b4abd683a16ee20b234167",
    "packages/physics/src/climate/forecast-artifact.cjs": "sha256-tokens:0006d1e1e3fac09b6c318df643a114fedde4ebd684fbfe7ad41383cc0368505c",
    "packages/physics/src/climate/gia-channel.cjs": "sha256-tokens:d60d21fb483ed98a6ed7002e7c77e8b29e0018dd091cbf3105e8f76ec5c5f0f5",
@@ -147,7 +147,7 @@
    "packages/physics/src/model/earth-scalars.js": "sha256-tokens:36e5165a8619b3f9973db69bd278ea89bd605dd3e2fd3c6127112d0afe1c6bf7",
    "packages/physics/src/model/inv-plane-elements.js": "sha256-tokens:b74bf76b63eb13f36556d9d803cc310ed69b63657c0d18800573e623bec93a4a",
    "packages/physics/src/model/lunar-theory.js": "sha256-tokens:f2a42cba07f16b781c008c0ba6c2e7086fe57a132e326105158e3412b04ffa28",
-   "packages/physics/src/model/moon-epoch.js": "sha256-tokens:0b95c67c7ead1d5f0589732d11708a3075b3438eee5a993b3def8124ba69a454",
+   "packages/physics/src/model/moon-epoch.js": "sha256-tokens:c8067612f8d79f21251313d23c5493ec14b807ab93a1e93ebfce72a089418a33",
    "packages/physics/src/model/one-source-movement.js": "sha256-tokens:c32bedaceb5796907c0db0ad88b058909a1db2045049ae79cfaf267e3b3b9f3e",
    "packages/physics/src/model/planet-elements-of-date.js": "sha256-tokens:7e928fa821b176fe889fcb3aad108bd32167bbba7793ad61ea7fad7e377cd499",
    "packages/physics/src/model/planet-records.js": "sha256-tokens:a45d79221130d4bab45e46b22cc66ce99089fa4af26dcd4a8c65206f96a87fd0",

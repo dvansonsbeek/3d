@@ -168,8 +168,8 @@ the gate it became.
 - **A campaign recording hashes what it RUNS ON, or it goes stale unseen** —
   after a model change run the campaign generators plain even when the
   freshness gate passes; a declaration names the MODULES a tier runs on,
-  never a shim that re-exports them (a shim's tokens do not move when the
-  chain's do). (§1.16)
+  never a shim that re-exports them nor only the chain that imports them
+  (the lunar bank runs on `moon/month-chain` and had not named it). (§1.16)
 - **A fit-window edge phase-locked to the lattice masquerades as physics** —
   check the edge/interior split before believing a phase-binned feature. (§1.17)
 - **A structural list has ONE home** — grep for the literal list; a registry key
@@ -348,8 +348,9 @@ the gate it became.
   and diagnosed from the outside in** — measure an instrument's resolution on
   the quantity BEFORE writing its tolerance; a cross-integrator rule reads both
   through ONE extractor; an implementation check compares the same quantity on
-  the same instrument. The real system's 405-kyr exponent is two-source
-  (`w5-mass-exponents.js`, `w5-rebound-cross-check.js`). (§1.56)
+  the same instrument; a cross-runtime gate on a deep cycle COUNT judges the same
+  INSTANT in the count's grain, never "the same first event". The real system's
+  405-kyr exponent is two-source (`w5-mass-exponents.js`, `w5-rebound-cross-check.js`). (§1.56)
 - **A resolution rule is set on the axis it is read on, and a polynomial
   through p + 1 points is an interpolation** — a difference of two lines
   inherits their resolution times the line-to-beat ratio; a line is followed
@@ -430,7 +431,9 @@ the gate it became.
   composition rode a different day in three of its four homes (the package's
   mean-day Y, the registry tool's kinematic count, the panel's SI-day lines);
   ONE home `model/one-source-movement` `tropicalYearLodRealDays`, every surface
-  a READ, the probe's `dayRows` pair the instrument. (§1.69)
+  a READ, the probe's `dayRows` pair the instrument. The Moon's solar shift is
+  a·μ·T_M/Y with BOTH periods in seconds (`moon/month-chain`): the J2000 month's
+  day count on the day of date read the Devonian month 97 s short. (§1.69)
 - **A gate's finding is a failure or it is nothing** — a warning inside a green
   chain is unread (a comment edit in a shipped slice passed 40/40 as a ⚠ and
   failed the next chain as a stale version); a gate that judges history
