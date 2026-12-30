@@ -432,15 +432,36 @@ export function createApi() {
           statistics: F.statisticsAt(jdTT),
         };
       };
-      const rows = t.years.map((y) => ({
-        year: y,
-        distanceKm: model.moon.distanceKmAtYear(y),
-        siderealMonthDays: model.moon.siderealMonthDaysAtYear(y),
-        // PLAN 31 B — the Moon's axial tilt of date: the Cassini state on the regime of date with its band
-        // and its occupied state (ONE home @essrt/physics moon/cassini-state); null beyond the cited history
-        axialTiltOfDate: model.moon.axialTiltAtYear(y),
-        eclipseFormula: eclipseFormulaAtYear(y),
-      }));
+      // The month chain of date (deltat/deep-time-chain → moon/month-chain, the simulator's Moon rows): the
+      // five months, the perigee and node periods against the fixed stars (the Laplace regime's published
+      // form) and the beat of the anomalistic and draconic months, in SI SECONDS — the chain's own unit; a
+      // reader counting them in solar days of date divides by /v1/epoch's lodMeanSeconds, as the simulator
+      // does. Null beyond the cited histories, never a fallback. The equinox-of-date variants are frame
+      // arithmetic on T_p (axialPrecessionYears): node 1/(1/T − 1/T_p), perigee 1/(1/T + 1/T_p).
+      /** @param {number|null} v */
+      const orNull = (v) => (v === null || !Number.isFinite(v) ? null : v);
+      const rows = t.years.map((y) => {
+        const tMa = model.epoch.yearToTMa(y);
+        return {
+          year: y,
+          distanceKm: model.moon.distanceKmAtYear(y),
+          distanceCorrectedKm: orNull(model.moon.distanceCorrectedKmAtYear(y)),
+          siderealMonthDays: model.moon.siderealMonthDaysAtYear(y),
+          siderealMonthSeconds: orNull(chain.meanMoonSiderealMonthAtAge(tMa)),
+          synodicMonthSeconds: orNull(chain.meanSynodicMonthAtAge(tMa)),
+          tropicalMonthSeconds: orNull(chain.meanTropicalMonthAtAge(tMa)),
+          anomalisticMonthSeconds: orNull(chain.meanAnomalisticMonthAtAge(tMa)),
+          draconicMonthSeconds: orNull(chain.meanNodalMonthAtAge(tMa)),
+          perigeePrecessionSeconds: orNull(chain.meanLunarPerigeePrecessionAtAge(tMa)),
+          nodeRegressionSeconds: orNull(chain.meanLunarNodePrecessionAtAge(tMa)),
+          apsidalMeetsNodalSeconds: orNull(chain.meanApsidalMeetsNodalAtAge(tMa)),
+          freeInclinationDeg: orNull(chain.meanLunarFreeInclinationDegAtAge(tMa)),
+          // PLAN 31 B — the Moon's axial tilt of date: the Cassini state on the regime of date with its band
+          // and its occupied state (ONE home @essrt/physics moon/cassini-state); null beyond the cited history
+          axialTiltOfDate: model.moon.axialTiltAtYear(y),
+          eclipseFormula: eclipseFormulaAtYear(y),
+        };
+      });
       return envelope({
         identity: id,
         inputEcho: { path, ...t.echo },

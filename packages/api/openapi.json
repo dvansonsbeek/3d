@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "ESSRT Model API",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "description": "HTTP surface over the assembled ESSRT model (@essrt/physics createModel). Deterministic: same model version + same request => byte-identical body, verifiable by ETag. Every response carries the provenance envelope; out-of-domain epochs are refused (RFC 9457 problem+json), never extrapolated. JD inputs are JD(TT) except where a route says UT (the eclipse search and the rise/set tier). Every data payload is described by a named schema under components.schemas; the API gate holds each served payload to its schema in both directions (no undeclared field is served, no declared field goes unserved).",
     "license": { "name": "AGPL-3.0-or-later" }
   },
@@ -294,8 +294,18 @@
         "type": "object",
         "properties": {
           "year": { "type": "number" },
-          "distanceKm": { "type": "number", "description": "the Moon's mean distance of date, km — the cited Earth–Moon history" },
-          "siderealMonthDays": { "type": "number", "description": "the sidereal month of date, SI days" },
+          "distanceKm": { "type": "number", "description": "the Moon's mean distance of date, km — the cited Earth–Moon history (Farhat et al. 2022)" },
+          "distanceCorrectedKm": { "type": ["number", "null"], "description": "the Kepler-effective distance of date, km — the cited distance plus the solar tidal shift Δa of date; null beyond the history" },
+          "siderealMonthDays": { "type": "number", "description": "the sidereal month of date in solar days of date (the model's published moon.siderealMonthDaysAtYear: the Δa-corrected Kepler month over the mean day)" },
+          "siderealMonthSeconds": { "type": ["number", "null"], "description": "the sidereal month of date in SI seconds — the month chain's Kepler month on the Δa-corrected distance of date; null beyond the history" },
+          "synodicMonthSeconds": { "type": ["number", "null"], "description": "the synodic month of date, SI seconds — the sidereal month beating against the sidereal year of date (29.5306 d at J2000)" },
+          "tropicalMonthSeconds": { "type": ["number", "null"], "description": "the tropical month of date, SI seconds — the sidereal month less the equinox's motion over one month, one turn per T_p(t)" },
+          "anomalisticMonthSeconds": { "type": ["number", "null"], "description": "the anomalistic month of date (perigee to perigee), SI seconds — the sidereal month beating against the perigee's period" },
+          "draconicMonthSeconds": { "type": ["number", "null"], "description": "the draconic (nodal) month of date, SI seconds — the sidereal month beating against the node's regression" },
+          "perigeePrecessionSeconds": { "type": ["number", "null"], "description": "the perigee's period of date against the fixed stars, SI seconds — the Laplace regime's oblateness term of date plus the solar term (3,232.6 d at J2000); the equinox-of-date period is 1/(1/T + 1/T_p)" },
+          "nodeRegressionSeconds": { "type": ["number", "null"], "description": "the node's regression period of date against the fixed stars, SI seconds (6,793.5 d at J2000; the eclipse statistics' nodeRegressionDays is the same period in days); the equinox-of-date period is 1/(1/T − 1/T_p)" },
+          "apsidalMeetsNodalSeconds": { "type": ["number", "null"], "description": "the beat of the anomalistic and draconic months — perigee and ascending node realign, SI seconds (2,190 d at J2000)" },
+          "freeInclinationDeg": { "type": ["number", "null"], "description": "the Moon's free inclination to its Laplace plane of date, degrees (5.157° at J2000, 16° at the history's edge; the eclipse statistics' inclinationDeg is the orbit's inclination to the ecliptic of date)" },
           "axialTiltOfDate": { "oneOf": [{ "$ref": "#/components/schemas/MoonAxialTilt" }, { "type": "null" }], "description": "null beyond the cited history" },
           "eclipseFormula": { "oneOf": [{ "$ref": "#/components/schemas/EclipseFormula" }, { "type": "null" }] }
         }
@@ -546,7 +556,7 @@
       "get": { "summary": "Earth at epoch(s): the hybrid obliquity with its band (inside ±10 Myr), the cited mean obliquity of date, the drawn-scene tilt with its band, eccentricity, inclination, perihelion longitude and ascending node", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/EarthData" } } }] } } } }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/moon": {
-      "get": { "summary": "The Moon at epoch(s): distance, sidereal month, the Cassini-state tilt of date, and the eclipse formula of date — the next lunar and solar eclipse after the epoch, the recurrences of date and the eclipse statistics on the mean elements, tagged by regime (certified inside the canon's span −1999…+3000, reproducible beyond)", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/MoonData" } } }] } } } }, "422": { "$ref": "#/components/responses/Problem" } } }
+      "get": { "summary": "The Moon at epoch(s): the distance, the five months of date, the perigee and node periods against the fixed stars with their beat, the free inclination to the Laplace plane, the Cassini-state tilt of date, and the eclipse formula of date — the next lunar and solar eclipse after the epoch, the recurrences of date and the eclipse statistics on the mean elements, tagged by regime (certified inside the canon's span −1999…+3000, reproducible beyond)", "parameters": [{ "$ref": "#/components/parameters/year" }, { "$ref": "#/components/parameters/jd" }, { "$ref": "#/components/parameters/years" }, { "$ref": "#/components/parameters/jds" }, { "$ref": "#/components/parameters/start" }, { "$ref": "#/components/parameters/stop" }, { "$ref": "#/components/parameters/step" }], "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/MoonData" } } }] } } } }, "422": { "$ref": "#/components/responses/Problem" } } }
     },
     "/v1/bodies": {
       "get": { "summary": "List the bodies (the seven planets of the model's N-body chain) with the accuracy statement", "responses": { "200": { "description": "Envelope", "content": { "application/json": { "schema": { "allOf": [{ "$ref": "#/components/schemas/Envelope" }, { "type": "object", "properties": { "data": { "$ref": "#/components/schemas/BodiesData" } } }] } } } } } }

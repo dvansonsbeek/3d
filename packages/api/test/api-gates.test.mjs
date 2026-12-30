@@ -188,6 +188,37 @@ for (const url of SAMPLE_REQUESTS) {
   if (Math.abs(dev.axialPrecessionYears - 21282) > 1) failures.push(`epoch axialPrecessionYears@Devonian (the composed period): ${dev.axialPrecessionYears}`);
   const earth = dataOf('/v1/earth?year=2000').years[0];
   if (Math.abs(earth.obliquityDeg - 23.4393) > 0.0002) failures.push(`earth obliquity@2000: ${earth.obliquityDeg}`);
+  // The Moon's month chain of date — READS of the chain, so the months close on each other EXACTLY (the
+  // anomalistic and draconic months are the sidereal month's beats against the perigee's and node's periods,
+  // the realignment their own beat); the J2000 values are the observed months (synodic 29.530589 d); the
+  // node's period is the eclipse statistics' nodeRegressionDays (the chain's, in days); the published
+  // siderealMonthDays ≡ the chain's month over the SI day at J2000. At the Devonian the months are SHORTER in
+  // SI seconds (the Moon nearer — Kepler; they read longer only in solar days of date, the day being shorter),
+  // the perigee and node periods longer, the free inclination larger (5.27° against 5.157°).
+  {
+    const m = dataOf('/v1/moon?year=2000').years[0];
+    const D = 86400;
+    if (Math.abs(m.synodicMonthSeconds / D - 29.530589) > 1e-5) failures.push(`moon synodicMonthSeconds@2000: ${m.synodicMonthSeconds / D} d`);
+    if (Math.abs(m.anomalisticMonthSeconds / D - 27.55455) > 1e-4) failures.push(`moon anomalisticMonthSeconds@2000: ${m.anomalisticMonthSeconds / D} d`);
+    if (Math.abs(m.draconicMonthSeconds / D - 27.21222) > 1e-4) failures.push(`moon draconicMonthSeconds@2000: ${m.draconicMonthSeconds / D} d`);
+    if (Math.abs(m.perigeePrecessionSeconds / D - 3232.60) > 0.05) failures.push(`moon perigeePrecessionSeconds@2000: ${m.perigeePrecessionSeconds / D} d`);
+    const sid = m.siderealMonthSeconds, per = m.perigeePrecessionSeconds, node = m.nodeRegressionSeconds;
+    if (m.anomalisticMonthSeconds !== sid * per / (per - sid)) failures.push('moon anomalisticMonthSeconds is not the sidereal month\'s beat against the perigee period on the served values');
+    if (m.draconicMonthSeconds !== sid * node / (node + sid)) failures.push('moon draconicMonthSeconds is not the sidereal month\'s beat against the node period on the served values');
+    if (m.apsidalMeetsNodalSeconds !== m.draconicMonthSeconds * m.anomalisticMonthSeconds / (m.anomalisticMonthSeconds - m.draconicMonthSeconds)) failures.push('moon apsidalMeetsNodalSeconds is not the beat of the served anomalistic and draconic months');
+    if (Math.abs(node / D - m.eclipseFormula.statistics.nodeRegressionDays) > 1e-5) failures.push(`moon nodeRegressionSeconds (${node / D} d) parts from the statistics' nodeRegressionDays (${m.eclipseFormula.statistics.nodeRegressionDays})`);
+    if (Math.abs(sid / D - m.siderealMonthDays) > 1e-12) failures.push(`moon siderealMonthSeconds/86400 (${sid / D}) ≠ the published siderealMonthDays (${m.siderealMonthDays}) at J2000`);
+    if (Math.abs(m.freeInclinationDeg - 5.1573) > 1e-3) failures.push(`moon freeInclinationDeg@2000: ${m.freeInclinationDeg}`);
+    if (!(m.distanceCorrectedKm > m.distanceKm && m.distanceCorrectedKm - m.distanceKm < 1000)) failures.push(`moon distanceCorrectedKm@2000 should sit a few hundred km above the cited distance: ${m.distanceCorrectedKm} vs ${m.distanceKm}`);
+    const dm = dataOf('/v1/moon?year=-379998000').years[0];
+    for (const k of ['siderealMonthSeconds', 'synodicMonthSeconds', 'tropicalMonthSeconds', 'anomalisticMonthSeconds', 'draconicMonthSeconds']) {
+      if (!(dm[k] < m[k])) failures.push(`moon ${k}@Devonian should be shorter in SI seconds than today's (the Moon nearer): ${dm[k]} vs ${m[k]}`);
+    }
+    for (const k of ['perigeePrecessionSeconds', 'nodeRegressionSeconds']) {
+      if (!(dm[k] > m[k])) failures.push(`moon ${k}@Devonian should be longer than today's: ${dm[k]} vs ${m[k]}`);
+    }
+    if (!(dm.freeInclinationDeg > m.freeInclinationDeg && dm.freeInclinationDeg < 6)) failures.push(`moon freeInclinationDeg@Devonian: ${dm.freeInclinationDeg}`);
+  }
   const ss = dataOf('/v1/cardinal-points?year=2000&types=SS').years[0].points.SS;
   if (Math.abs(ss.jd - 2451716.575) > 0.1) failures.push(`SS 2000 JD: ${ss.jd}`);
   const val = dataOf('/v1/values/usnoLodJ2000');
