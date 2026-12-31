@@ -16349,8 +16349,12 @@ const VFP_CATEGORIES = [
             label: 'the minimum that keeps the early surface at 273 K (' + MM.initialMassRatioMin + ' M☉) to Kasting’s ceiling (' + MM.initialMassRatioMax + ' M☉), drawn at the Sun’s birth (' + MM.solarAgeGyr + ' Ga)' }; })()] },
     ],
     referenceBands: [
-      // on the longest window only (on the others the flat line at 1.10 would be the whole plot)
-      { name: 'Kasting’s limit — the flux above which Earth loses its water (as Minton & Malhotra 2007 state it)', color: '#f472b6', paperColor: '#be185d',
+      // Kasting's cap is on the TOTAL flux (the mass term × the standard luminosity evolution), so in this chart's
+      // units it is a CURVE: 1.10 divided by Minton & Malhotra's eq. 5 factor — 1.54 at the Sun's birth, 1.10 today,
+      // below it ahead. On the longest window only (on the others it would be the whole plot). The owner's
+      // question (2026-12-31): a flat 1.10 compared the cap with a quantity it does not bound.
+      { name: 'Kasting’s limit on the TOTAL flux (1.10 × today’s; as Minton & Malhotra 2007 state it), in the mass term’s units', color: '#f472b6', paperColor: '#be185d',
+        fn: (year) => { const MM = _PC.SOLAR_MASS_MINTON_MALHOTRA_2007; return MM.fluxCapRatio / MM.standardLuminosityFactorAtSunAgeGyr(MM.solarAgeGyr - (2000 - year) / 1e9); },
         range: [_PC.SOLAR_MASS_MINTON_MALHOTRA_2007.fluxCapRatio, _PC.SOLAR_MASS_MINTON_MALHOTRA_2007.fluxCapRatio], minWindowYears: 4e9 },
     ],
     // the Reading quotes the model's own factor live (never typed) and the referee's cited bounds
@@ -16358,7 +16362,15 @@ const VFP_CATEGORIES = [
       const MM = _PC.SOLAR_MASS_MINTON_MALHOTRA_2007, k = MASS_LUMINOSITY_EXPONENT + 2;
       const edgeMa = (2000 - (navigablePosRange().posMin + startmodelYear)) / 1e6;
       const pm = (ma) => { const v = _solarFluxFactorAt(2000 - ma * 1e6); return Number.isFinite(v) ? ((v - 1) * 1000).toFixed(1) : '—'; };
-      return 'Two cited laws turn the Sun’s mass of date into a flux at Earth: the orbit’s a ∝ 1/M (the adiabatic invariant, Driver 2) puts the flux ∝ a⁻² up by μ², and the main-sequence L ∝ M^P by μ^P — S/S₀ = μ^' + k + ' at P = ' + MASS_LUMINOSITY_EXPONENT + ' (Minton & Malhotra 2007 following Whitmire et al.; the two reference lines are the cited range ' + MASS_LUMINOSITY_EXPONENT_RANGE[0] + '–' + MASS_LUMINOSITY_EXPONENT_RANGE[1] + ' by the opacity sources). This is the MASS term only, beside the standard luminosity evolution the chart does not draw (the faint young Sun: their eq. 5’s standard factor gives ' + Math.round(100 / 1.4) + ' % of today’s luminosity at the Sun’s birth). On the model’s own μ(t) — today’s measured loss rate held constant, so μ(t) = a₀/a(t) grows into the past by a few 10⁻⁴ — the factor is +' + pm(2480) + ' ‰ at 2.48 Ga and +' + pm(edgeMa) + ' ‰ at the cited history’s end (' + Math.round(edgeMa).toLocaleString('en-US') + ' Ma), where the line stops: the model does not extrapolate the history. The referee is the massive-young-Sun hypothesis: Minton & Malhotra find a Sun born at ' + MM.initialMassRatioMin + '–' + MM.initialMassRatioMax + ' M☉ would be needed (the minimum keeps the early surface at 273 K; the ceiling is Kasting’s limit, a flux at no past time above ' + MM.fluxCapRatio + '× today’s, the dashed line on the longest window), a factor ' + Math.pow(MM.initialMassRatioMin, k).toFixed(2) + '–' + Math.pow(MM.initialMassRatioMax, k).toFixed(2) + ' through the same law, and conclude that the astronomical data do not support such a mass-loss history while they cannot rule it out. The model’s premise is the measured small rate, not a massive young Sun. The falsification criterion’s leg 3 — the rock-measured μ(2.48 Ga) under the mass history — carries a 1σ band wide enough to admit both through this law; that band (in the published values) is the ancient flux the data currently allow, the quantity a tighter leg 3 sharpens.';
+      return 'Two cited laws turn the Sun’s mass of date into a flux at Earth: the orbit’s a ∝ 1/M (the adiabatic invariant, Driver 2) puts the flux ∝ a⁻² up by μ², and the main-sequence L ∝ M^P by μ^P — S/S₀ = μ^' + k + ' at P = ' + MASS_LUMINOSITY_EXPONENT + ' (Minton & Malhotra 2007 following Whitmire et al.; the two reference lines are the cited range ' + MASS_LUMINOSITY_EXPONENT_RANGE[0] + '–' + MASS_LUMINOSITY_EXPONENT_RANGE[1] + ' by the opacity sources). This is the MASS term only, beside the standard luminosity evolution the chart does not draw (the faint young Sun: their eq. 5’s standard factor gives ' + Math.round(100 * MM.standardLuminosityFactorAtSunAgeGyr(0)) + ' % of today’s luminosity at the Sun’s birth). Kasting’s cap bounds the TOTAL flux, so on the longest window it is drawn in this chart’s units as a curve — ' + (MM.fluxCapRatio / MM.standardLuminosityFactorAtSunAgeGyr(0)).toFixed(2) + ' at the Sun’s birth, ' + MM.fluxCapRatio + ' today — and Minton & Malhotra’s ceiling of ' + MM.initialMassRatioMax + ' M☉ is where their band meets it. ' + (() => {
+        // where the cap meets the model's line the TOTAL flux is 1.10 × today's — the water-loss threshold; the year by
+        // bisection on the two curves, and the same crossing for the luminosity law alone (the mass term ≡ 1)
+        const cap = (yr) => MM.fluxCapRatio / MM.standardLuminosityFactorAtSunAgeGyr(MM.solarAgeGyr - (2000 - yr) / 1e9);
+        const cross = (/** @type {(yr: number) => number} */ line) => { let lo = 2000, hi = 2000 + 3e9; if (!(cap(lo) - line(lo) > 0) || !(cap(hi) - line(hi) < 0)) return NaN; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (cap(m) - line(m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; };
+        const yModel = cross((yr) => _solarFluxFactorAt(yr)), yLaw = cross(() => 1);
+        if (!Number.isFinite(yModel) || !Number.isFinite(yLaw)) return '';
+        return 'Where the cap meets the model’s line the total flux at Earth is ' + MM.fluxCapRatio.toFixed(2) + ' × today’s, the moist-greenhouse threshold above which Earth loses its water: ' + Math.round((yModel - 2000) / 1e6).toLocaleString('en-US') + ' Myr ahead on Minton & Malhotra’s luminosity law (Kasting 1988’s 1D value; 3D climate models put the runaway nearer 1.1–1.2 S₀ and 1–2 Gyr ahead — Leconte et al. 2013, Wolf & Toon 2015), the measured mass loss moving it ' + Math.round((yModel - yLaw) / 1e6) + ' Myr later than the luminosity law alone — a reading of cited laws, not a prediction of the model.';
+      })() + ' On the model’s own μ(t) — today’s measured loss rate held constant, so μ(t) = a₀/a(t) grows into the past by a few 10⁻⁴ — the factor is +' + pm(2480) + ' ‰ at 2.48 Ga and +' + pm(edgeMa) + ' ‰ at the cited history’s end (' + Math.round(edgeMa).toLocaleString('en-US') + ' Ma), where the line stops: the model does not extrapolate the history. The referee is the massive-young-Sun hypothesis: Minton & Malhotra find a Sun born at ' + MM.initialMassRatioMin + '–' + MM.initialMassRatioMax + ' M☉ would be needed (the minimum keeps the early surface at 273 K; the ceiling is Kasting’s limit, a flux at no past time above ' + MM.fluxCapRatio + '× today’s, the dashed line on the longest window), a factor ' + Math.pow(MM.initialMassRatioMin, k).toFixed(2) + '–' + Math.pow(MM.initialMassRatioMax, k).toFixed(2) + ' through the same law, and conclude that the astronomical data do not support such a mass-loss history while they cannot rule it out. The model’s premise is the measured small rate, not a massive young Sun. The falsification criterion’s leg 3 — the rock-measured μ(2.48 Ga) under the mass history — carries a 1σ band wide enough to admit both through this law; that band (in the published values) is the ancient flux the data currently allow, the quantity a tighter leg 3 sharpens.';
     },
   },
   {
@@ -19181,6 +19193,10 @@ function _vfpRefExtrema(category, yearMin, yearMax, scale) {
   for (const b of category.referenceBands || []) {
     if (b.minWindowYears && yearMax - yearMin < b.minWindowYears) continue;
     if (b.years && (b.years[1] < yearMin || b.years[0] > yearMax)) continue;
+    if (b.fn) {   // a limit CURVE (the solar flux row's cap in the mass term's units): its extrema over the window
+      for (let i = 0; i <= 64; i++) { const v = b.fn(yearMin + (yearMax - yearMin) * i / 64) * scale; if (Number.isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+      continue;
+    }
     for (const v of b.range) { lo = Math.min(lo, v * scale); hi = Math.max(hi, v * scale); }
   }
   return { lo, hi };
@@ -19196,6 +19212,16 @@ function _vfpRefPointsSVG(category, xScale, yScale, o) {
     const col = o.paper && b.paperColor ? b.paperColor : b.color;
     const from = b.years ? Math.max(b.years[0], o.yearMin) : o.yearMin, to = b.years ? Math.min(b.years[1], o.yearMax) : o.yearMax;
     if (to <= from) continue;
+    if (b.fn) {   // a limit CURVE: one dashed path sampled across the window, broken where it leaves the plot
+      let d = '', inPath = false;
+      for (let i = 0; i <= 200; i++) {
+        const yr = from + (to - from) * i / 200, v = b.fn(yr) * o.scale;
+        if (!Number.isFinite(v) || v < o.yMin || v > o.yMax) { inPath = false; continue; }
+        d += (inPath ? ' L' : ' M') + xScale(yr).toFixed(1) + ',' + yScale(v).toFixed(1); inPath = true;
+      }
+      if (d) bands += `<path data-vfp-ref-band="1" d="${d.trim()}" fill="none" stroke="${col}" stroke-width="1.2" stroke-dasharray="6,4"><title>${esc(b.name)}</title></path>`;
+      continue;
+    }
     const y0 = yScale(Math.min(o.yMax, Math.max(o.yMin, b.range[1] * o.scale))), y1 = yScale(Math.min(o.yMax, Math.max(o.yMin, b.range[0] * o.scale)));
     if (b.range[0] === b.range[1]) {   // a limit: one dashed line
       if (b.range[0] * o.scale < o.yMin || b.range[0] * o.scale > o.yMax) continue;
@@ -20040,7 +20066,10 @@ function renderVFPPaperChartAlt(category, altConfig) {
   // Axis labels; the page ends with the credit strip (no caption — the
   // Frame / References / Reading blocks stay on the screen form)
   const yAxisLabel = `<text x="16" y="${PAD.t + plotH / 2}" text-anchor="middle" dominant-baseline="middle" transform="rotate(-90,16,${PAD.t + plotH / 2})" fill="#444" font-size="12" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">${V.yLabel}</text>`;
-  const xAxisLabel = `<text x="${PAD.l + plotW / 2}" y="${H - 5}" text-anchor="middle" fill="#444" font-size="12" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">Years (BC / AD)</text>`;
+  // the axis reads as the ticks do: calendar years on the standard windows, ages in Ma (before J2000) and Myr ahead on a
+  // Gyr window (the solar flux row's — _vfpFmtYearBcAd switches at ten million years; the owner's export of 2026-12-31 read
+  // "Years (BC / AD)" under ticks of "4,000 Ma")
+  const xAxisLabel = `<text x="${PAD.l + plotW / 2}" y="${H - 5}" text-anchor="middle" fill="#444" font-size="12" font-weight="500" font-family="Inter,Helvetica,Arial,sans-serif">${yearMax - yearMin >= 1e7 ? 'Age (Ma before J2000) ← past · future → (+Myr)' : 'Years (BC / AD)'}</text>`;
   const Hp = H + CHART_EXPORT_CREDIT_H;
   // the referee's stage points and bands, in their print colours
   const pointsSVG = _vfpRefPointsSVG(category, xScale, yScale, { yearMin, yearMax, yMin, yMax, scale: (tabFor && tabFor.valueScale) || 1, paper: true });

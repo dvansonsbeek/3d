@@ -935,7 +935,7 @@
    "packages/physics/src/model/surface.js": "sha256-tokens:7924906047e0c6b524c78919d59e42ca7006aee07a3ef393f028c19a2c665757",
    "packages/physics/src/model/time-axis.js": "sha256-tokens:67383a32044715dfffc6c7e61feacc3748b8ceac3a6bedebc19b9e653dcd078b",
    "packages/physics/src/model/year-day-lengths.js": "sha256-tokens:f2a4dc0ea1b3ac1c6d653527aef90556621a5e7b3beb8ab9d67457f3ddf85d1a",
-   "packages/reference/src/published-curves.cjs": "sha256-tokens:4c084e67266454fe0cb67c7e80c6e55d8d310f17dbe96b6beb9a6441a4e0c51e",
+   "packages/reference/src/published-curves.cjs": "sha256-tokens:0552c70d5c1da0359c80123c016a1f3d0fab97dc31eebcefe21c0d6b1b3a54be",
    "public/input/ancient-eclipse-candidates.json": "sha256-content:52c38640e340ae369697da0160464b89f765a761c88a81b1d9935c956e18393a",
    "public/input/stephenson-2016-deltaT-polynomial.json": "sha256-content:c1dc0dfbbf2227e452e01d931d62c6e46e2f099cb9a84eb6b911f4be31cd5d27"
   }

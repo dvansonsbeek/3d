@@ -481,10 +481,13 @@ const SOLAR_MASS_MINTON_MALHOTRA_2007 = Object.freeze({
   /** the initial solar mass, M(0)/M☉: the minimum that keeps the early surface at 273 K and Kasting's ceiling */
   initialMassRatioMin: 1.026,
   initialMassRatioMax: 1.07,
-  /** Kasting's limit as they state it: the flux at Earth at no past time more than this factor of today's */
+  /** Kasting's limit as they state it: the TOTAL flux at Earth at no past time more than this factor of today's */
   fluxCapRatio: 1.10,
   /** the Sun's age they integrate from (their t☉; the model's cited history ends 140 Myr after it) */
   solarAgeGyr: 4.57,
+  /** their eq. 5's standard luminosity evolution, L(t)/L☉ = [1 + (2/5)(1 − t/t☉)]⁻¹ with t the Sun's age — 0.71 at
+   *  its birth, 1 today; the factor the mass term multiplies to give the total flux @param {number} sunAgeGyr */
+  standardLuminosityFactorAtSunAgeGyr: (sunAgeGyr) => 1 / (1 + 0.4 * (1 - sunAgeGyr / 4.57)),
 });
 
 module.exports = {
