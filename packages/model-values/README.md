@@ -16,7 +16,7 @@ import { MODEL_VALUES, MODEL_VALUES_META } from '@essrt/model-values';
 
 MODEL_VALUES.usnoLodJ2000;      // "86,400.0017" — a rendered string, display precision included
 MODEL_VALUES_META.modelVersion; // "v35.0" — the shipped model identity
-MODEL_VALUES_META.keyCount;     // 2532 — how many keys this version publishes
+MODEL_VALUES_META.keyCount;     // 2609 — how many keys this version publishes
 ```
 <!-- /generated:model-values-readme-example -->
 

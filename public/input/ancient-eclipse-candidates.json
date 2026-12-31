@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "description": "The disputed solar eclipses before the ΔT record, each at the date, site and claim its PROPOSER published — the input of tools/verify/ancient-eclipse-adjudication.js (holisticuniverse plan 80 part A). A row is never a date searched for by the model (R80-3); a legendary eclipse without a dated text or layer is out (R80-4). The controls are canon eclipses with RECORDED totality at a known site inside the ΔT record. Dates are the Julian calendar in astronomical year numbering (year −134 = 135 BC); longitudes east-positive; claim = the kind the proposer asserts the sky showed: total | annular | central (either) | partial.",
+    "rule": "SUPPORTED = the claim holds on the chain at −1σ, the shipped and +1σ of the GIA-only present rate's posterior; EXCLUDED = at none; UNDECIDED = otherwise (the generator's header carries the whole rule).",
+    "sources": "each row's own citation; the control records after Stephenson, F. R. (1997), Historical Eclipses and Earth's Rotation, Cambridge, and Stephenson, Morrison & Hohenkerk (2016), Proc. R. Soc. A 472, 20160404",
+    "leftOut": "proposals whose claim is a PARTIAL eclipse do not discriminate a ΔT and are not rows (Dietrich & Loretz 2002's 21 Jan 1192 BC at Ugarit, magnitude 0.94; Åström 1993 / Gautschy 2017's 13 Apr 1308 BC partial at sunrise for Muršili; Pang, Yau & Chou 1998's five Shang period-IV partials 1226–1161 BC); Pardee & Swerdlow 1993 read KTU 1.78 as no eclipse at all (a heliacal setting of Mars) — a reading, not a date; the Muršili omen's observing site is undetermined by the text (Huber 2001: before the campaign, in Ḫattuša, or in Azzi) — every Muršili row is read at Ḫattuša and says so"
+  },
+  "rows": [
+    {
+      "id": "ugarit-1375",
+      "kind": "candidate",
+      "label": "Ugarit tablet KTU 1.78 — 3 May 1375 BC (Sawyer & Stephenson 1970), total, early morning",
+      "proposedDate": { "year": -1374, "month": 5, "day": 3, "calendar": "julian" },
+      "site": { "name": "Ugarit (Ras Shamra)", "latDeg": 35.60, "lonDeg": 35.78 },
+      "claim": "total",
+      "proposer": "Sawyer, J. F. A. & Stephenson, F. R. (1970): 'Literary and astronomical evidence for a total eclipse of the Sun observed in ancient Ugarit on 3 May 1375 B.C.' — 'The day of the new moon in the month of Hiyar was put to shame. The Sun went down (in the day-time) with Mars in attendance'; chosen among the four total eclipses at Ras Shamra 1450–1200 BC, annulars dismissed; maximum about 06h10m local",
+      "citation": "Sawyer, J. F. A. & Stephenson, F. R. (1970), Bulletin of the School of Oriental and African Studies 33(3), 467–489, doi:10.1017/S0041977X00126515; Stephenson, F. R. (1970), Nature 228, 651–652"
+    },
+    {
+      "id": "ugarit-1223",
+      "kind": "candidate",
+      "label": "Ugarit tablet KTU 1.78 — 5 March 1223 BC (de Jong & van Soldt 1989), total, early afternoon",
+      "proposedDate": { "year": -1222, "month": 3, "day": 5, "calendar": "julian" },
+      "site": { "name": "Ugarit (Ras Shamra)", "latDeg": 35.60, "lonDeg": 35.78 },
+      "claim": "total",
+      "proposer": "de Jong, T. & van Soldt, W. H. (1987/88, 1989): 'On the … day of the new moon in (the month of) ḫiyaru the Sun went down, its gate-keeper was Ršp' — Ḫiyar redated to February/March, the sixth hour ending about 13h20m local, Mars visible near the eclipsed Sun; one of the same four totals",
+      "citation": "de Jong, T. & van Soldt, W. H. (1989), Nature 338, 238–240, doi:10.1038/338238a0; Jaarbericht Ex Oriente Lux 30 (1987/88), 65–77"
+    },
+    {
+      "id": "mursili-1340",
+      "kind": "candidate",
+      "label": "Muršili II's solar omen (year 10, KUB 14.4 iv 22–34) — 8 January 1340 BC (Huber 2001, 'probably total'), read at Ḫattuša",
+      "proposedDate": { "year": -1339, "month": 1, "day": 8, "calendar": "julian" },
+      "site": { "name": "Ḫattuša (the site is undetermined by the text)", "latDeg": 40.02, "lonDeg": 34.62 },
+      "claim": "total",
+      "proposer": "Huber, P. J. (2001): '[When] I marched [to the land of A]zzi, the Sungod gave a sign' — 'presumably a noticeable, but not necessarily a total, solar eclipse'; '−1339 January 8 (probably total) and −1334 March 13 (possibly annular)' the most convincing candidates",
+      "citation": "Huber, P. J. (2001), 'The solar omen of Muršili II', Journal of the American Oriental Society 121(4), 640–644, doi:10.2307/606505"
+    },
+    {
+      "id": "mursili-1335",
+      "kind": "candidate",
+      "label": "Muršili II's solar omen — 13 March 1335 BC (Schoch 1926; Huber 2001 'possibly annular'), read at Ḫattuša",
+      "proposedDate": { "year": -1334, "month": 3, "day": 13, "calendar": "julian" },
+      "site": { "name": "Ḫattuša (the site is undetermined by the text)", "latDeg": 40.02, "lonDeg": 34.62 },
+      "claim": "annular",
+      "proposer": "Schoch, C. in Forrer, E. (1926), Forschungen 2/1, 5–6 (an annular eclipse, Anatolia, afternoon); Huber (2001): '−1334 March 13 (possibly annular)'",
+      "citation": "Huber, P. J. (2001), Journal of the American Oriental Society 121(4), 640–644, doi:10.2307/606505; Forrer, E. (1926), Forschungen 2/1"
+    },
+    {
+      "id": "mursili-1312",
+      "kind": "candidate",
+      "label": "Muršili II's solar omen — 24 June 1312 BC (the date adopted by Bryce 1998 and Wilhelm 2009; Huber 2001 'possibly total'), read at Ḫattuša",
+      "proposedDate": { "year": -1311, "month": 6, "day": 24, "calendar": "julian" },
+      "site": { "name": "Ḫattuša (the site is undetermined by the text)", "latDeg": 40.02, "lonDeg": 34.62 },
+      "claim": "total",
+      "proposer": "adopted by Bryce, T. (1998), The Kingdom of the Hittites, and Wilhelm, G. (2009), p. 115 (the first proposer not established); Huber (2001): '−1311 June 24 (possibly total) would seem to fall too late in the year'",
+      "citation": "Huber, P. J. (2001), Journal of the American Oriental Society 121(4), 640–644; Miller, J. L. (2010), Hittite–Egyptian synchronisms, fn. 71; Bryce, T. (1998), The Kingdom of the Hittites, Oxford"
+    },
+    {
+      "id": "anyang-1302",
+      "kind": "candidate",
+      "label": "Anyang oracle bone, Wu Ding period — 'three flames ate the Sun, big stars were seen': 5 June 1302 BC (Yao & Xiao 1988; Pang, Yau & Chou 1998), total",
+      "proposedDate": { "year": -1301, "month": 6, "day": 5, "calendar": "julian" },
+      "site": { "name": "Xiaotun (Anyang, Yinxu)", "latDeg": 36.12, "lonDeg": 114.32 },
+      "claim": "total",
+      "proposer": "Pang, K. D., Yau, K. K. & Chou, H.-H. (1998): the inscription matched to the total eclipse of 5 June −1301, 'magnitude 1.04, duration 6m 19s' at Xiaotun under their ΔT = 26,360 s (the date after Yao & Xiao 1988); Xu, Yau & Stephenson (1989) read the tablet as a POSSIBLE total eclipse and later work (Stephenson et al.) holds that if it were a total eclipse at Yin it could not be that of 5 June 1302 BC",
+      "citation": "Pang, K. D., Yau, K. K. & Chou, H.-H. (1998), Highlights of Astronomy 11B, 724–728, doi:10.1017/S1539299600018591; Xu, Z., Yau, K. K. C. & Stephenson, F. R. (1989), Archaeoastronomy 14 (JHA 20 suppl.), S61–S72"
+    },
+    {
+      "id": "odyssey-1178",
+      "kind": "candidate",
+      "label": "The 'Odyssey eclipse' — 16 April 1178 BC (Baikouzis & Magnasco 2008 after Schoch & Neugebauer), total at noon over the Ionian islands, read at Ithaca",
+      "proposedDate": { "year": -1177, "month": 4, "day": 16, "calendar": "julian" },
+      "site": { "name": "Ithaca", "latDeg": 38.37, "lonDeg": 20.72 },
+      "claim": "total",
+      "proposer": "Baikouzis, C. & Magnasco, M. O. (2008): 'a single date closely matches our references: 16 April 1178 B.C.E.' — the eclipse 'total … over the Ionian islands — of which Ithaca is one — about noon' (the totality geometry after Schoch & Neugebauer); Od. 20.356–357 'the Sun has perished out of heaven'; the authors: 'one may say that our interpretation of the phenomena is stretching it'",
+      "citation": "Baikouzis, C. & Magnasco, M. O. (2008), Proceedings of the National Academy of Sciences 105(26), 8823–8828, doi:10.1073/pnas.0803317105; Gainsford, P. (2012), TAPA 142, 1–22 (the critique)"
+    },
+    {
+      "id": "control-babylon-m135",
+      "kind": "control",
+      "label": "Babylon, 15 April 136 BC — the best-preserved astronomical diary: total, day turned to night",
+      "proposedDate": { "year": -135, "month": 4, "day": 15, "calendar": "julian" },
+      "site": { "name": "Babylon", "latDeg": 32.54, "lonDeg": 44.42 },
+      "claim": "total",
+      "proposer": "the Babylonian astronomical diary (LBAT 1285 / ADART), read by Stephenson (1997) ch. 5 — 'the Sun was eclipsed… complete; Venus, Mercury and the Normal Stars were visible'",
+      "citation": "Stephenson, F. R. (1997), Historical Eclipses and Earth's Rotation, Cambridge University Press, ch. 5 (the −135 eclipse); Stephenson, Morrison & Hohenkerk (2016)"
+    },
+    {
+      "id": "control-qufu-m708",
+      "kind": "control",
+      "label": "Lu (Qufu), 17 July 709 BC — the Chunqiu's first 'ji' (complete) eclipse",
+      "proposedDate": { "year": -708, "month": 7, "day": 17, "calendar": "julian" },
+      "site": { "name": "Qufu (the Lu capital)", "latDeg": 35.60, "lonDeg": 116.99 },
+      "claim": "total",
+      "proposer": "the Chunqiu (Spring and Autumn Annals), Duke Huan year 3: 'the Sun was eclipsed, and it was complete (ji)' — read by Stephenson (1997) ch. 8 as a total eclipse at the Lu capital",
+      "citation": "Stephenson, F. R. (1997), Historical Eclipses and Earth's Rotation, Cambridge University Press, ch. 8; Stephenson, Morrison & Hohenkerk (2016)"
+    }
+  ]
+}

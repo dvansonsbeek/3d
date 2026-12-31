@@ -4361,6 +4361,28 @@ export const VALUES = {
         o.lunarCanonRecallTightPercent = { get: () => lcr().tightRecallPercent, render: f2, unit: '%', note: 'canon eclipses matched within ±15 min of NASA\'s UT — the ΔT-agreement sub-statistic' };
         o.lunarCanonRecallModelOnly = { get: () => lcr().modelOnly, render: (v) => String(v), note: 'finder events with no canon counterpart within ±3 h (penumbral grazers at the limit)' };
         o.lunarCanonRecallTypeMismatches = { get: () => lcr().typeMismatch, render: (v) => String(v), note: 'matched canon eclipses whose type the finder does not reproduce — boundary straddlers at the γ ≈ 1.0/1.5 limits' };
+        // The ancient-eclipse adjudication (data/ancient-eclipse-adjudication.json, tools/verify/ancient-eclipse-adjudication.js;
+        // plan 80 A): the disputed solar eclipses BEFORE the ΔT record at their proposers' own dates and sites, graded on three
+        // whole models (the chain at −1σ, the shipped and +1σ of the GIA-only present rate's posterior — the one declared
+        // eclipse-informed scalar) with Stephenson 2016's ΔT read beside as the posterior quantile it corresponds to.
+        const aea = () => rd('data/ancient-eclipse-adjudication.json');
+        o.ancientEclipseCandidatesCount = { get: () => aea().rows.filter((r) => r.kind === 'candidate').length, render: (v) => String(v), note: 'the disputed pre-record candidates graded (each at its proposer\'s date and site)' };
+        o.ancientEclipseControlsCount = { get: () => aea().rows.filter((r) => r.kind === 'control').length, render: (v) => String(v), note: 'the canon controls with recorded totality inside the ΔT record, graded by the same rule' };
+        o.ancientEclipseCandidatesSupported = { get: () => aea().counts.supported, render: (v) => String(v), note: 'candidates whose claimed kind holds at −1σ, the shipped and +1σ of the band' };
+        o.ancientEclipseCandidatesExcluded = { get: () => aea().counts.excluded, render: (v) => String(v), note: 'candidates whose claimed kind holds at none of the three' };
+        o.ancientEclipseCandidatesUndecided = { get: () => aea().counts.undecided, render: (v) => String(v), note: 'candidates the ±1σ band straddles' };
+        for (const row of aea().rows) {
+          const K = 'ancientEclipse' + row.id.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+          const r = () => /** @type {any} */ (aea().rows.find((x) => x.id === row.id));
+          o[K + 'Grade'] = { get: () => r().grade, render: (v) => String(v), note: `${row.label}: the grade (SUPPORTED / EXCLUDED / UNDECIDED) — the claim ${row.claim} at ${row.site.name}` };
+          o[K + 'ShippedKind'] = { get: () => r().band.shipped.reading.local.kind, render: (v) => String(v), note: `${row.label}: the local kind on the shipped model` };
+          o[K + 'ShippedMagnitude'] = { get: () => r().band.shipped.reading.local.magnitude, render: (v) => Number(v).toFixed(3), note: `${row.label}: the Besselian magnitude at the site on the shipped model` };
+          o[K + 'ShippedDeltaTSeconds'] = { get: () => r().band.shipped.reading.deltaTSeconds, render: (v) => thousands(Math.round(v)), unit: 's', note: `${row.label}: the model's ΔT at the event` };
+          o[K + 'BandHalfWidthSeconds'] = { get: () => (r().band.plusSigma.reading.deltaTSeconds - r().band.minusSigma.reading.deltaTSeconds) / 2, render: (v) => String(Math.round(v)), unit: 's', note: `${row.label}: the ±1σ posterior band's half-width in ΔT at the event` };
+          o[K + 'StephensonDeltaTSeconds'] = { get: () => r().stephensonMatched.targetDeltaTSeconds, render: (v) => thousands(Math.round(v)), unit: 's', note: `${row.label}: Stephenson 2016's extended ΔT at the event` };
+          o[K + 'StephensonSigmaUnits'] = { get: () => r().stephensonMatched.sigmaUnits, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2), unit: 'σ', note: `${row.label}: Stephenson's ΔT as the posterior quantile the chain matches it at` };
+          o[K + 'StephensonKind'] = { get: () => (r().stephensonMatched.reading ? r().stephensonMatched.reading.local.kind : 'none'), render: (v) => String(v), note: `${row.label}: the local kind on the chain assembled at Stephenson's ΔT` };
+        }
         o.lunarCanonRecallModelEvents = { get: () => lcr().modelEvents, render: (v) => Number(v).toLocaleString('en-US'), note: 'lunar eclipses the finder finds over −1999…+3000' };
         // T7 — the fixed-phase L1 test (data/t7-fixed-phase-l1.json): the model's own e, ε, e·sin ϖ with one
         // coefficient each + one climate lag, against the shipped free-phase L1 — the description-vs-prediction split doc 92 quotes.

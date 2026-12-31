@@ -56,6 +56,8 @@ const MANIFEST = [
     writes: 'data/solar-audit-corpus-overlap.json (tracked; --write only — the 26-event solar audit tallied by year against Stephenson 2016\'s solar tables S03/S06/S08: which audit events sit inside the ΔT stack\'s calibration corpus (7: the six Cairo records of 977–1004 and Babylon −135) and which do not (19); plain run = reproduction check, exit 1 on divergence; plan 39 blind spot 3)' },
   { n: 'eclipse-audit.js', class: 'generator', slow: true,
     writes: 'data/eclipse-audit-summary.json (tracked; --write only, REFUSES on divergence — --rebaseline is the conscious re-measurement path)' },
+  { n: 'ancient-eclipse-adjudication.js', class: 'generator',
+    writes: 'data/ancient-eclipse-adjudication.json (tracked; --write only — the disputed solar eclipses BEFORE the ΔT record at their proposers\' own dates and sites, graded SUPPORTED / EXCLUDED / UNDECIDED on three whole models (the chain at −1σ, the shipped and +1σ of the GIA-only present rate\'s posterior) with Stephenson 2016\'s ΔT read beside as the posterior quantile it corresponds to; the controls are canon totals with a known site and may not read EXCLUDED; --write REFUSES when a recorded grade moves (--rebaseline names the cause); plain run = reproduction check; plant ESSRT_ANCIENT_PLANT=1 = the band 3σ heavier, a control must read EXCLUDED; plan 80 A)' },
   { n: 'nbody-secular.js', class: 'generator', slow: true,
     writes: 'data/nbody-secular-frequencies.json (tracked; --write only — one 1-Myr WH frame=both run + NAFF). Engine-D g/s frequencies (A), 1800–2100 window rates (B), the derived 1PN supplement + the P8b Mercury closure assertion (Batch D of the restatement)' },
   { n: 'obliquity-hybrid.js', class: 'generator', slow: true,
