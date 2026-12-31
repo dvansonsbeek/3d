@@ -45,10 +45,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1219326.7092211593,
-      "eventJdTT": 1219327.0757552667,
+      "eventJdTT": 1219327.0764321648,
       "geocentricType": "Total",
       "gamma": 0.7539959758504772,
-      "deltaTSeconds": 31668.546872345752,
+      "deltaTSeconds": 31727.030872345753,
       "local": {
        "kind": "partial",
        "magnitude": 0.9646347686635178,
@@ -63,10 +63,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1219326.7042000578,
-      "eventJdTT": 1219327.0757621925,
+      "eventJdTT": 1219327.0764390908,
       "geocentricType": "Total",
       "gamma": 0.7539877989526268,
-      "deltaTSeconds": 32102.96844732993,
+      "deltaTSeconds": 32161.45244732993,
       "local": {
        "kind": "partial",
        "magnitude": 0.9745017149121664,
@@ -81,10 +81,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1219326.699202101,
-      "eventJdTT": 1219327.0757690312,
+      "eventJdTT": 1219327.0764459292,
       "geocentricType": "Total",
       "gamma": 0.7539797518682824,
-      "deltaTSeconds": 32535.382769445798,
+      "deltaTSeconds": 32593.866769445798,
       "local": {
        "kind": "partial",
        "magnitude": 0.983822165599222,
@@ -96,20 +96,20 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.327465456423325e-11,
-    "sigmaUnits": 1.9215801098356293,
+    "ratePerYr": -3.3418079169391243e-11,
+    "sigmaUnits": 1.7855036343536625,
     "targetDeltaTSeconds": 32932.15859740523,
     "reading": {
-     "eventJdUT": 1219326.6946161839,
-     "eventJdTT": 1219327.0757752985,
+     "eventJdUT": 1219326.6952921187,
+     "eventJdTT": 1219327.0764512694,
      "geocentricType": "Total",
-     "gamma": 0.7539723596407711,
-     "deltaTSeconds": 32932.14749824311,
+     "gamma": 0.7539734567473442,
+     "deltaTSeconds": 32932.15062254125,
      "local": {
       "kind": "partial",
-      "magnitude": 0.9919410897813224,
-      "maxJdUT": 1219326.6463212208,
-      "maxLocalMeanTimeHours": 5.897042632271848,
+      "magnitude": 0.9907702049855747,
+      "maxJdUT": 1219326.6469805432,
+      "maxLocalMeanTimeHours": 5.9128663690586905,
       "centralDurationSeconds": null
      }
     }
@@ -144,10 +144,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1274785.948345168,
-      "eventJdTT": 1274786.2829114695,
+      "eventJdTT": 1274786.2835883677,
       "geocentricType": "Total",
       "gamma": 0.62418427645224,
-      "deltaTSeconds": 28906.528445993525,
+      "deltaTSeconds": 28965.012445993525,
       "local": {
        "kind": "partial",
        "magnitude": 0.912663428505069,
@@ -162,10 +162,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1274785.9437897827,
-      "eventJdTT": 1274786.2829176218,
+      "eventJdTT": 1274786.28359452,
       "geocentricType": "Total",
       "gamma": 0.6241767783917165,
-      "deltaTSeconds": 29300.64530589785,
+      "deltaTSeconds": 29359.12930589785,
       "local": {
        "kind": "partial",
        "magnitude": 0.9333954406647987,
@@ -180,10 +180,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1274785.9392545149,
-      "eventJdTT": 1274786.2829237115,
+      "eventJdTT": 1274786.2836006097,
       "geocentricType": "Total",
       "gamma": 0.624169343974298,
-      "deltaTSeconds": 29693.01858985804,
+      "deltaTSeconds": 29751.50258985804,
       "local": {
        "kind": "partial",
        "magnitude": 0.9541254132996158,
@@ -195,20 +195,20 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.38238798558564e-11,
-    "sigmaUnits": 1.400493495392412,
+    "ratePerYr": -3.3980980602823296e-11,
+    "sigmaUnits": 1.251441553298584,
     "targetDeltaTSeconds": 29850.161537849854,
     "reading": {
-     "eventJdUT": 1274785.937443701,
-     "eventJdTT": 1274786.2829261206,
+     "eventJdUT": 1274785.938117267,
+     "eventJdTT": 1274786.2836021245,
      "geocentricType": "Total",
-     "gamma": 0.6241664335383752,
-     "deltaTSeconds": 29849.681039188716,
+     "gamma": 0.6241675171149905,
+     "deltaTSeconds": 29849.891688458003,
      "local": {
       "kind": "partial",
-      "magnitude": 0.9624164135044567,
-      "maxJdUT": 1274785.9705379861,
-      "maxLocalMeanTimeHours": 13.678245000710092,
+      "magnitude": 0.9593318826920582,
+      "maxJdUT": 1274785.9715059395,
+      "maxLocalMeanTimeHours": 13.701475881208978,
       "centralDurationSeconds": null
      }
     }
@@ -243,10 +243,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1231995.8860552672,
-      "eventJdTT": 1231996.2453065293,
+      "eventJdTT": 1231996.2459834274,
       "geocentricType": "Total",
       "gamma": 0.910093352473779,
-      "deltaTSeconds": 31039.30904766591,
+      "deltaTSeconds": 31097.79304766591,
       "local": {
        "kind": "total",
        "magnitude": 1.0178106278070038,
@@ -261,10 +261,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1231995.8811424496,
-      "eventJdTT": 1231996.2453130116,
+      "eventJdTT": 1231996.2459899099,
       "geocentricType": "Total",
       "gamma": 0.910101313407919,
-      "deltaTSeconds": 31464.33656433791,
+      "deltaTSeconds": 31522.82056433791,
       "local": {
        "kind": "total",
        "magnitude": 1.0120416686128662,
@@ -279,10 +279,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1231995.8762520852,
-      "eventJdTT": 1231996.2453194375,
+      "eventJdTT": 1231996.2459963358,
       "geocentricType": "Total",
       "gamma": 0.910109228587047,
-      "deltaTSeconds": 31887.41923825333,
+      "deltaTSeconds": 31945.90323825333,
       "local": {
        "kind": "total",
        "magnitude": 1.007621964711029,
@@ -294,21 +294,21 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.34266121903759e-11,
-    "sigmaUnits": 1.7774077890171767,
+    "ratePerYr": -3.357557120855485e-11,
+    "sigmaUnits": 1.6360804472914185,
     "targetDeltaTSeconds": 32215.0178547187,
     "reading": {
-     "eventJdUT": 1231995.8724654817,
-     "eventJdTT": 1231996.245324398,
+     "eventJdUT": 1231995.873152885,
+     "eventJdTT": 1231996.246000399,
      "geocentricType": "Total",
-     "gamma": 0.9101153457689797,
-     "deltaTSeconds": 32215.01035933816,
+     "gamma": 0.9101142331260046,
+     "deltaTSeconds": 32214.025219745545,
      "local": {
       "kind": "total",
-      "magnitude": 1.0051083098719267,
-      "maxJdUT": 1231995.86627624,
-      "maxLocalMeanTimeHours": 11.098629759430885,
-      "centralDurationSeconds": 130.43968677520752
+      "magnitude": 1.0055058015446463,
+      "maxJdUT": 1231995.8673091098,
+      "maxLocalMeanTimeHours": 11.123418634563684,
+      "centralDurationSeconds": 134.7774624824524
      }
     }
    }
@@ -342,10 +342,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1233885.9335378394,
-      "eventJdTT": 1233886.2917011834,
+      "eventJdTT": 1233886.2923780817,
       "geocentricType": "Annular",
       "gamma": 0.5235026404977601,
-      "deltaTSeconds": 30945.312926479928,
+      "deltaTSeconds": 31003.79692647993,
       "local": {
        "kind": "partial",
        "magnitude": 0.9121128374373274,
@@ -360,10 +360,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1233885.9286423232,
-      "eventJdTT": 1233886.2917088566,
+      "eventJdTT": 1233886.2923857549,
       "geocentricType": "Annular",
       "gamma": 0.5234945563502573,
-      "deltaTSeconds": 31368.948486207748,
+      "deltaTSeconds": 31427.43248620775,
       "local": {
        "kind": "partial",
        "magnitude": 0.892730472590336,
@@ -378,10 +378,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1233885.9237691318,
-      "eventJdTT": 1233886.2917164513,
+      "eventJdTT": 1233886.2923933493,
       "geocentricType": "Annular",
       "gamma": 0.5234865280668184,
-      "deltaTSeconds": 31790.6484025385,
+      "deltaTSeconds": 31849.1324025385,
       "local": {
        "kind": "partial",
        "magnitude": 0.8733224537758049,
@@ -393,20 +393,20 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.344825829352499e-11,
-    "sigmaUnits": 1.7568706892552317,
+    "ratePerYr": -3.359756838655508e-11,
+    "sigmaUnits": 1.6152102594354099,
     "targetDeltaTSeconds": 32108.566517468233,
     "reading": {
-     "eventJdUT": 1233885.920095325,
-     "eventJdTT": 1233886.2917221705,
+     "eventJdUT": 1233885.9207819905,
+     "eventJdTT": 1233886.2923979978,
      "geocentricType": "Annular",
-     "gamma": 0.5234804779357746,
-     "deltaTSeconds": 32108.55945890247,
+     "gamma": 0.5234816155406522,
+     "deltaTSeconds": 32107.623037768924,
      "local": {
       "kind": "partial",
-      "magnitude": 0.8586525165845298,
-      "maxJdUT": 1233885.9518545861,
-      "maxLocalMeanTimeHours": 13.152510067254305,
+      "magnitude": 0.8613955285591494,
+      "maxJdUT": 1233885.9528968846,
+      "maxLocalMeanTimeHours": 13.177525231420994,
       "centralDurationSeconds": null
      }
     }
@@ -441,10 +441,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1242389.9439368828,
-      "eventJdTT": 1242390.2972012018,
+      "eventJdTT": 1242390.2978781,
       "geocentricType": "Total",
       "gamma": 0.25465185025303205,
-      "deltaTSeconds": 30522.03716984475,
+      "deltaTSeconds": 30580.52116984475,
       "local": {
        "kind": "partial",
        "magnitude": 0.9892185206365081,
@@ -459,10 +459,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1242389.939112501,
-      "eventJdTT": 1242390.297207875,
+      "eventJdTT": 1242390.297884773,
       "geocentricType": "Total",
       "gamma": 0.2546597567582802,
-      "deltaTSeconds": 30939.440301970735,
+      "deltaTSeconds": 30997.924301970736,
       "local": {
        "kind": "partial",
        "magnitude": 0.9887792841870147,
@@ -477,10 +477,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1242389.9343099797,
-      "eventJdTT": 1242390.29721448,
+      "eventJdTT": 1242390.2978913782,
       "geocentricType": "Total",
       "gamma": 0.2546676182632298,
-      "deltaTSeconds": 31354.94882392754,
+      "deltaTSeconds": 31413.432823927542,
       "local": {
        "kind": "partial",
        "magnitude": 0.9896159919095192,
@@ -492,20 +492,20 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.3539742582599714e-11,
-    "sigmaUnits": 1.6700734510439177,
+    "ratePerYr": -3.369071954709454e-11,
+    "sigmaUnits": 1.5268315492461704,
     "targetDeltaTSeconds": 31632.335822275032,
     "reading": {
-     "eventJdUT": 1242389.9311039494,
-     "eventJdTT": 1242390.297218885,
+     "eventJdUT": 1242389.9317885074,
+     "eventJdTT": 1242390.2978948476,
      "geocentricType": "Total",
-     "gamma": 0.2546728424940059,
-     "deltaTSeconds": 31632.330438592315,
+     "gamma": 0.2546717384630315,
+     "deltaTSeconds": 31631.58778488587,
      "local": {
       "kind": "partial",
-      "magnitude": 0.99089633708438,
-      "maxJdUT": 1242389.9533660263,
-      "maxLocalMeanTimeHours": 13.188784630775451,
+      "magnitude": 0.99057398511437,
+      "maxJdUT": 1242389.954407625,
+      "maxLocalMeanTimeHours": 13.213782997608185,
       "centralDurationSeconds": null
      }
     }
@@ -540,10 +540,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1246022.5970441825,
-      "eventJdTT": 1246022.9482139898,
+      "eventJdTT": 1246022.948890888,
       "geocentricType": "Total",
       "gamma": 0.3019050070107439,
-      "deltaTSeconds": 30341.071349836962,
+      "deltaTSeconds": 30399.555349836963,
       "local": {
        "kind": "partial",
        "magnitude": 0.8542726901928558,
@@ -558,10 +558,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1246022.5922500521,
-      "eventJdTT": 1246022.9482202765,
+      "eventJdTT": 1246022.9488971748,
       "geocentricType": "Total",
       "gamma": 0.3018971243326293,
-      "deltaTSeconds": 30755.827388923124,
+      "deltaTSeconds": 30814.311388923124,
       "local": {
        "kind": "partial",
        "magnitude": 0.833709121048617,
@@ -576,10 +576,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1246022.587477592,
-      "eventJdTT": 1246022.9482265061,
+      "eventJdTT": 1246022.9489034042,
       "geocentricType": "Total",
       "gamma": 0.3018893074883069,
-      "deltaTSeconds": 31168.706167317305,
+      "deltaTSeconds": 31227.190167317305,
       "local": {
        "kind": "partial",
        "magnitude": 0.8130841008438855,
@@ -591,20 +591,20 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.3579199928872916e-11,
-    "sigmaUnits": 1.6326376386405006,
+    "ratePerYr": -3.372849831674295e-11,
+    "sigmaUnits": 1.490988314285631,
     "targetDeltaTSeconds": 31429.908822725374,
     "reading": {
-     "eventJdUT": 1246022.584469332,
-     "eventJdTT": 1246022.9482304177,
+     "eventJdUT": 1246022.5851421591,
+     "eventJdTT": 1246022.9489064426,
      "geocentricType": "Total",
-     "gamma": 0.3018844091009502,
-     "deltaTSeconds": 31428.957812886438,
+     "gamma": 0.3018854903817089,
+     "deltaTSeconds": 31429.23410219882,
      "local": {
       "kind": "partial",
-      "magnitude": 0.8000257058575456,
-      "maxJdUT": 1246022.5459260875,
-      "maxLocalMeanTimeHours": 8.723559434195359,
+      "magnitude": 0.80294942359359,
+      "maxJdUT": 1246022.5467876713,
+      "maxLocalMeanTimeHours": 8.744237444033224,
       "centralDurationSeconds": null
      }
     }
@@ -639,10 +639,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1291263.9220551355,
-      "eventJdTT": 1291264.247111116,
+      "eventJdTT": 1291264.2477880144,
       "geocentricType": "Total",
       "gamma": 0.5200234487166695,
-      "deltaTSeconds": 28084.836727630824,
+      "deltaTSeconds": 28143.320727630824,
       "local": {
        "kind": "partial",
        "magnitude": 0.9578275645016896,
@@ -657,10 +657,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1291263.9176334252,
-      "eventJdTT": 1291264.2471170595,
+      "eventJdTT": 1291264.2477939576,
       "geocentricType": "Total",
       "gamma": 0.5200307340869942,
-      "deltaTSeconds": 28467.386001222596,
+      "deltaTSeconds": 28525.870001222596,
       "local": {
        "kind": "partial",
        "magnitude": 0.9867608130076094,
@@ -675,10 +675,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1291263.9132309782,
-      "eventJdTT": 1291264.2471229383,
+      "eventJdTT": 1291264.2477998363,
       "geocentricType": "Total",
       "gamma": 0.5200379366257748,
-      "deltaTSeconds": 28848.265350694775,
+      "deltaTSeconds": 28906.749350694776,
       "local": {
        "kind": "total",
        "magnitude": 1.015607337882765,
@@ -690,21 +690,21 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.3927573682514524e-11,
-    "sigmaUnits": 1.302112255678823,
+    "ratePerYr": -3.408941531579137e-11,
+    "sigmaUnits": 1.1485623189835206,
     "targetDeltaTSeconds": 28963.333670105298,
     "reading": {
-     "eventJdUT": 1291263.9119046738,
-     "eventJdTT": 1291264.2471247045,
+     "eventJdUT": 1291263.9125785592,
+     "eventJdTT": 1291264.2478007053,
      "geocentricType": "Total",
-     "gamma": 0.5200401047139481,
-     "deltaTSeconds": 28963.01066148914,
+     "gamma": 0.5200390135954652,
+     "deltaTSeconds": 28963.193411103915,
      "local": {
       "kind": "total",
-      "magnitude": 1.0242968400320787,
-      "maxJdUT": 1291263.9231529478,
-      "maxLocalMeanTimeHours": 11.537004080494242,
-      "centralDurationSeconds": 265.2566984295845
+      "magnitude": 1.0198821220659238,
+      "maxJdUT": 1291263.9240692426,
+      "maxLocalMeanTimeHours": 11.558995154579478,
+      "centralDurationSeconds": 254.6553075313568
      }
     }
    }
@@ -738,10 +738,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1671853.7568790729,
-      "eventJdTT": 1671853.8936063224,
+      "eventJdTT": 1671853.8942832206,
       "geocentricType": "Total",
       "gamma": 0.7111460877300954,
-      "deltaTSeconds": 11813.234363385809,
+      "deltaTSeconds": 11871.71836338581,
       "local": {
        "kind": "total",
        "magnitude": 1.0123010878675263,
@@ -756,10 +756,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1671853.7549585362,
-      "eventJdTT": 1671853.89360906,
+      "eventJdTT": 1671853.8942859583,
       "geocentricType": "Total",
       "gamma": 0.7111494233120776,
-      "deltaTSeconds": 11979.40525391388,
+      "deltaTSeconds": 12037.88925391388,
       "local": {
        "kind": "total",
        "magnitude": 1.0032636389484688,
@@ -774,10 +774,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1671853.7530436728,
-      "eventJdTT": 1671853.893611756,
+      "eventJdTT": 1671853.894288654,
       "geocentricType": "Total",
       "gamma": 0.7111527063981442,
-      "deltaTSeconds": 12145.082376298518,
+      "deltaTSeconds": 12203.566376298519,
       "local": {
        "kind": "partial",
        "magnitude": 0.9943963691518987,
@@ -789,21 +789,21 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.4991902601215975e-11,
-    "sigmaUnits": 0.29231252256549217,
+    "ratePerYr": -3.53639644472498e-11,
+    "sigmaUnits": -0.060687331356542626,
     "targetDeltaTSeconds": 12027.834751489525,
     "reading": {
-     "eventJdUT": 1671853.7543982011,
-     "eventJdTT": 1671853.8936098374,
+     "eventJdUT": 1671853.7550749176,
+     "eventJdTT": 1671853.8942857853,
      "geocentricType": "Total",
-     "gamma": 0.7111503771349046,
-     "deltaTSeconds": 12027.885373792986,
+     "gamma": 0.7111492118287301,
+     "deltaTSeconds": 12027.818964302265,
      "local": {
       "kind": "total",
-      "magnitude": 1.0006540592806838,
-      "maxJdUT": 1671853.7246807185,
-      "maxLocalMeanTimeHours": 8.353670577337347,
-      "centralDurationSeconds": 44.487668573856354
+      "magnitude": 1.0038072573371757,
+      "maxJdUT": 1671853.7254802035,
+      "maxLocalMeanTimeHours": 8.372858217736088,
+      "centralDurationSeconds": 104.09273654222488
      }
     }
    }
@@ -837,10 +837,10 @@
      "sigmaUnits": -1.0000000000000009,
      "reading": {
       "eventJdUT": 1462658.7898507523,
-      "eventJdTT": 1462659.0188858793,
+      "eventJdTT": 1462659.0195627774,
       "geocentricType": "Total",
       "gamma": 0.47697255510006153,
-      "deltaTSeconds": 19788.63496246973,
+      "deltaTSeconds": 19847.11896246973,
       "local": {
        "kind": "partial",
        "magnitude": 0.9830111003971238,
@@ -855,10 +855,10 @@
      "sigmaUnits": 0,
      "reading": {
       "eventJdUT": 1462658.786693208,
-      "eventJdTT": 1462659.0188902216,
+      "eventJdTT": 1462659.01956712,
       "geocentricType": "Total",
       "gamma": 0.4769672192929058,
-      "deltaTSeconds": 20061.821988139778,
+      "deltaTSeconds": 20120.30598813978,
       "local": {
        "kind": "partial",
        "magnitude": 0.99936624225796,
@@ -873,10 +873,10 @@
      "sigmaUnits": 1.0000000000000009,
      "reading": {
       "eventJdUT": 1462658.7835474494,
-      "eventJdTT": 1462659.0188945082,
+      "eventJdTT": 1462659.0195714063,
       "geocentricType": "Total",
       "gamma": 0.4769619311925051,
-      "deltaTSeconds": 20333.985875506925,
+      "deltaTSeconds": 20392.469875506926,
       "local": {
        "kind": "total",
        "magnitude": 1.0157754621312827,
@@ -888,21 +888,21 @@
     }
    },
    "stephensonMatched": {
-    "ratePerYr": -3.4323896428750276e-11,
-    "sigmaUnits": 0.9260944698764021,
+    "ratePerYr": -3.4550385462972674e-11,
+    "sigmaUnits": 0.7112092381663465,
     "targetDeltaTSeconds": 20313.871459130558,
     "reading": {
-     "eventJdUT": 1462658.78377955,
-     "eventJdTT": 1462659.0188942028,
+     "eventJdUT": 1462658.7844547068,
+     "eventJdTT": 1462659.0195701614,
      "geocentricType": "Total",
-     "gamma": 0.4769623063904169,
-     "deltaTSeconds": 20313.905999765466,
+     "gamma": 0.47696347060719374,
+     "deltaTSeconds": 20313.975262706423,
      "local": {
       "kind": "total",
-      "magnitude": 1.014561040562889,
-      "maxJdUT": 1462658.8235101732,
-      "maxLocalMeanTimeHours": 15.563577491154277,
-      "centralDurationSeconds": 191.53997898101807
+      "magnitude": 1.0110316355151383,
+      "maxJdUT": 1462658.8243093644,
+      "maxLocalMeanTimeHours": 15.582758079578483,
+      "centralDurationSeconds": 173.27522188425064
      }
     }
    }

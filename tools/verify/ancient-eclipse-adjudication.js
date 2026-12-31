@@ -39,8 +39,10 @@
  *      make by accident. The shipped model's own kind at each control is RECORDED (the Qufu 0.999 is a finding
  *      inside the band, not a failure).
  *
- * THE RECORD: every reading per row (the three models and the Stephenson-matched one: rate, σ units, ΔT,
- * the event's JD(UT) and JD(TT), kind, magnitude, maximum in local mean time), the grade, the counts.
+ * THE RECORD: every reading per row (the three models and the Stephenson-matched one: rate, σ units, ΔT ON THE
+ * ABSOLUTE CLOCK — the finder's J2000-zeroed value plus the bridge deltaTStart, the convention Stephenson's curve
+ * is in (doc 111 §1.31) — the event's JD(UT) and JD(TT), kind, magnitude, maximum in local mean time), the grade,
+ * the counts.
  * --write REFUSES on a changed rule? No — the rule is pre-registered in THIS header and the input file; a changed
  * input or rule shows as a divergence in the plain run, and --write --rebaseline names its cause in the commit.
  *
@@ -112,7 +114,13 @@ function reading(m, row, jd0) {
   const events = m.eclipse.findSolarInRange(jd0 - SEARCH_DAYS, jd0 + SEARCH_DAYS);
   if (!events.length) return null;
   const ev = events.reduce((a, b) => (Math.abs(b.jd - jd0) < Math.abs(a.jd - jd0) ? b : a));
-  const deltaT = m.eclipse.deltaTSecondsAtJD(ev.jd);
+  // THE ONE CLOCK (doc 111 §1.31): the finder's ΔT is the J2000-ZEROED convention (ΔT(J2000) ≡ 0, the fitted
+  // anchors were produced through it); the ground location rides the ABSOLUTE clock, the Besselian bridging by
+  // deltaTStart (eclipse.ttBridgeSeconds). Every ΔT recorded and compared here is the absolute one — the scene
+  // clock's, the convention Stephenson's curve is in. (The first run compared the zeroed value with Stephenson's
+  // absolute one: 58 s, 0.14σ, on every Stephenson column — the hu reviewer's "440–770 vs 496–829" was the bridge
+  // plus the year offset; fixed at the class, the recorded gaps now read on one convention.)
+  const deltaT = m.eclipse.deltaTSecondsAtJD(ev.jd) + m.eclipse.ttBridgeSeconds;
   const lc = m.eclipse.solarLocalCircumstances(ev.jd, row.site.latDeg, row.site.lonDeg);
   const lmtHours = (((lc.maxJd + 0.5) % 1) * 24 + row.site.lonDeg / 15 + 48) % 24;   // local mean time of the maximum
   return {
