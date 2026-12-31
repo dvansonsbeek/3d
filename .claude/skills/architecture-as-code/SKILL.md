@@ -1,15 +1,18 @@
 ---
 name: architecture-as-code
 description: >-
-    Stack-agnostic pattern for declaring and enforcing component boundaries via
-    per-module architecture configs merged into import-graph linter rules.
-    TRIGGER when designing/auditing dependency-rule enforcement, deciding what a
-    per-module file should say, placing a rule, debugging a forbidden edge, or
-    extending the assembler. Consume explicit `Enforcement` handoffs from
-    `architecture-guidelines` or `morphogenetic-architecture` by turning
+    Stack-agnostic pattern for declaring/enforcing subsystem boundaries via
+    per-subsystem architecture configs merged into import-graph linter rules;
+    JavaScript/TypeScript (`eslint.architecture.mjs`, ESLint flat-config) and
+    Python (`architecture.toml`, `lint-imports`, Grimp) implementations.
+    TRIGGER when designing/auditing dependency-rule enforcement, deciding what
+    a per-subsystem file should say, placing a rule, debugging a forbidden
+    edge, an `eslint-plugin-boundaries` rule, or an `import-linter` contract,
+    implementing/extending the pattern in a JS/TS or Python repo, or
+    extending/adapting the assembler. Consume explicit `Enforcement` handoffs
+    from `architecture-guidelines` or `morphogenetic-architecture`, turning
     enforceable dependency constraints into architecture config rules. SKIP
-    routine edits inside a governed module. For stack implementations see
-    `architecture-as-code-javascript` or `architecture-as-code-python`.
+    routine edits inside a governed subsystem.
 ---
 
 # Architecture-as-Code (Pattern)
@@ -24,34 +27,55 @@ description: >-
 
 > **Input Contract.** Consume only explicit `Enforcement` handoffs from
 > `architecture-guidelines` or `morphogenetic-architecture` (or an equivalent
-> architecture decision). Translate the named constraint into components and
-> forbidden edges. Do not restate or reinterpret architecture doctrine here;
+> architecture decision). Translate the named constraint into `subsystems`
+> entries and forbidden edges. Do not restate or reinterpret architecture doctrine here;
 > if a constraint is not enforceable as an import/dependency rule, return
-> `Decision: Defer` or `Reject rule`.
+> `Decision: Defer` or `Reject rule`. Aspect *coverage* — every subsystem in
+> the governed set must use the mechanism — is never an edge rule: return
+> `Decision: Reject rule` with `Next action: coverage check (defect-shift-left)`;
+> the mechanism's exclusivity edges are the rule.
 
 > **Core Directives**
 >
-> 1. **Module = directory** (or a single-file unit for a facade). Files belong
->    to a module by living under its path / dotted path.
-> 2. **One optional config file per module** — declaratively lists this
->    module's components and its outbound rules. Repo root has one too, same
->    structure.
-> 3. **A module knows itself, not its context.** Its own file governs
+> 1. **Subsystem = directory** (or a single file for a facade). Files belong
+>    to a subsystem by living under its path / dotted path.
+> 2. **One optional config file per subsystem** — declaratively lists the
+>    subsystems it contains (its `subsystems` entries) and its outbound rules.
+>    Repo root has one too, same structure.
+> 3. **A subsystem knows itself, not its context.** Its own file governs
 >    internals (sub-tiers, layering) and outbound dependencies ("what I
 >    import") — never inbound ("who imports me") or its place in the wider
 >    system, which it does not and should not know. Mechanically: only
 >    `<own-prefix>-*`, specific `<own-prefix>-x` names, and the anonymous `*`
->    may appear; any other module name is a violation.
+>    may appear; any other subsystem name is a violation.
 > 4. **Composition lives on the level that does the composing.** Constraints
->    between a module and its peers (afferent — "who may import me" — and
->    cross-module sibling-isolation) live higher up. Constraints among a
->    module's own sub-tiers (internal layering, sub-tier sibling-isolation)
+>    between a subsystem and its peers (afferent — "who may import me" — and
+>    cross-subsystem sibling-isolation) live higher up. Constraints among a
+>    subsystem's own sub-tiers (internal layering, sub-tier sibling-isolation)
 >    live in its own file. Higher-level rules accumulate.
-> 5. **Every module with rules ends with a catch-all bucket.** Files matching
->    no component are invisible to the linter and silently bypass forbidden
+> 5. **Every subsystem with rules ends with a catch-all bucket.** Files matching
+>    no declared subsystem are invisible to the linter and silently bypass forbidden
 >    edges. A `<dir>/**` (or whole-package) entry MUST be last in
->    `components`.
-> 6. **Recursion via discovery.** Assembler walks the tree; deeper files are
+>    `subsystems`. This holds *inside* a subsystem, where the siblings it must
+>    not shadow sit at the same depth.
+> 6. **The same catch-all at the repository root inverts.** Most import-graph
+>    linters match a pattern against a file's path *ancestors* by default, so
+>    a root-level `**` matches at the shallowest segment and claims files that
+>    deeper, more specific subsystems already own. Declaration order does not
+>    break the tie — the catch-all wins from last position against dozens of
+>    specific subsystems. Declare the root's real files explicitly with
+>    exact-file matching (`mode: 'file'`, `single = true`) instead.
+> 7. **Coverage is two independent gates: the registry and the rule's file
+>    scope.** A registry that classifies every file proves nothing when the
+>    emitted rule block runs on a subset of the linted source set. The emitted
+>    rule MUST cover every linted source file. Narrowing that scope is a
+>    bypass, and it is invisible — the tool reports zero violations either way.
+> 8. **A file-existence rule is what catches an undeclared directory.**
+>    Dependency rules judge edges; a file with no imports, or one reached only
+>    from a script tag, template, or config, has no edge to judge. Emit the
+>    stack's "every file must match a declared subsystem" rule at error
+>    severity next to the dependency rules.
+> 9. **Recursion via discovery.** Assembler walks the tree; deeper files are
 >    processed first.
 
 ---
@@ -61,30 +85,45 @@ description: >-
 Each architecture config declares two optional top-level arrays:
 
 ```
-components: [ ... ]   # one entry per module
+subsystems: [ ... ]   # one entry per subsystem
 forbidden:  [ ... ]   # one entry per dependency edge
 ```
 
 Concrete encoding (`.mjs`, `.toml`, `.yaml`, …) is stack-specific. Schema is
-not. Most modules don't need their own file — they're declared once in the
-`components` list higher up in the tree.
+not. Most subsystems don't need their own file — they're declared once in the
+`subsystems` list higher up in the tree.
 
-> [!NOTE] `<own-prefix>` is the shared prefix of a module's component names
-> — e.g. `core-` for `core-facade`, `core-tier1`, `core-other`.
-> Single-component modules just use the bare name.
+`components` is accepted as a deprecated alias for `subsystems` while
+consumers migrate: an assembler reads `subsystems` first, falls back to
+`components` with a warning, and rejects a file that carries both. This is the
+expand step of an expand/contract change (`evolutionary-database-design`); the
+contract step — dropping the alias — lands in a later major release once no
+known consumer file still writes it, never on a date.
 
-## 2. Components — modules declared as patterns
+> [!NOTE] `<own-prefix>` is the shared prefix of the subsystem names a config
+> file declares — e.g. `core-` for `core-facade`, `core-tier1`, `core-other`.
+> A single-entry subsystem just uses the bare name.
+
+## 2. Subsystems — declared as patterns
 
 | Field     | Required | Purpose                                                      |
 | --------- | -------- | ------------------------------------------------------------ |
-| `name`    | yes      | Module id referenced from `forbidden` edges.                 |
-| `pattern` | yes      | Selector for the module's files (stack-specific syntax).     |
-| `mode` / `single` | no | Marks a single-file or single-module unit (e.g. a facade). |
+| `name`    | yes      | Subsystem id referenced from `forbidden` edges.                 |
+| `pattern` | yes      | Selector for the subsystem's files (stack-specific syntax).     |
+| `mode` / `single` | no | Switches from ancestor matching to exact-file / exact-module matching (a facade, a repository-root file). |
 | `capture` | no       | Path-segment captures for parametric rules.                  |
 
 Order matters within a file: narrowest first (file-mode → sub-directories →
-catch-all). Across files: deeper-first (so a module's own file overrides its
+catch-all). Across files: deeper-first (so a subsystem's own file overrides its
 ancestor's catch-all).
+
+> [!IMPORTANT] **Matching mode decides what ordering can do.** Order only
+> breaks ties between candidates the matcher considers together. Under the
+> default ancestor matching a shallow pattern wins at its own shallow segment,
+> before any deeper subsystem is tried — so a shallower entry declared *last*
+> still beats a specific entry declared first. A file that a shallower pattern
+> would otherwise swallow needs exact-file matching, not a better position in
+> the list. Repository-root files always do.
 
 ## 3. Forbidden — dependency edges
 
@@ -94,11 +133,11 @@ ancestor's catch-all).
 
 | `from` / `to` accepts | Meaning                                            |
 | --------------------- | -------------------------------------------------- |
-| `"service"`           | Single module name.                                |
-| `["app", "service"]`  | Multiple module names.                             |
-| `"*"`                 | Every registered module.                           |
-| `"core-*"`            | Prefix wildcard — every module starting with `core-`. |
-| `{ captured = ... }`  | Parametric (uses captures from a `capture`-enabled component). |
+| `"service"`           | Single subsystem name.                                |
+| `["app", "service"]`  | Multiple subsystem names.                             |
+| `"*"`                 | Every registered subsystem.                           |
+| `"core-*"`            | Prefix wildcard — every subsystem starting with `core-`. |
+| `{ captured = ... }`  | Parametric (uses captures from a `capture`-enabled entry). |
 
 `except` subtracts from a wildcard `from`; `except_to` from a wildcard `to`.
 Strings in either may be prefix wildcards. `why` is the violation message
@@ -113,7 +152,7 @@ emitted to developers.
 
 # Efferent — own file. Self-contained.
 { from: 'core-*', to: '*', except_to: ['core-*'],
-  why: 'Core purity: no imports outside the core module.' }
+  why: 'Core purity: no imports outside the core subsystem.' }
 
 # Internal layering — own file. Sub-tier names share the prefix.
 { from: 'core-tier3', to: 'core-tier1',
@@ -122,7 +161,12 @@ emitted to developers.
 # Parametric — higher level. Sibling sub-domains may not import each other.
 { from: { type: 'domain-handler', captured: { domain: '*' } },
   to:   { type: 'domain-handler', captured: { domain: '!{from.captured.domain}' } },
-  why:  'Cross-domain import: extract shared helpers to a sibling shared/ module.' }
+  why:  'Cross-domain import: extract shared helpers to a sibling shared/ subsystem.' }
+
+# Aspect ownership — higher level. Only the mechanism reaches the aspect's
+# internals; the provider SDK behind it is package policy (stack-specific).
+{ from: '*', except: ['audit-mechanism'], to: 'audit-internal-*',
+  why: 'The audit aspect has one mechanism; every other subsystem routes through it.' }
 ```
 
 ## 4. Where each rule lives
@@ -131,71 +175,42 @@ emitted to developers.
 | ------------------------------- | ------------------------- |
 | Afferent ("who may import me?") | Higher level (composer).  |
 | Efferent ("what may I import?") | Own file.                 |
-| Cross-module sibling-isolation  | Higher level (composer).  |
+| Cross-subsystem sibling-isolation  | Higher level (composer).  |
 | Internal layering               | Own file.                 |
 | Sub-tier sibling-isolation      | Own file.                 |
 
 Higher-level rules accumulate. Place each rule where the composition it
-expresses lives — sub-tier sibling-isolation in the module's own file (it
-composes its sub-tiers); encapsulation between the module and its peers
-higher up (where the module is composed with peers).
+expresses lives — sub-tier sibling-isolation in the subsystem's own file (it
+composes its sub-tiers); encapsulation between the subsystem and its peers
+higher up (where the subsystem is composed with peers).
 
-> [!IMPORTANT] A module's own file MUST reference only its own-prefix names
-> (`<own-prefix>-*` or `<own-prefix>-x`) and `*`. Naming any other module is
+> [!IMPORTANT] A subsystem's own file MUST reference only its own-prefix names
+> (`<own-prefix>-*` or `<own-prefix>-x`) and `*`. Naming any other subsystem is
 > a violation — that knowledge belongs higher up.
 
 ---
 
 ## 5. The assembler
 
-A small script invoked at lint time (CI / pre-commit / editor). Concept is
-identical across stacks; encoding is not.
-
-```
-# 1. Discover — recursive walk, skipping the configured ignore-list
-#    (vendor / build / cache / virtualenv dirs).
-files = walk(REPO_ROOT, name = "<config-filename>")
-files.sort(by_depth, descending = True)   # deeper-first
-
-# 2. Concat
-components = []
-forbidden  = []
-for f in files:
-    data = parse(f)
-    components.extend(data.components)
-    forbidden.extend(data.forbidden)
-
-# 3. Expand wildcards against the live registry.
-#    Turn a spec ('foo' | 'foo-*' | '*' | list | parametric) into
-#    a concrete list of component names, with `except` subtracted.
-names = [c.name for c in components]
-def expand(spec, except_):
-    if spec is parametric: return spec     # passthrough
-    types = resolve_to_names(spec, names)  # handles *, prefix-*, lists
-    if except_: types = types - resolve_to_names(except_, names)
-    return types
-
-# 4. Emit the stack's native lint config from `components` + expanded `forbidden`.
-
-# 5. Invoke the stack's lint tool against the emitted config.
-```
-
-The discovery + merge + wildcard-expansion pipeline is the same everywhere.
-Steps 4 and 5 are the only stack-specific parts.
-
-> [!NOTE] The generated lint config is a **build artifact** — git-ignored,
-> regenerated on every run. The source of truth is the per-module
-> architecture files.
+A small script, run at lint time, discovers every per-subsystem file
+deeper-first, concatenates their `subsystems` and `forbidden` entries,
+expands wildcards against the live registry, emits the stack's native lint
+config, and invokes the linter. The generated config is a git-ignored build
+artifact; the per-subsystem files are the source of truth. Read
+[references/assembler.md](references/assembler.md) before building,
+adapting, or debugging an assembler or its emitted rule block: it holds the
+pipeline, the fields every emitter must forward, the rule block's file
+scope, and where the file-existence rule is emitted.
 
 ---
 
-## 6. Timing — rules first for new modules
+## 6. Timing — rules first for new subsystems
 
-When introducing a new module on a stack that supports this pattern, write
+When introducing a new subsystem on a stack that supports this pattern, write
 its architecture file (plus any afferent rules in the parent) **before**
 its implementation code. Catching the first wrong import on day 1 is the
 point; retrofitted rules either rubber-stamp accidents or trigger
-unbounded refactors. The PR that adds the module contains the rules first,
+unbounded refactors. The PR that adds the subsystem contains the rules first,
 the implementation second.
 
 **Spike escape-hatch.** Code explicitly marked as a spike or throwaway
@@ -210,23 +225,31 @@ code that never gets the gate.
 
 | Anti-pattern                                  | Fix                                                        |
 | --------------------------------------------- | ---------------------------------------------------------- |
-| A module's own file names another module.     | Move higher, or rewrite with `<own-prefix>-*` + `*`.       |
-| Hardcoded list of "all other modules".        | Use `'*'` + `except` / `except_to`.                        |
-| Renaming a module without updating consumers. | Use prefix wildcards (`<prefix>-*`) so renames stay local. |
-| Module has rules but no catch-all bucket.     | Add the whole-module entry as the last `components` row.   |
+| Hardcoded list of "all other subsystems".        | Use `'*'` + `except` / `except_to`.                        |
+| Renaming a subsystem without updating consumers. | Use prefix wildcards (`<prefix>-*`) so renames stay local. |
 | Dynamic / unresolved imports evade rules.     | Make imports static and resolvable, or document the loophole and ban the dynamic style where possible. |
+| Assembler maps a subset of the schema's subsystem fields. | Forward every field, `mode` included — a dropped field silently deletes that part of the schema. |
 
 Before merge:
 
-- [ ] No other-module name appears in any module's own architecture file.
-- [ ] `components` ordered narrowest-first; constrained modules end with a
-      catch-all.
+- [ ] Every name in `forbidden` resolves to a registered subsystem, and every
+      subsystem pattern matches at least one file.
 - [ ] Lint violation count matches baseline (or new violations reflect
       intentional changes).
+- [ ] The subsystem registry the assembler builds lists every governed
+      subsystem: it is the population an aspect coverage check enumerates.
 
-> [!NOTE] The "no other-module name" check is mechanical — a small AST/TOML
+> [!IMPORTANT] **A passing lint is not evidence of coverage.** The violation
+> count does not move when a directory the linter cannot see is added — it
+> stays at zero because the question was never asked. The rule-scope, root-file,
+> and assembler-field rules above all fail this way, so verify them against the
+> generated config and a positive signal: count the files the emitted rule
+> classifies and compare that with the file count of the linted source set.
+> Reading the lint result proves nothing about either gate.
+
+> [!NOTE] The §4 "no other-subsystem name" rule is mechanical — a small AST/TOML
 > walk over each architecture file could enforce it as a meta-lint. Until
-> then, the manual checklist is the gate.
+> then, a manual review is the gate.
 
 ---
 
@@ -235,12 +258,12 @@ Before merge:
 When designing or auditing rules, emit a coder-facing decision record:
 
 ```
-Scope:          <repo / package / module path>
+Scope:          <repo / package / subsystem path>
 Stack:          JavaScript | Python | Other
 Input:          <Enforcement handoff consumed, or none>
 Decision:       Add config | Update config | Reject rule | Defer | Blocked
 Config files:   <eslint.architecture.mjs / architecture.toml / generated config>
-Components:     <component names or patterns added/changed>
+Subsystems:     <names or patterns added/changed>
 Forbidden edges:<from -> to rules added/changed>
 Verification:   <lint command / meta-lint / Not run + reason>
 Next action:    <specific edit, rule, test, or owner question>
@@ -248,22 +271,22 @@ Next action:    <specific edit, rule, test, or owner question>
 
 ## 9. Implementations
 
-This skill defines the pattern. Concrete implementations live in
-sibling skills:
+Each stack's implementation is a reference. Read it when implementing or
+extending the pattern in that stack, debugging its linter's rule or contract,
+or adapting its assembler.
 
-| Stack      | Config file               | Lint tool                              | Skill |
-| ---------- | ------------------------- | -------------------------------------- | ----- |
-| JavaScript | `eslint.architecture.mjs` | ESLint + `eslint-plugin-boundaries`    | `architecture-as-code-javascript` |
-| Python     | `architecture.toml`       | `import-linter` (over Grimp)           | `architecture-as-code-python`     |
+- **JS/TS** (`eslint.architecture.mjs`, `eslint-plugin-boundaries`):
+  [references/javascript.md](references/javascript.md) for file format,
+  recipes (SDK confinement, dynamic imports, test-only code, root files), and
+  gotchas;
+  [references/javascript-assembler.md](references/javascript-assembler.md)
+  before creating or changing `eslint.config.js` or the emitted block's
+  `files`, severity, or `ignores`.
+- **Python** (`architecture.toml`, `import-linter` over Grimp):
+  [references/python.md](references/python.md) for file format,
+  `independence`/`layers` contracts, the assembler script, and gotchas.
 
 Adapting to a new stack: pick an import-graph linter that supports forbidden
-edges between named module sets, then write a small assembler that emits its
+edges between named subsystem sets, then write a small assembler that emits its
 native config. Everything in §§ 1–6 transfers; only step 4 of §5 (emit) and
 step 5 (invoke) are stack-specific.
-
-## 10. See also
-
-- **`architecture-guidelines`** — first-principles rules this pattern enforces.
-- **`morphogenetic-architecture`** — the placement, locality,
-  interface-direction, and static-topology rationale this enforces.
-- **`defect-shift-left`** — §6.2 (ADR → executable architectural rule) names this pattern.

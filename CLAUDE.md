@@ -178,10 +178,12 @@ measured solar-mass history.
   `units-and-frames`, `scientific-validation`, `fitting-pipeline`,
   `provenance-reproducibility`, `improvement-evidence`; plus
   `release-closeout`, the push-publish-repin procedure with its checks.
-- **19 from `l-gevity-skills`** (MIT, pinned in `l-gevity-skills.lock.json`) —
-  generic architecture judgement, the A.L.C.H.E.M.Y. gates; `/alchemy` runs a
-  full pass. Where the two sets overlap, the generic one owns the method and
-  the project one carries the evidence.
+- **25 from `l-gevity-skills`** (MIT, release v5.9.0, pinned by per-file hashes
+  in `l-gevity-skills.lock.json`; resynced with upstream's own installer, the
+  agent-team adapters left out) — generic architecture judgement, the
+  A.L.C.H.E.M.Y. gates; `/alchemy` runs a full pass. Where the two sets
+  overlap, the generic one owns the method and the project one carries the
+  evidence.
 
 ## Key paths
 

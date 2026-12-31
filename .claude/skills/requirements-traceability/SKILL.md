@@ -33,22 +33,19 @@ source.
 > 6. **Completion is not outcome evidence.** Acceptance and implementation
 >    evidence may verify a capability; only a linked, representative measurement
 >    can assess its downstream outcome hypothesis.
+> 7. **Every representation gap names its expiry condition.** A declared
+>    asymmetry without the condition that ends it becomes permanent by accident.
 
 ## Boundary
 
 Use this skill after a passing `implementation-readiness` decision when work
-enters architecture, implementation, verification, review, or closeout.
-
-Use `requirements-grounding` to establish meaning and authority,
-`requirements-topology` to own IDs, relationships, lineage, schemas, and
-generated views, and `implementation-readiness` to decide whether work may
-start. Apply the project's requirements profile for repository paths, ID
-formats, evidence stores, commands, and classifications.
+enters architecture, implementation, verification, review, or closeout. Apply
+the project's requirements profile for repository paths, ID formats, evidence
+stores, commands, and classifications.
 
 This skill owns live evidence relationships and outcome-evidence state.
-`requirements-grounding` owns hypothesis meaning, thresholds, guardrails, and
-revisit intent. `functionality-complexity-tradeoff` owns the resulting
-functionality-worth verdict. This skill does not add another stage or letter to
+`requirements-grounding` owns requirement and hypothesis meaning, thresholds,
+guardrails, and revisit intent. This skill does not add another stage or letter to
 A.L.C.H.E.M.Y.
 
 ## Minimum Inputs
@@ -58,14 +55,16 @@ Require:
 - canonical requirement and acceptance-criterion IDs for completion tracing;
 - canonical outcome-hypothesis IDs and versions when outcome evidence is in
   scope;
-- the passing readiness decision and admitted slice;
+- the passing readiness decision and admitted increment;
+- for aspect requirements, the governed set at subsystem granularity from the
+  accepted placement decision or the architecture-as-code registry;
 - the changed implementation, contract, decision, or operations artifacts;
 - the project's accepted anchor forms and executable verification sources;
 - commit, build, run, or environment identity when operational evidence is
   offered as proof.
 
 If canonical IDs or criterion references are unstable, return to
-`requirements-topology`. If the admitted slice or acceptance conditions are
+`requirements-topology`. If the admitted increment or acceptance conditions are
 unclear, return to `implementation-readiness`.
 
 ## Completion Evidence States
@@ -78,7 +77,7 @@ Classify every criterion independently:
 | `implemented` | Stable implementation anchor or executable test definition | That the behavior passed |
 | `verified` | Implemented anchor plus a passing test or accepted operational result for this revision | Continued correctness after later changes |
 | `blocked` | Named missing dependency, decision, environment, or evidence owner | That the requirement may be silently skipped |
-| `not-applicable` | Explicit scoped rationale approved by the requirement owner | A general waiver for other slices or actors |
+| `not-applicable` | Explicit scoped rationale approved by the requirement owner | A general waiver for other increments or actors |
 
 A passed test tag without a matching test definition is not verification. A test
 definition without a result is implementation evidence only. Operational
@@ -133,10 +132,10 @@ creates a new hypothesis version and invalidates dependent assessments.
 
 ## Workflow
 
-1. Resolve the canonical requirement set, version, and admitted slice.
+1. Resolve the canonical requirement set, version, and admitted increment.
 2. Inventory changed or planned artifacts at public boundaries: contracts,
-   commands, events, exports, routes, domain rules, migrations, tests, ADRs,
-   runbooks, and deployment evidence.
+   commands, events, exports, routes, domain rules, migrations, domain and data
+   model views, tests, ADRs, runbooks, and deployment evidence.
 3. Reuse stable requirement and criterion IDs; resolve aliases only through the
    canonical lineage model.
 4. Place the smallest useful anchor in the artifact a maintainer will inspect
@@ -160,53 +159,26 @@ creates a new hypothesis version and invalidates dependent assessments.
 | Domain behavior | Named rule/function plus a criterion-tagged behavior test |
 | UI or workflow | Stable route/action/state identifier plus acceptance test |
 | Data or migration | Schema/migration identifier plus compatibility or migration test |
+| Domain or data model view | Stable entity/node identifier plus the requirement IDs that authorize it |
 | ADR or architecture record | Requirement IDs in the decision context |
+| Aspect | Requirement ID on the mechanism subsystem plus the coverage check that enumerates the governed set |
 | Operations | Runbook/check identifier plus revision, environment, run, and outcome |
-| Issue or change record | Canonical IDs, admitted slice, evidence links, and named gaps |
+| Issue or change record | Canonical IDs, admitted increment, evidence links, and named gaps |
 
 Do not add long requirement prose to source files when the ID and a nearby
 contract or test already preserve the relationship.
 
 ## Formal Completion Records
 
-Formalize completion in the project's natural issue or change record. Do not
-rewrite canonical requirement meaning, approval, or readiness state merely to
-signal that delivery finished. Completion evidence, release state, and outcome
-evidence remain independent.
-
-Close the record only when it preserves:
-
-- the bounded canonical requirement and criterion IDs;
-- the completion boundary, such as acceptance, release, or production;
-- the exact revision, artifact, environment, and executed run evidence;
-- implementation and verification anchors;
-- evidence freshness when the operational proof can expire; and
-- named gaps, deferrals, and owners without implying a broader completion state.
-
-Use repository markers according to the repository's existing convention:
-
-- an immutable checkpoint or tag is optional when the exact source snapshot
-  matters; its name must not imply release, production, or outcome proof that
-  the evidence does not establish;
-- a milestone groups multiple work items toward a shared objective; do not
-  invent one for a single closeout unless the project explicitly uses that
-  convention; and
-- keep unresolved release or production work separate from an accepted slice.
-
-```text
-Completion record:
-- Subject: <capability or bounded slice>
-- Decision: TRACEABLE | PARTIAL | BLOCKED
-- Canonical scope: <requirement and criterion IDs>
-- Completion boundary: <acceptance | release | production | other>
-- Revision/artifact/environment: <immutable identities>
-- Implementation: <stable anchors>
-- Executed evidence: <run identities and results>
-- Evidence freshness: <current through date, stale, or not applicable>
-- Gaps/deferred: <gap, owner, and follow-up record>
-- Outcome status: <linked states or not assessed>
-- Repository marker: <change record; optional checkpoint; aggregate milestone>
-```
+Formalize completion in the project's natural issue or change record, and
+append the closeout trace note to every implementation or review closeout. Do
+not rewrite canonical requirement meaning, approval, or readiness state merely
+to signal that delivery finished. Completion evidence, release state, and
+outcome evidence remain independent. Read
+[references/closeout-records.md](references/closeout-records.md) before
+closing a record or writing the note: it holds what a closed record must
+preserve, the repository-marker rules, the `Completion record:` shape, and the
+`Trace:` note.
 
 ## Gap Taxonomy
 
@@ -215,6 +187,7 @@ Completion record:
 | `missing-requirement` | Work may be justified but has no canonical requirement or accepted rationale |
 | `missing-implementation` | Requirement exists but no implementation anchor covers it |
 | `missing-test` | Implementation exists but no executable verification covers it |
+| `aspect-uncovered` | The aspect's coverage check is absent, unexecuted, or reports a governed subsystem without the mechanism for the current revision |
 | `stale-reference` | Anchor targets an unknown, replaced, or removed ID or criterion |
 | `scope-deferred` | Work is intentionally later and cites an accepted deferral |
 | `decision-blocked` | An unresolved product, policy, platform, or ownership decision blocks proof |
@@ -222,6 +195,9 @@ Completion record:
 | `outcome-unmeasured` | A decision-relevant hypothesis has no accepted observation |
 | `outcome-stale` | Outcome evidence no longer satisfies its freshness rule |
 | `outcome-not-evaluable` | Threshold, exposure, window, guardrail, or attribution evidence is insufficient |
+| `representation-aggregated` | One artifact carries several canonical concepts because they share a write or release unit |
+| `representation-derived` | A concept exists only as a computation; the computation's source is named |
+| `representation-projected` | A concept is rebuilt from another artifact's records rather than stored |
 
 ## CI Enforcement
 
@@ -229,7 +205,14 @@ Put deterministic trace checks in the earliest capable blocking gate:
 
 - validate anchor syntax while authoring when editor tooling can do so;
 - reject unknown IDs, criteria, aliases, and stale references in static CI;
+- reject a representation gap that names no expiry condition;
+- reject a deprecated-criterion record that names no reviewed implementation
+  anchors or no accountability reference;
+- list lapsing criteria beside pending ones, and reject a lapsing record that
+  names no expiry condition;
 - require criterion-tagged tests to exist before accepting test-result tags;
+- reject an aspect whose coverage check is absent, unexecuted, or reports a
+  governed subsystem without the mechanism for the current revision;
 - ingest executed test results before promoting `implemented` to `verified`;
 - require operational evidence to carry revision and run identity;
 - reject unknown hypothesis IDs and outcome assessments that omit the hypothesis
@@ -247,7 +230,7 @@ fields. Route gate placement through `defect-shift-left`.
 ## Output Contract
 
 ```text
-Subject:             <change, slice, release, or requirement scope>
+Subject:             <change, increment, release, or requirement scope>
 Decision:            TRACEABLE | PARTIAL | BLOCKED
 Canonical source:    <requirement set and version>
 Requirement IDs:     <IDs covered>
@@ -257,45 +240,21 @@ Outcome hypotheses:  <IDs + unmeasured/supported/rejected/inconclusive/stale/not
 Outcome evidence:    <current measurement links, or none>
 Reverse-trace gaps:  <changed artifacts without requirement/rationale>
 Stale references:    <none or exact references>
+Representation gaps: <class, artifact, and expiry condition, or none>
 Other gaps:          <gap taxonomy entries and owners>
 Next action:         <implement, test, decide, repair reference, or close>
 Verification:        <trace check and tests run, or Not run + reason>
 ```
 
-For implementation or review closeout, append a compact note:
-
-```text
-Trace:
-- Source: <requirement set, issue, or admitted slice>
-- IDs: <requirement and criterion IDs>
-- Implementation: <stable artifacts>
-- Evidence: <executed tests or operational results>
-- Outcomes: <hypothesis IDs, evidence states, freshness, and observation links>
-- Gaps/deferred: <none or named gaps>
-```
-
 ## Guardrails
 
-- Do not mark a requirement verified because code, a route shell, a fixture, or
-  a test definition exists.
+- Do not tag a test with a criterion it does not assert; when a criterion's
+  wording or mechanism changes, re-verify every test tagged to it.
 - Do not use issue text as canonical when it conflicts with requirements.
 - Do not hide unrelated work under a convenient requirement ID.
-- Do not duplicate every trace edge in a giant registry and nearby artifacts.
-- Do not use completion, deployment, adoption, or telemetry presence alone as
-  evidence that an outcome hypothesis is supported.
-- Do not change a hypothesis threshold, cohort, window, or guardrail in an
-  evidence record; return meaning changes to `requirements-grounding`.
 - Do not issue BUILD, KEEP, SIMPLIFY, DROP, or removal decisions; hand current
   outcome evidence to `functionality-complexity-tradeoff`.
 - Do not recycle IDs; follow topology lineage after splits, merges, and
   replacements.
 - If grounding, topology, or readiness changes materially, invalidate or refresh
   affected trace decisions.
-
-## See also
-
-- `requirements-grounding` — requirement meaning, source authority, and evidence.
-- `functionality-complexity-tradeoff` — worth decisions using current outcome evidence.
-- `requirements-topology` — stable IDs, lineage, graph semantics, and repository gates.
-- `implementation-readiness` — admitted implementation slice and verification obligations.
-- `defect-shift-left` — earliest blocking placement for trace checks.

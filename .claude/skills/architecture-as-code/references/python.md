@@ -1,51 +1,44 @@
----
-name: architecture-as-code-python
-description: >-
-    Python implementation of the `architecture-as-code` pattern. Per-package
-    `architecture.toml` files merged into a single `import-linter` config and
-    enforced via `lint-imports` (over a Grimp-built import graph). TRIGGER
-    when: implementing or extending architecture-as-code in a Python repo,
-    debugging an `import-linter` contract, or adapting the assembler. SKIP
-    for routine edits inside a governed package. Reads in conjunction with
-    `architecture-as-code` (the pattern, source of truth for schema, rule
-    placement, anti-patterns, and audit checklist) — this skill defines only
-    the Python-specific encoding, assembler code, and gotchas.
----
-
 # Architecture-as-Code — Python Implementation
 
-> **Prerequisite.** Read [`architecture-as-code`](../architecture-as-code/)
-> first. The schema (§1), components (§2), forbidden edges (§3), rule
-> placement (§4), assembler concept (§5), and anti-patterns / audit (§6) are
-> defined there and apply identically here. This file documents only what is
-> Python-specific.
+Reference for [SKILL.md](../SKILL.md) §9: the Python implementation of the
+pattern. Per-package `architecture.toml` files are merged into a single
+`import-linter` config and enforced via `lint-imports` (over a Grimp-built
+import graph). Read when implementing or extending the pattern in a Python
+repo, debugging an `import-linter` contract, or adapting the assembler.
+
+"The pattern" below is SKILL.md, the source of truth: its schema (§1),
+subsystems (§2), forbidden edges (§3), rule placement (§4), assembler concept
+(§5), and anti-patterns / audit (§7) apply identically here. This file
+documents only what is Python-specific: the encoding, the assembler code, and
+the gotchas. Section references without a file name point inside this file.
 
 ## 1. File format
 
 - Filename: `architecture.toml`. Plain TOML — no Python code, no imports.
-- TOML arrays-of-tables: `[[components]]`, `[[forbidden]]`.
+- TOML arrays-of-tables: `[[subsystems]]`, `[[forbidden]]`. `[[components]]`
+  is read as a deprecated alias for `[[subsystems]]` (§3).
 - Pattern syntax: dotted module paths (`mypkg.core.tier1`). The package and
   all submodules match by default; set `single = true` to match only the
   exact module.
-- Component patterns may overlap (e.g. `mypkg.core` and `mypkg.core.tier1`
+- Subsystem patterns may overlap (e.g. `mypkg.core` and `mypkg.core.tier1`
   both match files under `mypkg/core/tier1/`). That's fine — import-linter
   checks each contract independently; there's no first-match-wins.
 
 ```toml
 # architecture.toml — example for a package with internal layering
-[[components]]
+[[subsystems]]
 name = "core-facade"
 pattern = "mypkg.core.api"           # public sub-package = the facade
 
-[[components]]
+[[subsystems]]
 name = "core-tier1"
 pattern = "mypkg.core.tier1"
 
-[[components]]
+[[subsystems]]
 name = "core-tier3"
 pattern = "mypkg.core.tier3"
 
-[[components]]
+[[subsystems]]
 name = "core-other"
 pattern = "mypkg.core"               # whole-package catch-all, last
 
@@ -68,9 +61,10 @@ Parametric "not equal" syntax for cross-domain isolation:
 
 > [!NOTE] **Facade pattern in Python.** Python's idiomatic facade is a
 > sub-package (e.g. `mypkg.core.api`) exposing public API via `__init__.py`
-> and `__all__`. The "single file as facade" pattern from the JS skill maps
-> awkwardly here; prefer a public sub-package plus forbidden edges that ban
-> imports to the internal sub-packages.
+> and `__all__`. The "single file as facade" pattern from the JavaScript
+> reference ([javascript.md](javascript.md) §5) maps awkwardly here; prefer a
+> public sub-package plus forbidden edges that ban imports to the internal
+> sub-packages.
 
 ## 2. Specialized contract types
 
@@ -78,7 +72,7 @@ The assembler emits `forbidden` contracts by default. For two common shapes
 import-linter offers more specific contract types that produce cleaner
 violations:
 
-- **Sibling-isolation across N components** → one `independence` contract
+- **Sibling-isolation across N subsystems** → one `independence` contract
   listing the N module patterns.
 - **Strict tier ordering** (e.g. `tier1 < tier2 < tier3`, where higher tiers
   may import lower) → a `layers` contract. Optional — explicit `[[forbidden]]`
@@ -103,7 +97,14 @@ import sys
 import tomllib
 from pathlib import Path
 
-ROOT_PACKAGE = "mypkg"          # set this for your project
+# Coverage gate (pattern Directive 7): the graph roots must cover every source
+# package. Derive them; one hardcoded root silently excludes whatever top-level
+# directory lands next.
+SOURCE_PACKAGES = sorted(
+    p.name
+    for p in Path(".").iterdir()
+    if p.is_dir() and (p / "__init__.py").exists() and not p.name.startswith(".")
+)
 GENERATED_CONFIG = Path(".importlinter")
 
 # 1. Discover — recursive walk, skipping the configured ignore-list
@@ -113,15 +114,20 @@ arch_files = sorted(
     key=lambda p: -len(p.parts),  # deeper-first
 )
 
-# 2. Concat
-components, forbidden = [], []
+# 2. Concat. [[components]] is the deprecated alias for [[subsystems]]
+#    (pattern §1): warn on it, reject a file that carries both.
+subsystems, forbidden = [], []
 for f in arch_files:
     data = tomllib.loads(f.read_text(encoding="utf-8"))
-    components.extend(data.get("components", []))
+    if "subsystems" in data and "components" in data:
+        sys.exit(f"{f}: declare [[subsystems]] or [[components]], not both")
+    if "components" in data:
+        print(f"{f}: [[components]] is a deprecated alias for [[subsystems]]", file=sys.stderr)
+    subsystems.extend(data.get("subsystems", data.get("components", [])))
     forbidden.extend(data.get("forbidden", []))
 
 # 3. Expand wildcards against the live registry.
-names = [c["name"] for c in components]
+names = [c["name"] for c in subsystems]
 
 def expand(spec, except_=None):
     if isinstance(spec, dict):
@@ -145,19 +151,23 @@ def expand(spec, except_=None):
     return types
 
 # 4. Emit import-linter contracts (INI format).
-component_pattern = {c["name"]: c["pattern"] for c in components}
-component_single  = {c["name"]: c.get("single", False) for c in components}
+subsystem_pattern = {c["name"]: c["pattern"] for c in subsystems}
+subsystem_single  = {c["name"]: c.get("single", False) for c in subsystems}
 
-ini = ["[importlinter]", f"root_package = {ROOT_PACKAGE}", ""]
+if not SOURCE_PACKAGES:
+    sys.exit("No source packages discovered — the import graph would be empty.")
+ini = ["[importlinter]", "root_packages ="]
+ini.extend(f"    {p}" for p in SOURCE_PACKAGES)
+ini.append("")
 for i, edge in enumerate(forbidden):
     src = expand(edge["from"], edge.get("except"))
     dst = expand(edge["to"],   edge.get("except_to"))
     if not src or not dst:
         continue   # nothing to forbid after exceptions
 
-    src_modules = [component_pattern[n] for n in src]
-    dst_modules = [component_pattern[n] for n in dst]
-    as_packages = not any(component_single[n] for n in src + dst)
+    src_modules = [subsystem_pattern[n] for n in src]
+    dst_modules = [subsystem_pattern[n] for n in dst]
+    as_packages = not any(subsystem_single[n] for n in src + dst)
 
     ini.append(f"[importlinter:contract:{i}]")
     ini.append(f"name = {edge['why'][:80]}")
@@ -216,7 +226,7 @@ project's virtualenv to import the analyzed packages.
 When applying this implementation, emit:
 
 ```
-Scope:          <repo / package / module path>
+Scope:          <repo / package / subsystem path>
 Decision:       Add architecture.toml | Update assembler | Update import-linter config | Blocked
 Generated config:<path, if any>
 Contracts changed:<forbidden / layers / independence contracts>
@@ -230,16 +240,32 @@ Next action:    <specific file edit, package install, cache clear, or unresolved
 > `import` and `from ... import` statements via Grimp. Imports through
 > `importlib.import_module(...)`, `__import__`, or string-based dispatch
 > don't appear in the graph. If a package uses dynamic imports for plugin
-> loading, mark the entry-point as a single-module component
+> loading, mark the entry-point as a single-module declared subsystem
 > (`single = true`) so its rules are explicit, and consider banning the
 > dynamic style elsewhere.
 
+> [!IMPORTANT] **The graph root is the coverage gate.** import-linter builds
+> its graph from `root_package` / `root_packages`. A new top-level package or
+> directory outside that list is not in the graph, so no contract can fail on
+> it and the run still reports success — the Python form of pattern Directive 7
+> ("the emitted rule's scope must equal the linted source set"). Derive
+> `root_packages` from the tree at assembly time rather than hardcoding one
+> root, and fail the assembler when the derived list is empty or a top-level
+> source package is missing. import-linter has no native file-existence rule
+> (Directive 8), so that comparison — packages on disk vs. packages in the
+> generated config — is the check that catches an undeclared directory.
+
 > [!NOTE] **import-linter `*` is single-segment.** In `forbidden_modules` and
 > similar fields, `mypkg.*` matches `mypkg.foo` but **not** `mypkg.foo.bar`.
-> The pattern's prefix wildcards (`core-*`) operate on *component names* and
+> The pattern's prefix wildcards (`core-*`) operate on *subsystem names* and
 > are expanded by the assembler before contracts are emitted, so they don't
 > hit this limit. But if you write raw module patterns yourself, mind the
 > difference.
+
+> [!NOTE] **import-linter forbids; it never requires.** An aspect coverage
+> check — every subsystem in the governed set uses the mechanism — has no
+> contract type. Express it as a grimp-based test over the same registry;
+> `defect-shift-left` places that check.
 
 > [!NOTE] **Cache staleness during refactors.** `.import_linter_cache/`
 > speeds up subsequent runs but can mislead during heavy refactors. Delete
@@ -249,8 +275,8 @@ Next action:    <specific file edit, package install, cache clear, or unresolved
 > root package to walk it. Make sure `pip install -e .` (or equivalent) has
 > been run in the active venv before invoking the assembler.
 
-> [!NOTE] **Mixing pattern-level and component-level wildcards.** A single
+> [!NOTE] **Mixing pattern-level and subsystem-level wildcards.** A single
 > rule that uses both `mypkg.*` (single-segment, import-linter native) and
-> `core-*` (multi-match, assembler-expanded) will surprise you. Component-
+> `core-*` (multi-match, assembler-expanded) will surprise you. Subsystem-
 > name wildcards are the assembler's domain; raw `*` in import-linter
 > patterns is single-segment only. Don't mix in one rule.

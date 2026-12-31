@@ -1,14 +1,17 @@
 ---
 name: architecture-guidelines
 description: >-
-    First-principles architectural rules for module/service/abstraction design:
-    minimalism, modularity, functional core, resilience, naming, and concurrency.
-    TRIGGER when introducing a module/service/abstraction, refactoring across
-    module boundaries, applying SOLID, or reviewing architectural concerns
-    (purity, idempotency, naming, fail-fast). SKIP for bug fixes within an
-    existing module, content/copy edits, CSS-only changes, dependency bumps, and
-    trivial renames. Emits an `Enforcement` handoff to `architecture-as-code`
-    when a design decision yields an enforceable dependency constraint.
+    First-principles architectural rules for subsystem/service/abstraction
+    design: minimalism, modularity, functional core, resilience, layer
+    self-sufficiency, integration, naming, and concurrency. TRIGGER when
+    introducing a subsystem/service/abstraction, refactoring across subsystem
+    boundaries, applying SOLID, deciding whether a control may rely on the layer
+    beneath it, designing an integration edge between applications or services,
+    or reviewing architectural properties (purity, idempotency, naming,
+    fail-fast). SKIP for bug fixes within an existing subsystem, content/copy edits, CSS-only
+    changes, dependency bumps, and trivial renames. Emits an `Enforcement`
+    handoff to `architecture-as-code` when a design decision yields an
+    enforceable dependency constraint.
 ---
 
 # Architectural Discipline (First Principles)
@@ -44,10 +47,10 @@ description: >-
 
 ## 2. Consistency & Coupling
 
-- **Eventual Consistency by Default**: Strong consistency couples components.
+- **Eventual Consistency by Default**: Strong consistency couples subsystems.
   Accept idempotency / compensation to preserve modularity.
 - **Full Migration**: When adopting a new pattern, migrate all sibling
-  components in the same PR — but **always ask the user** and pick a pattern
+  subsystems in the same PR — but **always ask the user** and pick a pattern
   that fits both new and existing logic.
 - **Dependency Inversion**: Domain logic depends on abstractions, never concrete
   implementations.
@@ -61,25 +64,31 @@ description: >-
 
 ## 4. Modularity
 
-- **SoC**: One concern per module; cross-cutting concerns are extracted, not
-  interleaved.
-- **SRP**: One reason to change per module. Two forces of change → split.
-- **Capability Boundary = Module Boundary**: A capability with its own domain
-  name, lifecycle, dependency surface, test surface, or reason to change gets
-  its own module directory. Do not group multiple atomic capabilities in one
-  subsystem directory unless they form a higher-level capability with a single
-  public interface and shared change reason.
+- **SoC**: One responsibility per subsystem.
+- **Aspects are extracted, not interleaved**: an aspect has one obligation —
+  a rule over the subsystems it holds across — and one mechanism — one
+  subsystem that implements it. Extract the mechanism into its own subsystem;
+  never copy it per subsystem, never model the obligation as a subsystem.
+- **SRP**: One reason to change per subsystem. Two forces of change → split.
+- **Capability Boundary = Subsystem Boundary**: A capability with its own
+  domain name, lifecycle, dependency surface, test surface, or reason to change
+  gets its own subsystem directory. Do not group multiple atomic capabilities
+  in one parent subsystem unless together they form a higher-level capability
+  with a single public interface and shared change reason.
 - **High Cohesion, Loose Coupling**: Internals tightly related; external
   dependencies minimized and abstracted.
 - **Interface Discipline**:
     - _Caller_: depend on the contract, never the implementation.
-    - _Module_: internals encapsulated; the interface is the only access point.
+    - _Subsystem_: internals encapsulated; the interface is the only access
+      point.
     - _Designer_: expose everything every caller needs and only what every
       caller needs.
 
 **Review check:** If a directory contains multiple named capabilities, require
 one of: a single facade/interface proving they are one higher-level capability,
-or a split into capability-named module directories.
+or a split into capability-named subsystem directories. For each aspect the
+design touches, name its mechanism subsystem and the subsystems it holds
+across.
 
 ## 5. Resilience
 
@@ -91,6 +100,11 @@ or a split into capability-named module directories.
 - **Failure Classification**: Categorize each external call as **hard** (blocks
   subsequent steps) or **best-effort** (logged, no cascade) before
   implementation.
+- **Outbound calls**: every call to a database, queue, model, or remote
+  service declares a timeout, a retry class (temporary or permanent), a retry
+  budget, the idempotency precondition a retry needs, and the error its caller
+  sees; an unknown error is a 500 with its cause logged. Read
+  [references/runtime-resilience.md](references/runtime-resilience.md).
 - **Atomicity**: Decide whether partial success is acceptable or rollback is
   required.
 - **State Visibility**: Log decision and outcome at each step.
@@ -109,54 +123,117 @@ Every shared mutable state must declare its concurrency model:
 
 - **Per-instance** (multi-tab) → use `navigator.locks` or `BroadcastChannel`.
 - **Per-tab** → fine; document in JSDoc.
-- **Global** → atomic writes or locks.
+- **Global (in-process)** → atomic writes or locks.
 
 **Review check:** if state is modified after an `await`, ask: _"is this guarded
-against concurrent mutation?"_
+against concurrent mutation?"_ A record persisted where several writers reach
+it declares its write model through `concurrency-control`.
+
+## 8. Layer Self-Sufficiency
+
+- **Controls complete at their own layer**: a control a layer owns must hold on
+  that layer alone. One that works only because a lower layer limits who can
+  reach it is inherited, not implemented.
+- **Assume the layer below is absent**: every authentication and authorization
+  decision must hold with the endpoint publicly reachable. Network isolation,
+  private connectivity, and firewall placement are additional layers, never the
+  control.
+- **Grant only what is held**: a grant, delegation, or invitation never
+  exceeds the grantor's rights, is re-checked at acceptance, keeps a last
+  owner, and a denied request writes nothing. Read
+  [references/access-control.md](references/access-control.md).
+- **Ambient guarantees are invisible dependencies**: the assumption lives
+  outside the codebase, so the deployment or infrastructure change that
+  invalidates it never appears in a diff, review, or test of the code relying
+  on it.
+- **Name the reason for every gap**: when a control is weakened, deferred, or
+  dropped, state why. A reason that cites a property of a lower layer or the
+  deployment environment means the control is missing, not satisfied.
+
+**Review check:** for each control, ask _"does this still hold when the layer
+below it disappears?"_ A "no" is a defect in the layer under review, never a
+requirement on the layer below.
+
+## 9. Integration Discipline
+
+Rules for edges that cross an application boundary: a different deployable,
+data store, team, or lifecycle.
+
+- **Smart endpoints, dumb pipes**: The transport (gateway, proxy, queue,
+  topic, bus) decouples parties in location and time and does nothing else.
+  Business logic, validation, enrichment, transformation, storage, replay,
+  and access decisions live in the endpoints, never in the pipe.
+- **Producers are consumer-agnostic; consumers transform**: A producer
+  publishes its own domain representation once. Each consumer maps it into
+  its own model. A canonical or unified intermediate model shared across
+  applications couples every party to every change; do not introduce one.
+- **No peer internals**: An application reaches another only through that
+  application's published contract (API, event, queue, file exchange), never
+  its database, file system, or internal subsystems. Reaching past the contract
+  is the integration form of the interface violation in §4.
+- **Untrusted network**: Every cross-application edge is designed for the
+  open internet. The receiving endpoint authenticates, authorizes, and
+  validates on its own; §8 governs what the pipe's placement can and cannot
+  satisfy.
+- **Asynchronous where the caller can continue**: Use a queue or topic when
+  the caller does not need the answer to proceed; reserve synchronous
+  request-response for when it does. Fire-and-forget only where loss is
+  acceptable and stated.
+- **Contracts expose domain, not implementation**: Payloads carry domain
+  entities, never storage rows, join tables, or internal identifiers. A change
+  to a shared payload shape follows `evolutionary-database-design`.
+
+**Review check:** every rule above needs a question, or the check passes while
+the rule fails. For each cross-application edge, ask all four:
+
+1. _"Which side transforms, and what does the pipe do besides carry?"_ An
+   answer that names the pipe is a defect in the endpoint.
+2. _"Does the receiver authenticate, authorize, and validate on its own, as if
+   the network were public?"_
+3. _"Does the caller wait for an answer it does not need, and what happens to
+   the message when the pipe fails after the caller's own write?"_ A
+   synchronous edge that leaves a stored record with no way to complete or
+   retry it is an unrecoverable half-state, not a failed call.
+4. _"Does the edge reach past the peer's published contract, and does the
+   payload carry domain entities rather than storage rows or internal
+   identifiers?"_
 
 > [!IMPORTANT] **Complexity Warning**: If a solution violates any guideline
 > above, state: _"Complexity Warning: introduces [X]. A simpler alternative is
 > [Y]."_ If the violation is non-trivial, see `structural-simplification` §8
 > Decision Protocol for a per-axis comparison before accepting it.
 
-## 8. Enforcement Handoff
+## 10. Enforcement Handoff
 
 Use `architecture-as-code` only for constraints that can be enforced as import
 or dependency rules. Do not duplicate this skill's principles there; hand off
 the specific rule to encode.
 
-Examples:
+Example:
 
 ```
 Principle:   DI / functional core
 Constraint:  domain must not import infrastructure
-Enforcement: add architecture rule: forbid <domain-component> -> <infra-component>
+Enforcement: add architecture rule: forbid <domain-subsystem> -> <infra-subsystem>
 ```
 
-```
-Principle:   interface discipline
-Constraint:  external callers use the facade only
-Enforcement: add architecture rule: forbid * -> <module-internal-*>, except <module-*>
-```
+A principle can also settle as no handoff. Record that outcome rather than
+omitting it. One aspect yields two handoffs: the mechanism's exclusivity edge
+and a coverage obligation that is not an edge. The interface, integration,
+aspect-extraction, layer self-sufficiency, and aspect-coverage records are in
+[references/enforcement-handoffs.md](references/enforcement-handoffs.md).
 
-## 9. Output Contract
+## 11. Output Contract
 
 When this skill changes or rejects a design, emit a coder-facing decision
 record:
 
 ```
-Subject:        <module / service / abstraction / PR / code path>
+Subject:        <subsystem / service / abstraction / PR / code path>
 Decision:       Proceed | Simplify | Split | Inline | Reject | Defer
-Principle:      <YAGNI | Rule of 3 | DRY | SoC | SRP | capability-boundary | DI | fail-fast | idempotency | atomicity | naming | concurrency>
+Principle:      <YAGNI | Rule of 3 | DRY | SoC | SRP | capability-boundary | DI | fail-fast | idempotency | atomicity | integration | layer-self-sufficiency | naming | concurrency | aspect>
 Evidence:       <callers, imports, tests, runtime invariant, or file paths checked>
 Enforcement:    <none | add architecture rule: constraint | update architecture rule: constraint>
 Next action:    <edit, delete, extract, add test, add lint rule, or ask user>
 Verification:   <command / review check / Not run + reason>
 ```
-
-## See also
-
-- **`functionality-complexity-tradeoff`** — necessity gate and worth ledger applied to individual decisions.
-- **`structural-simplification`** — per-axis complexity comparison (`D, K, P, n`).
-- **`morphogenetic-architecture`** — declared placement, observed coupling fields, and topology evolution.
-- **`architecture-as-code`** — consumes explicit `Enforcement` handoffs and turns enforceable dependency constraints into lint rules.

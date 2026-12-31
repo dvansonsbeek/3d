@@ -9,11 +9,11 @@ Record every field independently:
 
 | Field | Nodes | Edges | Useful weight |
 | --- | --- | --- | --- |
-| Static dependency | Components | Import/package/build edge | Count, direction, forbidden/allowed |
-| Runtime flow | Services/components | Call/message route | Volume, latency, criticality |
-| Change affinity | Files/components | Co-change relation | Shared commits over a stated window |
-| Shared data | Components/datasets | Read/write/ownership relation | Access mode, transaction dependence |
-| Failure propagation | Components | Causal incident edge | Frequency, impact, recovery time |
+| Static dependency | Subsystems | Import/package/build edge | Count, direction, forbidden/allowed |
+| Runtime flow | Services/subsystems | Call/message route | Volume, latency, criticality |
+| Change affinity | Files/subsystems | Co-change relation | Shared commits over a stated window |
+| Shared data | Subsystems/datasets | Read/write/ownership relation | Access mode, transaction dependence |
+| Failure propagation | Subsystems | Causal incident edge | Frequency, impact, recovery time |
 
 For every dataset, record its source, time window, coverage, known blind spots,
 and confidence. Mark absent evidence **Not measured**.
@@ -27,13 +27,15 @@ authority, however strong its numbers are.
 | --- | --- | --- |
 | Static dependency | Direction, reachability, forbidden cycles, layer/tier violations, adapter and SDK ownership | Whether an allowed edge is used, how often, or what it costs |
 | Runtime flow | Which edges carry load, where latency and criticality concentrate, which declared edge is dead in production | Semantic ownership, or permission for a static cycle |
-| Change affinity | Which components currently share a reason to change inside the declared window | Causality, ownership, or that the coupling will persist |
+| Change affinity | Which subsystems currently share a reason to change inside the declared window | Causality, ownership, or that the coupling will persist |
 | Shared data | Write ownership, transaction and schema coupling, migration cost | That co-located data implies one domain |
 | Failure propagation | Blast radius, single points of failure, recovery dependence | That a rare incident justifies permanent restructuring |
 
 When two fields disagree, do not average them. Name the disagreement, prefer
 the field with authority over the question being asked, and return **DEFER**
-when the deciding field is the one that is **Not measured**.
+when the deciding field is the one that is **Not measured**. A probationary
+acceptance under full-analysis.md §5 is unavailable here: a disagreement between
+measured fields is measured contradiction, which always blocks probation.
 
 At Low reversibility, two fields count as agreement only when both meet their
 declared policy and support the same boundary, and at least one has authority
@@ -63,7 +65,7 @@ preferred candidate:
 | Candidate size | Minimum group size or fraction that prevents trivial isolation |
 | Sensitivity | Perturbation size and minimum stable membership for generated partitions; metric stability only for fixed supplied partitions |
 | Basis | Why the policy was chosen before candidate generation |
-| Reversal cost | The high / medium / low grade and dominant driver, or Unknown with the missing facts; it sets the field-agreement and window requirements in SKILL.md §5 |
+| Reversal cost | The high / medium / low grade and dominant driver, or Unknown with the missing facts; it sets the field-agreement and window requirements in full-analysis.md §5 |
 
 Hard invariants such as a forbidden static cycle do not need a threshold. For
 all weighted candidates, a missing, retrofitted, or unstable policy requires
@@ -105,16 +107,17 @@ result.
 
 ## Natural-Lens Boundary
 
-Record which evidence produced the lens-free baseline, then add at most one
-indexed contribution and name its observable falsifier in an unused independent
-field or held-out window, as required by
+Record which evidence produced the generator-free baseline, then add at most
+one indexed contribution and name its observable falsifier in an unused
+independent field or held-out window, as required by
 [natural-pattern-atlas.md](natural-pattern-atlas.md). Test the baseline and
 contribution under the same policy on that validation surface. Discovery
 observations cannot be reused as prospective validation. A natural analogy is
 neither an observed field nor independent boundary evidence, and its name or
-mechanism may not appear in **Boundary evidence**. A lens that adds nothing is
-`none`; one with no unused or held-out validation surface is `explanation
-only`. Fibonacci, sacred geometry, and cymatics remain `inspiration only`.
+mechanism may not appear in **Boundary evidence**. A lens that adds nothing,
+or that has no unused or held-out validation surface, supplies no second
+candidate and is not reported. Fibonacci, sacred geometry, and cymatics never
+supply one.
 
 ## Confidence
 
@@ -128,5 +131,11 @@ Report confidence as:
 
 Permit hard static invariant findings at High confidence without runtime data.
 Require instrumentation before moving a boundary on Low-confidence pressure.
+Low confidence is measured evidence: re-measure a stale field inside the
+declared window, widen coverage for a sampled one, add a second field for
+single-field evidence, and DEFER a contradictory one under **Field Authority**
+above. Low confidence is never eligible for probation. Only a field that is
+**Not measured** and cannot be measured within the decision window may carry
+its instrumentation into a probationary acceptance under full-analysis.md §5.
 One-field evidence cannot accept a Low-reversibility end state; DEFER that end
 state and independently grade any separately specified precursor.

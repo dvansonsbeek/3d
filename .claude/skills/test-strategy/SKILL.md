@@ -28,7 +28,7 @@ pyramid ratio, coverage target, or preferred tool.
 2. **Oracle before harness.** State how correct and incorrect behavior can be
    distinguished before selecting a test level, framework, or environment.
 3. **Minimum sufficient fidelity.** Use the smallest scope that can faithfully
-   observe the named failure. Add broader tests only for distinct confidence.
+   observe the named failure.
 4. **Evidence over percentages.** Coverage locates unexecuted code; it does not
    prove useful assertions, satisfied requirements, or acceptable residual risk.
 5. **Real boundaries where semantics matter.** A fast double cannot prove
@@ -41,11 +41,11 @@ pyramid ratio, coverage target, or preferred tool.
 
 ## Boundary
 
-Use this skill after a requirement or remediation slice has usable completion
-conditions, or retrospectively when an existing behavior, incident, or test
-portfolio provides a bounded subject. In Design mode, use two passes when
-architecture can change boundaries, dependency semantics, deployment topology,
-or observability:
+Use this skill after a requirement or remediation increment has usable
+completion conditions, or retrospectively when an existing behavior, incident,
+or test portfolio provides a bounded subject. In Design mode, use two passes
+when architecture can change boundaries, dependency semantics, deployment
+topology, or observability:
 
 1. **Obligation pass — after readiness, before A.** Define risks, failure
    modes, oracles, and required confidence without freezing architecture-
@@ -63,42 +63,16 @@ Consume:
 - actor workflows, contracts, current or accepted architecture boundaries, and
   data ownership;
 - functional and quality constraints;
+- the readiness aspect matrix, at capability level, for the Obligation pass;
+- the subsystem-level governed set of each aspect — from the accepted
+  placement decision or the architecture-as-code registry — for the
+  Portfolio pass;
 - historical defects, incidents, change hotspots, and production signals;
 - delivery, environment, privacy, compliance, and cost constraints.
 
 If requirement meaning, actors, permissions, or completion conditions are
 unclear, return to `requirements-grounding` or `implementation-readiness`.
 Existing tests and code are evidence, not product intent.
-
-This skill owns:
-
-- the risk-to-evidence mapping;
-- the oracle, technique, scope, fidelity, dependency, data, and environment
-  decisions for each test obligation;
-- portfolio adequacy, duplication, and residual-risk analysis.
-
-This skill does not own:
-
-- requirement meaning or readiness;
-- implementation recipes for a specific test framework;
-- the earliest pipeline stage, job structure, blocking action, or evidence
-  freshness;
-- the distinction between implemented and executed/verified evidence;
-- specialist security, accessibility, safety, or domain policy.
-
-Use this Alchemy hand-off when both passes apply:
-
-```text
-Implementation Readiness
-→ Test Strategy — Obligation pass: risks, failure modes, oracles, confidence
-→ A → L/C → E, as justified: accepted architecture and enforcement
-→ Test Strategy — Portfolio pass: technique, scope, fidelity, dependencies,
-  data, environment, stimulus
-→ Defect Shift-Left: earliest capable stage
-→ CI/CD Reliability: execution trigger, gate, artifact, freshness, failure action
-→ Requirements Traceability: implementation and executed-evidence state
-→ System Optimization: suite flow, cost, duplication, and bottlenecks
-```
 
 Do not restart the Obligation pass after architecture unless the architecture
 changes requirement meaning, a failure mode, or an oracle. If accepted
@@ -118,10 +92,7 @@ Select a mode:
 - **Audit** — assess an existing portfolio against current requirements, risks,
   incidents, and architecture.
 
-In Design mode, also select the strategy pass defined under Boundary:
-Obligation, Portfolio, or Combined.
-
-Define the subject as a requirement slice, component, contract, workflow,
+Define the subject as a requirement increment, subsystem, contract, workflow,
 change, release risk, or bounded system. Do not strategize for “the whole
 application” when no risk or decision boundary is stated.
 
@@ -201,8 +172,7 @@ Compare candidate scopes on speed, maintainability, utilization, reliability,
 and fidelity with the scorecard in
 [references/portfolio-governance.md](references/portfolio-governance.md).
 
-Prefer the smallest candidate whose fidelity can observe the failure. Keep a
-broader test only when it covers composition, environment, or behavior the
+Keep a broader test only when it covers composition, environment, or behavior the
 smaller test cannot.
 
 ### 6. Decide dependencies, data, and environment
@@ -217,8 +187,6 @@ Apply these defaults:
 - Stub slow, nondeterministic, destructive, or unavailable side effects when
   testing local decisions.
 - Use a mock only when the interaction itself is required behavior.
-- Exercise the real dependency when compatibility or provider semantics are
-  the risk.
 - Protect every double that represents an external boundary with a shared
   schema, executable contract, or real-boundary backstop.
 - Make data self-contained, resettable, privacy-safe, versioned where needed,
@@ -233,8 +201,14 @@ Check the applicable surface without inventing requirements:
 - performance, capacity, and resource use;
 - reliability, resilience, recovery, and data integrity;
 - security, privacy, compliance, and auditability;
+- authorization: for every rule that grants, delegates, or revokes rights,
+  one generative property over the grant model and one negative test per rule
+  (`architecture-guidelines` access-control reference);
 - usability, accessibility, and supported environments;
-- operability, configuration, deployment, and production verification.
+- operability, configuration, deployment, and production verification;
+- aspects: for every aspect that holds across the subject, one oracle per
+  governed subsystem or one generative check over the governed set — a
+  hand-written test per cell is the n-copies smell.
 
 When a quality area is material but lacks an authoritative requirement or
 specialist policy, record a blocker or route to the matching companion skill.
@@ -246,12 +220,13 @@ In Audit mode:
 
 1. Map current tests to risks, criteria, boundaries, and observed incidents.
 2. Find missing obligations, hollow oracles, stale tests, unverified doubles,
-   excessive E2E coverage, and same-scope duplicates.
+   excessive E2E coverage, and same-scope duplicates. A criterion tag whose
+   assertion does not exercise the criterion is a hollow oracle.
 3. Treat every escaped defect as evidence that the portfolio missed a risk,
    technique, oracle, fidelity, or placement decision.
 4. Treat flakes, order dependence, uncontrolled time, shared state, and
    environment leakage as test defects.
-5. Use coverage as a gap locator. Use mutation testing selectively on changed
+5. Use mutation testing selectively on changed
    or high-risk deterministic logic when assertion strength is uncertain.
 6. Remove a redundant broader test only after the smaller replacement proves
    the same scope; keep distinct broader backstops.
@@ -269,6 +244,8 @@ quarantined test cannot count as verified evidence.
   `requirements-traceability`.
 - Send suite latency, resource cost, flakiness, queues, and duplication to
   `system-optimization`.
+- Send a gate aggregator that could count skipped, retried, or quarantined
+  results as verified to `gate-lifecycle`.
 - Send security, accessibility, safety, UX, data, or domain-specific
   obligations to the applicable companion skill without weakening them.
 
@@ -297,7 +274,7 @@ Emit one row per material obligation:
 Then emit:
 
 ```text
-Subject:              <requirement, slice, component, change, or system>
+Subject:              <requirement, increment, subsystem, change, or system>
 Mode:                 Design | Audit
 Strategy pass:        Obligation | Portfolio | Combined
 Decision:             ADEQUATE | PARTIAL | NOT-ADEQUATE | DEFER
@@ -314,11 +291,8 @@ Verification:         <portfolio/test review, commands, results, or Not run + re
 
 ## Guardrails
 
-- Do not invent requirement meaning, thresholds, users, traffic, or risk
-  acceptance.
-- Do not use a test framework preference as a strategy.
+- Do not invent users, traffic, or risk acceptance.
 - Do not require every technique for every system.
 - Do not equate mocks with isolation or real dependencies with confidence.
 - Do not automate subjective evaluation merely to make it countable.
 - Do not retain expensive tests because they were expensive to create.
-- Do not claim an ownership boundary listed under Boundary; hand it off.

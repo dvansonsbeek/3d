@@ -1,24 +1,3 @@
-This file carries the licence for the vendored l-gevity-skills content in this
-directory, so that the notice travels with the copies. MIT requires the
-copyright and permission notice to be included in all copies or substantial
-portions of the software, and nineteen complete skills is a substantial portion.
-
-Source:  https://github.com/l-gevity/l-gevity-skills
-Pinned:  see l-gevity-skills.lock.json for the exact commit
-Applies: every directory listed in that lock file's "skills" array
-
-NOT covered by this licence — written for this project, AGPL-3.0 with the rest
-of the repository:
-
-    numerical-methods            units-and-frames
-    scientific-validation        fitting-pipeline
-    provenance-reproducibility   improvement-evidence
-
-Note that `continuous-improvement` IS the upstream skill and is covered here.
-`improvement-evidence` is this project's local overlay of it and is not.
-
---------------------------------------------------------------------------------
-
 MIT License
 
 Copyright (c) 2026 L-GEVITY

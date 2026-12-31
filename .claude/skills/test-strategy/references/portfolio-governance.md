@@ -113,7 +113,7 @@ Match environment fidelity to the behavior:
 
 | Environment | Appropriate use |
 | --- | --- |
-| Process/hermetic | Pure logic, properties, state machines, deterministic components |
+| Process/hermetic | Pure logic, properties, state machines, deterministic subsystems |
 | Container/ephemeral dependency | Database, queue, filesystem, protocol, migration semantics |
 | Isolated preview | Assembled service, browser journeys, configuration, smoke checks |
 | Staging/pre-production | Version skew, larger workload, recovery, integration with managed dependencies |
@@ -163,6 +163,7 @@ Use several independent signals:
 | Signal | What it can show | What it cannot prove |
 | --- | --- | --- |
 | Criterion/risk mapping | Intended obligations have tests | Tests are useful or passed |
+| Aspect coverage result | Every governed subsystem reaches the mechanism for each aspect that holds across it | That the mechanism is correct, or that the governed set is complete |
 | Executed evidence | Named checks passed for a revision | Future or unobserved behavior |
 | Line/branch coverage | Code was executed; gaps exist | Assertion strength or requirement satisfaction |
 | Mutation results | Tests detect selected injected changes | All real faults or non-functional quality |
