@@ -39,8 +39,8 @@ goldens guard, and a wrong edit there is expensive to see. Reading, analysis
 and regenerating an artifact through its authoritative tool are exempt.
 
 **Two repositories, one owner.** This repository is public (AGPL-3.0); the
-website repository `holisticuniverse` is private and its commits and pushes are
-the owner's — a hook denies them. 3d is committed locally on a green chain and
+website repository `holisticuniverse` is private and its commits and pushes run
+on the owner's word — a hook asks before any write to its history. 3d is committed locally on a green chain and
 pushed on the owner's word (`git push` asks). A package is published only AFTER
 its push is confirmed on origin, and the publish is verified by `gitHead` AND
 the tarball's content — four publishes went out from a checkout behind the
