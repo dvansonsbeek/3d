@@ -1,0 +1,22 @@
+{
+  "_comment": "Plan 79 phase 1 (2026-12-31) — the team's permission floor, read before any classifier or prompt. DENY is for what cannot be undone: history rewrites and discarding work (the worktree rule's `remove`, never a checkout over a dirty tree), credential files. ASK is for what runs on the owner's word: a merge, the 4-h cascade run, a fitter's write (the governed ΔT pair, the GIA posterior — a re-close is a decision, CLAUDE.md Key paths). Bash rules match the command text only (`git checkout -- .` is caught, `git checkout .` is not — the ask rule on `git checkout` in settings.local.json covers the rest). The dry run `npm run regen:cascade` is read-only and still asks: the price of a cascade is read before it runs.",
+  "permissions": {
+    "deny": [
+      "Bash(git * --hard*)",
+      "Bash(git checkout -- *)",
+      "Bash(git stash drop *)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Read(.env)",
+      "Read(.env.*)"
+    ],
+    "ask": [
+      "Bash(gh pr merge *)",
+      "Bash(npm run regen:cascade*)",
+      "Bash(node tools/fit/*)",
+      "Edit(//home/dennis/code/3d/src/script.js)"
+    ]
+  }
+}
