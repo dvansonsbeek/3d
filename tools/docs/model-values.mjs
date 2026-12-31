@@ -60,6 +60,11 @@ const model = () => require(join(ROOT, 'tools', 'lib', 'model.js')).MODEL;
 // SHIPPED set and evaluate the shipped episode through the same function the chain runs (plan 54 §2.2's reader).
 const { FITTED_COEFFICIENTS: FITTED_EMBED } = await import(join(ROOT, 'packages', 'physics', 'src', 'constants', 'coefficients.js'));
 const { createDeltaTCycles } = require(join(ROOT, 'packages', 'physics', 'src', 'deltat', 'cycles.cjs'));
+/** The solar flux factor of date over the adapter's AU of date (≡ the model's by test:adapter-parity); lazy. */
+let _sunOfDateM = null;
+const sunOfDate = () => _sunOfDateM || (_sunOfDateM = require(join(ROOT, 'packages', 'physics', 'src', 'sun', 'insolation-of-date.cjs')).createInsolationOfDate({ auKmAtAge: dtl().meanAuAtAge }));
+/** The cited referees of the reference package (comparison only, never an input). */
+const PC = require(join(ROOT, 'packages', 'reference', 'src', 'published-curves.cjs'));
 // THE published of-date year-length / precession family is the one-family
 // route — the Node engine's instance of the package factory
 // (deep-orbital-history.js createOneSourceMovement().yearLengths, the same
@@ -1771,6 +1776,18 @@ export const VALUES = {
           // the chaos margin: the beat's own Gyr drift folded into the real-system band in quadrature, δμ = μ·(δP/P)/x — the paper's §ancient-sun clause, which the plan-44 tightening (0.069 → 0.054) put one unit in the last place from a per-cent-class drift
           muAt2480RealSystemSigmaWithMeasuredBeatDrift: { get: () => { const r = me().mu_at_2480_ma.real_system; const d = r.mu * 0.004 / r.exponent; return Math.hypot(r.sigma, d); }, render: (v) => Number(v).toFixed(3), note: 'the real-system 1σ with the MEASURED beat drift folded in: Lantink et al. 2022\'s μ-independent internal ratios read g₁ − g₅ moved 0.4 % since 2.46 Ga (the cited figure the paper quotes) — equal to the band at quoted precision' },
           muAt2480RealSystemSigmaWithPercentBeatDrift: { get: () => { const r = me().mu_at_2480_ma.real_system; const d = r.mu * 0.01 / r.exponent; return Math.hypot(r.sigma, d); }, render: (v) => Number(v).toFixed(3), note: 'the same with the literature\'s saturated per-cent-class Gyr drift (Zeebe & Lantink 2024, a 1 % shift of the beat): one unit in the last place wider than the band' },
+          // The solar flux factor of date (packages/physics/src/sun/insolation-of-date.cjs; the Framework Verification
+          // "Solar Flux Factor" row): the mass of date through the two cited laws a ∝ 1/M and L ∝ M^P (Minton & Malhotra
+          // 2007, P = 4.75 after Whitmire et al. 1995), S/S₀ = μ^(P+2) — the mass term beside the standard luminosity
+          // evolution. The model's own factor is the measured present loss rate held constant; leg 3's rock-measured
+          // μ(2.48 Ga) ± σ through the same law is the ancient flux the data currently admit.
+          solarMassLuminosityExponent: { get: () => sunOfDate().exponent, render: (v) => Number(v).toFixed(2), note: 'the main-sequence mass–luminosity exponent P the factor carries (L ∝ M^P; Minton & Malhotra 2007 adopt it for the early Sun following Whitmire et al.; the cited range 3–5 by the opacity sources)' },
+          solarFluxFactorAt2480Ma: { get: () => sunOfDate().fluxFactorAtAge(2480), render: (v) => Number(v).toFixed(4), note: 'S/S₀ at 2.48 Ga from the model\'s own μ(t) — the present loss rate held constant: (a₀/a)^(P+2), a few 10⁻⁴ in μ become 1.6 ‰ in flux' },
+          solarFluxFactorAt2480MaPermil: { get: () => (sunOfDate().fluxFactorAtAge(2480) - 1) * 1000, render: (v) => Number(v).toFixed(1), unit: '‰', note: 'the same as a per-mille excess over today\'s flux' },
+          solarFluxFactorAtHadean: { get: () => sunOfDate().fluxFactorAtAge(astro.knownValues.moonGenesisAgeGa * 1000), render: (v) => Number(v).toFixed(4), note: 'S/S₀ at the end of the cited history (the Earth–Moon genesis) from the model\'s own μ(t)' },
+          solarFluxFactorLeg3At2480MaLow: { get: () => { const r = me().mu_at_2480_ma.real_system; return sunOfDate().fluxFactorBand(r.mu, r.sigma)[0]; }, render: (v) => Number(v).toFixed(2), note: 'the flux factor at μ − σ of leg 3\'s rock-measured μ(2.48 Ga) on the real system\'s slope — the low edge of the ancient flux the Kuruman bracket admits at 1σ through the same law' },
+          solarFluxFactorLeg3At2480MaHigh: { get: () => { const r = me().mu_at_2480_ma.real_system; return sunOfDate().fluxFactorBand(r.mu, r.sigma)[1]; }, render: (v) => Number(v).toFixed(2), note: 'its high edge (μ + σ through the law): above Kasting\'s 1.10 water-loss cap, so the 1σ band does not yet discriminate the massive-young-Sun resolution — the quantity a tighter leg 3 sharpens' },
+          solarFluxFactorMassiveYoungSunMin: { get: () => Math.pow(PC.SOLAR_MASS_MINTON_MALHOTRA_2007.initialMassRatioMin, sunOfDate().exponent + sunOfDate().orbitExponent), render: (v) => Number(v).toFixed(2), note: 'the initial flux factor of Minton & Malhotra 2007\'s minimum massive young Sun (M(0) = 1.026 M☉, the mass that just keeps the early surface at 273 K) through the same law — a cited comparison, never an input' },
         };
       })(),
       // The 405-kyr mass exponent from its ORDER STRUCTURE (data/w6-mass-order-scan.json, tools/verify/w6-mass-order-scan.js,

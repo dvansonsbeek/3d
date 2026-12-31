@@ -461,9 +461,36 @@ const GIA_FARHAT_2022 = Object.freeze({
   ]),
 });
 
+/**
+ * Minton & Malhotra 2007 (ApJ 660, 1700; arXiv astro-ph/0612321) — the massive-young-Sun assessment, read at the source
+ * 2026-12-31. A referee of POINTS and LIMITS for the Framework Verification "Solar Flux Factor" row: the laws the model's
+ * mass of date is pushed through are theirs (§II: "L ∝ M^P, where P is in the range 3–5 depending upon sources of opacity;
+ * for the early Sun, we adopt P = 4.75, following Whitmire et al."; S ∝ L a⁻² with a ∝ 1/M, so their eq. 5 carries
+ * (M/M☉)^6.75 beside the standard luminosity evolution), and the two bounds are theirs: the initial mass that just keeps the
+ * surface at 273 K with today's loss rate held for the past 2.3 Gyr ("M(0) = 1.026 M☉") and the ceiling from Kasting's flux
+ * limit ("an upper limit on the initial mass factor of m_f = 1.07"; "the solar flux cannot have been more than 10 % higher at
+ * any point in the past"). Their own verdict, quoted on the row: "the astronomical data does not support a solar mass loss
+ * history that would resolve the faint early Sun paradox", while it "cannot completely rule out" the required history.
+ * A comparison reference, never a model input.
+ */
+const SOLAR_MASS_MINTON_MALHOTRA_2007 = Object.freeze({
+  citation: 'Minton, D. A. & Malhotra, R. (2007), ApJ 660, 1700',
+  sourceUrl: 'https://doi.org/10.1086/514331',
+  // (the exponent P = 4.75 and its range 3–5 are the LAW the model applies, not a comparison — their ONE home is
+  //  @essrt/physics sun/insolation-of-date.cjs; this entry carries only the referee's own bounds)
+  /** the initial solar mass, M(0)/M☉: the minimum that keeps the early surface at 273 K and Kasting's ceiling */
+  initialMassRatioMin: 1.026,
+  initialMassRatioMax: 1.07,
+  /** Kasting's limit as they state it: the flux at Earth at no past time more than this factor of today's */
+  fluxCapRatio: 1.10,
+  /** the Sun's age they integrate from (their t☉; the model's cited history ends 140 Myr after it) */
+  solarAgeGyr: 4.57,
+});
+
 module.exports = {
   createPublishedCurves,
   GIA_FARHAT_2022,
+  SOLAR_MASS_MINTON_MALHOTRA_2007,
   eccBerger1978, obliquityBerger1978, axialPrecessionVondrak2011, vondrakFrameOfDate2011, iau2006FrameOfDate,
   eccLa2004, obliquityLa2004, perihelionLa2004,
   stephensonDeltaT, stephensonDeltaTExtended, meeusMeanObliquityRad,

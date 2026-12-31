@@ -1,6 +1,6 @@
 {
   "name": "@essrt/physics",
-  "version": "36.0.0",
+  "version": "36.1.0",
   "engines": {
     "node": ">=20.10"
   },
@@ -52,6 +52,7 @@
     "./earth/year-day-counts": { "types": "./types/earth/year-day-counts.d.cts", "default": "./src/earth/year-day-counts.cjs" },
     "./earth/precession-composed": { "types": "./types/earth/precession-composed.d.cts", "default": "./src/earth/precession-composed.cjs" },
     "./earth/frame-of-date": { "types": "./types/earth/frame-of-date.d.cts", "default": "./src/earth/frame-of-date.cjs" },
+    "./sun/insolation-of-date": { "types": "./types/sun/insolation-of-date.d.cts", "default": "./src/sun/insolation-of-date.cjs" },
     "./moon/month-chain": { "types": "./types/moon/month-chain.d.cts", "default": "./src/moon/month-chain.cjs" },
     "./chain-cycles": { "types": "./types/chain-cycles/index.d.cts", "default": "./src/chain-cycles/index.cjs" },
     "./moon/arguments": { "types": "./types/moon/arguments.d.cts", "default": "./src/moon/arguments.cjs" },

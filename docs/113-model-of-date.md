@@ -383,20 +383,20 @@ Aliases (one name standing for another, no computation): `siderealYearSecondsAtY
 <!-- generated:doc113-measures -->
 | measure | value |
 |---|---|
-| of-date function definitions (distinct names) | 169 (166) |
-| by axis | of date 10 · age 94 · year 53 · JD 12 |
-| by form | function 82 · const 33 · property 53 · const (conditional) 1 |
+| of-date function definitions (distinct names) | 172 (169) |
+| by axis | of date 11 · age 96 · year 53 · JD 12 |
+| by form | function 83 · const 35 · property 53 · const (conditional) 1 |
 | aliases | 5 |
-| edges (an of-date body reading an of-date name) | 177 |
-| names read from a deps parameter, resolved through their wiring | 12 |
+| edges (an of-date body reading an of-date name) | 182 |
+| names read from a deps parameter, resolved through their wiring | 13 |
 | names read and wired nowhere | 2 — `projOfDate`, `orbitTiltCosAtAge` |
 | one name defined in two files | 3 — `meanDeltaTSecondsAtAge` (deltat/deep-time-chain.js, model/delta-t.js); `lodSecondsAtAge` (deltat/deep-time.cjs, earth/day-length-law.cjs); `stateAtAge` (earth/day-length-law.cjs, moon/cassini-state.cjs) |
 | year/JD-functions reading an age-function | 20 (bridged 20, unbridged 0) |
-| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 169 |
+| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 172 |
 | functions declaring a window | 47 |
-| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 112 of 169 |
+| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 112 of 172 |
 | the epochs | engine years 2000 · −10,000 · −1,000,000; ages 0 · 100 · 400 · 2,460 Ma; JD 2451545.0 (J2000) · 1356182.5 (−1000 CE) |
-| modules with of-date functions and no tier | 2 — `climate/ice-response.cjs`, `earth/day-length-law.cjs` |
+| modules with of-date functions and no tier | 3 — `climate/ice-response.cjs`, `earth/day-length-law.cjs`, `sun/insolation-of-date.cjs` |
 | parse failures | 0 |
 <!-- /generated:doc113-measures -->
 

@@ -259,6 +259,8 @@ At Devonian (380 Ma): T_Earth was 2,230 s (37 min) shorter than now
 At Earth-Moon genesis (4.43 Gyr, the cited history's end): T_Earth was ~26,000 s (7.2 hr) shorter than now
 ```
 
+The same mass of date sets the sunlight Earth receives. Two cited laws carry it (Minton & Malhotra 2007): the orbit's a ∝ 1/M puts the flux ∝ a⁻² up by μ², and the main-sequence L ∝ M^P with P = <!--v:solarMassLuminosityExponent-->4.75<!--/v--> (Whitmire et al. 1995; the range 3–5 by the opacity sources) by μ^P — so S/S₀ = μ^(P+2), the mass term beside the standard luminosity evolution (the faint young Sun's ~70 % at 4 Ga, which this factor does not contain). On the model's own μ(t) — the present loss rate held constant — the factor is <!--v:solarFluxFactorAt2480Ma-->1.0016<!--/v--> at 2.48 Ga and <!--v:solarFluxFactorAtHadean-->1.0028<!--/v--> at the cited history's end: the premise is the measured small rate, not a massive young Sun, whose minimum (M(0) = 1.026 M☉) reads <!--v:solarFluxFactorMassiveYoungSunMin-->1.19<!--/v--> through the same law against Kasting's 1.10 water-loss cap. Leg 3's rock-measured μ(2.48 Ga) ± σ through the law spans <!--v:solarFluxFactorLeg3At2480MaLow-->0.69<!--/v-->–<!--v:solarFluxFactorLeg3At2480MaHigh-->1.44<!--/v-->: the ancient flux the data currently admit, the quantity a tighter leg 3 sharpens. The Framework Verification panel draws it as the "Solar Flux Factor" row (`packages/physics/src/sun/insolation-of-date.cjs`).
+
 ### How the two drivers meet in one observable
 
 The two drivers act independently in physics — tidal coupling cares about Earth-Moon angular momentum; mass loss cares about Sun→planet gravitational binding. They meet in the day count per year, `days/yr = tropical_year_s(t) / LOD(t)`:

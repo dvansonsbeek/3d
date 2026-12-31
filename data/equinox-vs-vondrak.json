@@ -471,7 +471,6 @@
  },
  "inputs": {
   "generator": "node tools/verify/equinox-vs-vondrak.js --write",
-  "runtime_sec": 3,
   "files": {
    "data/ice-threshold-fit.json": "sha256-content:c51f73b59a70bec0b5cfa89a1f58ed77524bdea6978ae595899a5c0de9198212",
    "data/la2004-earth-51myr-back.asc": "sha256:3f13b9f8e69085baf40bc67a2669e6f6af4148fef9218ed2158772aa91e35f8c",
@@ -489,7 +488,7 @@
    "packages/physics/src/earth/frame-of-date.cjs": "sha256-tokens:f91c739fe07bb2466cb7e56b76d05909f6c0a61e66aa7723eafbb01aa0eec8f4",
    "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:ccaf7e3bf17cf590db92aa675228babba6cf253b0127c8d2ab89aa6e9d12af5c",
    "packages/physics/src/earth/precession-composed.cjs": "sha256-tokens:2d1476adb245e49c8721c70ac76744da506fefc5ff89261fb710a18520158799",
-   "packages/reference/src/published-curves.cjs": "sha256-tokens:02f1184f6f39c239568f7fd57826e3593a4c842cf7d1f79aa253a59baca95451",
+   "packages/reference/src/published-curves.cjs": "sha256-tokens:4c084e67266454fe0cb67c7e80c6e55d8d310f17dbe96b6beb9a6441a4e0c51e",
    "public/input/astro-reference.json": "sha256-content:44c6bec43d228fc8a1395e7fa92409961aaa360c59cce05ba3698f467f464c4d",
    "public/input/climate-formula-coefficients.json": "sha256-content:f1bd2620a44757d1683668361da2ea03dc1abc08dd5495b42a5ec0b23400020a",
    "public/input/gia-load-physics.json": "sha256-content:801ccc59ff940b6ea1e578645f33aa0ff50299f4c82115b91644281aa41fa4a2",

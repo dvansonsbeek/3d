@@ -43,6 +43,9 @@ import { computeObliquityJ2000Deg, computeSecularShape, DEFAULT_CONSTANTS as K, 
   riseSetAtDay, localMeanTimeHours, utHours, OBSERVER_ERA_YEARS, OBSERVER_ERA_CODE } from '@essrt/physics';
 // The year's two day counts (SI days / solar days of date) — ONE home, the binding the API and the website share.
 import { yearDayCountsOfModel } from '../packages/physics/src/earth/year-day-counts.cjs';
+// The solar flux factor of date (the Sun's mass of date through a ∝ 1/M and L ∝ M^P) — ONE home; the Framework
+// Verification "Solar Flux Factor" row reads it.
+import { insolationOfDateOfModel, MASS_LUMINOSITY_EXPONENT, MASS_LUMINOSITY_EXPONENT_RANGE } from '../packages/physics/src/sun/insolation-of-date.cjs';
 // K8 — the reference package: ONE-WAY imports (comparison only;
 // @essrt/reference is private-by-construction and nothing in the model
 // chain depends on it). publishedCurves migrated here from
@@ -262,6 +265,14 @@ function _chainMassLossPeriodRatio(year) {
   // Myr before J2000 = 2000.0 — plan 75 H5; the former scene-epoch anchor read both half a year deep)
   if (!_chainMassLossJ2000S) _chainMassLossJ2000S = meanSiderealYearSecondsAtAge(0);
   return meanSiderealYearSecondsAtAge(_tierModelB().epoch.yearToTMa(year)) / _chainMassLossJ2000S;
+}
+/** The solar flux factor of date, S/S₀ = μ^(P+2) on the model's μ(t) = a₀/a(t) (ONE home sun/insolation-of-date);
+ *  NaN before the cited history's end — the model does not extrapolate it. @param {number} year @param {number} [P] */
+function _solarFluxFactorAt(year, P = MASS_LUMINOSITY_EXPONENT) {
+  if (year - startmodelYear < navigablePosRange().posMin) return NaN;
+  const M = _tierModelB();
+  const v = insolationOfDateOfModel(M).fluxFactorAtAge(M.epoch.yearToTMa(year), P);
+  return v === null ? NaN : v;
 }
 function _chainLamRel(k, year) {
   const A = _planetSeriesData;
@@ -16299,6 +16310,58 @@ const VFP_CATEGORIES = [
     reading: 'Berger’s closed form on the model’s own elements of date: W = (S₀/π)·(a/r)²·(h₀ sin φ sin δ + cos φ cos δ sin h₀), with δ = asin(sin ε sin λ☉) the Sun’s declination, h₀ the half-day arc, (a/r)² = (1 + e cos(λ☉ − ϖ̃))²/(1 − e²)² the distance factor and ϖ̃ = ϖ + 180° the longitude of perigee, S₀ = 1361 W/m². Eccentricity and perihelion set the distance factor (the ~21-kyr climatic precession), the obliquity sets the declination (the 41-kyr cycle); their sum is the forcing behind the marine isotope stages. The La2004 line is the same formula on La2004’s own e, ε and ϖ.',
   },
   {
+    // ── Solar Flux Factor of date (owner-requested, after the 65°N insolation):
+    // what the Sun's MASS of date does to the sunlight Earth receives — the
+    // model's μ(t) = a₀/a(t) (the chain's AU of date, Driver 2) through the two
+    // cited laws a ∝ 1/M and L ∝ M^P (Minton & Malhotra 2007, P = 4.75 after
+    // Whitmire et al.): S/S₀ = μ^(P+2), the MASS term beside the standard
+    // luminosity evolution (not drawn). Its own deep windows; the model line
+    // stops at the cited history's end (the model does not extrapolate it).
+    // The references are the exponent's cited range; the referee point and
+    // the limit line are Minton & Malhotra's own bounds (@essrt/reference).
+    id: 'solar-flux-factor', group: 'Earth cycles', label: 'Solar Flux Factor', unit: '', precision: 5,
+    yLabel: 'S/S₀ — flux at Earth relative to today (the mass term)',
+    residualLabel: '‰', residualScale: 1000,
+    paperTitle: 'Solar Flux Factor of Date',
+    frame: 'The solar flux at Earth relative to today from the Sun’s mass of date alone (ratio): S/S₀ = μ^(P+2), μ = a₀/a(t) the chain’s AU of date, P the main-sequence mass–luminosity exponent',
+    // Four windows: the standard ±1 Myr one (its key shared with the strip, so the chosen window carries over; the
+    // factor is a straight line of 6 × 10⁻⁷ there, legible only at eight decimals) and three Gyr windows — the row's
+    // physics (the 2.48 Ga rock bound, the Sun's birth) sits beyond a million years.
+    tabs: [
+      { key: 'myr', label: '1,000,000 BC – 1,000,000 AD', range: [-1000000, 1000000], samples: 800, precision: 8 },
+      { key: 'phanerozoic', label: '550 Ma – +100 Myr', range: [2000 - 550e6, 2000 + 100e6], samples: 400 },
+      { key: 'proterozoic', label: '2,500 Ma – +500 Myr', range: [2000 - 2500e6, 2000 + 500e6], samples: 500 },
+      { key: 'history', label: '4,570 Ma – +1,000 Myr', range: [2000 - _PC.SOLAR_MASS_MINTON_MALHOTRA_2007.solarAgeGyr * 1e9, 2000 + 1000e6], samples: 600 },
+    ],
+    model: { name: 'This model (P = ' + MASS_LUMINOSITY_EXPONENT + ')', color: '#f0b040', fn: year => _solarFluxFactorAt(year) },
+    references: [
+      // the same law under the exponent's cited range — an uncertainty band on P, not a competing theory
+      { name: 'The same law at P = ' + MASS_LUMINOSITY_EXPONENT_RANGE[0] + ' (the cited range’s low end)', color: '#4fc3f7', sourceUrl: _PC.SOLAR_MASS_MINTON_MALHOTRA_2007.sourceUrl,
+        fn: year => _solarFluxFactorAt(year, MASS_LUMINOSITY_EXPONENT_RANGE[0]) },
+      { name: 'The same law at P = ' + MASS_LUMINOSITY_EXPONENT_RANGE[1] + ' (the cited range’s high end)', color: '#ce93d8', sourceUrl: _PC.SOLAR_MASS_MINTON_MALHOTRA_2007.sourceUrl,
+        fn: year => _solarFluxFactorAt(year, MASS_LUMINOSITY_EXPONENT_RANGE[1]) },
+    ],
+    referencePoints: [
+      { name: 'Minton & Malhotra 2007 — the initial mass a massive young Sun needs, through the same law', color: '#c084fc', paperColor: '#7e22ce', sourceUrl: _PC.SOLAR_MASS_MINTON_MALHOTRA_2007.sourceUrl,
+        points: [(() => { const MM = _PC.SOLAR_MASS_MINTON_MALHOTRA_2007, k = MASS_LUMINOSITY_EXPONENT + 2;
+          return { year: 2000 - MM.solarAgeGyr * 1e9, value: Math.pow(MM.initialMassRatioMin, k), band: [Math.pow(MM.initialMassRatioMin, k), Math.pow(MM.initialMassRatioMax, k)],
+            name: 'M(0) = ' + MM.initialMassRatioMin + '–' + MM.initialMassRatioMax + ' M☉ at the Sun’s birth',
+            label: 'the minimum that keeps the early surface at 273 K (' + MM.initialMassRatioMin + ' M☉) to Kasting’s ceiling (' + MM.initialMassRatioMax + ' M☉), drawn at the Sun’s birth (' + MM.solarAgeGyr + ' Ga)' }; })()] },
+    ],
+    referenceBands: [
+      // on the longest window only (on the others the flat line at 1.10 would be the whole plot)
+      { name: 'Kasting’s limit — the flux above which Earth loses its water (as Minton & Malhotra 2007 state it)', color: '#f472b6', paperColor: '#be185d',
+        range: [_PC.SOLAR_MASS_MINTON_MALHOTRA_2007.fluxCapRatio, _PC.SOLAR_MASS_MINTON_MALHOTRA_2007.fluxCapRatio], minWindowYears: 4e9 },
+    ],
+    // the Reading quotes the model's own factor live (never typed) and the referee's cited bounds
+    get reading() {
+      const MM = _PC.SOLAR_MASS_MINTON_MALHOTRA_2007, k = MASS_LUMINOSITY_EXPONENT + 2;
+      const edgeMa = (2000 - (navigablePosRange().posMin + startmodelYear)) / 1e6;
+      const pm = (ma) => { const v = _solarFluxFactorAt(2000 - ma * 1e6); return Number.isFinite(v) ? ((v - 1) * 1000).toFixed(1) : '—'; };
+      return 'Two cited laws turn the Sun’s mass of date into a flux at Earth: the orbit’s a ∝ 1/M (the adiabatic invariant, Driver 2) puts the flux ∝ a⁻² up by μ², and the main-sequence L ∝ M^P by μ^P — S/S₀ = μ^' + k + ' at P = ' + MASS_LUMINOSITY_EXPONENT + ' (Minton & Malhotra 2007 following Whitmire et al.; the two reference lines are the cited range ' + MASS_LUMINOSITY_EXPONENT_RANGE[0] + '–' + MASS_LUMINOSITY_EXPONENT_RANGE[1] + ' by the opacity sources). This is the MASS term only, beside the standard luminosity evolution the chart does not draw (the faint young Sun: their eq. 5’s standard factor gives ' + Math.round(100 / 1.4) + ' % of today’s luminosity at the Sun’s birth). On the model’s own μ(t) — today’s measured loss rate held constant, so μ(t) = a₀/a(t) grows into the past by a few 10⁻⁴ — the factor is +' + pm(2480) + ' ‰ at 2.48 Ga and +' + pm(edgeMa) + ' ‰ at the cited history’s end (' + Math.round(edgeMa).toLocaleString('en-US') + ' Ma), where the line stops: the model does not extrapolate the history. The referee is the massive-young-Sun hypothesis: Minton & Malhotra find a Sun born at ' + MM.initialMassRatioMin + '–' + MM.initialMassRatioMax + ' M☉ would be needed (the minimum keeps the early surface at 273 K; the ceiling is Kasting’s limit, a flux at no past time above ' + MM.fluxCapRatio + '× today’s, the dashed line on the longest window), a factor ' + Math.pow(MM.initialMassRatioMin, k).toFixed(2) + '–' + Math.pow(MM.initialMassRatioMax, k).toFixed(2) + ' through the same law, and conclude that the astronomical data do not support such a mass-loss history while they cannot rule it out. The model’s premise is the measured small rate, not a massive young Sun. The falsification criterion’s leg 3 — the rock-measured μ(2.48 Ga) under the mass history — carries a 1σ band wide enough to admit both through this law; that band (in the published values) is the ancient flux the data currently allow, the quantity a tighter leg 3 sharpens.';
+    },
+  },
+  {
     // ── Milankovitch Overview (owner-requested, after the classic stacked
     // figure): the model's own curves on one time axis with the two proxy
     // records the Earth Climate Analysis already loads. Its own four
@@ -16410,7 +16473,7 @@ const VFP_CATEGORIES = [
 const VFP_ORDER = [
   'eccentricity', 'perihelion', 'perihelion-wobble', 'eccentricity-wobble', 'inclination', 'ascending-node',   // Earth orbit (the two exhibits beside the elements they explain — plan 22)
   'obliquity', 'axial-precession',                                  // Earth axis
-  'all-precession', 'climatic-precession', 'insolation-65n', 'milankovitch-overview', 'analemma',   // Earth cycles
+  'all-precession', 'climatic-precession', 'insolation-65n', 'solar-flux-factor', 'milankovitch-overview', 'analemma',   // Earth cycles
   'tropical-year', 'sidereal-year', 'anomalistic-year', 'cardinal-year-lengths', 'season-durations', 'solar-day', 'sidereal-stellar-day', 'delta-t', 'gia-channel',   // Earth clock
   'moon-arguments', 'moon-months', 'moon-perigee', 'moon-node',     // Moon
   'planet-inclinations', 'planet-eccentricities', 'planet-perihelion',   // All planets
@@ -19162,12 +19225,15 @@ function _vfpRefValid(curve, yr) {
 function _vfpYearTicks(yearMin, yearMax) {
   const span = yearMax - yearMin;
   let step = 500000;
-  for (const c of [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 250000, 500000]) { step = c; if (span / c <= 8) break; }
+  // (the deep steps serve the Gyr windows — the solar flux row; no other window is wider than 2 Myr)
+  for (const c of [50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 250000, 500000, 1e6, 2e6, 5e6, 1e7, 2e7, 5e7, 1e8, 2e8, 5e8, 1e9]) { step = c; if (span / c <= 8) break; }
   const out = [];
   for (let y = Math.ceil(yearMin / step) * step; y <= yearMax + 1e-9; y += step) out.push(y);
   return out;
 }
-const _vfpFmtYearBcAd = (yr) => yr === 0 ? '0' : yr < 0 ? Math.abs(yr).toLocaleString('en-US') + ' BC' : yr.toLocaleString('en-US') + ' AD';
+// a year ten million or more from 0 reads as an age in Ma (before J2000 = 2000.0) or as Myr ahead — the Gyr windows
+const _vfpFmtYearBcAd = (yr) => Math.abs(yr) >= 1e7 ? (yr < 0 ? Math.round((2000 - yr) / 1e6).toLocaleString('en-US') + ' Ma' : '+' + Math.round((yr - 2000) / 1e6).toLocaleString('en-US') + ' Myr')
+  : yr === 0 ? '0' : yr < 0 ? Math.abs(yr).toLocaleString('en-US') + ' BC' : yr.toLocaleString('en-US') + ' AD';
 /** The standard caption on every panel (owner): Frame · References ·
  *  Reading · Note — one shape, an empty block omitted, a gap between
  *  blocks, a rule above. Frame = what is plotted (unit) · the frame or
