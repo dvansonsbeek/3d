@@ -1803,9 +1803,8 @@ export const VALUES = {
           muRockHistorySlopePerYr: { get: () => mb().line.real_system.kappaPerYr, render: sci, unit: '/yr', note: 'κ of the weighted line μ − 1 = κ·t through μ(0) = 1 over the sections, at the real system\'s slope — the rock-measured solar mass-loss rate' },
           muRockHistorySlopeSigmaPerYr: { get: () => mb().line.real_system.sigmaPerYr, render: sci, unit: '/yr', note: 'its 1σ, 1/√Σwt² on the sections\' σ with the count ambiguity folded in' },
           muRockHistoryModelSlopePerYr: { get: () => mb().kappaModelPerYr, render: sci, unit: '/yr', note: 'the model\'s law: the measured present loss fraction per year held constant (EPOCH_PARAMS.solarMassLossFracPerYear) — the line is compared with it, never fitted into it' },
-          muRockHistorySlopeMinusModelSigmaUnits: { get: () => mb().line.real_system.kappaMinusModelSigmaUnits, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2), unit: 'σ', note: '(κ_rock − κ_model)/σ_κ — the model\'s law is consistent with the rocks inside ±2' },
-          muRockHistoryModelConsistent: { get: () => (mb().line.real_system.modelConsistent ? 'yes' : 'no'), render: (v) => String(v), note: 'whether |κ_rock − κ_model| ≤ 2σ_κ' },
-          muRockHistoryMassiveYoungSunExcludedCount: { get: () => mb().counts.massiveYoungSunExcluded, render: (v) => String(v), note: 'sections whose μ + 2σ falls below the massive-young-Sun shape at their age (only sections older than the cited 2.3-Gyr hold can)' },
+          muRockHistorySlopeMinusModelSigmaUnits: { get: () => mb().line.real_system.kappaMinusModelSigmaUnits, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2), unit: 'σ', note: '(κ_rock − κ_model)/σ_κ — the model\'s law is consistent with the rocks inside ±2 (the record\'s own verdict is this number; a yes/no twin of it was removed — the hu review of 2027-01-01: a key no surface reads)' },
+          muRockHistoryMassiveYoungSunExcludedCount: { get: () => mb().counts.massiveYoungSunExcluded, render: (v) => String(v), note: 'sections whose μ + 2σ falls below the massive-young-Sun shape at their age (only sections older than the cited 2.3-Gyr hold can) — the record\'s per-section verdict on the hypothesis' },
         });
         for (const row of mb().rows) {
           const K = 'muRock' + row.id.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('');
@@ -1816,6 +1815,7 @@ export const VALUES = {
           o[K + 'MuSigma'] = { get: () => r().mu.real_system.sigma, render: (v) => Number(v).toFixed(3), note: `${row.label}: the bracket's 1σ (the published convention)` };
           o[K + 'MuSigmaWithCount'] = { get: () => r().mu.real_system.sigmaWithCount, render: (v) => Number(v).toFixed(3), note: `${row.label}: the 1σ with the count's ambiguity folded in (the line's weight)` };
           o[K + 'MassiveYoungSunMu'] = { get: () => r().massiveYoungSun.muAtAge, render: (v) => Number(v).toFixed(3), note: `${row.label}: the massive-young-Sun shape at this age (between Minton & Malhotra 2007's cited anchors)` };
+          o[K + 'ModelMuMinusOne'] = { get: () => r().modelMuAtAge - 1, render: sci, note: `${row.label}: the model's own μ − 1 at this age (the measured loss rate held constant) — what the row would have to resolve to test the law; the hu review of 2027-01-01 found it typed on two surfaces` };
         }
         return o;
       })(),
