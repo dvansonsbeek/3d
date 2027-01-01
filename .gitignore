@@ -49,6 +49,10 @@ tools/tuning/01-holistic-year-planets-data.xlsx
 data/silso-monthly-sunspot.csv
 data/Snyder 2016-Paleoceanography-Full Data Set.xlsx
 data/Snyder_Data_Figures/
+#   Shen et al. 2022 — Precambrian Research 375, 106674, © Elsevier; the owner's copy of the paper
+#            behind public/input/mu-count-brackets.json's Muraykhah row (plan 80 B); the row carries
+#            the cited numbers, the paper stays out of the repository.
+data/U-Pb geochronology and cyclostratigraph/
 
 # Downloaded but never used by any script or doc — no reason to hold rights to it.
 data/rahmstorf-2015-amoc-index.txt

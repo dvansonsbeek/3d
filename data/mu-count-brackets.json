@@ -19,7 +19,7 @@
   "solarAgeGyr": 4.57
  },
  "counts": {
-  "sections": 1,
+  "sections": 2,
   "controls": 1,
   "massiveYoungSunExcluded": 0
  },
@@ -86,6 +86,67 @@
    "modelMuAtAge": 1.0002307432391946
   },
   {
+   "id": "muraykhah-596",
+   "kind": "section",
+   "label": "Muraykhah Formation, upper Jibalah Group, Jebel Antaq, Arabian Shield — section S01, 13.3 long-eccentricity cycles between two CA-ID-TIMS tuffs, ~596 Ma (Ediacaran)",
+   "ageMa": 596.385,
+   "citation": "Shen, C., Schmitz, M., Johnson, P., Davies, J. H. F. L. & Halverson, G. P. (2022), 'U-Pb geochronology and cyclostratigraphy of the middle Ediacaran upper Jibalah Group, eastern Arabian Shield', Precambrian Research 375, 106674 — CA-ID-TIMS weighted-mean ²⁰⁶Pb/²³⁸U dates (95 % c.i., analytical) 599.09 ± 0.37 Ma (tuff GS210-2, n = 4) and 593.68 ± 0.25 Ma (tuff GS206-123.5, n = 6); 'The 405-kyr tuned profile for section S01 … yields a 5.4 ± 0.1 Myr duration for this stratigraphic section … The base of the section is assigned an age 100-kyr before the trough between long eccentricity cycles S01-E0 and S01-E1. The top of the section is situated 100-kyr after the trough between cycle S01-E13 and S01-E14. Tuff GS210-2 (599.09 ± 0.37 Ma) occurs close to the base of S01, and tuff GS206-123.5 (593.68 ± 0.25 Ma) sits just above the top of section S01 … Together, these radioisotopic ages indicate a duration of ~5.41 ± 0.44 Myr for this section, which is identical within uncertainty to the duration inferred from the chronostratigraphic analysis'. The count between the horizons is the authors' tuned span in cycle units, 5.4 Myr / 405 kyr = 13.33 (thirteen troughs-to-troughs plus 100 kyr at each end); the tuffs sit near, not at, the section's ends — the ±½ cycle covers their ±0.1 Myr and the offsets. The section that the literature pass of 2027-01-01 left unread; the owner's copy, read 2027-01-01",
+   "bracket": {
+    "olderHorizon": {
+     "name": "tuff GS210-2, close to the base of section S01",
+     "ageMa": 599.09,
+     "twoSigmaMa": 0.37
+    },
+    "youngerHorizon": {
+     "name": "tuff GS206-123.5, just above the top of section S01",
+     "ageMa": 593.68,
+     "twoSigmaMa": 0.25
+    },
+    "cyclesCounted": 13.33,
+    "countSigmaCycles": 0.5
+   },
+   "durationMyr": 5.410000000000082,
+   "durationSigmaMyr": 0.22327113561766107,
+   "rockPeriodKyr": 405.85146286572257,
+   "mu": {
+    "first_order": {
+     "dtMyr": 5.410000000000082,
+     "sDtMyr": 0.22327113561766107,
+     "pLeKyr": 405.85146286572257,
+     "exponent": 1,
+     "mu": 0.9994435241608429,
+     "sigma": 0.04124711471813407,
+     "sigmaCount": 0.03748850428210213,
+     "sigmaWithCount": 0.055737890396749874
+    },
+    "newtonian": {
+     "dtMyr": 5.410000000000082,
+     "sDtMyr": 0.22327113561766107,
+     "pLeKyr": 405.85146286572257,
+     "exponent": 1.1530529583624736,
+     "mu": 0.9995173713475269,
+     "sigma": 0.03577473358730793,
+     "sigmaCount": 0.03251478951785277,
+     "sigmaWithCount": 0.048342973642848314
+    },
+    "real_system": {
+     "dtMyr": 5.410000000000082,
+     "sDtMyr": 0.22327113561766107,
+     "pLeKyr": 405.85146286572257,
+     "exponent": 1.2621197953985641,
+     "mu": 0.999559068794911,
+     "sigma": 0.032684602051946184,
+     "sigmaCount": 0.029706243754414503,
+     "sigmaWithCount": 0.044167229133043606
+    }
+   },
+   "massiveYoungSun": {
+    "muAtAge": 1,
+    "excludedAtTwoSigma": false
+   },
+   "modelMuAtAge": 1.0000554621350488
+  },
+  {
    "id": "newark-chinle-205",
    "kind": "control",
    "label": "Newark–Hartford APTS against the Chinle Formation, 210 – 201.5 Ma — 'slightly less than 21' long-eccentricity cycles between two U–Pb-dated tie points (Phanerozoic control)",
@@ -149,30 +210,30 @@
  ],
  "line": {
   "first_order": {
-   "kappaPerYr": 3.605272449735793e-13,
-   "sigmaPerYr": 3.488061491514347e-11,
-   "chi2": 0,
-   "n": 1,
+   "kappaPerYr": 2.0236995211038957e-13,
+   "sigmaPerYr": 3.2678863727177146e-11,
+   "chi2": 0.00016816047155562334,
+   "n": 2,
    "kappaModelPerYr": 9.299204233993165e-14,
-   "kappaMinusModelSigmaUnits": 0.007670025407651195,
+   "kappaMinusModelSigmaUnits": 0.003347053639429163,
    "modelConsistent": true
   },
   "newtonian": {
-   "kappaPerYr": 3.126533340849188e-13,
-   "sigmaPerYr": 3.024707220104951e-11,
-   "chi2": 0,
-   "n": 1,
+   "kappaPerYr": 1.755343599042409e-13,
+   "sigmaPerYr": 2.833846875807081e-11,
+   "chi2": 0.00016814693824239896,
+   "n": 2,
    "kappaModelPerYr": 9.299204233993165e-14,
-   "kappaMinusModelSigmaUnits": 0.007262233193511051,
+   "kappaMinusModelSigmaUnits": 0.002912730333772927,
    "modelConsistent": true
   },
   "real_system": {
-   "kappaPerYr": 2.8562563951857537e-13,
-   "sigmaPerYr": 2.7631402020210518e-11,
-   "chi2": 0,
-   "n": 1,
+   "kappaPerYr": 1.6037907532901163e-13,
+   "sigmaPerYr": 2.588819245189665e-11,
+   "chi2": 0.0001681392968394849,
+   "n": 2,
    "kappaModelPerYr": 9.299204233993165e-14,
-   "kappaMinusModelSigmaUnits": 0.006971546251534582,
+   "kappaMinusModelSigmaUnits": 0.0026030026281013297,
    "modelConsistent": true
   }
  },
@@ -184,7 +245,7 @@
    "packages/physics/src/constants/generated.js": "sha256-tokens:3162a2ceaace37f2b56ea8df9599e3db30ee2d0b90207cd22ef36157aaf3361a",
    "packages/physics/src/sun/mu-count-bracket.cjs": "sha256-tokens:410dde222bf5a08a482ce766b7f57464ad792c63b77502d282cbd4010db7dc33",
    "packages/reference/src/published-curves.cjs": "sha256-tokens:c6ed1162a21743225e97ea81daa94ca14de7de3b3f957571de45545c23662b4c",
-   "public/input/mu-count-brackets.json": "sha256-content:5967e29fc499eba503e7efac48159b1ef8bd09ef82f77dfb78fab65b144e71a3"
+   "public/input/mu-count-brackets.json": "sha256-content:13429943ee23e822456d393b544f58c43b71fb12ce8ae677a8c99103a00aa31b"
   }
  }
 }
