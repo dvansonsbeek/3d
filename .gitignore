@@ -53,6 +53,13 @@ data/Snyder_Data_Figures/
 #            behind public/input/mu-count-brackets.json's Muraykhah row (plan 80 B); the row carries
 #            the cited numbers, the paper stays out of the repository.
 data/U-Pb geochronology and cyclostratigraph/
+#   Cheng et al. 2020's Mendeley dataset (doi:10.17632/dtvn4nwfxy.1, CC BY-NC 3.0) — the raw core proxies
+#            behind the Hongshuizhuang row read in plan 83 A3; non-commercial terms, so the file stays
+#            out of the public repository and anything derived from it is recorded with its citation.
+data/Data for An astronomically calibrated stratigraphy/
+#   Zhou et al. 2024, Science Advances 10, eadn7674 (CC BY-NC 4.0); the owner's copy of the main text read
+#            in plan 83 — the open text is cited on the compilation input's rows, the PDF stays out.
+data/Earth- Moon dynamics from cyclostratigraphy/
 
 # Downloaded but never used by any script or doc — no reason to hold rights to it.
 data/rahmstorf-2015-amoc-index.txt
