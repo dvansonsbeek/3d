@@ -1828,8 +1828,8 @@ export const VALUES = {
         const signed1 = (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(1);
         const signed2 = (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2);
         const o = /** @type {Record<string, any>} */ ({
-          lodStallIntervalOldMa: { get: () => ls().rule.intervalMa[0], render: (v) => thousands(v), unit: 'Ma', note: 'the referee\'s older change point — the interval\'s start' },
-          lodStallIntervalYoungMa: { get: () => ls().rule.intervalMa[1], render: (v) => thousands(v), unit: 'Ma', note: 'the referee\'s younger change point — the interval\'s end' },
+          // (the interval's ends, 2,000 and 1,200 Ma, are the REFEREE's change points — a cited input, not an output: the surfaces
+          //  type them with the citation; two keys rendering "2,000" and "1,200" collided with unrelated years on six pages)
           lodStallRowsInInterval: { get: () => ls().rows.length, render: (v) => String(v), note: 'the compilation\'s rows inside the interval' },
           lodStallModelRiseHr: { get: () => { const r = ls().rows; const ages = r.map((x) => x.ageMa); const at = (a) => r.find((x) => x.ageMa === a).modelHr; return at(Math.min(...ages)) - at(Math.max(...ages)); }, render: (v) => Number(v).toFixed(2), unit: 'h', note: 'the model\'s day rises by this much across the interval\'s rows (the youngest row\'s age minus the oldest\'s) — the shape the flat line is tested against' },
           lodStallLEmAtOldChangePointPct: { get: () => ls().angularMomentum.atOldChangePointRel * 100, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(4), unit: '%', note: 'the chain\'s Earth–Moon angular momentum at the older change point relative to J2000 — the conservation the cyclostratigraphic conversion assumes (the referee: a lock would add ≪10 %)' },
