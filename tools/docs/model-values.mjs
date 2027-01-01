@@ -1884,6 +1884,58 @@ export const VALUES = {
           eclipseHorizonTodayNearestMoonTotalZoneKm: { get: () => -eh().today.nearestMoonPresentAphelionUmbraKm, render: (v) => Number(v).toFixed(1), unit: 'km', note: 'J2000, the Moon at the series\' nearest against the Sun at today\'s aphelion: the total zone\'s radius at the sub-lunar point (the umbra negative by this much)' },
         };
       })(),
+      // The Hongshuizhuang core read on the model's ratios (plan 84 item 1): the prediction record (data/hongshuizhuang-core-prediction.json,
+      // written and committed BEFORE the read) and the read (data/hongshuizhuang-core-spectrum.json, scripts/hongshuizhuang_core_spectrum.py
+      // on the owner's copy of Cheng 2020's raw proxies — the file out of the repository, the derived lines in). The long-eccentricity unit
+      // is unresolved at the core's length (the first run); the amended test (plan 84 §4a) is the shared lines of the obliquity–precession
+      // band at the referee's own rate, against the model's lines and Cheng's bands, and the strongest pair's ratio.
+      ...(() => {
+        const cp = () => rd('data/hongshuizhuang-core-prediction.json');
+        const cs = () => rd('data/hongshuizhuang-core-spectrum.json');
+        const strongest = () => cs().read.sharedLines.reduce((a, b) => (b.strength > a.strength ? b : a));
+        return {
+          corePredictionPsiDotAt1450ArcsecPerYr: { get: () => cp().model.psiDotArcsecPerYr, render: (v) => Number(v).toFixed(2), unit: '″/yr', note: 'the model\'s composed precession constant at 1450 Ma, the Hongshuizhuang core\'s age — the prediction written before the read (Cheng 2020\'s day maps to 76.14 on Zhou 2024\'s calculator)' },
+          corePredictionMainObliquityLineKyr: { get: () => { const p = cp(); return p.model.lines.find((l) => l.label === p.model.mainObliquityLine).periodAtAgeKyr; }, render: (v) => Number(v).toFixed(2), unit: 'kyr', note: 'the model\'s strongest obliquity line (p + s₃) at 1450 Ma' },
+          corePredictionMainPrecessionLineKyr: { get: () => { const p = cp(); return p.model.lines.find((l) => l.label === p.model.mainPrecessionLine).periodAtAgeKyr; }, render: (v) => Number(v).toFixed(2), unit: 'kyr', note: 'the model\'s strongest climatic-precession line (p + g₅) at 1450 Ma' },
+          corePredictionObliquityOverPrecession: { get: () => cp().windows.obliquityOverPrecession.model, render: (v) => Number(v).toFixed(3), note: 'the model\'s predicted ratio of the strongest obliquity line\'s period to the strongest precession line\'s — rate-free, the fine measure' },
+          corePredictionChengObliquityOverPrecession: { get: () => cp().windows.obliquityOverPrecession.cheng, render: (v) => Number(v).toFixed(3), note: 'the same ratio on Cheng et al. 2020\'s band centres (24 / 16.1 kyr) — the referee\'s' },
+          coreReadSamples: { get: () => cs().read.nSamples, render: (v) => thousands(v), note: 'the core\'s raw proxy samples (XRF against depth, the owner\'s copy of the Mendeley dataset, out of the repository)' },
+          coreReadLengthM: { get: () => cs().read.lengthM, render: (v) => Number(v).toFixed(1), unit: 'm', note: 'the record\'s length; the multitaper bandwidth 2·NW/L is what makes the long-eccentricity line unresolvable here' },
+          coreReadBandwidthPerM: { get: () => cs().read.bandwidthPerM, render: (v) => Number(v).toFixed(4), unit: 'm⁻¹', note: 'the multitaper bandwidth (NW = 2) — half the frequency the 405-kyr line should sit at under either reading' },
+          coreReadSharedLines: { get: () => cs().verdict.amended.sharedLines, render: (v) => String(v), note: 'the lines of the obliquity–precession band (0.8–2.5 m⁻¹) above the AR1 95 % level in BOTH proxies within one bandwidth (the strongest six)' },
+          coreReadSharedOnModelLine: { get: () => cs().verdict.amended.onAModelLine, render: (v) => String(v), note: 'of the shared lines, how many fall on one of the model\'s lines at 1450 Ma when converted at the referee\'s own rate (3.94 cm/kyr), within the bandwidth\'s fraction' },
+          coreReadSharedInChengBand: { get: () => cs().verdict.amended.insideAChengBand, render: (v) => String(v), note: 'of the shared lines, how many fall inside one of Cheng\'s bands at his rate' },
+          coreReadSharedInChengObliquityBand: { get: () => cs().read.sharedLines.filter((s) => s.chengBands.includes('obliquity')).length, render: (v) => String(v), note: 'of the shared lines, how many fall inside Cheng\'s OBLIQUITY band (20–28 kyr at his rate)' },
+          coreReadStrongestLineCm: { get: () => strongest().thicknessCm, render: (v) => Number(v).toFixed(1), unit: 'cm', note: 'the strongest shared line\'s thickness' },
+          coreReadStrongestLineKyrAtRefereeRate: { get: () => strongest().kyrAtRefereeRate, render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the strongest shared line in kyr at the referee\'s own rate' },
+          coreReadStrongestLineModelLines: { get: () => strongest().modelLines.join(', ') || 'none', render: (v) => String(v), note: 'the model lines the strongest shared line falls on within the bandwidth (the main obliquity line p + s₃ among them)' },
+          coreReadStrongestLineChengBands: { get: () => strongest().chengBands.join(', ') || 'none', render: (v) => String(v), note: 'the Cheng bands the strongest shared line falls in — none: his reading has no line at this period' },
+          coreReadStrongestPairRatio: { get: () => cs().verdict.amended.strongestPair.ratio, render: (v) => Number(v).toFixed(3), note: 'the strongest shared pair\'s frequency ratio (rate-free)' },
+          coreReadStrongestPairResolutionPct: { get: () => cs().verdict.amended.strongestPair.resolutionFrac * 100, render: (v) => Number(v).toFixed(1), unit: '%', note: 'that ratio\'s resolution — the two lines\' bandwidth fractions summed' },
+          coreReadStrongestPairMatches: { get: () => { const q = cs().verdict.amended.strongestPair; return q.matchesModel && q.matchesCheng ? 'both' : q.matchesModel ? 'the model' : q.matchesCheng ? 'Cheng' : 'neither'; }, render: (v) => String(v), note: 'which predicted obliquity/precession ratio the strongest pair matches within its resolution' },
+        };
+      })(),
+      // The Mesoproterozoic gap in kilometres of recession (plan 84 item 2; data/mesoproterozoic-gap-km.json, tools/explore/mesoproterozoic-gap-km.mjs):
+      // for each of Zhou 2024's measured precession constants, the Moon's distance at which the chain's composed constant — the spin on the
+      // day-length law at that distance, angular momentum conserved — meets the measurement; NEGATIVE where the Moon would have to have been
+      // closer. A diagnostic of the open discrepancy against the cited history's own recession over 1.5–1.3 Ga, never a correction.
+      ...(() => {
+        const mg = () => rd('data/mesoproterozoic-gap-km.json');
+        const row = (id) => () => mg().rows.find((r) => r.id === id);
+        const signedKm = (v) => (v >= 0 ? '+' : '−') + thousands(Math.abs(Math.round(v)));
+        const o = /** @type {Record<string, any>} */ ({
+          mesoGapIntervalRecessionKm: { get: () => mg().intervalRecessionKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: 'the cited history\'s own lunar recession between 1.5 and 1.3 Ga (Farhat et al. 2022) — the yardstick the gaps are read against' },
+        });
+        for (const [id, name, label] of [['zhou-chuanlinggou-prec-1634', 'Chuanlinggou1634', 'Chuanlinggou, 1634 Ma'], ['zhou-wumishan-prec-1480', 'Wumishan1480', 'Wumishan, 1480 Ma'], ['zhou-yemahe-prec-1215', 'Yemahe1215', 'Yemahe, 1215 Ma']]) {
+          const r = row(id);
+          o[`mesoGap${name}DeltaKm`] = { get: () => r().atMeasured.deltaKm, render: signedKm, unit: 'km', note: `${label}: the Moon's distance at which the chain's composed precession constant meets Zhou 2024's measured one, minus the cited history's distance there — negative: the Moon would have to have been this much CLOSER` };
+          o[`mesoGap${name}DeltaPlusSigmaKm`] = { get: () => r().atPlusSigma.deltaKm, render: signedKm, unit: 'km', note: `${label}: the same at the measurement's +1σ (the smaller gap)` };
+          o[`mesoGap${name}DeltaMinusSigmaKm`] = { get: () => r().atMinusSigma.deltaKm, render: signedKm, unit: 'km', note: `${label}: the same at the measurement's −1σ (the larger gap)` };
+          o[`mesoGap${name}FractionOfIntervalRecessionPct`] = { get: () => r().atMeasured.fractionOfIntervalRecession * 100, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v)), unit: '%', note: `${label}: the gap as a fraction of the cited history's 1.5–1.3 Ga recession` };
+          o[`mesoGap${name}DayThenHours`] = { get: () => r().atMeasured.lodPrimeHours, render: (v) => Number(v).toFixed(2), unit: 'h', note: `${label}: the day the law would read at that closer distance (angular momentum conserved)` };
+        }
+        return o;
+      })(),
       // The Cryogenian obliquity (plan 82, folded in): the cited mean obliquity of date and the model's own beat band over the
       // Cryogenian (720–635 Ma — the period's ICS bounds, a citation), read beside the high-obliquity Snowball hypothesis's
       // threshold (ε > 54°, Ward 1974 / Williams 1975): a read of an input, weak as evidence, said so on the surfaces.

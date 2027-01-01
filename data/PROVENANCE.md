@@ -203,6 +203,18 @@ declares this file as an input.
 |---|---|---|
 | the sources named in each row (Lantink et al. 2024, SAJG 127, 325, and the sections the literature pass of plan 80 B confirmed) | the two horizons' ages and 2σ, the cycle count and its ambiguity | scientific facts reproduced with citation; no third-party table is copied |
 
+### The Hongshuizhuang core's raw proxies — the owner's copy, out of the repository (plan 84)
+
+Cheng, D. et al. (2020), data for "An astronomically calibrated stratigraphy of the Mesoproterozoic Hongshuizhuang
+Formation, North China", Mendeley Data v1, doi:10.17632/dtvn4nwfxy.1 — CC BY-NC 3.0. The XRF element counts against
+depth of the YuanJi-2 core (1,584 samples, 456–580 m). A right to USE, not to redistribute under this repository's
+licence: the file sits gitignored under `data/Data for An astronomically calibrated stratigraphy/`, and what the
+repository holds is the DERIVED reading — `data/hongshuizhuang-core-spectrum.json`, written by
+`scripts/hongshuizhuang_core_spectrum.py` from the file named by its byte hash: the shared spectral lines of the
+obliquity–precession band and their ratios, with the citation. The prediction it is judged against
+(`data/hongshuizhuang-core-prediction.json`) was committed before the first read. Zhou et al. 2024's main text (the
+owner's copy, CC BY-NC 4.0) sits beside it, also gitignored; its open text is cited on the compilation input.
+
 ### The Precambrian day-length compilation — `public/input/mk2023-lod-compilation.json` (plan 81)
 
 Transcribed from Mitchell & Kirscher 2023's Extended Data Table 1 (Nature Geoscience 16, 567–569,
