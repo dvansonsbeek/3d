@@ -202,7 +202,7 @@ The eclipse formula of date agrees with the finders to the UT Julian Day's ulp a
 <!-- generated:doc113-tier-eclipse -->
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
-| `sunMeanLongitudeDegAtJD(jdUT)` | `eclipse/besselian.cjs:142` | JD | — | the mean Sun's tropical longitude at the UT JD — read at the ENGINE year of the instant (deps.yearFromJD) | — | *not exposed by name* |
+| `sunMeanLongitudeDegAtJD(jdUT)` | `eclipse/besselian.cjs:143` | JD | — | the mean Sun's tropical longitude at the UT JD — read at the ENGINE year of the instant (deps.yearFromJD) | — | *not exposed by name* |
 | `recurrencesOfDate(P, opts)` | `eclipse/formula.cjs:229` | of date | — | The recurrences of date — for every month count n ≤ maxN the nearest count k of the second period (the node: half-integer allowed — a cycle closing at the oppos | — | *needs (P, opts)* |
 
 2 functions in 2 modules: `eclipse/besselian.cjs`, `eclipse/formula.cjs`.
@@ -473,5 +473,5 @@ TT − UT: the integral of the day's excess, the stack and the swing on top (the
 
 the eclipse tier's Sun of date on the TT instant (the certified chain: doc 20 § Sun Longitude; the eclipse formula of date: doc 111 §1.46). Root `sunMeanLongitudeDegAtJD`; values at the JD 2451545.0 (J2000) · 1356182.5 (−1000 CE), an age-function's values at the ages.
 
-- `sunMeanLongitudeDegAtJD(jdUT)` — `eclipse/besselian.cjs:142` · JD · the mean Sun's tropical longitude at the UT JD — read at the ENGINE year of the instant (deps.yearFromJD) · ***not exposed by name***
+- `sunMeanLongitudeDegAtJD(jdUT)` — `eclipse/besselian.cjs:143` · JD · the mean Sun's tropical longitude at the UT JD — read at the ENGINE year of the instant (deps.yearFromJD) · ***not exposed by name***
 <!-- /generated:doc113-walkthroughs -->

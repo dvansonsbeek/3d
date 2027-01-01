@@ -69,6 +69,7 @@
 'use strict';
 
 const { wrap180 } = require('../math/angles.cjs');
+const { umbraRadiusKm, penumbraRadiusKm } = require('./shadow-cone.cjs');
 
 /**
  * @typedef {Object} BesselianDeps
@@ -271,10 +272,8 @@ function createBesselian(deps) {
     const along = OM[0] * d[0] + OM[1] * d[1] + OM[2] * d[2];  // axial distance Moon→observer plane
     const w = [OM[0] - along * d[0], OM[1] - along * d[1], OM[2] - along * d[2]];
     const offsetKm = Math.hypot(w[0], w[1], w[2]);
-    const tanF1 = (R_SUN_KM + R_MOON_KM) / dl;                 // penumbral half-angle
-    const tanF2 = (R_SUN_KM - R_MOON_KM) / dl;                 // umbral half-angle
-    const penumbraKm = R_MOON_KM + along * tanF1;
-    const umbraKm = along * tanF2 - R_MOON_KM;                 // signed: >0 annular, <0 total
+    const penumbraKm = penumbraRadiusKm(along, dl, R_SUN_KM, R_MOON_KM);   // the cone's ONE home (eclipse/shadow-cone.cjs)
+    const umbraKm = umbraRadiusKm(along, dl, R_SUN_KM, R_MOON_KM);         // signed: >0 annular, <0 total
     // Besselian magnitude convention: SIGNED umbral radius in the
     // denominator — total events read >1 at the centre, annular <1.
     const magnitude = (penumbraKm - offsetKm) / (penumbraKm + umbraKm);
@@ -295,8 +294,8 @@ function createBesselian(deps) {
     const along = -(M[0] * d[0] + M[1] * d[1] + M[2] * d[2]);  // Moon → the geocentre's plane, along the axis
     const w = [M[0] + along * d[0], M[1] + along * d[1], M[2] + along * d[2]];   // the axis in that plane
     return {
-      penumbraKm: R_MOON_KM + along * ((R_SUN_KM + R_MOON_KM) / dl),
-      umbraKm: along * ((R_SUN_KM - R_MOON_KM) / dl) - R_MOON_KM,
+      penumbraKm: penumbraRadiusKm(along, dl, R_SUN_KM, R_MOON_KM),   // the cone's ONE home (eclipse/shadow-cone.cjs)
+      umbraKm: umbraRadiusKm(along, dl, R_SUN_KM, R_MOON_KM),
       gamma: Math.hypot(w[0], w[1], w[2]) / R_E_KM,
       moonDistanceKm: Math.hypot(M[0], M[1], M[2]),
     };

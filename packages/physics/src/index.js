@@ -115,6 +115,8 @@ export { createInsolationOfDate, insolationOfDateOfModel, MASS_LUMINOSITY_EXPONE
 // The count-bracket inversion — a dated section's counted 405-kyr cycles weigh the Sun (μ = (P₄₀₅/P_le)^(1/x)), the line
 // through μ(0) = 1 over the sections, the massive-young-Sun shape between its cited anchors (plan 80 B).
 export { invertCountBracket, fitMuSlopeThroughOrigin, massiveYoungSunMuAtAgeMa } from './sun/mu-count-bracket.cjs';
+// The shadow cone's radii — ONE home the Besselian tier and the eclipse-horizons generator read (plan 82).
+export { umbraRadiusKm, penumbraRadiusKm, umbraLengthKm, umbraRadiusAtSubLunarPointKm } from './eclipse/shadow-cone.cjs';
 // The lunar perigee/node eccentricity sensitivities — the Meeus-effective pair, the physical pair's
 // derivation and the Meeus Ch. 47 argument rates, ONE home (plan 23).
 export { MOON_ECC_SENSITIVITY_PERIGEE, MOON_ECC_SENSITIVITY_NODE, deriveMoonEccSensitivities, MEEUS_ARGUMENT_RATES_DEG_PER_CY } from './moon/ecc-sensitivities.cjs';

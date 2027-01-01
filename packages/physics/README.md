@@ -44,7 +44,7 @@ subpath export) generated from the sources' JSDoc — `import` from
 The full surface, written from the `exports` map in `package.json`:
 
 <!-- generated:physics-readme-exports -->
-51 subpath exports beside the root (`@essrt/physics`), each a CJS module with its declaration file in `types/`:
+52 subpath exports beside the root (`@essrt/physics`), each a CJS module with its declaration file in `types/`:
 
 - **(top level)** — `chain-cycles`
 - **cardinal** — `cardinal/one-source-structure`
@@ -52,7 +52,7 @@ The full surface, written from the `exports` map in `package.json`:
 - **constants** — `constants/units`
 - **deltat** — `deltat/deep-time-chain`, `deltat/cycles`, `deltat/deep-time`, `deltat/historical`, `deltat/moon-distance-history`, `deltat/moon-distance-artifact`
 - **earth** — `earth/mass-chain`, `earth/deep-orbital-history`, `earth/sidereal-year-channel`, `earth/year-lengths`, `earth/year-day-counts`, `earth/precession-composed`, `earth/frame-of-date`, `earth/scene-obliquity`
-- **eclipse** — `eclipse/finders`, `eclipse/formula`, `eclipse/sun-planetary-completion`
+- **eclipse** — `eclipse/finders`, `eclipse/shadow-cone`, `eclipse/formula`, `eclipse/sun-planetary-completion`
 - **math** — `math/angles`
 - **moon** — `moon/deep-ecc-channel`, `moon/ecc-sensitivities`, `moon/deep-modes-artifact`, `moon/month-chain`, `moon/arguments`, `moon/series`, `moon/series-extension`, `moon/plane-of-date`, `moon/solar-perturbation-scales`, `moon/cassini-state`, `moon/early-recession`, `moon/apparent`
 - **phase** — `phase/deep-calendar`

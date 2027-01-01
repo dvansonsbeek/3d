@@ -1856,6 +1856,56 @@ export const VALUES = {
         }
         return o;
       })(),
+      // The eclipse horizons of date (data/eclipse-horizons.json, tools/verify/eclipse-horizons.js; plan 82): off the chain's
+      // quantities of date through the shadow cone's one home — the age where the mean eclipse turned annular, the last age at
+      // which any total eclipse is possible (perigee against the Sun at its farthest on the eccentricity attractor), the first
+      // age at which any annular was possible; three sensitivities of the last total, recorded and never applied. Forward of
+      // J2000 the Moon's distance is the LLR rate held constant (the cited history has no future).
+      ...(() => {
+        const eh = () => rd('data/eclipse-horizons.json');
+        const signed0 = (v) => (v >= 0 ? '+' : '−') + Math.abs(Math.round(Number(v)));
+        return {
+          eclipseHorizonMeanGeometryAgeMa: { get: () => eh().horizons.meanGeometry.ageMa, render: (v) => String(Math.round(v)), unit: 'Ma', note: 'the Moon at its mean distance of date against the Sun at the AU of date: the age where the mean eclipse turned from total to annular (the umbra\'s signed radius at the sub-lunar point crosses zero); bracketed at 1 Myr, bisected to 0.01 Myr' },
+          eclipseHorizonMeanGeometryMoonDistanceKm: { get: () => eh().horizons.meanGeometry.moonDistanceKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: 'the Moon\'s mean distance at that crossing' },
+          eclipseHorizonLastTotalMyrAhead: { get: () => eh().horizons.lastTotal.myrAhead, render: (v) => thousands(Math.round(v)), unit: 'Myr', note: 'the last age at which any total eclipse is possible — the Moon at its nearest (the lunar series\' own extreme perigee over 1900–2100 as a ratio to the mean) against the Sun at its farthest on the eccentricity attractor AU(1 + e_max); on the chain\'s forward branch (the LLR rate held constant), beyond the simulator\'s navigable +1,000 Myr' },
+          eclipseHorizonLastTotalMoonDistanceKm: { get: () => eh().horizons.lastTotal.moonDistanceKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: 'the Moon\'s mean distance at the last total eclipse' },
+          eclipseHorizonLastTotalNavigable: { get: () => (eh().horizons.lastTotal.insideNavigableRange ? 'inside' : 'beyond'), render: (v) => String(v), note: 'whether the last total eclipse falls inside the simulator\'s navigable range (to +1,000 Myr) or beyond it' },
+          eclipseHorizonFirstAnnularAgeMa: { get: () => eh().horizons.firstAnnular.ageMa, render: (v) => thousands(Math.round(v)), unit: 'Ma', note: 'the first age at which any annular eclipse was possible — the Moon at its farthest (the series\' own extreme apogee as a ratio to the mean) against the Sun at its nearest AU(1 − e_max); before it every central eclipse was total' },
+          eclipseHorizonFirstAnnularMoonDistanceKm: { get: () => eh().horizons.firstAnnular.moonDistanceKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: 'the Moon\'s mean distance at the first annular eclipse' },
+          eclipseHorizonEccentricityAttractorMax: { get: () => eh().heldConstants.eccentricityAttractorMax, render: (v) => Number(v).toFixed(4), note: 'e_max — the deep eccentricity channel\'s maximum over the mode table\'s resolved ±10 Myr, ONE number applied at every age (the attractor is stationary: the eccentricity band does not scale)' },
+          eclipseHorizonMoonExtremePerigeeKm: { get: () => eh().heldConstants.moonExtremes.perigeeKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: 'the lunar series\' own nearest geocentric distance over 1900–2100 (quarter-day steps refined to 0.001 d) — the evection swings the eccentricity about its mean element, so this is 7,000 km inside a(1 − e☾); held as a ratio to the mean distance at every age' },
+          eclipseHorizonMoonExtremeApogeeKm: { get: () => eh().heldConstants.moonExtremes.apogeeKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: 'the series\' own farthest geocentric distance over the same window' },
+          eclipseHorizonLastTotalSunRadiusShiftMyrPerPct: { get: () => eh().sensitivities.lastTotalSunRadiusPlusOnePct.shiftMyr, render: signed0, unit: 'Myr per %', note: 'the last total eclipse\'s shift per per cent of the Sun\'s radius (negative: earlier) — the standard solar model grows the Sun and the model carries no solar radius of date; recorded, never applied' },
+          eclipseHorizonLastTotalCircularOrbitMyrAhead: { get: () => eh().sensitivities.lastTotalCircularEarthOrbit.myrAhead, render: (v) => thousands(Math.round(v)), unit: 'Myr', note: 'the last total eclipse with Earth\'s orbit circular — what the attractor\'s extreme buys the totality' },
+          eclipseHorizonLastTotalPresentEccentricityMyrAhead: { get: () => eh().sensitivities.lastTotalPresentEccentricity.myrAhead, render: (v) => thousands(Math.round(v)), unit: 'Myr', note: 'the last total eclipse with today\'s eccentricity held at every age (the series\' extreme perigee kept)' },
+          eclipseHorizonLastTotalMeanElementPerigeeMyrAhead: { get: () => eh().sensitivities.lastTotalMeanElementPerigee.myrAhead, render: (v) => thousands(Math.round(v)), unit: 'Myr', note: 'the last total eclipse with the mean-element perigee a(1 − e☾) in place of the series\' extreme — what the evection buys the totality' },
+          eclipseHorizonLastTotalTextbookAssumptionsMyrAhead: { get: () => eh().sensitivities.lastTotalMeanElementPerigeePresentEccentricity.myrAhead, render: (v) => thousands(Math.round(v)), unit: 'Myr', note: 'the last total eclipse with both the mean-element perigee and today\'s eccentricity held — the textbook figure\'s own assumptions, the model\'s distance and AU of date underneath' },
+          eclipseHorizonTodayMeanGeometryUmbraKm: { get: () => eh().today.meanGeometryUmbraKm, render: (v) => Number(v).toFixed(1), unit: 'km', note: 'J2000, the mean Moon against the mean Sun: the umbra\'s radius at the sub-lunar point, positive — the mean disc is already the smaller, the mean eclipse annular by this margin' },
+          eclipseHorizonTodayNearestMoonTotalZoneKm: { get: () => -eh().today.nearestMoonPresentAphelionUmbraKm, render: (v) => Number(v).toFixed(1), unit: 'km', note: 'J2000, the Moon at the series\' nearest against the Sun at today\'s aphelion: the total zone\'s radius at the sub-lunar point (the umbra negative by this much)' },
+        };
+      })(),
+      // The Cryogenian obliquity (plan 82, folded in): the cited mean obliquity of date and the model's own beat band over the
+      // Cryogenian (720–635 Ma — the period's ICS bounds, a citation), read beside the high-obliquity Snowball hypothesis's
+      // threshold (ε > 54°, Ward 1974 / Williams 1975): a read of an input, weak as evidence, said so on the surfaces.
+      ...(() => {
+        const CRYOGENIAN_MA = [720, 635];
+        const scan = () => {
+          const m = physModel(); const c = m.deepTimeChain;
+          let citedMin = Infinity, citedMax = -Infinity, bandMin = Infinity, bandMax = -Infinity;
+          for (let a = CRYOGENIAN_MA[1]; a <= CRYOGENIAN_MA[0]; a += 1) {
+            const e = c.meanObliquityCitedDegAtAge(a); if (e < citedMin) citedMin = e; if (e > citedMax) citedMax = e;
+            const b = m.earth.hybridBeatBandAt(2000 - a * 1e6); if (b.minDeg < bandMin) bandMin = b.minDeg; if (b.maxDeg > bandMax) bandMax = b.maxDeg;
+          }
+          return { citedMin, citedMax, bandMin, bandMax };
+        };
+        let memo = null; const s = () => (memo ??= scan());
+        return {
+          obliquityCryogenianCitedMeanMinDeg: { get: () => s().citedMin, render: (v) => Number(v).toFixed(1), unit: '°', note: 'the cited mean obliquity of date (Farhat et al. 2022 — the clock\'s cosine) at its lowest over the Cryogenian, 720–635 Ma, sampled every Myr' },
+          obliquityCryogenianCitedMeanMaxDeg: { get: () => s().citedMax, render: (v) => Number(v).toFixed(1), unit: '°', note: 'the same at its highest over the Cryogenian' },
+          obliquityCryogenianBandMinDeg: { get: () => s().bandMin, render: (v) => Number(v).toFixed(1), unit: '°', note: 'the model\'s own obliquity beat band (the published ε of date, the spin axis about the moving orbit normal) at its lowest over the Cryogenian — a ±1°-class beat around a mean the hybrid does not evolve' },
+          obliquityCryogenianBandMaxDeg: { get: () => s().bandMax, render: (v) => Number(v).toFixed(1), unit: '°', note: 'the same band at its highest over the Cryogenian' },
+        };
+      })(),
       // The 405-kyr mass exponent from its ORDER STRUCTURE (data/w6-mass-order-scan.json, tools/verify/w6-mass-order-scan.js,
       // plan 45): every planetary mass × ε at fixed GM☉ (ε 0.5 … 1.25, one 4 Myr/ε window per cell), both systems, the engine's
       // NAFF; the quadratic fit f(ε) = a₀ + a₁ε + a₂ε² of every line separates its M⁴ / M¹ / M⁰ parts and PREDICTS the solar-mass

@@ -138,7 +138,7 @@ commit. Never run a generator as a test.
 
 ## Verification
 
-`npm run check` is the chain (43 members, about two minutes on the 16-core dev
+`npm run check` is the chain (44 members, about two minutes on the 16-core dev
 box; each has been shown to fail on a planted violation, the plants per gate in
 doc 111 §2). `npm run test:browser` (build, the goldens, `epoch-consistency`,
 `test:perf`, `test:transparency`, the `test:snapshot` chain, `dev-build-smoke`;

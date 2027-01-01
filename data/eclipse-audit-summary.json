@@ -655,7 +655,6 @@
   },
   "inputs": {
     "generator": "node tools/verify/eclipse-audit.js --write",
-    "runtime_sec": 7,
     "files": {
       "data/core-mantle-resonator-stage1.json": "sha256-content:bd3e5765e50ce25791f87caa9377161f353d70b0d9281000a93fad33d1e3467c",
       "data/deltaT-4flag-fit.json": "sha256-content:a5564c414aae6ef9b5fe34a230f8f869846ce578328605151bc29417b37e51f8",
@@ -674,7 +673,7 @@
       "packages/physics/src/earth/laplace-plane.cjs": "sha256-tokens:ccaf7e3bf17cf590db92aa675228babba6cf253b0127c8d2ab89aa6e9d12af5c",
       "packages/physics/src/earth/sidereal-channel-artifact.cjs": "sha256-tokens:b5f02e520a0532c1004c6d592ce9459665c1955f8f6a8a5fc5d2e88dfed81b44",
       "packages/physics/src/earth/year-lengths.cjs": "sha256-tokens:a2e8cc0dab51dc016a83cba33ca9a3bb3ac898dcf09cd90e519587704101a645",
-      "packages/physics/src/eclipse/besselian.cjs": "sha256-tokens:4f40cdbf46fad9a923d839082c87345ec599fe95d4422cddcef406842dd896b1",
+      "packages/physics/src/eclipse/besselian.cjs": "sha256-tokens:373ba441e2240fa8e848a8a5a3029caa80a630d3a1ee1c7d14b19e21850cd398",
       "packages/physics/src/eclipse/finders.cjs": "sha256-tokens:f97dde39b69216ac079ce17cbb6b04ec4fe03a085d2d87083c13d20936617e28",
       "packages/physics/src/eclipse/formula.cjs": "sha256-tokens:43674baf55b3dc0bef89d6999edab1ab996d8dfcd9b7c9d37e6a17733befc078",
       "packages/physics/src/eclipse/sun-planetary-completion.cjs": "sha256-tokens:7c702f2362665c6a1a0721311232c150b5b020a0f2e4fb37e9a42727264ea79c",

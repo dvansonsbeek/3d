@@ -299,7 +299,6 @@
   ],
   "inputs": {
     "generator": "node tools/verify/solar-audit-corpus-overlap.js --write",
-    "runtime_sec": 0,
     "files": {
       "data/eclipse-audit-summary.json": "sha256-content:7474654ecebf6960aa540abe408a5a7b78e92846b0a4f3e893676c3144fc3fce",
       "public/input/solar-eclipses-stephenson-2016.json": "sha256-content:f33f4bd02bd8de89e04e0b87b1ff853d2f5ba709608597208e0e3a3fbcbcb7b2",
