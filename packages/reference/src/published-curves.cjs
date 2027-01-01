@@ -485,6 +485,8 @@ const SOLAR_MASS_MINTON_MALHOTRA_2007 = Object.freeze({
   fluxCapRatio: 1.10,
   /** the Sun's age they integrate from (their t☉; the model's cited history ends 140 Myr after it) */
   solarAgeGyr: 4.57,
+  /** their minimum model holds today's loss rate "for the past 2.3 Gy" and needs the extra mass before that (§II) */
+  massLossHoldGyr: 2.3,
   /** their eq. 5's standard luminosity evolution, L(t)/L☉ = [1 + (2/5)(1 − t/t☉)]⁻¹ with t the Sun's age — 0.71 at
    *  its birth, 1 today; the factor the mass term multiplies to give the total flux @param {number} sunAgeGyr */
   standardLuminosityFactorAtSunAgeGyr: (sunAgeGyr) => 1 / (1 + 0.4 * (1 - sunAgeGyr / 4.57)),

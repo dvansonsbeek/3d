@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "description": "The dated sections that weigh the Sun — every published stratigraphic section with an integer count of long-eccentricity (405-kyr, g₂ − g₅) cycles bracketed by two radiometric horizons, transcribed with citation (holisticuniverse plan 80 part B). Each row carries the horizons' ages with their 2σ as the source states them, the authors' count and its stated ambiguity (±½ cycle unless they say otherwise); the inversion is the model's (packages/physics/src/sun/mu-count-bracket.cjs, run by tools/verify/mu-count-brackets.js) and its readings are NOT stored here. kind: 'section' = a Precambrian weighing; 'control' = a Phanerozoic section where the model's own μ − 1 is below 10⁻⁴ and the inversion must read 1 within its σ.",
+    "rule": "μ = (P₄₀₅/P_le)^{1/x} with P_le = Δt/N the rock period, σ_μ = μ·(σ_Δt/Δt)/x from the horizons' 1σ in quadrature (the W5 convention the published bound carries); the count's ±½ cycle is a second σ term, folded in quadrature for the line; the line μ − 1 = κ·t through μ(0) = 1 is a measurement compared with the model's law and the massive-young-Sun shape, never a correction.",
+    "sources": "each row's own citation"
+  },
+  "rows": [
+    {
+      "id": "kuruman-2480",
+      "kind": "section",
+      "label": "Kuruman Formation, South Africa (UUBH1 core) — 19 cycles between two U–Pb zircon horizons, ~2.48 Ga",
+      "epochLabelGa": 2.48,
+      "olderHorizon": { "name": "Klein Naute Shale", "ageMa": 2484.6, "twoSigmaMa": 0.34 },
+      "youngerHorizon": { "name": "the 212-m shale", "ageMa": 2476.9, "twoSigmaMa": 1.0 },
+      "cyclesCounted": 19,
+      "countSigmaCycles": 1.0,
+      "citation": "Lantink, M. L., Davies, J. H. F. L., Hennekam, R., Martin, D., Mason, P. R. D., Reichart, G.-J. & Hilgen, F. J. (2024), South African Journal of Geology 127(2), 325–358, doi:10.25131/sajg.127.0005 — CA-ID-TIMS ²⁰⁷Pb/²⁰⁶Pb ages (2σ) on stilpnomelane lutites in core UUBH1: the basal Klein Naute Shale 2484.6 ± 0.34 Ma (after Lantink et al. 2019) and the shale at 212 m depth 2476.9 ± 1.0 Ma (the text's ±0.9, the figures' ±1.0); 'the total number of 405 kyr-related cycles between the well-dated Klein Naute Shale and the shale at 212 m depth [is] 18 or 19 cycles … The assumption of nineteen 405 kyr-related cycles between these two dated horizons would imply a duration of 7.7 Myr, which is identical to the mean U-Pb age difference of 7.7 Myr'; 'several other correlation options are conceivable that differ by one or two 405 kyr-related cycles' — the count ambiguity here ±1 cycle (the authors' own range), their consistency check having assumed the 405-kyr period. The row the W5 campaign record carries (data/w5-mass-exponents.json mu_at_2480_ma.inputs) — the generator's identity gate pins this row's bracket-only σ ≡ that block",
+      "leftOutNearby": "Dales Gorge (DS1 2482.1 ± 1.9 to DS9 2477.8 ± 0.94 Ma) and the Joffre Member (2469.1 ± 0.65 to 2454.0 ± 0.62 Ma) carry horizons but no published integer count (the 405-kyr cycle assigned by spectral ratio); the Kuruman's upper shales (130 m, 111 m) are separated by likely hiatuses (the authors)"
+    },
+    {
+      "id": "newark-chinle-205",
+      "kind": "control",
+      "label": "Newark–Hartford APTS against the Chinle Formation, 210 – 201.5 Ma — 'slightly less than 21' long-eccentricity cycles between two U–Pb-dated tie points (Phanerozoic control)",
+      "epochLabelGa": 0.205,
+      "olderHorizon": { "name": "Black Forest Bed, Chinle Formation (core PFNP-1A; Ecc405 cycle 519.24)", "ageMa": 210.08, "twoSigmaMa": 0.22 },
+      "youngerHorizon": { "name": "the Palisade sill, just below the first CAMP basalt (Ecc405 cycle 498.25)", "ageMa": 201.52, "twoSigmaMa": 0.034 },
+      "cyclesCounted": 21,
+      "countSigmaCycles": 0.5,
+      "citation": "Kent, D. V., Olsen, P. E., Rasmussen, C., Lepre, C., Mundil, R., Irmis, R. B., Gehrels, G. E., Giesler, D., Geissman, J. W. & Parker, W. G. (2018), PNAS 115(24), 6153–6158, doi:10.1073/pnas.1800891115 — 'the age difference (8.50 My) estimated from slightly less than 21 long eccentricity cycles between the U–Pb-dated tie points at 210.08 Ma for the BFB within Chron E16r (Ecc405:518.87–519.60, centered at 519.24), and 201.6 Ma just below first CAMP basalt (Ecc405:498.25) is indistinguishable from the difference in the U–Pb dates (8.48 My, with an estimated uncertainty of ±0.3 My …), which would imply a cycle duration of close to 404 ky'; the Black Forest Bed CA-TIMS 210.08 ± 0.22 Ma, the Palisade sill 201.520 ± 0.034 Ma (Kent et al. 2017). The two horizons lie in different basins, linked by magnetostratigraphy (PF2r ↔ E16r), and the Black Forest Bed age is a maximum depositional age — the caveats the control carries; the count 519.24 − 498.25 = 20.99 taken as 21 ± ½. A Phanerozoic control: the model's own μ − 1 is 2 × 10⁻⁵ here, so the inversion must read 1 within its σ"
+    }
+  ],
+  "_leftOut": "the literature pass of 2027-01-01 found no second Precambrian section with a published integer count between two in-section radiometric horizons: Xiamaling (1392.2 ± 1.0 to 1384.4 ± 1.4 Ma; Zhang et al. 2015, Meyers & Malinverno 2018) fits a rate, counts nothing; Nanfen (Bao et al., JGS 180) shows no in-section dates; the Francevillian, Gaoyuzhuang, Wumishan and Tieling have no qualifying study; the Muraykhah Formation of the Jibalah Group (Shen et al. 2022, Precambrian Research 375, 106674; 599.1 ± 0.4 to 590.4 ± 0.6 Ma, a conference count of 12–13 cycles that does not match the 8.7 Myr) is the one unread candidate; the Doushantuo (Sui et al. 2018; Zhang et al. 2025) states no count between its two dated ashes; the Cambrian, Ordovician and Meishan/Shangsi sections are single-anchored or tuned rather than counted"
+}

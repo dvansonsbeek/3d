@@ -1790,6 +1790,35 @@ export const VALUES = {
           solarFluxFactorMassiveYoungSunMin: { get: () => Math.pow(PC.SOLAR_MASS_MINTON_MALHOTRA_2007.initialMassRatioMin, sunOfDate().exponent + sunOfDate().orbitExponent), render: (v) => Number(v).toFixed(2), note: 'the initial flux factor of Minton & Malhotra 2007\'s minimum massive young Sun (M(0) = 1.026 M☉, the mass that just keeps the early surface at 273 K) through the same law — a cited comparison, never an input' },
         };
       })(),
+      // The rock-based solar mass history (data/mu-count-brackets.json, tools/verify/mu-count-brackets.js; plan 80 B): every
+      // dated count-bracket section inverted to μ at deposition through ONE home (sun/mu-count-bracket.cjs), the Kuruman row
+      // ≡ the W5 block above bit-exactly; the line μ − 1 = κ·t through μ(0) = 1 over the sections beside the model's law
+      // and the massive-young-Sun shape — leg 3 as a line instead of a point. Every μ here is at the REAL system's slope.
+      ...(() => {
+        const mb = () => rd('data/mu-count-brackets.json');
+        const sci = (v) => { const e = Math.floor(Math.log10(Math.abs(v))); const m = v / 10 ** e; return `${m.toFixed(2)} × 10${String(e).replace('-', '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)])}`; };
+        const o = /** @type {Record<string, any>} */ ({
+          muRockHistorySectionsCount: { get: () => mb().counts.sections, render: (v) => String(v), note: 'the dated Precambrian count-bracket sections the line runs on' },
+          muRockHistoryControlsCount: { get: () => mb().counts.controls, render: (v) => String(v), note: 'the Phanerozoic control sections (the model\'s own μ − 1 below 10⁻⁴ there), each required to read 1 within 2σ' },
+          muRockHistorySlopePerYr: { get: () => mb().line.real_system.kappaPerYr, render: sci, unit: '/yr', note: 'κ of the weighted line μ − 1 = κ·t through μ(0) = 1 over the sections, at the real system\'s slope — the rock-measured solar mass-loss rate' },
+          muRockHistorySlopeSigmaPerYr: { get: () => mb().line.real_system.sigmaPerYr, render: sci, unit: '/yr', note: 'its 1σ, 1/√Σwt² on the sections\' σ with the count ambiguity folded in' },
+          muRockHistoryModelSlopePerYr: { get: () => mb().kappaModelPerYr, render: sci, unit: '/yr', note: 'the model\'s law: the measured present loss fraction per year held constant (EPOCH_PARAMS.solarMassLossFracPerYear) — the line is compared with it, never fitted into it' },
+          muRockHistorySlopeMinusModelSigmaUnits: { get: () => mb().line.real_system.kappaMinusModelSigmaUnits, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2), unit: 'σ', note: '(κ_rock − κ_model)/σ_κ — the model\'s law is consistent with the rocks inside ±2' },
+          muRockHistoryModelConsistent: { get: () => (mb().line.real_system.modelConsistent ? 'yes' : 'no'), render: (v) => String(v), note: 'whether |κ_rock − κ_model| ≤ 2σ_κ' },
+          muRockHistoryMassiveYoungSunExcludedCount: { get: () => mb().counts.massiveYoungSunExcluded, render: (v) => String(v), note: 'sections whose μ + 2σ falls below the massive-young-Sun shape at their age (only sections older than the cited 2.3-Gyr hold can)' },
+        });
+        for (const row of mb().rows) {
+          const K = 'muRock' + row.id.split('-').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+          const r = () => /** @type {any} */ (mb().rows.find((x) => x.id === row.id));
+          o[K + 'AgeMa'] = { get: () => r().ageMa, render: (v) => thousands(Math.round(v)), unit: 'Ma', note: `${row.label}: the bracket's mid-age` };
+          o[K + 'RockPeriodKyr'] = { get: () => r().rockPeriodKyr, render: (v) => Number(v).toFixed(1), unit: 'kyr', note: `${row.label}: the rock period Δt/N` };
+          o[K + 'Mu'] = { get: () => r().mu.real_system.mu, render: (v) => Number(v).toFixed(3), note: `${row.label}: μ = M/M₀ at deposition on the real system's slope` };
+          o[K + 'MuSigma'] = { get: () => r().mu.real_system.sigma, render: (v) => Number(v).toFixed(3), note: `${row.label}: the bracket's 1σ (the published convention)` };
+          o[K + 'MuSigmaWithCount'] = { get: () => r().mu.real_system.sigmaWithCount, render: (v) => Number(v).toFixed(3), note: `${row.label}: the 1σ with the count's ambiguity folded in (the line's weight)` };
+          o[K + 'MassiveYoungSunMu'] = { get: () => r().massiveYoungSun.muAtAge, render: (v) => Number(v).toFixed(3), note: `${row.label}: the massive-young-Sun shape at this age (between Minton & Malhotra 2007's cited anchors)` };
+        }
+        return o;
+      })(),
       // The 405-kyr mass exponent from its ORDER STRUCTURE (data/w6-mass-order-scan.json, tools/verify/w6-mass-order-scan.js,
       // plan 45): every planetary mass × ε at fixed GM☉ (ε 0.5 … 1.25, one 4 Myr/ε window per cell), both systems, the engine's
       // NAFF; the quadratic fit f(ε) = a₀ + a₁ε + a₂ε² of every line separates its M⁴ / M¹ / M⁰ parts and PREDICTS the solar-mass

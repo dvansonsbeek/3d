@@ -4301,6 +4301,8 @@ points to; each gate's header states its own plant in full):
 |---|---|---|
 | `ESSRT_CHART_EXPORT_PLANT=1/2/3` | `test/browser/chart-export.test.mjs` | the PNG width by one pixel / a caption line / one printed figure number |
 | `ESSRT_ANCIENT_PLANT=1` | `tools/verify/ancient-eclipse-adjudication.js` | the whole ΔT band assembled 3σ heavier in the GIA-only present rate — a control with recorded totality (Babylon −135) reads EXCLUDED across the band and the run exits 1 (plan 80 A) |
+| `ESSRT_MU_BRACKET_PLANT=1` | `packages/physics/test/mu-count-bracket.test.mjs` | the Kuruman bracket's older horizon with half its 2σ — the identity with the W5 record's σ fails at every slope (plan 80 B) |
+| `ESSRT_MU_BRACKETS_PLANT=1` | `tools/verify/mu-count-brackets.js` | every section's cycle count + 1 — the Kuruman row's identity with the W5 block fails and a control reads off 1 (plan 80 B) |
 | `ESSRT_BOOST_PLANT=1` | `test/browser/size-boost.test.mjs` | the pre-fix behaviour expected — the Sun's scale 250 and the Earth–Moon distance ×250 at the slider's end (§1.63) |
 | `ESSRT_CLIMATE_FORWARD_PLANT=1` | `test/climate-forward-extrema.test.mjs` | the glacial threshold 4.5 → 4.0 ‰ — the registry's published lists part from the module's (§1.52) |
 | `ESSRT_COMPANIONS_PLANT=1` | `tools/verify/galactic-companions.js` | one companion's longitude shifted 0.01° before the classical-rotation recompute (§1.62) |
