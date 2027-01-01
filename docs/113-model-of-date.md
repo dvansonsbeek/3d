@@ -202,10 +202,11 @@ The eclipse formula of date agrees with the finders to the UT Julian Day's ulp a
 <!-- generated:doc113-tier-eclipse -->
 | function | home | axis | reads | the law, in the code's words | window | live values at the axis's epochs |
 |---|---|---|---|---|---|---|
+| `umbraAtSubLunarPointAtAge(tMa, g, …)` | `eclipse/eclipse-horizons.cjs:30` | age | `auKmAtAge ⇐ meanAuAtAge`, `moonDistanceKmAtAge ⇐ meanMoonDistanceAtAge / meanMoonDistanceCorrectedAtAge` | The umbra's signed radius at the sub-lunar point at an age for a geometry (null beyond the chain's domain). | null outside its span | *needs (tMa, g, …)* |
 | `sunMeanLongitudeDegAtJD(jdUT)` | `eclipse/besselian.cjs:143` | JD | — | the mean Sun's tropical longitude at the UT JD — read at the ENGINE year of the instant (deps.yearFromJD) | — | *not exposed by name* |
 | `recurrencesOfDate(P, opts)` | `eclipse/formula.cjs:229` | of date | — | The recurrences of date — for every month count n ≤ maxN the nearest count k of the second period (the node: half-integer allowed — a cycle closing at the oppos | — | *needs (P, opts)* |
 
-2 functions in 2 modules: `eclipse/besselian.cjs`, `eclipse/formula.cjs`.
+3 functions in 3 modules: `eclipse/besselian.cjs`, `eclipse/eclipse-horizons.cjs`, `eclipse/formula.cjs`.
 <!-- /generated:doc113-tier-eclipse -->
 
 ## 8. The sky of date
@@ -383,18 +384,18 @@ Aliases (one name standing for another, no computation): `siderealYearSecondsAtY
 <!-- generated:doc113-measures -->
 | measure | value |
 |---|---|
-| of-date function definitions (distinct names) | 172 (169) |
-| by axis | of date 11 · age 96 · year 53 · JD 12 |
-| by form | function 83 · const 35 · property 53 · const (conditional) 1 |
+| of-date function definitions (distinct names) | 173 (170) |
+| by axis | of date 11 · age 97 · year 53 · JD 12 |
+| by form | function 84 · const 35 · property 53 · const (conditional) 1 |
 | aliases | 5 |
-| edges (an of-date body reading an of-date name) | 182 |
-| names read from a deps parameter, resolved through their wiring | 13 |
+| edges (an of-date body reading an of-date name) | 184 |
+| names read from a deps parameter, resolved through their wiring | 14 |
 | names read and wired nowhere | 2 — `projOfDate`, `orbitTiltCosAtAge` |
 | one name defined in two files | 3 — `meanDeltaTSecondsAtAge` (deltat/deep-time-chain.js, model/delta-t.js); `lodSecondsAtAge` (deltat/deep-time.cjs, earth/day-length-law.cjs); `stateAtAge` (earth/day-length-law.cjs, moon/cassini-state.cjs) |
 | year/JD-functions reading an age-function | 20 (bridged 20, unbridged 0) |
-| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 172 |
-| functions declaring a window | 47 |
-| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 112 of 172 |
+| functions without a doc line (the ratchet — driven to zero in the code, never hidden here) | 0 of 173 |
+| functions declaring a window | 48 |
+| functions the composed model or the deep-time chain exposes by name (evaluated at the fixed epochs) | 112 of 173 |
 | the epochs | engine years 2000 · −10,000 · −1,000,000; ages 0 · 100 · 400 · 2,460 Ma; JD 2451545.0 (J2000) · 1356182.5 (−1000 CE) |
 | modules with of-date functions and no tier | 3 — `climate/ice-response.cjs`, `earth/day-length-law.cjs`, `sun/insolation-of-date.cjs` |
 | parse failures | 0 |

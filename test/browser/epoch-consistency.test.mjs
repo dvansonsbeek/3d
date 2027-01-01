@@ -220,6 +220,9 @@ for (const jd of CLOCK_JDS) {
 // finder, two runtimes), read here and compared below with the registry's run of it on the Node
 // twin (`genesisFirstSolarEclipse*`, written by values:package:write).
 domainRows.genesis = await s.page.evaluate(() => window.__test__.genesisEclipse());
+// plan 82: the mean-geometry eclipse horizon — the browser's own solve (ONE home eclipse/eclipse-horizons.cjs) on
+// its seated model, compared below with the Node record data/eclipse-horizons.json at the solve's grain
+domainRows.annularTurn = await s.page.evaluate(() => window.__test__.annularTurnHorizon());
 // plan 31 A2 (doc 111 §1.44): at the genesis eclipse the painted umbra — the TIER's ground point — must sit
 // where the rendered shadow axis pierces the drawn globe (the cap is built from both; the tier once read its
 // obliquity at the SI-linear label year, 1.3 Gyr from the instant, and put the two 11° apart). The cap
@@ -556,6 +559,17 @@ for (const jd of DOMAIN_EDGE_JDS) {
     const okEdge = Number.isFinite(dPast) && Number.isFinite(dFuture) && Math.abs(dPast) <= TOL_RANGE_YEARS && Math.abs(dFuture) <= TOL_RANGE_YEARS;
     if (!okEdge) fail++;
     console.log(`${okEdge ? '  ok ' : 'FAIL '} honest edge: a jump 1e6 d past either edge lands on it  Δ ${Number(dPast).toExponential(2)} / ${Number(dFuture).toExponential(2)} yr`);
+    // plan 82: the mean-geometry eclipse horizon — the browser's solve against the Node record, judged at the solve's
+    // own grain (the chain's two readers and the cone's arithmetic are one home in two runtimes; the bisection lands on
+    // the same cell or, at the last bit, the neighbouring one)
+    {
+      const recH = require(`${root}data/eclipse-horizons.json`);
+      const a = domainRows.annularTurn;
+      const dAge = a && Number.isFinite(a.ageMa) ? a.ageMa - recH.horizons.meanGeometry.ageMa : NaN;
+      const okH = Number.isFinite(dAge) && Math.abs(dAge) <= 2 * recH.rule.grainMa;
+      if (!okH) fail++;
+      console.log(`${okH ? '  ok ' : 'FAIL '} the mean eclipse's turn to annular: browser ${a ? Number(a.ageMa).toFixed(4) : 'null'} Ma vs the record ${recH.horizons.meanGeometry.ageMa.toFixed(4)} Ma  Δ ${Number(dAge).toExponential(2)} Myr (≤ ${2 * recH.rule.grainMa})`);
+    }
     // plan 27 step C: the genesis eclipse, browser finder vs the registry (the Node twin's run of
     // the same finder on the same seated model): the JD to 1e-5 d (the registry's 5 decimals), γ
     // to 1e-4, the umbra radius to 1 km — one finder, two runtimes, the carriers' last bit.

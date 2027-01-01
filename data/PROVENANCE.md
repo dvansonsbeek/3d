@@ -210,7 +210,11 @@ doi:10.1038/s41561-023-01202-6, CC-BY 4.0): the 22 constraints with age, unit, d
 as printed (null where none), the method class and the reference as printed; the referee's own change
 points, stall value and resampling default in `_meta`. The model's readings are NOT stored here — they
 are the record `data/lod-stall-shapes.json` of `tools/verify/lod-stall-shapes.js` (generator class),
-which declares this file as an input.
+which declares this file as an input. Plan 83 (2027-01-01) added `_reduction` notes on the Mesoproterozoic
+rows — what each source measured, how it became a day and the σ convention, read from the open texts
+(Zhou et al. 2024 and Meyers & Malinverno 2018 open; Cheng et al. 2020 and Liu et al. 2022 closed, their
+abstracts only) — and a `_readNote` in `_meta` with the compilation's own rule; the rows' numbers are the
+referee's as printed, and the underscore-prefixed keys sit outside the record's fingerprint.
 
 | source | what is taken | licence |
 |---|---|---|

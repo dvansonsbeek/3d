@@ -141,6 +141,7 @@
    "packages/physics/src/constants/generated.js": "sha256-tokens:3162a2ceaace37f2b56ea8df9599e3db30ee2d0b90207cd22ef36157aaf3361a",
    "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:37d5386a9f33299bb24b2a22f5833d009102abc0a632e9f36d66727a3b2e1987",
    "packages/physics/src/deltat/moon-distance-history.cjs": "sha256-tokens:33140f38ca9ba15ff1a28b4f5d30a714d419c050ae1cc07034b847ef24a5399b",
+   "packages/physics/src/eclipse/eclipse-horizons.cjs": "sha256-tokens:68a0aaab36d1376d41452ae3c14b82c109c34d1e836453433757f5d14a0e51d4",
    "packages/physics/src/eclipse/shadow-cone.cjs": "sha256-tokens:2829a11782af8dc41830f8b7a46af5e971e6365fb07188ca0af63026507264ad",
    "packages/physics/src/model.js": "sha256-tokens:aa81b888dca52174a40eee76f4e36d827d4f05dbe499d85936d76e41500b73b2",
    "packages/physics/src/model/cardinal-instants.js": "sha256-tokens:aba1f833bef87ec08f2ca4b948f022561fd52758ee23e1c7af4fcc44089f9fe2",

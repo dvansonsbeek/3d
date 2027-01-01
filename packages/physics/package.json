@@ -1,6 +1,6 @@
 {
   "name": "@essrt/physics",
-  "version": "36.3.0",
+  "version": "36.4.0",
   "engines": {
     "node": ">=20.10"
   },
@@ -83,6 +83,7 @@
     "./climate/forward-extrema": { "types": "./types/climate/forward-extrema.d.cts", "default": "./src/climate/forward-extrema.cjs" },
     "./eclipse/finders": { "types": "./types/eclipse/finders.d.cts", "default": "./src/eclipse/finders.cjs" },
     "./eclipse/shadow-cone": { "types": "./types/eclipse/shadow-cone.d.cts", "default": "./src/eclipse/shadow-cone.cjs" },
+    "./eclipse/eclipse-horizons": { "types": "./types/eclipse/eclipse-horizons.d.cts", "default": "./src/eclipse/eclipse-horizons.cjs" },
     "./eclipse/formula": { "types": "./types/eclipse/formula.d.cts", "default": "./src/eclipse/formula.cjs" },
     "./eclipse/sun-planetary-completion": { "types": "./types/eclipse/sun-planetary-completion.d.cts", "default": "./src/eclipse/sun-planetary-completion.cjs" },
     "./sky/galactic-frame": { "types": "./types/sky/galactic-frame.d.cts", "default": "./src/sky/galactic-frame.cjs" }

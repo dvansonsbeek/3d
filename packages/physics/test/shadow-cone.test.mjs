@@ -64,6 +64,34 @@ check('the mean Moon against the mean Sun is annular at the sub-lunar point', gr
 check('perigee against aphelion is total', ground(1 - E_MOON, 1 + E_EARTH) < 0, `${ground(1 - E_MOON, 1 + E_EARTH).toFixed(1)} km`);
 check('apogee against perihelion is annular', ground(1 + E_MOON, 1 - E_EARTH) > 0, `${ground(1 + E_MOON, 1 - E_EARTH).toFixed(1)} km`);
 
+// ── the horizons' one home (eclipse/eclipse-horizons.cjs): the solve finds a planted root, and the model binding's
+//    mean-geometry crossing ≡ the generator's record (the simulator's landing reads this binding; under the plant the
+//    binding's Sun is 1 % larger and the identity with the record must fail) ──
+const { createEclipseHorizons, eclipseHorizonsOfModel, MEAN_GEOMETRY } = require(join(ROOT, 'packages/physics/src/eclipse/eclipse-horizons.cjs'));
+{
+  // a synthetic linear recession: d(t) = d₀ − k·t with the AU fixed; the root is where the cone's length meets the surface
+  const d0 = 384399, k = 38.2;   // km per Myr (3.82 cm/yr)
+  const syn = createEclipseHorizons({ moonDistanceKmAtAge: (/** @type {number} */ t) => d0 - k * t, auKmAtAge: () => AU, sunRadiusKm: R_SUN, moonRadiusKm: R_MOON_TRUE, earthRadiusKm: R_E });
+  // d at which the cone's vertex sits on the surface: d − R⊕ = R☾·(AU − d)/(R☉ − R☾)  ⇒  d = (R⊕ + L(AU))·(R☉ − R☾)/R☉
+  const exactD = (umbraLengthKm(AU, R_SUN, R_MOON_TRUE) + R_E) * (R_SUN - R_MOON_TRUE) / R_SUN;
+  const r = syn.solveHorizon(MEAN_GEOMETRY, { oldestMa: 1000, futureMa: -1000, scanStepMa: 1, grainMa: 0.001 });
+  const dAtRoot = d0 - k * (r.ageMa ?? NaN);
+  check('the solve finds the synthetic crossing once', r.crossings === 1 && r.ageMa !== null, `${r.crossings} crossings, age ${r.ageMa}`);
+  check('the synthetic root sits where the cone\'s vertex meets the surface', Math.abs(dAtRoot - exactD) < 1.5, `d(root) ${dAtRoot.toFixed(2)} km vs ${exactD.toFixed(2)} km`);
+  check('the umbra at the root is zero to the grain', Math.abs(syn.umbraAtSubLunarPointAtAge(r.ageMa, MEAN_GEOMETRY).umbraKm) < 0.1, `${syn.umbraAtSubLunarPointAtAge(r.ageMa, MEAN_GEOMETRY).umbraKm} km`);
+}
+{
+  const { readFileSync, existsSync } = await import('node:fs');
+  const recPath = join(ROOT, 'data/eclipse-horizons.json');
+  if (existsSync(recPath)) {
+    const rec = JSON.parse(readFileSync(recPath, 'utf8'));
+    const bound = eclipseHorizonsOfModel(model);
+    const { yearMin } = model.time.navigableYearRange();
+    const h1 = bound.solveHorizon(MEAN_GEOMETRY, { oldestMa: (2000 - yearMin) / 1e6, futureMa: rec.rule.scanFutureMa, scanStepMa: rec.rule.scanStepMa, grainMa: rec.rule.grainMa, sunRadiusKm: PLANT ? R_SUN * 1.01 : R_SUN });
+    check('the model binding\'s mean-geometry crossing ≡ the record', h1.ageMa !== null && Math.abs(h1.ageMa - rec.horizons.meanGeometry.ageMa) < 1e-9, `${h1.ageMa} vs ${rec.horizons.meanGeometry.ageMa} Ma`);
+  } else check('the eclipse-horizons record exists', false, 'data/eclipse-horizons.json missing');
+}
+
 // ── the sub-lunar helper is the composition it says it is ──
 const direct = umbraRadiusKm(D_MOON - R_E, AU - D_MOON, R_SUN, R_MOON);
 check('the sub-lunar helper ≡ umbraRadiusKm(d☾ − R⊕, d☉ − d☾)', ground(1, 1) === direct, `${ground(1, 1)} vs ${direct}`);

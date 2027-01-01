@@ -46,6 +46,9 @@ import { yearDayCountsOfModel } from '../packages/physics/src/earth/year-day-cou
 // The solar flux factor of date (the Sun's mass of date through a ∝ 1/M and L ∝ M^P) — ONE home; the Framework
 // Verification "Solar Flux Factor" row reads it.
 import { insolationOfDateOfModel, MASS_LUMINOSITY_EXPONENT, MASS_LUMINOSITY_EXPONENT_RANGE } from '../packages/physics/src/sun/insolation-of-date.cjs';
+// plan 82: the eclipse horizons of date — the mean eclipse's turn from total to annular, solved live on the tier model
+// (ONE home; the record data/eclipse-horizons.json is the Node twin's run of the same solve)
+import { eclipseHorizonsOfModel, MEAN_GEOMETRY } from '../packages/physics/src/eclipse/eclipse-horizons.cjs';
 // K8 — the reference package: ONE-WAY imports (comparison only;
 // @essrt/reference is private-by-construction and nothing in the model
 // chain depends on it). publishedCurves migrated here from
@@ -3839,6 +3842,11 @@ if (typeof window !== 'undefined') {
     domainStatus: (pos) => domainStatusAt(pos),
     genesisEclipse: () => genesisEclipseEvent(),
     jumpToGenesisEclipse: () => jumpToGenesisEclipse(),
+    // plan 82: the mean-geometry eclipse horizon (the browser's own solve; the gate compares it with the Node record)
+    // and the landing on the first central eclipse after it
+    annularTurnHorizon: () => { const h = annularTurnHorizon(); return { ageMa: h.ageMa, moonDistanceKm: h.moonDistanceKm, jd: h.jd }; },
+    annularTurnEclipse: () => annularTurnEclipseEvent(),
+    jumpToAnnularTurnEclipse: () => jumpToAnnularTurnEclipse(),
     // PLAN 33 — the Moon panel's eclipse-formula rows at the current position (the tier model's formula)
     eclipseFormulaRows: () => { const r = _eclipseFormulaRows(); return { jdUT: r.jdUT, jdTT: r.jdTT, lunar: r.lunar && { jdUT: r.lunar.jdUT, jdTT: r.lunar.jdTT, type: r.lunar.type, gamma: r.lunar.gamma, regime: r.lunar.regime, k: r.lunar.k }, solar: r.solar && { jdUT: r.solar.jdUT, jdTT: r.solar.jdTT, type: r.solar.type, gamma: r.solar.gamma, regime: r.solar.regime, k: r.solar.k }, node0: r.recurrences && r.recurrences.node[0] ? [r.recurrences.node[0].synodicMonths, r.recurrences.node[0].cycles] : null, seasons: r.statistics ? r.statistics.seasonsPerYear : null, error: r.error }; },
     solarEclipseFields: () => ({ label: o.eclipseSolarLabel, loc: o.eclipseSolarLoc, gamma: o.eclipseSolarGamma, jd: o.eclipseSolarJD, radii: o.eclipseSolarRadii }),
@@ -22224,8 +22232,8 @@ function setupGUI() {
   const _solarEclTitleEl = solarEclFolder.element.querySelector('.tp-fldv_t');
   const _updateSolarEclTitle = () => {
     if (!_solarEclTitleEl) return;
-    _solarEclTitleEl.textContent = _eclipseAtGenesis
-      ? 'Solar Eclipses · Earth–Moon genesis'
+    _solarEclTitleEl.textContent = _eclipseLanding
+      ? `Solar Eclipses · ${_eclipseLanding}`
       : _eclipseNavigated
         ? `Solar Eclipses · ${_eclipseState.idx + 1} of ${ECLIPSE_PRESETS.length}`
         : `Solar Eclipses (${ECLIPSE_PRESETS.length} entries)`;
@@ -22262,9 +22270,10 @@ function setupGUI() {
   // where the display says "2024 Apr 8 Total" but the sim is at a different
   // date). First Prev → wraps to oldest entry; first Next → goes to most recent.
   let _eclipseNavigated = false;
-  // plan 27 step C: the panel stands at the genesis eclipse (the folder title says so) until
-  // the next Prev/Next
-  let _eclipseAtGenesis = false;
+  // plan 27 step C / plan 82: the panel stands at a landing — the genesis eclipse or the mean eclipse's turn to
+  // annular (the folder title says which) — until the next Prev/Next
+  /** @type {string|null} */
+  let _eclipseLanding = null;
 
   const _solarEclTooltips = () => {
     _eclLongFieldIdx.forEach(i => {
@@ -22274,7 +22283,7 @@ function setupGUI() {
   };
   const _solarEclRefresh = () => {
     const cur = ECLIPSE_PRESETS[_eclipseState.idx];
-    _eclipseAtGenesis = false;
+    _eclipseLanding = null;
     o.eclipseSolarLabel = cur.label;  // Improvement A: counter moved to folder title; just show eclipse name here.
     o.eclipseSolarLoc   = cur.loc;
     o.eclipseSolarGamma = cur.gamma.toFixed(3);
@@ -22288,10 +22297,10 @@ function setupGUI() {
     // Improvement A: update folder title with current position counter.
     _updateSolarEclTitle();
   };
-  // plan 27 step C: after jumpToGenesisEclipse has written the five fields — refresh them and
-  // title the folder with the genesis
-  o._solarEclShowGenesis = () => {
-    _eclipseAtGenesis = true;
+  // plan 27 step C / plan 82: after jumpToGenesisEclipse or jumpToAnnularTurnEclipse has written the five fields —
+  // refresh them and title the folder with the landing
+  o._solarEclShowLanding = (/** @type {string} */ landing) => {
+    _eclipseLanding = landing;
     solarEclBindings.forEach(b => b.refresh());
     _solarEclTooltips();
     _updateSolarEclTitle();
@@ -22353,6 +22362,23 @@ function setupGUI() {
       setTimeout(() => {
         if (jumpToGenesisEclipse() === null) {
           o.eclipseSolarLabel = 'no solar eclipse found within 2,000 solar days of the past edge';
+          solarEclBindings[0].refresh();
+        }
+      }, 30);
+    }));
+  // plan 82: the mean eclipse's turn from total to annular — the mean-geometry horizon of date solved live on the
+  // tier model (eclipse/eclipse-horizons.cjs), then the first central solar eclipse after it by the same finder.
+  // The first click walks the finder from the crossing (tens of seconds): the label says so before the walk starts.
+  _eclBtnRow.appendChild(_mkEclBtn('Annular turn',
+    'Jump to the mean eclipse\'s turn from total to annular: the age where the Moon\'s mean disc against the mean Sun stops covering it at the sub-lunar point (the shadow cone on the chain\'s Moon distance and AU of date), then the first central solar eclipse after that crossing found live by the eclipse tier — the last total eclipse of all lies beyond the navigable range (doc 99).',
+    () => {
+      if (_annularTurnMemo === null || _annularTurnMemo.ev === undefined) {
+        o.eclipseSolarLabel = 'solving the mean-geometry horizon and finding the first central solar eclipse after it — the tier walks the months of date from the crossing (a first click takes a while) …';
+        solarEclBindings[0].refresh();
+      }
+      setTimeout(() => {
+        if (jumpToAnnularTurnEclipse() === null) {
+          o.eclipseSolarLabel = 'no solar eclipse found after the mean-geometry horizon inside the finder\'s window';
           solarEclBindings[0].refresh();
         }
       }, 30);
@@ -28246,7 +28272,62 @@ function jumpToGenesisEclipse() {
   o.eclipseSolarGamma = ev.gamma.toFixed(3);
   o.eclipseSolarJD    = ev.jd.toLocaleString('en-US', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
   o.eclipseSolarRadii = solarEclipseRadiiText(ev.jd);
-  if (o._solarEclShowGenesis) o._solarEclShowGenesis();
+  if (o._solarEclShowLanding) o._solarEclShowLanding('Earth–Moon genesis');
+  return ev;
+}
+
+// plan 82: the mean eclipse's turn from total to annular — the mean-geometry horizon of date (the Moon at its mean
+// distance of date against the Sun at the AU of date; the umbra's signed radius at the sub-lunar point crosses zero),
+// solved live on the tier model by the ONE home eclipse/eclipse-horizons.cjs over the navigable range (the record
+// data/eclipse-horizons.json is the Node twin's run of the same solve; the epoch-consistency gate compares the two at
+// the solve's grain), then the first CENTRAL solar eclipse after that instant by the browser's own finder — the
+// syzygies right after the crossing may all be partial (the node's season), so the finder walks on, up to 60
+// syzygies, until the umbral axis meets the ground. Memoised per tier-model instance.
+let _annularTurnMemo = null;
+/** The UT JD whose ENGINE year is `year` — the inverse of the model's `engineYearFromJDUT` by bisection over the
+ *  navigable range (the label-year converters count a different axis at depth). @param {object} model @param {number} year */
+function jdUTFromEngineYear(model, year) {
+  let lo = jdFromPos(navigablePosRange().posMin), hi = jdFromPos(navigablePosRange().posMax);
+  for (let i = 0; i < 80 && hi - lo > 1e-4; i++) { const mid = (lo + hi) / 2; if (model.time.engineYearFromJDUT(mid) < year) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function annularTurnHorizon() {
+  const model = _tierModelB();
+  if (_annularTurnMemo === null || _annularTurnMemo.model !== model) {
+    const { yearMin, yearMax } = model.time.navigableYearRange();
+    const h = eclipseHorizonsOfModel(model).solveHorizon(MEAN_GEOMETRY, { oldestMa: (2000 - yearMin) / 1e6, futureMa: (2000 - yearMax) / 1e6, scanStepMa: 1, grainMa: 0.01 });
+    _annularTurnMemo = { model, ageMa: h.ageMa, moonDistanceKm: h.moonDistanceKm, jd: h.ageMa === null ? NaN : jdUTFromEngineYear(model, 2000 - h.ageMa * 1e6), ev: undefined };
+  }
+  return _annularTurnMemo;
+}
+function annularTurnEclipseEvent() {
+  const h = annularTurnHorizon();
+  if (h.ev !== undefined) return h.ev;
+  const model = _tierModelB();
+  let ev = null, jd = h.jd, central = false;
+  if (Number.isFinite(jd)) for (let i = 0; i < 60; i++) { ev = model.eclipse.firstSolarEclipseAfterJD(jd, { maxDays: 2000 }); if (!ev) break; if (ev.ground) { central = true; break; } jd = ev.jd + 10; }
+  h.ev = ev ? { ...ev, central, horizonJd: h.jd, horizonAgeMa: h.ageMa } : null;
+  return h.ev;
+}
+/** The "Annular turn" button's action: jump to the first central solar eclipse after the mean-geometry horizon and
+ *  write the Solar Eclipses fields from the event. @returns {object|null} the event */
+function jumpToAnnularTurnEclipse() {
+  const ev = annularTurnEclipseEvent();
+  if (!ev) return null;
+  jumpToJulianDay(ev.jd);
+  o.Date = sceneDateLabel(o.pos);
+  o.Time = posToTime(o.pos);
+  if (o._rootEntry) o._rootEntry.refreshFields();
+  const kind = ev.ground ? (ev.umbraKm < 0 ? 'total' : 'annular') : 'partial';   // the besselian sign (solarEclipseRadiiText)
+  const daysAfter = Math.round(ev.jd - ev.horizonJd);
+  const deg = (v, pos, neg) => `${Math.abs(v).toFixed(2)}° ${v >= 0 ? pos : neg}`;
+  o.eclipseSolarLabel = `The mean eclipse turns annular — the first ${ev.central ? 'central' : ''} solar eclipse after the crossing (${kind}; ${Number(ev.horizonAgeMa).toFixed(2)} Ma: the Moon's mean disc against the mean Sun stops covering it at the sub-lunar point; the horizon of date on the cited history)`;
+  o.eclipseSolarLoc   = (ev.ground ? `umbra ground point ${deg(ev.ground.latDeg, 'N', 'S')}, ${deg(ev.ground.lonDeg, 'E', 'W')}` : 'no central line')
+    + ` — ${daysAfter.toLocaleString('en-US')} solar days after the crossing`;
+  o.eclipseSolarGamma = ev.gamma.toFixed(3);
+  o.eclipseSolarJD    = ev.jd.toLocaleString('en-US', { minimumFractionDigits: 6, maximumFractionDigits: 6 });
+  o.eclipseSolarRadii = solarEclipseRadiiText(ev.jd);
+  if (o._solarEclShowLanding) o._solarEclShowLanding('mean eclipse turns annular');
   return ev;
 }
 

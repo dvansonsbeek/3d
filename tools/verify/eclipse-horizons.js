@@ -57,13 +57,13 @@ const REBASELINE = process.argv.includes('--rebaseline');
 const PLANT = process.env.ESSRT_ECLIPSE_HORIZONS_PLANT === '1';
 
 const P = require('@essrt/physics');
-const { umbraRadiusAtSubLunarPointKm } = require(path.join(ROOT, 'packages/physics/src/eclipse/shadow-cone.cjs'));
+const { createEclipseHorizons, MEAN_GEOMETRY } = require(path.join(ROOT, 'packages/physics/src/eclipse/eclipse-horizons.cjs'));
 
 const OUT = path.join(ROOT, 'data', 'eclipse-horizons.json');
 const INPUT_FILES = ['packages/physics/src/constants/generated.js', 'data/astrogeo22-earth-moon.json',
   'packages/physics/src/deltat/deep-time-chain.js', 'packages/physics/src/deltat/moon-distance-history.cjs',
   'packages/physics/src/moon/deep-ecc-channel.cjs', 'packages/physics/src/planets/orbit-chain.cjs',
-  'packages/physics/src/eclipse/shadow-cone.cjs', ...modelSourceFiles()];
+  'packages/physics/src/eclipse/shadow-cone.cjs', 'packages/physics/src/eclipse/eclipse-horizons.cjs', ...modelSourceFiles()];
 
 const model = P.createModel();
 const chain = model.deepTimeChain;
@@ -103,35 +103,23 @@ const moonExtremes = (() => {
 /** @typedef {{ key: string, label: string, moonFactor: number, sunFactor: number }} Geometry */
 /** @type {Record<string, Geometry>} */
 const GEOMETRIES = {
-  meanGeometry: { key: 'meanGeometry', label: 'the Moon at its mean distance of date, the Sun at the AU of date — the mean eclipse turns from total to annular', moonFactor: 1, sunFactor: 1 },
+  meanGeometry: { key: 'meanGeometry', label: 'the Moon at its mean distance of date, the Sun at the AU of date — the mean eclipse turns from total to annular', ...MEAN_GEOMETRY },
   lastTotal: { key: 'lastTotal', label: 'the Moon at its nearest (the series\' own extreme perigee as a ratio to the mean), the Sun at its farthest on the attractor AU(1 + e_max) — the last age at which any total eclipse is possible', moonFactor: moonExtremes.perigeeRatio, sunFactor: 1 + E_MAX },
   firstAnnular: { key: 'firstAnnular', label: 'the Moon at its farthest (the series\' own extreme apogee as a ratio to the mean), the Sun at its nearest AU(1 − e_max) — the first age at which any annular eclipse was possible', moonFactor: moonExtremes.apogeeRatio, sunFactor: 1 - E_MAX },
 };
 
-/** the umbra's signed radius at the sub-lunar point at an age, for a geometry (null beyond the chain's domain) */
-function umbraAt(tMa, g, sunRadiusKm = R_SUN) {
-  const d = chain.meanMoonDistanceAtAge(tMa), au = chain.meanAuAtAge(tMa);
-  if (d === null || au === null || !Number.isFinite(d) || !Number.isFinite(au)) return null;
-  return { umbraKm: umbraRadiusAtSubLunarPointKm({ moonDistanceKm: d * g.moonFactor, sunDistanceKm: au * g.sunFactor, sunRadiusKm, moonRadiusKm: R_MOON, earthRadiusKm: R_E }), moonDistanceKm: d, sunDistanceKm: au };
-}
+// the geometry and the solve have ONE home, eclipse/eclipse-horizons.cjs (the simulator's landing reads the same);
+// the plant's Moon radius enters here
+const H = createEclipseHorizons({ moonDistanceKmAtAge: chain.meanMoonDistanceAtAge, auKmAtAge: chain.meanAuAtAge, sunRadiusKm: R_SUN, moonRadiusKm: R_MOON, earthRadiusKm: R_E });
+const umbraAt = (tMa, g, sunRadiusKm = R_SUN) => H.umbraAtSubLunarPointAtAge(tMa, g, sunRadiusKm);
 
 /** the one root of umbra(t) = 0 in age: total (≤ 0) on the older side, annular (> 0) on the younger — scanned at 1-Myr
- *  steps from the chain's oldest age to the navigable future's edge, then bisected to the grain on the same rule */
+ *  steps from the chain's oldest age to +2,000 Myr, then bisected to the grain on the same rule (the module's solve) */
 function solve(g, sunRadiusKm = R_SUN) {
-  let older = null, olderU = null, crossings = 0, bracket = null;
-  for (let t = Math.floor(NAV_OLD_MA); t >= SCAN_FUTURE_MA; t -= SCAN_STEP_MA) {
-    const u = umbraAt(t, g, sunRadiusKm);
-    if (u === null) continue;
-    if (older !== null && olderU <= 0 && u.umbraKm > 0) { crossings++; if (!bracket) bracket = [older, t]; }
-    older = t; olderU = u.umbraKm;
-  }
-  if (!bracket) return { ageMa: null, crossings, note: `no crossing between the cited history's end and +${-SCAN_FUTURE_MA} Myr` };
-  let [a, b] = bracket;   // umbra(a) ≤ 0 (older), umbra(b) > 0 (younger)
-  while (a - b > GRAIN_MA) { const m = (a + b) / 2; const u = umbraAt(m, g, sunRadiusKm); if (u.umbraKm <= 0) a = m; else b = m; }
-  const ageMa = (a + b) / 2;
-  const at = umbraAt(ageMa, g, sunRadiusKm);
-  return { ageMa, myrAhead: -ageMa, moonDistanceKm: at.moonDistanceKm, sunDistanceKm: at.sunDistanceKm, crossings,
-    extrapolated: ageMa < 0, insideNavigableRange: ageMa >= NAV_FUTURE_MA && ageMa <= NAV_OLD_MA };
+  const r = H.solveHorizon(g, { oldestMa: NAV_OLD_MA, futureMa: SCAN_FUTURE_MA, scanStepMa: SCAN_STEP_MA, grainMa: GRAIN_MA, sunRadiusKm });
+  if (r.ageMa === null) return { ageMa: null, crossings: r.crossings, note: `no crossing between the cited history's end and +${-SCAN_FUTURE_MA} Myr` };
+  return { ageMa: r.ageMa, myrAhead: -r.ageMa, moonDistanceKm: r.moonDistanceKm, sunDistanceKm: r.sunDistanceKm, crossings: r.crossings,
+    extrapolated: r.ageMa < 0, insideNavigableRange: r.ageMa >= NAV_FUTURE_MA && r.ageMa <= NAV_OLD_MA };
 }
 
 const horizons = Object.fromEntries(Object.values(GEOMETRIES).map((g) => [g.key, { label: g.label, moonFactor: g.moonFactor, sunFactor: g.sunFactor, ...solve(g) }]));
