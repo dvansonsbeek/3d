@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "description": "Mitchell & Kirscher 2023's Precambrian length-of-day compilation — their Extended Data Table 1, the 22 constraints with method and uncertainty as printed, transcribed with citation (holisticuniverse plan 81). The referee of the mid-Proterozoic stall claim: 'the day length stalled at about 19 h for about 1 billion years during the mid-Proterozoic', change points at ~2.0 and ~1.2 Ga by their change-point regression, the resonance value 'between 18 and 20 h'. Facts reproduced with citation (a CC-BY 4.0 source); the model's readings are NOT stored here — they are the record data/lod-stall-shapes.json of tools/verify/lod-stall-shapes.js. methodClass: 'cyclostratigraphy' (modern), 'cyclostratigraphy-nonmodern' (the authors' own conversion of Grotzinger 1986's parasequence bundling, marked * in their table), 'stromatolite', 'tidal-rhythmite'. sigmaHr null = no uncertainty published (the authors' resampling assigned 1 h).",
+    "citation": "Mitchell, R. N. & Kirscher, U. (2023), 'Mid-Proterozoic day length stalled by tidal resonance', Nature Geoscience 16, 567–569, doi:10.1038/s41561-023-01202-6 (CC-BY 4.0) — Extended Data Table 1 'Precambrian LOD constraints'; the base compilation Bao et al. 2022 (their ref. 21), the LOD conversion 'the mean value of the largest and smallest values as the LOD and the difference between the average and the largest value as the uncertainty'",
+    "referee": { "stallHours": 19, "resonanceBandHours": [18, 20], "changePointsMa": [2000, 1200], "defaultSigmaHrWhereNone": 1, "method": "MATLAB findchangepts piecewise regression, 1,000 Gaussian resamplings with a 1-h error where none is published; 'our results still need to be treated with caution and more data are urgently needed'" },
+    "leftOut": "the authors exclude the ~2,450 Ma Weeli Wolli rhythmites ('17.1 ± 1.1 and 18.8 ± 0.6 h … one of which must be incorrect') and the ~3.2 Ga Moodies Group rhythmites; the rebuttal (Laskar, Farhat, Lantink, Auclair-Desrotour, Boué & Sinnesael 2023, arXiv:2309.11479): the flat reading 'depend[s] mainly on Pannella's stromatolite-based length-of-day estimates at 1.88 and 2.0 Ga' and 'when only the most robust cyclostratigraphic estimates of the LOD are retained, the LOD locking hypothesis is not supported'"
+  },
+  "rows": [
+    { "ageMa": 2650, "unit": "Cheshire Formation, Zimbabwe", "lodHr": 17.3, "sigmaHr": 0.5, "methodClass": "cyclostratigraphy", "reference": "Hofmann et al. 2004 (their ref. 32)" },
+    { "ageMa": 2465, "unit": "Dales Gorge Member, Pilbara", "lodHr": 17.2, "sigmaHr": 0.1, "methodClass": "cyclostratigraphy", "reference": "Zhou et al. 2022; Rodrigues et al. 2019 (their refs 19, 25)" },
+    { "ageMa": 2460, "unit": "Joffre Member, Pilbara", "lodHr": 16.9, "sigmaHr": 0.2, "methodClass": "cyclostratigraphy", "reference": "Lantink et al. 2022 (their ref. 22)" },
+    { "ageMa": 2000, "unit": "Great Slave Supergroup, Slave", "lodHr": 19.8, "sigmaHr": null, "methodClass": "stromatolite", "reference": "Pannella 1972, IGC (their ref. 33)" },
+    { "ageMa": 1890, "unit": "Rocknest Formation, Slave", "lodHr": 17.9, "sigmaHr": null, "methodClass": "cyclostratigraphy-nonmodern", "reference": "Grotzinger 1986 (their ref. 27), the authors' own conversion: 'we convert to LOD for both the shortest and the longest precessional components (LOD = 17.30 and 18.41 h, respectively) and take the average of this range'" },
+    { "ageMa": 1880, "unit": "Gunflint Formation, Superior", "lodHr": 19.5, "sigmaHr": 0.1, "methodClass": "stromatolite", "reference": "Pannella 1972, Astrophys. Space Sci. (their ref. 34)" },
+    { "ageMa": 1880, "unit": "Biwabik Iron Formation, Superior", "lodHr": 19.8, "sigmaHr": null, "methodClass": "stromatolite", "reference": "Pannella 1972 (their ref. 33)" },
+    { "ageMa": 1560, "unit": "Gaoyuzhuang Formation, North China", "lodHr": 19.2, "sigmaHr": 0.7, "methodClass": "cyclostratigraphy", "reference": "Liu et al. 2022 (their ref. 35)" },
+    { "ageMa": 1450, "unit": "Hongshuizhuang Formation, North China", "lodHr": 19.7, "sigmaHr": 0.2, "methodClass": "cyclostratigraphy", "reference": "Cheng et al. 2020 (their ref. 26)" },
+    { "ageMa": 1400, "unit": "Xiamaling Formation, North China", "lodHr": 18.7, "sigmaHr": 0.25, "methodClass": "cyclostratigraphy", "reference": "Zhang et al. 2015 (their ref. 36)" },
+    { "ageMa": 1400, "unit": "Velkerri Formation, North Australia", "lodHr": 18.8, "sigmaHr": null, "methodClass": "cyclostratigraphy", "reference": "Mitchell et al. 2021 (their ref. 37)" },
+    { "ageMa": 1100, "unit": "Nanfen Formation, North China", "lodHr": 18.9, "sigmaHr": 0.4, "methodClass": "cyclostratigraphy", "reference": "Bao et al. 2022 (their ref. 21)" },
+    { "ageMa": 900, "unit": "Big Cottonwood Formation, Laurentia", "lodHr": 20.8, "sigmaHr": null, "methodClass": "tidal-rhythmite", "reference": "Sonett, Zakharian & Kvale 1996 (their ref. 11)" },
+    { "ageMa": 900, "unit": "Big Cottonwood Formation, Laurentia", "lodHr": 18.9, "sigmaHr": 0.5, "methodClass": "tidal-rhythmite", "reference": "Sonett & Chan 1998 (their ref. 10)" },
+    { "ageMa": 830, "unit": "Bitter Springs Formation, Australia", "lodHr": 20.1, "sigmaHr": null, "methodClass": "stromatolite", "reference": "Vanyo & Awramik 1985 (their ref. 38)" },
+    { "ageMa": 655, "unit": "Datangpo Formation, South China", "lodHr": 21.8, "sigmaHr": 0.5, "methodClass": "cyclostratigraphy", "reference": "Bao et al. 2018 (their ref. 39)" },
+    { "ageMa": 655, "unit": "Datangpo Formation, South China", "lodHr": 20.4, "sigmaHr": 0.3, "methodClass": "cyclostratigraphy", "reference": "Zhou et al. 2022 (their ref. 19)" },
+    { "ageMa": 640, "unit": "Elatina Formation, Australia", "lodHr": 21.9, "sigmaHr": 0.4, "methodClass": "tidal-rhythmite", "reference": "Williams 2000 (their ref. 9)" },
+    { "ageMa": 640, "unit": "Fiq Formation, Oman", "lodHr": 21.5, "sigmaHr": 1.0, "methodClass": "cyclostratigraphy", "reference": "Gong 2021 (their ref. 40)" },
+    { "ageMa": 570, "unit": "Doushantuo Formation, South China", "lodHr": 21.8, "sigmaHr": 0.4, "methodClass": "cyclostratigraphy", "reference": "Li et al. 2022 (their ref. 41)" },
+    { "ageMa": 560, "unit": "Doushantuo Formation, South China", "lodHr": 22.1, "sigmaHr": 0.1, "methodClass": "cyclostratigraphy", "reference": "Gong, Kodama & Li 2019 (their ref. 42)" },
+    { "ageMa": 550, "unit": "Doushantuo Formation, South China", "lodHr": 21.7, "sigmaHr": 1.1, "methodClass": "cyclostratigraphy", "reference": "Gong, Kodama & Li 2017 (their ref. 43)" }
+  ]
+}

@@ -1819,6 +1819,43 @@ export const VALUES = {
         }
         return o;
       })(),
+      // The mid-Proterozoic day-length stall as a shape test (data/lod-stall-shapes.json, tools/verify/lod-stall-shapes.js; plan 81):
+      // on Mitchell & Kirscher 2023's own compilation over their change-point interval, the model's day of date against the best
+      // flat line in three pre-registered tiers — Δχ² and a verdict per tier, whether the tier's rows can tell the shapes apart at
+      // all, the level offset, the dominant row; the chain's L_EM at the interval's ends. The headline is tier (a).
+      ...(() => {
+        const ls = () => rd('data/lod-stall-shapes.json');
+        const signed1 = (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(1);
+        const signed2 = (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(2);
+        const o = /** @type {Record<string, any>} */ ({
+          lodStallIntervalOldMa: { get: () => ls().rule.intervalMa[0], render: (v) => thousands(v), unit: 'Ma', note: 'the referee\'s older change point — the interval\'s start' },
+          lodStallIntervalYoungMa: { get: () => ls().rule.intervalMa[1], render: (v) => thousands(v), unit: 'Ma', note: 'the referee\'s younger change point — the interval\'s end' },
+          lodStallRowsInInterval: { get: () => ls().rows.length, render: (v) => String(v), note: 'the compilation\'s rows inside the interval' },
+          lodStallModelRiseHr: { get: () => { const r = ls().rows; const ages = r.map((x) => x.ageMa); const at = (a) => r.find((x) => x.ageMa === a).modelHr; return at(Math.min(...ages)) - at(Math.max(...ages)); }, render: (v) => Number(v).toFixed(2), unit: 'h', note: 'the model\'s day rises by this much across the interval\'s rows (the youngest row\'s age minus the oldest\'s) — the shape the flat line is tested against' },
+          lodStallLEmAtOldChangePointPct: { get: () => ls().angularMomentum.atOldChangePointRel * 100, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Number(v)).toFixed(4), unit: '%', note: 'the chain\'s Earth–Moon angular momentum at the older change point relative to J2000 — the conservation the cyclostratigraphic conversion assumes (the referee: a lock would add ≪10 %)' },
+        });
+        for (const [k, name] of [['a', 'TierA'], ['b', 'TierB'], ['c', 'TierC']]) {
+          const t = () => /** @type {any} */ (ls().tiers[k]);
+          o[`lodStall${name}Rows`] = { get: () => t().n, render: (v) => String(v), note: `tier (${k}) — ${ls().tiers[k].label}: its row count` };
+          o[`lodStall${name}FlatHr`] = { get: () => t().flatHr, render: (v) => Number(v).toFixed(2), unit: 'h', note: `tier (${k}): the flat line's fitted level (its one parameter)` };
+          o[`lodStall${name}Chi2Model`] = { get: () => t().chi2Model, render: (v) => Number(v).toFixed(1), note: `tier (${k}): χ² of the model's day of date (no free parameter)` };
+          o[`lodStall${name}Chi2Flat`] = { get: () => t().chi2Flat, render: (v) => Number(v).toFixed(1), note: `tier (${k}): χ² of the flat line` };
+          o[`lodStall${name}DeltaChi2`] = { get: () => t().deltaChi2, render: signed1, note: `tier (${k}): Δχ² = χ²_flat − χ²_model; the verdict at ±2` };
+          o[`lodStall${name}Verdict`] = { get: () => t().verdict, render: (v) => String(v), note: `tier (${k}): PREFERS THE MODEL / PREFERS THE FLAT / DOES NOT DISCRIMINATE` };
+          o[`lodStall${name}DeltaChi2IfOnModel`] = { get: () => t().deltaChi2IfDataOnModel, render: signed1, note: `tier (${k}): the Δχ² the tier would read if its rows lay exactly on the model — its power to tell the two shapes apart; below 2 the tier cannot, and a verdict against the model is a level offset` };
+          o[`lodStall${name}CanDiscriminate`] = { get: () => (t().canDiscriminateShapes ? 'can' : 'cannot'), render: (v) => String(v), note: `tier (${k}): whether its rows can tell a flat line from the model's rise at all` };
+          o[`lodStall${name}LevelOffsetHr`] = { get: () => t().modelLevelOffsetHr, render: signed2, unit: 'h', note: `tier (${k}): the rows' weighted level minus the model's over the same rows — the offset a verdict against the model is made of when the shapes cannot be told apart` };
+          o[`lodStall${name}DominantRowUnit`] = { get: () => t().dominantRow.unit, render: (v) => String(v), note: `tier (${k}): the row carrying the largest share of the model's χ²` };
+          o[`lodStall${name}DominantRowSharePct`] = { get: () => t().dominantRow.shareOfModelChi2 * 100, render: (v) => String(Math.round(v)), unit: '%', note: `tier (${k}): that row's share of the model's χ²` };
+        }
+        for (const row of ls().rows) {
+          const K = 'lodStallRow' + row.unit.split(/[^A-Za-z0-9]+/).filter(Boolean).slice(0, 2).map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('') + row.ageMa;
+          const r = () => /** @type {any} */ (ls().rows.find((x) => x.unit === row.unit && x.ageMa === row.ageMa));
+          o[K + 'ResidualSigma'] = { get: () => r().residualSigma, render: signed1, unit: 'σ', note: `${row.unit}, ${row.ageMa} Ma (${row.methodClass}${row.sigmaPublished ? '' : ', σ the 1-h default'}): the row's day minus the model's in its σ` };
+          o[K + 'ModelHr'] = { get: () => r().modelHr, render: (v) => Number(v).toFixed(2), unit: 'h', note: `${row.unit}, ${row.ageMa} Ma: the model's day at this age` };
+        }
+        return o;
+      })(),
       // The 405-kyr mass exponent from its ORDER STRUCTURE (data/w6-mass-order-scan.json, tools/verify/w6-mass-order-scan.js,
       // plan 45): every planetary mass × ε at fixed GM☉ (ε 0.5 … 1.25, one 4 Myr/ε window per cell), both systems, the engine's
       // NAFF; the quadratic fit f(ε) = a₀ + a₁ε + a₂ε² of every line separates its M⁴ / M¹ / M⁰ parts and PREDICTS the solar-mass
