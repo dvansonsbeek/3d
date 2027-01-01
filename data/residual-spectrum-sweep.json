@@ -6633,7 +6633,6 @@
  },
  "inputs": {
   "generator": "node tools/explore/residual-spectra/write-sweep.mjs --write",
-  "runtime_sec": 2970,
   "files": {
    "data/deltaT-4flag-fit.json": "sha256-content:a5564c414aae6ef9b5fe34a230f8f869846ce578328605151bc29417b37e51f8",
    "data/jpl-sun-ecliptic-longitude-tt.json": "sha256-content:6a15c035b648845039c46c6ded86747c55e85573fe6eac05e57d6c25a003f28c",
@@ -6641,7 +6640,7 @@
    "data/lr04-stack.txt": "sha256:7d1a6ca7ffc033e45e20fb76a7f39c8d99df87baa1094260f9dbdc09f0bb8945",
    "data/lunar-cumulative-checkpoints.json": "sha256-content:c27ef8219cb82e91734ebefa68339a2cadb3782208922525a3b04a6b7de1d633",
    "data/nbody-secular-series.json": "sha256-content:553c2c1230b394a4ec1da8c8c349971e5e3da04096d4ea2c7e2d72056be28833",
-   "data/paleo-validation-anchors.json": "sha256-content:19d9b1578a38f764f40063f49e82b382ce6cc992b7c6226fa14917bac6287f32",
+   "data/paleo-validation-anchors.json": "sha256-content:c6ae90dabd46e9434f00126fe2896813c400e40ff3080d656a5f9ccab7c90da6",
    "data/rspa20160404supp2/Table-S01.txt": "sha256:9dbb9523275f9ecd3ffd644a5ec9f276d0ae9209294eb00d54968b47dac3e028",
    "data/rspa20160404supp2/Table-S02.txt": "sha256:5ec120b85aa2670d7c21912e6a2ad9b0b0869ff1ec09dc6bac205e34a65e109f",
    "data/rspa20160404supp2/Table-S03.txt": "sha256:f4b9f90e2aba98e825792282432e3eb56387a3e7ab8bd8ad6c97a57ab56daee1",
