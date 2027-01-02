@@ -97,7 +97,7 @@
   "generator": "node tools/explore/mesoproterozoic-gap-km.mjs --write",
   "files": {
    "data/astrogeo22-earth-moon.json": "sha256-content:f652c82d281053f63909c1fc945cb4f0deb45e8ce77341c149670ce804c8311e",
-   "data/paleo-validation-anchors.json": "sha256-content:c6ae90dabd46e9434f00126fe2896813c400e40ff3080d656a5f9ccab7c90da6",
+   "data/paleo-validation-anchors.json": "sha256-content:dede463ad7af91f5b11e1d1a154de01c1fa541770f1254fe5d233d637f988c53",
    "packages/physics/src/constants/generated.js": "sha256-tokens:3162a2ceaace37f2b56ea8df9599e3db30ee2d0b90207cd22ef36157aaf3361a",
    "packages/physics/src/deltat/deep-time-chain.js": "sha256-tokens:37d5386a9f33299bb24b2a22f5833d009102abc0a632e9f36d66727a3b2e1987",
    "packages/physics/src/earth/day-length-law.cjs": "sha256-tokens:a92a12363d1c9f2694be7bfc8a7e9c5d3db6d75b14d053208b358a600d29085c",

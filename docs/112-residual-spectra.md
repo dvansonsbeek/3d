@@ -85,8 +85,8 @@ the series at its own cadence; the floor the AR(1) p < 0.01 level of normalised 
 | 2-J | as 2b, the shipped Jose pair subtracted | 274 | -720.0 … 2,010 yr | 112 s | 0.989 | 0.933 | 0 | 1,149 yr | 100 | 0.48 | yes | a span-scale family (2.38 cycles) |
 | 2-J′ | the stack RE-FITTED on the spline with all four cycles (the check) | 274 | -720.0 … 2,010 yr | 41.2 s | 0.916 | 0.594 | 0 | 642.4 yr | 30.8 | 0.49 | no | a span-scale family (4.25 cycles) |
 | 2-J′ | the stack RE-FITTED with Bond + Hallstatt only (free of the Jose fit) | 274 | -720.0 … 2,010 yr | 76.9 s | 0.974 | 0.861 | 0 | 992.7 yr | 90.1 | 0.84 | yes | a span-scale family (2.75 cycles) |
-| 3 | the 45 paleo anchors − the chain (relative) | 45 | -3,200 … 0.000 Myr | 0.00712 relative | 0.162 | 0.916 | 0 | 117.4 Myr | 0.00783 | 0.23 | yes | (unnamed — see the probes) |
-| 3 | the anchors inside 600 Ma | 25 | -600.0 … 0.000 Myr | 0.00660 relative | 0.000 | 0.793 | 0 | 85.71 Myr | 0.00935 | 0.47 | no | (unnamed — see the probes) |
+| 3 | the 45 paleo anchors − the chain (relative) | 51 | -3,200 … 0.000 Myr | 0.00714 relative | 0.255 | 0.935 | 0 | 87.67 Myr | 0.00957 | 0.33 | yes | (unnamed — see the probes) |
+| 3 | the anchors inside 600 Ma | 29 | -600.0 … 0.000 Myr | 0.00660 relative | 0.003 | 0.888 | 0 | 85.71 Myr | 0.00931 | 0.42 | no | (unnamed — see the probes) |
 | 4 | LR04 − the climate formula, post-MPT window | 801 | -1,000 … 0.000 kyr | 0.205 ‰ | 0.875 | 0.245 | 0 | 72.73 kyr | 0.137 | 0.93 | yes | obliquity p+s6 (53.6) − climate-internal harmonic (g₂−g₅)/2 (202.8) |
 | 4 | LR04 − the formula, iNHG–MPT window | 731 | -2,700 … -1,000 kyr | 0.166 ‰ | 0.738 | 0.130 | 0 | 73.12 kyr | 0.0812 | 0.92 | yes | obliquity p+ζ7 (41.6) − eccentricity z6−g5 (96.8) |
 | 4 | LR04 − the formula, pre-iNHG window | 585 | -5,320 … -2,700 kyr | 0.113 ‰ | 0.628 | 0.118 | 1 | 2,096 kyr | 0.0609 | 1.29 | yes | a span-scale family (1.25 cycles) |

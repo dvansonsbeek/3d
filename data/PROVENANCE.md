@@ -203,6 +203,18 @@ declares this file as an input.
 |---|---|---|
 | the sources named in each row (Lantink et al. 2024, SAJG 127, 325, and the sections the literature pass of plan 80 B confirmed) | the two horizons' ages and 2σ, the cycle count and its ambiguity | scientific facts reproduced with citation; no third-party table is copied |
 
+### Zhou et al. 2024's Table S3 — `public/input/zhou2024-table-s3.json` (plan 85)
+
+Transcribed from the Supplementary Materials of Zhou, Wu, Hinnov, Fang, Zhang, Yang & Shi 2024 (Science
+Advances 10, eadn7674, doi:10.1126/sciadv.adn7674, CC BY-NC 4.0; figshare doi:10.6084/m9.figshare.24910674):
+Table S3's 26 rows — the compiled cyclostratigraphic sections with their precession constant, Earth–Moon
+distance, day length and obliquity through the AstroGeo calculator, each row's method letter (A measured, B/C/D
+back-converted or thin), the cell the source published (the table's bold) and the source — as facts with the
+citation; the PDF stays out of the repository. The model's readings are NOT stored here — they are the record
+`data/precambrian-k-record.json` of `tools/verify/precambrian-k-record.js` (generator class), which declares this
+file; the method-A rows not already held enter `data/paleo-validation-anchors.json` as leg-1 tests (source
+`zhou2024tableS3`).
+
 ### The Hongshuizhuang core's raw proxies — the owner's copy, out of the repository (plan 84)
 
 Cheng, D. et al. (2020), data for "An astronomically calibrated stratigraphy of the Mesoproterozoic Hongshuizhuang

@@ -299,7 +299,7 @@ const thousands = (n, dp = 0) => {
  *  between two modes. The engine's own labels mix forms (p+g4, p+ζ14, g4−g5, g₂−g₅); the paper's macro generator sets
  *  the result as math. @param {string} label */
 const modeLabel = (label) => String(label).replace(/zeta/g, 'ζ').replace(/-/g, '−')
-  .replace(/([gszζp])(\d+)/g, (m, l, d) => l + [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join(''));
+  .replace(/([gszζp])(\d+)/g, (_m, l, d) => l + [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join(''));
 
 /** The website's scientific-notation convention: mantissa × 10 with unicode
  *  superscript exponent (e.g. -3.93 × 10⁻⁷). Replicates its fmtSci exactly. */
@@ -1944,6 +1944,55 @@ export const VALUES = {
           o[`mesoGap${name}FractionOfIntervalRecessionPct`] = { get: () => r().atMeasured.fractionOfIntervalRecession * 100, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v)), unit: '%', note: `${label}: the gap as a fraction of the cited history's 1.5–1.3 Ga recession` };
           o[`mesoGap${name}DayThenHours`] = { get: () => r().atMeasured.lodPrimeHours, render: (v) => Number(v).toFixed(2), unit: 'h', note: `${label}: the day the law would read at that closer distance (angular momentum conserved)` };
         }
+        return o;
+      })(),
+      // The record on the precession-constant axis (plan 85 item 1; data/precambrian-k-record.json, tools/verify/precambrian-k-record.js):
+      // every section of Zhou et al. 2024's Table S3 against the model's composed precession constant of date, by method — A the
+      // measured constants (leg-1 tests, gated in the anchors), B/C/D back-converted or thin (documented bands, no gate).
+      ...(() => {
+        const kr = () => rd('data/precambrian-k-record.json');
+        const m = (/** @type {string} */ x) => () => kr().byMethod[x];
+        const o = /** @type {Record<string, any>} */ ({
+          kRecordRows: { get: () => kr().rows.length, render: (v) => String(v), note: 'the rows of Zhou et al. 2024\'s Table S3 — every cyclostratigraphic section they compiled, 41 Ma to 2.47 Ga' },
+          paleoAnchorRows: { get: () => rd('data/paleo-validation-anchors.json').anchors.length, render: (v) => String(v), note: 'the rows of data/paleo-validation-anchors.json — every published rock datum the chain is gated against (the count the surfaces typed as "45" until plan 85 added the six measured precession constants)' },
+          kRecordPrecambrianARows: { get: () => kr().precambrianA.rows, render: (v) => String(v), note: 'the Precambrian rows with a MEASURED precession constant (method A, robust TimeOptMCMC)' },
+          kRecordPrecambrianAInsideCut: { get: () => kr().precambrianA.insideCut, render: (v) => String(v), note: 'of those, how many the model\'s constant of date meets inside the pre-registered 3σ cut of leg 1' },
+          kRecordCutSigma: { get: () => kr().rule.cutSigma, render: (v) => String(v), unit: 'σ', note: 'leg 1\'s pre-registered cut, in the section\'s published 1σ' },
+        });
+        for (const [x, name] of [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']]) {
+          o[`kRecordMethod${name}Rows`] = { get: () => m(x)().rows, render: (v) => String(v), note: `method ${x} — ${kr().methods[x].split(' — ')[0]}: its rows` };
+          o[`kRecordMethod${name}InsideCut`] = { get: () => m(x)().insideCut, render: (v) => String(v), note: `method ${x}: rows the model meets inside 3σ of the row's own 1σ` };
+          o[`kRecordMethod${name}OutsideCut`] = { get: () => m(x)().outsideCut, render: (v) => String(v), note: `method ${x}: rows outside 3σ` };
+          o[`kRecordMethod${name}LargestSigma`] = { get: () => m(x)().largestAbsSigma, render: (v) => (v === null ? '—' : Number(v).toFixed(1)), unit: 'σ', note: `method ${x}: the largest |deviation| in the row's σ` };
+          o[`kRecordMethod${name}LargestSigmaRow`] = { get: () => m(x)().largestAbsSigmaRow ?? 'none', render: (v) => String(v), note: `method ${x}: the row carrying that largest deviation` };
+        }
+        return o;
+      })(),
+      // The dissipation episode as a stated counterfactual history (plan 85 item 2; data/counterfactual-moon-history.json,
+      // tools/explore/counterfactual-moon-history.mjs): the cited table reshaped by one two-parameter rule in two monotone variants
+      // — the deficit HELD at every older age (step) or RECOVERED at the cited rate (recover) — solved so the chain meets Zhou 2024's
+      // three measured constants; every anchor in the window and the 2.46-Ga rows read under each. An alternative INPUT for the
+      // record; nothing shipped moves. The keys read what the alternative does to the MEASURED rows leg 1 gates.
+      ...(() => {
+        const cf = () => rd('data/counterfactual-moon-history.json');
+        const v = (/** @type {string} */ x) => () => cf().variants[x];
+        const win = (/** @type {string} */ x, /** @type {string} */ id) => () => v(x)().window.find((w) => w.id === id);
+        const tgt = (/** @type {string} */ x, /** @type {string} */ id) => () => v(x)().targets.find((t) => t.id === id);
+        const signed2 = (d) => (d >= 0 ? '+' : '−') + Math.abs(Number(d)).toFixed(2);
+        const o = /** @type {Record<string, any>} */ ({
+          counterfactualChi2Cited: { get: () => cf().chi2Cited, render: (v) => Number(v).toFixed(1), note: 'χ² of the cited history against Zhou 2024\'s three measured precession constants (the gap the alternative is shaped to close)' },
+          counterfactualCitedRecessionOverIntervalKm: { get: () => cf().recessionCitedOverIntervalKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: 'the cited history\'s recession over 1.6–1.2 Ga' },
+        });
+        for (const [x, name] of [['step', 'Step'], ['recover', 'Recover']]) {
+          o[`counterfactual${name}DeficitKm`] = { get: () => v(x)().dKm, render: (v) => thousands(Math.round(v)), unit: 'km', note: `variant ${x}: how much closer the Moon sits at the episode's centre than the cited history reads (the solved D; the grain 50 km)` };
+          o[`counterfactual${name}CentreMa`] = { get: () => v(x)().centreMa, render: (v) => thousands(Math.round(v)), unit: 'Ma', note: `variant ${x}: the episode's centre (the solved c; the grain 5 Myr)` };
+          o[`counterfactual${name}Chi2`] = { get: () => v(x)().chi2, render: (v) => Number(v).toFixed(2), note: `variant ${x}: χ² over the three measured rows after the solve (two parameters on three rows)` };
+          o[`counterfactual${name}MeasuredOutsideCut`] = { get: () => v(x)().window.filter((w) => w.quantity === 'precArcsecPerYr' && !w.id.startsWith('zhou-') && w.alternativeInsideExpectation === false).length, render: (v) => String(v), note: `variant ${x}: the MEASURED precession rows outside the window's three — Xiamaling 1400, Dales Gorge 2465, Joffre 2460 — that the alternative history pushes outside their own leg-1 cut` };
+          o[`counterfactual${name}XiamalingDeltaPct`] = { get: () => win(x, 'xiamaling-prec-1400')().alternativeDeviationPct, render: signed2, unit: '%', note: `variant ${x}: the chain's constant at 1400 Ma against Meyers & Malinverno 2018's measured 85.79 ″/yr under the alternative (the cited history reads +0.21 %; the row's cut is 3.2 %)` };
+          o[`counterfactual${name}DalesGorgeDeltaPct`] = { get: () => win(x, 'zhou2024s3-dalesgorge-prec-2465')().alternativeDeviationPct, render: signed2, unit: '%', note: `variant ${x}: the chain's constant at 2465 Ma against Dales Gorge's measured 105.26 ″/yr under the alternative (the cited history +2.93 %; the cut 3.85 %)` };
+          o[`counterfactual${name}YemaheSigma`] = { get: () => tgt(x, 'zhou-yemahe-prec-1215')().sigmaAlt, render: signed2, unit: 'σ', note: `variant ${x}: the Yemahe row's residual under the alternative (cited −1.16σ)` };
+        }
+        o.counterfactualRecoverRejoinMa = { get: () => v('recover')().rejoinAgeMa, render: (v) => thousands(Math.round(v)), unit: 'Ma', note: 'variant recover: the age at which the alternative history meets the cited curve again, recovering the deficit at the cited recession\'s own rate' };
         return o;
       })(),
       // The Cryogenian obliquity (plan 82, folded in): the cited mean obliquity of date and the model's own beat band over the
