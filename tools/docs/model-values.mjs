@@ -294,6 +294,12 @@ const thousands = (n, dp = 0) => {
   const [i, f] = Number(n).toFixed(dp).split('.');
   return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : '');
 };
+/** A secular-mode label in the PROSE's form — the one rendering every label key uses (the hu review of 2027-01-02 found
+ *  "p+zeta4" on one page beside "p+ζ₄" on another): ζ the Greek letter, every index a subscript digit, the Unicode minus
+ *  between two modes. The engine's own labels mix forms (p+g4, p+ζ14, g4−g5, g₂−g₅); the paper's macro generator sets
+ *  the result as math. @param {string} label */
+const modeLabel = (label) => String(label).replace(/zeta/g, 'ζ').replace(/-/g, '−')
+  .replace(/([gszζp])(\d+)/g, (m, l, d) => l + [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join(''));
 
 /** The website's scientific-notation convention: mantissa × 10 with unicode
  *  superscript exponent (e.g. -3.93 × 10⁻⁷). Replicates its fmtSci exactly. */
@@ -1910,7 +1916,7 @@ export const VALUES = {
           coreReadStrongestLineKyrAtRefereeRate: { get: () => strongest().kyrAtRefereeRate, render: (v) => Number(v).toFixed(1), unit: 'kyr', note: 'the strongest shared line in kyr at the referee\'s own rate' },
           // a mode label is written as the prose writes it — the index a SUBSCRIPT digit (p+s₃, p+ζ₄), never a baseline digit: the paper's
           // macro generator sets such a label as math (the hu review of 2027-01-02 found "p+s3" upright beside 14 places of $p+s_3$)
-          coreReadStrongestLineModelLines: { get: () => strongest().modelLines.map((l) => l.replace(/(\d+)$/, (d) => [...d].map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join(''))).join(', ') || 'none', render: (v) => String(v), note: 'the model lines the strongest shared line falls on within the bandwidth (the main obliquity line p+s₃ among them); the indices as subscripts, the prose\'s form' },
+          coreReadStrongestLineModelLines: { get: () => strongest().modelLines.map(modeLabel).join(', ') || 'none', render: (v) => String(v), note: 'the model lines the strongest shared line falls on within the bandwidth (the main obliquity line p+s₃ among them); the indices as subscripts, the prose\'s form' },
           coreReadStrongestLineChengBands: { get: () => strongest().chengBands.join(', ') || 'none', render: (v) => String(v), note: 'the Cheng bands the strongest shared line falls in — none: his reading has no line at this period' },
           coreReadStrongestPairRatio: { get: () => cs().verdict.amended.strongestPair.ratio, render: (v) => Number(v).toFixed(3), note: 'the strongest shared pair\'s frequency ratio (rate-free)' },
           coreReadStrongestPairResolutionPct: { get: () => cs().verdict.amended.strongestPair.resolutionFrac * 100, render: (v) => Number(v).toFixed(1), unit: '%', note: 'that ratio\'s resolution — the two lines\' bandwidth fractions summed' },
@@ -1931,8 +1937,10 @@ export const VALUES = {
         for (const [id, name, label] of [['zhou-chuanlinggou-prec-1634', 'Chuanlinggou1634', 'Chuanlinggou, 1634 Ma'], ['zhou-wumishan-prec-1480', 'Wumishan1480', 'Wumishan, 1480 Ma'], ['zhou-yemahe-prec-1215', 'Yemahe1215', 'Yemahe, 1215 Ma']]) {
           const r = row(id);
           o[`mesoGap${name}DeltaKm`] = { get: () => r().atMeasured.deltaKm, render: signedKm, unit: 'km', note: `${label}: the Moon's distance at which the chain's composed precession constant meets Zhou 2024's measured one, minus the cited history's distance there — negative: the Moon would have to have been this much CLOSER` };
-          o[`mesoGap${name}DeltaPlusSigmaKm`] = { get: () => r().atPlusSigma.deltaKm, render: signedKm, unit: 'km', note: `${label}: the same at the measurement's +1σ (the smaller gap)` };
-          o[`mesoGap${name}DeltaMinusSigmaKm`] = { get: () => r().atMinusSigma.deltaKm, render: signedKm, unit: 'km', note: `${label}: the same at the measurement's −1σ (the larger gap)` };
+          // the sign: a HIGHER measured constant needs the Moon closer still, so the +1σ end is the LARGER gap (more negative)
+          // and the −1σ end the smaller — the hu review of 2027-01-02 found the two parentheticals swapped here
+          o[`mesoGap${name}DeltaPlusSigmaKm`] = { get: () => r().atPlusSigma.deltaKm, render: signedKm, unit: 'km', note: `${label}: the same at the measurement's +1σ — a higher constant needs the Moon closer still, the larger gap` };
+          o[`mesoGap${name}DeltaMinusSigmaKm`] = { get: () => r().atMinusSigma.deltaKm, render: signedKm, unit: 'km', note: `${label}: the same at the measurement's −1σ — the smaller gap` };
           o[`mesoGap${name}FractionOfIntervalRecessionPct`] = { get: () => r().atMeasured.fractionOfIntervalRecession * 100, render: (v) => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v)), unit: '%', note: `${label}: the gap as a fraction of the cited history's 1.5–1.3 Ga recession` };
           o[`mesoGap${name}DayThenHours`] = { get: () => r().atMeasured.lodPrimeHours, render: (v) => Number(v).toFixed(2), unit: 'h', note: `${label}: the day the law would read at that closer distance (angular momentum conserved)` };
         }
@@ -2197,11 +2205,13 @@ export const VALUES = {
           /** @type {Record<string, any>} */ const o = {};
           const lines = () => rd('data/l1-physical-lines.json').lines;
           const postMpt = () => rd('public/input/climate-formula-coefficients.json').regimes['lr04-post-mpt'];
-          const ascii = (/** @type {string} */ s) => s.replace(/ζ/g, 'zeta').replace(/−/g, '-').replace(/[₀-₉]/g, (d) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(d)));
           const n = lines().length;
           for (let i = 0; i < n; i++) {
             const idx = String(i + 1).padStart(2, '0');
-            o[`lOneLine${idx}Label`] = { get: () => ascii(lines()[i].label), render: (v) => String(v), note: `L1 line ${i + 1}: its beat label (${lines()[i].family})` };
+            // the label in the prose's form (modeLabel: ζ as the Greek letter, the index a subscript, the Unicode minus) — the former
+            // ASCII spelling ("p+zeta4", a baseline digit) left the climate-formula page disagreeing with the supporting-evidence page
+            // on the same mode (the hu review of 2027-01-02); the paper's macro generator sets such a label as math
+            o[`lOneLine${idx}Label`] = { get: () => modeLabel(lines()[i].label), render: (v) => String(v), note: `L1 line ${i + 1}: its beat label (${lines()[i].family})` };
             o[`lOneLine${idx}PeriodKyr`] = { get: () => lines()[i].periodKyr, render: (v) => Number(v).toFixed(2), unit: 'kyr', note: `L1 line ${i + 1} (${lines()[i].label}): the period on the engine's own modes and clock` };
             o[`lOneLine${idx}RelAmp`] = { get: () => lines()[i].relAmp ?? '—', render: (v) => (typeof v === 'string' ? v : Number(v).toFixed(3)), note: `L1 line ${i + 1} (${lines()[i].label}): relative mode amplitude within its family (the selection admits ≥ 0.1); the 405-kyr family carries none` };
             o[`lOneLine${idx}PostMptAmplitudePermil`] = {
