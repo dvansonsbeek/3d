@@ -1954,6 +1954,11 @@ export const VALUES = {
         const m = (/** @type {string} */ x) => () => kr().byMethod[x];
         const o = /** @type {Record<string, any>} */ ({
           kRecordRows: { get: () => kr().rows.length, render: (v) => String(v), note: 'the rows of Zhou et al. 2024\'s Table S3 — every cyclostratigraphic section they compiled, 41 Ma to 2.47 Ga' },
+          kRecordRowsWithSigma: { get: () => kr().rows.filter((/** @type {any} */ r) => r.deviationSigma !== null).length, render: (v) => String(v), note: 'the rows with a published 1σ — the only rows that can sit inside or outside a σ cut' },
+          kRecordRowsNoSigma: { get: () => kr().rows.filter((/** @type {any} */ r) => r.deviationSigma === null).length, render: (v) => String(v), note: 'the rows printed without an uncertainty — neither inside nor outside the cut' },
+          kRecordNoSigmaRows: { get: () => kr().rows.filter((/** @type {any} */ r) => r.deviationSigma === null).map((/** @type {any} */ r) => `${r.record} ${r.ageMa} Ma`).join(', ') || 'none', render: (v) => String(v), note: 'those rows by name' },
+          kRecordInsideCut: { get: () => kr().rows.filter((/** @type {any} */ r) => r.insideCut === true).length, render: (v) => String(v), note: 'over the whole table: rows the model meets inside 3σ of the row\'s own 1σ' },
+          kRecordOutsideCut: { get: () => kr().rows.filter((/** @type {any} */ r) => r.insideCut === false).length, render: (v) => String(v), note: 'over the whole table: rows outside 3σ' },
           paleoAnchorRows: { get: () => rd('data/paleo-validation-anchors.json').anchors.length, render: (v) => String(v), note: 'the rows of data/paleo-validation-anchors.json — every published rock datum the chain is gated against (the count the surfaces typed as "45" until plan 85 added the six measured precession constants)' },
           kRecordPrecambrianARows: { get: () => kr().precambrianA.rows, render: (v) => String(v), note: 'the Precambrian rows with a MEASURED precession constant (method A, robust TimeOptMCMC)' },
           kRecordPrecambrianAInsideCut: { get: () => kr().precambrianA.insideCut, render: (v) => String(v), note: 'of those, how many the model\'s constant of date meets inside the pre-registered 3σ cut of leg 1' },
@@ -1961,9 +1966,11 @@ export const VALUES = {
         });
         for (const [x, name] of [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D']]) {
           o[`kRecordMethod${name}Rows`] = { get: () => m(x)().rows, render: (v) => String(v), note: `method ${x} — ${kr().methods[x].split(' — ')[0]}: its rows` };
+          o[`kRecordMethod${name}WithSigma`] = { get: () => m(x)().withSigma, render: (v) => String(v), note: `method ${x}: its rows with a published 1σ (inside + outside = this, not rows)` };
           o[`kRecordMethod${name}InsideCut`] = { get: () => m(x)().insideCut, render: (v) => String(v), note: `method ${x}: rows the model meets inside 3σ of the row's own 1σ` };
           o[`kRecordMethod${name}OutsideCut`] = { get: () => m(x)().outsideCut, render: (v) => String(v), note: `method ${x}: rows outside 3σ` };
-          o[`kRecordMethod${name}LargestSigma`] = { get: () => m(x)().largestAbsSigma, render: (v) => (v === null ? '—' : Number(v).toFixed(1)), unit: 'σ', note: `method ${x}: the largest |deviation| in the row's σ` };
+          // two decimals: a deviation read against an integer σ cut must not round ONTO the cut (2.976σ printed "3.0σ" beside "inside 3σ")
+          o[`kRecordMethod${name}LargestSigma`] = { get: () => m(x)().largestAbsSigma, render: (v) => (v === null ? '—' : Number(v).toFixed(2)), unit: 'σ', note: `method ${x}: the largest |deviation| in the row's σ` };
           o[`kRecordMethod${name}LargestSigmaRow`] = { get: () => m(x)().largestAbsSigmaRow ?? 'none', render: (v) => String(v), note: `method ${x}: the row carrying that largest deviation` };
         }
         return o;
@@ -4363,8 +4370,9 @@ export const VALUES = {
     });
     out.zhouPrecBelowMinPct = { get: () => Math.min(...zhouBelowPct()), render: (v) => Number(v).toFixed(1), unit: '%', note: 'the smallest of the three Zhou 2024 precession-rate deviations (the composed rate below the observed), the open Mesoproterozoic discrepancy\'s range' };
     out.zhouPrecBelowMaxPct = { get: () => Math.max(...zhouBelowPct()), render: (v) => Number(v).toFixed(1), unit: '%', note: 'the largest of the three Zhou 2024 precession-rate deviations (the composed rate below the observed)' };
-    out.zhouPrecSigmaMin = { get: () => Math.min(...zhouSigma()), render: (v) => Number(v).toFixed(1), unit: 'σ', note: 'the smallest Zhou 2024 precession-rate deviation in the row\'s own 1σ' };
-    out.zhouPrecSigmaMax = { get: () => Math.max(...zhouSigma()), render: (v) => Number(v).toFixed(1), unit: 'σ', note: 'the largest Zhou 2024 precession-rate deviation in the row\'s own 1σ' };
+    // two decimals, as every deviation read beside an integer σ cut: one decimal can round a value onto the cut it is inside of
+    out.zhouPrecSigmaMin = { get: () => Math.min(...zhouSigma()), render: (v) => Number(v).toFixed(2), unit: 'σ', note: 'the smallest Zhou 2024 precession-rate deviation in the row\'s own 1σ' };
+    out.zhouPrecSigmaMax = { get: () => Math.max(...zhouSigma()), render: (v) => Number(v).toFixed(2), unit: 'σ', note: 'the largest Zhou 2024 precession-rate deviation in the row\'s own 1σ' };
     out.paleoWithin1All = { get: () => `${deltas(daysSet).filter((d) => Math.abs(d) < 1).length}/${daysSet.length}`, render: (v) => String(v) };
     out.paleoWithin2All = { get: () => `${deltas(daysSet).filter((d) => Math.abs(d) < 2).length}/${daysSet.length}`, render: (v) => String(v) };
     out.paleoWithin1Phan = { get: () => `${deltas(phan()).filter((d) => Math.abs(d) < 1).length}/${phan().length}`, render: (v) => String(v) };
